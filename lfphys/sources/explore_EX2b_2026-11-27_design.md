@@ -971,7 +971,7 @@ Docker image `lfphys-viz`, CPU, `LFPHYS_NO_GPU=1`, `--memory=4g`, containers `lf
 
 | script (in `explore_EX2b_2026-11-27/`) | what it computes | output |
 |---|---|---|
-| `u37_pulsed.py` | the one-detector trial table against `bell_stats.slot_probabilities`; Giustina's J, the angle order, the best state, the thermal bracket, the Werner visibility; her counts' J, i.i.d. z and Hoeffding p (S12)–(S17); Shalm's J and Table I's p-values; the threshold 0.7265; the wrong ways | `u37_pulsed.txt` |
+| `u37_pulsed.py` | the one-detector trial table against `bell_stats.slot_probabilities`; Giustina's J, the angle order, the best state, the thermal bracket, the Werner visibility; the paper's counts' J, i.i.d. z and Hoeffding p (S12)–(S17); Shalm's J and Table I's p-values; the threshold 0.7265; the wrong ways | `u37_pulsed.txt` |
 | `u37_bench.py` | Table S-II against the engine; the pair probabilities from the published singles; part 5's grid and ways; the window and jitter ways; the stopping point chosen after looking | `u37_bench.txt` |
 | `e37m_martingale.py` | the exact supremum over local models with memory against Shalm's binomial and Giustina's Hoeffding bounds (small samples); Table I's p-values; Giustina's counts with the binomial bound | `e37m.txt` |
 | `e37m_hoeffding_scan.py` | the same for Giustina's bound in 40–320 trials | `e37m_hoeffding.txt` |
