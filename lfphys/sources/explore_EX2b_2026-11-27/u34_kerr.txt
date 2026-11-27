@@ -1,0 +1,152 @@
+== 1. the ring frame against Exploring Black Holes, Table 19.1 (a/M = (3/4)^(1/2))
+   r 20.0: v_ring 0.229120545 (table 0.229120545), L 4.71249561 (4.71249561), E 0.975638130 (0.97563813)
+   r 2.53733195: v_ring 0.620784510 (table 0.620784509), L 2.20853040 (2.2085304), E 0.858636605 (0.858636605)
+   ISCO by BPT (kerr.isco): 2.53733195 (table 2.53733195)
+
+== 2. ISCOs, horizons (prograde / retrograde)
+   a 0.0: r+ 2.0000; ISCO pro 6.0000, retro 6.0000; photon orbit pro 3.0000, retro 3.0000; v_ring at ISCO pro 0.5000, retro 0.5000
+   a 0.5: r+ 1.8660; ISCO pro 4.2330, retro 7.5546; photon orbit pro 2.3473, retro 3.5321; v_ring at ISCO pro 0.5616, retro 0.4563
+   a 0.9: r+ 1.4359; ISCO pro 2.3209, retro 8.7174; photon orbit pro 1.5579, retro 3.9103; v_ring at ISCO pro 0.6245, retro 0.4291
+   a 0.99: r+ 1.1411; ISCO pro 1.4545, retro 8.9719; photon orbit pro 1.1676, retro 3.9911; v_ring at ISCO pro 0.5969, retro 0.4237
+
+== 3. the advance per radial period, nearly circular orbits, against the epicyclic frequency (SVM 1999 (1), (2))
+   a 0.0 pro   r0  12.0: advance  148.2737 deg (epicyclic limit  149.1169); e 3.33e-03
+   a 0.0 pro   r0  20.0: advance   70.0459 deg (epicyclic limit   70.2823); e 2.57e-03
+   a 0.0 pro   r0  50.0: advance   23.7043 deg (epicyclic limit   23.7613); e 2.18e-03
+   a 0.0 retro r0  12.0: advance  148.2737 deg (epicyclic limit  149.1169); e 3.33e-03
+   a 0.0 retro r0  20.0: advance   70.0459 deg (epicyclic limit   70.2823); e 2.57e-03
+   a 0.0 retro r0  50.0: advance   23.7043 deg (epicyclic limit   23.7613); e 2.18e-03
+   a 0.5 pro   r0  12.0: advance  107.8736 deg (epicyclic limit  108.2768); e 2.79e-03
+   a 0.5 pro   r0  20.0: advance   57.5289 deg (epicyclic limit   57.6890); e 2.41e-03
+   a 0.5 pro   r0  50.0: advance   21.3345 deg (epicyclic limit   21.3821); e 2.15e-03
+   a 0.5 retro r0  12.0: advance  208.2713 deg (epicyclic limit  210.2326); e 4.23e-03
+   a 0.5 retro r0  20.0: advance   85.0116 deg (epicyclic limit   85.3605); e 2.77e-03
+   a 0.5 retro r0  50.0: advance   26.2513 deg (epicyclic limit   26.3190); e 2.22e-03
+   a 0.9 pro   r0  12.0: advance   84.1355 deg (epicyclic limit   84.3665); e 2.50e-03
+   a 0.9 pro   r0  20.0: advance   48.9684 deg (epicyclic limit   49.0847); e 2.31e-03
+   a 0.9 pro   r0  50.0: advance   19.5604 deg (epicyclic limit   19.6014); e 2.13e-03
+   a 0.9 retro r0  12.0: advance  282.1962 deg (epicyclic limit  286.6626); e 5.49e-03
+   a 0.9 retro r0  20.0: advance   99.1644 deg (epicyclic limit   99.6436); e 2.97e-03
+   a 0.9 retro r0  50.0: advance   28.4228 deg (epicyclic limit   28.5000); e 2.24e-03
+
+== 4. Explore grid: spin x direction x r0 x speed (advance per radial period in deg; kind)
+   a 0.0 pro:
+      2/1.0: no circular orbit
+      2/1.1: no circular orbit
+      3/1.0: no circular orbit
+      3/1.1: no circular orbit
+      4/1.0: escape
+      4/1.1: escape
+      6/1.0: circle (stable)
+      6/1.1: 210.1 deg (rp 6.00 ra 36.0, T_r 752)
+      8/1.0: circle (stable)
+      8/1.1: 157.6 deg (rp 8.00 ra 22.0, T_r 484)
+      10/1.0: circle (stable)
+      10/1.1: 120.4 deg (rp 10.00 ra 22.0, T_r 515)
+      15/1.0: circle (stable)
+      15/1.1: 73.2 deg (rp 15.00 ra 27.5, T_r 730)
+   a 0.5 pro:
+      2/1.0: no circular orbit
+      2/1.1: no circular orbit
+      3/1.0: circle (UNSTABLE)
+      3/1.1: escape
+      4/1.0: circle (UNSTABLE)
+      4/1.1: 268.4 deg (rp 4.00 ra 38.6, T_r 747)
+      6/1.0: circle (stable)
+      6/1.1: 177.5 deg (rp 6.00 ra 15.6, T_r 313)
+      8/1.0: circle (stable)
+      8/1.1: 125.9 deg (rp 8.00 ra 16.7, T_r 358)
+      10/1.0: circle (stable)
+      10/1.1: 96.8 deg (rp 10.00 ra 19.0, T_r 435)
+      15/1.0: circle (stable)
+      15/1.1: 61.2 deg (rp 15.00 ra 26.1, T_r 680)
+   a 0.5 retro:
+      2/1.0: no circular orbit
+      2/1.1: no circular orbit
+      3/1.0: no circular orbit
+      3/1.1: no circular orbit
+      4/1.0: escape
+      4/1.1: escape
+      6/1.0: circle (UNSTABLE)
+      6/1.1: escape
+      8/1.0: circle (stable)
+      8/1.1: 181.2 deg (rp 8.00 ra 35.8, T_r 814)
+      10/1.0: circle (stable)
+      10/1.1: 143.4 deg (rp 10.00 ra 27.3, T_r 652)
+      15/1.0: circle (stable)
+      15/1.1: 86.3 deg (rp 15.00 ra 29.5, T_r 795)
+   a 0.9 pro:
+      2/1.0: circle (UNSTABLE)
+      2/1.1: 569.2 deg (rp 2.00 ra 74.7, T_r 1637)
+      3/1.0: circle (stable)
+      3/1.1: 323.7 deg (rp 3.00 ra 8.4, T_r 151)
+      4/1.0: circle (stable)
+      4/1.1: 221.8 deg (rp 4.00 ra 9.0, T_r 166)
+      6/1.0: circle (stable)
+      6/1.1: 137.3 deg (rp 6.00 ra 11.6, T_r 227)
+      8/1.0: circle (stable)
+      8/1.1: 100.2 deg (rp 8.00 ra 14.5, T_r 305)
+      10/1.0: circle (stable)
+      10/1.1: 79.2 deg (rp 10.00 ra 17.5, T_r 393)
+      15/1.0: circle (stable)
+      15/1.1: 52.4 deg (rp 15.00 ra 25.2, T_r 649)
+   a 0.9 retro:
+      2/1.0: no circular orbit
+      2/1.1: no circular orbit
+      3/1.0: no circular orbit
+      3/1.1: no circular orbit
+      4/1.0: escape
+      4/1.1: faster than light
+      6/1.0: circle (UNSTABLE)
+      6/1.1: escape
+      8/1.0: circle (UNSTABLE)
+      8/1.1: 190.9 deg (rp 8.00 ra 75.2, T_r 1931)
+      10/1.0: circle (stable)
+      10/1.1: 159.0 deg (rp 10.00 ra 34.9, T_r 850)
+      15/1.0: circle (stable)
+      15/1.1: 97.3 deg (rp 15.00 ra 31.6, T_r 862)
+   a 0.99 pro:
+      2/1.0: circle (stable)
+      2/1.1: 566.1 deg (rp 2.00 ra 4.4, T_r 97)
+      3/1.0: circle (stable)
+      3/1.1: 292.8 deg (rp 3.00 ra 6.3, T_r 117)
+      4/1.0: circle (stable)
+      4/1.1: 202.6 deg (rp 4.00 ra 7.9, T_r 146)
+      6/1.0: circle (stable)
+      6/1.1: 128.2 deg (rp 6.00 ra 11.1, T_r 216)
+      8/1.0: circle (stable)
+      8/1.1: 94.8 deg (rp 8.00 ra 14.2, T_r 296)
+      10/1.0: circle (stable)
+      10/1.1: 75.6 deg (rp 10.00 ra 17.3, T_r 386)
+      15/1.0: circle (stable)
+      15/1.1: 50.5 deg (rp 15.00 ra 25.0, T_r 643)
+   a 0.99 retro:
+      2/1.0: no circular orbit
+      2/1.1: no circular orbit
+      3/1.0: no circular orbit
+      3/1.1: no circular orbit
+      4/1.0: escape
+      4/1.1: faster than light
+      6/1.0: circle (UNSTABLE)
+      6/1.1: escape
+      8/1.0: circle (UNSTABLE)
+      8/1.1: 192.0 deg (rp 8.00 ra 99.1, T_r 2739)
+      10/1.0: circle (stable)
+      10/1.1: 162.0 deg (rp 10.00 ra 37.3, T_r 914)
+      15/1.0: circle (stable)
+      15/1.1: 99.8 deg (rp 15.00 ra 32.1, T_r 880)
+
+== 5. the bench's frame-dragging way: advance (deg per radial period) at speed 1.1, a = 0.9, large r0
+   weak-field series per orbit: 6 pi/p -+ 8 pi a / p^1.5 (the epicyclic expansion); difference retro - pro
+   r0     20: pro   39.3492 retro   67.0581 a=0   52.1554; (retro - pro) p^1.5 / (16 pi a) = 1.36936; mean/(6 pi/p) 1.25181
+   r0     30: pro   26.4252 retro   40.4580 a=0   32.9939; (retro - pro) p^1.5 / (16 pi a) = 1.23600; mean/(6 pi/p) 1.15666
+   r0     50: pro   16.0780 retro   22.1860 a=0   18.9855; (retro - pro) p^1.5 / (16 pi a) = 1.13530; mean/(6 pi/p) 1.08868
+   r0    100: pro    8.2104 retro   10.2619 a=0    9.2028; (retro - pro) p^1.5 / (16 pi a) = 1.06514; mean/(6 pi/p) 1.04243
+   r0    200: pro    4.1859 retro    4.8926 a=0    4.5313; (retro - pro) p^1.5 / (16 pi a) = 1.03194; mean/(6 pi/p) 1.02076
+   r0    300: pro    2.8183 retro    3.1997 a=0    3.0055; (retro - pro) p^1.5 / (16 pi a) = 1.02115; mean/(6 pi/p) 1.01374
+   r0    500: pro    1.7092 retro    1.8852 a=0    1.7960; (retro - pro) p^1.5 / (16 pi a) = 1.01262; mean/(6 pi/p) 1.00820
+   r0   1000: pro    0.8646 retro    0.9265 a=0    0.8953; (retro - pro) p^1.5 / (16 pi a) = 1.00629; mean/(6 pi/p) 1.00408
+
+== 6. a second method: the geodesic integrated in proper time (kerr_geodesics.integrate) for one orbit
+   kerr_geodesics.integrate signature: (chi, x0, p0, tau_max, rtol=1e-12, atol=1e-14, events=None, dense=False, max_step=inf, q=0.0)
+   (E, L) = 0.9649258269733989 3.8511999261984378 ; constants from the state: (np.float64(1.0), np.float64(5.581942651636915e-32))

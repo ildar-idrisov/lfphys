@@ -1,0 +1,33 @@
+== 1. Peters's decay time of a circular orbit: T = a0^4 / (4 beta), beta = (64/5) q (M = 1): T = 5 a0^4/(256 q)
+   q 0.001, p0     10: Newtonian energy, quadrature 1.953125e+05 = Peters 1.953125e+05; to the ISCO: GR energy 8.9603e+04, Newtonian 1.7000e+05, ratio 0.5271; turns to the ISCO 560
+   q 0.001, p0     20: Newtonian energy, quadrature 3.125000e+06 = Peters 3.125000e+06; to the ISCO: GR energy 2.5830e+06, Newtonian 3.0997e+06, ratio 0.8333; turns to the ISCO 6703
+   q 0.001, p0     50: Newtonian energy, quadrature 1.220703e+08 = Peters 1.220703e+08; to the ISCO: GR energy 1.1602e+08, Newtonian 1.2204e+08, ratio 0.9506; turns to the ISCO 81690
+   q 0.001, p0    100: Newtonian energy, quadrature 1.953125e+09 = Peters 1.953125e+09; to the ISCO: GR energy 1.9098e+09, Newtonian 1.9531e+09, ratio 0.9778; turns to the ISCO 482307
+   q 0.001, p0   1000: Newtonian energy, quadrature 1.953125e+13 = Peters 1.953125e+13; to the ISCO: GR energy 1.9492e+13, Newtonian 1.9531e+13, ratio 0.9980; turns to the ISCO 156877387
+
+== 2. the circular flux beyond leading order in the test-mass limit (Blanchet, nu -> 0), F/F_N at x = 1/p
+   p     6: 1PN 0.3814  2PN 1.0996  3PN 1.2688  3.5PN 1.0769
+   p     8: 1PN 0.5361  2PN 1.0144  3PN 1.0620  3.5PN 0.9920
+   p    10: 1PN 0.6289  2PN 0.9770  3PN 0.9904  3.5PN 0.9583
+   p    15: 1PN 0.7526  2PN 0.9470  3PN 0.9439  3.5PN 0.9361
+   p    20: 1PN 0.8144  2PN 0.9426  3PN 0.9387  3.5PN 0.9359
+   p    30: 1PN 0.8763  2PN 0.9473  3PN 0.9448  3.5PN 0.9441
+   p    50: 1PN 0.9258  2PN 0.9593  3PN 0.9584  3.5PN 0.9582
+   p   100: 1PN 0.9629  2PN 0.9750  3PN 0.9747  3.5PN 0.9747
+
+== 3. eccentric inspirals (q 0.01): p, e per radial period from (p0, e0) launched at the periapsis
+   (p0, e0) = (20.0, 0.2): T_r 709.1 M; after one radial period p 19.987705, e 0.199808 (dp -1.230e-02, de -1.920e-04); separatrix reached after t = 2.6359e+05 M at (p, e) = (6.1336, 0.0663); 372 initial radial periods
+   (p0, e0) = (12.0, 0.1): T_r 373.8 M; after one radial period p 11.964197, e 0.099547 (dp -3.580e-02, de -4.530e-04); separatrix reached after t = 2.4503e+04 M at (p, e) = (6.1447, 0.0719); 66 initial radial periods
+   (p0, e0) = (30.0, 0.3): T_r 1316.5 M; after one radial period p 29.993816, e 0.299905 (dp -6.184e-03, de -9.482e-05); separatrix reached after t = 1.4922e+06 M at (p, e) = (6.1116, 0.0553); 1133 initial radial periods
+
+== 4. the bench: circular orbits, the turn period's change per turn dP/dt against p^(-5/2) (q = 1e-3)
+   p    20: P     562.0 M; dP/dt GR energy -7.5498e-05, Peters -6.7438e-05, ratio 1.1195; change per turn -4.2429e-02 M (-0.0075 % of P)
+   p    30: P    1032.4 M; dP/dt GR energy -2.6119e-05, Peters -2.4472e-05, ratio 1.0673; change per turn -2.6966e-02 M (-0.0026 % of P)
+   p    50: P    2221.4 M; dP/dt GR energy -7.0675e-06, Peters -6.8243e-06, ratio 1.0356; change per turn -1.5700e-02 M (-0.0007 % of P)
+   p   100: P    6283.2 M; dP/dt GR energy -1.2261e-06, Peters -1.2064e-06, ratio 1.0163; change per turn -7.7036e-03 M (-0.0001 % of P)
+
+== 5. Lab «The inspiral»: dP/dt from turns 1 and 11 against p^(-5/2), line through 0
+   q 0.001, r0 >= 20: slope -0.1319 +- 0.002; -(192 pi/5) q = -0.12064; ratio 1.0933; chi2/dof 135
+   q 0.001, r0 >= 50: slope -0.1243 +- 0.00085; -(192 pi/5) q = -0.12064; ratio 1.0303; chi2/dof 2.96
+   q 0.01, r0 >= 20: slope -1.3274 +- 0.022; -(192 pi/5) q = -1.2064; ratio 1.1003; chi2/dof 1.58e+04
+   q 0.01, r0 >= 50: slope -1.2439 +- 0.0077; -(192 pi/5) q = -1.2064; ratio 1.0311; chi2/dof 244

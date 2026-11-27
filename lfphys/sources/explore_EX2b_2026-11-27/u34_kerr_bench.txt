@@ -1,0 +1,35 @@
+== 1. Explore «Spinning hole»: r0 {3, 5, 7, 10, 15} x speed {1.0, 1.1} x spin and direction (7)
+   a 0.0 pro (ISCO 6.000): 3/1.0: no circular orbit; 3/1.1: no circular orbit; 5/1.0: circle unstable; 5/1.1: escape; 7/1.0: circle stable; 7/1.1: adv 182.6 deg, ra 24.5, T_r 521; 10/1.0: circle stable; 10/1.1: adv 120.4 deg, ra 22.0, T_r 515; 15/1.0: circle stable; 15/1.1: adv 73.2 deg, ra 27.5, T_r 730
+   a 0.5 pro (ISCO 4.233): 3/1.0: circle unstable; 3/1.1: escape; 5/1.0: circle stable; 5/1.1: adv 218.3 deg, ra 17.5, T_r 333; 7/1.0: circle stable; 7/1.1: adv 147.7 deg, ra 15.8, T_r 329; 10/1.0: circle stable; 10/1.1: adv 96.8 deg, ra 19.0, T_r 435; 15/1.0: circle stable; 15/1.1: adv 61.2 deg, ra 26.1, T_r 680
+   a 0.5 retro (ISCO 7.555): 3/1.0: no circular orbit; 3/1.1: no circular orbit; 5/1.0: circle unstable; 5/1.1: escape; 7/1.0: circle unstable; 7/1.1: adv 200.3 deg, ra 64.9, T_r 1564; 10/1.0: circle stable; 10/1.1: adv 143.4 deg, ra 27.3, T_r 652; 15/1.0: circle stable; 15/1.1: adv 86.3 deg, ra 29.5, T_r 795
+   a 0.9 pro (ISCO 2.321): 3/1.0: circle stable; 3/1.1: adv 323.7 deg, ra 8.4, T_r 151; 5/1.0: circle stable; 5/1.1: adv 169.3 deg, ra 10.2, T_r 194; 7/1.0: circle stable; 7/1.1: adv 115.8 deg, ra 13.1, T_r 265; 10/1.0: circle stable; 10/1.1: adv 79.2 deg, ra 17.5, T_r 393; 15/1.0: circle stable; 15/1.1: adv 52.4 deg, ra 25.2, T_r 649
+   a 0.9 retro (ISCO 8.717): 3/1.0: no circular orbit; 3/1.1: no circular orbit; 5/1.0: escape; 5/1.1: escape; 7/1.0: circle unstable; 7/1.1: escape; 10/1.0: circle stable; 10/1.1: adv 159.0 deg, ra 34.9, T_r 850; 15/1.0: circle stable; 15/1.1: adv 97.3 deg, ra 31.6, T_r 862
+   a 0.99 pro (ISCO 1.454): 3/1.0: circle stable; 3/1.1: adv 292.8 deg, ra 6.3, T_r 117; 5/1.0: circle stable; 5/1.1: adv 156.6 deg, ra 9.5, T_r 180; 7/1.0: circle stable; 7/1.1: adv 108.9 deg, ra 12.6, T_r 255; 10/1.0: circle stable; 10/1.1: adv 75.6 deg, ra 17.3, T_r 386; 15/1.0: circle stable; 15/1.1: adv 50.5 deg, ra 25.0, T_r 643
+   a 0.99 retro (ISCO 8.972): 3/1.0: no circular orbit; 3/1.1: no circular orbit; 5/1.0: escape; 5/1.1: escape; 7/1.0: circle unstable; 7/1.1: escape; 10/1.0: circle stable; 10/1.1: adv 162.0 deg, ra 37.3, T_r 914; 15/1.0: circle stable; 15/1.1: adv 99.8 deg, ra 32.1, T_r 880
+
+== 2. Lab «Frame dragging»: a 0.9, speed 1.1, ten orbits read on the fine scale (0.01 deg, error 0.005)
+   r0     20: ten-orbit turns pro 393.49, retro 670.58, a=0 521.55 deg; p pro 24.857, retro 25.965
+   r0     30: ten-orbit turns pro 264.25, retro 404.58, a=0 329.94 deg; p pro 36.973, retro 37.736
+   r0     50: ten-orbit turns pro 160.78, retro 221.86, a=0 189.85 deg; p pro 61.195, retro 61.716
+   r0    100: ten-orbit turns pro 82.10, retro 102.62, a=0 92.03 deg; p pro 121.725, retro 122.063
+   r0    150: ten-orbit turns pro 55.38, retro 66.36, a=0 60.73 deg; p pro 182.241, retro 182.509
+   r0    200: ten-orbit turns pro 41.86, retro 48.93, a=0 45.31 deg; p pro 242.752, retro 242.980
+   r0    300: ten-orbit turns pro 28.18, retro 32.00, a=0 30.06 deg; p pro 363.765, retro 363.949
+   r0    500: ten-orbit turns pro 17.09, retro 18.85, a=0 17.96 deg; p pro 605.780, retro 605.921
+   r0    700: ten-orbit turns pro 12.28, retro 13.34, a=0 12.81 deg; p pro 847.788, retro 847.907
+   r0   1000: ten-orbit turns pro 8.65, retro 9.27, a=0 8.95 deg; p pro 1210.796, retro 1210.895
+   linear_fit signature: (x, y, sx=0.0, sy=0.0, model: 'str' = 'line', iterations: 'int' = 3) -> 'dict'
+  r0 >= 300 (16 pi a = 45.2389, 6 pi = 18.8496):
+   retro - pro against p^-3/2, line through 0: b 46.148 +- 0.13 (unscaled 0.074); chi2/dof 3.05
+   mean of the two against M/p, line through 0: b 19.058 +- 0.038 (unscaled 0.0018); chi2/dof 462
+   prograde alone against M/p, line through 0: b 17.983 +- 0.072 (unscaled 0.0025); chi2/dof 843
+   prograde alone against M/p, line: a 0.00052047 +- 7.9e-05 (unscaled 1.1e-05), b 17.713 +- 0.045 (unscaled 0.006); chi2/dof 56.3
+   (retro - pro) p^3/2 against M/p, line: a 45.184 +- 0.33 (unscaled 0.33), b 395.63 +- 1.3e+02 (unscaled 1.3e+02); chi2/dof 0.0286
+   mean * p against M/p, line: a 18.847 +- 0.0067 (unscaled 0.006), b 95.142 +- 2.9 (unscaled 2.6); chi2/dof 1.26
+  r0 >= 20 (16 pi a = 45.2389, 6 pi = 18.8496):
+   retro - pro against p^-3/2, line through 0: b 59.921 +- 1.1 (unscaled 0.0013); chi2/dof 7.25e+05
+   mean of the two against M/p, line through 0: b 22.609 +- 0.43 (unscaled 0.00012); chi2/dof 1.28e+07
+   prograde alone against M/p, line through 0: b 17.099 +- 0.039 (unscaled 0.00017); chi2/dof 5.4e+04
+   prograde alone against M/p, line: a 0.0022699 +- 0.0004 (unscaled 3.6e-06), b 17.01 +- 0.024 (unscaled 0.00022); chi2/dof 1.2e+04
+   (retro - pro) p^3/2 against M/p, line: a 43.641 +- 0.21 (unscaled 0.0065), b 464.5 +- 5.9 (unscaled 0.18); chi2/dof 1.04e+03
+   mean * p against M/p, line: a 18.388 +- 0.099 (unscaled 0.00041), b 131.54 +- 2.9 (unscaled 0.012); chi2/dof 5.76e+04

@@ -1,0 +1,40 @@
+EX2b design (2026-11-27): the texts downloaded and read for lfphys/sources/explore_EX2b_2026-11-27_design.md.
+Each file was fetched into its own scratch folder outside the repository with a generic client name and no e-mail
+address or personal identifier, converted with pdftotext (LaTeX sources read directly), and searched for every
+quotation of the design (a script normalised the whitespace and line-break hyphens: 50 of the design's 73 «…»
+segments are quotations from these texts; 48 were found verbatim, one runs across a page number of Giustina's
+supplement and one has a formula garbled in Bliokh & Aiello's text layer, both said in the design; the other 23 are
+the design's own labels, ABOUT strings or titles). The texts are not kept in the repository (their licences are the publishers' and arXiv's); their URLs and
+sha256 digests are below.
+
+sha256 (full)                                                     URL
+f2eea302004982f418fc6ae68ad2ab4ec72d4f67e23d39cbcc61add2c6e13684  https://arxiv.org/pdf/1511.03190v2  (Giustina et al. 2015)
+a44ad4c28a7d4cb639e92119fef247e5e6afda536d51b1a6ab41b9e2726941b4  https://arxiv.org/src/1511.03190v2/anc/supplemental_material_Vienna_20151220.pdf
+f439d2ba754d21e8ffa11afbce0d7d4eede2ec0820449aeea18e0f7cb5e7ab20  https://arxiv.org/pdf/1212.0533  (Giustina et al. 2013)
+e4f16a8d1ea736cab1befbd67f95f4eee051df7ee4bf8c519afd1992496baaeb  https://arxiv.org/pdf/1511.03189v2  (Shalm et al. 2015)
+61f6d34c0347fea9712ac98a91f7b3385b0b2087f1eb65e8b959a5d5e72b8412  https://arxiv.org/src/1511.03189v2/anc/LHFSupplementary.pdf
+f76f0a28687069e2750c1d3e62da81cbb9117709c194ba547ccc7f1cd5ac2f3b  https://arxiv.org/pdf/1209.5774  (Marsili et al. 2013)
+aefa2159e17f98630e39ac172f746219fec3b73da44351fed937b3f6bd5dee10  https://www.eftaylor.com/exploringblackholes/Ch17SpinBH200224v1.pdf
+71c1e1e17079f51a0c330a44ac07bc4743ec134df70e1019e5d581fa9516d552  https://www.eftaylor.com/exploringblackholes/Ch18CircleOrbitsSpin170905v3.pdf
+44abdd0fc35cb748a30af0da09f7167417896c5bba0b626349c99dbf5b2314af  https://www.eftaylor.com/exploringblackholes/Ch19OrbitingSpin180113v1.pdf
+68746c897497042da1994aec3d0c011631b20b3ae373d72f501df7dfd0db181f  https://www.eftaylor.com/exploringblackholes/Ch16GravWaves171018v1.pdf
+dc199f9bbf199d86f649fb2ca34d942b21b9eee570752fe370b804ef7bd3ff4c  https://arxiv.org/pdf/astro-ph/9907346  (Stella, Vietri, Morsink 1999)
+80dd15d190549e08ae54bf173de232b3e8e811601f62ec793274008e7f395765  https://arxiv.org/pdf/astro-ph/9709085v1  (Stella, Vietri 1997; read, not used)
+98d348638fb1be84bb6ac8da52a554ccb142cb462fc099ae3ba925f93e5cbcfa  https://arxiv.org/pdf/gr-qc/9505030v2  (Poisson, paper VI; read, not used)
+2bbd7d913c7fc6d533831a710d84fcd30cc2b399d696f17f2f6f8573b9fb13a9  https://arxiv.org/pdf/1310.1528v5  (Blanchet, Living Reviews, 2024 edition)
+97b6f7a414f2dfbfca5010125bfd6dca491c0853a60447d1123481a58a28e1d4  https://arxiv.org/pdf/1210.8236  (Bliokh & Aiello 2013)
+307379ea17645240bfc8152ba7660493d5dbd865fdfdc89b4a96d627fbc4bd2a  https://arxiv.org/e-print/0804.1895v1  (Aiello & Woerdman 2008, LaTeX source)
+bde6d2a167d7f524576da43bbfbeea52d60120954c8a85feaf05bfebcf06c891  https://arxiv.org/e-print/0710.1643  (Aiello & Woerdman, LaTeX source; read, not used)
+
+Not available:
+- https://opg.optica.org/oe/viewmedia.cfm?uri=oe-16-5-3032&seq=0 (Lita, Miller, Nam, Opt. Express 16, 3032 (2008)):
+  the site answered with a challenge page (HTML, 580 bytes), not the paper. Nothing was taken from it.
+- https://articles.adsabs.harvard.edu/pdf/1972ApJ...178..347B (Bardeen, Press, Teukolsky 1972): HTTP 500. The engine's
+  kerr.py already quotes it; the ring-frame launch is checked against Exploring Black Holes instead.
+- Artmann, Ann. Phys. 2, 87 (1948): not attempted (paywalled); the closed form is derived from the Fresnel phase and
+  checked against the engine.
+
+What was checked in each (beyond the quotations): Giustina's counts (S3)-(S6) reproduce J = 7.27e-6 and the Eberhard
+value 25 456; the paper's process values (S11)-(S17) reproduce the p-values 3.22e-31 and 3.74e-31; Shalm's Table I and Table
+S-II give N_chi = 12 127 for five pulses and reproduce the p-values of Table I with the binomial bound (S2), (S4);
+Exploring Black Holes' Table 19.1 is reproduced by the ring-frame launch to nine digits (u34_kerr.txt).

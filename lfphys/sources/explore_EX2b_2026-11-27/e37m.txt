@@ -1,0 +1,70 @@
+== 1. the largest P(J = +1 | T) over the 16 strategies and the settings' box corners (Shalm (S4))
+   eps 0: max 0.500000000000; 1/2 + eps/(1 + eps^2) = 0.500000000000
+   eps 0.001: max 0.500999999000; 1/2 + eps/(1 + eps^2) = 0.500999999000
+   eps 0.003: max 0.502999973000; 1/2 + eps/(1 + eps^2) = 0.502999973000
+   eps 0.00048: max 0.500479999889; 1/2 + eps/(1 + eps^2) = 0.500479999889
+   eps 0.05: max 0.549875311721; 1/2 + eps/(1 + eps^2) = 0.549875311721
+
+== 2. Shalm's binomial bound against the exact supremum (small samples)
+   eps 0, N_chi  4, trials  4, N_S >=  3: exact sup 5.078125e-02, binomial 3.125000e-01
+   eps 0, N_chi  4, trials  4, N_S >=  4: exact sup 3.906250e-03, binomial 6.250000e-02
+   eps 0, N_chi  4, trials 12, N_S >=  3: exact sup 2.964020e-01, binomial 3.125000e-01
+   eps 0, N_chi  4, trials 12, N_S >=  4: exact sup 5.793762e-02, binomial 6.250000e-02
+   eps 0, N_chi  8, trials  8, N_S >=  5: exact sup 2.729797e-02, binomial 3.632812e-01
+   eps 0, N_chi  8, trials  8, N_S >=  8: exact sup 1.525879e-05, binomial 3.906250e-03
+   eps 0, N_chi  8, trials 24, N_S >=  5: exact sup 3.573022e-01, binomial 3.632812e-01
+   eps 0, N_chi  8, trials 24, N_S >=  8: exact sup 3.781417e-03, binomial 3.906250e-03
+   eps 0, N_chi 12, trials 12, N_S >=  7: exact sup 1.425278e-02, binomial 3.872070e-01
+   eps 0, N_chi 12, trials 12, N_S >= 12: exact sup 5.960464e-08, binomial 2.441406e-04
+   eps 0, N_chi 12, trials 36, N_S >=  7: exact sup 3.848024e-01, binomial 3.872070e-01
+   eps 0, N_chi 12, trials 36, N_S >= 12: exact sup 2.406230e-04, binomial 2.441406e-04
+   eps 0.003, N_chi  4, trials  4, N_S >=  3: exact sup 5.163050e-02, binomial 3.170134e-01
+   eps 0.003, N_chi  4, trials  4, N_S >=  4: exact sup 4.000990e-03, binomial 6.401354e-02
+   eps 0.003, N_chi  4, trials 12, N_S >=  3: exact sup 3.007085e-01, binomial 3.170134e-01
+   eps 0.003, N_chi  4, trials 12, N_S >=  4: exact sup 5.934096e-02, binomial 6.401354e-02
+   eps 0.003, N_chi  8, trials  8, N_S >=  5: exact sup 2.799742e-02, binomial 3.698631e-01
+   eps 0.003, N_chi  8, trials  8, N_S >=  8: exact sup 1.600792e-05, binomial 4.097733e-03
+   eps 0.003, N_chi  8, trials 24, N_S >=  5: exact sup 3.638017e-01, binomial 3.698631e-01
+   eps 0.003, N_chi  8, trials 24, N_S >=  8: exact sup 3.966794e-03, binomial 4.097733e-03
+   eps 0.003, N_chi 12, trials 12, N_S >=  7: exact sup 1.474162e-02, binomial 3.953519e-01
+   eps 0.003, N_chi 12, trials 12, N_S >= 12: exact sup 6.404755e-08, binomial 2.623104e-04
+   eps 0.003, N_chi 12, trials 36, N_S >=  7: exact sup 3.929129e-01, binomial 3.953519e-01
+   eps 0.003, N_chi 12, trials 36, N_S >= 12: exact sup 2.585315e-04, binomial 2.623104e-04
+   largest (exact sup)/(binomial bound) over all cases: 0.995729018158 (<= 1: the bound holds; = 1: tight)
+
+== 3. Giustina's Hoeffding bound against the exact supremum (small samples, eps = 0)
+   trials  5, c 0.5: exact sup 5.4883e-01, Hoeffding exp(-2c^2/r^2) 9.9222e-01
+   trials  5, c 1.0: exact sup 5.4883e-01, Hoeffding exp(-2c^2/r^2) 9.6923e-01
+   trials  5, c 2.0: exact sup 5.4688e-01, Hoeffding exp(-2c^2/r^2) 8.8250e-01
+   trials  5, c 3.0: exact sup 2.2656e-01, Hoeffding exp(-2c^2/r^2) 7.5484e-01
+   trials  5, c 4.0: exact sup 2.0508e-01, Hoeffding exp(-2c^2/r^2) 6.0653e-01
+   trials  5, c 6.0: exact sup 6.2500e-02, Hoeffding exp(-2c^2/r^2) 3.2465e-01
+   trials 10, c 0.5: exact sup 6.6362e-01, Hoeffding exp(-2c^2/r^2) 9.9222e-01
+   trials 10, c 1.0: exact sup 6.6362e-01, Hoeffding exp(-2c^2/r^2) 9.6923e-01
+   trials 10, c 2.0: exact sup 6.3097e-01, Hoeffding exp(-2c^2/r^2) 8.8250e-01
+   trials 10, c 3.0: exact sup 3.8057e-01, Hoeffding exp(-2c^2/r^2) 7.5484e-01
+   trials 10, c 4.0: exact sup 2.9568e-01, Hoeffding exp(-2c^2/r^2) 6.0653e-01
+   trials 10, c 6.0: exact sup 1.3609e-01, Hoeffding exp(-2c^2/r^2) 3.2465e-01
+   trials 20, c 0.5: exact sup 7.5523e-01, Hoeffding exp(-2c^2/r^2) 9.9222e-01
+   trials 20, c 1.0: exact sup 7.5522e-01, Hoeffding exp(-2c^2/r^2) 9.6923e-01
+   trials 20, c 2.0: exact sup 6.9811e-01, Hoeffding exp(-2c^2/r^2) 8.8250e-01
+   trials 20, c 3.0: exact sup 4.8676e-01, Hoeffding exp(-2c^2/r^2) 7.5484e-01
+   trials 20, c 4.0: exact sup 3.8429e-01, Hoeffding exp(-2c^2/r^2) 6.0653e-01
+   trials 20, c 6.0: exact sup 1.9277e-01, Hoeffding exp(-2c^2/r^2) 3.2465e-01
+   trials 40, c 0.5: exact sup 8.2431e-01, Hoeffding exp(-2c^2/r^2) 9.9222e-01
+   trials 40, c 1.0: exact sup 8.1344e-01, Hoeffding exp(-2c^2/r^2) 9.6923e-01
+   trials 40, c 2.0: exact sup 7.5588e-01, Hoeffding exp(-2c^2/r^2) 8.8250e-01
+   trials 40, c 3.0: exact sup 5.7228e-01, Hoeffding exp(-2c^2/r^2) 7.5484e-01
+   trials 40, c 4.0: exact sup 4.6238e-01, Hoeffding exp(-2c^2/r^2) 6.0653e-01
+   trials 40, c 6.0: exact sup 2.4345e-01, Hoeffding exp(-2c^2/r^2) 3.2465e-01
+   largest (exact sup)/(Hoeffding bound): 0.856529
+
+== 4. Shalm's Table I with the binomial bound (eps 0 and 3e-3)
+   1 pulse(s): N_S 1257, N_chi 2376: p 2.467e-03, adjusted 5.887e-03
+   3 pulse(s): N_S 3800, N_chi 7211: p 2.436e-06, adjusted 2.445e-05
+   5 pulse(s): N_S 6378, N_chi 12127: p 5.852e-09, adjusted 2.287e-07
+   7 pulse(s): N_S 8820, N_chi 16979: p 2.034e-07, adjusted 9.178e-06
+
+== 5. Giustina's counts (S3)-(S6) with the binomial bound (illustration: N_chi was not fixed in advance)
+   eps 0.000e+00: N_S 141439, N_chi 276514: p 5.215e-34 (normal-equivalent 12.1 sigma)
+   eps 2.400e-04: N_S 141439, N_chi 276514: p 1.094e-32 (normal-equivalent 11.8 sigma)

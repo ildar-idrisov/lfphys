@@ -1,0 +1,39 @@
+N-BK7 at 632.8 nm: n1 = 1.515089 (engine, real part); theta_c = 41.3019 deg; 1/k1 = 66.47 nm
+vectorised r_s, r_p agree with interfaces.fresnel to 1e-14
+
+== GH at total reflection: Artmann's closed form against the engine's phase derivative (nm)
+ theta   D_s(Artmann) D_s(engine)  D_p(Artmann) D_p(engine)   D_p - D_s
+  41.5     1504.28     1504.28     3365.74     3365.74    1861.47
+  42.0      808.72      808.72     1700.74     1700.74     892.02
+  43.0      528.02      528.02      991.03      991.03     463.00
+  45.0      370.55      370.55      572.05      572.05     201.51
+  50.0      261.92      261.92      280.47      280.47      18.55
+  55.0      224.47      224.47      185.31      185.31     -39.16
+  60.0      205.35      205.35      139.54      139.54     -65.81
+  70.0      186.78      186.78       97.79       97.79     -88.99
+  80.0      179.13      179.13       81.57       81.57     -97.56
+
+== IF (Aiello & Woerdman eq. (IF), Z_r = 0) for circular light at total reflection (nm); sign: + is +y
+  42.0  sigma+  -142.89  sigma-   142.89  linear 45 deg   -26.09  |(cot/k)(1 + cos(phi_p - phi_s))|   142.89
+  45.0  sigma+  -117.78  sigma-   117.78  linear 45 deg   -42.26  |(cot/k)(1 + cos(phi_p - phi_s))|   117.78
+  50.0  sigma+   -94.43  sigma-    94.43  linear 45 deg   -40.22  |(cot/k)(1 + cos(phi_p - phi_s))|    94.43
+  60.0  sigma+   -67.35  sigma-    67.35  linear 45 deg   -25.17  |(cot/k)(1 + cos(phi_p - phi_s))|    67.35
+  70.0  sigma+   -45.35  sigma-    45.35  linear 45 deg   -11.75  |(cot/k)(1 + cos(phi_p - phi_s))|    45.35
+
+== the vectorial angular spectrum (route 3) against the closed forms; x_r forward GH, y_r IF (nm)
+ waist w0 = 20 um (k1 w0 = 301)
+    41.0: s   313.63  p  1075.77  IF sigma+ -150.13  R_s 0.70483 R_p 0.45840 | below or at theta_c: the closed forms do not apply
+    41.3: s  1460.54  p  3723.25  IF sigma+ -149.66  R_s 0.89038 R_p 0.78673 | below or at theta_c: the closed forms do not apply
+    41.5: s  1577.92  p  3626.42  IF sigma+ -148.10  R_s 0.97375 R_p 0.94748 | Artmann s  1504.28 p  3365.74; IF sigma+ -148.78
+    42.0: s   834.20  p  1761.45  IF sigma+ -142.53  R_s 0.99997 R_p 0.99996 | Artmann s   808.72 p  1700.74; IF sigma+ -142.89
+    45.0: s   369.83  p   571.31  IF sigma+ -117.47  R_s 0.99999 R_p 0.99999 | Artmann s   370.55 p   572.05; IF sigma+ -117.78
+    50.0: s   261.22  p   279.78  IF sigma+  -94.17  R_s 0.99999 R_p 0.99999 | Artmann s   261.92 p   280.47; IF sigma+  -94.43
+    60.0: s   204.78  p   139.16  IF sigma+  -67.16  R_s 0.99999 R_p 0.99999 | Artmann s   205.35 p   139.54; IF sigma+  -67.35
+ waist w0 = 100 um (k1 w0 = 1504)
+    41.0: s     0.00  p     0.00  IF sigma+ -150.10  R_s 0.68174 R_p 0.41051 | below or at theta_c: the closed forms do not apply
+    41.3: s  3013.25  p  7343.91  IF sigma+ -150.66  R_s 0.94429 R_p 0.88202 | below or at theta_c: the closed forms do not apply
+    41.5: s  1522.76  p  3408.85  IF sigma+ -148.37  R_s 1.00000 R_p 1.00000 | Artmann s  1504.28 p  3365.74; IF sigma+ -148.78
+    42.0: s   807.33  p  1698.06  IF sigma+ -142.49  R_s 1.00000 R_p 1.00000 | Artmann s   808.72 p  1700.74; IF sigma+ -142.89
+    45.0: s   369.52  p   570.48  IF sigma+ -117.45  R_s 1.00000 R_p 1.00000 | Artmann s   370.55 p   572.05; IF sigma+ -117.78
+    50.0: s   261.19  p   279.68  IF sigma+  -94.16  R_s 1.00000 R_p 1.00000 | Artmann s   261.92 p   280.47; IF sigma+  -94.43
+    60.0: s   204.77  p   139.15  IF sigma+  -67.16  R_s 1.00000 R_p 1.00000 | Artmann s   205.35 p   139.54; IF sigma+  -67.35
