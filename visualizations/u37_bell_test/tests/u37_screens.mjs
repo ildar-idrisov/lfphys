@@ -11,6 +11,8 @@
 //  - Explore and Lab work on a phone: the statistics start under the readouts laid over the view (no text of the
 //    view under that box), the spacetime diagram folded under its toggle and drawn when opened;
 //  - Lab work on a phone: for each part the view, the part's first control and «Measure» on the screen together;
+//  - Lab work part 5 (EX2b): the pulsed trials' table, the two bars of J's terms and the plot of log₁₀ p against N_χ
+//    drawn, the plot's labels clear of each other, the readouts written as powers of ten («10^−…»);
 //  - screenshots of every screen and lab part per language and size (taken after the checks: a full-page screenshot
 //    leaves Chromium's document a few pixels wider, whatever the view).
 // Run against a PRIVATE server with u37's recordings and atlases built by the code under test (site/fixtures.py --world
@@ -34,7 +36,7 @@ const settle = (page, ms = 300) => page.evaluate((m) => new Promise((r) => reque
 
 const viz = await (await fetch(`${base}/api/viz/${WORLD}`)).json();
 const lab = viz.screens.find((s) => s.kind === "lab");
-check("u37 has Watch, Explore and Lab work with four parts", viz.screens.map((s) => s.kind).join() === "watch,explore,lab" && lab.steps.length === 4);
+check("u37 has Watch, Explore and Lab work with five parts", viz.screens.map((s) => s.kind).join() === "watch,explore,lab" && lab.steps.length === 5);
 
 const br = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 
@@ -176,6 +178,23 @@ for (const [W, H] of SIZES) {
         check(`${tag0} lab ${st.id} (phone): no text of the view under the readouts laid over it`, u.none || u.bad.length === 0, u);
         await page.evaluate(() => window.scrollTo(0, 0));
         await settle(page);
+      }
+      if (st.id === "loophole_free") {
+        const p5 = await page.evaluate(() => {
+          const c = document.querySelector(".dm-screen:not([hidden]) .u37-stat canvas");
+          const L = c && c.__layout;
+          if (!L) return { none: true };
+          const plot = L.texts.filter((b) => b.y0 >= (L.parts.pplot ? L.parts.pplot.y0 - 20 : 0) && b.x0 >= (L.parts.pplot ? L.parts.pplot.x0 - 40 : 0));
+          const bad = [];
+          for (let i = 0; i < plot.length; i++) for (let j = i + 1; j < plot.length; j++) {
+            const a = plot[i], b = plot[j];
+            if (Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 1 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 1) bad.push([a.s.slice(0, 24), b.s.slice(0, 24)]);
+          }
+          const ro = [...document.querySelectorAll(".dm-screen:not([hidden]) .dm-readouts *")].map((e) => e.textContent).join(" ");
+          return { bars: !!L.parts.bars, pplot: !!L.parts.pplot, J: L.texts.some((b) => b.part === "J"), bad, pow: /10\^/.test(ro), ro: ro.slice(0, 160) };
+        });
+        check(`${tag0} lab loophole_free: the table, the bars and the p plot drawn, its labels clear, p as a power of ten`,
+          !p5.none && p5.bars && p5.pplot && p5.J && p5.bad.length === 0 && p5.pow, p5);
       }
       const out = await textsOut(page);
       check(`${tag0} lab ${st.id}: no text of the view outside its canvas`, out.length === 0, { out: out.slice(0, 4) });

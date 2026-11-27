@@ -19,10 +19,11 @@ PKG = Path(__file__).resolve().parents[1] / "lfphys"
 
 FROZEN = {
     "airy.grazing", "airy.lossy_index", "airy.total_reflection", "angular_spectrum.backward",
-    "angular_spectrum.plane_extent", "beams.memory", "beams.mode_index", "beams.z", "cornell.box",
+    "angular_spectrum.plane_extent", "beam.not_tir", "beam.waist_small", "beams.memory", "beams.mode_index", "beams.z",
+    "bell_stats.bad_modes", "cornell.box", "detector.bad_window", "detector.blind_exceeds_run",
     "fdtd.incident_memory", "fdtd.monitor_region", "fdtd.non_finite", "fdtd.outside_grid", "fdtd.unstable_interface",
     "fdtd.unstable_medium", "film.below_critical", "film.too_many_nodes", "fit.no_convergence", "fit.singular",
-    "geometry.zero_normal", "gr.inside_horizon",
+    "geometry.zero_normal", "gr.inside_horizon", "inspiral.q_range", "inspiral.separatrix",
     "gr.not_timelike", "hydrogen.level", "jp.irregular", "jp.no_bound_orbit", "jp.no_isco", "jp.no_photon_orbit",
     "jp.no_stable_orbit", "jp.outside_bounds", "jp.photon_sphere", "kerr.axis_view", "kerr.image", "kerr.spin",
     "kinematics.superluminal", "kn.inside_capture", "kn.no_horizon", "kn.no_isco", "kn.no_photon_orbit", "kn.observer",
@@ -223,3 +224,24 @@ def test_fit_codes(monkeypatch):
     wx = [1000, 1000, 500, 800, 200, 80, 60, 20, 1.8, 1]
     wy = [1, 1.8, 4, 8, 20, 20, 70, 70, 100, 500]
     _raises("fit.no_convergence", S.linear_fit, x, y, [v ** -0.5 for v in wx], [v ** -0.5 for v in wy], "line")
+
+
+def test_beam_and_detector_codes():
+    from lfphys.core.optics import beam_reflection as BR
+    from lfphys.theories.models import photodetector as PD
+    from lfphys.tools import bell_stats as BS
+    e = _raises("beam.not_tir", BR.artmann_shift, 1.5, 1.0, 0.5, "s")  # 0.5 rad is below θc = 0.7297 rad
+    assert e.data["theta"] == 0.5
+    e = _raises("beam.waist_small", BR.reflect, [1.5, 1.0], [], 633e-9, 0.8, 1e-6, (1.0, 0.0))
+    assert e.data["kw0"] < e.data["lim"] == BR.MIN_KW0
+    _raises("detector.bad_window", PD.pulse_trial_background, 100.0, 0.0)
+    _raises("detector.bad_window", PD.background_rate, 1e-6, -1e-9)
+    _raises("detector.bad_window", PD.arrival_window_share, float("inf"), 1e-10)
+    _raises("detector.bad_window", PD.blind_trials, 2176e-9, 0.0)
+    e = _raises("detector.blind_exceeds_run", PD.invalid_trials, 1e-3, 1e-3, 1e-6)  # 1 ms blind in 1 µs trials
+    assert e.data["n"] > e.data["lim"] == PD.MAX_BLIND_TRIALS
+    assert PD.invalid_trials(1e-3, 2176e-9, 1e-6) > 0  # Giustina's digitizers: 2 or 3 trials, well inside
+    _raises("bell_stats.bad_modes", BS.pair_pgf, 0.5, 1e-3, "thermal", 0.0)
+    _raises("bell_stats.bad_modes", BS.pair_pgf, 0.5, 1e-3, "poisson", 2.0)
+    import numpy as np
+    _raises("bell_stats.bad_modes", PD.thermal_numbers, 1e-3, -1.0, 4, np.random.default_rng(1))

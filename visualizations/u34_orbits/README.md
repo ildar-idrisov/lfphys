@@ -9,18 +9,22 @@ inside the ISCO), the fall through the horizon, and the body's clock against the
 The visualization is a wrapper over the engine `lfphys` (`lfphys/LAYERS.md`): its own code is the time line,
 the segments, the measurements and the drawing.
 
-## The screens: "Watch", "Explore" and "Lab work"
+## The screens: "Watch", "Explore", "Spinning hole", "Inspiral" and "Lab work"
 
-The demonstration opens as one page with three tabs (`run.html?demo=u34_orbits&screen=…`; EX2 design
-`../../lfphys/sources/explore_EX2_2026-11-18_design.md` §2). All three show the world's own view, cleaned: the orbit
+The demonstration opens as one page with five tabs (`run.html?demo=u34_orbits&screen=…`; EX2 design
+`../../lfphys/sources/explore_EX2_2026-11-18_design.md` §2, EX2b design
+`../../lfphys/sources/explore_EX2b_2026-11-27_design.md` §4, §5; below 1000 px the three Explore screens fold into one
+select of the top bar). All of them show the world's own view, cleaned: the orbit
 plane and, beside it, the plots r(t) and 1 − dτ/dt, each with its explanation in a band of its own above it, never over
 the picture. The quick bar, the toolbar and the actions are left out; what they switched is "Show": "Newton's orbit",
-"GR radii", "periapses and their rays", "plots r(t) and 1 − dτ/dt", "follow the body"; "⌖ orbit" stays as a button.
+"GR radii", "periapses and their rays", "plots r(t) and 1 − dτ/dt", "follow the body" (on EX2b's screens also "the
+twin, launched the other way round" and "plots p(t), e(t) and the separatrix"); "⌖ orbit" stays as a button.
 The checks, "Physics of this world", the panels "Orbit" and "Clocks", the events and where the data come from fold into
 "How we know this is right", in Lab work the same as in Explore. Below 1000 px the orbit plane is the picture at the
 top; in Explore and Lab work the plots and the explanations fold under it ("▸ Plots r(t) and 1 − dτ/dt, and what the
 lines are"), in Watch, which has no controls, the plots stay open right under the plane, both above the time bar, and
-the caption and the explanations follow (review R2-P F17). On a server, "▶ Compute live" opens the full
+the caption and the explanations follow (review R2-P F17); Explore's readouts are set in a row under the plane, two to a
+row, not over its corner (STATUS V53 (p)). On a server, "▶ Compute live" opens the full
 player (every parameter, the quick bar, "push ±5 %", "↻ launch") with the screen's set-up. Times on the screens are in
 GM/c³ ("Time on the panels": "units of GM/c³"), so the numbers do not depend on the mass; Watch's story is in seconds.
 
@@ -59,6 +63,38 @@ reference. What changes visibly: the advance per radial period from 33.0° (30 M
 Newton's ghost stays on an ellipse; at 10 M and 0.95 the body dips to 6.13 M and whirls 438.5° per radial period
 (zoom-whirl); at speed 1 a circle.
 
+**Explore: "Spinning hole"** (EX2b, design `../../lfphys/sources/explore_EX2b_2026-11-27_design.md` §4.5; 70 points).
+A select "Spin and direction" (a = 0; 0.5, 0.9 and 0.99, each prograde and retrograde) and the sliders "Start radius r₀"
+(3, 5, 7, 10, 15 M) and "Speed" (1, 1.1 × circular), with the twin on: the same launch the other way round, dashed teal.
+The speed is measured in the ring frame (the zero-angular-momentum frame of *Exploring Black Holes*, ch. 19, the only
+local frame that exists down to the horizon; at a = 0 the static observer's), as a fraction of the circular speed of the
+chosen direction, of c inside that direction's photon orbit. A point stops after two radial periods (three periapses), two
+turns of a circle, at the horizon, or once an unbound orbit is beyond 10 r₀ (the event "far"; the escape itself, at
+1 000 r₀, can be 10⁴ M later). Readouts: "Advance per orbit" (KerrOrbit's closed form 2π(|Υ_φ|/Υ_r − 1)), "Radial
+period" (2πΓ/Υ_r), "ISCO of this direction", "Launch speed in the ring frame". The plane shows the outer horizon r₊, the
+ergosphere shaded from r₊ to 2M, this direction's photon orbit and ISCO solid and the other direction's dashed. What
+changes visibly: the advance per radial period with the spin is smaller and against it larger (at 10 M and 1.1: 79.2°
+at a = 0.9 prograde, 120.4° at a = 0, 159.0° retrograde); with a = 0.9 or 0.99 a prograde orbit lives at 3 M (323.7° and
+292.8° per radial period), where a retrograde start has no circular orbit (refused: 1.0 c and 1.1 c are not below c,
+8 points); against the spin the circle at 7 M is unstable and 1.1 escapes. The unstable circles (a = 0 at 5 M; 0.5
+prograde at 3 M; 0.5 retrograde at 5 and 7 M; 0.9 and 0.99 retrograde at 5 and 7 M, those at 5 M with E > 1) stay on
+their radius for the two turns shown (rounding grows from 10⁻¹⁶), with the notice that they are unstable.
+
+**Explore: "Inspiral"** (EX2b §5.5; 18 points). "Mass ratio q" (10⁻³, 10⁻², 3·10⁻²) and "Start" (a circle at 10, 15,
+20 M, or 1.1 × circular there, which starts at (p, e) = (13.75, 0.375), (19.42, 0.295), (25.33, 0.267)). The body
+radiates gravitational waves and spirals in: the adiabatic inspiral on the osculating geodesic (the leading-order fluxes
+of Peters and Mathews averaged over an orbit), the transition near the separatrix p = 6 + 2e, the plunge on the last
+geodesic, to the horizon. The whole inspiral plays in 25 seconds ("Playback pace": "a radiating body's whole inspiral in
+25 played seconds", 6 frames per second): the plane draws the body's last two turns, the plots (behind the fold on a
+phone) the osculating p(t) with the separatrix 6 + 2e(t), e(t), and the orbit's (e, p) beside the separatrix line.
+Readouts: "Osculating semi-latus rectum p", "Osculating eccentricity e", "3.5PN flux ÷ leading-order flux at this p"
+(how much the leading order overestimates the flux there), "Distant observer's clock at the separatrix". From 10 M,
+q = 10⁻³ takes 564 turns, q = 10⁻² 58, q = 3·10⁻² 20 (there ε_sep = 0.044 at the start: the orbit average holds only
+to p = 8.78, then the transition, E34R); the eccentric starts circularise to e = 0.04–0.20 where the adiabatic stage
+ends. The drawer states at every point the leading-order flux against the 3.5PN test-mass flux at the start (0.958 at
+p = 10, 0.936 at 20), the separatrix parameter at the start, and the transition's energy balance (2 % for a circle, up
+to 12 % for an eccentric start: the least certain part).
+
 **Lab work: the bench "Orbits and clocks"** (two parts; a bench, not a test: nothing is hidden and the app judges
 nothing, EX2 §1.4). The task sheet quotes its basis verbatim: the CLEA laboratory "The Revolution of the Moons of
 Jupiter" (Kepler's third law) and *Exploring Black Holes*, ch. 10 (the advance of the perihelion, its eq. (23) and
@@ -94,10 +130,50 @@ on the built atlases (deterministic: every student gets these numbers):
 The teacher's variants (`&variant=`; nothing is locked): `kepler_circles`, `kepler_eccentric`, `advance_weak`,
 `advance_strong`.
 
-**Sizes and cost** (measured 2026-11-19, Docker `lfphys-viz`, CPU): Explore 2.74 MB gzip for 35 points (largest
-120 kB, the zoom-whirl at 10 M and 0.95), part 1 0.65 MB (largest 52 kB), part 2 1.67 MB (largest 131 kB); `story`
-0.31 MB, `rosette` 0.29 MB, `mercury` 0.18 MB, `plunge` 0.07 MB; the world 5.91 MB (target 12 MB); 25–35 s of CPU.
-Quantised for the screens, only the drawn trails (u16); the apsides, the measurables and the checks are full precision.
+**Lab work, parts 3 and 4** (EX2b §4.5, §5.5). The task sheet names their basis, *Exploring Black Holes*, ch. 19
+(the ring frame) and ch. 16 (the inspiral); to keep its first page on one A4 sheet its quotations are here, checked in the
+downloaded texts: "The ring frame is the local rest frame of a ring rider who circles the black hole with map angular
+speed" (ch. 19), "The spin of the black hole has a similar effect, a phenomenon sometimes called dragging of inertial
+frames." (ch. 17), "As the two objects orbit, they emit gravitational waves, so the orbiting objects gradually spiral in
+toward one another." (ch. 16). The epicyclic frequencies of Stella, Vietri & Morsink 1999 (eqs. (1), (2)) are named in
+"Computed for this bench"; the procedures of parts 3 and 4 are their variants' (E–J).
+
+| part | grid | instruments | columns |
+|---|---|---|---|
+| 3 "Frame dragging" | r₀ 20, 50, 100, 200, 300, 500, 700, 1 000 M × spin 0, 0.9; at 1.1 of the circular speed, the twin launched against the spin; until both have made ten orbits (the event "ten orbits") | the console's r₀ and spin (exact), "Fine scale on the rays of the 1st and the 11th periapsis (with the spin)" and the twin's (0.01°, ± 0.005°, each latched at its body's eleventh periapsis), radius scales at both bodies' periapses and apoapses (1 M, ± 0.5 M) | s_pro, s_retro, r_p, r_a and the twin's, p_pro, p_retro, p̄, Δ = (s_retro − s_pro)·π/1800, Σ = (s_retro + s_pro)·π/3600, Δφ_pro, M/p̄, Δ·p̄^{3/2}, Σ·p̄, p̄^{−3/2}, M/p_pro |
+| 4 "The inspiral" | r₀ 20, 30, 50, 100, 200 M × q 0, 10⁻³, 10⁻² on a circle; until the eleventh turn | the console's r₀ and q (exact), the turn counter, "Turn clock": the first turn's period and the latest turn's (0.001 GM/c³, ± 0.0005), the distant observer's clock at the end of the first and of the latest turn (0.1 GM/c³), the coarse turn clock (0.1 GM/c³) | P₁, P_n, t₁, t_n, dP/dt = (P_n − P₁)/(t_n − t₁), r₀^(−5/2), dP/dt·r₀^(5/2), M/r₀, and the same from the coarse clock |
+
+"Computed for this bench": 16πa = 45.239 (a = 0.9) for the intercept of Δ·p̄^{3/2} against M/p̄ and the slope of Δ
+against p̄^{−3/2}; 6π for the intercept of Σ·p̄; −(192π/5)q = −1.2064 (q = 10⁻²) for the slope of dP/dt against r₀^(−5/2)
+and the intercept of dP/dt·r₀^(5/2) against M/r₀, 3/2 of it for that line's slope. The ways and what each gives on the
+built atlases (deterministic; `tests/test_u34_ex2b.py`):
+
+| way | outcome |
+|---|---|
+| K1: a = 0.9, r₀ ≥ 300 M, Δ·p̄^{3/2} against M/p̄, line | intercept 45.17 ± 0.34 (16πa = 45.24), slope 405 ± 138, χ²/ν 0.04 |
+| K2: Δ against p̄^{−3/2}, line through 0 | 46.13 ± 0.14, χ²/ν 2.9: the next order is visible (2 % at 300 M) |
+| K3: the mean, Σ·p̄ against M/p̄, line | intercept 18.854 ± 0.013 (6π = 18.850): the spin cancels |
+| K4: the prograde orbit alone, Δφ_pro against M/p_pro, line through 0, taken for 6π | 18.15 ± 0.07, χ²/ν 107: wrong, the spin's term is in it |
+| K5: K1 from r₀ = 20 M | intercept 45.12 ± 0.09, χ²/ν 0.50: with the 1 M radius scales the strong-field point lies on the line in M/p̄ within its errors; Δ against p̄^{−3/2} through 0 from 20 M fails (χ²/ν 98) |
+| K6: a = 0 | Δ = 0 at every r₀: no spin, no dragging (the twin is the mirror image) |
+| I1: q = 10⁻², r₀ ≥ 50 M, dP/dt against r₀^(−5/2), line through 0 | −1.2439 ± 0.0077 (Birge-scaled; ratio 1.031 to −(192π/5)q), χ²/ν 244: the GR energy's 1 + 3/(2p) is visible |
+| I2: the same, dP/dt·r₀^(5/2) against M/r₀, line | intercept −1.2045 ± 0.0019 (0.9985 of −(192π/5)q), slope 1.88 ± 0.09 times it (3/2 and the next term 12.4(M/p)²) |
+| I3: from r₀ = 20 M | ratio 1.100, χ²/ν 1.6·10⁴: the strong field |
+| I4: q = 10⁻³ from 50 M | ratio 1.030, χ²/ν 2.96: the same law ten times smaller |
+| I5: q = 0 | dP/dt = 0 at every r₀: a test body does not radiate |
+| I6: the coarse clock, q = 10⁻³, r₀ = 100 M | P₁ 6283.2, P₁₁ 6283.1: the change over ten turns, 0.077 M, is under a division |
+
+The teacher's variants add `dragging_difference`, `dragging_single`, `dragging_strong`, `inspiral_peters`,
+`inspiral_strong`, `inspiral_small_q`.
+
+**Sizes and cost** (measured 2026-11-27 with EX2b, Docker `lfphys-viz`, CPU): Explore 2.79 MB gzip for 35 points
+(largest 122 kB, the zoom-whirl at 10 M and 0.95), "Spinning hole" 1.96 MB for 62 points (8 refused; largest 72 kB; 4
+frames per played second), "Inspiral" 1.87 MB for 18 points (largest 138 kB; 6 frames per played second, the last two
+turns of 32 samples each; 301 s of CPU, q = 10⁻³ from 20 M at 1.1 alone 73 s for its 12 989 turns), part 1 0.69 MB,
+part 2 1.70 MB (largest 134 kB), part 3 1.46 MB (largest 118 kB; 1.2 frames per played second), part 4 0.57 MB (2 frames
+per played second); `story` 0.32 MB, `rosette` 0.30 MB, `mercury` 0.19 MB, `plunge` 0.07 MB; the world 11.92 MB (target
+12 MB); about 6 minutes of CPU. Quantised for the screens, only the drawn trails (u16); the apsides, the measurables and
+the checks are full precision.
 
 ## 1. World, live parameters, actions
 
@@ -111,6 +187,11 @@ Quantised for the screens, only the drawn trails (u16); the apsides, the measura
 | live | `angle` | direction of the launch velocity from the tangential direction, −90 … 90° (+ outward) |
 | live | `ghost` | show the other theory's orbit from the same initial data (display; does not change the world) |
 | live | `time_units` | times on the panels in seconds or in GM/c³ (display) |
+| world | `spin` | the hole's spin a/M, 0 … 0.999 (0: Schwarzschild; EX2b §4). Only a black hole in GR spins: a spin with Newton's gravity or a star of finite radius is refused with its reason |
+| world | `q` | the body's mass ratio m/M, 0 … 0.1 (0: a test body; EX2b §5): the body radiates and spirals in. Refused with Newton's gravity, a star, or a spinning hole (an inspiral around a spinning hole is not modelled, design §12 item 2) |
+| live | `direction` | prograde (with the spin; anticlockwise on the picture) or retrograde |
+| live | `ghost_kind` | what the ghost is: the other theory's orbit, or the twin (the same launch the other way round) |
+| display | `pace` | the default playback: one radial period (a circle's turn) in 8 played seconds, or a radiating body's whole inspiral in 25 (a display scale from the averaged rates integrated to the separatrix, not a measurement) |
 | action | "Push" (`boost`, `dv`) | at the current moment, the speed measured by the static observer is multiplied by 1 + dv along the motion (−1 ≤ dv ≤ 1); the body's clock runs on |
 | action | "New launch of the body" (`relaunch`) | the body is launched again from the live initial data at the current moment; its clock starts from zero |
 
@@ -195,7 +276,25 @@ their ratio since the launch, and dτ/dt = (1 − 2M/r)/e = √(1 − 2M/r) · �
 clock at r times the factor of the speed relative to it). The plot shows 1 − dτ/dt along the revealed orbit.
 
 **Special radii** drawn in the plane (GR): horizon 2M, photon sphere 3M, marginally bound orbit 4M, ISCO 6M, from
-`lfphys.core.gravity.kerr` at zero spin.
+`lfphys.core.gravity.kerr` at zero spin; around a spinning hole the outer horizon r₊, the equatorial ergosphere (shaded
+from r₊ to 2M), both directions' circular photon orbits and ISCOs (this direction's solid, the other's dashed).
+
+**A spinning hole (core): `lfphys.core.gravity.kerr_orbit_stream`** (EX2b E34K). The equatorial Kerr geodesic in Mino
+time λ, Binet's form for y = r₀/r (d²y/ds² = G′(y)/2), with t, φ and τ; the launch in the ring frame
+(`kerr_orbits.equatorial_launch`: E = γ(α + ωϖv_φ), L = γϖv_φ, the kind of orbit and the turning points from the real
+roots of R(r) at 30 digits, KerrOrbit's frequencies for a bound orbit). Events: periapsis, apoapsis, turn, "reverse" (a
+retrograde body inside r = 2M + 2aE/|L| is dragged round: its angle φ turns with the spin), the stop at r₊(1 + 10⁻⁶),
+escape. The stream stops above the outer horizon in both clocks: the inner (Cauchy) horizon beyond is not modelled, and
+the body's clock is not continued past the stop (unlike Schwarzschild's). The frame's clock row is the ring frame's:
+dτ/dt = α·√(1 − v²) (α the ring frame's lapse, v the body's speed in it).
+
+**A radiating body (theories, approximation): `lfphys.theories.approx.inspiral`** (EX2b E34R). The adiabatic inspiral:
+the osculating geodesic's (p, e) drained by Peters and Mathews' orbit-averaged fluxes through the exact Jacobian of the
+geodesic's constants, integrated in the relativistic anomaly χ together with the motion; where ε_sep = T_r|dΔ/dt|/Δ
+reaches 0.1 (Δ = p − 6 − 2e) the transition (Ori and Thorne's leading structure: the averaged angular-momentum flux in
+the radial equation); then the plunge on the last geodesic (`orbit_stream`), with the body's clock to r = 0. A circle
+stays a circle. The trail is windowed: the world sends the newest two turns with each frame (32 samples per turn) and the
+osculating p, e with them, for the plots of the whole inspiral. A "push" is refused to a radiating body.
 
 ## 3. Checks (panel "Checks: computed ↔ reference")
 
@@ -225,6 +324,18 @@ Each row: the value computed in this run from its own events, the reference, the
 Rows with no closed form show the reference "—" (the advance per century outside the Mercury preset, the fall time
 from an unstable circle).
 
+**A spinning hole**: the advance per orbit against KerrOrbit's closed form 2π(|Υ_φ|/Υ_r − 1) and the radial period
+against 2πΓ/Υ_r (both from the launch's E and L, no integration); the leading terms 6πM/p ∓ 8πa√M/p^{3/2} as an
+information row; each turning point against the root of R(r) at 30 digits; the first integral (dr/dλ)² = R(r) along the
+orbit (≤ 10⁻¹⁰ of its terms); a circle's dτ/dt against Bardeen, Press & Teukolsky's r^{3/4}√(r^{3/2} − 3r^{1/2} ± 2a)/
+(r^{3/2} ± a) and its period against 2π(r^{3/2} ± a); the proper time to the stop above r₊, or to 10 r₀ on an escape,
+against the quadrature ∫r²dr/√R(r) along the launch's orbit (no differential equation); the outcome predicted from the
+turning points. **A radiating body**: at turns 1, 2, 3, 5, 11, 21, … of the adiabatic stage the osculating p (a circle:
+the time against the quadrature t(p) = ∫dp/|dp/dt|; an ellipse: p and e against the averaged rates integrated in t by
+a second scheme), 10⁻⁹; the separatrix parameter where the adiabatic stage ends against κ = 0.1; the body's clock at
+r = 0 against the quadrature of the whole fall from where the plunge began; information rows: the leading-order flux
+against the 3.5PN test-mass flux at the start, the separatrix parameter at the start, the transition's energy balance.
+
 Typical values in the presets (2026-10-24): advance vs exact 10⁻¹³ (strong field), 1.5·10⁻⁶ (Mercury, absolute
 ~10⁻¹² rad); Mercury 42.9805″/century; turning points vs reference ≤ 10⁻¹² (Mercury 7·10⁻¹⁶); radial period vs
 quadrature ~4·10⁻¹³; circular dτ/dt 5·10⁻¹⁵; cycloid 6·10⁻¹⁴ (also from 10⁸ M); plunge vs quadrature 4·10⁻¹¹;
@@ -238,7 +349,8 @@ Newton advance ≤ 10⁻¹¹ rad (also at −89.9° launch angles), period 2·10
   theorem). No rotation (no Lense–Thirring, no quadrupole J2: the Sun's J2 = 2.2·10⁻⁷ adds ≈0.03″/century to
   Mercury by Will's Eq. (65), not modelled), no tidal forces, no other bodies (the planetary perturbations of
   Mercury's orbit are not modelled; only the general-relativistic part of its perihelion advance is).
-* **No radiation reaction** (no gravitational waves): orbits do not decay.
+* **No radiation reaction** for a test body (q = 0): its orbit does not decay. A body of mass ratio q > 0 radiates (EX2b
+  §5), with the limits below.
 * **Interior of the body is not modelled:** the orbit ends on the surface (r = R). In GR a radius R ≤ 2M is a black
   hole and 2M < R ≤ 9M/4 is refused with its reason: no static spherical star (a perfect fluid whose density does not
   grow outward) is that compact, Buchdahl's bound (EX2 §11 item 13).
@@ -250,13 +362,22 @@ Newton advance ≤ 10⁻¹¹ rad (also at −89.9° launch angles), period 2·10
   keeps E only to ~10⁻¹² of them, i.e. 10⁻⁶ of |E| for a fall from r₀ — hence the energy tolerance relative to the
   largest term (§3). The same limits the period of extremely eccentric orbits (a launch at −89.9°, r_peri = 1.5·10⁻⁶ r₀:
   period error 3·10⁻⁶ at a measured energy drift of 1.2·10⁻⁵, which the period tolerance includes).
-* **Escape:** the run follows an unbound body to 1000 r₀; an orbit with an apoapsis to 1.5 r_apo.
+* **Escape:** the run follows an unbound body to 1000 r₀; an orbit with an apoapsis to 1.5 r_apo. The screens stop an
+  unbound orbit at 10 r₀ (the event "far").
+* **A spinning hole** (EX2b §4.7): equatorial orbits only (KerrOrbit has inclined ones, u34 draws a plane); nothing
+  past the outer horizon (the stream stops at r₊(1 + 10⁻⁶)); the body's own spin and a change of the hole's spin are not
+  modelled (a test body).
+* **A radiating body** (EX2b §5.6, E34R): the leading-order (quadrupole) fluxes — the 3.5PN test-mass flux of a circular
+  orbit is 4.2 % lower at p = 10, 6.4 % at 20, 2.5 % at 100, so the inspiral is that much too fast (stated at every
+  point); no exact (Teukolsky) fluxes and no flux into the horizon; no conservative self-force (the frequencies and the
+  advance are the geodesic's); the transition with its leading structure only (its energy balance 2 % for a circle, up
+  to 12 % for an eccentric start); first order in q (q ≤ 0.1); a hole without spin; the hole's growth not modelled.
 
 ## 5. Files
 
 * `viz.py` — schema, presets, the `Simulation` (segments, live changes, actions, the time line, checks).
-* `engine/body.py` — the tracks: chunking of the engine's integrators, the reveal in time, the Newtonian apsides
-  and conservation measurements, states at a given time.
+* `engine/body.py` — the tracks: chunking of the engine's integrators (Schwarzschild's, Kerr's, the inspiral's, Newton's),
+  the reveal in time, the Newtonian apsides and conservation measurements, states at a given time.
 * `web/view.js` — the drawing: orbit plane (pan, zoom), plots r(t) and 1 − dτ/dt, panels "Orbit" and "Clocks".
 * `tests/test_u34_orbits.py` — the run as a whole: all presets with all checks passing, measured advance vs exact,
   Mercury 42.98″/century, causality (nothing revealed ahead of the world time), live change restarts the body and
@@ -267,10 +388,18 @@ Newton advance ≤ 10⁻¹¹ rad (also at −89.9° launch angles), period 2·10
   exact advance at small M/p, Newton's ghost); every way of the bench on the built points (readings rounded by the
   instruments, `lfviz.expr` columns, `linear_fit`); every caption's numbers against its recording and no later than its
   event; the body's clock to r = 0; Buchdahl's refusal; Newton's ghost on the regularised integrator.
+* `tests/test_u34_ex2b.py` — EX2b's screens: «Spinning hole» against the design's table and its readouts against the
+  closed forms, frame dragging on Explore's points, the twin, the reversal of a retrograde body; Lab parts 3 and 4: the
+  ten-orbit turns, every way (K1–K6, I1–I6) on the built points, the laws against the epicyclic frequencies and the
+  exact circular rate; «Inspiral» against the engine step's grid, the drawer's statements, the windowed trail; the
+  refusals of a spin or a mass ratio where they do not apply.
 * `tests/u34_screens.mjs` — in a browser (EN, RU; 1280 × 800, 390 × 844, 390 × 700): every caption clear of the
-  pictures and one scale per recording, every label inside its canvas and apart, the readouts clear of the orbit on a
-  phone, the traces' labels, the fold of the plots, the view, a control, «Measure» and the time bar together at 390 px.
-* Engine: `lfphys/lfphys/core/gravity/orbit_stream.py` and `lfphys/tests/test_orbit_stream.py` (added for u34).
+  pictures and one scale per recording, every label inside its canvas and apart on all three Explore screens and every
+  Lab part, the readouts in a row under the plane on a phone, the traces' labels, the fold of the plots (the inspiral's
+  p(t), e(t), (e, p)), the view, a control, «Measure» and the time bar together at 390 px.
+* Engine: `lfphys/lfphys/core/gravity/orbit_stream.py` and `lfphys/tests/test_orbit_stream.py` (added for u34);
+  `kerr_orbits.py`, `kerr_orbit_stream.py` (EX2b E34K) and `lfphys/lfphys/theories/approx/inspiral.py`,
+  `peters_mathews.pn_flux_ratio` (EX2b E34R).
 
 ## 6. Sources
 
@@ -280,5 +409,12 @@ Newton advance ≤ 10⁻¹¹ rad (also at −89.9° launch angles), period 2·10
 * Orbits, special radii, PPN: the ABOUT entries of `lfphys.core.gravity.orbits`, `kerr`, `theories.approx.ppn`.
 * The next-order term (18 + ε²)/4 · M/p of the advance: verified numerically against the exact elliptic integral
   (`test_ppn_next_order_term`); used only as the tolerance of the leading-order reference.
+* The spinning hole: E. F. Taylor, J. A. Wheeler, E. Bertschinger, *Exploring Black Holes*, 2nd ed., ch. 17 and 19
+  (drafts of 2020-02-24 and 2018-01-12: the ring frame, its Table 19.1 reproduced by E34K); L. Stella, M. Vietri,
+  S. M. Morsink, ApJ 524, L63 (1999), eqs. (1), (2); J. M. Bardeen, W. H. Press, S. A. Teukolsky, ApJ 178, 347 (1972)
+  (the circular orbits). The inspiral: *Exploring Black Holes*, ch. 16 (draft of 2017-10-18); P. C. Peters, J. Mathews,
+  Phys. Rev. 131, 435 (1963); L. Blanchet, Living Rev. Relativ. (arXiv:1310.1528v5, 2024), eqs. (9)–(11), (480);
+  K. Glampedakis, D. Kennefick, Phys. Rev. D 66, 044002 (2002); A. Ori, K. S. Thorne, Phys. Rev. D 62, 124022 (2000).
+  The quotations of the task sheet were checked in the downloaded texts (EX2b design, Appendix B; again by W34b).
 
 Open items of this visualization go to `../../STATUS.md`, section "V. Visualizations — open items".

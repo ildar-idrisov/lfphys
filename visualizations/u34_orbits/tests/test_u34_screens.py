@@ -60,7 +60,13 @@ def test_every_point_of_every_atlas_builds_with_every_check_ok_and_stops_by_its_
     spec = ATLASES[aid]
     want = registry.stop_events(spec["stop"])
     for values in _grid(aid):
-        msgs, oc = _point(aid, tuple(sorted(values.items())))
+        try:
+            msgs, oc = _point(aid, tuple(sorted(values.items())))
+        except headless.PointRefused:
+            # Explore «Spinning hole»: r₀ = 3 M lies inside the photon orbit of a = 0 and of every retrograde spin, where
+            # «speed» is a fraction of c (EX2b §4.5: «no circular orbit»): 1.0 c and 1.1 c are refused
+            assert aid == "kerr" and values["r0"] == 3.0 and values["spin_dir"] in ("a0", "a05r", "a09r", "a099r")
+            continue
         counts = oc.check_counts()
         assert counts["failed"] == 0 and counts["ok"] >= 3, (values, counts)
         assert oc.stop_event in want, (values, oc.stop_event)
@@ -68,8 +74,10 @@ def test_every_point_of_every_atlas_builds_with_every_check_ok_and_stops_by_its_
         assert oc.t_end < spec["stop"]["max_world_s"]
         seg = next(m for m, _b in msgs if m["type"] == "segment")
         # the kind of orbit decides the rule that stopped it: a circle by its turns, an ellipse by its periapses (the
-        # launch's included), a plunge by the horizon
-        expect = {"circular": "turn", "bound": "periapsis", "plunge": "horizon"}[seg["kind"]]
+        # launch's included; Lab «Frame dragging»: both bodies' ten orbits), a plunge by the horizon, an escape by
+        # passing 10 r₀ (EX2b), an inspiral by the horizon (Explore) or its eleventh turn (Lab part 4)
+        expect = {"circular": "turn", "bound": "ten_orbits" if "ten_orbits" in want else "periapsis",
+                  "plunge": "horizon", "escape": "far", "inspiral": "turn" if "turn" in want else "horizon"}[seg["kind"]]
         assert oc.stop_event == expect, (values, seg["kind"], oc.stop_event)
 
 
@@ -475,12 +483,13 @@ def test_newton_s_ghost_on_the_regularised_integrator_keeps_its_energy_at_a_deep
 def test_the_screens_are_the_registry_s_and_the_view_declares_what_they_use():
     assert registry.check(VIZ) == []
     decl = registry.view_declarations(VIZ)
-    for sc in [SCREENS["explore"], *LAB["steps"]]:
+    for sc in [SCREENS["explore"], SCREENS["kerr"], SCREENS["inspiral"], *LAB["steps"]]:
         assert set(sc.get("overlays") or []) <= set(decl["overlays"])
         assert all(decl["quantSafe"].get(f"{t}.{b}") for t, b, _e in registry.quantize_items(sc.get("quantize") or {}))
-    assert {a: len(AT.grid(s["controls"])) for a, s in ATLASES.items()} == {"explore": 35, "lab.periods": 18,
-                                                                           "lab.advance": 13}
-    assert VIZ["version"] == "1.1"
+    assert {a: len(AT.grid(s["controls"])) for a, s in ATLASES.items()} == {
+        "explore": 35, "kerr": 70, "inspiral": 18, "lab.periods": 18, "lab.advance": 13, "lab.dragging": 16,
+        "lab.inspiral": 15}
+    assert VIZ["version"] == "1.2"
 
 
 # --- CI 2026-11-19 (run 44536842139): results that hung on the last bits of a CPU ------------------------------------

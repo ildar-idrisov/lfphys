@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Ildar Idrisov <idrisov.sci@gmail.com>
 # SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 """u35's screens (design ``lfphys/sources/explore_EX2_2026-11-18_design.md`` §3): Watch («One photon at a time at a
-surface», recording ``story``, and the recordings ``tir``, ``brewster``, ``spr``), three Explore screens («Boundary»,
-«Coatings», «Polarisation») and Lab work, the bench «Reflection and polarisation» in four parts (dark counts, Fresnel's
+surface», recording ``story``, and the recordings ``tir``, ``brewster``, ``spr``), four Explore screens («Boundary»,
+«Coatings», «Polarisation» and EX2b's «Beam shifts», ``explore_EX2b_2026-11-27_design.md`` §6.5) and Lab work, the bench «Reflection and polarisation» in four parts (dark counts, Fresnel's
 reflection on the Boundary screen's atlas, Malus's law, polarisation by reflection), with its task sheet.
 
 The story's script is placed on the computed run (design §3.1, round 3): the source sends 2·10⁵ photons per second, so
@@ -181,6 +181,24 @@ SCREEN_POLARISATION = {
     **_EXPLORE_COMMON, "frame_dt": 0.02, "speed": 0.01, "stop": {"world_s": 0.1},
     "drop": {"blobs": _DROP_SPEC}, "quantize": {**_Q_ANGLE, **_Q_COMMON},
     "overlays": ["beams", "photons", "field", "curves", "ellipse"], "readouts": ["fR_pass", "n_R", "n_clicks"]}
+
+# --- Explore «Beam shifts» (EX2b design §6.5): a focused beam's reflection imaged onto a position-sensitive photon
+# counter. θ × polarisation × waist = 80 points, 10 s of world time each (2·10⁶ photons from the source)
+BEAM_TH = [41.0, 41.3, 41.5, 42.0, 43.0, 45.0, 50.0, 55.0, 60.0, 70.0]
+BEAM_LIGHTS = ["s", "p", "sigma_plus", "lin45"]
+BEAM_LIGHT_CONTROL = {"id": "beam_light", "label": T("Polarisation"), "values": BEAM_LIGHTS, "default": "s",
+                      "labels": [T("s (TE)"), T("p (TM)"), T("circular σ⁺"), T("linear 45°")],
+                      "sets": {"beam_pol": BEAM_LIGHTS}}
+SCREEN_BEAMS = {
+    "id": "beams", "kind": "explore", "label": T("Beam shifts"), "preset": "beam_shifts", "fixed": {},
+    "controls": [{"param": "theta_deg", "values": BEAM_TH, "default": 45.0, "label": T("Angle of incidence θ"),
+                  "unit": "°"},
+                 BEAM_LIGHT_CONTROL,
+                 {"param": "w0_um", "values": [20.0, 100.0], "default": 100.0, "label": T("Waist w₀"), "unit": "µm"}],
+    **_EXPLORE_COMMON, "frame_dt": 1.0, "speed": 1.0, "stop": {"world_s": 10.0},
+    "quantize": {"beam.spot": "u8", "frame.hist|hits": "u8"},
+    "overlays": ["beams", "spot", "hits", "closed", "shift_curves"],
+    "readouts": ["D_meas", "D_beam", "Y_meas", "Y_beam", "R_beam", "n_hits"]}
 
 # --- Lab work: the bench «Reflection and polarisation» (design §3.4) --------------------------------------------------
 # The texts of LAB (titles, goals, hints, the instruments' names, the task sheet's basis, goal, bench, procedure, record
@@ -421,5 +439,5 @@ LAB = {"id": "lab", "kind": "lab", "instruments": INSTRUMENTS, "steps": STEPS, "
 
 SCREENS = [
     {"id": "watch", "kind": "watch", "recording": "story", "more": ["tir", "brewster", "spr"]},
-    SCREEN_BOUNDARY, SCREEN_COATINGS, SCREEN_POLARISATION, LAB,
+    SCREEN_BOUNDARY, SCREEN_COATINGS, SCREEN_POLARISATION, SCREEN_BEAMS, LAB,
 ]

@@ -58,6 +58,8 @@ def atlas():
     """Every point of every atlas: {atlas id: {values tuple: (outcome, frames)}} (the messages are not kept)."""
     out = {}
     for aid, spec in ATL.items():
+        if aid == "lab.loophole_free":  # part 5: tests/test_u37_loophole_free.py (its refusals and its stop)
+            continue
         keys = [_key(c) for c in spec["controls"]]
         pts = {}
         for combo in itertools.product(*[c["values"] for c in spec["controls"]]):
@@ -81,9 +83,9 @@ def test_the_screens_are_the_registry_s_and_the_view_declares_what_they_use():
     assert set(ex["overlays"]) <= set(decl["overlays"])
     for st in LAB["steps"]:
         assert set(st.get("overlays") or []) <= set(decl["overlays"])
-    assert sorted(ATL) == ["explore", "lab.correlation", "lab.detectors"]
+    assert sorted(ATL) == ["explore", "lab.correlation", "lab.detectors", "lab.loophole_free"]
     sizes = {aid: math.prod(len(c["values"]) for c in a["controls"]) for aid, a in ATL.items()}
-    assert sizes == {"explore": 156, "lab.correlation": 150, "lab.detectors": 189}
+    assert sizes == {"explore": 156, "lab.correlation": 150, "lab.detectors": 189, "lab.loophole_free": 72}
     # the step on Explore's atlas carries its laws there (EX2 §5 F9)
     assert ATL["explore"]["laws"] == ["chsh/slope_quantum", "chsh/slope_visibility", "chsh/slope_spins",
                                       "local/slope_local"]

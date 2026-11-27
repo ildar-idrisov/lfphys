@@ -27,7 +27,8 @@ export const QUANT_SAFE = { "segment.th": "u16", "segment.Rs": "u16", "segment.T
   "segment.Rp": "u16", "segment.Tp": "u16", "segment.Ap": "u16", "segment.Rc": "u16", "segment.Tc": "u16", "segment.Ac": "u16",
   "segment.lam": "u16", "segment.lRs": "u16", "segment.lTs": "u16", "segment.lAs": "u16", "segment.lRp": "u16",
   "segment.lTp": "u16", "segment.lAp": "u16", "segment.lRc": "u16", "segment.lTc": "u16", "segment.lAc": "u16",
-  "segment.z": "u16", "segment.E2": "u16", "clicks.t": "u16", "frame.fl": "u16" };
+  "segment.z": "u16", "segment.E2": "u16", "clicks.t": "u16", "frame.fl": "u16",
+  "beam.spot": "u8", "frame.hist": "u8", "frame.hits": "u8" };
 // the overlays it can toggle on the screens (registry.view_declarations reads the ids); defaults of Explore
 export const OVERLAYS = [
   { id: "beams", label: "beams", default: true },
@@ -35,10 +36,15 @@ export const OVERLAYS = [
   { id: "field", label: "field |E|²", default: true },
   { id: "curves", label: "curves R(θ), T(θ), R(λ), T(λ)", default: true },
   { id: "ellipse", label: "polarisation ellipses", default: true },
+  { id: "spot", label: "reflected spot", default: true },
+  { id: "hits", label: "photon hits", default: true },
+  { id: "closed", label: "closed forms", default: true },
+  { id: "shift_curves", label: "shifts against θ", default: true },
 ];
 const SCREENS = new Set(["watch", "explore", "lab"]);
 const WATCH_BAND = 150;  // px under the pictures in Watch on a wide screen before the story's captions are measured (D8)
 const PHONE_BENCH = 280, PHONE_CURVES = 360;  // px below 1000 px: the bench on top, the curves folded under it
+const PHONE_SHIFTS = 470;  // px below 1000 px: the beam shifts' fold (two position axes and the shifts against θ)
 
 const S_COL = "#f76707", P_COL = "#1c7ed6", LIN_COL = "#9c36b5", UNP_COL = "#868e96", DARK_COL = "#495057", A_COL = "#c92a2a";
 const POL_COLS = [S_COL, P_COL, LIN_COL, UNP_COL];
@@ -69,6 +75,7 @@ function addStyle() {
   .u35-c.u35-on .u35-fold { display: block; }
   .u35-c.u35-on .u35-fold > .canvas-wrap { height: ${PHONE_CURVES}px; }
   .u35-c.u35-watch .u35-panes { margin-bottom: 0; }
+  .u35-c.u35-on.u35-beam .u35-fold > .canvas-wrap { height: ${PHONE_SHIFTS}px; }
   .dm-stage:has(> .u35-c) > .dm-readouts { position: static; border: 0; border-top: 1px solid var(--line); border-radius: 0;
     margin: 0; opacity: 1; font-size: 12.5px; line-height: 1.25; padding: 3px 10px; gap: 1px 8px; }
   .dm-stage:has(> .u35-c) > .dm-readouts .dm-ref { display: inline; margin-left: 6px; font-size: 11.5px; }
@@ -118,6 +125,7 @@ const medName = (id, n) => (id === "air" ? t("air") : id === "model" ? t("model 
 
 export function createView(ctx) {
   let H = null, segs = [], clk = null, flashes = [], lastT = null, inFlight = [0, 0];
+  let beams = [], beamMode = false;  // the beam shifts (header.experiment "beam_shifts"): the run's "beam" messages
   let story = null, band = 0;  // Watch: the recording's captions (setStory) and the band they need under the pictures
   const SCR = SCREENS.has(ctx.screen);
   const on = Object.fromEntries(OVERLAYS.map((o) => [o.id, o.default]));
@@ -133,8 +141,8 @@ export function createView(ctx) {
   // the curves: their own pane on a wide screen; on a phone's screens folded under the bench (design §3.7)
   const curvesWrap = el("div", { class: "canvas-wrap" }, cvCur);
   const curvesBox = el("div", { class: "u35-curves" }, curvesWrap);
-  const fold = el("details", { class: "u35-fold", "data-u35": "fold" },
-    el("summary", {}, t("Curves R(θ), T(θ), R(λ), T(λ) and the analyser")));
+  const foldSummary = el("summary", {}, t("Curves R(θ), T(θ), R(λ), T(λ) and the analyser"));
+  const fold = el("details", { class: "u35-fold", "data-u35": "fold" }, foldSummary);
   const narrowMQ = matchMedia("(max-width: 999px)");
   const placeCurves = () => {
     if (SCR && narrowMQ.matches) { if (curvesWrap.parentNode !== fold) fold.append(curvesWrap); } else if (curvesWrap.parentNode !== curvesBox) curvesBox.append(curvesWrap);
@@ -685,6 +693,280 @@ export function createView(ctx) {
     }
   }
 
+  // --- the beam shifts (EX2b design §6.5; header.experiment "beam_shifts"): the bench with the D-shaped block and the
+  // detector's image on the left, the centroid's positions and the shifts against θ on the right ----------------------
+  const D_COL = "#e8590c", Y_COL = "#0c8599", REF_COL = "#2b8a3e";
+  function beamAt(tw) { let s = beams[0]; for (const g of beams) if (g.t <= tw) s = g; return s; }
+  const nmText = (v, d = ".4g") => (v === null || v === undefined ? "—" : t("{v} nm", { v: fmt(v, d) }));
+  function drawBeamBench(frame, tw, blobs) {
+    const cv = cvGeo, g = setup(cv);
+    const W = cv.clientWidth, Hh = cv.clientHeight;
+    LAY = { w: W, h: Hh, labels: [], marks: [] };
+    g.fillStyle = css("--canvas"); g.fillRect(0, 0, W, Hh);
+    const bm = beamAt(tw);
+    if (!bm || !W || !Hh) { cv.__layout = LAY; LAY = null; return; }
+    const su = bm.setup, ink = css("--ink"), muted = css("--muted");
+    const narrow = W < 600, tall = Hh > 0.9 * W;
+    // the block above the detector's image on a tall canvas (a wide screen's), beside it on a short one (a phone's)
+    const blk = tall ? { x: 0, y: 0, w: W, h: Math.min(Hh * 0.4, W * 0.62) } : { x: 0, y: 0, w: W * 0.46, h: Hh };
+    const th = su.theta * Math.PI / 180;
+    // the D-shaped block: the flat face at the bottom, the glass above it (the light comes from inside it)
+    const Rb = Math.max(30, Math.min(blk.w * 0.36, (blk.h - 60) * 0.8));
+    const O = [blk.x + blk.w * 0.5, blk.y + Math.min(blk.h - 40, 30 + Rb * 1.12)];
+    g.fillStyle = medium(su.n_in); g.beginPath(); g.moveTo(O[0] - Rb, O[1]); g.arc(O[0], O[1], Rb, Math.PI, 2 * Math.PI); g.closePath(); g.fill();
+    g.strokeStyle = hexA(ink, 0.55); g.lineWidth = 1; g.stroke();
+    markBox("structure", O[0] - Rb, O[1] - Rb, 2 * Rb, Rb);
+    text(g, `${MAT_SHORT[su.med_in] || t(su.med_in_name)} n = ${num(su.n_in, 5)}`, O[0], O[1] - Rb - 5, { align: "center", color: muted, bg: false, font: "10.5px system-ui" });
+    text(g, t("air"), O[0] - Rb * 0.9, O[1] + 14, { color: muted, bg: false, font: "10.5px system-ui" });
+    if (on.beams) {
+      // the incident beam along a radius from the upper left, the reflected one to the upper right; the angle from the
+      // face's normal is the run's θ; below the critical angle the transmitted light (Snell's law), faint
+      const u = [-Math.sin(th), -Math.cos(th)], v = [Math.sin(th), -Math.cos(th)];
+      const far = Rb * 1.16;
+      g.save(); g.lineWidth = 2.5; g.strokeStyle = hexA("#d6336c", 0.85);
+      g.beginPath(); g.moveTo(O[0] + u[0] * far, O[1] + u[1] * far); g.lineTo(O[0], O[1]); g.stroke();
+      g.strokeStyle = hexA("#d6336c", 0.35 + 0.6 * Math.min(1, su.R));
+      g.beginPath(); g.moveTo(O[0], O[1]); g.lineTo(O[0] + v[0] * far, O[1] + v[1] * far); g.stroke();
+      if (su.R < 0.999) {
+        const s2 = su.n_in * Math.sin(th) / su.n_out;
+        if (s2 < 1) {
+          const a2 = Math.asin(s2);
+          g.strokeStyle = hexA("#d6336c", 0.35 * (1 - su.R) + 0.1); g.setLineDash([5, 4]);
+          g.beginPath(); g.moveTo(O[0], O[1]); g.lineTo(O[0] + Math.sin(a2) * 28, O[1] + Math.cos(a2) * 28); g.stroke(); g.setLineDash([]);
+        }
+      }
+      g.restore();
+      g.strokeStyle = hexA(ink, 0.3); g.setLineDash([3, 3]); g.beginPath(); g.moveTo(O[0], O[1]); g.lineTo(O[0], O[1] - Rb * 0.55); g.stroke(); g.setLineDash([]);
+      g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.arc(O[0], O[1], 22, -Math.PI / 2 - th, -Math.PI / 2); g.stroke();
+      text(g, `θ = ${fmt(su.theta, ".4g")}°`, O[0] - 4, O[1] - 27, { align: "right", font: "11px system-ui" });
+      // the source's lens on the way in and the imaging detector beyond the curved face, across the reflected beam
+      const P = [O[0] + v[0] * (far + 8), O[1] + v[1] * (far + 8)], nx = -v[1], ny = v[0];
+      g.save(); g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.moveTo(P[0] - 11 * nx, P[1] - 11 * ny); g.lineTo(P[0] + 11 * nx, P[1] + 11 * ny); g.stroke(); g.restore();
+      markBox("detector", P[0] - 12, P[1] - 12, 24, 24);
+      if (tall) text(g, t("detector"), P[0] + 12, Math.max(12, P[1] - 4), { align: P[0] > blk.x + blk.w * 0.75 ? "right" : "left", font: "10.5px system-ui", mark: "detector" });
+      dot(g, [O[0], O[1]], "#d6336c", 1);
+    }
+    const thc = su.theta_c;
+    const yInfo = blk.y + blk.h - (tall ? 8 : 22);
+    text(g, [t("w₀ = {w:.3g} µm, {pol}", { w: su.w0 / 1e3, pol: t(su.pol_label) }), t("w₀ = {w:.3g} µm", { w: su.w0 / 1e3 })],
+      blk.x + 6, tall ? yInfo - 14 : yInfo, { font: "11px system-ui", bg: false });
+    if (thc) text(g, su.theta > thc ? t("total reflection (θ_c = {c:.4f}°)", { c: thc }) : t("partial reflection (θ_c = {c:.4f}°)", { c: thc }),
+      blk.x + 6, tall ? yInfo : yInfo + 14, { color: muted, font: "10.5px system-ui", bg: false });
+    // the detector's image: the computed spot (±4 w₀), the latest clicks, the geometric point; the marginal histograms
+    const pad = narrow ? 6 : 12, histH = narrow ? 22 : 34;
+    const area = tall ? { x: pad, y: blk.h + 4, w: W - 2 * pad, h: Hh - blk.h - 4 } : { x: blk.w + pad, y: 4, w: W - blk.w - 2 * pad, h: Hh - 4 };
+    const S = Math.max(40, Math.min(area.w - histH - 4, area.h - histH - 50));
+    const X0 = area.x + (tall ? Math.max(0, (area.w - S - histH) / 2) : 0), Y0 = area.y + 20;
+    const L = 4 * su.w0;
+    const toX = (x) => X0 + (x + L) / (2 * L) * S, toY = (y) => Y0 + (L - y) / (2 * L) * S;
+    g.font = "600 11.5px system-ui";
+    const dTitle = g.measureText(t("Detector: the imaged plane, ±4 w₀")).width <= S - 8 ? t("Detector: the imaged plane, ±4 w₀") : t("Detector, ±4 w₀");
+    text(g, dTitle, X0, Y0 - 7, { font: "600 11.5px system-ui", bg: false });
+    g.fillStyle = "#000"; g.fillRect(X0, Y0, S, S);
+    const sp = bm.b.spot, sx = bm.b.spot_x;
+    if (on.spot && sp && sx) {
+      const n = sx.length, c = S / n;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        // the grid: [i, j] at x_r = sx[i] (D = −x_r: forward to the right), y_r = sx[j] (up)
+        g.fillStyle = lut(Math.sqrt(Math.max(0, sp[i * n + j])));
+        g.fillRect(toX(-sx[i]) - c / 2, toY(sx[j]) - c / 2, c + 0.6, c + 0.6);
+      }
+    }
+    g.strokeStyle = hexA("#ffffff", 0.45); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(toX(0), Y0); g.lineTo(toX(0), Y0 + S); g.moveTo(X0, toY(0)); g.lineTo(X0 + S, toY(0)); g.stroke();
+    markBox("spot", X0, Y0, S, S);
+    const hits = blobs && blobs.hits;
+    if (on.hits && hits) {
+      g.fillStyle = "#ffe066";
+      for (let k = 0; k + 1 < hits.length; k += 2) {
+        const X = toX(hits[k]), Y = toY(hits[k + 1]);
+        if (X >= X0 && X <= X0 + S && Y >= Y0 && Y <= Y0 + S) g.fillRect(X - 1.5, Y - 1.5, 3, 3);
+      }
+    }
+    const hist = blobs && blobs.hist, nb0 = hist ? hist.length / 2 : 0;
+    if (on.hits && hist && nb0) {
+      const hx = hist.subarray(0, nb0), hy = hist.subarray(nb0);
+      const mx = Math.max(1, ...hx), my = Math.max(1, ...hy);
+      g.fillStyle = hexA(D_COL, 0.8);
+      for (let k = 0; k < nb0; k++) { const h = hx[k] / mx * (histH - 4); g.fillRect(X0 + k * S / nb0, Y0 + S + histH - h, S / nb0 - 0.5, h); }
+      g.fillStyle = hexA(Y_COL, 0.8);
+      for (let k = 0; k < nb0; k++) { const w = hy[k] / my * (histH - 4); g.fillRect(X0 + S + 2, Y0 + S - (k + 1) * S / nb0, w, S / nb0 - 0.5); }
+      markBox("hist", X0, Y0 + S, S + histH, histH);
+    }
+    text(g, "D →", X0 + S, Y0 + S + histH + 12, { align: "right", color: D_COL, bg: false, font: "10.5px system-ui" });
+    text(g, t("IF ↑"), X0 + S + 2, Y0 + 11, { color: Y_COL, bg: false, font: "10.5px system-ui" });
+    text(g, t("{w:.3g} µm", { w: 8 * su.w0 / 1e3 }), X0, Y0 + S + histH + 12, { color: muted, bg: false, font: "10.5px system-ui" });
+    const me = frame.meas || {};
+    if (me.n_hits !== null && me.n_hits !== undefined)
+      text(g, [t("{n:d} clicks, {d:d} of them dark", { n: me.n_hits, d: me.n_dark ?? 0 }), t("{n:d} clicks", { n: me.n_hits })],
+        X0, Math.min(Hh - 4, Y0 + S + histH + 27), { bg: false, font: "10.5px system-ui" });
+    cv.__layout = LAY;
+    LAY = null;
+  }
+  // one axis of positions (nm): the geometric point 0, the clicks' mean ± its error, what this detector expects, the
+  // whole beam's computed centroid and the closed form; each label in its own row so that none covers another
+  function positionAxis(g, bx, title, col, meas, se, det, beam, closed) {
+    const vals = [0, det, beam];
+    if (closed !== null && closed !== undefined && on.closed) vals.push(closed);
+    if (meas !== null && meas !== undefined) { vals.push(meas - 2 * (se || 0), meas + 2 * (se || 0)); }
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const span = Math.max(hi - lo, 20); lo -= 0.12 * span; hi += 0.12 * span;
+    const X = (v) => bx.x + (v - lo) / (hi - lo) * bx.w;
+    const muted = css("--muted"), ink = css("--ink");
+    text(g, title, bx.x, bx.y - 6, { bg: false, font: "600 12px system-ui" });
+    const yA = bx.y + 10;
+    g.strokeStyle = css("--line"); g.lineWidth = 1; g.beginPath(); g.moveTo(bx.x, yA); g.lineTo(bx.x + bx.w, yA); g.stroke();
+    const step = niceStep((hi - lo) / 5);
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      const x = X(v); g.fillStyle = muted; g.fillRect(x, yA, 1, 4);
+      text(g, fmt(Math.abs(v) < step * 1e-9 ? 0 : v, ".4g"), x, yA + 15, { align: "center", color: muted, bg: false, font: "10px system-ui" });
+    }
+    const rows = [];
+    const mark = (v, c, w, dash, label) => {
+      const x = X(v);
+      g.save(); g.strokeStyle = c; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); g.moveTo(x, yA - 7); g.lineTo(x, yA + 7); g.stroke(); g.restore();
+      rows.push([x, c, label]);
+    };
+    mark(0, muted, 1.2, null, t("0: the geometric reflection"));
+    mark(beam, ink, 2, null, t("whole beam, computed: {v}", { v: nmText(beam, ".5g") }));
+    if (closed !== null && closed !== undefined && on.closed) mark(closed, REF_COL, 1.6, [3, 2], t("closed form: {v}", { v: nmText(closed, ".5g") }));
+    mark(det, col, 1.4, [2, 2], t("expected for this detector: {v}", { v: nmText(det, ".5g") }));
+    if (meas !== null && meas !== undefined) {
+      const x = X(meas), a = X(meas - (se || 0)), b = X(meas + (se || 0));
+      g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(a, yA); g.lineTo(b, yA); g.stroke();
+      g.fillStyle = col; g.beginPath(); g.arc(x, yA, 4.5, 0, 2 * Math.PI); g.fill();
+      markBox("centroid", a - 4, yA - 5, b - a + 8, 10);
+      rows.push([x, col, t("clicks' mean: {v} ± {e}", { v: fmt(meas, ".5g"), e: nmText(se, ".2g") })]);
+    }
+    rows.forEach(([x, c, label], k) => {
+      const y = yA + 30 + k * 14;
+      if (y > bx.y + bx.h) return;
+      g.strokeStyle = hexA(c.startsWith("#") ? c : "#868e96", 0.5); g.lineWidth = 1; g.beginPath(); g.moveTo(x, yA + 8); g.lineTo(x, y - 9); g.stroke();
+      text(g, label, x, y, { color: c, align: x > bx.x + bx.w * 0.55 ? "right" : "left", font: "10.5px system-ui" });
+    });
+  }
+  function niceStep(raw) {
+    const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-12)))), m = raw / p;
+    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  }
+  function drawBeamShifts(frame, tw) {
+    const cv = cvCur, g = setup(cv);
+    const W = cv.clientWidth, Hh = cv.clientHeight;
+    LAY = { w: W, h: Hh, labels: [], marks: [] };
+    g.fillStyle = css("--canvas"); g.fillRect(0, 0, W, Hh);
+    const bm = beamAt(tw);
+    if (!bm || !W || !Hh) { cv.__layout = LAY; LAY = null; return; }
+    const su = bm.setup, me = frame.meas || {}, muted = css("--muted"), ink = css("--ink");
+    const showCurves = on.shift_curves && bm.b.fin;
+    const axH = Math.min(118, (Hh - 20) * (showCurves ? 0.27 : 0.45));
+    positionAxis(g, { x: 14, y: 22, w: W - 28, h: axH - 12 }, t("Along the surface: the GH shift D across the reflected beam, nm"), D_COL,
+      me.D_meas, me.D_se, su.D_det, su.D, me.D_closed);
+    positionAxis(g, { x: 14, y: 22 + axH, w: W - 28, h: axH - 12 }, t("Sideways: the IF shift, nm"), Y_COL,
+      me.Y_meas, me.Y_se, su.Y_det, su.Y, me.Y_closed);
+    if (showCurves) {
+      const top = 22 + 2 * axH + 18;
+      const bx = { x: 52, y: top + 8, w: W - 66, h: Math.max(40, Hh - top - 50) };
+      const fin = bm.b.fin, cl = bm.b.cl || [];
+      // θ on a logarithmic scale of θ − 40.7° (the shifts change fastest near θ_c), the shifts on a signed square-root
+      // scale (D from 0 to 7.4 µm near θ_c, the IF shift −0.15 µm): both stated on the axes
+      const x0 = 40.7, xmin = 41, xmax = 80, lth = (v) => Math.log(v - x0), l0 = lth(xmin), l1 = lth(xmax);
+      const f = (v) => Math.sign(v) * Math.sqrt(Math.abs(v));
+      let ymin = 0, ymax = 0;
+      for (let k = 0; k < fin.length; k += 3) if (isFinite(fin[k + 1])) { ymax = Math.max(ymax, fin[k + 1], fin[k + 2]); ymin = Math.min(ymin, fin[k + 1], fin[k + 2]); }
+      const fmax = f(ymax) * 1.06, fmin = ymin < 0 ? f(ymin) * 1.25 : -0.5;
+      const X = (v) => bx.x + (lth(Math.max(v, xmin)) - l0) / (l1 - l0) * bx.w, Y = (v) => bx.y + (fmax - f(v)) / (fmax - fmin) * bx.h;
+      text(g, [t("The shifts against θ for this beam (w₀ = {w:.3g} µm, {pol}), nm", { w: su.w0 / 1e3, pol: t(su.pol_label) }),
+        t("Shifts against θ, nm")], bx.x - 40, top - 2, { bg: false, font: "600 12px system-ui" });
+      g.strokeStyle = css("--line"); g.lineWidth = 1; g.strokeRect(bx.x, bx.y, bx.w, bx.h);
+      for (const v of [-100, 0, 100, 300, 1000, 2000, 4000, 8000]) {
+        if (f(v) > fmax || f(v) < fmin) continue;
+        g.strokeStyle = css("--grid"); g.beginPath(); g.moveTo(bx.x, Y(v)); g.lineTo(bx.x + bx.w, Y(v)); g.stroke();
+        text(g, fmt(v, "d"), bx.x - 4, Y(v) + 4, { align: "right", color: muted, bg: false, font: "10px system-ui" });
+      }
+      const xt = bx.w > 300 ? [41, 41.5, 42, 43, 45, 50, 60, 80] : [41, 42, 45, 50, 80];
+      for (const v of xt) text(g, fmt(v, ".3g") + "°", X(v), bx.y + bx.h + 13, { align: "center", color: muted, bg: false, font: "10px system-ui" });
+      text(g, [t("scales: θ − 40.7° logarithmic, the shifts as √|shift|"), t("θ: log scale; shifts: √ scale")], bx.x + bx.w, bx.y + bx.h + 27,
+        { align: "right", color: muted, bg: false, font: "10px system-ui" });
+      if (su.theta_c) {
+        g.fillStyle = hexA("#1c6dd0", 0.07); g.fillRect(X(su.theta_c), bx.y, bx.x + bx.w - X(su.theta_c), bx.h);
+        g.strokeStyle = css("--accent"); g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(su.theta_c), bx.y); g.lineTo(X(su.theta_c), bx.y + bx.h); g.stroke(); g.setLineDash([]);
+      }
+      const line = (arr, col, idx, w, dash, pts) => {
+        g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath();
+        let pen = false;
+        for (let k = 0; k < arr.length; k += 3) {
+          const a = arr[k], v = arr[k + idx];
+          if (!isFinite(v) || a < xmin || a > xmax) { pen = false; continue; }
+          const y = Math.max(bx.y, Math.min(bx.y + bx.h, Y(v)));
+          if (pen) g.lineTo(X(a), y); else g.moveTo(X(a), y);
+          pen = true;
+        }
+        g.stroke();
+        if (pts) for (let k = 0; k < arr.length; k += 3) if (isFinite(arr[k + idx]) && arr[k] >= xmin) { g.beginPath(); g.arc(X(arr[k]), Y(arr[k + idx]), 2.4, 0, 2 * Math.PI); g.fill(); }
+        g.restore();
+      };
+      if (on.closed && cl.length) { line(cl, REF_COL, 1, 1.2, [4, 3], false); line(cl, REF_COL, 2, 1.2, [1.5, 3], false); }
+      line(fin, D_COL, 1, 2, null, true);
+      line(fin, Y_COL, 2, 2, null, true);
+      const Xc = X(su.theta);
+      g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.moveTo(Xc, bx.y); g.lineTo(Xc, bx.y + bx.h); g.stroke();
+      markBox("curves", bx.x, bx.y, bx.w, bx.h);
+      const leg = [[t("D, finite beam"), D_COL, null], [t("IF, finite beam"), Y_COL, null]];
+      if (on.closed && cl.length) leg.push([t("closed forms (where they apply)"), REF_COL, [4, 3]]);
+      // the legend from the right, in as many rows as it needs
+      let lx = bx.x + bx.w, row = 0;
+      g.font = "10.5px system-ui";
+      for (const [lab, col, dash] of leg.reverse()) {
+        const w = g.measureText(lab).width + 24;
+        if (lx - w < bx.x + 4 && lx < bx.x + bx.w) { row++; lx = bx.x + bx.w; }
+        lx -= w;
+        const y = bx.y + 10 + row * 15;
+        g.save(); g.strokeStyle = col; g.lineWidth = 2; g.setLineDash(dash || []); g.beginPath(); g.moveTo(lx, y); g.lineTo(lx + 16, y); g.stroke(); g.restore();
+        text(g, lab, lx + 19, y + 4, { font: "10.5px system-ui" });
+      }
+    }
+    cv.__layout = LAY;
+    LAY = null;
+  }
+  function drawBeamInfo() {
+    const bm = beams[beams.length - 1];
+    if (!bm) return;
+    const su = bm.setup, f = su.focus;
+    const rows = [[t("Experiment"), t("beam shifts: the reflected beam imaged onto a position-sensitive detector")],
+      [t("Incidence medium"), t(su.med_in_name)], [t("Exit medium (substrate)"), t(su.med_out_name)],
+      [t("Wavelength λ"), t("{v:.6g} nm", { v: su.lam })], [t("Angle of incidence θ"), num(su.theta, 6) + "°"],
+      [t("Critical angle θ_c"), su.theta_c ? num(su.theta_c, 7) + "°" : "—"],
+      [t("Beam's waist w₀ on the face, k w₀"), t("{w:.4g} µm, k w₀ = {k:.4g}", { w: su.w0 / 1e3, k: su.kw0 })],
+      [t("Beam's polarisation"), t(su.pol_label)],
+      [t("Reflected power R (beam; plane wave)"), `${fmt(su.R, ".8g")}; ${fmt(su.R_plane, ".8g")}`],
+      [t("GH shift D: whole beam; along the surface D/cos θ"), `${nmText(su.D, ".6g")}; ${nmText(su.D_surface, ".6g")}`],
+      [t("IF shift: whole beam"), nmText(su.Y, ".6g")],
+      [t("First-order closed form (Aiello and Woerdman)"), su.closed.gh === null ? "—"
+        : t("D {d}, IF {y}; ε = {e:.3g}: {a}", { d: nmText(su.closed.gh, ".6g"), y: nmText(su.closed.if, ".5g"), e: su.closed.eps, a: su.closed.applies ? t("applies") : t("does not apply") })],
+      [t("Artmann's closed form"), su.artmann === null || su.artmann === undefined ? "—" : nmText(su.artmann, ".6g")],
+      [t("Detector's window; the beam's power in it"), t("±{w:.4g} µm; {p:.7f}", { w: su.window / 1e3, p: su.p_window })],
+      [t("Expected for this detector: D, IF"), `${nmText(su.D_det, ".6g")}, ${nmText(su.Y_det, ".5g")}`],
+      [t("Source rate"), t("{v:.4g} photons/s", { v: su.rate })],
+      [t("A photon reaches the window (way in, R, way out, window)"), fmt(su.p_reach, ".6g")],
+      [t("Detectors"), t(su.det.title)], [t("Efficiency, dark counts, dead time"), `${num(su.det.eta, 3)}, ${t("{v:.4g} s⁻¹", { v: su.det.dark })}, ${time(su.det.dead, 3)}`]];
+    if (su.Tc !== null && su.Tc !== undefined) rows.push([t("The block: curved face, glass along the radius"), t("curved face {c:.4f}, glass {g:.4f}", { c: su.Tc, g: su.tau })]);
+    if (f) {
+      for (const [pl, name] of [["tangential", t("in the plane of incidence")], ["sagittal", t("across the plane of incidence")]]) {
+        rows.push([t("Injected beam in air, {plane}", { plane: name }), t("waist {w:.4g} µm, {d:.4g} mm beyond the curved face", { w: f[pl].w_air / 1e3, d: f[pl].waist_beyond_face / 1e6 })],
+          [t("The reflection point seen through the face, {plane}", { plane: name }), t("{d:.5g} mm behind it, magnified {m:.5g} times", { d: f[pl].image_from_face / 1e6, m: f[pl].magnification })]);
+      }
+    }
+    infoBox.replaceChildren(el("div", { class: "kv" }, rows.flatMap(([k, v]) => [el("span", {}, k), el("span", { class: "mono" }, v)])));
+    polBox.replaceChildren(el("div", { class: "help" }, t("The beam's polarisation is a Jones vector (E_p, E_s) in the plane of incidence and across it. The GH shift depends on how much of the light is s and p; the IF shift is that of circular light and of linear light between s and p.")));
+  }
+  function drawBeamStats(frame) {
+    const c = frame.counts || {};
+    const rows = [[t("emitted in this segment"), c.emit], [t("reached the detector's window"), c.arr], [t("clicks counted in this segment"), c.n],
+      [t("dark counts among them"), c.dark]];
+    statBox.replaceChildren(el("div", { class: "kv" }, rows.flatMap(([k, v]) => [el("span", {}, k), el("span", { class: "mono" }, String(v ?? 0))])),
+      el("div", { class: "help" }, t("Each photon lands where the reflected beam's computed intensity puts it; the detector clicks for part of them, counts in the dark and is dead for a while after each click. The clicks' mean position measures the shift; its error falls as one over the square root of the clicks.")));
+  }
+
   // --- Watch: the caption's band (desktop: the caption lies over the stage's bottom) -------------------------------------
   function captionBand() {
     if (ctx.screen !== "watch" || !story || !story.captions.length) return 0;
@@ -767,7 +1049,7 @@ export function createView(ctx) {
   return {
     center, rightPanels,
     quantSafe: QUANT_SAFE,
-    overlays: OVERLAYS.map((o) => ({ ...o, default: on[o.id], label: t(o.label) })),  // i18n-msgids: "beams" "photons in flight" "field |E|²" "curves R(θ), T(θ), R(λ), T(λ)" "polarisation ellipses"
+    overlays: OVERLAYS.map((o) => ({ ...o, default: on[o.id], label: t(o.label) })),  // i18n-msgids: "beams" "photons in flight" "field |E|²" "curves R(θ), T(θ), R(λ), T(λ)" "polarisation ellipses" "reflected spot" "photon hits" "closed forms" "shifts against θ"
     setOverlay(id, v) { if (id in on) { on[id] = !!v; ctx.requestRender(); } },
     // Watch: the bench does not move (one scale for the whole story); the band under the pictures is the height of the
     // story's longest caption at the stage's width, the same for the whole recording, so no caption covers the bench,
@@ -784,19 +1066,35 @@ export function createView(ctx) {
       el("p", {}, t("Photons fly one by one (orange: s, blue: p, purple: linear at the angle ψ, grey: unpolarised). When a photon reaches the structure, its outcome is drawn by the Born rule from its density matrix. While no detector has clicked, two packets (rings) are shown after the structure, their brightness by the probabilities; a click (a flash) is the outcome; a real detector misses some photons and clicks in the dark (grey flashes). An absorbed photon vanishes in the structure (a red flash).")),
       el("p", {}, t("The curves: R(θ), T(θ) for s and p at the current λ (θ_B: where the run's r_p vanishes, θ_c: where the run's transmission vanishes), the spectrum R(λ), T(λ) at the current angle, each wavelength with its materials' own indices, and, with an analyser, the share of the arm's light through it against its angle.")),
       el("p", {}, t("Any change of the set-up applies at once and starts a new segment. Photons emitted before a change of the source or the structure fly on and are counted as transitional; when the angle or the media change, the beam paths are rebuilt and the photons in flight are lost (this is counted)."))),
-    reset() { H = null; segs = []; clk = newClicks(); flashes = []; lastT = null; },
-    // key frames (player.js): segments and clicks only grow (lengths); the panels follow the last segment
-    snapshot() { return { segs: segs.length, clk: clk.n }; },
+    reset() { H = null; segs = []; clk = newClicks(); flashes = []; lastT = null; beams = []; beamMode = false; },
+    // key frames (player.js): segments, beams and clicks only grow (lengths); the panels follow the last segment
+    snapshot() { return { segs: segs.length, clk: clk.n, beams: beams.length }; },
     restore(k) {
-      segs.length = k.segs; clk.n = k.clk; lastT = null; flashes = [];
+      segs.length = k.segs; clk.n = k.clk; lastT = null; flashes = []; beams.length = k.beams || 0;
+      if (beamMode) {
+        const lb = beams[beams.length - 1];
+        approxBox.replaceChildren(...((lb && lb.approx) || (H && H.approx) || []).map((a) => el("div", { style: { margin: "4px 0" } }, "• " + t(a))));
+        drawBeamInfo();
+        return;
+      }
       const last = segs[segs.length - 1];
       approxBox.replaceChildren(...((last && last.approx) || []).map((a) => el("div", { style: { margin: "4px 0" } }, "• " + t(a))));
       if (last) ctx.setScene && ctx.setScene(sceneText(last.setup));
       drawInfo();
     },
-    onHeader(meta) { H = meta; },
+    onHeader(meta) {
+      H = meta;
+      beamMode = meta.experiment === "beam_shifts";
+      center.classList.toggle("u35-beam", beamMode);
+      foldSummary.textContent = beamMode ? t("The centroid's positions and the shifts against θ") : t("Curves R(θ), T(θ), R(λ), T(λ) and the analyser");
+    },
     onMessage(meta, blobs) {
-      if (meta.type === "segment") {
+      if (meta.type === "beam") {
+        beams.push({ ...meta, b: blobs || {} });
+        approxBox.replaceChildren(...(meta.approx || (H && H.approx) || []).map((a) => el("div", { style: { margin: "4px 0" } }, "• " + t(a))));
+        ctx.setScene && ctx.setScene(t("beam shifts: θ = {th:.4g}°, w₀ = {w:.3g} µm, {pol}", { th: meta.setup.theta, w: meta.setup.w0 / 1e3, pol: t(meta.setup.pol_label) }));
+        drawBeamInfo();
+      } else if (meta.type === "segment") {
         segs.push({ ...meta, b: blobs || {} });
         approxBox.replaceChildren(...(meta.approx || []).map((a) => el("div", { style: { margin: "4px 0" } }, "• " + t(a))));
         ctx.setScene && ctx.setScene(sceneText(meta.setup));
@@ -808,6 +1106,12 @@ export function createView(ctx) {
     },
     render(frame, tw, blobs) {
       if (!H) return;
+      if (beamMode) {
+        drawBeamBench(frame || {}, tw, blobs);
+        if (curvesShown()) drawBeamShifts(frame || {}, tw);
+        drawBeamStats(frame || {});
+        return;
+      }
       if (lastT !== null && tw < lastT) { lastT = null; flashes = []; }
       drawGeometry(frame || {}, tw, blobs);
       if (curvesShown()) drawCurves(frame || {}, tw);

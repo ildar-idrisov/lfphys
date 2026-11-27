@@ -37,6 +37,21 @@ form of the 2PN K(eps, j) the core has, hence here) and the Einstein delay gamma
 (m1 + 2 m2) M^(-4/3) / c^2 (Eq. (17); the engine's only form of it, so it lives in the core,
 ``lfphys.core.gravity.pn_binary.einstein_gamma``, and is imported here); with the two measured the masses follow
 (``masses_from_pk``).
+
+The size of what the leading order leaves out (EX2b design §5.1): the quasi-circular energy flux to 4.5PN (Blanchet,
+Living Rev. Relativ., the 2024 edition, arXiv:1310.1528v5, eq. (480)) in the test-mass limit nu -> 0, as a ratio to
+its leading term F_N = (32/5) nu^2 x^5, x = (G M Omega / c^3)^(2/3) (for a circular Schwarzschild geodesic x = M/r
+exactly, since Omega = M^(1/2) r^(-3/2)):
+
+    F/F_N = 1 - (1247/336) x + 4 pi x^(3/2) - (44711/9072) x^2 - (8191/672) pi x^(5/2)
+            + [6643739519/69854400 + (16/3) pi^2 - (1712/105) gamma_E - (856/105) ln(16 x)] x^3 - (16285/504) pi x^(7/2)
+            + [-323105549467/3178375200 + (232597/4410) gamma_E - (1369/126) pi^2 + (39931/294) ln 2
+               - (47385/1568) ln 3 + (232597/8820) ln x] x^4
+            + [265978667519/745113600 - (6848/105) gamma_E - (3424/105) ln(16 x)] pi x^(9/2)
+
+(``pn_flux_ratio``; «the test-mass limit nu -> 0 perfectly agrees with the result of linear black-hole perturbation
+theory», ibid.; the flux into a black hole's horizon, a 4PN effect for Schwarzschild, is not in it). An error estimate
+of the leading order shown beside it, not used in an evolution.
 """
 
 from __future__ import annotations
@@ -46,6 +61,7 @@ import math
 import numpy as np
 from scipy import integrate
 
+from lfphys.codes import coded
 from lfphys.i18n import T
 
 from ...core.constants import C
@@ -64,13 +80,16 @@ ABOUT = {
                   "leading order (the 2PN corrections to ω̇ ~ GM/(c²a(1−e²)))"),
     "basis": ["Peters & Mathews, Phys. Rev. 131, 435 (1963)", "Peters, Phys. Rev. 136, B1224 (1964)",
               "Blanchet, Living Rev. Relativ. 17, 2 (2014), Eqs. (4), (9)-(13)",
-              "Weisberg & Huang, ApJ 829, 55 (2016), Eqs. (16), (17), (22), (23)"],
+              "Weisberg & Huang, ApJ 829, 55 (2016), Eqs. (16), (17), (22), (23)",
+              "Blanchet, Living Rev. Relativ. (2024 edition, arXiv:1310.1528v5), Eq. (480)"],
     "conflicts": [T("lfphys.core.gravity.pn_binary: the full equations of motion with the 2.5PN+3.5PN radiation "
                     "reaction give both the oscillations of the elements within an orbit and the 1PN correction to "
                     "the flux, which are absent here; near merger (the orbit changes within a period) averaging does "
                     "not apply"),
                   T("lfphys.core.gravity.gw_quadrupole: the instantaneous flux along the computed trajectory; here "
-                    "its average over the Kepler ellipse")],
+                    "its average over the Kepler ellipse"),
+                  T("the post-Newtonian series of the flux: in the test-mass limit the 3.5PN flux of a circular orbit "
+                    "is 4.2 % below the leading order at r = 10 GM/c², 6.4 % at 20, 2.5 % at 100 (pn_flux_ratio)")],
 }
 
 TWO_PI = 2.0 * math.pi
@@ -255,3 +274,39 @@ def masses_from_pk(omdot: float, gamma: float, pb: float, e: float, c: float = C
     k = gamma * c**2 * gM ** (4.0 / 3.0) / (e * (pb / TWO_PI) ** (1.0 / 3.0))
     gm2 = 2.0 * k / (gM + math.sqrt(gM * gM + 4.0 * k))  # the positive root of x^2 + gM x - k, cancellation-free
     return gM - gm2, gm2
+
+
+# --- the post-Newtonian flux beyond the leading order (Blanchet 2024, Eq. (480), nu -> 0) ------------------------
+GAMMA_E = 0.57721566490153286061  # Euler's constant
+PN_ORDERS = (0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5)
+
+
+def pn_flux_ratio(x, order: float = 3.5):
+    """F/F_N of the quasi-circular energy flux in the test-mass limit (Blanchet 2024, Eq. (480) with nu -> 0; the
+    module's docstring), summed up to the PN ``order`` (0, 1, 1.5, ..., 4.5; the EX2b design uses 3.5). x = M/r of the
+    circular orbit, 0 < x <= 1/6 (inspiral.separatrix outside). A stated error estimate of the leading-order flux,
+    not used in an evolution: e.g. 0.958 at x = 1/10, 0.936 at 1/20, 0.975 at 1/100 (3.5PN)."""
+    if order not in PN_ORDERS:
+        raise ValueError(f"pn_flux_ratio: order must be one of {PN_ORDERS}")
+    xa = np.asarray(x, float)
+    if not (np.all(xa > 0.0) and np.all(xa <= 1.0 / 6.0)):
+        raise coded(ValueError(T("x = M/r = {x:.6g} is outside 0 < x ≤ 1/6: no stable circular orbit",
+                                 x=float(np.max(xa) if np.any(xa > 0) else np.min(xa)))), "inspiral.separatrix")
+    pi, lx, l16 = math.pi, np.log(xa), np.log(16.0 * xa)
+    terms = (
+        (0.0, 1.0),
+        (1.0, -1247.0 / 336.0),
+        (1.5, 4.0 * pi),
+        (2.0, -44711.0 / 9072.0),
+        (2.5, -8191.0 / 672.0 * pi),
+        (3.0, 6643739519.0 / 69854400.0 + 16.0 / 3.0 * pi * pi - 1712.0 / 105.0 * GAMMA_E - 856.0 / 105.0 * l16),
+        (3.5, -16285.0 / 504.0 * pi),
+        (4.0, -323105549467.0 / 3178375200.0 + 232597.0 / 4410.0 * GAMMA_E - 1369.0 / 126.0 * pi * pi
+         + 39931.0 / 294.0 * math.log(2.0) - 47385.0 / 1568.0 * math.log(3.0) + 232597.0 / 8820.0 * lx),
+        (4.5, (265978667519.0 / 745113600.0 - 6848.0 / 105.0 * GAMMA_E - 3424.0 / 105.0 * l16) * pi),
+    )
+    out = np.zeros_like(xa)
+    for k, c in terms:
+        if k <= order:
+            out = out + c * xa ** k
+    return float(out) if np.ndim(out) == 0 else out

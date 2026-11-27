@@ -236,6 +236,7 @@ export function createView(ctx) {
   }
   function setLabel(side, s) { return side === "A" ? (s ? "a′" : "a") : (s ? "b′" : "b"); }
   const slotsMode = () => H && H.counting === "slots";
+  const pulsedMode = () => H && H.counting === "pulsed";
 
   // the setting of a station at time tw: the run's choice for the current slot (sent with the frame), else the last
   // click's slot
@@ -362,7 +363,7 @@ export function createView(ctx) {
       g.fillText(OUT_GLYPH[o | 0], x + bw / 2, y + 2); g.textAlign = "left";
     }
     cv.__layout.parts["strip" + side] = { x0: xs, x1: xs + kmax * (bw + gap), y0: y - 10, y1: y + 6 };
-    if (!narrow) text(g, cv, t("slots of {side}: setting (colour) and outcome", { side }), side === "A" ? xs : xs + kmax * (bw + gap),
+    if (!narrow) text(g, cv, pulsedMode() ? t("trials of {side} with a click: setting (colour) and outcome", { side }) : t("slots of {side}: setting (colour) and outcome", { side }), side === "A" ? xs : xs + kmax * (bw + gap),
       y + 18, { align: side === "A" ? "left" : "right", color: muted(), size: 10, maxW: Math.max(80, kmax * (bw + gap)) });
   }
 
@@ -693,6 +694,203 @@ export function createView(ctx) {
     if (cv.clientWidth >= 520) text(g, cv, t("line: the engine's J per pair for this source and background; ●: this point (± 2σ)"), px0, Y1 - 2, { color: muted(), size: fs - 1, maxW: px1 - px0, bottom: true });
   }
 
+  // --- part 5: pulsed trials -------------------------------------------------------------------------------------
+  const COL_P = ["#1c7ed6", "#e8590c", "#ae3ec9", "#e03131"];  // J's four terms: the one that raises J, the three that lower it
+  const TERMS = ["p₊₊(a₁b₁)", "p₊₀(a₁b₂)", "p₀₊(a₂b₁)", "p₊₊(a₂b₂)"];
+  // a p-value from its base-10 logarithm, «10^−8.608» (as explore.js log10Text: 4 significant digits, the minus sign −)
+  function pten(lp) {
+    if (lp === null || lp === undefined || !Number.isFinite(lp)) return "—";
+    const d = lp === 0 ? 3 : Math.max(0, Math.min(8, 3 - Math.floor(Math.log10(Math.abs(lp)))));
+    const a = fmt(Math.abs(lp), `.${d}f`);
+    return `10^${lp < 0 && Number(Math.abs(lp).toFixed(d)) !== 0 ? "−" : ""}${a}`;
+  }
+  function drawSetPulsed(f, blobs) {
+    const cv = cvSet, g = setup(cv), W = cv.clientWidth, Hh = cv.clientHeight;
+    if (W < 10 || Hh < 10) return;
+    const S = f.settings, P = H.pulsed || {}, narrow = W < 520;
+    const mx = Math.min(narrow ? 60 : 110, W * 0.2);
+    const stripH = on.slots ? (narrow ? 34 : 44) : 0;
+    const yc = Math.max(narrow ? 40 : 52, Math.min(Hh * 0.42, Hh - stripH - 46));
+    const xA = mx, xB = W - mx, x0 = W / 2;
+    g.strokeStyle = lineC(); g.lineWidth = 1; g.setLineDash([4, 4]);
+    g.beginPath(); g.moveTo(xA, yc); g.lineTo(xB, yc); g.stroke(); g.setLineDash([]);
+    g.fillStyle = COL_SRC; g.beginPath(); g.arc(x0, yc, 7, 0, 2 * Math.PI); g.fill();
+    const src = narrow ? (S.setup === "vienna" ? t("1 MHz, 1 pulse per trial") : t("79.3 MHz, {n:d} of 15 pulses", { n: S.n_pulses }))
+      : S.setup === "vienna" ? t("laser pulsed at 1 MHz, one trial per pulse")
+        : t("laser at 79.3 MHz: {n:d} of 15 pulses read per trial", { n: S.n_pulses });
+    text(g, cv, src, x0, yc - (narrow ? 12 : 18), { align: "center", color: ink(), size: narrow ? 10 : 11, maxW: xB - xA - 80, part: "source" });
+    cv.__layout.parts.source = { x: x0, y: yc };
+    const sl = blobs.slots || [], ns = Math.floor(sl.length / 4);
+    for (const side of ["A", "B"]) {
+      const xs = side === "A" ? xA : xB, R = narrow ? 16 : 21;
+      const angs = side === "A" ? [S.a, S.a2] : [S.b, S.b2];
+      g.strokeStyle = ink(); g.lineWidth = 1.5; g.fillStyle = css("--panel");
+      g.beginPath(); g.arc(xs, yc, R, 0, 2 * Math.PI); g.fill(); g.stroke();
+      // the polariser's transmission axis at its angle from H (the engine's convention), both settings
+      for (let k = 0; k < 2; k++) {
+        const al = angs[k] * Math.PI / 180, dx = Math.cos(al), dy = -Math.sin(al);
+        g.strokeStyle = COL_SET[k]; g.lineWidth = 2.5;
+        g.beginPath(); g.moveTo(xs - dx * R, yc - dy * R); g.lineTo(xs + dx * R, yc + dy * R); g.stroke();
+      }
+      const name = side === "A" ? t("Alice") : t("Bob");
+      text(g, cv, `${name} (${side})`, xs, yc - R - 6, { align: "center", color: ink(), size: narrow ? 11 : 12 });
+      // one detector behind the polariser's transmitted port: lit when the latest trial shown clicked here
+      const dx = xs + (side === "A" ? -1 : 1) * (narrow ? 30 : 40);
+      const lit = ns > 0 && sl[4 * (ns - 1) + (side === "A" ? 2 : 3)] === 0;
+      g.fillStyle = lit ? COL_PLUS : css("--panel"); g.strokeStyle = COL_PLUS; g.lineWidth = 1.5;
+      g.beginPath(); g.rect(dx - 9, yc - 7, 18, 14); g.fill(); g.stroke();
+      text(g, cv, "+", dx, yc + 4, { align: "center", color: lit ? "#fff" : COL_PLUS, size: 12, bold: true });
+      if (!narrow) {
+        const l0 = side === "A" ? "a₁" : "b₁", l1 = side === "A" ? "a₂" : "b₂";
+        const xt = side === "A" ? xs + R + 6 : xs - R - 6, al = side === "A" ? "left" : "right";
+        text(g, cv, `${l0} = ${num(angs[0], 4)}°`, xt, yc - 4, { align: al, color: COL_SET[0], size: 11 });
+        text(g, cv, `${l1} = ${num(angs[1], 4)}°`, xt, yc + 10, { align: al, color: COL_SET[1], size: 11 });
+      }
+      cv.__layout.parts[side] = { x: xs, y: yc };
+      if (on.slots) drawStrip(g, cv, side, xs, yc + (narrow ? 34 : 54), f, 0, blobs, narrow);
+    }
+    const pp = f.pulsed;
+    const note = narrow
+      ? t("{n} valid trials; N_χ {k:d} of {stop:d}", { n: fmt(pp.n_valid, ".4g"), k: pp.n_chi, stop: S.stop })
+      : t("{n} valid trials analysed; N_χ = {k:d} of the {stop:d} fixed in advance. The strips show the latest trials with a click of those simulated in time (most trials have none). Angles from H.",
+        { n: fmt(pp.n_valid, ".4g"), k: pp.n_chi, stop: S.stop });
+    text(g, cv, note, 8, Hh - 8, { color: muted(), size: narrow ? 10 : 11, maxW: W - 16, part: "note", bottom: true });
+  }
+
+  function drawStatPulsed(f, blobs) {
+    const cv = cvStat, g = setup(cv), W = cv.clientWidth, Hh = cv.clientHeight;
+    if (W < 10 || Hh < 10) return;
+    const narrow = W < 520, fs = narrow ? 10 : 12, pp = f.pulsed;
+    const ro = cv.closest(".dm-stage") ? cv.closest(".dm-stage").querySelector(":scope > .dm-readouts") : null;
+    let top = 0;
+    if (ro && getComputedStyle(ro).position === "absolute" && ro.offsetHeight) {
+      const rb = ro.getBoundingClientRect(), cb = cv.getBoundingClientRect();
+      if (rb.bottom > cb.top && rb.left < cb.right) top = Math.max(0, rb.bottom - cb.top + 4);
+    }
+    cv.__layout.parts.top = top;
+    const cols = [0, 0.24, 0.42, 0.64, 0.86];
+    const heads = [t("term of J"), t("count"), t("trials"), t("per trial"), t("engine")];
+    const xc = (k) => 8 + (W - 16) * cols[k];
+    let y = 16 + top;
+    heads.forEach((h, k) => text(g, cv, h, xc(k), y, { color: muted(), size: fs, maxW: (k < 4 ? xc(k + 1) - xc(k) : W - 8 - xc(k)) - 3 }));
+    g.strokeStyle = lineC(); g.beginPath(); g.moveTo(8, y + 5); g.lineTo(W - 8, y + 5); g.stroke();
+    pp.cells.forEach((c, k) => {
+      y += fs + 6;
+      const w = (j) => (j < 4 ? xc(j + 1) - xc(j) : W - 8 - xc(j)) - 3;
+      text(g, cv, `${k ? "−" : "+"} ${TERMS[k]}`, xc(0), y, { color: COL_P[k], size: fs, maxW: w(0) });
+      text(g, cv, fmt(c.k, "d"), xc(1), y, { color: ink(), size: fs, maxW: w(1) });
+      text(g, cv, fmt(c.n, ".4g"), xc(2), y, { color: ink(), size: fs, maxW: w(2) });
+      text(g, cv, c.n ? fmt(c.k / c.n, ".3e") : "—", xc(3), y, { color: ink(), size: fs, maxW: w(3) });
+      text(g, cv, fmt(c.exp, ".3e"), xc(4), y, { color: muted(), size: fs, maxW: w(4) });
+    });
+    y += fs + 10;
+    const jt = pp.J === null || pp.J === undefined ? t("J: accumulating")
+      : t("J = {J} ± {se} per trial, J/σ = {z:+.1f}; the engine: {Je}; a local model: J ≤ 0", { J: fmt(pp.J, ".3g"), se: fmt(pp.se, ".2g"), z: pp.se ? pp.J / pp.se : 0, Je: fmt(pp.Jexp, ".3g") });
+    const b = text(g, cv, jt, 8, y, { color: pp.se && pp.J / pp.se > 5 ? "#1c7ed6" : ink(), size: fs, maxW: W - 16, part: "J" });
+    y = b.y1 + 6;
+    const bt = text(g, cv, t("p-values of these counts: binomial {pb}, Hoeffding {ph}, i.i.d. {pi}", { pb: pten(pp.lp_binom), ph: pten(pp.lp_hoeff), pi: pten(pp.lp_iid) }),
+      8, y + fs, { color: ink(), size: fs - 1, maxW: W - 16, part: "pvals" });
+    y = bt.y1 + 8;
+    const bw = Math.max(110, Math.round((W - 16) * (narrow ? 0.34 : 0.3)));
+    drawBars(g, cv, pp, 8, y, 8 + bw, Hh - 6, fs);
+    drawPplot(g, cv, f, blobs, 8 + bw + 10, y, W - 8, Hh - 6, fs);
+  }
+
+  // Giustina et al.'s Fig. 3 in form: the term that raises J against the stack of the three that lower it
+  function drawBars(g, cv, pp, X0, Y0, X1, Y1, fs) {
+    if (Y1 - Y0 < 80) return;
+    const top = text(g, cv, t("J's terms per trial"), X0, Y0 + 10, { color: ink(), size: fs, maxW: X1 - X0 });
+    const py0 = top.y1 + 10, py1 = Y1 - 2 * fs - 6;
+    const v = pp.cells.map((c) => (c.n ? c.k / c.n : 0));
+    const minus = v[1] + v[2] + v[3];
+    const vmax = Math.max(v[0], minus, 1e-12) * 1.12;
+    const Yv = (x) => py1 - (py1 - py0) * x / vmax;
+    const bwid = Math.min(40, (X1 - X0) / 4);
+    const xl = X0 + (X1 - X0) * 0.28 - bwid / 2, xr = X0 + (X1 - X0) * 0.72 - bwid / 2;
+    g.strokeStyle = lineC(); g.beginPath(); g.moveTo(X0, py1); g.lineTo(X1, py1); g.stroke();
+    g.fillStyle = COL_P[0]; g.fillRect(xl, Yv(v[0]), bwid, py1 - Yv(v[0]));
+    let acc = 0;
+    for (let k = 1; k < 4; k++) { g.fillStyle = COL_P[k]; g.fillRect(xr, Yv(acc + v[k]), bwid, Yv(acc) - Yv(acc + v[k])); acc += v[k]; }
+    const se = (k) => (pp.cells[k].n ? Math.sqrt(pp.cells[k].k) / pp.cells[k].n : 0);
+    const eb = (x, val, s) => { g.strokeStyle = ink(); g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, Yv(val + s)); g.lineTo(x, Yv(Math.max(0, val - s))); g.stroke(); };
+    eb(xl + bwid / 2, v[0], se(0)); eb(xr + bwid / 2, minus, Math.hypot(se(1), se(2), se(3)));
+    text(g, cv, TERMS[0], xl + bwid / 2, py1 + fs + 2, { align: "center", color: COL_P[0], size: fs - 1, maxW: (X1 - X0) / 2 - 4 });
+    text(g, cv, t("the other three"), xr + bwid / 2, py1 + fs + 2, { align: "center", color: ink(), size: fs - 1, maxW: (X1 - X0) / 2 - 4 });
+    text(g, cv, t("J = left − right"), (X0 + X1) / 2, Y1 - 2, { align: "center", color: muted(), size: fs - 1, maxW: X1 - X0 });
+    cv.__layout.parts.bars = { x0: X0, x1: X1, y0: py0, y1: py1 };
+  }
+
+  // the p-values of the counts so far against N_χ (the frames' history), up to the stop fixed in advance
+  function drawPplot(g, cv, f, blobs, X0, Y0, X1, Y1, fs) {
+    if (Y1 - Y0 < 90 || X1 - X0 < 120) return;
+    const P = H.pulsed || {}, stop = f.settings.stop;
+    const ttl = text(g, cv, t("log₁₀ p against the contributing trials N_χ"), X0, Y0 + 10, { color: ink(), size: fs, maxW: X1 - X0 });
+    const px0 = X0 + 34, px1 = X1 - 4, py0 = ttl.y1 + 10, py1 = Y1 - 3 * fs - 8;
+    if (py1 - py0 < 40) return;
+    const hs = blobs.phist || [], n = Math.floor(hs.length / 5);
+    let lmin = -2;
+    for (let k = 0; k < n; k++) for (const j of [2, 3, 4]) { const x = hs[5 * k + j]; if (Number.isFinite(x)) lmin = Math.min(lmin, x); }
+    if (P.lp_pub !== null && P.lp_pub !== undefined) lmin = Math.min(lmin, P.lp_pub);
+    lmin *= 1.08;
+    const Xn = (x) => px0 + (px1 - px0) * Math.min(1.08, x / stop) / 1.08;
+    const Yl = (l) => py0 + (py1 - py0) * Math.min(1, Math.max(0, l / lmin));
+    g.strokeStyle = lineC(); g.lineWidth = 1; g.strokeRect(px0, py0, px1 - px0, py1 - py0);
+    const step = Math.pow(10, Math.floor(Math.log10(Math.max(1, -lmin / 3))));
+    const nice = [1, 2, 5, 10].map((q) => q * step).find((q) => -lmin / q <= 5) || 10 * step;
+    for (let l = 0; l >= lmin; l -= nice) {
+      g.strokeStyle = lineC(); g.globalAlpha = 0.5; g.beginPath(); g.moveTo(px0, Yl(l)); g.lineTo(px1, Yl(l)); g.stroke(); g.globalAlpha = 1;
+      text(g, cv, fmt(Math.round(l), "d"), px0 - 4, Yl(l) + 4, { align: "right", color: muted(), size: fs - 1 });
+    }
+    g.strokeStyle = ink(); g.setLineDash([4, 3]); g.beginPath(); g.moveTo(Xn(stop), py0); g.lineTo(Xn(stop), py1); g.stroke(); g.setLineDash([]);
+    text(g, cv, t("N_χ = {n:d}, fixed in advance", { n: stop }), Xn(stop) - 3, py1 + fs + 2, { align: "right", color: ink(), size: fs - 1, maxW: px1 - px0 });
+    const series = [[2, "#1c7ed6", [], t("binomial")], [4, COL_LHV, [6, 3], t("Hoeffding")], [3, "#868e96", [2, 3], t("i.i.d.")]];
+    for (const [j, col, dash] of series) {
+      g.strokeStyle = col; g.lineWidth = 2; g.setLineDash(dash); g.beginPath();
+      let started = false;
+      for (let k = 0; k < n; k++) {
+        const x = hs[5 * k + 1], l = hs[5 * k + j];
+        if (!Number.isFinite(l)) continue;
+        if (started) g.lineTo(Xn(x), Yl(l)); else { g.moveTo(Xn(x), Yl(l)); started = true; }
+      }
+      g.stroke(); g.setLineDash([]);
+    }
+    if (P.lp_pub !== null && P.lp_pub !== undefined) {
+      const yy = Yl(P.lp_pub);
+      g.strokeStyle = COL_BOTH; g.lineWidth = 1.5; g.beginPath(); g.moveTo(Xn(stop) - 10, yy); g.lineTo(Xn(stop) + 10, yy); g.stroke();
+      text(g, cv, t("published"), Xn(stop) - 12, yy - 4, { align: "right", color: COL_BOTH, size: fs - 1 });
+    }
+    let lx = X0;
+    const ly = Y1 - 2;
+    for (const [, col, dash, lab] of series) {
+      g.strokeStyle = col; g.lineWidth = 2; g.setLineDash(dash); g.beginPath(); g.moveTo(lx, ly - 4); g.lineTo(lx + 14, ly - 4); g.stroke(); g.setLineDash([]);
+      const bx = text(g, cv, lab, lx + 17, ly, { color: ink(), size: fs - 1 });
+      lx = bx.x1 + 10;
+    }
+    cv.__layout.parts.pplot = { x0: px0, x1: px1, y0: py0, y1: py1 };
+  }
+
+  function drawInfoPulsed(f) {
+    const P = H.pulsed || {}, S = f.settings;
+    const win = P.windows ? `${fmt(P.windows[0] * 1e12, ".4g")} ps / ${fmt(P.windows[1] * 1e12, ".4g")} ps` : t("the whole trial");
+    const rows = [[t("Set-up"), t(P.name)], [t("Detectors"), t(H.device)],
+      [t("Trial"), time(P.trial, 4)], [t("Pulses read per trial"), fmt(P.n_pulses, "d")], [t("Window w"), win],
+      [t("System efficiency η (A, B)"), `${fmt(P.eta[0], ".4f")}, ${fmt(P.eta[1], ".4f")}`],
+      [t("Background per trial (A, B)"), `${fmt(P.p_bg[0], ".3g")}, ${fmt(P.p_bg[1], ".3g")}`],
+      [t("Pairs per trial μ"), fmt(P.mu, ".4g")], [t("ε of the paper"), fmt(P.eps, ".2g")],
+      [t("Stop N_χ (fixed in advance)"), fmt(S.stop, "d")]];
+    infoBox.replaceChildren(...rows.flatMap(([k, v]) => [el("span", {}, k), el("span", { class: "mono" }, v)]));
+  }
+  function drawCountsPulsed(f) {
+    const pp = f.pulsed;
+    const rows = [[t("valid trials"), fmt(pp.n_valid, "d")], [t("invalid trials removed"), fmt(pp.invalid, "d")],
+      ["N_χ", fmt(pp.n_chi, "d")], ["N_S", fmt(pp.n_s, "d")],
+      ["f = N_S/N_χ", pp.f === null || pp.f === undefined ? "—" : `${fmt(pp.f, ".4f")} (${t("engine")} ${fmt(pp.fexp, ".4f")})`],
+      [t("analysis"), pp.stopped ? t("stopped at N_χ") : t("continues to N_χ")]];
+    countBox.replaceChildren(el("div", { class: "kv" }, rows.flatMap(([k, v]) => [el("span", {}, k), el("span", { class: "mono" }, String(v))])),
+      el("div", { class: "help" }, t("A trial contributes to J when its outcome is one of J's four terms at its settings; Shalm et al.'s p-value counts N_S, the ++ at (a₁, b₁), among the first N_χ of them.")));
+    lastBox.replaceChildren(el("div", { class: "muted" }, t("Pulsed trials: no coincidence window; see the strips.")));
+  }
+
   // --- panels ---------------------------------------------------------------------------------------------
   function drawInfo(f) {
     const S = f.settings, c = H.c;
@@ -737,7 +935,7 @@ export function createView(ctx) {
   }
 
   function layoutClass() {
-    center.classList.toggle("u37-noST", !on.spacetime || slotsMode());
+    center.classList.toggle("u37-noST", !on.spacetime || slotsMode() || pulsedMode());
   }
 
   return {
@@ -750,7 +948,8 @@ export function createView(ctx) {
       el("h4", {}, t("What is on the screen")),
       el("p", {}, t("The set-up line: the source in the middle, the stations of Alice (A) and Bob (B) at L_A and L_B. Each station has two settings of its analyser: for photons the transmission axis of the polariser (a line), for spin ½ the direction of the Stern–Gerlach magnet (an arrow); blue: a/b, violet: a′/b′, bold: the one chosen for the current time slot. Behind each analyser two detectors, + and −, flash when they click. Under each station the strip of its latest slots: the colour is the setting, the sign the outcome (+, −, 0 for no click, ± for both).")),
       el("p", {}, t("The spacetime of the last coincidence: the emission, the particles' world lines, the events of the setting choices (diamonds) with their future light cones, and the clicks. If the click on the other side lies outside the cone of a choice, no signal about the choice could have reached it.")),
-      el("p", {}, t("The statistics: the coincidence counts of the four pairs of settings, E with its error and the engine's prediction for these detectors, S under fair sampling on a scale with the bounds 2 (any local model) and 2√2 (Tsirelson), CH and J of all the slots (no fair sampling: a local model keeps them ≤ 0), and the curves E(Δ) and S(Δ); in the counting by slots the curve J(η)."))),
+      el("p", {}, t("The statistics: the coincidence counts of the four pairs of settings, E with its error and the engine's prediction for these detectors, S under fair sampling on a scale with the bounds 2 (any local model) and 2√2 (Tsirelson), CH and J of all the slots (no fair sampling: a local model keeps them ≤ 0), and the curves E(Δ) and S(Δ); in the counting by slots the curve J(η).")),
+      el("p", {}, t("Pulsed trials (part 5): one polariser and one detector per station; the four terms of J with their counts and trials, the engine's prediction, J as two bars (the term that raises J against the three that lower it), and the p-values of the counts so far against the contributing trials N_χ, up to the stop N_χ fixed in advance."))),
     reset() { H = null; HB = null; det = newDet(); clk = newClk(); shownSlots = []; lastF = null; lastBlobs = {}; },
     snapshot() { return { n: det.n, off: det.off, cA: clk.A.t.length, cB: clk.B.t.length, coff: clk.off }; },
     restore(k) {
@@ -771,6 +970,13 @@ export function createView(ctx) {
     render(frame, tw, blobs) {
       if (!H || !frame || !frame.settings) return;
       lastF = frame; lastBlobs = blobs || {}; lastT = tw;
+      if (pulsedMode()) {
+        drawSetPulsed(frame, lastBlobs);
+        drawStatPulsed(frame, lastBlobs);
+        drawInfoPulsed(frame);
+        drawCountsPulsed(frame);
+        return;
+      }
       drawSet(frame, tw, lastBlobs);
       const stShown = !SCR || window.innerWidth >= 1000 || stFold.classList.contains("open");
       if (on.spacetime && !slotsMode() && stShown) drawSpacetime(frame, tw);

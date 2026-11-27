@@ -45,7 +45,18 @@
 //    the visible text and in Russian the tabs' Russian labels; screenshots of every screen per language and size;
 //  - every screen's sliders (EX2, W35: u35's 38 angles): a tap at a detent's place chooses that detent, never its
 //    neighbour (a labelled detent does not lie over the next), and no two detent labels overlap («4042»); every value
-//    of a select inside the select's box (none cut off at the side's edge).
+//    of a select inside the select's box (none cut off at the side's edge);
+//  - EX2b F3-1 (design lfphys/sources/explore_EX2b_2026-11-27_design.md §7): a world with two Explore screens or more
+//    folds them into one select of the top bar when it has more than five tabs or the viewport is below 1000 px (the
+//    toy s98 at 390 px, not at 1280 px): no Explore tab then, the select in their place names each screen in the
+//    language («Explore: Throws»), shows the screen open (accented) or «◎ Explore» on another, opens the screen chosen
+//    (the address follows), is one stop of the tabs' ← / →, stays inside the bar, and follows a change of the width;
+//  - EX2b step I-F: they fold too where the bar measured with their tabs does not keep its one line (at 1000 px or
+//    more only), and on every screen the top bar's items lie within the window, each of its right-hand actions on the
+//    bar or in its ☰ menu (u35 in Russian at 1280 px); an exact counter's whole number in the language's format
+//    («3,442,302,898», «44 054 328»); a stop by counted events ends within one frame step of the stop moment, two when
+//    the stop falls within the event's own frame (run_spec's extra frame); the off-grid value as the slider takes it
+//    (its fine steps from the lowest value); a long column name among the plot's choices does not widen the page.
 //
 // Run against a PRIVATE server (never the shared one on 8479) whose recordings and atlases were built by the code under
 // test: a screen opens an atlas only with the key the server would build now (integrator D11), so the committed fixture
@@ -70,6 +81,9 @@ const SHOTS = process.env.SHOTS || "/pw/shots";
 mkdirSync(SHOTS, { recursive: true });
 const WORLD = process.argv[4] || "s98_atlas_toy";
 const CYR = /[Ѐ-ӿ]/;  // i18n-ok: recognises Cyrillic
+// a whole number as ui.js num writes it: digits, or groups of three after the first separated by «,» (English) or a
+// (narrow) no-break space (Russian)
+const WHOLE = /^(?:\d+|\d{1,3}(?:[,\s ]\d{3})+)$/;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
 const check = (name, ok, info = {}) => { if (!ok) failed++; console.log(JSON.stringify({ check: `${LANG} ${name}`, ok: !!ok, ...info })); };
@@ -219,9 +233,23 @@ const visibleText = (page) => page.evaluate(() => document.getElementById("demo"
 async function common(page, tag, W, errs) {
   const sw = await page.evaluate(() => document.scrollingElement.scrollWidth);
   check(`${tag}: no horizontal scroll`, sw <= W, { scrollWidth: sw, width: W });
+  // step I-F: the top bar keeps its items within the window (W35b: u35 in Russian at 1280 px, «?» ended at 1284 px), and
+  // every action of its right-hand side is on the bar or in its ☰ menu (demo.js applyFold, demo.css .dm-c1, .dm-c2)
+  const tb = await page.evaluate(() => {
+    const bar = document.querySelector(".dm-top"), shown = (e) => !!e && !!e.offsetParent && e.getBoundingClientRect().width > 0;
+    const over = [...bar.children].filter((c) => shown(c) && c.getBoundingClientRect().right > innerWidth + 0.5).map((c) => c.className || c.tagName);
+    const menu = shown(bar.querySelector(".dm-menu > summary"));
+    const acts = { how: ".dm-how", live: ".dm-live", theme: "#dm-theme", help: ".dm-help" };
+    const lost = Object.entries(acts).filter(([, q]) => bar.querySelector(`:scope > ${q}`) && !shown(bar.querySelector(`:scope > ${q}`)) && !menu).map(([k]) => k);
+    return { over, lost, compact: bar.dataset.compact, fold: bar.dataset.fold };
+  });
+  check(`${tag}: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)`, !tb.over.length && !tb.lost.length, tb);
   const txt = await visibleText(page);
   if (LANG === "en") check(`${tag}: no Cyrillic in the visible text`, !CYR.test(txt), { sample: (txt.match(/.{0,30}[Ѐ-ӿ].{0,30}/) || [""])[0] });  // i18n-ok
-  else check(`${tag}: the tabs in Russian`, viz.screens.map((s) => tr(s.label || { watch: "Watch", explore: "Explore", lab: "Lab work" }[s.kind])).every((s) => txt.includes(s)) && CYR.test(txt));
+  else {  // the tabs' labels, and the folded Explore screens' in the select's options (F3-1)
+    const bar = await page.evaluate(() => [...document.querySelectorAll(".dm-top .dm-tabs > .dm-tab:not([hidden])")].map((x) => (x.tagName === "SELECT" ? [...x.options].map((o) => o.text).join(" | ") : x.innerText)).join(" | "));
+    check(`${tag}: the tabs in Russian`, viz.screens.map(tabLabel).every((s) => bar.includes(s)) && CYR.test(txt) && CYR.test(bar), { bar });
+  }
   check(`${tag}: no page error`, errs.length === 0, { errs });
   // review R2-P F8: broader checks of the language: no raw value or placeholder anywhere; in Russian no English word
   const raw = txt.match(/.{0,25}(\b(undefined|NaN|null|true|false)\b|\[object|\{[a-z_]+(:[^}]*)?\}).{0,25}/);
@@ -271,6 +299,22 @@ async function common(page, tag, W, errs) {
 }
 // a slider's control row by its parameter; a detent by its value
 const detent = (page, param, k) => page.locator(`.dm-screen:not([hidden]) .dm-ctl[data-param="${param}"] .dm-detent`).nth(k);
+// EX2b F3-1: whether the Explore screens fold into the select at this width (explore.js foldsExplore, computed here), an
+// option's text (explore.js foldText) and the way to a screen: its tab, or the select's option when folded
+const folds = (W) => exploreScreens.length >= 2 && ((viz.screens || []).length > 5 || W < 1000);
+// step I-F: they fold too where the bar, measured with their tabs, does not keep its one line (explore.js barPlan; the
+// bar says so, data-fold="measured", only at 1000 px or more where the rule keeps the tabs)
+const measuredFold = (page) => page.evaluate(() => (document.querySelector(".dm-top") || { dataset: {} }).dataset.fold === "measured");
+const foldsOn = async (page, W) => folds(W) || await measuredFold(page);
+const foldExp = (s, W) => { const l = s.label; return !l || l === "Explore" || (l.$t === "Explore" && !l.a) ? tr("Explore") : W < 1000 ? tr(l) : tr("Explore: {screen}", { screen: tr(l) }); };
+const tabLabel = (s) => tr(s.label || { watch: "Watch", explore: "Explore", lab: "Lab work" }[s.kind]);
+async function goTab(page, id) {
+  const sc = viz.screens.find((x) => x.id === id);
+  if (sc && sc.kind === "explore" && await page.locator(".dm-top select.dm-fold:not([hidden])").count()) await page.selectOption(".dm-top select.dm-fold", id);
+  else await page.locator(`.dm-tab[data-screen="${id}"]`).click();
+}
+// the bar's stops as shown: a tab's text, or the select's chosen option's
+const tabTexts = (page) => page.evaluate(() => [...document.querySelectorAll(".dm-top .dm-tabs > .dm-tab:not([hidden])")].map((x) => (x.tagName === "SELECT" ? x.options[x.selectedIndex].text : x.innerText).trim()));
 // choose a grid value of a control: its detent (a slider) or its button (a toggle, a select)
 const choose = (page, c, v) => (isNum(c) ? detent(page, c.param, c.values.indexOf(v))
   : page.locator(`.dm-screen:not([hidden]) .dm-ctl[data-param="${c.param}"] .dm-ctl-seg button[data-value='${JSON.stringify(v)}']`)).click();
@@ -299,9 +343,14 @@ for (const [W, H] of SIZES) {
       }
     };
     await note();
-    const tabs = await page.locator(".dm-tab").allInnerTexts();
-    const want = viz.screens.map((s) => tr(s.label || { watch: "Watch", explore: "Explore", lab: "Lab work" }[s.kind]));  // a screen's own label (the toy's «Throws»)
-    check(`${tag0} tabs`, tabs.length === want.length && want.every((w, i) => tabs[i].includes(w)), { tabs, want });
+    const tabs = await tabTexts(page), foldW = await foldsOn(page, W);
+    // a screen's own label (the toy's «Throws»); the folded Explore screens one stop, the select naming the one shown (F3-1)
+    const want = [];
+    for (const s of viz.screens) {
+      if (foldW && s.kind === "explore") { if (!want.includes("fold")) want.push("fold"); } else want.push(tabLabel(s));
+    }
+    const wantT = want.map((w) => (w === "fold" ? foldExp(explore, W) : w));
+    check(`${tag0} tabs`, tabs.length === wantT.length && wantT.every((w, i) => tabs[i].includes(w)), { tabs, want: wantT });
     const nums = mfE.controls.filter(isNum);
     const sl = await page.evaluate(() => [...document.querySelectorAll(".dm-screen:not([hidden]) .dm-slider")].map((s) => ({ min: s.min, max: s.max, step: s.step })));
     check(`${tag0} explore (site): the sliders' positions are the grid's values only`, sl.length === nums.length
@@ -427,14 +476,79 @@ for (const [W, H] of SIZES) {
     // switching tabs keeps the state
     const vals = await page.evaluate(`${X}.values()`);
     const other = viz.screens.find((s) => s.id !== SID);
-    await page.locator(`.dm-tab[data-screen="${other.id}"]`).click();
+    await goTab(page, other.id);
     await page.waitForFunction((s) => document.querySelector(`.dm-screen[data-screen="${s}"]`) && !document.querySelector(`.dm-screen[data-screen="${s}"]`).hidden, other.id, { timeout: 20000 });
     check(`${tag0} the tab is in the address`, new URL(page.url()).searchParams.get("screen") === other.id);
-    await page.locator(`.dm-tab[data-screen="${SID}"]`).click();
+    await goTab(page, SID);
+    await page.waitForFunction((s) => !document.querySelector(`.dm-screen[data-screen="${s}"]`).hidden, SID, { timeout: 20000 });
     check(`${tag0} switching tabs keeps Explore's controls`, JSON.stringify(await page.evaluate(`${X}.values()`)) === JSON.stringify(vals));
     await ctx.close();
   }
   if (!exploreScreens.length) skip(`${tag0} explore (the world has no Explore screen)`);
+  // --- EX2b F3-1: the Explore screens folded into a select (more than five tabs, or below 1000 px with two or more) ----
+  if (exploreScreens.length >= 2) {
+    const ctx = await br.newContext({ viewport: { width: W, height: H } });
+    await asSite(ctx);
+    const [e1, e2] = exploreScreens, non = viz.screens.find((s) => s.kind !== "explore");
+    const { page, errs } = await open(ctx, e1.id);
+    const state = () => page.evaluate(() => {
+      const f = document.querySelector(".dm-top select.dm-fold"), r = f && f.getBoundingClientRect(), bar = document.querySelector(".dm-top .dm-tabs").getBoundingClientRect();
+      return { has: !!f, shown: !!f && !f.hidden && !!f.offsetParent, value: f ? f.value : null, on: !!f && f.classList.contains("on"),
+        text: f && f.selectedIndex >= 0 ? f.options[f.selectedIndex].text : null, options: f ? [...f.options].filter((o) => !o.hidden).map((o) => [o.value, o.text]) : [],
+        exTabs: [...document.querySelectorAll(".dm-top button.dm-tab")].filter((b) => !b.hidden && b.offsetParent && b.closest(".dm-tabs")).map((b) => b.dataset.screen),
+        inBar: !r || (r.left >= bar.left - 1 && r.right <= bar.right + 1 && r.right <= innerWidth), screen: new URL(location.href).searchParams.get("screen") };
+    });
+    let st = await state();
+    const mFold = await measuredFold(page), fold = folds(W) || mFold, exIds = exploreScreens.map((s) => s.id);
+    check(`${tag0} I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)`, !mFold || (!folds(W) && W >= 1000), { mFold });
+    check(`${tag0} F3-1: the Explore screens ${fold ? "fold into the select" : "keep their tabs"} at ${W} px (${viz.screens.length} tabs, ${exploreScreens.length} Explore)`,
+      st.has && st.shown === fold && (fold ? !st.exTabs.some((x) => exIds.includes(x)) : exIds.every((x) => st.exTabs.includes(x))), st);
+    if (fold) {
+      const wantOpts = exploreScreens.map((s) => [s.id, `◎ ${foldExp(s, W)}`]);
+      check(`${tag0} F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)`, JSON.stringify(st.options) === JSON.stringify(wantOpts), { got: st.options, want: wantOpts });
+      check(`${tag0} F3-1: the select shows the Explore screen open, accented, inside the bar`, st.value === e1.id && st.on && st.text === `◎ ${foldExp(e1, W)}` && st.inBar, st);
+      await page.selectOption(".dm-top select.dm-fold", e2.id);
+      await page.waitForFunction((s) => !document.querySelector(`.dm-screen[data-screen="${s}"]`)?.hidden, e2.id, { timeout: 20000 }).catch(() => {});
+      st = await state();
+      check(`${tag0} F3-1: choosing an option opens that screen (the address follows)`, st.screen === e2.id && st.value === e2.id && st.on, st);
+      // the name shown (the second screen's, «Throws») is whole: the select's text fits its box (a phone's third of the bar; «Исследование: …» did not)
+      const fits = await page.evaluate(() => { const f = document.querySelector(".dm-top select.dm-fold"), c = document.createElement("canvas").getContext("2d");
+        c.font = getComputedStyle(f).font; const cs = getComputedStyle(f);
+        return { text: c.measureText(f.options[f.selectedIndex].text).width, box: f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 16 }; });
+      check(`${tag0} F3-1: the select's name is shown whole (not cut with an ellipsis)`, fits.text <= fits.box, fits);
+      if (non) {
+        await page.locator(`.dm-tab[data-screen="${non.id}"]`).click();
+        await page.waitForFunction((s) => !document.querySelector(`.dm-screen[data-screen="${s}"]`)?.hidden, non.id, { timeout: 20000 }).catch(() => {});
+        st = await state();
+        check(`${tag0} F3-1: on another screen the select reads «◎ Explore», not accented`, st.screen === non.id && st.value === "" && !st.on && st.text === `◎ ${tr("Explore")}`, st);
+        // the tabs' arrows: from the tab before the fold, → reaches the select and opens the Explore screen last shown
+        const ids = viz.screens.map((s) => s.id), before = ids.slice(0, ids.indexOf(e1.id)).reverse().map((id) => viz.screens.find((s) => s.id === id)).find((s) => s.kind !== "explore");
+        if (before) {
+          await page.locator(`.dm-tab[data-screen="${before.id}"]`).focus();
+          await page.keyboard.press("ArrowRight");
+          await page.waitForFunction((s) => !document.querySelector(`.dm-screen[data-screen="${s}"]`)?.hidden, e2.id, { timeout: 20000 }).catch(() => {});
+          st = await state();
+          const foc = await page.evaluate(() => document.activeElement && document.activeElement.classList.contains("dm-fold"));
+          check(`${tag0} F3-1: → on the tab before reaches the select and opens the Explore screen last shown`, foc && st.screen === e2.id && st.value === e2.id, { foc, ...st });
+        } else skip(`${tag0} F3-1: → into the select (no tab before the Explore screens)`);
+      }
+      await page.screenshot({ path: `${SHOTS}/demo_${WORLD}_fold_${LANG}_${tag0}.png` });
+      await page.locator(".dm-top select.dm-fold").screenshot({ path: `${SHOTS}/demo_${WORLD}_fold_select_${LANG}_${tag0}.png` });
+    }
+    // the fold follows the viewport's width: across 1000 px it appears or goes (a world of five tabs or fewer)
+    if (viz.screens.length <= 5) {
+      const W2 = W < 1000 ? 1280 : 390;
+      await page.setViewportSize({ width: W2, height: H });
+      await settle(page);
+      st = await state();
+      const f2 = await foldsOn(page, W2);
+      check(`${tag0} F3-1: at ${W2} px the fold ${f2 ? "appears" : "goes"} as the width changes`, st.shown === f2 && (f2 ? !st.exTabs.some((x) => exIds.includes(x)) : exIds.every((x) => st.exTabs.includes(x))), st);
+      await page.setViewportSize({ width: W, height: H });
+      await settle(page);
+    }
+    await common(page, `${tag0} F3-1`, W, errs);
+    await ctx.close();
+  } else skip(`${tag0} F3-1: the fold of the Explore screens (the world has fewer than two)`);
   // --- Explore on the server: snapping near a detent, an off-grid value computed live ----------------------------------
   for (const [ei, explore] of exploreScreens.entries()) {
     const SID = explore.id, mfE = mfOf[SID], varied = variedOf(mfE), firstRefused = mfE ? mfE.points.findIndex((p) => p[2] >= 1) : -1;
@@ -490,8 +604,11 @@ for (const [W, H] of SIZES) {
       check(`${tag0} explore (server): a late «Another sample» reply does not replace a later pick (R2-P F3)`, posted >= 1 && st.v === other && st.shown === other && !st.live, { other, posted, st });
       await page.unroute(routeRe);
     } else skip(`${tag0} explore (server): «Another sample» (time not "buildup")`);
-    const off = Number((vs[k] + 0.5 * gap).toPrecision(3));
-    await setSlider(varied.param, off);
+    // an off-grid value half-way between two detents, as the slider takes it: a range input holds its min plus a whole
+    // number of steps (the fine step, 1/20 of the smallest gap, from the lowest value: u34's q 0.02 is 0.0199 there),
+    // and the player names a value off the grid to 3 significant digits (explore.js valueOf; W34b)
+    await setSlider(varied.param, Number((vs[k] + 0.5 * gap).toPrecision(3)));
+    const off = await page.evaluate((p) => Number(Number(document.querySelector(`.dm-screen:not([hidden]) .dm-ctl[data-param="${p}"] .dm-slider`).value).toPrecision(3)), varied.param);
     let live = false;
     try {
       await until(`X.point() && X.point().live && X.point().values[${P}] === ${off}`, 90000);
@@ -869,6 +986,22 @@ for (const [W, H] of SIZES) {
         check(`${tagS} (phone): the view, a control, «Measure»${manual ? ", «⏱ Stop»" : ""} and the time bar on the screen together (D12)`,
           inView(vis.canvas) && inView(vis.measure) && inView(vis.bar) && inView(vis.ctl) && (!manual || inView(vis.stop)), vis);
       }
+      // a long column name among the plot's choices does not widen the page (W37b: u37's part 5 in Russian made the
+      // phone page 407 px wide; demo.css .dm-work-head: the select shrinks within its label, cut with an ellipsis)
+      {
+        const wide = await page.evaluate(() => {
+          const s = document.querySelector(".dm-screen:not([hidden]) .dm-work-head select");
+          if (!s) return null;
+          const o = document.createElement("option");
+          o.textContent = "a column whose name is very long, ".repeat(5);
+          s.append(o);
+          const sw = document.documentElement.scrollWidth;
+          o.remove();
+          return sw;
+        });
+        if (wide === null) skip(`${tagS}: a long column name in the plot's selects (no select)`);
+        else check(`${tagS}: a long column name in the plot's selects does not widen the page (W37b)`, wide <= W, { wide, W });
+      }
       await page.evaluate(() => { document.querySelector(".dm-screens").scrollTop = 0; window.scrollTo(0, 0); });
       await settle(page);
       await page.screenshot({ path: `${SHOTS}/demo_${WORLD}_lab${k + 1}_${LANG}_${tag0}.png` });
@@ -879,7 +1012,8 @@ for (const [W, H] of SIZES) {
     const tb = await page.evaluate(() => { const b = document.querySelector(".dm-screen:not([hidden]) .dm-table-box"); return { sw: b.scrollWidth, cw: b.clientWidth }; });
     check(`${tag0} lab: the table scrolls inside its box`, tb.cw <= W);
     // D7: Space on a focused tab opens it (the tab's own key), not the playback
-    const tabOther = viz.screens.find((s) => s.id !== lab.id);
+    const foldL = await foldsOn(page, W);
+    const tabOther = viz.screens.find((s) => s.id !== lab.id && !(foldL && s.kind === "explore"));  // a real tab
     if (tabOther) {
       await page.locator(`.dm-tab[data-screen="${tabOther.id}"]`).focus();
       await page.keyboard.press("Space");
@@ -968,10 +1102,15 @@ for (const [W, H] of SIZES) {
     // a stop by counted events (F2): the point ends after_s after the first kind to reach its count (or its own frame)
     const evs = ex.stop && ex.stop.events;
     if (evs) {
-      const r = await page.evaluate(`(() => { const W = ${X}.point().W, out = {}; for (const e of W.events) { for (const k of [e.kind, e.name]) if (k in ${JSON.stringify(evs)}) (out[k] = out[k] || []).push(e.t); } return { out, tEnd: ${X}.point().tEnd, dt: W.frames.length > 1 ? W.frames[1].t - W.frames[0].t : 0 }; })()`);
+      const r = await page.evaluate(`(() => { const W = ${X}.point().W, out = {}; for (const e of W.events) { for (const k of [e.kind, e.name]) if (k in ${JSON.stringify(evs)}) (out[k] = out[k] || []).push(e.t); } return { out, tEnd: ${X}.point().tEnd, dt: W.frames.length > 1 ? W.frames[1].t - W.frames[0].t : 0, ts: W.frames.map((f) => f.t) }; })()`);
       const firsts = Object.entries(evs).map(([k, n]) => (r.out[k] || [])[n - 1]).filter((x) => x !== undefined);
-      const stopT = Math.min(...firsts) + (ex.stop.after_s || 0);
-      check(`${tagX}: the point stops after_s after the first counted event kind (F2)`, firsts.length > 0 && r.tEnd >= stopT - 1e-9 && r.tEnd <= stopT + r.dt + 1e-9, { ...r, stopT });
+      const tEv = Math.min(...firsts), stopT = tEv + (ex.stop.after_s || 0), tol = 1e-9 * Math.max(1, Math.abs(stopT));
+      // headless.run_spec: the first frame at or after the stop moment ends the point, except when the stop moment falls
+      // within the stop event's own frame: then one more frame a full step later (review R2-F F3). The end lies in
+      // [stopT, stopT + dt], or in that case in [stopT + dt, stopT + 2 dt] (W34b: u34's «Inspiral» ended 1.87 dt after)
+      const evFrameT = r.ts.find((t) => t >= tEv - tol), own = evFrameT !== undefined && evFrameT >= stopT - tol;
+      const lo = stopT + (own ? r.dt : 0) - tol, hi = stopT + (own ? 2 : 1) * r.dt + tol;
+      check(`${tagX}: the point stops after_s after the first counted event kind (F2)`, firsts.length > 0 && r.tEnd >= lo && r.tEnd <= hi, { out: r.out, tEnd: r.tEnd, dt: r.dt, stopT, own, lo, hi });
     } else skip(`${tagX}: a stop by counted events (none)`);
     // «CSV of this point» (F7): standard only, one row per frame up to the time shown
     const btn = page.locator(".dm-screen:not([hidden]) .dm-point-csv");
@@ -1024,7 +1163,9 @@ for (const [W, H] of SIZES) {
           if (!c) continue;
           const okc = rows.every((r) => !r.cols[c.id] || (Number.isInteger(r.cols[c.id].v) && Math.abs(r.cols[c.id].e - (i.error === "poisson" ? (r.cols[c.id].v > 0 ? Math.sqrt(r.cols[c.id].v) : 1) : Number(i.error))) < 1e-12));
           const texts = cells.map((r) => (r[colIdx(c.id)] || { text: "" }).text);
-          check(`${tagS}: the counter «${id}» reads whole counts with ${i.error === "poisson" ? "√N" : "its exact count"} (F4)`, okc && texts.every((x) => (i.error === "poisson" ? /^\d[\d,\s ]* ± \d/.test(x) : /^\d+$/.test(x))), { texts });
+          // an exact count is a whole number in the language's format, «3,442,302,898», «44 054 328» (ui.js num's
+          // thousands separator; W37b: /^\d+$/ failed u37's part-5 trial counts)
+          check(`${tagS}: the counter «${id}» reads whole counts with ${i.error === "poisson" ? "√N" : "its exact count"} (F4)`, okc && texts.every((x) => (i.error === "poisson" ? /^\d[\d,\s ]* ± \d/.test(x) : WHOLE.test(x))), { texts });
         }
         for (const id of sigmas) {
           const c = st.columns.find((x) => x.from === id);

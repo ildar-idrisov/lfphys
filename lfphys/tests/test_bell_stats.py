@@ -116,9 +116,10 @@ def _ports(n_det, angle):
     return list(P), list(P[:n_det])
 
 
-def _enumerated_slot(state, angle_a, angle_b, na, nb, eta_a, eta_b, pd_a, pd_b, mu, nmax=12):
+def _enumerated_slot(state, angle_a, angle_b, na, nb, eta_a, eta_b, pd_a, pd_b, mu, nmax=12, modes=None):
     """The slot's outcome probabilities by enumeration (a second method): each pair's ports (Born), each photon's
-    detection, an OR over a Poisson number of pairs (truncated at nmax) and over the dark clicks."""
+    detection, an OR over a Poisson number of pairs (or a K-mode thermal one: the negative binomial's weights;
+    truncated at nmax) and over the dark clicks."""
     all_a, _ = _ports(na, angle_a)
     all_b, _ = _ports(nb, angle_b)
     P = Q.joint_probabilities(state, all_a, all_b)
@@ -146,7 +147,12 @@ def _enumerated_slot(state, angle_a, angle_b, na, nb, eta_a, eta_b, pd_a, pd_b, 
     else:
         total, power = {}, {(0, 0): 1.0}
         for n in range(nmax + 1):
-            w = math.exp(-mu) * mu ** n / math.factorial(n)
+            if modes is None:
+                w = math.exp(-mu) * mu ** n / math.factorial(n)
+            else:  # Gamma(n + K) / (Gamma(K) n!) p^K (1 - p)^n, p = K / (K + mu)
+                p = modes / (modes + mu)
+                w = math.exp(math.lgamma(n + modes) - math.lgamma(modes) - math.lgamma(n + 1)
+                             + modes * math.log(p) + n * math.log1p(-p))
             for k, p in power.items():
                 total[k] = total.get(k, 0.0) + w * p
             power = orconv(power, pair)
@@ -386,3 +392,149 @@ def test_background_raises_the_threshold_as_shalm_reports():
     for r in (0.15, 0.2, 0.25, 0.3):
         assert BS.best_j(Q.eberhard_state(r), 0.72, 0.72, pa, pb, mu, starts=4)[0] < 0
     assert BS.best_j(Q.eberhard_state(0.25), 0.735, 0.735, pa, pb, mu, starts=4)[0] > 0
+
+
+
+# --- EX2b (design §2.4, §2.5): thermal pairs, Gisin and Gisin's slot table, heralding, per-side thresholds ----------
+@pytest.mark.parametrize("na,nb,mu,K", [(1, 1, 0.05, 1.0), (2, 2, 0.3, 3.0), (2, 1, 1.5, 0.7), (1, 1, 0.8, 10.0)])
+def test_thermal_slot_probabilities_against_an_enumeration(na, nb, mu, K):
+    for _ in range(3):
+        state = Q.werner(Q.eberhard_state(rng.uniform(-3, 3)), rng.uniform(0.7, 1.0))
+        aa, ab = rng.uniform(0, math.pi, 2)
+        ea, eb = rng.uniform(0.5, 1, na), rng.uniform(0.5, 1, nb)
+        pa, pb = rng.uniform(0, 0.05, na), rng.uniform(0, 0.05, nb)
+        got = BS.slot_probabilities(state, _ports(na, aa)[1], _ports(nb, ab)[1], ea, eb, pa, pb, mu, "thermal", K)
+        ref = _enumerated_slot(state, aa, ab, na, nb, ea, eb, pa, pb, mu, nmax=150, modes=K)
+        assert got.sum() == pytest.approx(1.0, abs=1e-14)
+        assert got == pytest.approx(ref, abs=1e-12)
+
+
+def test_pair_pgf_limits_and_refusals():
+    """K → ∞ is the Poisson law to 1e-12 (and K = inf exactly); K = 1 the geometric law 1/(1 + μ(1 − q)); one pair
+    gives q; a thermal law without modes, modes with the Poisson law, or K ≤ 0 is refused."""
+    for q in (0.0, 0.3, 0.99, 1.0):
+        for mu in (1e-4, 0.0035, 0.3, 2.0):
+            poi = math.exp(-mu * (1 - q))
+            assert float(BS.pair_pgf(q, mu, "thermal", 1e12)) == pytest.approx(poi, abs=1e-12)
+            assert float(BS.pair_pgf(q, mu, "thermal", math.inf)) == poi
+            assert float(BS.pair_pgf(q, mu, "thermal", 1.0)) == pytest.approx(1 / (1 + mu * (1 - q)), rel=1e-14)
+    assert BS.pair_pgf(0.25) == 0.25
+    t_inf = BS.slot_probabilities(Q.eberhard_state(-2.9), [Q.polarizer_projectors(1.6)[0]],
+                                  [Q.polarizer_projectors(-0.1)[0]], 0.786, 0.762, 1e-6, 1e-6, 3.5e-3, "thermal", 1e12)
+    t_poi = BS.slot_probabilities(Q.eberhard_state(-2.9), [Q.polarizer_projectors(1.6)[0]],
+                                  [Q.polarizer_projectors(-0.1)[0]], 0.786, 0.762, 1e-6, 1e-6, 3.5e-3)
+    assert t_inf == pytest.approx(t_poi, abs=1e-12)
+    for bad in (("thermal", None), ("poisson", 3.0), ("thermal", 0.0), ("thermal", -1.0), ("gauss", None)):
+        with pytest.raises(ValueError):
+            BS.pair_pgf(0.5, 0.1, *bad)
+
+
+def _former_world_gg_table(P, eta_a, eta_b, pd_a, pd_b, mu):
+    """The u37 world's former ``Law.slot_table(…, "gg")`` (visualizations/u37_bell_test/engine/experiment.py at HEAD
+    e9a89d7, with its ``or_tables``), kept here as the reference the engine's ``gisin_slot_table`` replaces."""
+    PZ = [np.diag([1.0, 0.0]).astype(complex), np.diag([0.0, 1.0]).astype(complex)]
+    CLICKS = np.array([0b01, 0b10, 0b00, 0b11], np.int64)
+    CODE_OF = np.array([2, 0, 1, 3], np.int64)
+
+    def or_tables(p1, p2):
+        out = np.zeros((4, 4))
+        for a1 in range(4):
+            for b1 in range(4):
+                w = p1[a1, b1]
+                if w == 0.0:
+                    continue
+                for a2 in range(4):
+                    for b2 in range(4):
+                        out[CODE_OF[CLICKS[a1] | CLICKS[a2]], CODE_OF[CLICKS[b1] | CLICKS[b2]]] += w * p2[a2, b2]
+        return out
+
+    both = P[:2, :2] / P[:2, :2].sum()
+    w_both, w_a, w_b = float(P[:2, :2].sum()), float(P[:2, 2].sum()), float(P[2, :2].sum())
+    t1 = BS.slot_probabilities(np.diag(both.ravel()).astype(complex), PZ, PZ, eta_a, eta_b, pd_a, pd_b, mu * w_both)
+    pa = P[:2, 2] / max(P[:2, 2].sum(), 1e-300)
+    t2 = BS.slot_probabilities(np.diag(np.kron(pa, [0.5, 0.5])).astype(complex), PZ, PZ, eta_a, 0.0, 0.0, 0.0, mu * w_a)
+    pb = P[2, :2] / max(P[2, :2].sum(), 1e-300)
+    t3 = BS.slot_probabilities(np.diag(np.kron([0.5, 0.5], pb)).astype(complex), PZ, PZ, 0.0, eta_b, 0.0, 0.0, mu * w_b)
+    return or_tables(or_tables(t1, t2), t3)
+
+
+def test_gisin_slot_table_equals_the_worlds_former_table():
+    """V53 (f): the table moved from the world into the engine is the same to 1e-15 on 50 random set-ups (photons and
+    spins, one or two detectors' efficiencies per station, dark clicks, pairs per slot)."""
+    from lfphys.theories.alternatives import local_hidden as LHV
+    worst = 0.0
+    for k in range(50):
+        state = "phi_plus" if k % 2 else "singlet"
+        a, b = rng.normal(size=3), rng.normal(size=3)
+        if state == "phi_plus":
+            a, b = LHV.poincare(rng.uniform(0, math.pi)), LHV.poincare(rng.uniform(0, math.pi))
+        P = LHV.gisin_gisin_table(a / np.linalg.norm(a), b / np.linalg.norm(b), state)
+        ea = rng.uniform(0.3, 1, 2) if k % 3 else float(rng.uniform(0.3, 1))
+        eb = float(rng.uniform(0.3, 1))
+        pa, pb = rng.uniform(0, 0.05, 2), float(rng.uniform(0, 0.05))
+        mu = float(rng.uniform(0, 0.5))
+        got = BS.gisin_slot_table(P, ea, eb, pa, pb, mu)
+        worst = max(worst, float(np.max(np.abs(got - _former_world_gg_table(P, ea, eb, pa, pb, mu)))))
+    assert worst <= 1e-15
+
+
+@pytest.mark.parametrize("n_det,mu", [((2, 2), 0.4), ((1, 1), 0.4), ((1, 2), None), ((1, 1), None)])
+def test_gisin_slot_table_against_a_monte_carlo_of_the_model(n_det, mu):
+    """Gisin and Gisin's model sampled pair by pair (``local_hidden.gisin_gisin``: ±1 or no outcome per particle),
+    Poisson pairs per trial (or one), each particle with an outcome detected with η by the detector behind its port
+    (one detector: only the «+» port), dark clicks, outcomes by the threshold detectors' union: the frequencies
+    equal ``gisin_slot_table`` within 5σ."""
+    from lfphys.theories.alternatives import local_hidden as LHV
+    n = 200_000
+    a, b = LHV.poincare(0.3), LHV.poincare(1.2)
+    ea, eb, pa, pb = 0.8, 0.7, 0.01, 0.02
+    pairs = rng.poisson(mu, n) if mu is not None else np.ones(n, np.int64)
+    tot = int(pairs.sum())
+    A, B = LHV.gisin_gisin(a, b, tot, rng, state="phi_plus")
+    owner = np.repeat(np.arange(n), pairs)
+    masks = []
+    for out, eta, p_dark, nd in ((np.asarray(A), ea, pa, n_det[0]), (np.asarray(B), eb, pb, n_det[1])):
+        bit = np.where(out > 0, 1, np.where(out < 0, 2, 0))
+        if nd == 1:
+            bit = np.where(bit == 2, 0, bit)
+        bit = np.where(rng.random(tot) < eta, bit, 0)
+        m = np.zeros(n, np.int64)
+        np.bitwise_or.at(m, owner, bit)
+        dark = np.zeros(n, np.int64)
+        for k in range(nd):
+            dark |= np.where(rng.random(n) < p_dark, 1 << k, 0)
+        masks.append(m | dark)
+    order = {1: (1, 0), 2: (1, 2, 0, 3)}  # the click masks of the outcomes "+", "0" / "+", "-", "0", "+-"
+    code = [{mk: i for i, mk in enumerate(order[nd])} for nd in n_det]
+    oa = np.array([code[0][x] for x in masks[0]])
+    ob = np.array([code[1][x] for x in masks[1]])
+    f = np.zeros((len(order[n_det[0]]), len(order[n_det[1]])))
+    np.add.at(f, (oa, ob), 1.0 / n)
+    ref = BS.gisin_slot_table(LHV.gisin_gisin_table(a, b, "phi_plus"), ea, eb, pa, pb, mu, n_detectors=n_det)
+    assert ref.sum() == pytest.approx(1.0, abs=1e-13)
+    assert np.all(np.abs(f - ref) < 5 * np.sqrt(ref * (1 - ref) / n) + 1e-12)
+
+
+def test_heralding_efficiency_covers_its_binomial_error():
+    """Klyshko's C/S_B: of S_B registered photons at B, each partner registered at A with η_A: the estimate is
+    unbiased and its error covers the spread of repetitions (2 000 runs of S_B = 5 000)."""
+    assert BS.heralding_efficiency(786, 1000) == pytest.approx((0.786, math.sqrt(0.786 * 0.214 / 1000)), rel=1e-15)
+    assert BS.heralding_efficiency(0, 0) == (None, None)
+    with pytest.raises(ValueError):
+        BS.heralding_efficiency(11, 10)
+    eta, S = 0.762, 5000
+    est = np.array([BS.heralding_efficiency(rng.binomial(S, eta), S) for _ in range(2000)])
+    assert abs(est[:, 0].mean() - eta) < 5 * est[:, 0].std() / math.sqrt(len(est))
+    assert est[:, 1].mean() == pytest.approx(est[:, 0].std(), rel=0.06)
+
+
+def test_threshold_with_per_side_backgrounds():
+    """``p_dark_b`` None is the same background at both stations; the largest J over Eberhard's states and the angles
+    does not depend on which station has which background (J's form is symmetric under exchanging the stations with
+    their settings); a fixed state's threshold is unchanged by the keyword."""
+    j1 = BS.best_eberhard_j(0.75, 0.75, 8.9e-7, 3.2e-7, 5e-4, starts=3)
+    j2 = BS.best_eberhard_j(0.75, 0.75, 3.2e-7, 8.9e-7, 5e-4, starts=3)
+    assert j1[0] > 0 and j1[0] == pytest.approx(j2[0], rel=1e-6)
+    s = Q.eberhard_state(-1.0)
+    assert BS.threshold_efficiency(s, 1e-4, 0.01, starts=2, tol=1e-3) == BS.threshold_efficiency(
+        s, 1e-4, 0.01, starts=2, tol=1e-3, p_dark_b=1e-4)

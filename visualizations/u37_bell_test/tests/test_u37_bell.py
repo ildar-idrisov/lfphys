@@ -30,9 +30,9 @@ EXP = __import__("u37_bell_test.engine.experiment", fromlist=["Law"])
 
 def run(preset, seconds=1.0, seed=1, **params):
     """A stream world for ``seconds`` of world time (10⁴ pairs per second: about 4 600 coincidences per second), in
-    ten steps; a slots world for 10⁹ slots."""
+    ten steps; a slots world for 10⁹ slots; a pulsed world past its expected stop."""
     h = Harness(V, preset, params or None, seed=seed)
-    tend = 1000.0 if h.sim.slots_mode else seconds
+    tend = 1000.0 if h.sim.slots_mode else (1.3 * h.sim.t_expect if h.sim.pulsed_mode else seconds)
     for k in range(1, 11):
         h.run_to(tend * k / 10)
     return h
@@ -67,8 +67,13 @@ def test_every_preset_runs_and_no_check_fails(preset):
     for c in h.checks().values():  # the player's own verdict for checks without an explicit ok (info: no verdict)
         if "ok" not in c and not c.get("info") and c["ref"] is not None and c["rel"] is not None:
             assert abs(c["rel"]) <= max(c["tol"], 1e-12), c
-    assert h.of("header")[0]["title"]["$t"] == "Bell test: {law}"
-    assert h.sim.seg_counts["coinc"] > 2000
+    assert h.of("header")[0]["title"]["$t"] == ("Bell test: {setup}, pulsed trials" if h.sim.pulsed_mode
+                                                else "Bell test: {law}")
+    if h.sim.pulsed_mode:  # stopped at the N_χ fixed in advance
+        assert h.sim.counter.stopped and h.sim.counter.n_chi() == h.sim.PS["stop"]
+        assert [e["name"] for e in h.of("event")] == ["nchi_reached"]
+    else:
+        assert h.sim.seg_counts["coinc"] > 2000
 
 
 # --- the laws -----------------------------------------------------------------------------------------------

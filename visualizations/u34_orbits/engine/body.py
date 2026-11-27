@@ -3,8 +3,10 @@
 """Tracks of one test body: the computed orbit, held ahead of the world time and revealed as the time reaches it.
 
 Orchestration only (RULES.md §2.2, lfphys/LAYERS.md rule 5): the general-relativistic orbit comes from
-``lfphys.core.gravity.orbit_stream`` (exact Schwarzschild geodesic, events located by the integrator), the Newtonian
-one from ``lfphys.theories.approx.newton.integrate_body_regularized`` (Levi-Civita). Here: chunking, the time line (what is revealed when),
+``lfphys.core.gravity.orbit_stream`` (exact Schwarzschild geodesic, events located by the integrator), around a spinning
+hole from ``lfphys.core.gravity.kerr_orbit_stream`` (the equatorial Kerr geodesic, launched in the ring frame; EX2b §4),
+a radiating body's from ``lfphys.theories.approx.inspiral`` (the adiabatic inspiral, the transition and the plunge;
+EX2b §5), the Newtonian one from ``lfphys.theories.approx.newton.integrate_body_regularized`` (Levi-Civita). Here: chunking, the time line (what is revealed when),
 thinning of samples for drawing, and the measurements a run makes on its own orbit (apsides of the Newtonian
 orbit as zeros of r.v, the energy and angular momentum along it).
 
@@ -18,8 +20,8 @@ import time
 
 import numpy as np
 
-from lfphys.core.gravity import orbit_stream
-from lfphys.theories.approx import newton
+from lfphys.core.gravity import kerr_orbit_stream, orbit_stream
+from lfphys.theories.approx import inspiral, newton
 
 TWO_PI = 2.0 * math.pi
 MAX_KEEP = 96  # fine Newtonian chunks kept for exact states (frames, actions; ~10-30 chunks per orbit)
@@ -121,8 +123,10 @@ class GRTrack(Track):
         self.dyn = TWO_PI * max(r0, min(r_ref, 1e3 * r0)) ** 1.5
         self._chunk(self.t0 + 0.125 * self.dyn)  # the state at the start exists from construction on
 
+    max_turns = 2.0  # turns per chunk of the stream
+
     def _chunk(self, t_until):
-        ch = self.s.advance(t_until - self.t0, max_turns=2.0)
+        ch = self.s.advance(t_until - self.t0, max_turns=self.max_turns)
         t = ch["t"] + self.t0
         r, phi = ch["r"], ch["phi"]
         evs = []
@@ -132,10 +136,13 @@ class GRTrack(Track):
             e["tau"] += self.tau0
             e["x"], e["y"] = e["r"] * math.cos(e["phi"]), e["r"] * math.sin(e["phi"])
             evs.append(e)
-            if e["kind"] in ("horizon", "surface", "escape"):
+            if e["kind"] in ("horizon", "surface", "escape", "stop"):
                 self.end_event = e
-        self._push(t, r * np.cos(phi), r * np.sin(phi), r, self.s.clock_lag(r), ch["tau"] + self.tau0, evs)
+        self._push(t, r * np.cos(phi), r * np.sin(phi), r, self._lag(ch, r), ch["tau"] + self.tau0, evs)
         self.done = self.s.done
+
+    def _lag(self, ch, r):
+        return self.s.clock_lag(r)
 
     def state(self, t, exact=False):
         """Exact state at t (dense output of the integrator); after the end: the end state."""
@@ -165,6 +172,116 @@ class GRTrack(Track):
         out["phi"] = math.atan2(out["y"], out["x"])
         out.update(rate=float(self.s.clock_rate(out["r"])), lag=float(self.s.clock_lag(out["r"])), v_r=None, v_phi=None,
                    alive=True)
+        return out
+
+
+class KerrTrack(GRTrack):
+    """The equatorial geodesic around a spinning hole (core): lfphys.core.gravity.kerr_orbit_stream. The velocity is the
+    ring frame's (the zero-angular-momentum frame; at a = 0 the static observer's); E, L, E² − 1 are the launch's
+    (``e``, ``l``, ``em1`` as GRTrack's names them); ``launch`` holds the engine's classification of the launch with the
+    closed-form references (KerrOrbit's advance and radial period, the turning points from the roots of R(r)). The
+    stream stops above the outer horizon r₊ (1 + 10⁻⁶): the inner (Cauchy) horizon beyond is not modelled, and the
+    body's clock is not continued past the stop."""
+
+    def __init__(self, chi, r0, phi0, v_r, v_phi, *, t0=0.0, tau0=0.0, n_turn=240):
+        Track.__init__(self, t0, tau0)
+        self.s = kerr_orbit_stream.KerrOrbitStream(chi, r0, v_r, v_phi, phi0=phi0, n_turn=n_turn)
+        self.chi = float(chi)
+        self.launch = self.s.launch
+        self.info = dict(self.s.info)
+        self.e, self.l, self.em1 = self.s.E, self.s.L, self.s.em1
+        r_ref = self.info.get("r_apo") or r0
+        r_ref = r_ref if (r_ref and math.isfinite(r_ref)) else r0
+        self.dyn = TWO_PI * max(r0, min(r_ref, 1e3 * r0)) ** 1.5
+        self._chunk(self.t0)  # the launch instant itself (a start at a turning point is an apsis)
+        self._chunk(self.t0 + 0.125 * self.dyn)
+
+
+class InspiralTrack(GRTrack):
+    """A body of mass ratio q > 0 radiating gravitational waves around a Schwarzschild hole (theories/approx):
+    lfphys.theories.approx.inspiral.InspiralStream (the adiabatic inspiral on osculating geodesics, the transition, the
+    plunge on the last geodesic with its proper time to r = 0). Its samples carry the osculating p and e (NaN where the
+    body is off an osculating bound orbit); ``e``, ``l``, ``em1`` are the launch's geodesic constants. The clock's rate
+    is the osculating geodesic's, dτ/dt = (1 − 2M/r)/E(p, e) (exact: the osculating geodesic has the body's position
+    and velocity), in the plunge the last geodesic's; None in the transition while no osculating orbit exists."""
+
+    max_turns = 16.0  # an inspiral of 10⁴ turns is streamed in larger chunks (the samples are thinned for drawing)
+
+    def __init__(self, q, r0, phi0, v_r, v_phi, *, t0=0.0, tau0=0.0, n_turn=240):
+        Track.__init__(self, t0, tau0)
+        self.s = inspiral.InspiralStream(q, r0, v_r, v_phi, phi0=phi0, n_turn=n_turn)
+        self.q = float(q)
+        self.info = dict(self.s.info)
+        k = orbit_stream.local_velocity_to_constants(r0, v_r, v_phi)
+        self.e, self.l, self.em1 = k["e"], k["l"], k["em1"]
+        self.buf["p"], self.buf["e"] = np.zeros(0), np.zeros(0)
+        st = self.stage0 = self.s.stage  # "inspiral", or "transition" at once (ε_sep ≥ κ; an unstable circle)
+        self.p0 = float(self.s.p) if st == "inspiral" else float(r0)  # the osculating elements at the start
+        self.e0 = float(self.s.e) if st == "inspiral" else 0.0
+        r_ref = self.info.get("r_apo") or r0
+        r_ref = r_ref if (r_ref and math.isfinite(r_ref)) else r0
+        self.dyn = TWO_PI * max(r0, min(r_ref, 1e3 * r0)) ** 1.5
+        self._chunk(self.t0 + 0.125 * self.dyn)  # (the first chunk reports a start at a turning point itself)
+
+    def _chunk(self, t_until):
+        ch = self.s.advance(t_until - self.t0, max_turns=self.max_turns)
+        n = len(ch["t"])
+        t = ch["t"] + self.t0
+        r, phi = ch["r"], ch["phi"]
+        evs = []
+        for e in ch["events"]:
+            e = dict(e)
+            e["t"] += self.t0
+            e["tau"] += self.tau0
+            e["x"], e["y"] = e["r"] * math.cos(e["phi"]), e["r"] * math.sin(e["phi"])
+            evs.append(e)
+            if e["kind"] in ("horizon", "escape"):
+                self.end_event = e
+        self.buf["p"] = np.concatenate([self.buf["p"], np.asarray(ch["p"], float)])
+        self.buf["e"] = np.concatenate([self.buf["e"], np.asarray(ch["e"], float)])
+        self._push(t, r * np.cos(phi), r * np.sin(phi), r, np.full(n, np.nan), ch["tau"] + self.tau0, evs)
+        self.done = self.s.done
+
+    def rate(self, r, p, e):
+        """dτ/dt of the osculating geodesic (p, e) at r, the plunge's last geodesic in the plunge, else None."""
+        if p is not None and math.isfinite(p) and math.isfinite(e):
+            return (1.0 - 2.0 / r) / inspiral.constants(p, e)[0]
+        E = self.s.info.get("E_plunge")
+        if self.s.stage == "plunge" and E:
+            return (1.0 - 2.0 / r) / E
+        return None
+
+    def state(self, t, exact=False):
+        self.ensure(t)
+        if self.end_event is not None and t >= self.end_event["t"]:
+            e = self.end_event
+            rate = self.rate(e["r"], None, None)
+            return {"x": e["x"], "y": e["y"], "r": e["r"], "phi": e["phi"], "tau": e["tau"], "rate": rate,
+                    "lag": None if rate is None else 1.0 - rate, "v_r": None, "v_phi": None, "p": None, "e": None,
+                    "alive": False}
+        st = self.s.state_at(t - self.t0)
+        if st is None:
+            return self._interp(t)
+        r, phi = st["r"], st["phi"]
+        p, ecc = st.get("p"), st.get("e")
+        p = float(p) if p is not None and math.isfinite(p) else None
+        ecc = float(ecc) if (p is not None and ecc is not None and math.isfinite(ecc)) else None
+        rate = self.rate(r, p, ecc)
+        return {"x": r * math.cos(phi), "y": r * math.sin(phi), "r": r, "phi": phi, "tau": st["tau"] + self.tau0,
+                "rate": rate, "lag": None if rate is None else 1.0 - rate, "v_r": None, "v_phi": None, "p": p,
+                "e": ecc, "alive": True}
+
+    def _interp(self, t):
+        b = self.buf
+        if self.last is None and not len(b["t"]):
+            return None
+        ts = np.concatenate([[self.last["t"]] if self.last else [], b["t"]])
+        out = {}
+        for k in ("x", "y", "r", "tau"):
+            vs = np.concatenate([[self.last[k]] if self.last else [], b[k]])
+            out[k] = float(np.interp(t, ts, vs))
+        out["phi"] = math.atan2(out["y"], out["x"])
+        out.update(rate=None, lag=None, v_r=None, v_phi=None, p=None, e=None, alive=True)
         return out
 
 

@@ -188,20 +188,20 @@ def _screen_of(viz: dict, sid: str) -> dict:
 
 
 def check_declarations(viz: dict, spec: dict, header_meta: dict) -> list[str]:
-    """What needs the world built (design §2.1, §2.5; EX2 §5 F4, F7): the readouts and the instruments' measurables in
-    its header; a measurable's ``sigma`` and ``ref`` name other measurables of the header (its ``ref_label`` a text);
+    """What needs the world built (design §2.1, §2.5; EX2 §5 F4, F7; EX2b §7 F3-2): the readouts and the instruments'
+    measurables in its header; the header's measurables pass ``registry._check_measurables`` (``sigma`` and ``ref``
+    name other measurables of the header, the log10 rules; a ``ref_label`` is a text);
     a readout instrument's ``sigma`` names one; a ``control:`` instrument reads a control of the step (a compound one
     by its id), a parameter a compound control sets, or a fixed value."""
     have = _measurables(header_meta)
     sc = _screen_of(viz, spec["screen"])
-    out = []
+    # the rules registry.load applies to a module-level MEASURABLES, here for the header a world builds per run
+    # (sigma and ref name other measurables; log10 ones: no unit, no sigma, a log10 ref, read only by a readout
+    # without sigma; EX2b §7 F3-2)
+    out = registry._check_measurables(header_meta.get("measurables") or [], viz, "the header's measurables")
     for m in header_meta.get("measurables") or []:
         if not isinstance(m, dict):
             continue
-        for k in ("sigma", "ref"):
-            if m.get(k) is not None and (m[k] not in have or m[k] == m.get("id")):
-                out.append(f"measurable {m.get('id')!r}: its {k} {m[k]!r} is not another measurable of the world's "
-                           f"header ({sorted(have)})")
         rl = m.get("ref_label")
         if rl is not None and not (isinstance(rl, str) or (isinstance(rl, dict) and "$t" in rl)):
             out.append(f"measurable {m.get('id')!r}: its ref_label is a text (a T)")

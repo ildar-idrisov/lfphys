@@ -21,16 +21,20 @@ screens and drawing.
 |---|---|---|
 | `core.optics.interfaces` | core | `stack`: r, t, R, T, A of every structure (transfer matrices); `field_intensity`, `field_profile`: \|E\|² of the source's light (s, p or any density matrix); `group_delay`: the structure's delays of reflection and transmission with each material's dispersion; `brewster`, `critical`: closed-form references |
 | `core.optics.polarization` | core | the reflection and transmission Jones matrices of the structure, each beam's density matrix and ellipse, the analysers' ports (`beam_splitter` with k₁, k₂), the Born probabilities of a photon's five outcomes; closed forms for the checks (`malus`, `degree_from_powers`, `tir_phase_closed_form`) |
-| `core.optics.materials` | core (data) | the complex index n + iκ and dn/dλ of N-BK7, N-F2, N-SF11 (SCHOTT), fused silica (Malitson), MgF₂ (Dodge; the film of Rodríguez-de Marcos et al.), the SiO₂ and Ta₂O₅ films (Gao et al.), gold and silver (Johnson and Christy), aluminium (Rakić); the glasses' κ gives the blocks' internal transmittance exp(−4πκL/λ) |
+| `core.optics.materials` | core (data) | the complex index n + iκ and dn/dλ of N-BK7, N-F2, N-SF11 (SCHOTT), fused silica (Malitson), MgF₂ (Dodge; the film of Rodríguez-de Marcos et al.), the SiO₂ and Ta₂O₅ films (Gao et al.), gold and silver (Johnson and Christy), aluminium (Rakić); the glasses' κ gives the blocks' internal transmittance exp(−4πκL/λ) (`internal_transmittance`) |
 | `core.optics.thin_films` | core | closed forms for the checks (tested in `lfphys/tests/test_thin_films.py`), the Joule absorption for s and p |
 | `theories.models.photodetector` | theories (device model) | the detectors: `DEVICES["spcm_aqrh_14_650nm"]` (Excelitas SPCM-AQRH-14, the data sheet's values), the non-paralysable dead time, `observed_rate` for the checks |
 | `core.constants` | core | the speed of light c (flight times) |
 | `theories.approx.ray_optics` | theories (approximation) | `snell`: ray directions for the drawing only |
+| `core.optics.beam_reflection` | core | «Beam shifts»: `reflect` (the reflected Gaussian beam's exact centroid, its R, by the vectorial angular spectrum), `reflected_image` (its intensity at the imaged plane: where the photons land), `aiello_woerdman_shift`, `artmann_shift` (the first-order closed forms, with where they apply), `curved_face_abcd` (the curved face's ray matrices: the beam's focusing) |
+| `theories.approx.gaussian_beam` | theories (approximation) | `transform_q`: the beam's q through the curved face (paraxial) |
 
-## The screens: "Watch", "Boundary", "Coatings", "Polarisation" and "Lab work"
+## The screens: "Watch", "Boundary", "Coatings", "Polarisation", "Beam shifts" and "Lab work"
 
-The demonstration opens as one page with five tabs (`run.html?demo=u35_optics_bench&screen=…`; EX2 design
-`../../lfphys/sources/explore_EX2_2026-11-18_design.md` §3). All of them show the world's own view, cleaned: the bench
+The demonstration opens as one page with six screens (`run.html?demo=u35_optics_bench&screen=…`; EX2 design
+`../../lfphys/sources/explore_EX2_2026-11-18_design.md` §3; "Beam shifts" EX2b design
+`../../lfphys/sources/explore_EX2b_2026-11-27_design.md` §6.5); the four Explore screens share one select of the top bar
+("◎ Explore: Boundary ▾"). All of them show the world's own view, cleaned: the bench
 (the source, the structure to scale in depth, the beams, the analysers and the detectors, each beam's polarisation
 ellipse, the field \|E\|² of the source's light in a strip on its right, the counters along its bottom) and, beside it,
 the curves (R(θ), T(θ) for s and p; R(λ), T(λ); an analyser's share against its angle). The quick bar, the left form
@@ -99,6 +103,43 @@ and the analyser's angle α (0–165° in 15° steps). Below θ_c = 41.30° the 
 finds a zero (at 40°: 0.00009 of the light at 150°); beyond it the reflected light is elliptical (the phase difference
 δ = arg r_s − arg r_p, largest at 51.17°, 46.29°, where the analyser's minimum is 0.1545): the curve "Share through the
 analyser against its angle α" shows it at every angle at once, computed from the beam's density matrix.
+
+**Explore "Beam shifts"** (atlas `beams`, 80 points; EX2b design §6.5, with the engine step E35G's corrections): a
+He–Ne beam focused through the D-shaped N-BK7 block's curved face so that its waist w₀ lies on the flat face, reflected
+there from inside (total reflection beyond θ_c = 41.302°, partial below it), and the plane through the reflection point
+perpendicular to the reflected beam imaged onto a detector that counts photons with their positions. Controls: "Angle
+of incidence θ" (41.0, 41.3, 41.5, 42, 43, 45, 50, 55, 60, 70°), "Polarisation" (s (TE), p (TM), circular σ⁺, linear
+45°: a compound control setting the beam's Jones vector) and "Waist w₀" (20, 100 µm); 10 s of world time per set-up
+(2·10⁶ photons from the source, a frame every second: the cursor is the count). The run computes the reflected beam
+component by component (`beam_reflection.reflect`: each plane wave with its own r_s, r_p in its own plane of
+incidence): its centroid across the reflected beam, the Goos–Hänchen shift D (along the surface D/cos θ), sideways the
+Imbert–Fedorov shift, and its reflected power R; the first-order closed forms (Aiello and Woerdman; at total reflection
+Artmann's for s and p) only where their own expansion parameter ε < 0.05 says they apply (from 42° for 100 µm, 45° for
+20 µm). The photons: a Poisson stream at 2·10⁵ s⁻¹ crosses the block's way in (its curved face 0.958, 25 mm of glass
+0.9939 by `materials.internal_transmittance`), is reflected with the beam's R, crosses the reflection arm's block and
+lands where the reflected intensity (`reflected_image`, 256² or, where the beam straddles θ_c, 1024² points) puts it;
+the detector (the SPCM-AQRH-14's efficiency 0.65 and dead time, its 100 dark counts per second spread over its window
+of ±8 w₀) counts about 1.2·10⁶ of them. Readouts: D and the IF shift measured (the clicks' mean ± its standard error,
+with the value this detector expects: its window's centroid pulled toward the window's centre by the dark counts), the
+whole beam's D and IF shift (with the closed form where it applies), R (with the plane wave's), the clicks. The view:
+the block with the beams at the run's θ and the detector; the detector's image (the computed spot ±4 w₀, the latest
+clicks, the histograms of the clicks along D and sideways); the positions of the clicks' mean ± its error, the
+detector's expectation, the whole beam's centroid and the closed form on a nanometre scale; the run's shifts against θ
+for this beam (the finite beam at 23 angles, the closed forms where they apply). What changes visibly: D from 0.1 to
+7.4 µm, growing toward θ_c; p shifted more than s below 51.17° and less above it; σ⁺ light sideways by −0.15 to
+−0.05 µm, linear 45° by up to −0.04 µm; at 41.3° the 100 µm beam by 3.0 µm (s) and 7.4 µm (p), the 20 µm beam by less
+(1.5, 3.8 µm); at 41.0°, below θ_c, the 100 µm beam not at all while the 20 µm one is (0.32 µm for s): its spectrum
+(half-width 0.38°) straddles θ_c. Near θ_c the closed forms diverge and the finite beam does not; at 42° the 20 µm beam
+is 3.4 % above Artmann's value. The s–p difference at 45° (201.5 nm) is measured at about 3σ with 100 µm and 15σ with
+20 µm, at 60° (−65.8 nm) at 1σ and 5σ: the detector clicks for about 0.59 of the source's photons (the design's
+4σ, 20σ, 1.3σ, 6.6σ counted every photon). The curved face's focusing (STATUS V53 (ah)) is computed
+(`curved_face_abcd`, `gaussian_beam.transform_q`): for a waist w₀ on the flat face the beam in air must be astigmatic
+(for 20 µm: a waist of 30.2 µm 24.7 mm beyond the curved face in the plane of incidence, 20 µm at R/n = 16.5 mm across
+it; a spherical lens with a cylindrical one), and the reflection point seen through the face lies at the centre of
+curvature magnified n = 1.515 times in the plane of incidence and at R/n magnified once across it (the drawer's
+checks against the closed forms); the imaging is calibrated back to the imaged plane. No Lab part (design §6.5: the
+real experiments modulate the polarisation and detect the centroid's difference with a lock-in amplifier, a chain
+recorded for a later batch).
 
 **Lab work: the bench "Reflection and polarisation"** (design §3.4; four parts, a bench, not a test: the app judges
 nothing; the fit prints its parameters, χ², ν, p and the Birge ratio). Instruments: the rotary table (1° marks, exact),
@@ -314,6 +355,18 @@ medium; both are verified against the transfer matrices in `lfphys/tests/test_th
 
 ## Approximations
 
+* "Beam shifts": a Gaussian beam of one wavelength (the He–Ne line's 0.002 nm would change the shifts by a few parts in
+  a million) with a circular waist on the flat face, exact by the vectorial angular spectrum for that beam (the
+  quadrature's error, at most 10⁻⁶ nm, in the checks); the centroid of the energy flux through the plane perpendicular
+  to the reflected beam (the transverse field's differs by (1/k)·O((k w₀)⁻⁴)); the source's astigmatic optics and the
+  imaging lens ideal, the imaging calibrated to that plane with its zero on the geometric reflection's axis; the
+  detector counts photons with a position, the SPCM-AQRH-14's efficiency and dead time, its dark-count rate spread over
+  the read-out window of ±8 w₀ (no imaging photon counter's data sheet was read), a click's position uniform within the
+  intensity grid's cell (π w₀/12); the window cuts the reflected beam's slowly decaying tail near θ_c (at 41.3° the
+  20 µm p beam's measurable centroid is 3.70 µm against the whole beam's 3.78 µm: both shown). Near θ_c the intensity
+  grid's centroid converges only as 1/n (the check `grid`, within 0.5 % at 1024²). Not modelled: the literature's
+  near-critical IF disagreement (Bliokh and Aiello 2013: measured about 1.5 times the Schilling formula); the
+  polarisation modulation and the lock-in detection of real GH experiments (no Lab part); the curved face's ghost.
 * Plane waves, infinite plane boundaries; homogeneous, isotropic, linear media. Real materials at each photon's
   wavelength (`materials`: the SCHOTT glasses relative to air at the wavelength in air, with air n = 1; the films and
   metals as the refractiveindex.info database gives them, the reference medium not verified in their papers: see the
@@ -325,10 +378,10 @@ medium; both are verified against the transfer matrices in `lfphys/tests/test_th
 * Every medium other than air is a half-cylinder (a D-shaped block, as the laboratory manuals' semicircular samples)
   of radius 25 mm, its flat face the structure's and its axis the table's, crossed along a radius: its curved face at
   normal incidence (Fresnel, s and p alike, so the beam keeps its polarisation; no total reflection there) and the
-  glass's absorption exp(−4πκL/λ) (Beer–Lambert with SCHOTT's κ, which is itself known only to half a unit of the
+  glass's absorption exp(−4πκL/λ) (`materials.internal_transmittance`: Beer–Lambert with SCHOTT's κ, which is itself known only to half a unit of the
   printed internal transmittance: ±50 % for N-BK7 at 632.8 nm). N-BK7 loses 4.2 % at the curved face and 0.6 % in the
-  glass, N-F2 5.5 % and 1.0 %, N-SF11 7.9 % and 1.9 %. Not followed: the curved face's focusing (the detectors take the
-  whole beam) and the light it reflects back, lost to both detectors except a ghost toward the reflection detector
+  glass, N-F2 5.5 % and 1.0 %, N-SF11 7.9 % and 1.9 %. The curved face's focusing changes no count (the detectors take
+  the whole beam; "Beam shifts" computes it). Not followed: the light the curved face reflects back, lost to both detectors except a ghost toward the reflection detector
   (the check `ghost`: 6.6·10⁻⁵ of the photons at θ = 0, 0.16 % of the reflected count). With the radius 0 the media are
   half-spaces and the detectors stand inside them (an idealisation).
 * The reference count N₀ is made before the world's time 0 with the block lifted off and the analysers out of the
@@ -431,7 +484,14 @@ formula columns and `linear_fit` as Lab work makes them), each against the same 
 recording; the materials and the detectors' closed forms.
 `tests/u35_screens.mjs` (a browser, EN and RU, 1280 × 800, 390 × 844, 390 × 700): no caption covers what the view drew;
 one scale for the story; every label inside its canvas at the grids' corners; the phone's readouts under the view and
-the curves' fold; at 390 px the view, the step's control, «Measure» and the time bar on the screen together; the five
-tabs fit; no horizontal scroll, no page error.
+the curves' fold; at 390 px the view, the step's control, «Measure» and the time bar on the screen together; the tabs
+and the Explore screens' select fit; no horizontal scroll, no page error.
+`tests/test_u35_beams.py` ("Beam shifts"): every grid point builds with every check ✓ and stops at 10 s; the whole
+beam's centroid and R against `beam_reflection.reflect` called in the test, Artmann's formula written out there, the
+circular light's IF shift ∓(cot θ/k₁)(1 + cos(φ_p − φ_s)) from the engine's Fresnel phases; E35G's near-critical
+numbers to their printed digits; the blocks' τᵢ against `materials.internal_transmittance`; the curved face's images
+and the injected beam against closed forms and Kogelnik's law; every statement of "What changes visibly" on the built
+atlas, those about the photons also on seeds 2–4; the clicks' mean within 4 errors of its expectation on all 80
+points; the sampling rows are information, never a pass or a failure.
 
 Open items of this visualization go to `../../STATUS.md`, section "V. Visualizations — open items".

@@ -448,6 +448,12 @@ def test_the_lab_step_with_a_counter_a_runs_error_and_formula_columns(A, tmp_pat
     nosig = {**head, "measurables": [m for m in head["measurables"] if m["id"] != "v_mean_se"]}
     probs = A.check_declarations(viz, spec, nosig)
     assert any("instrument speedo: its sigma 'v_mean_se'" in x for x in probs)
+    # the log10 rules hold for a header built per run too (EX2b §7 F3-2; registry._check_measurables)
+    logu = {**head, "measurables": [*head["measurables"], {"id": "lp", "label": "p", "log10": True, "unit": "s"}]}
+    assert any("lp: a log10 measurable is a pure number" in x for x in A.check_declarations(viz, spec, logu))
+    logs = {**head, "measurables": [{**head["measurables"][0], "ref": "lp"}, *head["measurables"][1:],
+                                    {"id": "lp", "label": "p", "log10": True}]}
+    assert any("is a log10 measurable (a logarithm beside a value)" in x for x in A.check_declarations(viz, spec, logs))
 
 
 def test_a_counter_that_reads_no_whole_number_fails_the_atlas(A, tmp_path, monkeypatch):

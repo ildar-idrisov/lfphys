@@ -54,6 +54,43 @@ export function timeLabel({ tt, tEnd, speed, rate = 1, header = null, school = f
   return [t("world {t}", { t: worldTime(tt, header, school) }), f, `${secs(tt / speed)} / ${secs(tEnd / speed)}`].filter(Boolean).join(" · ");
 }
 
+// --- the tabs (EX2b §7 F3-1) --------------------------------------------------------------------------------------------
+// Whether the Explore screens fold into one select in the top bar (demo.js): a world with two Explore screens or more,
+// when it has more than five tabs (u35's six: Watch, Boundary, Coatings, Polarisation, Beam shifts, Lab work; at 1280 px
+// in Russian they took more than the bar's one line) or the viewport is below 1000 px (one column: the tabs share a
+// phone's width). One Explore screen never folds: there is nothing to choose. width: the viewport's CSS width.
+// overflows: the bar measured too wide for its one line with the tabs unfolded (demo.js; I-F after W34b: u34's five
+// tabs at 1280 px in Russian with their full names took 1431 px).
+export const FOLD_TABS = 5, FOLD_WIDTH = 1000;
+export function foldsExplore(screens, width, overflows = false) {
+  const list = Array.isArray(screens) ? screens : [];
+  return list.filter((s) => s && s.kind === "explore").length >= 2 && (list.length > FOLD_TABS || width < FOLD_WIDTH || !!overflows);
+}
+// The top bar's arrangement at a width (EX2b step I-F; W35b: u35 in Russian at 1280 px, its tabs folded, was still 4 px
+// wider than the window): the first of these plans whose bar keeps its one line, from the fullest: the tabs as
+// foldsExplore's rule has them; the Explore screens folded (a world with two or more); then the bar's right-hand
+// buttons in its ☰ menu, the theme and the help first (compact 1), then also «▶ Compute live» and «How we know this is
+// right» (compact 2). fits(plan) lays the plan out and measures it (demo.js); when none fits the last is taken (below
+// 1000 px the bar wraps onto two lines and has these buttons in the menu already). A plan: { fold, compact, measured },
+// measured when the fold is the measurement's, not the rule's.
+export function barPlan(screens, width, fits) {
+  const rule = foldsExplore(screens, width), can = foldsExplore(screens, width, true);
+  const plans = [{ fold: rule, compact: 0 }];
+  if (can && !rule) plans.push({ fold: true, compact: 0 });
+  plans.push({ fold: can, compact: 1 }, { fold: can, compact: 2 });
+  const p = plans.find((x) => fits(x)) || plans[plans.length - 1];
+  return { ...p, measured: p.fold && !rule };
+}
+// an option of that select: «Explore: Boundary» («Исследование: Граница»); a screen with the default label alone,
+// «Explore» (never «Explore: Explore»). short (below 1000 px, where the select has a third of a phone's width): the
+// screen's own label alone, «Boundary» («Исследование: …» cut off the name that tells the screens apart; the ◎ before
+// it and the select's name «Explore screens» say what it is)
+export function foldText(s, short = false) {
+  const label = s && s.label;
+  if (!label || (isT(label) && label.$t === "Explore" && !label.a) || label === "Explore") return t("Explore");
+  return short ? t(label) : t("Explore: {screen}", { screen: t(label) });
+}
+
 // --- labels and values ------------------------------------------------------------------------------------------------
 export function controlLabel(c) {
   const label = t(c.label), unit = c.unit ? t(c.unit) : "";
@@ -142,11 +179,28 @@ export function pmText(v, e, n = errDecimals(e)) {
   const q = 10 ** -n, r = (x) => Math.round(x / q) * q;
   return [fmt(r(v), ".0f"), fmt(r(e), ".0f")];
 }
-// A readout of a measurable as its declaration says (EX2 §5 F7): {id, label, unit, sigma?, ref?, ref_label?}; sigma
-// and ref name other measurables of the same frame. «S 2.864 ± 0.040 (law 2.828)», «advance per orbit 52.155°
+// A quantity given as its base-10 logarithm l (a measurable declared with "log10": true; EX2b §7 F3-2: u37's p-values
+// reach below the double's 10⁻³⁰⁸), written «10^−149.9»: the logarithm to `digits` significant digits as a readout's
+// value (readoutText), in the language's decimal sign, without a thousands separator («10^−1523», not «10^−1,523»), and
+// without a minus sign when it rounds to 0. Not a finite number: «—» (p = 0 exactly is no readout: the world sends null).
+export function log10Text(l, digits = 4) {
+  if (typeof l !== "number" || !Number.isFinite(l)) return "—";
+  const d = l === 0 ? digits - 1 : Math.max(0, Math.min(8, digits - 1 - Math.floor(Math.log10(Math.abs(l)))));
+  return `10^${expText(l, d)}`;
+}
+// an exponent to n decimals: the language's decimal sign, no thousands separator, the minus sign − (none for a value
+// that rounds to 0)
+export function expText(v, n) {
+  const a = Math.abs(v).toFixed(Math.max(0, Math.min(20, n))), dec = fmt(0.5, ".1f").charAt(1);
+  return `${v < 0 && Number(a) !== 0 ? "\u2212" : ""}${dec === "." ? a : a.replace(".", dec)}`;
+}
+// A readout of a measurable as its declaration says (EX2 §5 F7): {id, label, unit, sigma?, ref?, ref_label?, log10?};
+// sigma and ref name other measurables of the same frame. «S 2.864 ± 0.040 (law 2.828)», «advance per orbit 52.155°
 // (formula 52.155°)»: with an error, the value and the reference to the error's two digits; with a reference only, both
 // to 5 significant digits; a whole number without a unit, an error or a reference is a count («6»); else 4 significant
-// digits («23.90 m»). Returns {value, ref} texts (null: not reached).
+// digits («23.90 m»). A log10 measurable (EX2b F3-2; no unit and no sigma: registry._check_measurables) and its
+// reference (a log10 measurable too) are powers of ten, «10^−149.9 (published 10^−8.2291)». Returns {value, ref} texts
+// (null: not reached).
 export function measText(m, meas) {
   const v = meas[m.id];
   if (v === null || v === undefined || !Number.isFinite(v)) return { value: null, ref: null };
@@ -155,6 +209,8 @@ export function measText(m, meas) {
   const e = m.sigma ? meas[m.sigma] : null, r = m.ref ? meas[m.ref] : null;
   const hasE = e !== null && e !== undefined && Number.isFinite(e) && e > 0;
   const hasR = r !== null && r !== undefined && Number.isFinite(r);
+  const refText = (x) => t("({label} {value})", { label: m.ref_label ? t(m.ref_label) : t("reference"), value: x });
+  if (m.log10) return { value: log10Text(v, hasR ? 5 : 4), ref: hasR ? refText(log10Text(r, 5)) : null };
   let value, ref = null;
   if (hasE) {
     const d = errDecimals(e), [vs, es] = pmText(v, e, d);
@@ -166,8 +222,11 @@ export function measText(m, meas) {
     value = unit(readoutText(v, hasR ? 5 : 4));
     if (hasR) ref = unit(readoutText(r, 5));
   }
-  return { value, ref: hasR ? t("({label} {value})", { label: m.ref_label ? t(m.ref_label) : t("reference"), value: ref }) : null };
+  return { value, ref: hasR ? refText(ref) : null };
 }
+// the heading of a log10 measurable's column in a CSV (EX2b F3-2): «log₁₀ p (binomial)», its values the logarithms (a
+// spreadsheet cannot hold 10⁻⁴⁰⁰); a symbol, the same in every language
+export const log10Head = (label) => `log₁₀ ${label}`;
 // «CSV of this point» (EX2 §5 F7; ui "standard"): one row per frame up to the time shown, t and every declared
 // measurable (not those that serve as another's sigma, which are its «σ» column), built from the decoded point
 // A CSV's format in the viewer's language (review R2-P F18): a spreadsheet opens a CSV with its locale's list separator
@@ -181,7 +240,8 @@ export function pointCsv(W, tt, measurables, label = (m) => m.id, tHead = "t, s"
   const sig = new Set(ms.map((m) => m.sigma).filter(Boolean));
   const cols = ms.filter((m) => !sig.has(m.id));
   const q = (x) => (x.includes('"') || x.includes("\n") || x.includes(sep) ? `"${x.replace(/"/g, '""')}"` : x);
-  const head = [tHead, ...cols.flatMap((m) => (m.sigma ? [label(m), "σ " + label(m)] : [label(m)]))].map(q);
+  const name = (m) => (m.log10 ? log10Head(label(m)) : label(m));  // a log10 measurable: «log₁₀ …», the logarithms (F3-2)
+  const head = [tHead, ...cols.flatMap((m) => (m.sigma ? [name(m), "σ " + name(m)] : [name(m)]))].map(q);
   const num = (x) => (dec === "." ? String(x) : String(x).replace(".", dec));
   const cell = (x) => (x === null || x === undefined || (typeof x === "number" && !Number.isFinite(x)) ? "" : typeof x === "number" ? num(x) : q(String(x)));
   const eps = 1e-12 * Math.abs(tt);

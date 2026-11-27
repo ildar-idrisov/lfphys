@@ -18,9 +18,24 @@ button.link { background: none; border: 0; color: var(--accent); padding: 4px 6p
 .dm-tab { border: 0; border-radius: 0; background: none; padding: 6px 14px; min-height: 36px; font-size: 14px; white-space: nowrap; }
 .dm-tab + .dm-tab { border-left: 1px solid var(--line); }
 .dm-tab.on { background: var(--accent); color: #fff; }
-/* five tabs or more (EX2: Watch, three Explore screens, Lab work): narrower tabs, so that the top bar keeps one line in
-   Russian at 1280 px (u35: 1385 px with the usual tabs); in the player's own style, so from the first paint */
-.dm-tabs:has(> .dm-tab:nth-child(5)) > .dm-tab { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+/* five tabs or more shown (EX2: Watch, three Explore screens, Lab work; demo.js sets .dm-many from the tabs left after
+   the fold below): narrower tabs, so that the top bar keeps one line in Russian at 1280 px (u35: 1385 px with the usual
+   tabs) */
+.dm-tabs.dm-many > .dm-tab { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+/* the Explore screens folded into one select (EX2b §7 F3-1: more than five tabs, or below 1000 px with two Explore
+   screens or more): a tab of the bar that chooses among them, «◎ Explore: Boundary ▾»; accented while one is shown */
+select.dm-fold { appearance: auto; color: inherit; background: none; border: 0; border-radius: 0; margin: 0; cursor: pointer;
+  font: inherit; font-size: 14px; padding: 6px 8px 6px 10px; min-height: 36px; max-width: 18em; text-overflow: ellipsis; }
+.dm-tabs.dm-many > select.dm-fold { font-size: 13px; }
+select.dm-fold.on { background: var(--accent); color: #fff; }
+select.dm-fold option { background: var(--panel); color: var(--ink); }
+/* a bar that still does not keep its one line (step I-F, demo.js applyFold, measured; W35b: u35 in Russian at 1280 px,
+   folded, was 4 px wider than the window): its right-hand buttons go into the ☰ menu, the theme and the help first
+   (.dm-c1), then «▶ Compute live» and «How we know this is right» (.dm-c2); the menu has them all, the keys T and ?
+   still work */
+.demo .dm-top.dm-c1 > #dm-theme, .demo .dm-top.dm-c1 > .dm-help, .demo .dm-top.dm-c2 > .dm-live,
+.demo .dm-top.dm-c2 > .dm-how { display: none; }
+.demo .dm-top.dm-c1 > .dm-menu { display: block; }
 .dm-ic { opacity: .8; }
 .dm-menu { position: relative; display: none; }
 .dm-menu > summary { list-style: none; cursor: pointer; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; min-width: 24px; text-align: center; }
@@ -155,7 +170,11 @@ body.dm-drawer-open .dm-drawer { visibility: visible; }
 .dm-work { padding: 10px 14px 24px; background: var(--panel); border-top: 1px solid var(--line); display: grid; gap: 8px; max-width: 1100px; }
 .dm-work-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .dm-work-head .grow { flex: 1; }
-.dm-work-head select { max-width: 100%; min-height: 32px; }
+/* a select of the plot (x, y, fit) shrinks within its label rather than widen the page: a long column name is cut with
+   an ellipsis, the open list shows it whole (W37b: u37's part 5 in Russian made the phone page 407 px wide) */
+.dm-work-head { min-width: 0; }  /* a grid item of .dm-work: not widened by a select's longest option */
+.dm-work-head > label { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.dm-work-head select { max-width: 100%; min-width: 0; min-height: 32px; text-overflow: ellipsis; }
 .dm-table-box { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; max-width: 100%; }
 .dm-table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .dm-table th, .dm-table td { border-bottom: 1px solid var(--grid); padding: 4px 8px; text-align: right; white-space: nowrap; }
@@ -216,7 +235,10 @@ body.dm-drawer-open .dm-drawer { visibility: visible; }
   .dm-tab { flex: 1 1 0; padding: 8px 4px; min-height: 44px; white-space: normal; line-height: 1.15; }
   /* five tabs on a phone: the longest word of each label (in Russian, the lab tab's first word) must fit a fifth of
      the bar; the one place a label is under 14 px */
-  .dm-tabs:has(> .dm-tab:nth-child(5)) > .dm-tab { padding-left: 2px; padding-right: 2px; font-size: 12.5px; }
+  .dm-tabs.dm-many > .dm-tab { padding-left: 2px; padding-right: 2px; font-size: 12.5px; }
+  /* the folded Explore screens on a phone (F3-1): the select takes twice a tab's share, its name on one line, cut with
+     an ellipsis rather than widen the bar (the options' list shows every name in full) */
+  select.dm-fold { flex: 2 1 0; min-width: 0; max-width: none; min-height: 44px; padding: 8px 2px 8px 6px; white-space: nowrap; overflow: hidden; }
   .dm-main { display: flex; flex-direction: column; }
   .dm-stage { height: auto; min-height: 0; aspect-ratio: 16 / 11; max-height: 62vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .dm-stage > :first-child { min-height: 220px; }

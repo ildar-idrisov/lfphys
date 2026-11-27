@@ -19,12 +19,22 @@
 // Accessibility (F10): the tabs and their panels are linked (aria-controls / role="tabpanel"), the drawer is a dialog
 // (inert while closed; on open the focus goes to its heading, on close back to the opener), symbol buttons are named.
 //
+// The Explore screens fold into one select (EX2b §7 F3-1; explore.js foldsExplore): in a world with two Explore screens
+// or more, when it has more than five tabs, the viewport is below 1000 px or the bar measured with their tabs does not
+// keep its one line (step I-F; explore.js barPlan; a bar still too wide puts its right-hand buttons into the ☰ menu,
+// demo.css .dm-c1, .dm-c2), their tabs give way to a select in their
+// place, «◎ Explore: Boundary ▾» (each option names its screen, below 1000 px by its own label alone, «◎ Boundary»;
+// «◎ Explore» while another screen is shown). Choosing an
+// option opens that screen; the tabs' ← / → reach the select (the select's own keys then choose among its options; Tab
+// leaves it). The fold follows the viewport's width as it changes.
+//
 // Atlases and recordings (integrator D11, review EX1-screens F9): a screen uses the local atlas only when its key is the
 // one this server would build now (GET /api/recordings "expected"); else, on a server whose public site is published
 // (site/site.json), the site's atlas of the same world version and the same key; else the screen says «Not built here:
 // run site/record.py --world …». Watch plays the local recording, else the site's of the same version (as the player).
 import { MODE, apiGet, getJSON, page, postJSON, url } from "./api.js";
 import { lang, t, withLang } from "./i18n.js";
+import { FOLD_WIDTH, barPlan, foldText } from "./explore.js";
 import { asOf } from "./record_core.js";
 import { el, fill, fmt, initTheme, modal, num, time, toast, toggleTheme } from "./ui.js";
 
@@ -95,11 +105,21 @@ function layout(box) {
   D.tabs = el("div", { class: "dm-tabs", role: "tablist" }, D.screens.map((s) => el("button", {
     role: "tab", id: `dm-tab-${s.id}`, "aria-controls": `dm-panel-${s.id}`, "data-screen": s.id, class: "dm-tab",
     onclick: () => show(s.id), onkeydown: (e) => tabKey(e, s.id) }, el("span", { class: "dm-ic", "aria-hidden": "true" }, ICON[s.kind] || ""), " ", t(s.label))));
+  // the Explore screens folded into a select (F3-1): built once, in the place of the first Explore tab, shown only
+  // while foldsExplore holds; its first option, hidden from the list, is what it shows while another screen is open
+  const explores = D.screens.filter((s) => s.kind === "explore");
+  if (explores.length >= 2) {
+    D.fold = el("select", { class: "dm-tab dm-fold", "aria-label": t("Explore screens"), title: t("Explore screens"), hidden: true,
+      onchange: (e) => { if (e.target.value) show(e.target.value); } },
+    el("option", { value: "", hidden: true }, `${ICON.explore} ${t("Explore")}`),
+    explores.map((s) => el("option", { value: s.id, "data-screen": s.id }, `${ICON.explore} ${foldText(s)}`)));
+    D.tabs.insertBefore(D.fold, document.getElementById(`dm-tab-${explores[0].id}`) || D.tabs.querySelector(`[data-screen="${explores[0].id}"]`));
+  }
   const how = el("button", { class: "dm-how link", onclick: (e) => toggleDrawer(true, e.currentTarget) }, t("How we know this is right"));
   const live = MODE === "server" ? el("button", { class: "dm-live", title: t("A live run of this screen's set-up with the controls' current values: the full player, where everything can be changed"),
     onclick: () => computeLive(live) }, t("▶ Compute live")) : null;
   const theme = el("button", { id: "dm-theme", title: t("Theme (T)"), "aria-label": t("Theme (T)"), onclick: toggleTheme }, "◐");
-  const help = el("button", { title: t("Help (?)"), "aria-label": t("Help (?)"), onclick: showHelp }, "?");
+  const help = el("button", { class: "dm-help", title: t("Help (?)"), "aria-label": t("Help (?)"), onclick: showHelp }, "?");
   const menu = el("details", { class: "dm-menu" }, el("summary", { title: t("More"), "aria-label": t("More") }, "☰"),
     el("div", { class: "dm-menu-box" },
       el("button", { class: "link", onclick: () => { menu.open = false; toggleDrawer(true, menu.querySelector("summary")); } }, t("How we know this is right")),
@@ -118,6 +138,9 @@ function layout(box) {
   D.scrim = el("div", { class: "dm-scrim", onclick: () => toggleDrawer(false) });
   fill(box, D.bar, D.stage, D.scrim, D.drawer);
   document.body.classList.add("demo-mode", "ui-" + uiOf());
+  applyFold();
+  window.addEventListener("resize", applyFold);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(applyFold);  // the labels' widths in the loaded font
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && D.drawerOpen) { toggleDrawer(false); return; }
     if (typing(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -138,12 +161,65 @@ function typing(n) {
 // an interactive control (integrator D7): Space, the arrows and Home are its own there
 const CONTROLS = "button, input, select, textarea, a[href], summary, [role=tab], [role=slider], [role=button], [tabindex]:not([tabindex='-1'])";
 export function onControl(n) { return !!(n && n.closest && n.closest(CONTROLS)); }
-// the tabs' own arrows (the ARIA tabs pattern): ← / → move to the neighbouring tab and open it
+// the tabs' own arrows (the ARIA tabs pattern): ← / → move to the neighbouring tab and open it; with the Explore screens
+// folded (F3-1) the select is one stop among the tabs, and reaching it opens the Explore screen it names (the last one
+// shown, or the first)
 function tabKey(e, id) {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   e.preventDefault();
-  const ids = D.screens.map((s) => s.id), k = ids.indexOf(id), n = ids[(k + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
-  show(n).then(() => { const b = document.getElementById(`dm-tab-${n}`); if (b) b.focus(); });
+  const stops = tabStops(), k = stops.findIndex((x) => x === id || (x === "fold" && D.screens.some((s) => s.id === id && s.kind === "explore")));
+  const n = stops[(k + (e.key === "ArrowRight" ? 1 : stops.length - 1)) % stops.length];
+  const to = n === "fold" ? D.lastExplore || D.screens.find((s) => s.kind === "explore").id : n;
+  show(to).then(() => { const b = n === "fold" ? D.fold : document.getElementById(`dm-tab-${n}`); if (b) b.focus(); });
+}
+// the tab bar's stops in order: a screen's id, or "fold" once for the folded Explore screens
+function tabStops() {
+  const out = [];
+  for (const s of D.screens) {
+    if (D.folded && s.kind === "explore") { if (!out.includes("fold")) out.push("fold"); } else out.push(s.id);
+  }
+  return out;
+}
+// the top bar as the viewport's width now asks (F3-1; step I-F): the first plan of explore.js barPlan whose bar keeps its
+// one line, measured — the tabs, the Explore screens folded into the select, then the right-hand buttons in the ☰ menu
+// (demo.css .dm-c1, .dm-c2). The bar says which (data-fold "rule" | "measured" | "", data-compact 0 | 1 | 2: tests).
+function applyFold() {
+  const plan = barPlan(D.screens, window.innerWidth, (p) => { setBar(p); return !barOverflows(); });
+  setBar(plan);
+  D.bar.dataset.fold = plan.fold && D.fold ? (plan.measured ? "measured" : "rule") : "";
+  D.bar.dataset.compact = String(plan.compact);
+}
+// whether the bar's items reach past its right edge (its line is too short for them; below 1000 px it wraps instead) or
+// the tabs past their box
+function barOverflows() {
+  const b = D.bar.getBoundingClientRect(), right = b.right - (parseFloat(getComputedStyle(D.bar).paddingRight) || 0) + 0.5;
+  if (D.tabs.scrollWidth > D.tabs.clientWidth + 1) return true;
+  for (const c of D.bar.children) { const r = c.getBoundingClientRect(); if (r.width > 0 && r.right > right) return true; }
+  return false;
+}
+// a plan of the bar: the Explore screens folded into the select or as their tabs (their tabs hidden and the select
+// shown, or back), the right-hand buttons in the menu (compact); five visible tabs or more take the narrower style
+// (demo.css .dm-many)
+function setBar({ fold: want, compact }) {
+  D.bar.classList.toggle("dm-c1", compact >= 1);
+  D.bar.classList.toggle("dm-c2", compact >= 2);
+  const fold = !!D.fold && want;
+  if (fold !== D.folded) {
+    D.folded = fold;
+    for (const s of D.screens) if (s.kind === "explore") { const b = document.getElementById(`dm-tab-${s.id}`); if (b) b.hidden = fold; }
+    if (D.fold) D.fold.hidden = !fold;
+    const a = document.activeElement;  // the focus stays on the active screen's control when its tab gives way
+    if (a && a.hidden && D.active && D.active.spec && D.active.spec.kind === "explore" && D.fold) D.fold.focus();
+    else if (a === D.fold && !fold && D.active && D.active.spec) { const b = document.getElementById(`dm-tab-${D.active.spec.id}`); if (b) b.focus(); }
+  }
+  D.tabs.classList.toggle("dm-many", tabStops().length >= 5);
+  if (D.fold) {  // the options' names: the screen's own label alone below 1000 px (explore.js foldText)
+    const short = window.innerWidth < FOLD_WIDTH;
+    for (const o of D.fold.options) {
+      const s = o.value && D.screens.find((x) => x.id === o.value);
+      if (s) { const text = `${ICON.explore} ${foldText(s, short)}`; if (o.text !== text) o.text = text; }
+    }
+  }
 }
 
 const uiOf = () => (D.viz.ui === "school" || D.viz.ui === "full" ? D.viz.ui : D.viz.audience === "school" ? "school" : "standard");
@@ -164,9 +240,15 @@ const padsObserver = typeof ResizeObserver === "function" ? new ResizeObserver((
 async function show(id) {
   const spec = D.screens.find((s) => s.id === id);
   if (!spec) return;
-  for (const b of D.tabs.children) {
+  for (const b of D.tabs.querySelectorAll("button.dm-tab")) {
     const on = b.dataset.screen === id;
     b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
+  }
+  if (D.fold) {  // the folded Explore screens (F3-1): the select names the Explore screen shown, else «◎ Explore»
+    const ex = spec.kind === "explore";
+    if (ex) D.lastExplore = id;
+    D.fold.value = ex ? id : "";
+    D.fold.classList.toggle("on", ex);
   }
   const u = new URL(location.href);
   u.searchParams.set("screen", id);
@@ -177,7 +259,7 @@ async function show(id) {
     const host = el("section", { class: "dm-screen dm-" + spec.kind, "data-screen": id, id: `dm-panel-${id}`, role: "tabpanel", "aria-labelledby": `dm-tab-${id}` });
     D.stage.append(host);
     const mod = D.mods[spec.kind] || (D.mods[spec.kind] = await import(`./${spec.kind}.js`));
-    s = { box: host, dirty: true, loading: true };
+    s = { box: host, dirty: true, loading: true, spec };
     D.built.set(id, s);
     try {
       Object.assign(s, await mod.create(host, kit(spec, s), spec));

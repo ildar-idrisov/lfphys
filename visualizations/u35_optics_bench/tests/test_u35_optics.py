@@ -24,7 +24,9 @@ from lfviz import registry  # noqa: E402
 from u35_optics_bench.engine.bench import rta  # noqa: E402
 
 V = "u35_optics_bench"
-PRESETS = list(registry.load(V)["schema"].presets)
+#: the photon bench's presets (the beam shifts' preset, EX2b §6.5, is another world: test_u35_beams.py)
+PRESETS = [k for k, v in registry.load(V)["schema"].presets.items()
+           if v["params"].get("experiment", "bench") == "bench"]
 _M = {"med_in": "model", "med_out": "model", "det": "ideal", "lam_nm": 633.0, "dlam_nm": 0.0, "rate": 4e9,
       "block_mm": 0.0}
 #: the set-ups of the first version (constant indices), as model media with the ideal detector and half-spaces (no

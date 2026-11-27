@@ -340,3 +340,37 @@ test("a scrubbed frame keeps its own time on a large shared clock (X-F, COORD 20
   assert.equal(localT({ ...shot, launchedAt: clock }, clock), 0, "relaunched: the pin of the earlier launch is not used");
   assert.ok(Math.abs(localT(shot, clock + 1) - (t + 1)) < 1e-9, "the clock moved on: its own time");
 });
+
+test("EX2b F3-2: an instrument reading a log10 measurable reads the logarithm and writes it as a power of ten", async () => {
+  const { withLog10, csv: csvOf } = await import("../lab.js");
+  const ms = [{ id: "p_binom", label: "p", log10: true }, { id: "j", label: "J" }];
+  const pr = { kind: "readout", label: "p (binomial)", unit: "", division: 0.1, error: 0, error_note: "computed from the counts", reads: "p_binom" };
+  // the flag comes from the world's header (its measurables), never from the instrument's own declaration
+  const P = withLog10(pr, ms);
+  assert.equal(P.log10, true);
+  assert.equal(withLog10({ ...pr, reads: "j" }, ms).log10, undefined, "another measurable: unchanged");
+  assert.equal(withLog10({ ...pr, reads: "control:eta" }, ms).log10, undefined, "a set-up value: unchanged");
+  assert.equal(withLog10(pr, null).log10, undefined, "no header yet: unchanged");
+  assert.equal(withLog10(undefined, ms), undefined);
+  // the reading: the logarithm to the division, marked as one; an exact one written «10^−149.9»
+  const r = reading(P, -149.874);
+  assert.deepEqual(r, { v: -149.9, e: 0, log10: true });
+  assert.equal(readingText(P, r), "10^−149.9");
+  assert.equal(readingText(pr, r), "10^−149.9", "the reading's own mark suffices (a row restored from the browser's storage)");
+  // with a declared error: the logarithm and its error to the same decimals, in brackets
+  const Pe = withLog10({ ...pr, error: 0.05 }, ms);
+  assert.deepEqual(reading(Pe, -1523.44), { v: -1523.4, e: 0.05, log10: true });
+  assert.equal(readingText(Pe, reading(Pe, -1523.44)), "10^(−1523.40 ± 0.05)", "no thousands separator in an exponent");
+  // the step's list of instruments says that the division and the error are of the logarithm
+  assert.equal(instrumentText(P), "on the log₁₀ scale: division 0.1; exact: computed from the counts");
+  assert.equal(instrumentText(Pe), "on the log₁₀ scale: division 0.1, error ±0.05");
+  // a label that names the logarithm already says the scale (u37's «log₁₀ p, …»; step I-F): not twice
+  assert.equal(instrumentText({ ...P, label: "log₁₀ p, the binomial bound" }), "division 0.1; exact: computed from the counts");
+  // the CSV: the column «log₁₀ …» with the logarithm and its error (a spreadsheet cannot hold 10⁻¹⁵²³)
+  const cols = [{ id: "p", label: "p", from: "pb" }, { id: "n", label: "N", from: "n" }];
+  const rows = [{ cols: rowOf(cols, { pb: reading(Pe, -1523.44), n: { v: 7, e: 2.6 } }) }];
+  assert.equal(csvOf(cols, rows, (c) => c.label), "log₁₀ p,σ log₁₀ p,N,σ N\n-1523.4,0.05,7,2.6\n");
+  // nothing else changes: a plain readout keeps its reading and its text
+  assert.deepEqual(reading(pr, -149.874), { v: -149.9, e: 0 });
+  assert.equal(readingText(pr, reading(pr, -149.874)), "−149.9");
+});

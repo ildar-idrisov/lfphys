@@ -1,8 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Ildar Idrisov <idrisov.sci@gmail.com>
 # SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 """u35's parameters and presets (the schema): the source, the media (real materials or a model medium) and their glass
-blocks, the structure, the devices (analysers, detectors, the counters' gate, the reference count). Every parameter is
-live: the set-up an experimenter changes while the world runs. Real materials everywhere (design §3.9); a constant
+blocks, the structure, the devices (analysers, detectors, the counters' gate, the reference count), and the experiment (the
+photon bench, or the beam shifts of EX2b's screen «Beam shifts» with the beam's waist and polarisation). Every parameter
+but the experiment is live: the set-up an experimenter changes while the world runs. Real materials everywhere (design §3.9); a constant
 index only as a «model medium»."""
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from lfviz.params import Param, Schema
 
 from lfphys.i18n import T
 
+from .engine.beam import BEAM_POLS
 from .engine.bench import ARM_M, BLOCK_MM, DETECTORS, MATERIAL_NAME, MEDIA, POL_LABEL, STRUCTS, TH_MAX
 
 def _p(*a, **k):
@@ -21,6 +23,8 @@ def _p(*a, **k):
 SHOW = lambda *kinds: {"structure": list(kinds)}  # noqa: E731
 
 G_SRC, G_MED, G_STR, G_DEV = T("Source"), T("Media"), T("Structure"), T("Devices")
+G_EXP = T("Experiment")
+BEAM = {"experiment": ["beam_shifts"]}
 HENE = 632.8  # the He-Ne laser's line in air, nm (the SCHOTT indices are relative to air at the wavelength in air)
 BENCH_RATE = 2e5  # photons per second on the benches: a rate a single-photon detector counts (design §11, item 36)
 DET_DEFAULT = "spcm_aqrh_14_650nm"  # the integrator's decision of 2026-11-18: a real device is the default
@@ -30,6 +34,20 @@ _ANA_OPTIONS = [("out", T("out (one detector)")), ("ideal", T("ideal polarising 
                 ("real", T("imperfect polarising beam splitter (k₁, k₂ below)"))]
 
 SCHEMA = Schema([
+    # the experiment (fixed per world: the bench of photons counted by detectors, or a beam imaged on a position-sensitive
+    # detector; design EX2b §6.5)
+    Param("experiment", T("Experiment"), "select", "bench", group=G_EXP,
+          options=[("bench", T("the photon bench: detectors count the reflected and transmitted photons")),
+                   ("beam_shifts", T("beam shifts: a focused beam's reflection imaged onto a position-sensitive "
+                                     "detector"))],
+          help=T("Chosen when the world starts. Beam shifts: the source's beam is focused so that its waist lies on "
+                 "the flat face; the reflected beam's centroid is measured by counting photons with their positions "
+                 "(the Goos–Hänchen and Imbert–Fedorov shifts).")),
+    _p("w0_um", T("Beam waist w₀ on the face, µm"), "float", 100.0, group=G_EXP, min=5.0, max=2000.0, show_if=BEAM,
+       help=T("The Gaussian beam's waist radius (where its intensity falls to 1/e² of the peak) on the flat face, "
+              "inside the incidence medium.")),
+    _p("beam_pol", T("Beam's polarisation"), "select", "s", group=G_EXP, show_if=BEAM, options=BEAM_POLS,
+       help=T("The beam's Jones vector in the plane of incidence (p) and across it (s).")),
     # source
     _p("lam_nm", T("Wavelength λ, nm"), "float", HENE, group=G_SRC, min=300.0, max=1600.0,
        help=T("The centre of the source's line, in air for the SCHOTT glasses (their indices are relative to air).")),
@@ -195,6 +213,11 @@ SCHEMA.presets.update({
     "lab_malus": {"label": T("Malus's law on the bench: linear light straight into an analyser"),
                   "params": {**_BENCH, "structure": "none", "med_in": "air", "med_out": "air", "theta_deg": 0.0,
                              "pol": "lin", "psi_deg": 30.0, "anaT": "ideal", "anaT_deg": 0.0}},
+    "beam_shifts": {"label": T("Beam shifts: a focused He–Ne beam totally reflected inside N-BK7, imaged onto a "
+                                "position-sensitive photon counter"),
+                    "params": {**_BENCH, "experiment": "beam_shifts", "structure": "interface",
+                               "med_in": "schott_n_bk7", "med_out": "air", "theta_deg": 45.0, "pol": "s",
+                               "w0_um": 100.0, "beam_pol": "s"}},
     "lab_reflection": {"label": T("Polarisation by reflection: unpolarised light, an analyser before the reflection "
                                   "detector"),
                        "params": {**_BENCH, "structure": "interface", "med_in": "air", "med_out": "schott_n_bk7",

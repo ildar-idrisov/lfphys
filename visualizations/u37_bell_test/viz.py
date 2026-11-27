@@ -19,6 +19,9 @@ What the run computes (README.md of this folder has the model in full; EX2 desig
   subtracted; CH and the CH–Eberhard J from all the trials (slots), which need no fair sampling (lfphys.tools.bell_stats);
 * part 4 of the lab («slots»): 10⁹ slots counted from the engine's exact multinomial of the slot outcomes, the
   coincidences from the engine's rates, a few slots shown in time;
+* part 5 («pulsed», ``pulsed.py``; EX2b design ``lfphys/sources/explore_EX2b_2026-11-27_design.md`` §2.6): the two
+  loophole-free photon tests of 2015 with their detectors and pulsed sources, stopped at the N_χ fixed in advance,
+  their p-values without the i.i.d. assumption (``lfphys.tools.bell_pvalues``);
 * checks: each estimator against the engine's prediction for the same devices and source (z-scores), the bounds 2,
   2√2 and 0, no signalling, the space-time relations against closed forms and the Lorentz matrices.
 """
@@ -39,10 +42,13 @@ from lfphys.core.constants import C
 from lfphys.core.quantum import qubits as Q
 from lfphys.i18n import T, join
 from lfphys.theories.models import photodetector as PD
+from lfphys.tools import bell_pvalues as BP
 from lfphys.tools import bell_stats as BS
 
 from .engine.experiment import (F_FREE_A, F_FREE_B, F_LOC_A, F_LOC_B, F_TRUE, MODEL_LABEL, PAIR_LABEL, Law, Slots,
-                                Store, Stream, setup_key)
+                                Store, Stream, herald_add, pulsed_setup, setup_key)
+from .pulsed import WINDOWS as PULSED_WINDOWS
+from .pulsed import PulsedMixin, log10_iid_p, window_refusal
 
 TSIRELSON = 2.0 * math.sqrt(2.0)
 EFFS_BENCH = (0.60, 0.70, 0.75, 0.80, 0.85, 0.90, 1.00)  # part 4's efficiencies
@@ -75,6 +81,7 @@ def _p(*a, **k):
 G_WSRC, G_CHOICE = T("Source (world)"), T("Choice of the settings")
 G_A, G_B = T("Alice's settings (A)"), T("Bob's settings (B)")
 G_DEV, G_SRC = T("Devices"), T("Source")
+G_PULSED = T("Loophole-free test (pulsed trials)")
 
 SCHEMA = Schema([
     _p("pair", T("Pairs"), "select", "photon", group=G_WSRC,
@@ -136,10 +143,28 @@ SCHEMA = Schema([
               "inequalities.")),
     _p("counting", T("How the run counts"), "select", "stream", group=G_DEV,
        options=[("stream", T("every pair in time")),
-                ("slots", T("10⁹ slots: the counts from the exact probabilities, a few slots shown in time"))],
+                ("slots", T("10⁹ slots: the counts from the exact probabilities, a few slots shown in time")),
+                ("pulsed", T("pulsed trials of a loophole-free test of 2015, to the N_χ fixed in advance"),
+                 {"pair": ["photon"]})],
        help=T("“every pair in time” follows each pair, detection and coincidence; “10⁹ slots” draws the counts of "
               "many slots at once from the engine's exact probabilities (needed for CH and J, whose violation per "
-              "slot is small), and shows only a few slots in time.")),
+              "slot is small), and shows only a few slots in time; “pulsed trials” is one of the two published "
+              "loophole-free set-ups with its own source, detectors and settings.")),
+    _p("pulsed_setup", T("Set-up"), "select", "nist", group=G_PULSED, show_if={"counting": ["pulsed"]},
+       options=[("nist", T("Boulder 2015 (Shalm et al.): nanowire detectors, 79.3 MHz, 1–7 pulses per trial")),
+                ("vienna", T("Vienna 2015 (Giustina et al.): transition-edge sensors, 1 MHz, one pulse per trial"))]),
+    _p("pulsed_detector", T("Detectors"), "select", "published", group=G_PULSED, show_if={"counting": ["pulsed"]},
+       options=[("published", T("the published ones")),
+                ("spcm", T("the Excelitas SPCM-NIR in place of the transition-edge sensors (Vienna)"))]),
+    _p("pulsed_pulses", T("Pump pulses read per trial (Boulder)"), "int", 5, group=G_PULSED, min=1, max=7,
+       show_if={"counting": ["pulsed"]}, help=T("Shalm et al. read 1, 3, 5 or 7 of the 15 pulse slots of a trial.")),
+    _p("pulsed_state", T("State and settings"), "select", "published", group=G_PULSED,
+       show_if={"counting": ["pulsed"]},
+       options=[("published", T("the published ones")),
+                ("max", T("|Φ+⟩ at the angles that maximise J for these devices"))]),
+    _p("pulsed_window", T("Window"), "select", "published", group=G_PULSED, show_if={"counting": ["pulsed"]},
+       options=[("published", T("the published one")), ("x3", T("three times wider")), ("third", T("a third of it")),
+                ("spacing", T("the pulse spacing (12.6 ns)"))]),
     _p("a_deg", T("Alice: setting a, °"), "float", 0.0, group=G_A, min=-360, max=360, live=True),
     _p("a2_deg", T("Alice: setting a′, °"), "float", 45.0, group=G_A, min=-360, max=360, live=True),
     _p("b_deg", T("Bob: setting b, °"), "float", 22.5, group=G_B, min=-360, max=360, live=True),
@@ -171,6 +196,12 @@ SCHEMA = Schema([
     "ideal_detectors": {"label": T("Ideal detectors (an idealisation): η = 1, no dark counts, no dead time, no "
                                    "jitter"),
                         "params": {"eta_A": 1.0, "eta_B": 1.0, "dark_rate": 0.0, "dead_ns": 0.0, "jitter_ps": 0.0}},
+    "loophole_free": {"label": T("Pulsed trials: Boulder 2015 (Shalm et al.), five pulses, its nanowire detectors, to "
+                                 "N_χ = {n:d}", n=12127),
+                      "params": {"counting": "pulsed", "pulsed_setup": "nist", "pulsed_pulses": 5}},
+    "vienna": {"label": T("Pulsed trials: Vienna 2015 (Giustina et al.), its transition-edge sensors, to N_χ = {n:d}",
+                          n=276514),
+               "params": {"counting": "pulsed", "pulsed_setup": "vienna", "pulsed_pulses": 1}},
 })
 
 ANGLES = ("a_deg", "a2_deg", "b_deg", "b2_deg")
@@ -232,11 +263,50 @@ MEASURABLES = [
      "ref_label": T("the engine")},
     {"id": "CH_se", "label": T("Standard error of CH per slot"), "unit": ""},
     {"id": "CH_ref", "label": T("CH per slot predicted by the engine"), "unit": ""},
+    # the p-values of J (parts 4 and 5; EX2b §3): logarithms (F3-2), «10^−149.9»
+    {"id": "z_iid", "label": T("J/σ: the z-score of i.i.d. trials"), "unit": ""},
+    {"id": "lp_iid", "label": T("Normal p of the i.i.d. z-score"), "log10": True},
+    {"id": "lp_binom", "label": T("Binomial p of the counts so far (ε = 0)"), "log10": True, "ref": "lp_binom_pub",
+     "ref_label": T("published")},
+    {"id": "lp_binom_pub", "label": T("Published p-value (Shalm et al., Table I)"), "log10": True},
+    # part 5: the pulsed trials (pulsed.py)
+    {"id": "lp_binom_eps", "label": T("Binomial p at the paper's ε"), "log10": True, "ref": "lp_binom_eps_pub",
+     "ref_label": T("published")},
+    {"id": "lp_binom_eps_pub", "label": T("Published adjusted p-value (Shalm et al., Table I)"), "log10": True},
+    {"id": "lp_hoeff", "label": T("Hoeffding bound of Giustina et al., as published"), "log10": True,
+     "ref": "lp_hoeff_pub", "ref_label": T("published")},
+    {"id": "lp_hoeff_pub", "label": T("Published p-value (Giustina et al.)"), "log10": True},
+    {"id": "p_trials", "label": T("Valid trials analysed"), "unit": ""},
+    {"id": "p_invalid", "label": T("Invalid trials removed (Vienna's digitizers blind)"), "unit": ""},
+    {"id": "t11", "label": T("Trials at (a₁, b₁)"), "unit": ""},
+    {"id": "t12", "label": T("Trials at (a₁, b₂)"), "unit": ""},
+    {"id": "t21", "label": T("Trials at (a₂, b₁)"), "unit": ""},
+    {"id": "t22", "label": T("Trials at (a₂, b₂)"), "unit": ""},
+    {"id": "n11pp", "label": T("N₊₊ at (a₁, b₁)"), "unit": ""},
+    {"id": "n12p0", "label": T("N₊₀ at (a₁, b₂)"), "unit": ""},
+    {"id": "n21_0p", "label": T("N₀₊ at (a₂, b₁)"), "unit": ""},
+    {"id": "n22pp", "label": T("N₊₊ at (a₂, b₂)"), "unit": ""},
+    {"id": "s_a1", "label": T("Singles of Alice at a₁"), "unit": ""},
+    {"id": "s_a2", "label": T("Singles of Alice at a₂"), "unit": ""},
+    {"id": "s_b1", "label": T("Singles of Bob at b₁"), "unit": ""},
+    {"id": "s_b2", "label": T("Singles of Bob at b₂"), "unit": ""},
+    {"id": "n_chi", "label": T("N_χ: the contributing trials"), "unit": ""},
+    {"id": "n_s", "label": T("N_S: of them ++ at (a₁, b₁)"), "unit": ""},
+    {"id": "f_s", "label": T("f = N_S/N_χ"), "unit": "", "sigma": "f_s_se", "ref": "f_s_ref",
+     "ref_label": T("the engine")},
+    {"id": "f_s_se", "label": T("Standard error of f"), "unit": ""},
+    {"id": "f_s_ref", "label": T("f predicted by the engine"), "unit": ""},
+    {"id": "j_trial", "label": T("J per trial"), "unit": "", "sigma": "j_trial_se", "ref": "j_trial_ref",
+     "ref_label": T("the engine")},
+    {"id": "j_trial_se", "label": T("Standard error of J per trial"), "unit": ""},
+    {"id": "j_trial_ref", "label": T("J per trial predicted by the engine"), "unit": ""},
+    {"id": "eps", "label": T("Excess predictability ε of the settings (the paper's)"), "unit": ""},
+    {"id": "nchi_stop", "label": T("N_χ of the stop, fixed in advance"), "unit": ""},
 ]
 CELL_NAMES = ("ab", "ab2", "a2b", "a2b2")
 
 
-class Simulation(BaseSimulation):
+class Simulation(PulsedMixin, BaseSimulation):
     speed_range = (1e-12, 1e4)
 
     def __init__(self, params, seed, emit):
@@ -246,11 +316,18 @@ class Simulation(BaseSimulation):
         self.law = Law(P["pair"], P["law"], P["state"] if P["pair"] == "photon" else "max", P["r"], P["visibility"])
         self.v = C if P["pair"] == "photon" else float(P["spin_beta"]) * C
         self.slots_mode = P["counting"] == "slots"
+        self.pulsed_mode = P["counting"] == "pulsed"
         self.store = Store()
         # every generator from the seed and the set-up together (engine ``setup_key``; RULES §10): an independent
         # sample per point of an atlas, all of whose points share the screen's seed
         key = setup_key(self.params)
         self.rng = np.random.default_rng([int(seed), key])
+        self._buf = []
+        if self.pulsed_mode:  # part 5 (pulsed.py)
+            self.PS = pulsed_setup(P["pulsed_setup"], P["pulsed_detector"], int(P["pulsed_pulses"]),
+                                   P["pulsed_state"], P["law"], P["pulsed_window"])
+            self._pulsed_init(seed, key)
+            return
         if self.slots_mode:
             self.counter = Slots(self.law, self._si(), self.rng, (seed, key), self.v)
         else:
@@ -296,6 +373,9 @@ class Simulation(BaseSimulation):
         if params["counting"] == "slots" and params["law"] == "lhv":
             raise Refusal(T("The counting by slots is built for quantum mechanics and Gisin and Gisin's model"),
                           T("count every pair in time for this local model"))
+        if params["counting"] == "pulsed":
+            cls._check_pulsed(params)
+            return
         P = {k: float(params[k]) for k in ("dead_ns", "jitter_ps", "slot_ns")}
         coupling = PD.slot_coupling(P["dead_ns"] * 1e-9, P["jitter_ps"] * 1e-12 * PD.FWHM_TO_SIGMA,
                                     P["slot_ns"] * 1e-9)
@@ -307,6 +387,29 @@ class Simulation(BaseSimulation):
         if params["counting"] == "slots" and mu > 1.0:
             raise Refusal(T("{mu:.3g} pairs per slot on average: a slot is no longer a trial of one pair", mu=mu),
                           T("lower the rate or shorten the slot"))
+
+    @classmethod
+    def _check_pulsed(cls, params):
+        """The pulsed trials (part 5): the published set-ups only, as they were (EX2b §2.6)."""
+        setup, det, n = params["pulsed_setup"], params["pulsed_detector"], int(params["pulsed_pulses"])
+        if params["pair"] != "photon":
+            raise Refusal(T("The loophole-free tests of 2015 measured photons"), T("choose photons"))
+        if params["law"] == "lhv":
+            raise Refusal(T("The pulsed trials are built for quantum mechanics and Gisin and Gisin's model"),
+                          T("choose quantum mechanics or Gisin and Gisin's model"))
+        if setup == "vienna" and n != 1:
+            raise Refusal(T("Vienna's source makes one trial of each pump pulse"), T("read one pulse per trial"))
+        if setup == "nist" and n not in (1, 3, 5, 7):
+            raise Refusal(T("Shalm et al. read 1, 3, 5 or 7 of the 15 pulse slots of a trial; {n:d} was not "
+                            "published", n=n), T("choose 1, 3, 5 or 7 pulses"))
+        if det == "spcm" and setup != "vienna":
+            raise Refusal(T("The SPCM-NIR's data sheet gives no efficiency at 1 550 nm (its Table 2 stops at 900 nm)"),
+                          T("use it at Vienna's 810 nm"))
+        if params["pulsed_window"] not in PULSED_WINDOWS:
+            raise Refusal(T("no such window"), T("choose one of the windows offered"))
+        why = window_refusal(setup, det, params["pulsed_window"])
+        if why is not None:
+            raise Refusal(*why)
 
     @classmethod
     def lab_reference(cls, step_id, fixed, values, reference):
@@ -362,6 +465,8 @@ class Simulation(BaseSimulation):
     def engine_modules(self):
         mods = ["core.constants", "core.quantum.qubits", "core.causality", "core.relativity", "tools.bell_stats",
                 "theories.models.photodetector"]
+        if self.slots_mode or self.pulsed_mode:
+            mods.append("tools.bell_pvalues")
         if self.law.law != "quantum":
             mods.append("theories.alternatives.local_hidden")
         return mods
@@ -393,6 +498,8 @@ class Simulation(BaseSimulation):
         self._msg(d)
 
     def _actions(self):
+        if self.pulsed_mode:
+            return []
         return [{"name": "clear", "label": T("Reset the statistics"),
                  "help": T("The counts start anew; the set-up and the pairs in flight stay the same."), "args": []}]
 
@@ -765,18 +872,32 @@ class Simulation(BaseSimulation):
                         note=T("s² = c²(L_{x}/v − τ)² − L_{x}², a particle arriving at the start of its slot; the flight "
                                "time L_{x}/v = {tf:.4g} s, τ = {tau:.4g} s", x=z, tf=t_arr, tau=tau))
         else:
-            tA, xA = self.counter.t_set["A"] if not self.slots_mode else (0.0, -LA)
-            tA -= self.t  # the same origin: the emission of a pair now
-            chA = (tA, xA)
-            s2 = K.interval(chA, detB, c)
-            rel = K.relation(chA, detB, c)
+            # fixed settings (STATUS V53 (ak)): «the setting» of a station is the moment its analyser was set (the run's
+            # start or its last change, ``t_set``); each direction X → Y relates that event to the detection at Y of a
+            # pair emitted now, and the check takes the more time-like one (with both set together: the later
+            # detection, the farther station, as the random branch's rule)
+            pos = {"A": -LA, "B": LB}
+            dist = {"A": LA, "B": LB}
+            cand = []
+            for x, y in (("A", "B"), ("B", "A")):
+                tx, xx = self.counter.t_set[x]
+                ch = (tx - self.t, xx)  # the same origin: the emission of a pair now
+                det_y = (dist[y] / v, pos[y])
+                cand.append((K.interval(ch, det_y, c), x, y, ch, det_y))
+            # the more time-like direction (the larger s²); on a tie A → B when B's detection is not earlier
+            cand.sort(key=lambda q: (-q[0], 0 if (q[1] == "A") == (LB >= LA) else 1))
+            s2, x, y, ch, det_y = cand[0]
+            rel = K.relation(ch, det_y, c)
             txt = {K.SPACELIKE: T("space-like (the setting was set just now)"),
                    K.TIMELIKE: T("time-like: the settings are known in advance, the locality loophole is OPEN"),
                    K.LIGHTLIKE: T("light-like")}[rel]
-            self._check("st_loc", T("Fixed setting a ↔ detection at B of the next pair: {rel}", rel=txt), s2,
-                        (c * (tB - tA)) ** 2 - (LB - xA) ** 2, T("m²"), g, tol=1e-9,
-                        note=T("the setting a was set {dt:.6g} s before the emission of the pair, the pair arrives "
-                               "{tf:.6g} s after the emission", dt=abs(tA), tf=tB))
+            self._check("st_loc", T("Fixed setting at {x} ↔ detection at {y} of the next pair: {rel}", x=x, y=y,
+                                    rel=txt), s2,
+                        (c * (det_y[0] - ch[0])) ** 2 - (det_y[1] - ch[1]) ** 2, T("m²"), g, tol=1e-9,
+                        note=T("the setting at {x} was set {dt:.6g} s before the emission of the pair, which arrives "
+                               "at {y} {tf:.6g} s after the emission; the other direction gives s² = {s2o:.6g} m² (the "
+                               "check takes the more time-like one)", x=x, y=y, dt=abs(ch[0]), tf=det_y[0],
+                               s2o=cand[1][0]))
             for cid in ("st_rev", "st_free"):
                 self._check(cid, T("Only for a random choice of the settings"), None, None, "", g,
                             note=T("with fixed settings the choice was made at the set-up"))
@@ -899,6 +1020,18 @@ class Simulation(BaseSimulation):
                 self._check("J_bound", T("A local model keeps J ≤ 0 (with a tolerance of {ztol}σ)", ztol=ZTOL),
                             j["J"], 0.0, "", gs, ok=j["J"] < ZTOL * (j["se"] or 0.0),
                             note=T("J/σ = {x:+.2f}", x=float(xJ or 0.0)))
+            if self.slots_mode:
+                pv = self._slot_pvalues(j)
+                if pv["lp_binom"] is not None:
+                    self._check("J_p", T("p-values of J: the binomial bound at this N_χ (log₁₀) and the i.i.d. z"),
+                                pv["lp_binom"], None, "", gs,
+                                note=T("binomial (Shalm et al.'s method, ε = 0): 10^{lb:.4g}; i.i.d. z = {z:.4g}, normal "
+                                       "p 10^{li:.4g} (assumes independent, identically distributed trials). Part 4 stops "
+                                       "after a fixed number of slots, so its N_χ is the count at the stop, not a "
+                                       "number fixed before the run: the binomial bound is Shalm's only if this N_χ "
+                                       "had been chosen in advance (part 5 stops at N_χ)", lb=pv["lp_binom"],
+                                       z=pv["z_iid"] if pv["z_iid"] is not None else float("nan"),
+                                       li=pv["lp_iid"] if pv["lp_iid"] is not None else float("nan")))
         else:
             for cid, lab in (("J", T("J = p₊₊(a′b) − p₊₀(a′b′) − p₀₊(ab) − p₊₊(ab′) per slot")),
                              ("CH", T("CH = p₊₊(a′b) + p₊₊(a′b′) + p₊₊(ab) − p₊₊(ab′) − p₊·(a′) − p·₊(b) per slot")),
@@ -977,6 +1110,7 @@ class Simulation(BaseSimulation):
                            "times, {dof:d} degrees of freedom, p = {p:.3g}; reference: χ² ≈ the degrees of freedom. "
                            "An independent check of the counting by slots, whose counts are drawn from those "
                            "probabilities", n=n, k=len(o), dof=dof, p=p))
+        self._herald_checks(self.store.herald, G_TIMED, "")
 
     def _stream_checks(self):
         """The time stream's counts against the detectors' closed forms."""
@@ -1061,6 +1195,9 @@ class Simulation(BaseSimulation):
         new, errors = SCHEMA.coerce_live(self.params, values)
         if errors:
             raise Refusal(join(errors))
+        if self.pulsed_mode and any(not _same(new[k], self.params[k]) for k in SCHEMA.live_ids()):
+            raise Refusal(T("A pulsed set-up is the published one and stays so for its run"),
+                          T("start a new world for another set-up"))
         changed = [k for k in SCHEMA.live_ids() if not _same(new[k], self.params[k])]
         if not changed:
             return T("no changes")
@@ -1083,6 +1220,9 @@ class Simulation(BaseSimulation):
         return desc
 
     def action(self, name, args):
+        if name == "clear" and self.pulsed_mode:
+            raise Refusal(T("The pulsed trials are analysed to the N_χ fixed in advance: the counts are not reset"),
+                          T("start a new world"))
         if name == "clear":
             self.store.clear()
             self.seg += 1
@@ -1095,7 +1235,7 @@ class Simulation(BaseSimulation):
 
     # --- time -----------------------------------------------------------------------------------------
     def max_step(self):
-        if self.slots_mode:
+        if self.slots_mode or self.pulsed_mode:
             return None
         return 2000.0 / self.params["rate"]
 
@@ -1103,6 +1243,9 @@ class Simulation(BaseSimulation):
         return [(x, y) for _, _, x, y in self._cell_angles()]
 
     def advance(self, t_target):
+        if self.pulsed_mode:
+            self._pulsed_advance(t_target)
+            return
         first = self.seg_counts["coinc"] == 0 and not self.said
         if self.slots_mode:
             got = self.counter.step(t_target, self.store)
@@ -1213,7 +1356,7 @@ class Simulation(BaseSimulation):
                                      se=float(j["se"]))})
 
     def next_event_time(self):
-        return None if self.slots_mode else self.counter.next_time()
+        return None if (self.slots_mode or self.pulsed_mode) else self.counter.next_time()
 
     # --- frames ---------------------------------------------------------------------------------------
     def _meas(self, cells, s, j, Ssub, Ssub_se, accs):
@@ -1250,7 +1393,21 @@ class Simulation(BaseSimulation):
         meas["CH"] = j["CH"] if okJ else None
         meas["CH_se"] = j["CHse"] if okJ else None
         meas["CH_ref"] = j["CHexp"]
+        if self.slots_mode:  # part 4's p-values (EX2b §2.7): the binomial bound and the i.i.d. z beside each other
+            meas.update(self._slot_pvalues(j))
         return meas
+
+    def _slot_pvalues(self, j) -> dict:
+        """The p-values of J from the slots' tables (two detectors per station: «+» when the "+" detector clicked,
+        ``bell_stats.plus_table``): Shalm's binomial bound at this frame's N_χ (part 4 stops after a fixed number of
+        slots, so its N_χ is not fixed in advance: said in the drawer), the i.i.d. z and its normal p."""
+        meas, _exp = self._j_tables()
+        if j["J"] is None or min(int(np.sum(meas[i][k])) for i in (0, 1) for k in (0, 1)) == 0:
+            return {"z_iid": None, "lp_iid": None, "lp_binom": None, "lp_binom_pub": None}
+        n_s, n_chi = BP.contributing(meas)
+        z = BP.iid_z(meas)
+        return {"z_iid": z, "lp_iid": log10_iid_p(z),
+                "lp_binom": BP.binomial_martingale_log10p(n_s, n_chi, 0.0) if n_chi else 0.0, "lp_binom_pub": None}
 
     @staticmethod
     def _distinct(cells):
@@ -1271,6 +1428,8 @@ class Simulation(BaseSimulation):
         return None
 
     def frame(self):
+        if self.pulsed_mode:
+            return self._pulsed_frame()
         P = self.params
         S = self._si()
         cells = self._cells()
@@ -1325,6 +1484,13 @@ class Simulation(BaseSimulation):
         return etas, np.array(js)
 
     def header(self):
+        if self.pulsed_mode:
+            P = self.params
+            base = {"pair": P["pair"], "pair_label": PAIR_LABEL[P["pair"]], "law": self.law.law,
+                    "model": self.law.model, "model_label": MODEL_LABEL.get(self.law.model), "v": self.v, "c": C,
+                    "period": self.law.period, "j_threshold": None,
+                    "modifications": SCHEMA.modifications(P), "actions": [], "measurables": MEASURABLES}
+            return self._pulsed_header(base), {}
         law = self.law
         d, q, h = law.curves()
         sd, sq, sh, sw = law.s_curves()
@@ -1465,6 +1631,39 @@ INSTRUMENTS = {
             "reads": "acc_est"},
     "coinc": {"kind": "counter", "label": T("Coincidences of the four setting pairs"), "unit": "", "error": "poisson",
               "reads": "coinc"},
+    # the p-values (parts 4 and 5; EX2b §3): logarithms, named so on the instrument (the printed sheet does not yet
+    # know the measurables' log10 flag, F3's notes)
+    "z_iid": {"kind": "readout", "label": T("i.i.d. z-score of J, J/σ"), "unit": "", "division": 0.01, "error": 0,
+              "error_note": T("computed from the counts"), "reads": "z_iid"},
+    "lp_iid": {"kind": "readout", "label": T("log₁₀ of the i.i.d. normal p"), "unit": "", "division": 0.01, "error": 0,
+               "error_note": T("computed from the counts"), "reads": "lp_iid"},
+    "lp_binom": {"kind": "readout", "label": T("log₁₀ p, the binomial bound (ε = 0)"), "unit": "", "division": 0.01,
+                 "error": 0, "error_note": T("computed from the counts"), "reads": "lp_binom"},
+    "lp_binom_eps": {"kind": "readout", "label": T("log₁₀ p, the binomial bound at the paper's ε"), "unit": "",
+                     "division": 0.01, "error": 0, "error_note": T("computed from the counts"),
+                     "reads": "lp_binom_eps"},
+    "lp_hoeff": {"kind": "readout", "label": T("log₁₀ p, Giustina et al.'s Hoeffding bound"), "unit": "",
+                 "division": 0.01, "error": 0, "error_note": T("computed from the counts"), "reads": "lp_hoeff"},
+    "p_trials": {"kind": "counter", "label": T("Counter of the valid trials N"), "unit": "", "error": 0,
+                 "reads": "p_trials"},
+    "p_invalid": {"kind": "counter", "label": T("Counter of the invalid trials"), "unit": "", "error": 0,
+                  "reads": "p_invalid"},
+    "t11": {"kind": "counter", "label": T("Trials at (a₁, b₁)"), "unit": "", "error": 0, "reads": "t11"},
+    "t12": {"kind": "counter", "label": T("Trials at (a₁, b₂)"), "unit": "", "error": 0, "reads": "t12"},
+    "t21": {"kind": "counter", "label": T("Trials at (a₂, b₁)"), "unit": "", "error": 0, "reads": "t21"},
+    "t22": {"kind": "counter", "label": T("Trials at (a₂, b₂)"), "unit": "", "error": 0, "reads": "t22"},
+    "n11pp": {"kind": "counter", "label": T("Counter N₊₊ at (a₁, b₁)"), "unit": "", "error": "poisson",
+              "reads": "n11pp"},
+    "n12p0": {"kind": "counter", "label": T("Counter N₊₀ at (a₁, b₂)"), "unit": "", "error": "poisson",
+              "reads": "n12p0"},
+    "n21_0p": {"kind": "counter", "label": T("Counter N₀₊ at (a₂, b₁)"), "unit": "", "error": "poisson",
+               "reads": "n21_0p"},
+    "n22pp": {"kind": "counter", "label": T("Counter N₊₊ at (a₂, b₂)"), "unit": "", "error": "poisson",
+              "reads": "n22pp"},
+    "j_trial": {"kind": "readout", "label": T("J per trial of the run"), "unit": "", "division": 1e-7,
+                "sigma": "j_trial_se", "reads": "j_trial"},
+    "eps": {"kind": "readout", "label": T("Excess predictability ε (the paper's)"), "unit": "", "division": 1e-5,
+            "error": 0, "error_note": T("the value the paper used"), "reads": "eps"},
 }
 
 _E_COLS = [{"id": "D", "label": T("Δ, °"), "from": "delta"},
@@ -1476,6 +1675,62 @@ _E_COLS = [{"id": "D", "label": T("Δ, °"), "from": "delta"},
            {"id": "x_ph", "label": T("3 cos 2Δ − cos 6Δ"), "expr": "3 * cosd(2 * D) - cosd(6 * D)"},
            {"id": "x_sp", "label": T("−(3 cos Δ − cos 3Δ)"), "expr": "-(3 * cosd(D) - cosd(3 * D))"},
            {"id": "frac", "label": T("outside the cone"), "from": "frac"}]
+
+# part 5 (EX2b design §2.6): the two published loophole-free set-ups, own atlas 6 × 3 × 4 = 72 points (Vienna's windows
+# other than the whole trial refused but a third of it with the SPCM-NIR, whose jitter is known: 15 refused)
+EXPERIMENTS = ["vienna_tes", "vienna_spcm", "nist1", "nist3", "nist5", "nist7"]
+PROC5 = [T("Choose N_χ before you start. Run the Boulder set-up with five pulses to that N_χ, compute J with its error "
+           "and the binomial p-value; repeat with other windows and with the maximally entangled state. Then the Vienna "
+           "set-up with each detector. Compare the three p-values of one run.")]
+RECORD5 = [T("the set-ups, your N_χ chosen in advance, the four counts and the trials of each setting pair, J with its "
+             "error, f = N_S/N_χ and the p-values, and your conclusion")]
+GOAL5 = T("Test the CH–Eberhard inequality J ≤ 0 with the detectors and pulsed sources of the two loophole-free "
+          "photon experiments of 2015, and compute its p-value without assuming independent trials.")
+LOOPHOLE_FREE = {
+    "id": "loophole_free", "title": T("A loophole-free test"), "goal": GOAL5,
+    "preset": "loophole_free", "fixed": {"counting": "pulsed", "pair": "photon", "L_A_m": 500.0, "L_B_m": 500.0},
+    "controls": [
+        {"id": "experiment", "label": T("Experiment and detectors"), "values": EXPERIMENTS, "default": "nist5",
+         "labels": [T("Vienna: transition-edge sensors"), T("Vienna: the SPCM-NIR in place of them"),
+                    T("Boulder: nanowire detectors, 1 pulse"), T("Boulder: nanowire detectors, 3 pulses"),
+                    T("Boulder: nanowire detectors, 5 pulses"), T("Boulder: nanowire detectors, 7 pulses")],
+         "sets": {"pulsed_setup": ["vienna", "vienna", "nist", "nist", "nist", "nist"],
+                  "pulsed_detector": ["published", "spcm", "published", "published", "published", "published"],
+                  "pulsed_pulses": [1, 1, 1, 3, 5, 7]}},
+        {"id": "pstate", "label": T("State and settings"), "values": ["published", "phi", "gisin"],
+         "default": "published",
+         "labels": [T("the published ones"), T("|Φ+⟩ at the angles best for these devices"),
+                    T("Gisin and Gisin's local model (modified physics)")],
+         "sets": {"pulsed_state": ["published", "max", "published"], "law": ["quantum", "quantum", "gg"]}},
+        {"id": "pwindow", "label": T("Window"), "values": list(PULSED_WINDOWS), "default": "published",
+         "labels": [T("the published one"), T("three times wider"), T("a third of it"), T("the pulse spacing")],
+         "sets": {"pulsed_window": list(PULSED_WINDOWS)}}],
+    "fps": 1, "speed": "world", "stop": {"events": {"nchi_reached": 1}, "after_s": 0.0, "max_world_s": 1e5}, "seed": 1,
+    "instruments": ["p_trials", "p_invalid", "t11", "t12", "t21", "t22", "n11pp", "n12p0", "n21_0p", "n22pp",
+                    "j_trial", "z_iid", "lp_binom", "lp_binom_eps", "lp_hoeff", "lp_iid", "eps"],
+    "columns": [{"id": "N", "label": T("N, valid trials"), "from": "p_trials"},
+                {"id": "Ninv", "label": T("invalid trials"), "from": "p_invalid"},
+                {"id": "N11", "label": T("N(a₁b₁)"), "from": "t11"}, {"id": "N12", "label": T("N(a₁b₂)"), "from": "t12"},
+                {"id": "N21", "label": T("N(a₂b₁)"), "from": "t21"}, {"id": "N22", "label": T("N(a₂b₂)"), "from": "t22"},
+                {"id": "k11", "label": T("N₊₊(a₁b₁)"), "from": "n11pp"},
+                {"id": "k12", "label": T("N₊₀(a₁b₂)"), "from": "n12p0"},
+                {"id": "k21", "label": T("N₀₊(a₂b₁)"), "from": "n21_0p"},
+                {"id": "k22", "label": T("N₊₊(a₂b₂)"), "from": "n22pp"},
+                {"id": "Nchi", "label": T("N_χ = sum of the four"), "expr": "k11 + k12 + k21 + k22"},
+                {"id": "fS", "label": T("f = N_S/N_χ"), "expr": "k11 / Nchi"},
+                {"id": "J", "label": T("J from the counts"), "expr": "k11 / N11 - k12 / N12 - k21 / N21 - k22 / N22"},
+                {"id": "J2", "label": T("p₊₊(a₁b₁) − p₊₊(a₂b₂)"),
+                 "expr": "k11 / N11 - k22 / N22"},
+                {"id": "Jr", "label": T("J of the run"), "from": "j_trial"},
+                {"id": "z", "label": T("z, i.i.d."), "from": "z_iid"},
+                {"id": "lpb", "label": T("p, binomial"), "from": "lp_binom"},
+                {"id": "lpe", "label": T("p, binomial at ε"), "from": "lp_binom_eps"},
+                {"id": "lph", "label": T("p, Hoeffding"), "from": "lp_hoeff"},
+                {"id": "lpi", "label": T("p, i.i.d."), "from": "lp_iid"},
+                {"id": "e", "label": T("ε"), "from": "eps"}],
+    "plot": {"x": "J", "y": "lpb", "fit": "line", "fits": ["line", "line0", "quadratic"]},
+    "overlays": ["slots"], "readouts": ["j_trial", "lp_binom", "n_chi"],
+}
 
 LAB = {
     "id": "lab", "kind": "lab", "instruments": INSTRUMENTS,
@@ -1555,7 +1810,7 @@ LAB = {
                        "sets": {"bg_rate": [0.0, 1e5, 0.0], "dark_rate": [DEV.dark_rate, DEV.dark_rate, 0.0]}},
                       {"param": "window_ns", "values": [0.5, 2.0, 25.0], "default": 2.0,
                        "label": T("Coincidence window w"), "unit": "ns"}],
-         "instruments": ["eff", "coinc", "acc", "s_raw", "s_sub", "j_pair", "ch"],
+         "instruments": ["eff", "coinc", "acc", "s_raw", "s_sub", "j_pair", "ch", "z_iid", "lp_binom"],
          "columns": [{"id": "eta", "label": T("η"), "from": "eff"},
                      {"id": "C", "label": T("N_c"), "from": "coinc"},
                      {"id": "acc", "label": T("N_acc"), "from": "acc"},
@@ -1563,7 +1818,9 @@ LAB = {
                      {"id": "Ssub", "label": T("S − acc."), "from": "s_sub"},
                      {"id": "Jp", "label": T("J per pair"), "from": "j_pair"},
                      {"id": "CH", "label": T("CH per slot"), "from": "ch"},
-                     {"id": "Jeta", "label": T("J per pair / η"), "expr": "Jp / eta"}],
+                     {"id": "Jeta", "label": T("J per pair / η"), "expr": "Jp / eta"},
+                     {"id": "z", "label": T("z, i.i.d."), "from": "z_iid"},
+                     {"id": "lpb", "label": T("p, binomial"), "from": "lp_binom"}],
          "plot": {"x": "eta", "y": "Jeta", "fit": "line", "fits": ["line", "line0", "quadratic"]},
          "laws": [{"x": "eta", "y": "Jeta", "model": "line", "quantity": "slope",
                    "label": T("slope of J/η against η, |Φ+⟩ at the CHSH angles, no dark counts"), "unit": "",
@@ -1572,7 +1829,8 @@ LAB = {
                    "label": T("intercept of J/η against η, |Φ+⟩ at the CHSH angles, no dark counts"), "unit": "",
                    "reference": "j_intercept"}],
          "frame_dt": 100.0, "speed": 100.0, "stop": {"world_s": 1000.0}, "seed": 1, "quantize": QUANT_CURVES,
-         "overlays": ["slots", "other_law"], "readouts": ["S", "J_pair", "coinc"]}],
+         "overlays": ["slots", "other_law"], "readouts": ["S", "J_pair", "coinc"]},
+        LOOPHOLE_FREE],
     "worksheet": {
         "basis": [
             {"text": T("A Bell test in the undergraduate laboratory: four coincidence counts give E, sixteen give S, "
@@ -1590,7 +1848,10 @@ LAB = {
              "quote_lang": "en"},
             {"text": T("A local model that passes the CHSH bound through the detection loophole"),
              "source": "N. Gisin, B. Gisin, Phys. Lett. A 260, 323 (1999), arXiv:quant-ph/9905018",
-             "quote": "On average the detector efficiency is limited to 75%.", "quote_lang": "en"}],
+             "quote": "On average the detector efficiency is limited to 75%.", "quote_lang": "en"},
+            {"text": T("Part 5: a p-value without independent trials"),
+             "source": "L. K. Shalm et al., PRL 115, 250402 (2015)",
+             "quote": "as long as appropriate stopping criteria are determined in advance.", "quote_lang": "en"}],
         "goal": T("Measure the polarisation correlation of entangled photons and test the CHSH form of Bell's "
                   "inequality."),
         "bench": [T("A source of entangled pairs (photons |Φ+⟩ or spin-½ singlets) between two stations 500 m away on "
@@ -1627,7 +1888,31 @@ LAB = {
             {"id": "eberhard", "label": T("Eberhard's state without background"),
              "values": {"detectors": {"source": "eberhard", "bg": "none", "eff": 0.8}}},
             {"id": "gisin", "label": T("Gisin and Gisin's local model"),
-             "values": {"detectors": {"source": "gisin", "eff": 1.0}}}]},
+             "values": {"detectors": {"source": "gisin", "eff": 1.0}}},
+            # part 5 (EX2b §2.6): A–E
+            {"id": "boulder5", "label": T("Boulder, five pulses: the published analysis"),
+             "values": {"loophole_free": {"experiment": "nist5", "pstate": "published", "pwindow": "published"}},
+             "text": {"goal": GOAL5, "procedure": PROC5, "record": RECORD5}},
+            {"id": "vienna", "label": T("Vienna: another detector and another analysis"),
+             "values": {"loophole_free": {"experiment": "vienna_tes", "pstate": "published", "pwindow": "published"}},
+             "text": {"goal": GOAL5, "procedure": PROC5, "record": RECORD5}},
+            {"id": "window", "label": T("The window (Boulder, five pulses)"),
+             "values": {"loophole_free": {"experiment": "nist5", "pwindow": "x3"}},
+             "text": {"goal": GOAL5, "record": RECORD5,
+                      "procedure": [T("Choose N_χ before you start. Run Boulder's five pulses with the published "
+                                      "window, three times wider, a third of it and the pulse spacing; for each, J "
+                                      "with its error and the binomial p-value at the same N_χ.")]}},
+            {"id": "detector", "label": T("The detector (Vienna: transition-edge sensors or the SPCM-NIR)"),
+             "values": {"loophole_free": {"experiment": "vienna_spcm", "pstate": "published",
+                                          "pwindow": "published"}},
+             "text": {"goal": GOAL5, "procedure": PROC5, "record": RECORD5}},
+            {"id": "statistics", "label": T("The statistics: three p-values of one run"),
+             "values": {"loophole_free": {"experiment": "vienna_tes", "pstate": "published", "pwindow": "published"}},
+             "text": {"goal": GOAL5, "record": RECORD5,
+                      "procedure": [T("Run one set-up to its N_χ and compute three p-values of the same counts: the "
+                                      "binomial bound, Giustina et al.'s Hoeffding bound and the normal p of the "
+                                      "i.i.d. z-score; then read the binomial p at an earlier moment of the run and "
+                                      "compare.")]}}]},
 }
 
 
@@ -1677,7 +1962,7 @@ VIZ = {
     "purpose": T("A study of nonlocal correlations and of the conditions of a loophole-free experiment; the law can be "
                  "replaced on purpose by local hidden variables to see that |S| does not exceed 2, or by Gisin and "
                  "Gisin's model to see a local model pass 2 through the detection loophole."),
-    "version": "1.2",
+    "version": "1.3",
     "schema": SCHEMA,
     "simulation": Simulation,
     "audience": "university",

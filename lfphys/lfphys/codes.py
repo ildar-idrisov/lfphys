@@ -64,6 +64,15 @@ CODES: dict[str, str] = {
     "rainbow.order": "no rainbow of this order for this index",
     "rainbow.impact": "an impact parameter or an index without a refracted ray",
     "beams.mode_index": "a paraxial mode index out of range",
+    "beam.waist_small": "k w0 below the limit: not a paraxial Gaussian beam of that waist (core.optics.beam_reflection)",
+    "beam.not_tir": "no total reflection at this angle: Artmann's closed form does not apply",
+    # photon detectors and Bell statistics (theories.models.photodetector, tools.bell_stats)
+    "detector.bad_window": "a detection window, a trial or a blind time that is not finite and positive (the blind time "
+                           "non-negative)",
+    "detector.blind_exceeds_run": "a blind time spanning more trials than the chain of invalid trials holds "
+                                  "(photodetector.MAX_BLIND_TRIALS)",
+    "bell_stats.bad_modes": "a pair law that is neither Poisson nor thermal with a number of modes larger than 0 (or "
+                            "modes given with Poisson pairs)",
     "water.out_of_range": "a water property outside the range of its formulation (temperature, wavelength, density)",
     # quantum (core.quantum)
     "qscene.resolution": "the grid does not resolve a particle's wave next to what acts on it (an object or a packet "
@@ -144,6 +153,9 @@ CODES: dict[str, str] = {
     "pn.start_below_stop": "the start is not above the stopping radius",
     "pn.plunge_integration": "the integration stopped: the orbit plunges and the PN equations break down",
     "pn.unbound": "an orbit-averaged quantity of an unbound orbit, or one without periapsides",
+    "inspiral.separatrix": "no stable bound orbit at (p, e): at or beyond the separatrix p = 6 + 2e (theories.approx."
+                           "inspiral)",
+    "inspiral.q_range": "a mass ratio outside 0 <= q <= 0.1, where the orbit-averaged radiation reaction does not hold",
     # molecular dynamics (core.md, theories.models.interatomic)
     "md.value": "a value of the set-up is not admissible (a box, a density, a temperature, a species, a step)",
     "md.region": "a region is empty or lies outside the walls",

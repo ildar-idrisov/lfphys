@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Ildar Idrisov <idrisov.sci@gmail.com>
 # SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 """lfphys.core.optics.materials and its datasets in lfphys.core.data (EX2 design §3.9): the SCHOTT glasses against the
-indices their data sheets print (to the printed 10⁻⁵), the printed constants and transmittances; the Sellmeier crystals
+indices their data sheets print (to the printed 10⁻⁵), the printed constants and transmittances (κ, and the internal
+transmittance τᵢ of a path, EX2b §6.3); the Sellmeier crystals
 against a second transcription of their coefficients; every tabulated material at its nodes (exactly) and between
 them within its stated interpolation error (against a second, Akima interpolant); κ ≥ 0; the derivatives against the
 complex step and SciPy's PCHIP (tests only); the refusals; ``stack`` with a material; the registry entries; the
@@ -130,6 +131,57 @@ def test_schott_kappa_agrees_with_the_databases_transcription():
             assert M.interpolation_error(glass, lam)[1] >= abs(k10 - k25)
     assert M.index("schott_n_bk7", 300.0).imag == pytest.approx(2.9552e-06, rel=1e-4)  # tau_i(10 mm) = 0.29
     assert M.index("schott_n_sf11", 370.0).imag == pytest.approx(7.4367e-06, rel=1e-4)  # database: 7.3192e-06
+
+
+@pytest.mark.parametrize("glass", GLASSES)
+def test_internal_transmittance_against_the_printed_one(glass):
+    """``internal_transmittance`` (STATUS V53 (ag), EX2b §6.3) against every tau_i the sheet prints (10 and 25 mm): the
+    thickness the node's kappa was taken from is reproduced to round-off; the other one within the two printed
+    roundings and the node's stated precision of kappa (which covers the sheets' own disagreement, e.g. N-SF11 at
+    380 nm)."""
+    spec = data.OPTICAL_MATERIALS[glass]
+    checked = 0
+    for line in spec["tau"].strip().splitlines():
+        lam, t10, t25 = line.split()
+        lam = float(lam)
+        ok = [(t, d) for t, d in ((t25, 25.0), (t10, 10.0)) if t != "-" and 0 < float(t) < 1]
+        if not ok:
+            continue
+        t_used, d_used = min(ok, key=lambda c: _half_unit(c[0]) / (c[1] * float(c[0])))
+        assert M.internal_transmittance(glass, lam, d_used) == pytest.approx(float(t_used), rel=1e-12)
+        for t, d in ok:
+            if (t, d) == (t_used, d_used):
+                continue
+            tau = M.internal_transmittance(glass, lam, d)
+            dk = M.interpolation_error(glass, lam)[1]
+            tol = _half_unit(t) + float(t) * (4 * math.pi * d * 1e6 / lam * dk + (d / d_used) * _half_unit(t_used)
+                                              / float(t_used))
+            assert abs(tau - float(t)) <= tol, (glass, lam, d, tau, t, tol)
+        checked += 1
+    assert checked == M.info(glass)["nodes"][1]
+
+
+def test_internal_transmittance_is_a_path_law():
+    """tau_i(d1 + d2) = tau_i(d1) tau_i(d2), tau_i(0) = 1, arrays broadcast, the u35 block (25 mm of N-BK7 at 632.8 nm:
+    0.994 between the sheet's 620 and 660 nm values) and the refusals."""
+    lam = np.array([400.0, 632.8, 1500.0])
+    a = M.internal_transmittance("schott_n_bk7", lam, 10.0)
+    b = M.internal_transmittance("schott_n_bk7", lam, 15.0)
+    c = M.internal_transmittance("schott_n_bk7", lam, 25.0)
+    assert np.allclose(a * b, c, rtol=1e-14, atol=0)
+    assert M.internal_transmittance("schott_n_bk7", 632.8, 0.0) == 1.0
+    assert isinstance(M.internal_transmittance("schott_n_bk7", 632.8, 25.0), float)
+    assert M.internal_transmittance("schott_n_bk7", 632.8, 25.0) == pytest.approx(0.994, abs=0.0006)
+    k = M.index("schott_n_bk7", 632.8).imag
+    assert M.internal_transmittance("schott_n_bk7", 632.8, 25.0) == pytest.approx(
+        math.exp(-4 * math.pi * k * 25e-3 / 632.8e-9), rel=1e-15)
+    assert M.internal_transmittance("sio2_malitson", 632.8, 100.0) == 1.0  # kappa = 0 in Malitson's range
+    assert M.internal_transmittance("au_johnson_christy", 632.8, 1e-4) < 0.2  # 100 nm of gold
+    with pytest.raises(ValueError):
+        M.internal_transmittance("schott_n_bk7", 632.8, -1.0)
+    with pytest.raises(ValueError) as e:
+        M.internal_transmittance("schott_n_bk7", 3000.0, 1.0)
+    assert code_of(e.value) == "material.out_of_range"
 
 
 def test_sellmeier_crystals_against_a_second_transcription():

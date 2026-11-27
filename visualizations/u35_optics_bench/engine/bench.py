@@ -9,8 +9,8 @@ counts, dead time and jitter of ``lfphys.theories.models.photodetector``).
 
 Nothing here adds physics of its own but one relation: the probabilities, curves, angles, field, phases and group delays
 come from ``lfphys.core.optics.interfaces`` and ``polarization``; the indices from ``materials``; the glass blocks'
-internal transmittance exp(−4πκL/λ) is computed here from ``materials``' κ (Beer–Lambert, the relation that module
-derives the SCHOTT glasses' κ from; an engine function for it was asked of the engine's processor); the detectors'
+internal transmittance exp(−4πκL/λ) from ``materials.internal_transmittance`` (Beer–Lambert, the relation that module
+derives the SCHOTT glasses' κ from; EX2b, V53 (ag)); the detectors'
 closed forms from ``photodetector``; the ray directions for the drawing from ``lfphys.theories.approx.ray_optics``; the
 closed forms the checks compare with live in ``lfphys.core.optics.thin_films`` and ``polarization``.
 """
@@ -266,13 +266,15 @@ def block_crossing(mid: str, model_n: float, lam: float, radius_mm: float, inwar
     the flat one; else outward): None where there is no block (air, or radius 0: a half-space). The curved face at
     normal incidence by the engine's transfer matrices (``interfaces.stack``, air n = 1, the medium by the real part of
     its index as at the face), for s and p; the bulk's internal transmittance exp(−4πκL/λ) along the radius L with the
-    material's κ at λ (``materials.index``; Beer–Lambert, the law SCHOTT's κ comes from; a model medium has κ = 0)."""
+    material's κ at λ (``materials.internal_transmittance``; Beer–Lambert, the law SCHOTT's κ comes from; a model
+    medium has κ = 0)."""
     if mid == "air" or not radius_mm > 0:
         return None
     nz = complex(model_n) if mid == "model" else complex(materials.index(mid, lam))
     ns = [1.0, nz.real] if inward else [nz.real, 1.0]
     face = {q: float(interfaces.stack(ns, [], lam, 0.0, q)["T"]) for q in ("s", "p")}
-    tau = math.exp(-4.0 * math.pi * nz.imag * radius_mm * 1e6 / lam)  # the radius in nm, as λ
+    # the engine's internal transmittance (EX2b, V53 (ag)): exp(−4πκd/λ) along the radius; a model medium has κ = 0
+    tau = 1.0 if mid == "model" else float(materials.internal_transmittance(mid, lam, float(radius_mm)))
     return {"n": nz.real, "kappa": nz.imag, "Tc": face, "tau": tau, "L_mm": float(radius_mm)}
 
 
@@ -572,13 +574,19 @@ def flight_times(st: Structure, theta: float, rho, radius_mm: float = 0.0) -> di
             "tau": {q: {"r": tau[q]["tau_r"], "t": tau[q]["tau_t"]} for q in ("s", "p")}}
 
 
+#: the parameters of the beam-shift experiment (EX2b): not part of the photon bench's set-up, so a bench world's key
+#: leaves them out (its samples are those it drew before they existed)
+BEAM_ONLY = ("experiment", "w0_um", "beam_pol")
+
+
 def rng_for(seed: int, params: dict) -> np.random.Generator:
     """The world's random generator: its seed and its set-up together (the set-up's parameters as sorted JSON, hashed
     to 64 bits), so that every set-up of an atlas, all of which share one seed, draws its own independent sample. With
     the seed alone every point of a lab's grid drew the same random numbers (common random numbers): the fluctuations
     of neighbouring set-ups moved together, a fit across them saw χ²/dof ≈ 0.2 and a shared bias (found by W35 on the
     first build of the Boundary atlas, 2026-11-18)."""
-    text = json.dumps({k: params[k] for k in sorted(params)}, sort_keys=True, default=repr)
+    keys = [k for k in sorted(params) if not (k in BEAM_ONLY and params.get("experiment", "bench") == "bench")]
+    text = json.dumps({k: params[k] for k in keys}, sort_keys=True, default=repr)
     key = int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "little")
     return np.random.default_rng([int(seed), key])
 

@@ -370,6 +370,97 @@ group lists each device's quoted values and its source.
 | part 4 with N_TIME 4·10⁵ | 189 | unchanged (the shown slots are 40) | 44 → about 65 s |
 | **u37 world** | | 9.75 → **10.9 MB** (target 12) | |
 
+### 2.10 Notes after the implementation (2026-11-27)
+
+Written after the steps E37P and W37b (and E37M for the p-values, §3.5); the code is the truth where it differs from
+the text above, which is kept as it was.
+
+**The engine (E37P).** Every quotation and device value of §2.1–§2.2 was found in the texts (sha256 prefixes as
+Appendix B). The names differ from §2.4: a device is `DEVICES["tes_vienna_2015"]`, `["snspd_nist_wsi_2015"]` with the
+detector alone (`detector`) and the measured system per station (`stations` {A, B}: η, background rate, dead or reset
+time, jitter), `wavelength_nm`, `blind_time`, `reset_time`, `background_per_window`; the sources are
+`SOURCES["vienna_2015"]`, `["nist_2015"]`; §2.4's `window_share` is `arrival_window_share` (the name `window_share`
+already holds the two-detector coincidence share); every grid point is one call of `bell_stats.source_trial(key,
+aggregate, mu, windows, stations, visibility, state, settings, pairs, modes)`; the pair probabilities derived from the
+published singles come from `bell_stats.pairs_from_singles`; the invalid trials from `photodetector.invalid_trials`
+(expected) and `flag_invalid` (on a timed sample); the timed check from `photodetector.pulse_trials`. The refusals
+were plain `ValueError(T(…))`: the codes `detector.*` and `bell_stats.bad_modes` are step I's. Shalm et al. also quote
+the visibilities 0.999 (H/V) and 0.996 (D/A); the bench takes V = 1 at Boulder, as §2.2 [neutral].
+
+| check (§2.3, §2.5) | the design | measured (E37P) | status |
+|---|---|---|---|
+| derived pairs per trial, Vienna | 2.80·10⁻³ (2.8048·10⁻³ without background) | 2.7966·10⁻³ with the TES's background bound of 10⁻⁶ per trial | [useful] |
+| derived pairs per pulse, Boulder | 7.06·10⁻⁴ | 7.0634·10⁻⁴ (Alice at a′ 6.998, Bob at b 6.905, at b′ 7.525·10⁻⁴ from the other singles) | [useful] |
+| trials to N_χ (1, 3, 5, 7 pulses) against Table I | within 1–2 % | 1.7374, 1.7569, 1.7720, 1.7713·10⁸: −1.09, −0.03, −0.09, −0.38 % | [useful] |
+| Table I's f in binomial σ | 0.0, 0.5, 0.6, 1.4 | 0.03, 0.34, 0.63, 2.36 | **[error in earlier]** |
+| Table S-II's cells | at μ 6.9·10⁻⁴: eleven within 0.3–10 %, ++a′b′ 46 % high | at the derived μ: eleven within 0.7–8.0 %, ++a′b′ 50 % high | **[error in earlier]**, minor (the design's numbers were at another μ) |
+| the threshold without background | 0.6698 | → 2/3 as r → 0 (r = −0.005 violates at 0.668); 0.6698 is the threshold at a fixed r = −0.02 (0.66977) | **[error in earlier]** |
+| Shalm's threshold | 0.7265 | 0.72646 | [useful] |
+| Giustina's optimum, pure state, quoted μ | 3.93·10⁻⁵ | 3.929·10⁻⁵ (3.729·10⁻⁵ with the background bound); thermal K = 1: 3.691·10⁻⁵, K = 10: 3.725·10⁻⁵ | [useful] |
+| Giustina's counts | 7.2681·10⁻⁶, 25 456 | the same; i.i.d. z 12.10 | [useful] |
+| Vienna's J at V 0.99; the V of the measured J | 1.59·10⁻⁵; ≈ 0.984 | 1.588·10⁻⁵, f 0.5247; 0.9837 | [useful] |
+| Boulder's J, five pulses; at the quoted μ | 1.58·10⁻⁵; 0.94·10⁻⁵ | 1.5748·10⁻⁵, f 0.5288; 9.447·10⁻⁶ | [useful] |
+| Vienna's invalid trials | photon triggers 8.5·10⁻⁴ per trial (the singles summed) | their union 7.20·10⁻⁴ per trial: photons 0.144 % (2 trials each) or 0.216 % (3), noise triggers 3.67·10⁻⁴ per trial; the world's invalid fraction 2.1835·10⁻³ against the published 2.2356·10⁻³ (the arrival time in the trial is not in the texts: a consistency check) | **[error in earlier]** |
+| way 31 at the derived μ | +1.0·10⁻⁴ (at the quoted μ) | +1.40·10⁻⁴ | [neutral] |
+| `gisin_slot_table` against the world's old table | to 10⁻¹⁵ | identical (largest difference 0, 50 set-ups) | [useful] |
+
+Found and fixed while building: a search over Eberhard's states without background returned a threshold of 0.600,
+since J's rounding at product states gave J = +10⁻¹⁹ (fixed by a tolerance on J, `j_tol` 10⁻¹³). The stochastic
+tests ran on seeds 1–8 without a failure.
+
+**The world (W37b).** Part 5 is built as §2.6 says, with these differences:
+
+- **[error in earlier]** The grid's «Window» × 3 cannot hold way 24 (the pulse spacing as the window): it has a fourth
+  value, «the pulse spacing», so `lab.loophole_free` has 6 × 3 × 4 = **72 points**: 57 built, 15 refused with their
+  reasons (Vienna has no window wider than its 1 µs trial nor a pulse spacing other than it; a window narrower than the
+  trial is refused for the TES, whose jitter the sources do not give, and offered with the SPCM-NIR).
+- The counting (`engine/experiment.py Pulsed`, `pulsed.py`): Vienna's invalid trials removed binomially per frame, the
+  valid ones split by the fair bits, the outcomes from `source_trial`'s exact multinomial; the stop exact at the
+  N_χ-th contributing trial (the positions a uniform subset, the outcomes before it multivariate hypergeometric), the
+  world's event `nchi_reached`, the counts frozen from then on; `fps: 1`, `speed: "world"` (the expected stop time ÷ 20).
+  Expected stop times: Boulder 1 753, 1 772, 1 788, 1 787 s (1, 3, 5, 7 pulses), Vienna 3 453 s (§2.6: about 1 770 and
+  3 500).
+- The instruments are named `p_trials`, `p_invalid`, `t11`…`t22`, `n11pp`, `n12p0`, `n21_0p`, `n22pp`, `j_trial`,
+  `z_iid`, `lp_binom`, `lp_binom_eps`, `lp_hoeff`, `lp_iid`, `eps`: the p-values are readouts of their base-10
+  logarithms (F3-2, §7), since the binomial p at Vienna is about 10⁻¹³⁵.
+- **[weakens]** The timed check (V53 (aj)): `N_TIME` 4·10⁵ per step and Klyshko's heralding efficiency per side
+  (checks `heraldA`, `heraldB`). In part 4 (4·10⁶ timed slots per point) a 5 % efficiency error fails both sides at
+  about 12σ (a test); but §2.6's estimate (3.8σ at 5 %) was made with part 4's devices, and Boulder's singles are few
+  (P(+) ≈ 3·10⁻⁴ per trial: polarisers near V, a mostly |HH⟩ state): 1.6·10⁷ timed trials move z by 3.1 (A) and 3.2 (B)
+  for a 5 % error, so a part-5 point (8·10⁶) resolves about 11 % at 5σ; each point's drawer states its own resolution
+  (`STATUS.md` V54 (o)).
+- The task sheet: the first page had no room for §2.6's three quotations in Russian; the basis carries Shalm et al.'s
+  «as long as appropriate stopping criteria are determined in advance.», the background sentence is quoted in the
+  drawer (`p_eta`'s note), Giustina et al.'s «Our analysis uses neither Gaussian approximation nor the IID assumption …»
+  is not shown (V54 (q)); part 5's procedure and record are in its variants A–E [neutral].
+- Sizes: `lab.loophole_free` 1.24 MB (§2.9: 1.1 MB for 54 points); part 4 +0.33 MB (its new p-value measurables and
+  the heralding rows); u37 **11.55 MB** (§2.9: 10.9).
+
+**The ways, measured on the built atlas** (seed 1; seeds 2, 3, 4 in brackets where stochastic;
+`tests/test_u37_loophole_free.py`; the full table in `visualizations/u37_bell_test/README.md`, «Part 5's ways»):
+
+| # | the design (§2.6) | measured | status |
+|---|---|---|---|
+| 20 | J 1.58·10⁻⁵, f 0.5288, expected p 1.3·10⁻¹⁰ | J (1.47 ± 0.25)·10⁻⁵, f 0.5266 ± 0.0045, p 10^−8.61 (10^−7.20, 10^−11.16, 10^−10.67); published 5.9·10⁻⁹ | [neutral] |
+| 21 | p 2.2·10⁻³, 4.2·10⁻⁷, 5.4·10⁻¹⁴ (1, 3, 7 pulses) | 10^−6.34, 10^−3.96, 10^−12.92 (1: −3.45, −2.55, −2.72; 3: −4.77, −6.42, −6.01; 7: −17.39, −11.10, −15.04) | [neutral]: the seeds' spread is wide |
+| 22 | J 3.6·10⁻⁶, f 0.5064, p 0.08 | J (4.7 ± 2.6)·10⁻⁶, f 0.5081, p 10^−1.43 (10^−0.39, −0.59, −1.31): 0.037–0.41 | [neutral]: no evidence at 10⁻⁵, but not always above 0.05 |
+| 23 | J −1.2·10⁻⁵ | (−1.28 ± 0.24)·10⁻⁵, p ≈ 1 | [useful] |
+| 24 | J −9.4·10⁻⁵ | (−9.38 ± 0.35)·10⁻⁵ | [useful] |
+| 25 | J 1.59·10⁻⁵, f 0.5247, p 1.4·10⁻¹⁴⁹ | J (1.513 ± 0.061)·10⁻⁵, f 0.5235, binomial p 10^−134.9 (10^−139.4, −142.0, −150.7), Hoeffding 10^−130.2 | [neutral] |
+| 26 | J −5.9·10⁻⁴ | −5.94·10⁻⁴, p ≈ 1 | [useful] |
+| 27 | Vienna −1.6·10⁻⁴, Boulder −2.5·10⁻⁴ | −1.57·10⁻⁴, −2.59·10⁻⁴ | [useful] |
+| 28 | Giustina's counts: normal p 5.0·10⁻³⁴ against 1.1·10⁻³² (binomial) | Vienna z 24.8: normal p 10^−135.0 against the binomial 10^−134.9 at ε = 0, 10^−132.2 at the paper's ε, Hoeffding 10^−130.2 | **[weakens]** the wording: at ε = 0 the two agree to 0.1 of a decade at large N_χ; the design compared with the ε-adjusted bound |
+| 29 | P(smallest p ≤ 0.05) 0.206, ≤ 0.01 0.055 | 0.21, 0.055 (4·10⁴ runs at the built point's frames) | [useful] |
+| 30 | J ≤ 0 | J < 0 at all 19 points, p ≈ 1 | [useful] |
+| 31 | +1.0·10⁻⁴ | +1.41·10⁻⁴ (+3.08·10⁻⁴ for Gisin and Gisin's local model) | [useful] |
+
+**§2.7 as built**: `st_loc` with fixed settings takes each analyser's setting moment in both directions and shows the
+more time-like one (a tie: the later detection, as the random branch), tested at L_A 100 m, L_B 500 m and mirrored;
+`Law.slot_table` calls `bell_stats.gisin_slot_table` and the world's `or_tables` is gone; part 4's p-values (binomial
+at its own N_χ, the i.i.d. z, both as logarithms) with the drawer's note that part 4's N_χ is not fixed in advance
+(it stops after 10⁹ slots); `setup_key` takes the `pulsed_*` parameters only in a pulsed world, so parts 1–4 keep
+their draws.
+
 ---
 
 ## 3. p-values without the i.i.d. assumption (E37M)
@@ -438,6 +529,52 @@ the exact supremum over all such models.
 
 The worlds: u37's parts 4 and 5 read `p_binom`, `p_hoeffding` (part 5 only), `z_iid`, `p_iid`; part 4's J readouts get
 the binomial p at the run's own N_χ fixed by the stop (`STATUS.md` V53 (d) closes).
+
+### 3.5 Notes after the implementation (2026-11-27)
+
+Written after the step E37M (`tools.bell_pvalues`, `tests/test_bell_pvalues.py`) and W37b; the text above is kept as
+it was.
+
+- **Reproduced** [useful]: §3.2's every number to the printed digits (Giustina's (S12)–(S17): Z 24 925.1, M 276 515,
+  r 8.000001382, c 47.40 → 3.22·10⁻³¹; Z_K 24 911.1, r_K 8.004003303, c 47.37 → 3.74·10⁻³¹; Shalm's Table I with ε 0
+  and 3·10⁻³); Shalm's Table S-I (24 runs × ε 0, 10⁻⁴, 10⁻³, 10⁻²): 94 of 96 p-values to the printed digits, the two
+  others print slips [neutral] (run 19-45, pulses 3–9, ε 0: printed .0148 against 0.014708, which the normal
+  approximation with continuity correction also gives; XOR2 3–9, ε 0.01: printed .3013 against 0.301362); Giustina's
+  Fig. S2 (p = 10⁻⁶ at ε ≈ 0.65 %): at 0.6501 %.
+- **§3.3 reproduced and confirmed independently** [useful]: the dynamic programme's supremum against Shalm's bound
+  reaches 0.995729 of it; against Giustina's bound with the realised M, 1.0602 (c = 6, 160 trials) and 1.0576, 1.2021,
+  1.2562, 1.1579 (c = 4, 6, 8, 10, 320 trials); 0.9128 at most for 5–80 trials. An explicit local model, «both click
+  until Z ≥ c√M, then nobody clicks», computed exactly in rational arithmetic, attains the supremum (1.0601565818,
+  1.2020662958, 1.2561944055): the excess is a property of this simple strategy. Variants with a fixed length (N or
+  M = N/4 fixed) stay below the bound (largest ratio 0.78).
+- **The scale of the excess** (*estimate*, E37M's Monte Carlo of the click-until-ahead model at Giustina's c): without
+  the streak rule, at Giustina's number of contributing events, 3.28·10⁻³⁰, i.e. 10.2 times the bound 3.22·10⁻³¹; with
+  the streak rule (Z_K, 10⁶ idle trials end the process) 0.63 times the bound at K = 276 514, 1.62 at 6·10⁵, 2.49 at
+  10⁶, 3.85 at 2·10⁶, 5.33 at 4·10⁶, still growing (N allows K up to about 1.75·10⁹). So a corrected p is of order
+  10⁻³⁰–10⁻²⁹: the paper's conclusion stands.
+- **The literature** (a search of 2026-11-27, the integrator's record): **partly known**. The mechanism and the fix are
+  known: Shalm et al. 2015's supplement, Sec. I.B (arXiv:1511.03189v1, the same day as Giustina's), «If a lucky
+  fluctuation in the nonlocal direction occurs, an adversarial local realistic system with memory could stop producing
+  outcomes that would be in T —thus “locking in” the fluctuation.», not naming Giustina et al.; NIST's Glancy (2016,
+  a seminar) and Elkouss & Wehner (2016) assume the number of trials fixed. Apparently new (no source, comment or
+  erratum found): that Giustina et al.'s (S14) and its origin, Kofler, Giustina, Larsson & Mitchell, PRA 93, 032115
+  (2016) eqs. (34) and (37), fail as a worst case although both invoke Doob's optional stopping for a random M; the
+  explicit counter-strategy; the exact supremum; the estimate at the experiment's scale. **Status: a hypothesis**
+  (`AGENTS.md` rule 11), pending **the independent review of EX2b** — one review in place of R3-E, R3-F, R3-P and R3-W
+  (the owner, 2026-11-27: «сделай одно независимое ревью вместо четырех»; §10.1); before any claim beyond this
+  repository, the published (paywalled) versions, later Vienna papers, the forward citations of Kofler et al. and a
+  rigorous bound at the experiment's scale (e.g. a time-uniform line-crossing bound or a test supermartingale) are
+  to be checked (`STATUS.md` V54 (p)); any publication is the owner's decision.
+- **[error in earlier]** §3.4's test «ratio ≥ 0.99 at 3N_χ trials» does not hold in every case: N_χ 4, N_S 4 gives
+  0.927; the test asserts «never below the supremum» and the ratio only where it holds.
+- The API as built: `binomial_martingale_p(n_s, n_chi, eps)` and `binomial_martingale_log10p` (the logarithm, also
+  where p underflows), `contributing(tables)` (the contributing outcomes of the tables up to the stop), `success_bound`,
+  `hoeffding_ch_p(counts, n_trials, eps, q_fail, streak=10**6, streak_stops)`, `iid_z`, `iid_p`,
+  `normal_equivalent(p)` (the papers' «sigma»), `trial_choices`, `exact_local_sup` (at most 1 000 trials; 320 in
+  0.2 s). `bell_stats`' validity row points to `bell_pvalues`. SciPy is a runtime dependency (`binom.sf`).
+- In u37 (W37b): parts 4 and 5 show the binomial bound, part 5 also Hoeffding's «as published» with the caveat («a
+  hypothesis under independent review, not a claim that the paper is wrong»), and the i.i.d. z with its normal p, all
+  p-values as base-10 logarithms (F3-2); way 28's comparison: §2.10.
 
 ---
 
@@ -584,6 +721,69 @@ Explore readouts beside the plane (V53 (p)).
 Inclined (non-equatorial) orbits — `KerrOrbit` has them, but u34 draws a plane; the interior beyond r₊; the small body's
 own spin; the hole's spin changing (a test body). Recorded in STATUS.
 
+### 4.8 Notes after the implementation (2026-11-27)
+
+Written after the steps E34K and W34b; the text above is kept as it was.
+
+**The engine (E34K).** `kerr_orbits` gains `ring_frame`, `ring_to_constants`, `ring_velocity`, `circular_omega`,
+`circular_ring_speed`, `equatorial_rates`, `equatorial_potential` and `equatorial_launch(chi, r0, v_r, v_phi,
+r_stop=None)`; the new `kerr_orbit_stream.KerrOrbitStream(chi, r0, v_r, v_phi, *, phi0, r_stop, r_far, rtol=1e-12,
+n_turn=240)` with `advance`, `state_at`, `clock_rate`, `clock_lag`, `info`, `launch`. Deviations, each with its reason:
+
+- The stream integrates **Binet's equation for y = r₀/r** in s = λ√r₀ (d²y/ds² = G′(y)/2), not §4.3's d²r/dλ² = R′(r)/2:
+  that form let r_peri creep 8.5·10⁻¹¹ per orbit on a wide orbit (r₀ 50, 1.3 × circular, 35°); the y-form keeps it
+  below 5·10⁻¹³ over five orbits (`OrbitStream`: 2·10⁻¹³) [useful].
+- The codes `kerr.inside_horizon`, `kerr.superluminal`, `kerr.no_circular` of §4.3 do not exist: the stream reuses
+  `gr.inside_horizon`, `orbit.superluminal`, `orbit.no_circular`, `orbit.horizon` and `kerr.spin` (u34 already matched
+  `orbit.*`). Its events are `OrbitStream`'s (`peri`, `apo`, `lap` with `n`, `horizon`, `escape`) plus `reverse` (a
+  retrograde body's dφ/dt reaches 0 at r = 2 + 2aE/\|L\| and it is dragged round) and `stop` (with `r_stop`); no
+  `interior()` (the stream stops at r₊(1 + 10⁻⁶)); L = 0 is still dragged. Turns count the largest angle swept in the
+  launch direction, none while dragged backwards.
+- **Unstable circular orbits** (`info["stable"]` False, E > 1 included) leave their radius by rounding: their fate
+  depends on the last bits and may differ on CI's AVX-512 runner, so no test asserts it.
+
+| check (§4.1–§4.4) | the design | measured | status |
+|---|---|---|---|
+| Table 19.1 at r = 20 M | v_ring 0.229120545, L 4.71249561, E 0.975638130 | 0.22912054461, 4.7124956123, 0.9756381299 (ω 2.160607257·10⁻⁴, r_H/R 0.94869316 as the table) | [useful] |
+| Table 19.1 at the ISCO | v_ring 0.620784510 (table 0.620784509) | 0.62078450989: one unit in the table's ninth digit; L 2.2085303974, E 0.8586366050 as the table | [neutral] |
+| the transfer and insertion rows of Table 19.1 | — | 0.1326147094 at 20 M, 0.6926833060 at the ISCO; E 1.0009999998, L 6.6437249411 (table 1.001, 6.64372495); `kerr_newman.momentum_from_zamo` (q = 0) gives the same E, L | [useful] |
+| a = 0 against `OrbitStream` | to 10⁻⁹ | periapsis times 1–5·10⁻¹³, angles 3·10⁻¹² relative over six orbits | [useful] |
+| against `KerrOrbit`'s closed form | to 10⁻⁹ | ≤ 6·10⁻¹¹ after four orbits, period 3.5·10⁻¹²; the closed form itself loses digits far out (6·10⁻⁹ relative at r = 10⁴: a small difference of elliptic frequencies) | [useful]; [neutral] for `KerrOrbit` |
+| the epicyclic limit, extrapolated in e² to e = 0 | to 10⁻⁵, compared at r₀ | at r₀ off by 1.6·10⁻³–1.2·10⁻² (a launch at a fixed periapsis has p = r₀(1 + e), a first-order term); at each orbit's own p ≤ 6.5·10⁻⁷ (typically 10⁻⁹–10⁻¹⁰) | **[error in earlier]** |
+| the ISCO test, r_ISCO(1 ± 10⁻³) at speed 1 − 10⁻⁴ | outside bound, inside plunge | both plunge: the energy deficit still bound at r_ISCO(1 + 10⁻³) is 2.7–4.5·10⁻⁷ (1.1·10⁻⁶ at 0.99 prograde), ∝ ε²; the test uses 1 − 10⁻⁸ | **[error in earlier]** |
+| §4.5's cells «escape (inside r_mb)» at speed 1.0 (0.9 and 0.99 retrograde, r₀ 5) | escape | unstable circular orbits with E > 1 (the script called E ≥ 1 an escape before testing circularity) | **[error in earlier]**, minor |
+| §4.5's other cells and the ten-orbit turns of `u34_kerr_bench` (a 0.9, speed 1.1) | e.g. 393.49 / 670.58 / 521.55 at 20 M | the stream: 393.492042 / 670.581402 / 521.554093 at 20 M; 82.103924 / 102.618807 / 92.028213 at 100 M; 28.183020 / 31.996565 / 30.055323 at 300 M; 8.646262 / 9.265309 / 8.952763 at 1 000 M | [useful] |
+
+`u34_kerr.py` section 6 prints `KG.constants` with wrong arguments; the design does not use it [neutral].
+
+**The world (W34b).** Built as §4.5 with: the screens' stop gains the world's event `far` (an unbound orbit beyond
+10 r₀; the escape event itself, at 1 000 r₀, comes about 10⁴ M later): `{events: {periapsis: 3, turn: 2, horizon: 1,
+far: 1}, max_world_s: 1}`; «Spinning hole» at fps 4 (not 5) and «Frame dragging» at fps 1.2 (not 2) with the stop
+`{events: {ten_orbits: 1}}` (the body and its twin latched after ten orbits), to stay within the budget; below 1000 px
+Explore's readouts are a row under the plane (V53 (p)). «Spinning hole»: 62 points built, 8 refused (r₀ = 3 M lies
+inside the photon orbit of a = 0 and of every retrograde spin, where 1.0 c and 1.1 c are not below c); every built
+point with all checks ✓; circles stop at the second turn, ellipses at the third periapsis, escapes at `far`. Every
+bound cell as §4.5's table; the escapes as designed. **[error in earlier]** «unstable circles leave their radius within
+the stop»: with the stop at two turns they stay on the circle (the rounding grows from 10⁻¹⁶ over about ten turns);
+they are drawn as circles with the notice «unstable».
+
+**The ways of «Frame dragging», measured on the built atlas** (deterministic; the fine scale 0.01°, the radius scales
+1 M ± 0.5; `tests/test_u34_ex2b.py`):
+
+| # | the design | measured | status |
+|---|---|---|---|
+| K1 | 45.18 ± 0.33, slope 396 ± 130, χ²/ν 0.03 | 45.17 ± 0.34, slope 405 ± 138, χ²/ν 0.037 | [useful] |
+| K2 | 46.15 ± 0.13, χ²/ν 3.05 | 46.13 ± 0.14 (Birge-scaled), χ²/ν 2.91 | [useful] |
+| K3 | 18.847 ± 0.007, χ²/ν 1.26 | 18.854 ± 0.013, χ²/ν 0.68 | [neutral]: the design took exact p; the bench's p comes from the radius scales (errors in x) |
+| K4 | 17.98 ± 0.07, χ²/ν 843 | 18.15 ± 0.07 (scaled), χ²/ν 107: still 10σ below 6π, wrong as designed | [neutral], the same reason |
+| K5 | 43.64 ± 0.21, χ²/ν 1 040: a wrong way | 45.12 ± 0.09, slope 396 ± 18, χ²/ν 0.50: consistent with 16πa = 45.24 | **[error in earlier]**: with the radius scales the 20 M point's p̄ carries 1.6 % error, within which the line in M/p̄ absorbs the next orders; the design assumed exact p. The leading term alone still fails there (Δ against p̄^(−3/2) through 0 from 20 M: 46.89, χ²/ν 98.5). `STATUS.md` V54 (e) |
+| K6 | Δ = 0 | Δ = 0 at every r₀ (the twin's turn equals the body's to the last digit) | [useful] |
+
+The law 16πa was checked against `KerrOrbit`'s circular epicyclic advances at r = 10³ and 2·10³ M extrapolated in 1/r
+(2·10⁻³); at r = 10⁶ M the closed form's frequencies give 51.25 (they lose digits far out) [neutral]. The task sheet's
+first page is full in Russian: parts 3 and 4 have one basis line without a quotation (the quotations are in the
+README), one bench line, and their procedures in variants E–J [weakens] (`STATUS.md` V54 (u)). Sizes: §8.
+
 ---
 
 ## 5. u34: radiation reaction of a small mass ratio (E34R, W34b)
@@ -704,6 +904,67 @@ Explore «Inspiral» 18 × 200 frames ≈ 1.5 MB; part 4 15 points of eleven tur
 1's) ≈ 0.3 MB. Not modelled (stated, recorded): the exact (Teukolsky) fluxes; the conservative self-force; the
 transition to plunge; Kerr inspirals (the Jacobian of `KerrOrbit`'s constants exists, but no published Kerr inspiral was read
 for this design to test one against: §12 item 2); the hole's growth by the absorbed flux.
+
+### 5.7 Notes after the implementation (2026-11-27)
+
+Written after the steps E34R and W34b; the text above is kept as it was. Sources checked in their texts (sha256 as
+Appendix B or recorded by E34R): Blanchet's eq. (480) with ν → 0 (its 4PN and 4.5PN terms are there too), Exploring
+Black Holes ch. 16, Glampedakis & Kennefick, PRD 66, 044002 (2002) (arXiv:gr-qc/0203086: the χ equations (10),
+(16)–(21), the Jacobian (120)–(123), the separatrix 6 + 2e), Ori & Thorne, PRD 62, 124022 (2000) (arXiv:gr-qc/0003032:
+eqs. (3.1)–(3.10); α = 1/1296 computed).
+
+**The engine as built** (`theories.approx.inspiral`, `peters_mathews.pn_flux_ratio`). Deviations from §5.3, each with
+its reason:
+
+- **The adiabatic stage in osculating elements**: the geodesic r = p/(1 + e cos χ) in the relativistic anomaly χ with
+  (p, e) at `adiabatic_rates` and the phases geodesic (u·u = −1 exactly), after Glampedakis & Kennefick, not §5.3's
+  Mino-time r″ with (E, L) drained: that form drifts the normalisation (d[(r′)² − R]/dλ = −(R_E Ė + R_L L̇)).
+- **The transition is modelled** (§5.1 said it is not), with its leading structure: the adiabatic stage ends when the
+  averaging parameter ε_sep = T_r\|dΔ/dt\|/Δ (Δ = p − 6 − 2e) reaches κ = 0.1 (O(q^{2/5}), as Ori & Thorne); then the
+  radial equation with the averaged angular-momentum flux at the frozen separatrix rates (E from the normalisation;
+  draining E and L both drifted the normalisation by 6·10⁻⁵); then the geodesic plunge of `OrbitStream`, handed over
+  half way from the potential's peak to the horizon (a handover at the peak made the plunge time sensitive to the
+  whirl), with `interior()` to r = 0. The eccentric transition is the least certain part: its horizon time moves with
+  κ by 31 M of about 2 800 M (q = 10⁻², 15 M, speed 1.1; a circular one by ≤ 0.17 M), and its energy balance is off by
+  up to 12 %; both shown in the drawer (`STATUS.md` V54 (c)).
+- Events `peri`, `apo`, `lap`, `transition`, `separatrix`, `plunge`, `horizon`; the apsides are the osculating
+  geodesic's (χ = kπ), suppressed once 2e/(1 − e) ≤ 10⁻⁶; the osculating e at the separatrix is ill-conditioned and
+  never quoted. Codes `inspiral.q_range` (q outside [0, 0.1]), `inspiral.separatrix` (p ≤ 6 + 2e), and `pn.unbound`
+  for an unbound launch with q > 0. q = 0 is `OrbitStream` itself (the existing atlases unchanged).
+
+| check (§5.1–§5.4) | the design | measured (E34R) | status |
+|---|---|---|---|
+| the closed-form rates of (p, e) | — | against a 40-digit Jacobian: 1.8·10⁻¹⁵ relative (nine points incl. p = 6.01, e = 0.001; 10⁴; e = 0.9) | [useful] |
+| Peters's time with Newton's energy | to the printed digits | 5p₀⁴/(256q) to 10⁻¹²; `coalescence_time`·(1 + q) to 10⁻⁹; a(e) along the track < 10⁻⁸ | [useful] |
+| the GR circular time to the ISCO ÷ Newton's; turns | 0.527 … 0.998; 560, 6 703, 81 690 | the same | [useful] |
+| `circular_pdot` ÷ Peters | 1.120, 1.067, 1.036, 1.016; −7.55·10⁻⁵ at 20 M | 1.1195, 1.0673, 1.0356, 1.0163; −7.5498·10⁻⁵ | [useful] |
+| per radial period, q = 10⁻² | (20, 0.2) −1.23·10⁻², −1.92·10⁻⁴; (12, 0.1) −3.58·10⁻², −4.53·10⁻⁴; (30, 0.3) −6.18·10⁻³, −9.5·10⁻⁵ | −1.230·10⁻², −1.920·10⁻⁴; −3.580·10⁻², −4.530·10⁻⁴; −6.184·10⁻³, −9.482·10⁻⁵ (to 2·10⁻³) | [useful] |
+| the osculating stage against `OrbitStream` (q = 10⁻³⁰) | — | periapsis t and φ 2.9·10⁻¹³ relative | [useful] |
+| one radial period's drain (q = 10⁻⁶) | ΔE, ΔL = flux × T_r to 10⁻⁶ | passes | [useful] |
+| `pn_flux_ratio` | §5.1's table | the same; against mpmath at 50 digits 10⁻¹⁴; at p = 10, 20, 100 M the 3.5PN flux is 4.2 %, 6.4 %, 2.5 % lower | [useful] |
+| q = 3·10⁻² from 10 M | «the averaging still holding» | not adiabatic throughout: ε_sep 0.044 at the start, the adiabatic stage ends at p ≈ 8.8 | **[weakens]** |
+| §5.5's eccentric starts | e from 0.1–0.3 to 0.055–0.072, plunge from p 6.11–6.15 | those were §5.2's starts; the grid's speed-1.1 starts are (p, e) = (13.75, 0.375) at 10 M, (19.42, 0.295) at 15 M, (25.33, 0.267) at 20 M, and e at the transition is 0.04–0.20 | **[error in earlier]** |
+
+**The world (W34b).** Built as §5.5 with: the display parameter `pace` («one orbit in 8 played seconds» or «a
+radiating body's whole inspiral in 25», the latter fixed on «Inspiral»: its duration estimated from the averaged rates
+integrated to the separatrix, a display scale, not a measurement); a **windowed trail** (the newest two turns, 32
+samples per turn of t, x, y, with each frame; `meta.win`) and the (p, e) plots for the whole history; «Inspiral» at 6
+frames per played second (§5.5's «about 200 frames» gave 4.03 MB for the screen with the whole trail at 64 samples per
+turn; **[weakens]**: the transition and the plunge, the last ~1 % of the time, fall within the last frame or two,
+`STATUS.md` V54 (g)); part 4 at fps 2 (§5.6: 4); a «push» to a radiating body refused (V54 (f)); an inspiral around a
+spinning hole refused (V54 (a)). «Inspiral»'s 18 points all built with every check ✓ (CPU 147 s; q = 10⁻³ from 20 M at
+speed 1.1 the longest).
+
+**The ways of «The inspiral», measured on the built atlas** (deterministic; the turn clock 0.001, the clocks 0.1):
+
+| # | the design | measured | status |
+|---|---|---|---|
+| I1 | −1.2439 ± 0.0077, ratio 1.031, χ²/ν 244 | −1.24395 ± 0.00768 (scaled), ratio 1.0311, χ²/ν 244 | [useful] |
+| I2 | intercept → −(192π/5)q, slope ≈ 1.5 × it | intercept −1.2045 ± 0.0019 (0.9985 of −(192π/5)q), slope 1.88 ± 0.09 × the intercept | [neutral]: 1.5 is the limit p → ∞; the exact ratio's next term 12.4 (M/p)² adds 0.3 over 50–200 M |
+| I3 | ratio 1.100, χ²/ν 1.6·10⁴ | 1.1002, χ²/ν 1.58·10⁴ | [useful] |
+| I4 | ratio 1.030, χ²/ν 2.96 | 1.0303, χ²/ν 2.96 (q = 10⁻³ from 20 M: 1.0933, χ²/ν 135) | [useful] |
+| I5 | Ṗ = 0 | 0 at every r₀ | [useful] |
+| I6 | ΔP 0.077 M under a division | P₁ 6 283.2, P₁₁ 6 283.1: Ṗ −1.6·10⁻⁶ ± 1.1·10⁻⁶ | [useful] |
 
 ---
 
@@ -835,6 +1096,92 @@ the Explore screens into a select below 1000 px and at six tabs in Russian at 12
 modelled (stated): the IF shift's near-critical disagreement in the literature (above); the ghost reflection of V53
 (ah) (still followed only as a drawer value); the polarisation-modulation and lock-in chain (recorded).
 
+### 6.7 Notes after the implementation (2026-11-27)
+
+Written after the steps E35G and W35b; the text above is kept as it was. Aiello & Woerdman 2008 (its LaTeX) and
+Bliokh & Aiello 2013 (pp. 13–16 rendered, eqs. (3.13)–(3.25)) were read again (sha256 as Appendix B).
+
+**The engine (E35G).** `reflect(ns, ds, lam, theta0, w0, jones, z_r=0, n_kappa=64, n_gl=24, span=6)` returns `x_r`,
+`y_r`, `gh` (= −x_r: across the reflected beam, positive forward), `gh_surface`, `if` (along s = y), `R`, `R_s_part`,
+`R_p_part`, `quad_error`, `critical_in_band`; lengths in the unit of `lam`; «σ⁺» is the Jones vector (1, i)/√2 (S₃ =
+−1 in `polarization`'s Shurcliff convention). Deviations from §6.3–§6.4, each with its reason:
+
+- The centroid is computed from the angular spectrum's **moments by quadrature** (Gauss–Legendre, the nodes clustered
+  at the critical curve; its error reported, < 10⁻⁶ nm), not on a 161² grid with a central difference; a grid image
+  (`reflected_image`, FFT) is for the photon draws. Aiello & Woerdman's centroid is the **Poynting flux** through the
+  plane normal to the reflected axis (their eq. (100)), not the transverse |E|²: the engine computes both, and they
+  differ by (1/k)·O((k w₀)⁻⁴) (16 times smaller per doubling of w₀), not O((k w₀)⁻²) as §6.3's ABOUT said
+  **[error in earlier]**.
+- ∂ ln r/∂θ by an **exact forward-mode derivative** of the transfer matrices, not by a complex step (r is complex-valued,
+  so a complex step does not apply; `interfaces.group_delay` says the same).
+- §6.4's tolerance 10⁻⁴ against the first-order closed forms at k w₀ ≥ 300 is impossible at 45°: the second-order term
+  is about 90/(k w₀)² ≈ 10⁻³; the tests compare at large k w₀ and check the (k w₀)⁻² convergence. `aiello_woerdman_shift`
+  says where it applies (`["applies"]`: false at 41.5° for both waists and at 42° for 20 µm), and `artmann_shift`
+  refuses below θ_c, in place of §6.3's `beam.closed_form_diverges`. A sign error in the engine's first coding of Aiello & Woerdman's
+  angular IF term was caught by the comparison with Bliokh & Aiello before anything shipped; Bliokh & Aiello's (3.17) angular GH uses
+  the energy coefficient (2 d ln|r|), consistent with Aiello & Woerdman.
+- `curved_face_abcd` is paraxial (theories/approx by `LAYERS.md`) but sits in this core module, as §6.3 put it: stated
+  in its validity, the layer left to step I (`STATUS.md` V54 (m)). The refusals were plain `ValueError(T(…))`: the
+  codes `beam.*` are step I's.
+
+| check (§6.2) | the design | the engine (exact, `reflect`) | status |
+|---|---|---|---|
+| 41.0°, 20 µm, s and p (nm) | 314, 1 076 | 316.005, 1 108.742 | **[error in earlier]** (the design's grid and central difference, 0.1–3 % low near θ_c) |
+| 41.3°, 20 µm | 1 461, 3 723 | 1 473.134, 3 782.994 | **[error in earlier]** |
+| 41.3°, 100 µm | 3 013, 7 344 | 3 035.522, 7 439.526 | **[error in earlier]** |
+| 41.5°, 20 µm | 1 578, 3 626 | 1 579.820, 3 644.581 | **[error in earlier]** |
+| 41.5°, 100 µm | 1 523, 3 409 | 1 527.003, 3 418.354 | **[error in earlier]** |
+| 41.0°, 100 µm | 0, 0 | 0, 0 (R_s 0.681742, R_p 0.410509) | [useful] |
+| 42°, 20 µm, against Artmann (808.72, 1 700.74) | route 3 834.20, 1 761.45, «agrees to 0.28 %» | 836.525, 1 766.451: **3.4 % above** Artmann, whose closed form does not apply there (ε = 0.14, 0.18) | **[error in earlier]** |
+| 45°, 100 µm (Artmann 370.55, 572.05) | 369.52, 570.48 | 370.558, 572.086 | [useful]: route 3's numbers at 42–60° are the exact ones × (1 − 0.0028), its own central-difference error, as §6.2 said |
+| 60°, 20 µm | 204.78, 139.16 | 205.355, 139.552 | [useful] |
+| IF σ⁺ (nm): 45°, 20 / 100 µm; 60°, 20 µm | −117.78; −67.35 | −117.7999 / −117.7853; −67.3481 | [useful] |
+| `internal_transmittance`, 25 mm N-BK7, 632.8 nm | — | ≈ 0.994 (every printed τᵢ of the SCHOTT sheets reproduced; u35's `block_crossing` calls it) | [useful] |
+
+The photon sampling near θ_c: the FFT grid's centroid converges as 1/n (the aliased |x|^(−3/2) tail): at 41.3°,
+100 µm, s, 3 027.9 nm with 128 points, 3 034.75 with 1 024, 3 035.512 with an anisotropic 65 536 × 64 grid against the
+quadrature's 3 035.5215; the world draws near θ_c on 1 024² and quotes the exact `reflect` value.
+
+**The world (W35b).** «Beam shifts» is built as §6.5 says, 80 points (θ 10 × polarisation 4 × w₀ 2); **[error in
+earlier]** §0 item 6's «96 points». Differences and findings:
+
+- A second simulation for the set-up: the schema parameter `experiment` (not live: `bench` or `beam_shifts`) makes
+  `viz.Simulation.__new__` return `beam_world.BeamSimulation` (its own header, `beam` messages, frames, checks and
+  measurables), `engine/beam.py` holding the numbers (`reflect` with a 256² or, where the spectrum straddles θ_c, 1 024²
+  image; the window ±8 w₀; the closed forms where they apply). The beam's parameters are left out of a bench world's
+  random key (`bench.rng_for`): adding them first changed every bench point's draws and eight recorded bench samples
+  [error in earlier, W35b's own, fixed before the build].
+- [neutral] The detector images the plane through the reflection point perpendicular to the reflected beam, so it
+  measures D across the beam (Artmann's D); the along-surface D/cos θ is in the drawer. §6.5's «quadrant detector» is
+  a **photon-counting position-sensitive detector** here (the clicks' mean ± its standard error is the centroid; a
+  quadrant detector gives no position per photon), the SPCM-AQRH-14's η and dead time with its dark counts spread over
+  the window: a stated idealisation (`STATUS.md` V54 (i)).
+- **A finding** [useful]: the reflected beam's |x|^(−3/2) tail makes a finite detector's centroid depend on its window
+  near θ_c (41.3°, 20 µm, p: ±4 w₀ 3 626 nm, ±8 w₀ 3 704, ±12 w₀ 3 730, the whole plane 3 783); the screen shows the
+  detector's expectation and the whole beam's (V54 (j)).
+- **[error in earlier]** §6.2's «at 45° the s–p difference is 4.0σ with 100 µm and 20σ with 20 µm; at 60° 1.3σ and
+  6.6σ» counted every source photon (η = 1, no losses): the bench's detector clicks for 0.589 of them (the block's way
+  in and out 0.952 each, η 0.65) and the window's dark counts add a little. Expected z: 2.95, 14.8, −0.97, −4.82;
+  measured on seeds 1–4: 45°/100 µm 2.94, 2.01, 4.23, 3.78; 45°/20 µm 16.34, 15.09, 15.73, 13.81; 60°/100 µm −2.87,
+  1.93, −0.86, −2.52; 60°/20 µm −2.27, −6.04, −5.87, −3.98 (each within 3 of its expectation: a test).
+- §6.5's statements hold on the built atlas [useful]: p shifted more than s below 51.17° and less above it (every grid
+  angle above θ_c, both waists); σ⁺ sideways −151.1 … −45.3 nm, linear 45° up to −42.3 nm; at 41.3° 3.04 µm (s) and
+  7.44 µm (p) with 100 µm, 1.47 and 3.78 µm with 20 µm; at 41.0° 0 with 100 µm (measured within 1.3σ of 0 on seeds
+  1–4) and 0.316 µm (s) with 20 µm (> 20σ from 0). The closed forms apply (ε < 0.05) from 42° for 100 µm and from 45°
+  for 20 µm, and there the finite beam is within 1.5 ε² of them.
+- [useful] The curved face (R = 25 mm) images the reflection point at the centre of curvature magnified n = 1.515 in
+  the plane of incidence and at R/n = 16.50 mm unmagnified across it (astigmatic, as the injection is; the screen
+  calibrates positions back to the imaged plane, stated). The injected beam for w₀ = 100 µm diverges in air (its
+  tangential waist 82 µm, 26.9 mm before the face), since its Rayleigh range in the glass (75 mm) exceeds R; for
+  20 µm the tangential waist is 30.2 µm, 24.7 mm beyond the face. On the photon bench the focusing changes no count
+  (the detectors take the whole beam; the bench's text says so): V53 (ah) narrowed.
+- The tabs: u35's six always fold the Explore screens into a select (F3-1), not only below 1000 px and in Russian; in
+  Russian at 1280 px the bar is 4 px wider than the window with the select (the framework's, step I).
+- Sizes: «Beam shifts» **0.474 MB** (§6.6: 1.2 MB): its approximations moved into the header (delta-coded: 1 kB per
+  point saved), the histograms and the latest clicks packed as u8 (2.3 kB), one check folded into another's note;
+  5.8 kB per point with the pool of the eight (polarisation, w₀) curve blobs. u35 **11.868 MB** (§6.6: 12.4): nothing
+  over the target, nothing accepted.
+
 ---
 
 ## 7. Framework changes (step F3, small)
@@ -847,6 +1194,25 @@ modelled (stated): the IF shift's near-critical disagreement in the literature (
 Not needed: a counted stop on a measurable — u37's part 5 stops on the world's own event «N_χ reached» (the world knows
 its target from the set-up), the existing `{events: {…}}` stop (EX2 §5 F2). u34's twin is an ordinary measurable.
 
+**Notes after the implementation (2026-11-27)** (step F3; the text above is kept as it was). Both items built as the
+table says; `visualizations/RULES.md` §10 has the rules as the code keeps them.
+
+- F3-1: the select folds the Explore screens when a world has two Explore screens or more and more than five tabs, or
+  the viewport is below 1000 px (`explore.js foldsExplore`, `demo.js applyFold`): u35's six always, u34's five below
+  1000 px. Its options are «◎ Explore: Boundary», «◎ Explore» for a screen without a label of its own; below 1000 px
+  the screen's label alone («◎ Исследование: …» cut off the name in Russian). The tabs' ← / → treat the select as one
+  stop. Checked by `demo_screens.mjs` (the toy s98 folded at 390 px, not at 1280 px, and across a change of the
+  width), `player/js/tests/explore.test.mjs`; the HEAD player fails the new checks.
+- F3-2: `"log10": true` measurables (pure numbers, no `sigma`, their `ref` log10 too), checked by
+  `registry._check_measurables` on a world's module-level `MEASURABLES` (`tests/test_registry_measurables.py`);
+  readouts «10^−149.9»; lab readouts without σ read the logarithm (`lab.js withLog10`); the CSV keeps the logarithms.
+- Left for step I by F3 (outside its files): `site/atlas.py check_declarations` does not call `_check_measurables` for
+  a world that builds its measurables per run; the printed task sheet (`worksheet.js`) does not know the flag, so u37
+  names its instruments «log₁₀ p, …» (`STATUS.md` V54 (v)). The world steps found more in the framework and its tests
+  (V54 (w): the Russian top bar at 1280 px with u35's select 4 px too wide and u34's full tab names overflowing, with a
+  fold by the measured width proposed; `demo_screens.mjs`'s exact-counter pattern, its stop-time bound and its off-grid
+  live value; a column select wider than a phone), handed to step I's framework part.
+
 ## 8. Atlases and budgets (`RULES.md` §10: 12 MB per world as the target)
 
 | world | new screens and grids | new size (*estimate*) | world total |
@@ -857,6 +1223,26 @@ its target from the set-up), the existing `{events: {…}}` stop (EX2 §5 F2). u
 
 The site grows by about 8.4 MB. CPU of the builds: u34 +1 min (the Kerr streams are closed-form-checked integrations
 as cheap as Schwarzschild's), u35 +1 min (80 angular spectra of 161² components and 2·10⁶ photon draws), u37 +2 min.
+
+**Notes after the implementation (2026-11-27): measured** (the world steps' private builds, `site/record.py --world`,
+gzip, decimal MB; the integrator's rebuild measures them again):
+
+| world | atlas or recording | the design | measured | note |
+|---|---|---|---|---|
+| u34 | «Spinning hole» | 2.3 | 1.96 (62 built points, the largest 72 kB, fps 4) | fps 5 → 4 |
+| u34 | «Frame dragging» | 2.0 | 1.46 (16 points, the largest 118 kB, fps 1.2) | fps 2 → 1.2 (the design's fallback was 1.5) |
+| u34 | «Inspiral» | 1.5 | 1.87 (18 points, the largest 138 kB, fps 6, the windowed trail at 32 samples per turn) | the first build, at the design's rate with the whole trail at 64 samples per turn, 4.03 MB with points up to 356 kB |
+| u34 | «The inspiral» | 0.3 | 0.57 (15 points, the largest 44 kB, fps 2) | |
+| u34 | the earlier atlases and recordings | 5.9 | 6.06 (Explore 2.79, parts 1 and 2 0.69 and 1.70, recordings 0.88) | +0.09 MB from the new measurables' keys |
+| **u34** | world | **12.0** | **11.92** | the first build 14.8 MB; every point under 150 kB |
+| u35 | «Beam shifts» | 1.2 | 0.474 (80 points, 5.8 kB each with the pool) | approximations in the header; u8 histograms and clicks |
+| **u35** | world | **12.4** | **11.868** (HEAD 11.333) | under the target: nothing accepted |
+| u37 | part 5 `lab.loophole_free` | 1.1 (54 points) | 1.24 (72 points) | the fourth window (§2.10) |
+| u37 | part 4 | unchanged | +0.33 | its new p-value measurables and the heralding rows at each check |
+| **u37** | world | **10.9** | **11.55** | Explore and part 1 +0.06 MB |
+
+CPU of the private builds: u35's whole world 303 s; u37's part 5 130 s for its 72 points; u34's «Inspiral» 147 s for
+its 18 points.
 
 ## 9. Tests (summary)
 
@@ -894,6 +1280,17 @@ Order: E37P, E37M, E34K, E34R, E35G and F3 together now (disjoint files); W37b, 
 then the four reviews and their processing; then the report to the owner (in Russian, with the status per item and
 the links on the local server). The site is deployed only on the owner's go.
 
+### 10.1 Notes after the implementation (2026-11-27)
+
+The six engine and framework steps ran in parallel as planned, the three world steps as their engine steps landed, all
+on 2026-11-27; step I ran as two agents, I-F (the framework's fixes the world steps found, the tests, the refusal codes
+left to step I) and I-D (the documents). Files outside a step's row were touched where needed and reported: E34R added
+`inspiral.separatrix` and `inspiral.q_range` to `lfphys/codes.py` and its test; the world steps left the framework
+items they found (`STATUS.md` V54 (w)) to step I. **The reviews: one independent review** in place of R3-E, R3-F,
+R3-P and R3-W (the owner, 2026-11-27: «сделай одно независимое ревью вместо четырех»), covering the engine's numbers,
+§3.3's finding, the framework, the screens in a browser and the worlds; then its processing by agents other than the
+reviewer, the integrator's rebuild, the report to the owner; the site is deployed only on the owner's go.
+
 ## 11. STATUS V53: what EX2b closes
 
 | item | EX2b | by |
@@ -910,6 +1307,13 @@ the links on the local server). The site is deployed only on the owner's go.
 | (ah) ghost and focusing | narrowed: the focusing (`curved_face_abcd`); the ghost stays a drawer value | E35G, W35b |
 | (p) u34's phone readouts | closed (W34b touches the view) | W34b |
 | (h), (j), (l), (m), (n), (q)–(t), (u), (v), (y), (ac), (ae), (al), (am) | not in EX2b (each for its reason in V53) | — |
+
+**Notes after the implementation (2026-11-27)**, as `STATUS.md` now records them: (a), (b), (c) for Explore, (d),
+(e), (f), (p), (ag), (ak) closed as the table says, and V19 (d) with (a). Different from the table: **(aj) narrowed**,
+not closed [weakens]: part 4 resolves a 5 % efficiency error at about 12σ (closed there), but part 5's Boulder points,
+with few singles, resolve about 11 % at 5σ (§2.10; V54 (o)); **(h) narrowed** as well: thermal pair numbers are in the
+engine and part 5's drawer states their bracket. (ah) narrowed as the table says. EX2b's own open items: `STATUS.md`
+V54.
 
 ## 12. Decisions made on the owner's standard, and the two items for the owner
 

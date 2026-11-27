@@ -737,7 +737,13 @@ the tick of a table row used by the fit is "in the fit" / «в аппрокси�
   field is "Task from the teacher:" / «Задание преподавателя:», its undo "Restore the original" / «Вернуть исходный
   текст»; the fit's degrees of freedom are "dof" in English («χ² = …, dof = …, χ²/dof = …, Birge ratio √(χ²/dof)») and
   ν in Russian («число степеней свободы ν = …, χ²/ν = …, коэффициент Бирге √(χ²/ν)»: no Latin word in a Russian
-  output, which `demo_screens.mjs` checks).
+  output, which `demo_screens.mjs` checks). EX2b's (2026-11-27): the folded Explore screens are the select «Explore
+  screens» / «Экраны исследования», its options «◎ Explore: {screen}» / «◎ Исследование: {screen}»; a readout given as
+  its logarithm is written «10^−149.9» and its column «log₁₀ p» in both languages; u34's zero-angular-momentum frame is
+  "the ring frame" / «кольцевая система» (Exploring Black Holes' term), the body launched the other way round "the
+  twin" / «двойник», its screens "Spinning hole" / «Вращение» and "Inspiral" / «Спираль» (short, so that the bar keeps
+  one line) and its part "The inspiral" / «Сближение по спирали»; u35's "Beam shifts" / «Сдвиги пучка»; u37's part 5
+  "A loophole-free test" / «Опыт без лазеек».
 * **User documents.** A world's README and the owner guide exist as `README.md` (English) and `README.<lang>.md` for
   every other language, each linking the other at the top. A document names a part of the interface by its label in
   the document's language: the msgid in an English document, its translation from the catalogues in another. A quoted
@@ -958,7 +964,7 @@ kept out of `code_hash`), `tests/test_recorder.py`, `tests/test_site_build.py`, 
 with the local recordings) and `site_smoke.mjs` (on a built site); `node --test player/js/tests/*.test.mjs` (`record.test.mjs`: a gzip fixture
 decoded through `openRecording`).
 
-## 10. Screens and atlases (owner, 2026-11-14 and 2026-11-18; plan P17.5, batches EX1 and EX2)
+## 10. Screens and atlases (owner, 2026-11-14 and 2026-11-18; plan P17.5, batches EX1, EX2 and EX2b)
 
 The owner's words are in `../AGENTS.md` §1 («Interactive explorations and lab work for school and university»), with the owner's
 answers of the same day: sliders snap only to computed points, nothing between them is drawn; the pilots and the
@@ -968,7 +974,11 @@ rework of the existing worlds come before AB1; quality over quantity. The design
 after the implementation of 2026-11-19 included) added the screens of `u34_orbits`, `u35_optics_bench` and
 `u37_bell_test`, reworked S03's Lab work and made Lab work a bench on the owner's answers of 2026-11-18
 (`../AGENTS.md` §1, «Lab work is a bench, not a test»: «это не проверочная работе, учащиеся не отвечают на вопросы и от
-них ничего не нужно скрывать»). This section is what the code keeps.
+них ничего не нужно скрывать»). EX2b (design `../lfphys/sources/explore_EX2b_2026-11-27_design.md`, its notes after
+the implementation of 2026-11-27 included; the owner's approval of 2026-11-20) added u37's part 5 «A loophole-free
+test» (the published superconducting detectors and pulsed sources; p-values without the i.i.d. assumption), u34's
+Explore «Spinning hole» and «Inspiral» with Lab parts 3 and 4, u35's Explore «Beam shifts», and the framework's F3
+(the Explore screens folded into a select; readouts given as logarithms). This section is what the code keeps.
 
 **Three screens on one model.** A school or university demonstration may have, as tabs of one page
 (`run.html?demo=<world>&screen=<id>` on the site, `/run?demo=…` on a server; `player/js/demo.js`):
@@ -1003,8 +1013,36 @@ horizontal scroll). The player's own style holds the rules every screen needs (`
 integrator I-P, 2026-11-19, in place of the CSS u35's view scoped for itself): a slider's detent labels never collide
 (`explore.js detentLabels`: every k-th label, the last always, the one before it dropped when they would touch), and a
 detent's hit area is 44 px high and no wider than the gap to its neighbours, so a tap at a detent chooses it; a label
-of the top bar's tabs is under 14 px only with five tabs or more (13 px at 1280 px, 12.5 px on a phone, so that the
-bar keeps one line in Russian); a select of five values or more lays its buttons out three to a row, each value inside
+of the top bar's tabs is under 14 px only with five tabs or more shown (13 px at 1280 px, 12.5 px on a phone, so that
+the bar keeps one line in Russian; `demo.css .dm-tabs.dm-many`, set by `demo.js` from the tabs left after the fold);
+**the Explore screens fold into one select** of the bar (EX2b §7 F3-1; `explore.js foldsExplore`, `demo.js
+applyFold`) in a world with two Explore screens or more when it has more than five tabs (u35's six: Watch, Boundary,
+Coatings, Polarisation, Beam shifts, Lab work) or the viewport is below 1000 px: their tabs give way to the select in
+the place of the first, «◎ Explore: Boundary ▾» (each option names its screen, `explore.js foldText`: a screen without
+a label of its own is «◎ Explore», never «Explore: Explore»; below 1000 px, where the select has a third of a phone's
+bar, the screen's own label alone, «◎ Boundary», since «◎ Исследование: …» cut off the name that tells the screens
+apart), accented while one of them is shown and reading «◎ Explore» on another screen; choosing an option opens that
+screen (the address follows), the tabs' ← / → treat the select as one stop (reaching it opens the Explore screen last
+shown, then the select's own keys choose among its options and Tab leaves it), and the fold follows the viewport's
+width as it changes; on a phone the select takes twice a tab's share, a name too long for it cut with an ellipsis
+rather than widen the bar (the open list shows every name; `demo_screens.mjs` checks the toy's name is whole). u34's
+five tabs (Watch, Explore, «Spinning hole», «Inspiral», Lab work) fold below 1000 px, and in Russian at 1280 px by the measurement; in Russian their labels are
+short («Вращение», «Спираль»), since the full ones overflowed the bar at 1280 px. `demo_screens.mjs` checks the fold on
+every world with two Explore screens or more, in every language and size (the toy s98: folded at 390 px, not at
+1280 px, and across a change of the width). The fold also happens where the bar measured with its tabs does not keep its one line (step I-F; `explore.js barPlan`,
+`demo.js applyFold`: u34's five tabs in Russian at 1280 px pushed the bar's last item 9 px into its right padding).
+**A bar that still does not keep its one line** puts its right-hand buttons into its ☰ menu (the one the phone has),
+the theme and the help first (`.dm-c1`), then «▶ Compute live» and «How we know this is right» (`.dm-c2`); the keys T
+and ? keep working. The plans are tried from the fullest (the tabs as the rule has them; the Explore screens folded;
+compact 1; compact 2) and the first that fits is kept, measured at load, after the fonts load and on every change of
+the width; the bar says which (`data-fold` "rule" | "measured" | "", `data-compact`). Measured at step I-F: u35 in
+Russian at 1280 px folds by the rule and takes compact 1 (it was 4 px wider than the window); between 1000 and
+~1150 px u34, u35 and u37 take compact 2 in Russian (before, their bars ran 73–277 px past the window there).
+`demo_screens.mjs` checks on every screen that the bar's items lie within the window and that each right-hand action
+is on the bar or in the menu. A select of the plot (x, y, fit) shrinks within its label (the head row, a grid item of
+`.dm-work`, has `min-width: 0`), a long column name cut with an ellipsis: it never widens the page (W37b: 407 px at
+390 px in Russian); `demo_screens.mjs` adds a long option and checks the page's width.
+A select of five values or more lays its buttons out three to a row, each value inside
 its button (a long one wraps within it, with a hyphen where the language has hyphenation rules: `hyphens: auto`;
 review R2-P F15: «модифици|рованная» broke without one), and below 1000 px its names are in 13 px type with 4 px
 padding, so that the control fits between the sticky view and the time bar (u35's seven coatings in Russian took
@@ -1015,7 +1053,7 @@ while the controls scroll under it, the time bar stays at the bottom, and in Lab
 heights, so a control the focus or a tap scrolls into view is not hidden under them (integrator D12). **Keys:** Space,
 ← / → and Home are the screen's shortcuts only when the focus is not on an interactive control (a button, a slider, an
 input, a select, a tab, a link); on a button Space presses it, on a slider the arrows move it, and the tabs move with
-← / → among themselves (ARIA tabs); T, ? and Escape work anywhere but in a text field (integrator D7). On a server,
+← / → among themselves (ARIA tabs), the folded Explore screens' select being one stop among them (F3-1); T, ? and Escape work anywhere but in a text field (integrator D7). On a server,
 where a slider also moves between its detents, the arrows, PageUp / PageDown, Home and End go to the previous or next
 detent (the fine steps are for a pointer; review R2-P F2: an arrow's fine step snapped back to the same detent, so the
 keys could not move it). For a screen reader the detents are hidden (`aria-hidden`: the slider and its
@@ -1067,7 +1105,10 @@ screen keeps EX1's label; with it the label reads like Watch's (above), and the 
 per played second. With `fps` a frame comes every `default_speed / fps` of world time and, with a `world_s` or event
 stop, the last one at the stop time; `atlas.js` keeps a point's first `state` speed as `pt.speed`, so a world whose
 default speed differs per point sets `self.default_speed` in its constructor (u34: the orbit's radial period in 8
-played seconds, by the engine's quadrature; a circle's turn). A lab step with a manual stopwatch declares no `speed`,
+played seconds, by the engine's quadrature; a circle's turn; with its display parameter `pace` set to «the whole
+inspiral in 25», EX2b's Explore «Inspiral», a radiating body's whole inspiral in 25 played seconds, its duration
+estimated from the orbit-averaged rates integrated to the separatrix: a display scale, not a measurement, which
+changes no computed value). A lab step with a manual stopwatch declares no `speed`,
 not even 1 (it plays in real time; the registry refuses any: review R2-F F5 (b)). The atlas key covers `fps`, not `speed` (a playback speed changes no
 byte).
 
@@ -1090,7 +1131,12 @@ max_world_s}`; or `{events: {<kind or name>: n, …}, after_s?, max_world_s}`: t
 kind (or name) that has occurred n times (an event counts once for each key its kind or name is; `{event: k}` is
 `{events: {k: 1}}`), and `max_world_s` is required: a point whose counts are not reached by then fails, with the
 counts it lacked (u34's Explore: `{events: {periapsis: 4, turn: 3, horizon: 1}, max_world_s: 1}`; u37's: 4 000
-coincidences). **The stop event's frame is never a point's last**: when the stop moment (the event + `after_s`)
+coincidences). **A world's own event** is an ordinary key of such a rule (EX2b): u34's «Spinning hole» stops at
+`{events: {periapsis: 3, turn: 2, horizon: 1, far: 1}}`, `far` being an unbound orbit beyond 10 r₀ (the escape event
+itself, at 1000 r₀, comes about 10⁴ M later), and its «Frame dragging» at `{events: {ten_orbits: 1}}`, sent when both
+the body and its twin have made ten orbits; u37's part 5 stops at `{events: {nchi_reached: 1}, after_s: 0,
+max_world_s: 1e5}`, the world's event at the N_χ fixed in advance by the set-up (below), so no counted stop on a
+measurable was needed (EX2b §7). **The stop event's frame is never a point's last**: when the stop moment (the event + `after_s`)
 falls within the event's own frame step, `headless.run_spec` makes one more frame a full frame step later (`frame_dt`,
 or the speed / `fps`), and `site/atlas.py` refuses a point that ends on the stop event's frame (`event_frame_is_last`).
 A cursor a rounding short of the last frame then still reads the event: a scrub sets the shared clock to L + t and
@@ -1129,6 +1175,24 @@ values). A point's header delta names its base (`"$base"`, the base file's sha25
 (an LRU of 24 points or 40 MB), prefetches the neighbours (±1 along every control, two requests at a time) and shows
 «loading…» after 300 ms, never a blank view.
 
+**A different simulation per set-up** (EX2b, u35). A world may build a different simulation for a set-up while the
+registry sees one `VIZ["simulation"]`: u35's schema parameter `experiment` (`bench` | `beam_shifts`, not live: chosen
+when the world starts) makes `viz.Simulation.__new__` return `beam_world.BeamSimulation` for «Beam shifts», with its
+own header, `beam` messages, frames, checks and measurables, and `check_params` dispatches the same way. A parameter
+that only one kind of set-up uses stays out of the other kind's random key (u35's `bench.rng_for` leaves the beam's
+parameters out of a bench world's key; u37's `setup_key` takes its `pulsed_*` parameters only when the counting is
+pulsed), so adding it changes no earlier atlas's draws ([error in earlier], W35b: the first build hashed them in and
+eight recorded bench samples changed).
+
+**A windowed trail** (EX2b, u34's «Inspiral»). A world whose track grows without bound sends with each frame only the
+newest part (u34: the last two turns, 32 samples per turn of t, x and y, `meta.win` its time span), later samples only,
+so the trail stays in time order; the view draws [t − win, t]. A point's size then follows its frames, not its
+history (u34's inspiral points were up to 356 kB with the whole trail at 64 samples per turn; at most 138 kB now).
+
+**What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
+so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the
+points when it is in the header; a world repeats it in a message only after a live change.
+
 **The pool** (EX2 F10, `headless.Packer`'s second pass, `pool_ids`, `pool_points`, `pool_file`; `protocol.PoolRef`,
 `decode(pool=)`; `api.js decode(buf, pool)`, `readPool`). After every point of an atlas is computed, each packed blob
 (after quantisation) of at least 256 bytes (`headless.POOL_MIN_BYTES`) that occurs in two or more points is stored once
@@ -1151,6 +1215,21 @@ fluctuations of neighbouring set-ups move together and a fit across them sees a 
 ones included (u32's bootstrap and flow lines, u37's emissions and setting bits), by the seed and the set-up's key
 (their `engine/experiment.py setup_key`; integrator I-S, 2026-11-19: with the seed alone u32's neighbouring points
 detected their photons at the same instants and u37's E residuals at two angles correlated with r = 0.36).
+
+**Pulsed counting** (EX2b §2.6, u37's part 5; `engine/experiment.py Pulsed`, `pulsed.py`). u37's third counting mode,
+`pulsed`, is a source of trials (Vienna: one pump pulse per 1 µs trial; Boulder: trials of 15 pulse slots, 1, 3, 5 or
+7 read). Per frame the world draws the source's trials; Vienna's invalid trials (the digitizer's blind time) are
+removed binomially, the valid ones split among the setting pairs by fair bits, and their outcomes drawn from the exact
+multinomial of `bell_stats.source_trial`'s tables. **The stop is exact at the N_χ-th contributing trial**, N_χ fixed in
+advance by the set-up: within the frame that reaches it the positions of the contributing trials are a uniform subset
+and the outcomes before the stop multivariate hypergeometric, so the counts end exactly there and freeze from then on
+(the event `nchi_reached`; the screen's clock `fps: 1`, `speed: "world"`, the world's default speed being the expected
+stop time ÷ 20, about twenty frames per point). 4·10⁵ trials per frame are also simulated in time
+(`photodetector.pulse_trials`, `flag_invalid`) as the independent check. Its atlas `lab.loophole_free` has 72 points
+(6 experiments and detectors × 3 states and settings, Gisin and Gisin's local model among them × 4 windows: the
+published one, three times wider, a third of it, the pulse spacing): 57 built and 15 refused with their reasons (Vienna
+has no window wider than its trial nor a pulse spacing other than it; a window narrower than the trial is refused for
+the TES, whose jitter the sources do not give, and offered with the SPCM-NIR).
 
 **Quantisation** (`lfviz/protocol.py`, «Quantised blobs»; `api.js decode`). A blob's descriptor may carry `q: {enc: lin
 | sqrt, lo, hi, nan?}` with a stored `u1` or `u2`; both decoders return float arrays (lin `lo + v/top·(hi − lo)`, sqrt
@@ -1182,7 +1261,21 @@ measurable: the reference the run computes) and `ref_label` (default «reference
 an error the value and the reference are written to the error's two digits, the unit once (the error rounded to two
 significant digits first: «0.0996» → «0.10», «1234» → «1,200» with the value rounded to the same place; review R2-P's
 nit, `explore.js pmText`, `errDecimals`); with a reference only both to 5 significant digits; a whole number without
-a unit, an error or a reference is a count («6»); else 4 significant digits. A readout with a reference shows it, or «—» before it exists (`demo_screens.mjs`). At `ui: "standard"`
+a unit, an error or a reference is a count («6»); else 4 significant digits. **A measurable given as its logarithm**
+(EX2b §7 F3-2): `"log10": true` declares that a measurable holds the base-10 logarithm of its quantity, so that a value
+below the double's 10⁻³⁰⁸ is shown at all (u37's p-values without the i.i.d. assumption at a visibility of 1; EX2's
+F11 did the same for the fit's p). Its readout is the power of ten, «10^−149.9» (`explore.js log10Text`: the
+logarithm to the readout's 4 significant digits, 5 with a reference, in the language's decimal sign, without a
+thousands separator: «10^−1523»; never a count; «—» before it exists or when the world sends null for p = 0). Such a
+measurable is a pure number (no `unit`), has no `sigma`, and its `ref` is a log10 measurable too («10^−9.8836
+(published 10^−8.2291)»); no other measurable takes a log10 one as its `sigma` or `ref` (`registry._check_measurables`,
+which `registry.load` applies to a world's module-level `MEASURABLES`). «⤓ CSV of this point» heads its column
+«log₁₀ …» and keeps the logarithms (a spreadsheet cannot hold 10⁻⁴⁰⁰). u37's `lp_iid`, `lp_binom`, `lp_binom_pub`,
+`lp_binom_eps`, `lp_binom_eps_pub`, `lp_hoeff` and `lp_hoeff_pub` are log10. `site/atlas.py check_declarations` applies `registry._check_measurables` to every built header too, so a world that
+builds its list per run (S03) is checked with its atlas. The step's list of instruments and the printed task sheet say
+«on the log₁₀ scale: …» (`instrumentText`; the catalogue's instrument has `log10: true` when it reads a log10
+measurable, `registry.screens_of`), unless the instrument's own label already names the logarithm (u37's «log₁₀ p, …»:
+the scale is said once). A readout with a reference shows it, or «—» before it exists (`demo_screens.mjs`). At `ui: "standard"`
 Explore offers «⤓ CSV of this point» (`pointCsv`): «t, s», then every declared measurable but those that serve as
 another's `sigma` (they are its «σ …» column), one row per frame up to the time shown, built from the decoded point.
 
@@ -1224,7 +1317,17 @@ step card and in the top bar while a modified point is shown.
   division is then only the display precision. `reads` names a measurable of the world, read at the cursor («Nothing to
   measure yet: …» before it is reached), or `control:<param>` (or `control:<compound id>` of a step's own compound
   control), a set-up value: the shown point's own (its header's `params`, then its grid values, then the atlas's
-  `fixed`), never the slider's (integrator D6); a counter or a readout with `sigma` reads a measurable. A step on an
+  `fixed`), never the slider's (integrator D6); a counter or a readout with `sigma` reads a measurable. Only a
+  `readout` without `sigma` reads a log10 measurable (F3-2; `registry._check_measurables`): it reads the logarithm, to
+  its division with its declared error (an `error` of 0 with its `error_note` for a p-value computed from the counts),
+  the reading is marked a logarithm (`lab.js withLog10`, from the shown point's header; the flag is the measurable's,
+  an instrument does not declare it) and written as the power of ten, «10^−149.9», «10^(−1523.40 ± 0.05)» (`lab.js
+  readingText`); the step's list of instruments says «on the log₁₀ scale: division 0.1; exact: …» (`instrumentText`),
+  the plot's axes and its column choices name the column «log₁₀ p», the CSV heads it «log₁₀ p» and «σ log₁₀ p» with the
+  logarithm and its error, and a formula column over it computes with the logarithm (a formula column is a number,
+  written as such). The printed task sheet does not know the flag (`worksheet.js` lists the instruments from the
+  catalogue; `../STATUS.md` V54 (v)), so u37 names such an instrument «log₁₀ p, …» and labels the columns over it «p, …»
+  (the plot adds «log₁₀» itself; «log₁₀ p, …» as a column label read «log₁₀ log₁₀ p»). A step on an
   Explore screen's atlas (F9) cannot read `control:<compound id>` of the screen's compound control (`_check_lab` takes
   the compound ids from the steps' own controls; u37 reads Bob's angle b = Δ instead; `../STATUS.md` V53). `event` binds
   the instrument to an event of the point (its kind or name, as a stop rule matches it): it reads only once that event
@@ -1409,7 +1512,14 @@ target and accepted in `sitelib.ACCEPTED`: the drawer's values are check message
 them). After the review R2 (a private build of 2026-11-19, X-W35): u35 11.17 MB with the glass blocks and the
 reference count (Explore «Boundary» 4.48 MB, largest point 11.0 kB; «Coatings» 1.28, «Polarisation» 1.34 MB; labs
 0.03, 0.79 and 2.66 MB; recordings 0.60 MB); the other worlds change slightly (one more frame after an event stop, u37's
-slots in time, S03's real angles) and are measured again by the integrator's rebuild.
+slots in time, S03's real angles) and are measured again by the integrator's rebuild. Measured on 2026-11-27 by EX2b's
+world steps (private builds; the design's notes after the implementation have every atlas): u34 11.92 MB (design
+12.0: «Spinning hole» 1.96 MB, 62 points at fps 4; «Inspiral» 1.87 MB, 18 points at fps 6 with the windowed trail;
+«Frame dragging» 1.46 MB at fps 1.2; «The inspiral» 0.57 MB at fps 2; every point under 150 kB; the first build, at the
+design's frame rates with the whole trail, was 14.8 MB), u35 11.87 MB (design 12.4: «Beam shifts» 0.47 MB, 80 points
+of 5.8 kB with the pool, after its approximations moved into the header), u37 11.55 MB (design 10.9: part 5's
+`lab.loophole_free` 1.24 MB for 72 points; part 4 +0.33 MB from its new p-value measurables and heralding rows); all
+three under the 12 MB target, nothing accepted.
 
 **Making them.** `site/record.py --world <id>` (or `--stale`, `--all`) records a world's recordings, then builds its
 atlases; `site/atlas.py --world <id> [--atlas <id>]` builds only the atlases. Locally as in §9 (Docker, CPU,
@@ -1437,11 +1547,16 @@ step on the Explore atlas, a basis and a variant); the pool also through `tests/
 (`make_fixture.write_pool_case`). Engine for EX2: `test_polarization.py`, `test_materials.py`, `test_interfaces.py`
 (the p field, the group delay), `test_qubits_povm.py`, `test_photodetector.py`, `test_bell_stats.py`,
 `test_local_hidden.py`, `test_orbit_stream.py` (the proper time to r = 0), `test_mechanics_air.py`,
-`test_mechanics_projectile.py`, `test_magnus.py`, `test_earth_frame.py`. Worlds: `s03_projectile/tests/test_s03_physics.py`
+`test_mechanics_projectile.py`, `test_magnus.py`, `test_earth_frame.py`; for EX2b `test_kerr_orbits.py`,
+`test_kerr_orbit_stream.py`, `test_inspiral.py`, `test_peters_mathews.py`, `test_beam_reflection.py`,
+`test_materials.py`, `test_photodetector.py`, `test_bell_stats.py`, `test_bell_pulsed.py`, `test_bell_pvalues.py`,
+and the framework's `tests/test_registry_measurables.py` and `player/js/tests/explore.test.mjs` (F3). Worlds: `s03_projectile/tests/test_s03_physics.py`
 (every law's reference against the engine, each force against E03's references) and `test_s03_screens.py`,
 `u32_double_slit/tests/test_u32_screens.py`, `u34_orbits/tests/test_u34_screens.py`,
 `u35_optics_bench/tests/test_u35_screens.py` (with `tests/u35_lab.py`, Lab work's readings in Python),
-`u37_bell_test/tests/test_u37_screens.py`: every grid point of every atlas builds with all checks ✓ and stops by its
+`u37_bell_test/tests/test_u37_screens.py` (and EX2b's `u34_orbits/tests/test_u34_ex2b.py`,
+`u35_optics_bench/tests/test_u35_beams.py`, `u37_bell_test/tests/test_u37_loophole_free.py`, whose stochastic ways
+also run on seeds 2–4): every grid point of every atlas builds with all checks ✓ and stops by its
 rule, every computed value of a bench against an independent computation, **every way of the bench against the built
 atlas** (a way that stops failing, or starts, is a failed test), the Watch captions' numbers against the recording.
 Player (Node, `node --test player/js/tests/*.test.mjs`, also in CI): `quant`, `fit` (the shared fixture

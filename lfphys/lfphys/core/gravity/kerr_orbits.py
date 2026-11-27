@@ -32,14 +32,41 @@ is the turning point of the polar motion, cos^2 theta_min = 1 - x^2), as in Schm
 * t(lambda), phi(lambda): integrals of the smooth functions dt/dlambda = T_r(r) + T_th(theta) + a L and
   dphi/dlambda = Phi_r(r) + Phi_th(theta) - a E (FH Eqs. 1-2) along the closed form, by Gauss-Legendre panels;
   ``KerrOrbit.advance`` steps the state (lambda, t, phi) - plain floats, saved and restored exactly.
+
+Equatorial launches in the ring frame (EX2b design §4, E34K). A body launched at r on the equator with the velocity
+(v_r, v_phi) measured in the local ring frame - «the local rest frame of a ring rider who circles the black hole with
+map angular speed dPhi/dT = omega = 2Ma/(r R^2)» (Taylor, Wheeler & Bertschinger, Exploring Black Holes, 2nd ed.,
+ch. 19, eq. (18)), the zero-angular-momentum frame; of the book's four local frames «only the ring frame exists both
+outside the event horizon and inside the Cauchy horizon» - has, with A = (r^2 + a^2)^2 - a^2 Delta
+= r^4 + a^2 r (r + 2), the lapse alpha = r sqrt(Delta/A) (the book's r H/R), varpi = sqrt(A)/r (the book's R) and
+omega = 2 a r/A,
+
+    E = gamma (alpha + omega varpi v_phi),   L = gamma varpi v_phi,   gamma = 1/sqrt(1 - v_r^2 - v_phi^2),
+    E^2 - 1 = gamma^2 [v^2 - 2 r (r^2 + a^2)/A + 2 alpha omega varpi v_phi + omega^2 varpi^2 v_phi^2]  (alpha^2 - 1 =
+    -2 r (r^2 + a^2)/A: no cancellation in 1 - alpha^2),   dr/dlambda = gamma v_r r sqrt(Delta)
+
+(the book's Appendix B, eqs. (93)-(95) inverted: v_phi = (r H/R^2) L/(E - omega L), v_r = (r/R) (dr/dtau)/(E - omega
+L)). At a = 0 the ring frame is the static frame (alpha = sqrt(1 - 2/r), varpi = r, omega = 0) and the launch is
+``orbit_stream.local_velocity_to_constants``'s. The circular orbit's ring speed is v_phi = varpi (Omega - omega)/alpha
+with Omega = +-1/(r^{3/2} +- a) (Stella, Vietri & Morsink 1999, eq. (1)). On the
+equator Q = 0 and R(r) = r [(E^2 - 1) r^3 + 2 r^2 + (a^2 (E^2 - 1) - L^2) r + 2 (L - a E)^2]; in y = r0/r and
+s = lambda sqrt(r0) it is Binet's form, (dy/ds)^2 = G(y) = (E^2 - 1) r0 + 2 y + (a^2 (E^2 - 1) - L^2) y^2/r0
++ 2 (L - a E)^2 y^3/r0^2 (every coefficient of order 1 for any r0). ``equatorial_launch`` finds the real roots around
+the start (the turning points of the motion that ``kerr_orbit_stream`` integrates: the offsets y - 1 are the roots of
+the Taylor polynomial of G about y = 1 whose constant term is the launch's own (dy/ds)^2, exactly zero for a start at
+a turning point), classifies the orbit (bound, circular, plunge, escape) and gives a bound orbit its ``KerrOrbit``
+with the frequencies: the periapsis advance per radial period 2 pi (|Upsilon_phi|/Upsilon_r - 1) and the radial
+period 2 pi Gamma/Upsilon_r in the distant observer's time.
 """
 
 from __future__ import annotations
 
 import math
 
+import mpmath as mp
 import numpy as np
 
+from lfphys.codes import coded
 from lfphys.i18n import T
 
 from .. import elliptic as EL
@@ -51,12 +78,19 @@ ABOUT = {
     "statement": T("Bound timelike Kerr geodesics by (p, e, x = cos ι): E, L_z, Q (Schmidt 2002), the roots of the "
                    "potentials, r(λ) and θ(λ) in Jacobi functions (Fujita–Hikida 2009; turning points exact), the "
                    "fundamental frequencies Υ_r, Υ_θ, Υ_φ, Γ and Ω_r, Ω_θ, Ω_φ, t(λ) and φ(λ) by quadrature; "
-                   "step-by-step advance of the orbit with its state kept."),
+                   "step-by-step advance of the orbit with its state kept; a launch on the equator with the velocity "
+                   "measured in the ring frame (the zero-angular-momentum frame of Exploring Black Holes), its turning "
+                   "points and kind (bound, circular, plunge, escape) and, for a bound orbit, its periapsis advance "
+                   "per radial period and radial period."),
     "validity": T("a test particle in the vacuum solution of GR, 0 ≤ a < M; stable bound orbits (p above the "
-                  "separatrix), 0 ≤ e < 1; no radiation (geodesic motion)"),
+                  "separatrix), 0 ≤ e < 1; no radiation (geodesic motion); equatorial launches outside the outer "
+                  "horizon r₊ (the ring frame also exists inside the inner horizon, which is not modelled)"),
     "basis": ["Schmidt, Class. Quantum Grav. 19, 2743 (2002), App. B",
               "Fujita & Hikida, Class. Quantum Grav. 26, 135002 (2009)",
-              "Drasco & Hughes, Phys. Rev. D 69, 044015 (2004)"],
+              "Drasco & Hughes, Phys. Rev. D 69, 044015 (2004)",
+              T("Taylor, Wheeler & Bertschinger, Exploring Black Holes, 2nd ed., ch. 19: the ring frame (eq. (18), "
+                "Appendix B eqs. (93)–(95)), Table 19.1"),
+              "Stella, Vietri & Morsink, ApJ 524, L63 (1999), eqs. (1), (2)"],
     "conflicts": [],
 }
 
@@ -449,3 +483,233 @@ class KerrOrbit:
         o = cls(st["chi"], st["p"], st["e"], st["x"], st["q_r0"], st["q_th0"], consts=(st["E"], st["L"], st["Q"]))
         o.lam, o.t, o.phi = float(st["lam"]), float(st["t"]), float(st["phi"])
         return o
+
+
+# --- equatorial launches in the ring frame (EX2b design §4, E34K) --------------------------------------------------
+CIRCULAR_SPREAD = 1e-6  # (r_apo - r_peri)/r_peri below which a launch is a circular orbit (as orbit_stream)
+SNAP = 1e-12  # |v_r| or |v_phi| below SNAP |v| is the rounding of a boosted state: set to 0 (as orbit_stream)
+HORIZON_GAP = 1e-6  # the stop above the outer horizon, r = r_+ (1 + HORIZON_GAP) (orbit_stream's gap)
+DOUBLE_ROOT = 1e-12  # a start at a turning point with |G'(1)| below this times the sum of its terms: a double root
+
+
+def _spin(chi) -> float:
+    if not 0.0 <= chi < 1.0:
+        raise coded(ValueError(T("the spin χ = a/M must be in [0, 1) (the extremal limit is excluded)")), "kerr.spin")
+    return float(chi)
+
+
+def _horizons(a):
+    """(r_+, r_-) with r_- = a^2/r_+ (no cancellation)."""
+    rp = 1.0 + math.sqrt(1.0 - a * a)
+    return rp, a * a / rp
+
+
+def delta(chi, r):
+    """Delta = r^2 - 2 r + a^2 = (r - r_+)(r - r_-), without the cancellation near the horizon (arrays allowed)."""
+    rp, rm = _horizons(chi)
+    return (r - rp) * (r - rm)
+
+
+def _big_a(a, r):
+    """A = (r^2 + a^2)^2 - a^2 Delta = r^4 + a^2 r (r + 2) (a sum of positive terms)."""
+    return r ** 4 + a * a * r * (r + 2.0)
+
+
+def ring_frame(chi, r):
+    """(alpha, varpi, omega) of the ring frame (the zero-angular-momentum frame) on the equator at r: the lapse
+    alpha = r sqrt(Delta/A) = dtau_ring/dt, varpi = sqrt(A)/r (the radius of the ring), omega = 2 a r/A = dphi/dt of
+    the ring rider (Exploring Black Holes, ch. 19, eq. (18) and Box 1: alpha = r H/R, varpi = R). Outside the outer
+    horizon only (gr.inside_horizon)."""
+    a = _spin(chi)
+    rp, rm = _horizons(a)
+    if not r > rp:
+        raise coded(ValueError(T("the ring frame is used here only outside the outer horizon: r = {r:.6g}M ≤ "
+                                 "r₊ = {rp:.6g}M", r=float(r), rp=rp)), "gr.inside_horizon")
+    A = _big_a(a, r)
+    return r * math.sqrt((r - rp) * (r - rm) / A), math.sqrt(A) / r, 2.0 * a * r / A
+
+
+def _launch(chi, r, v_r, v_phi) -> dict:
+    """E, L, E^2 - 1 (without cancellation), gamma and dr/dlambda of a body at r with the ring-frame velocity."""
+    alpha, varpi, omega = ring_frame(chi, r)
+    a = float(chi)
+    v_r, v_phi = float(v_r), float(v_phi)
+    v2 = v_r * v_r + v_phi * v_phi
+    if not v2 < 1.0:
+        raise coded(ValueError(T("the local speed must be below c")), "orbit.superluminal")
+    g2 = 1.0 / (1.0 - v2)
+    g = math.sqrt(g2)
+    ow = omega * varpi * v_phi
+    em1 = g2 * (v2 - 2.0 * r * (r * r + a * a) / _big_a(a, r) + 2.0 * alpha * ow + ow * ow)
+    return {"E": g * (alpha + ow), "L": g * varpi * v_phi, "em1": em1, "gamma": g,
+            "rdot": g * v_r * r * math.sqrt(delta(a, r))}
+
+
+def ring_to_constants(chi, r, v_r, v_phi):
+    """(E, L) per unit mass of a body on the equator at r with the velocity (v_r, v_phi) measured in the ring frame
+    (fractions of c; v_phi > 0 with the hole's spin): E = gamma (alpha + omega varpi v_phi), L = gamma varpi v_phi.
+    |v| < 1 (orbit.superluminal), r > r_+ (gr.inside_horizon)."""
+    d = _launch(chi, r, v_r, v_phi)
+    return d["E"], d["L"]
+
+
+def ring_velocity(chi, r, E, L, dr_dlam=0.0):
+    """The ring-frame velocity (v_r, v_phi) of a body with E, L at r moving with dr/dlambda (Mino time): Exploring
+    Black Holes, Appendix B, eqs. (94), (95): v_phi = alpha L/(varpi (E - omega L)), v_r = (dr/dlambda)/(r varpi
+    (E - omega L)) (E - omega L = gamma alpha: the energy the ring rider measures)."""
+    alpha, varpi, omega = ring_frame(chi, r)
+    eloc = E - omega * L
+    return dr_dlam / (r * varpi * eloc), alpha * L / (varpi * eloc)
+
+
+def circular_omega(chi, r, prograde=True):
+    """dphi/dt of the circular equatorial orbit: +-1/(r^{3/2} +- a) (Stella, Vietri
+    & Morsink 1999, eq. (1): nu_phi = Omega/2 pi), the sign that of the motion."""
+    s = 1.0 if prograde else -1.0
+    return s / (r ** 1.5 + s * _spin(chi))
+
+
+def circular_ring_speed(chi, r, prograde=True):
+    """The ring-frame speed v_phi of the circular orbit at r (signed: negative retrograde): varpi (Omega - omega)/alpha
+    (the same as Exploring Black Holes' eq. (24) with ``kerr.circular_e_l``'s E and L; tests). Outside the circular
+    photon orbit of that direction only (orbit.no_circular), where |v_phi| < 1."""
+    a = _spin(chi)
+    rph = kerr.photon_orbit(a, prograde)
+    if not r > rph:
+        raise coded(ValueError(T("no circular timelike orbit at r = {r:.6g}M: it lies inside the circular photon "
+                                 "orbit of this direction, r_ph = {rph:.6g}M", r=float(r), rph=rph)),
+                    "orbit.no_circular")
+    alpha, varpi, omega = ring_frame(a, r)
+    return varpi * (circular_omega(a, r, prograde) - omega) / alpha
+
+
+def equatorial_rates(chi, E, L, r):
+    """(dt/dlambda, dphi/dlambda, dtau/dlambda) on the equator in Mino time (Fujita & Hikida 2009, Eqs. 1-2 at
+    cos theta = 0, simplified): dt/dlambda = (E A - 2 a r L)/Delta, dphi/dlambda = r [(r - 2) L + 2 a E]/Delta,
+    dtau/dlambda = Sigma = r^2 (arrays allowed)."""
+    a = float(chi)
+    r = np.asarray(r, float) if not np.isscalar(r) else float(r)
+    dl = delta(a, r)
+    return (E * _big_a(a, r) - 2.0 * a * r * L) / dl, r * ((r - 2.0) * L + 2.0 * a * E) / dl, r * r
+
+
+def equatorial_potential(chi, em1, L, W, r):
+    """R(r) = (dr/dlambda)^2 = (E^2 - 1) r^4 + 2 r^3 + (a^2 (E^2 - 1) - L^2) r^2 + 2 W^2 r, W = L - a E, and R'(r)
+    (the equatorial ``radial_potential`` with mu = 1, Q = 0, written with E^2 - 1)."""
+    a = float(chi)
+    c2 = a * a * em1 - L * L
+    R = ((em1 * r + 2.0) * r + c2) * r * r + 2.0 * W * W * r
+    dR = ((4.0 * em1 * r + 6.0) * r + 2.0 * c2) * r + 2.0 * W * W
+    return R, dR
+
+
+def _taylor(a, r0, em1, L, W, rdot0):
+    """The motion in y = r0/r: with s = lambda sqrt(r0), (dy/ds)^2 = G(y) = R(r)/(r0^3 rho^4) (rho = r/r0)
+    = c4 + c3 y + c2 y^2 + c1 y^3, c4 = (E^2 - 1) r0, c3 = 2, c2 = (a^2 (E^2 - 1) - L^2)/r0, c1 = 2 W^2/r0^2
+    (Binet's form of the Kerr equator in Mino time: every coefficient of order 1 for any r0). Returns the coefficients
+    h_k of G(1 + z) in the offset z = y - 1, except h0 = (dy/ds)_0^2 = (dr/dlambda)_0^2/r0^3, the launch's own
+    (exactly 0 at a turning point), and the size of the terms of h1 = G'(1)."""
+    c4, c3, c2, c1 = em1 * r0, 2.0, (a * a * em1 - L * L) / r0, 2.0 * W * W / (r0 * r0)
+    return [rdot0 * rdot0 / r0 ** 3, c3 + 2.0 * c2 + 3.0 * c1, c2 + 3.0 * c1, c1], c3 + 2.0 * abs(c2) + 3.0 * c1
+
+
+def _real_roots(g):
+    """The real roots z of sum g_k z^k (lowest first), found at 30 digits (mpmath) from the float coefficients, so
+    that their signs relative to the start (z = 0) are exact; exact zeros of g0 (and g1) give the root 0 exactly."""
+    g = list(g)
+    extra = []
+    while g and g[0] == 0.0:
+        g.pop(0)
+        extra.append(0.0)
+    while g and g[-1] == 0.0:
+        g.pop()
+    if len(g) <= 1:
+        return sorted(extra)
+    with mp.workdps(30):
+        zs = mp.polyroots([mp.mpf(c) for c in reversed(g)], maxsteps=200, extraprec=200)
+        real = [float(mp.re(z)) for z in zs if abs(mp.im(z)) <= mp.mpf(10) ** -20 * max(1, abs(mp.re(z)))]
+    return sorted(real + extra)
+
+
+def equatorial_launch(chi, r0, v_r, v_phi, r_stop=None) -> dict:
+    """What an equatorial launch at r0 with the ring-frame velocity (v_r, v_phi) does. Returns a dict: ``kind``
+    ("bound", "circular", "plunge", "escape"); E, L, em1 = E^2 - 1, gamma, rdot = dr/dlambda at the start; r_peri,
+    r_apo (the turning points around the start, from the real roots of R(r); a periapsis only above the stop r_stop,
+    by default r_+ (1 + HORIZON_GAP)); moving (+1 outward, -1 inward, 0 at a turning point), spread
+    (r_apo - r_peri)/r_peri, start_turning, double_root, nearest_root (|y - 1| of the nearest other root); prograde
+    (v_phi >= 0), isco (that direction's), photon (that direction's circular photon orbit); dphi_dt at the start; for
+    a bound orbit p, e and ``orbit`` (a ``KerrOrbit`` from the launch's constants), ``frequencies`` (closed form),
+    ``advance`` = 2 pi (|Upsilon_phi|/Upsilon_r - 1) (rad per radial period) and ``period_r`` = 2 pi Gamma/Upsilon_r
+    (GM/c^3); for a circular orbit p = r0, e = 0, Omega = +-1/(r0^{3/2} +- a), stable (r0 > ISCO) and, when stable,
+    the epicyclic limit of the same quantities (the circular ``KerrOrbit`` at r0). A plunge: no turning point between
+    r0 and r_stop inward; an escape: E >= 1 and nothing turns the body back outward."""
+    a = _spin(chi)
+    r0 = float(r0)
+    rp, _ = _horizons(a)
+    r_stop = rp * (1.0 + HORIZON_GAP) if r_stop is None else float(r_stop)
+    if not r0 > r_stop:
+        raise coded(ValueError(T("the start must be outside the horizon (r0 > r₊)")), "orbit.horizon")
+    v = math.hypot(v_r, v_phi)
+    if abs(v_r) <= SNAP * v:
+        v_r = 0.0
+    if abs(v_phi) <= SNAP * v:
+        v_phi = 0.0
+    d = _launch(a, r0, v_r, v_phi)
+    E, L, em1 = d["E"], d["L"], d["em1"]
+    W = L - a * E
+    g, s1 = _taylor(a, r0, em1, L, W, d["rdot"])
+    if g[0] == 0.0 and abs(g[1]) <= DOUBLE_ROOT * s1:
+        g[1] = 0.0
+    zs = [z for z in _real_roots(g) if z > -1.0]  # y = 1 + z > 0: a root at a finite radius
+    moving = 1 if v_r > 0 else (-1 if v_r < 0 else 0)
+    if g[0] > 0.0:  # the nearest roots inward (larger y) and outward (smaller y)
+        hi = min([z for z in zs if z > 0.0], default=None)
+        lo = max([z for z in zs if z < 0.0], default=None)
+    elif g[1] > 0.0:  # G grows with y: the motion goes inward, the start is the apoapsis
+        lo, hi = 0.0, min([z for z in zs if z > 0.0], default=None)
+    elif g[1] < 0.0:  # the start is the periapsis
+        lo, hi = max([z for z in zs if z < 0.0], default=None), 0.0
+    else:  # a double root at the start: a circular orbit
+        lo = hi = 0.0
+    r_peri = r0 / (1.0 + hi) if (hi is not None and 1.0 + hi < r0 / r_stop) else None
+    r_apo = r0 / (1.0 + lo) if lo is not None else None
+    spread = (r_apo - r_peri) / r_peri if (r_peri is not None and r_apo is not None) else None
+    if spread is not None:
+        kind = "circular" if spread <= CIRCULAR_SPREAD else "bound"
+    elif r_peri is not None:
+        kind = "escape"
+    elif r_apo is not None:
+        kind = "plunge"
+    else:
+        kind = "escape" if moving > 0 else "plunge"
+    others = [abs(z) for z in zs if z != 0.0] if g[0] == 0.0 else [abs(z) for z in zs]
+    prograde = v_phi >= 0.0
+    dtdl, dpdl, _ = equatorial_rates(a, E, L, r0)
+    out = {"kind": kind, "chi": a, "r0": r0, "v_r": float(v_r), "v_phi": float(v_phi), "E": E, "L": L, "em1": em1,
+           "gamma": d["gamma"], "rdot": d["rdot"], "r_stop": r_stop, "r_peri": r_peri, "r_apo": r_apo,
+           "moving": moving, "spread": spread, "start_turning": g[0] == 0.0,
+           "double_root": g[0] == 0.0 and g[1] == 0.0, "nearest_root": min(others) if others else None,
+           "prograde": prograde, "isco": kerr.isco(a, prograde), "photon": kerr.photon_orbit(a, prograde),
+           "dphi_dt": dpdl / dtdl, "p": None, "e": None, "orbit": None, "frequencies": None, "advance": None,
+           "period_r": None}
+    orb = None
+    if kind == "bound":
+        p = 2.0 * r_apo * r_peri / (r_apo + r_peri)
+        e = (r_apo - r_peri) / (r_apo + r_peri)
+        out.update(p=p, e=e)
+        try:
+            orb = KerrOrbit.from_constants(a, p, e, E, L, 0.0)
+        except ValueError:  # pragma: no cover - a bound launch has its third root below the periapsis
+            orb = None
+    elif kind == "circular":
+        out.update(p=r0, e=0.0, Omega=circular_omega(a, r0, prograde), stable=r0 > out["isco"])
+        if out["stable"]:
+            try:
+                orb = KerrOrbit(a, r0, 0.0, 1.0 if prograde else -1.0)
+            except ValueError:  # pragma: no cover - within a rounding of the ISCO
+                orb = None
+    if orb is not None:
+        f = orb.frequencies()
+        out.update(orbit=orb, frequencies=f, advance=2.0 * math.pi * (abs(f["Upsilon_phi"]) / f["Upsilon_r"] - 1.0),
+                   period_r=2.0 * math.pi * f["Gamma"] / f["Upsilon_r"])
+    return out

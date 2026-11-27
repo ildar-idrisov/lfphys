@@ -34,7 +34,7 @@ import { openAtlas } from "./atlas.js";
 import { ExprError, Undefined, evaluate as evalExpr, parse as parseExpr } from "./expr.js";
 import { MODELS as FIT_MODELS, fit, pValueText } from "./fit.js";
 import { t } from "./i18n.js";
-import { SLOW, controlLabel, controlRow, csvFormat, ended, expandValues, localT, measText, pmText, secs, speedOf, timeLabel, valueText, valuesText, when } from "./explore.js";
+import { SLOW, controlLabel, controlRow, csvFormat, ended, expandValues, expText, localT, log10Head, measText, pmText, secs, speedOf, timeLabel, valueText, valuesText, when } from "./explore.js";
 import { frameAt, frameIndexAt, showAt } from "./record_core.js";
 import { css, el, fill, fmt } from "./ui.js";
 
@@ -44,7 +44,13 @@ export const decimals = (d) => { const s = String(d); if (s.includes("e-")) retu
 // A counter (EX2 §5 F4) reads a whole count N: its error √N with error "poisson" (one count for N = 0: a finite sample
 // cannot exclude a rare event), or its declared number (0: an exact count). A readout with `sigma` takes the run's own
 // standard error at the cursor (`sigmaValue`, the measurable it names): its division is then only the display precision.
+// An instrument reading a log10 measurable (withLog10; EX2b §7 F3-2) reads the logarithm, to its division with its
+// error, and marks the reading `log10: true` (kept with the row, so that a restored table writes it as a power of ten).
 export function reading(instr, value, sigmaValue) {
+  const r = reading1(instr, value, sigmaValue);
+  return r && instr && instr.log10 ? { ...r, log10: true } : r;
+}
+function reading1(instr, value, sigmaValue) {
   if (value === null || value === undefined || !Number.isFinite(Number(value))) return null;
   if (instr.kind === "counter") {
     const n = Math.round(Number(value));
@@ -58,6 +64,16 @@ export function reading(instr, value, sigmaValue) {
     return { v: Object.is(v, -0) ? 0 : v, e: Number(sigmaValue) };
   }
   return { v: Object.is(v, -0) ? 0 : v, e: instr.error ?? d / 2 };
+}
+// An instrument of the step as it reads now (EX2b F3-2): marked `log10: true` when it reads a measurable the world's
+// header declares with "log10": true (the flag is the measurable's: an instrument does not declare it); otherwise itself.
+// measurables: the shown point's header's list
+export function withLog10(instr, measurables) {
+  if (!instr || instr.manual || !Array.isArray(measurables)) return instr;
+  const src = String(instr.reads || "");
+  if (!src || src.startsWith("control:")) return instr;
+  const m = measurables.find((x) => x && x.id === src);
+  return m && m.log10 ? { ...instr, log10: true } : instr;
 }
 // a derived column: its value and its error σ_f² = f′(x)²·σ² + ½·f″(x)²·σ⁴ (the second-order term keeps an error at a
 // stationary point: sin 2θ at 45° is 1.0000 ± 0.0002, not ± 0; review EX1-screens F14). sin2: sin 2θ with θ in degrees
@@ -128,7 +144,9 @@ export const csvHref = (text) => "data:text/csv;charset=utf-8," + encodeURICompo
 export function csv(columns, rows, label = (c) => c.id, { sep = ",", dec = ".", setup = [] } = {}) {
   const q = (s) => (s.includes('"') || s.includes("\n") || s.includes(sep) ? `"${s.replace(/"/g, '""')}"` : s);
   const n = (x) => (dec === "." ? String(x) : String(x).replace(".", dec));
-  const head = [...setup.map((u) => q(u.label)), ...columns.flatMap((c) => [q(label(c)), q("σ " + label(c))])];
+  // a column of logarithms (a log10 reading, EX2b F3-2): «log₁₀ p» and «σ log₁₀ p», the logarithm and its error
+  const name = (c) => (rows.some((r) => r.cols && r.cols[c.id] && r.cols[c.id].log10) ? log10Head(label(c)) : label(c));
+  const head = [...setup.map((u) => q(u.label)), ...columns.flatMap((c) => [q(name(c)), q("σ " + name(c))])];
   const lines = rows.map((r) => [...setup.map((u) => { const v = (r.values || {})[u.param]; if (v === undefined) return ""; const x = u.text(v); return typeof x === "number" ? n(x) : q(String(x)); }),
     ...columns.flatMap((c) => { const x = r.cols[c.id]; return x && x.v !== null && x.v !== undefined ? [n(x.v), n(x.e)] : ["", ""]; })].join(sep));
   return [head.join(sep), ...lines].join("\n") + "\n";
@@ -154,7 +172,13 @@ export function pm(v, e) {
 // own σ (a readout with `sigma`, whose division is only the display precision) to its two significant digits
 // («−0.035 ± 0.030», «1.000 ± 0.015»); an exact reading (error 0: the stand's heights) to its division's decimals,
 // without «± 0» («0.20»; V52 (y))
+// A log10 reading (EX2b F3-2) is a power of ten written the same way: «10^−149.9», «10^(−1523.40 ± 0.05)» (no thousands
+// separator in an exponent)
 export function readingText(instr, x) {
+  if (x.log10 || instr.log10) {
+    const n = Math.min(12, Math.max(decimals(instr.division), x.e > 0 ? decimals(x.e) : 0));
+    return x.e > 0 ? `10^(${expText(x.v, n)} ± ${expText(x.e, n)})` : `10^${expText(x.v, n)}`;
+  }
   if (instr.kind === "counter") return x.e > 0 ? `${fmt(x.v, "d")} ± ${fmt(x.e, ".2g")}` : fmt(x.v, "d");  // a count
   if (!(x.e > 0)) return fmt(x.v, `.${Math.min(12, decimals(instr.division))}f`);
   if (instr.sigma) { const [a, b] = pmText(x.v, x.e); return `${a} ± ${b}`; }
@@ -162,8 +186,12 @@ export function readingText(instr, x) {
   return `${fmt(x.v, `.${n}f`)} ± ${fmt(x.e, `.${n}f`)}`;
 }
 // an instrument in the step's list: its division and its error, or, for an exact one (error 0), its own reason
-// («exact: the stand sets the chute's height at its marks»), never «error ±0» (V52 (y))
+// («exact: the stand sets the chute's height at its marks»), never «error ±0» (V52 (y)). One reading a log10 measurable
+// (EX2b F3-2) says «on the log₁₀ scale» unless its own label already names the logarithm (u37's «log₁₀ p, …»: said once,
+// on the step card and the printed sheet alike; step I-F)
 export function instrumentText(i) {
+  if (i.log10 && !t(i.label || "").includes("log₁₀")) return t("on the log₁₀ scale: {text}", { text: instrumentText({ ...i, log10: false }) });
+  if (i.log10) return instrumentText({ ...i, log10: false });
   if (i.kind === "counter") {  // EX2 §5 F4: a count and its error
     if (i.error === "poisson") return t("counts; error √N (a count of 0 has the error of one count)");
     return Number(i.error) > 0 ? t("counts; error ±{e}", { e: fmt(Number(i.error), ".6g") }) : t("counts; an exact count");
@@ -340,6 +368,8 @@ export async function create(host, kit, spec) {
     return S;
   }
   const S = () => L.st[L.k];
+  // the measurables the shown point's header declares (a log10 flag is theirs: withLog10)
+  const headMeas = (s) => (s && s.cur && s.cur.pt.W && s.cur.pt.W.header.measurables) || null;
 
   async function openStep(k) {
     L.k = k; L.playing = false;
@@ -364,7 +394,7 @@ export async function create(host, kit, spec) {
       return r;
     }) : [];
     const instrList = el("ul", { class: "dm-instr-list" }, step.instruments.map((id) => {
-      const i = instruments[id];
+      const i = withLog10(instruments[id], headMeas(s));  // a log10 measurable's instrument: «on the log₁₀ scale» (F3-2)
       if (!i) return null;
       // an exact instrument's reason is its error's place (instrumentText); another's note goes under it
       return el("li", {}, el("b", {}, t(i.label)), " — ", instrumentText(i),
@@ -488,7 +518,8 @@ export async function create(host, kit, spec) {
       else {
         const v = meas[src];
         const sv = i.sigma ? meas[i.sigma] : undefined;  // the run's own error at the cursor (EX2 §5 F4)
-        const r = v === null || v === undefined || !eventReached(s, i, f) ? null : reading(i, v, sv);
+        // a log10 measurable is read as its logarithm, the reading marked so (EX2b F3-2)
+        const r = v === null || v === undefined || !eventReached(s, i, f) ? null : reading(withLog10(i, headMeas(s)), v, sv);
         if (!r) {
           const m = ((c && c.pt.W && c.pt.W.header.measurables) || []).find((x) => x.id === src);
           return { refused: t("Nothing to measure yet: “{what}” has not been reached at this moment", { what: m ? t(m.label) : src }) };
@@ -521,6 +552,9 @@ export async function create(host, kit, spec) {
   // --- the table, the plot, the fit, the law --------------------------------------------------------------------------------
   const colLabel = (c) => t(c.label);
   const colOf = (s, id) => s.step.columns.find((c) => c.id === id) || null;
+  // a column's name on the plot's axes: a column of logarithms (an instrument reading a log10 measurable: its cells are
+  // «10^−149.9», its values the logarithms; EX2b F3-2) is «log₁₀ p» there
+  const axisLabel = (s, c) => (!c ? "" : c.from && (withLog10(instruments[c.from], headMeas(s)) || {}).log10 ? log10Head(colLabel(c)) : colLabel(c));
   // a count: a counter's column, or a formula over counts only (u34's N = n − 1 of the turns counter); its whole value is
   // written as a count («10», «12 595 ± 110»), not «10.00» (review R2-P nits)
   const isCount = (c, seen = new Set()) => {
@@ -569,8 +603,8 @@ export async function create(host, kit, spec) {
     csvA.href = csvHref(csvText);
     const clear = el("button", { onclick: () => { if (!s.rows.length) return; s.rows = []; save(); renderWork(); } }, t("Clear the table"));
     const opt = (sel, v) => { sel.value = v; return sel; };
-    const xs = opt(el("select", { "aria-label": t("x axis"), onchange: (e) => { s.x = e.target.value; renderWork(); } }, cols.map((c) => el("option", { value: c.id }, colLabel(c)))), s.x);
-    const ys = opt(el("select", { "aria-label": t("y axis"), onchange: (e) => { s.y = e.target.value; renderWork(); } }, cols.map((c) => el("option", { value: c.id }, colLabel(c)))), s.y);
+    const xs = opt(el("select", { "aria-label": t("x axis"), onchange: (e) => { s.x = e.target.value; renderWork(); } }, cols.map((c) => el("option", { value: c.id }, axisLabel(s, c)))), s.x);
+    const ys = opt(el("select", { "aria-label": t("y axis"), onchange: (e) => { s.y = e.target.value; renderWork(); } }, cols.map((c) => el("option", { value: c.id }, axisLabel(s, c)))), s.y);
     const fits = (step.plot.fits || [step.plot.fit]).filter((m) => m && (m !== "power" || !kit.school));
     const fs = opt(el("select", { "aria-label": t("fit"), onchange: (e) => { s.model = e.target.value; renderWork(); } }, fits.map((m) => el("option", { value: m }, FIT_LABEL()[m] || m))), s.model);
     // a filter per set-up control whose rows differ: which set-ups the plot and the fit use
@@ -584,7 +618,7 @@ export async function create(host, kit, spec) {
       sel.value = s.filter[c.param] ?? "";
       return el("label", {}, `${controlLabel(c)} `, sel);
     }).filter(Boolean);
-    const cv = el("canvas", { class: "dm-plot", role: "img", "aria-label": t("{y} against {x}", { y: colLabel(colOf(s, s.y) || { label: s.y }), x: colLabel(colOf(s, s.x) || { label: s.x }) }) });
+    const cv = el("canvas", { class: "dm-plot", role: "img", "aria-label": t("{y} against {x}", { y: axisLabel(s, colOf(s, s.y) || { label: s.y }), x: axisLabel(s, colOf(s, s.x) || { label: s.x }) }) });
     // the points of the rows in the plot (those filtered out are not drawn; an unticked one is drawn hollow, not fitted)
     const pts = s.rows.filter((r) => inFilter(s, r)).map((r) => [r.cols[s.x], r.cols[s.y], !r.off]).filter(([a, b]) => a && b);
     const used = pts.filter((p) => p[2]);
@@ -640,8 +674,8 @@ export async function create(host, kit, spec) {
     for (const v of xt) { g.fillText(fmt(v, ".3g"), px(v), H - B + 14); g.beginPath(); g.moveTo(px(v), H - B); g.lineTo(px(v), H - B + 3); g.stroke(); }
     g.textAlign = "right";
     for (const v of yt) { g.fillText(fmt(v, ".3g"), L0 - 4, py(v) + 4); g.beginPath(); g.moveTo(L0 - 3, py(v)); g.lineTo(L0, py(v)); g.stroke(); }
-    g.fillStyle = ink; g.textAlign = "right"; g.fillText(cx ? colLabel(cx) : "", W - R, H - 4);
-    g.textAlign = "left"; g.fillText(cy ? colLabel(cy) : "", L0 + 4, T0 + 10);
+    g.fillStyle = ink; g.textAlign = "right"; g.fillText(axisLabel(s, cx), W - R, H - 4);
+    g.textAlign = "left"; g.fillText(axisLabel(s, cy), L0 + 4, T0 + 10);
     const used = pts.filter((p) => p[2] !== false);
     if (s.res && used.length) {  // the fitted curve over the measured range of the rows it used (a line through the origin from 0)
       const xa = Math.min(...used.map((p) => p[0].v)), xb = Math.max(...used.map((p) => p[0].v));

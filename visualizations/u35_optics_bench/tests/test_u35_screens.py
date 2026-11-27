@@ -63,7 +63,7 @@ def _stop_time(spec, oc):
     return t
 
 
-@pytest.mark.parametrize("aid", sorted(SPECS))
+@pytest.mark.parametrize("aid", sorted(a for a in SPECS if a != "beams"))  # «Beam shifts»: test_u35_beams.py
 def test_every_grid_point_builds_with_its_checks_and_stops_by_its_rule(aid):
     spec = SPECS[aid]
     for values in _grid(spec):
@@ -81,10 +81,10 @@ def test_every_grid_point_builds_with_its_checks_and_stops_by_its_rule(aid):
 
 
 def test_the_atlases_grids_are_the_designs():
-    """Design §3.2–§3.5, §6: the grids and their sizes."""
+    """Design §3.2–§3.5, §6 (and EX2b §6.5, «Beam shifts»): the grids and their sizes."""
     n = {aid: math.prod(len(c["values"]) for c in s["controls"]) for aid, s in SPECS.items()}
-    assert n == {"explore": 456, "coatings": 91, "polarisation": 144, "lab.dark": 3, "lab.malus": 114,
-                 "lab.reflection": 294}
+    assert n == {"explore": 456, "coatings": 91, "polarisation": 144, "beams": 80, "lab.dark": 3, "lab.malus": 114,
+                 "lab.reflection": 294}  # «Beam shifts»: EX2b design §6.5
     assert 40.0 in SPECS["polarisation"]["controls"][0]["values"]  # E35: a grid point below θ_c (linear light)
     assert len(TH) == 38 and {56.0, 57.0, 41.0, 42.0, 58.0, 60.0, 61.0, 38.0, 34.0, 35.0} <= set(TH)
 
@@ -104,7 +104,7 @@ def test_every_select_control_names_its_values_in_every_language():
             assert labels and len(labels) == len(c["values"]), c.get("param") or c.get("id")
             assert all(lb["$t"] in ru for lb in labels), [lb["$t"] for lb in labels]
             seen += 1
-    assert seen >= 4  # the glass and side, the polarisation, the analyser, the glass of part 4
+    assert seen >= 5  # the glass and side, the polarisation, the analyser, the glass of part 4, the beam's polarisation
 
 
 # --- the bench's computed values against independent computations -----------------------------------------------------

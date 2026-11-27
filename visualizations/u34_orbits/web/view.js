@@ -18,6 +18,14 @@
 // «⌖ orbit» is in the plane's note: no wheel to zoom on a touch screen); in Watch, which has no controls,
 // they stay open. Each canvas exposes what it drew where (canvas.__layout: its labels' boxes, the body, the fitted
 // extent) for the browser checks (tests/u34_screens.mjs). The live player (no ctx.screen) keeps its bars and notes.
+//
+// EX2b (design lfphys/sources/explore_EX2b_2026-11-27_design.md §4.5, §5.5): around a spinning hole (header
+// special.spin) the plane shows the outer horizon r₊, the equatorial ergosphere (shaded from r₊ to 2M), both ISCOs and
+// both circular photon orbits (solid this direction's, dashed the other's); the ghost may be the twin (the same launch
+// the other way round: teal). A radiating body's segment (kind "inspiral") is drawn windowed: the world sends the newest
+// two turns with each frame (meta.win: their time span), and the view draws the trail of [t − win, t]; its plots are
+// the osculating p(t), e(t) of the whole inspiral (the trail messages' meta p, e) and the orbit's (e, p) beside the
+// separatrix p = 6 + 2e. Below 1000 px Explore's readouts are set under the orbit plane, not over it (STATUS V53 (p)).
 import { Plane } from "/static/js/canvas.js";
 import { t } from "/static/js/i18n.js";
 import { css, el, fresh2d, length, num, panel, time } from "/static/js/ui.js";
@@ -31,22 +39,25 @@ export const QUANT_SAFE = { "trail.t": "u16", "trail.x": "u16", "trail.y": "u16"
 // the overlays it can toggle on the screens (registry.view_declarations reads the ids)
 export const OVERLAYS = [
   { id: "newton", label: "Newton's orbit", default: true },
+  { id: "twin", label: "the twin, launched the other way round", default: true },
   { id: "radii", label: "GR radii", default: true },
   { id: "apsides", label: "periapses and their rays", default: true },
   { id: "plots", label: "plots r(t) and 1 − dτ/dt", default: true },
+  { id: "iplots", label: "plots p(t), e(t) and the separatrix", default: true },
   { id: "follow", label: "follow the body", default: false },
 ];
 // i18n-msgids: "Newton's orbit" "GR radii" "periapses and their rays" "plots r(t) and 1 − dτ/dt" "follow the body"
+// i18n-msgids: "the twin, launched the other way round" "plots p(t), e(t) and the separatrix"
+const TWIN = "#0c8599", GHOST = "#f08c00";
 
 const SCREENS = new Set(["watch", "explore", "lab"]);
 // the phone's heights (below 1000 px): the orbit plane, sticky in Explore and Lab work, short enough that a control and
 // «Measure» fit between it and the time bar on a 390 × 844 screen (integrator D12); the plots under it
-// (Explore's plane is taller: its readouts lie over the plane's top right corner on a phone, and the orbit is fitted
-// under them; Lab work's readouts are in its card)
-const ORB_PX = 300, ORB_PX_EXPLORE = 340, PLOT_PX = 220;
+// (Explore's readouts are set under the plane on a phone: STATUS V53 (p), EX2b; Lab work's readouts are in its card)
+const ORB_PX = 300, PLOT_PX = 220;
 // Watch on a phone: the orbit plane and the plots one under the other, both above the sticky time bar of a 390 × 844
 // screen, the caption under them (review R2-P F17: two captions talk about the plot 1 − dτ/dt, which lay under the bar)
-const ORB_PX_WATCH = 250, PLOT_PX_WATCH = 170;
+const ORB_PX_WATCH = 240, PLOT_PX_WATCH = 170;  // (240: the folded tabs' select of EX2b's F3 is taller than the tabs were)
 let STYLE = false;  // the screens' layout, added once per page
 function addStyle() {
   if (STYLE) return;
@@ -77,7 +88,23 @@ function addStyle() {
     grid-template-rows: ${ORB_PX}px auto auto auto auto; grid-template-areas: "co" "fb" "no" "np" "cp"; }
   .u34-c.u34-on .u34-plot { height: ${PLOT_PX}px; }
   .u34-c.u34-on.u34-noplots .u34-panes { grid-template-rows: ${ORB_PX}px auto auto; grid-template-areas: "co" "fb" "no"; }
-  .u34-c.u34-explore .u34-panes, .u34-c.u34-explore.u34-noplots .u34-panes { grid-template-rows: ${ORB_PX_EXPLORE}px auto auto auto auto; }
+  /* Explore on a phone (STATUS V53 (p)): the readouts are set under the orbit plane, two to a row, instead of over its
+     corner; the plane, the readouts, the fold and the notes become the stage's own rows (display: contents) */
+  .u34-c.u34-explore, .u34-c.u34-explore .u34-panes { display: contents; }
+  .u34-c.u34-explore .u34-orb { order: 1; height: ${ORB_PX}px; flex: none; }
+  .dm-stage:has(> .u34-c.u34-explore) > .dm-readouts { order: 2; position: static; margin: 0; padding: 4px 8px;
+    border: 0; border-top: 1px solid var(--line); border-radius: 0; opacity: 1; font-size: 12.5px; line-height: 1.25;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
+  .dm-stage:has(> .u34-c.u34-explore) > .dm-readouts > .dm-readout { display: flex; flex-direction: column; min-width: 0; }
+  .dm-stage:has(> .u34-c.u34-explore) > .dm-readouts > .dm-readout > span { overflow-wrap: anywhere; }
+  .u34-c.u34-explore .u34-foldbtn { order: 3; }
+  .u34-c.u34-explore .u34-note-orb { order: 4; }
+  .u34-c.u34-explore .u34-note-plot { order: 5; }
+  .u34-c.u34-explore .u34-plot { order: 6; }
+  /* an inspiral's three plots need more height; while they are open the stage scrolls with the page (taller than a
+     phone's screen, a sticky stage would hide its own bottom) */
+  .u34-c.u34-on.u34-ins .u34-plot { height: 330px; }
+  .dm-stage:has(> .u34-c.u34-ins.u34-open) { position: static; }
   .u34-c.u34-on .u34-orb { border-right: 0; }
   .u34-c.u34-on .u34-note-orb { border-right: 0; border-top: 1px solid var(--line); }
   .u34-c.u34-fold .u34-foldbtn { display: flex; }
@@ -102,6 +129,7 @@ export function createView(ctx) {
   let apsides = new Map();       // seg -> [apsis]
   let gapsides = new Map();      // seg -> [ghost periapsis]
   let ghostInfo = new Map();     // seg -> ghost info (or null)
+  let wins = new Map();          // seg -> [{t, win, p, e}]: a windowed (inspiral) segment's flushes, in time order
   // the plane is fitted to a new launch once, when it first appears; scrubbing back and forth, a rebuild or a key frame
   // keep the owner's pan and zoom (review UX-ui U1: a step back refitted the plane); a new world fits again
   let lastT = 0, fittedSeg = -1, fittedWorld = null;
@@ -124,6 +152,7 @@ export function createView(ctx) {
   const ovPlot = el("div", { class: SCR ? "u34-note u34-note-plot" : "overlay" });
   const btnFit = el("button", { class: SCR ? "u34-fit" : "", title: t("Fit the orbit of the current segment") }, t("⌖ orbit"));
   let center, quick = null, toolbar = null, btnPlus = null, btnMinus = null, btnRelaunch = null, foldBtn = null;
+  let foldIns = false;  // the fold's text names the inspiral's plots while an inspiral is shown
   const cbs = {};
   if (!SCR) {
     btnPlus = el("button", { title: t("Push: +{p} % of the speed along the motion (at the current moment)", { p: 5 }) }, t("push +{p} %", { p: 5 }));
@@ -147,7 +176,8 @@ export function createView(ctx) {
         el("div", {}, el("div", { class: "canvas-wrap" }, cvOrb, ovOrb)),
         el("div", {}, el("div", { class: "canvas-wrap" }, cvPlot, ovPlot))));
   } else {
-    const foldText = () => `${center && center.classList.contains("u34-open") ? "▾" : "▸"} ${t("Plots r(t) and 1 − dτ/dt, and what the lines are")}`;
+    const foldText = () => `${center && center.classList.contains("u34-open") ? "▾" : "▸"} ${foldIns
+      ? t("Plots p(t), e(t) and (e, p), and what the lines are") : t("Plots r(t) and 1 − dτ/dt, and what the lines are")}`;
     foldBtn = FOLD ? el("button", { class: "u34-foldbtn", "aria-expanded": "false", onclick: () => {
       const open = !center.classList.contains("u34-open");
       center.classList.toggle("u34-open", open); foldBtn.setAttribute("aria-expanded", String(open)); foldBtn.textContent = foldText();
@@ -203,7 +233,8 @@ export function createView(ctx) {
       if (withLag) c.lag = grow(c.lag, Float64Array);
       c.cap = cap;
     }
-    c.t.set(b.t, c.n); c.x.set(b.x, c.n); c.y.set(b.y, c.n); c.r.set(b.r, c.n);
+    c.t.set(b.t, c.n); c.x.set(b.x, c.n); c.y.set(b.y, c.n);
+    if (b.r) c.r.set(b.r, c.n); else c.r.fill(NaN, c.n, c.n + m);  // (an inspiral's windowed trail carries no r: not drawn)
     if (withLag) c.lag.set(b.lag, c.n);
     c.n += m;
   }
@@ -214,6 +245,23 @@ export function createView(ctx) {
     return lo;
   }
   function segAt(tw) { let s = null; for (const g of segs) if (g.t <= tw) s = g; return s || segs[0] || null; }
+  const windowed = (s) => !!s && s.kind === "inspiral";
+  // the newest flush of a windowed segment at the time tw (its span and the osculating p, e then)
+  function winAt(seg, tw) {
+    const w = wins.get(seg);
+    if (!w || !w.length) return null;
+    let lo = 0, hi = w.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (w[m].t <= tw) lo = m + 1; else hi = m; }
+    return lo ? w[lo - 1] : null;
+  }
+  // the first sample of a segment's trail to draw at tw: all of it, or a windowed segment's last two turns
+  function fromIdx(s, c, tw) {
+    if (!windowed(s) || !c) return 0;
+    const w = winAt(s.seg, tw);
+    return w ? Math.max(0, upTo(c, tw - w.win) - 1) : 0;
+  }
+  const isTwin = (gi) => !!(gi && gi.twin);
+  const ghostCol = (gi) => (isTwin(gi) ? TWIN : GHOST);
   const M = () => (units ? units.M_m : 1);
   function lenM(rM) { return `${num(rM, 7)} M (${length(rM * M(), { au: AU_M }, 6)})`; }
   function tfmt(s, d = 7) {
@@ -232,7 +280,7 @@ export function createView(ctx) {
     const i = s.init || {}, r0 = i.r0 || 10;
     let R = r0;
     if (s.kind === "bound" && s.r_apo) R = s.r_apo;
-    else if (s.kind === "escape" || s.kind === "radial_escape") R = 4 * r0;
+    else if (s.kind === "escape" || s.kind === "radial_escape") R = 10.5 * r0;  // (the screens stop an escape at 10 r₀: "far")
     else if (s.r_apo && Number.isFinite(s.r_apo)) R = Math.max(r0, s.r_apo);
     if (opt.ghost && gi && gi.r_apo && Number.isFinite(gi.r_apo)) R = Math.max(R, Math.min(gi.r_apo, 20 * r0));
     return R;
@@ -284,6 +332,12 @@ export function createView(ctx) {
   function label(g, text, x, y, { color = null, align = "left", font = "11px system-ui", kind = "", bg = false, dir = -1 } = {}) {
     const W = g.canvas.clientWidth || plane.w, Hh = g.canvas.clientHeight || plane.h;
     g.save(); g.font = font;
+    // a label wider than the canvas is cut with an ellipsis (a long trace's label in Russian on a phone)
+    if (g.measureText(text).width > W - 6) {
+      let k = text.length;
+      while (k > 1 && g.measureText(`${text.slice(0, k)}…`).width > W - 6) k--;
+      text = `${text.slice(0, k).trimEnd()}…`;
+    }
     const w = g.measureText(text).width, hgt = parseFloat(font) || 11;
     let x0 = align === "right" ? x - w : align === "center" ? x - w / 2 : x;
     x0 = Math.max(3, Math.min(x0, W - 3 - w));
@@ -320,13 +374,13 @@ export function createView(ctx) {
   }
   // Newton's dashed orbit, one piece per orbit from each of its periapses: the dash pattern starts again at each, so a
   // closed ellipse traced three times keeps its dashes (one continuous pattern would fill the gaps on the second turn)
-  function ghostLine(g, c, n, gper) {
-    const cuts = [0];
+  function ghostLine(g, c, n, gper, col = GHOST, i0 = 0) {
+    const cuts = [i0];
     for (const a of gper) { const k = upTo(c, a.t); if (k > cuts[cuts.length - 1] + 1 && k < n) cuts.push(k); }
     cuts.push(n);
     for (let j = 0; j + 1 < cuts.length; j++) {
       const a = Math.max(0, cuts[j] - (j ? 1 : 0)), b = cuts[j + 1];
-      polyline(g, { x: c.x.subarray(a, b), y: c.y.subarray(a, b) }, b - a, "#f08c00", 1.3, [6, 5], 0.95);
+      polyline(g, { x: c.x.subarray(a, b), y: c.y.subarray(a, b) }, b - a, col, 1.3, [6, 5], 0.95);
     }
   }
   function circle(g, r, stroke, dash, text, fill, angDeg = -45) {
@@ -387,8 +441,19 @@ export function createView(ctx) {
       g.beginPath(); g.arc(plane.X(0), plane.Y(0), 3, 0, 2 * Math.PI); g.fill(); g.stroke(); g.restore();
     }
     // special radii (from the engine: lfphys.core.gravity.kerr at zero spin)
-    if (opt.radii && gr) {  // only outside the body: inside it the exterior (Schwarzschild) metric does not apply
-      const sp = H.special, out = (r) => !(body.R > 0) || r > body.R;
+    const sp = H.special;
+    if (opt.radii && gr && sp.spin) {  // a spinning hole (EX2b §4.5): the radii of this direction solid, the other's dashed
+      const pro = !(s && s.init && s.init.prograde === false);
+      const [isco, iscoO] = pro ? [sp.isco, sp.isco_retro] : [sp.isco_retro, sp.isco];
+      const [ph, phO] = pro ? [sp.photon, sp.photon_retro] : [sp.photon_retro, sp.photon];
+      circle(g, sp.ergo, "#ae3ec9", [2, 3], t("{r:.3g}M ergosphere", { r: sp.ergo }), "rgba(174,62,201,0.13)", -125);
+      circle(g, sp.horizon, "#000", null, null, "#000");
+      circle(g, ph, "#ae3ec9", null, t("{r:.3g}M photon orbit", { r: ph }), null, -75);
+      circle(g, phO, "#ae3ec9", [4, 3], null, null);
+      circle(g, isco, "#e8590c", null, `${num(isco, 3)}M ISCO`, null, -20);
+      circle(g, iscoO, "#e8590c", [6, 4], t("{r:.3g}M ISCO, the other direction", { r: iscoO }), null, 25);
+    } else if (opt.radii && gr) {  // only outside the body: inside it the exterior (Schwarzschild) metric does not apply
+      const out = (r) => !(body.R > 0) || r > body.R;
       if (out(sp.horizon)) circle(g, sp.horizon, "#868e96", null, t("{r:.3g}M horizon", { r: sp.horizon }), null, -100);
       if (out(sp.photon)) circle(g, sp.photon, "#ae3ec9", [4, 3], t("{r:.3g}M photon sphere", { r: sp.photon }), null, -75);
       if (out(sp.mb)) circle(g, sp.mb, "#1c7ed6", [1, 3], `${num(sp.mb, 3)}M`, null, -45);
@@ -397,14 +462,19 @@ export function createView(ctx) {
     if (SCR && !WATCH) drawTraces(g);
     // trails: earlier segments faded
     const accent = css("--accent");
-    if (opt.allSegs) for (const [sg, c] of trails) if (!s || sg !== s.seg) polyline(g, c, upTo(c, tw), css("--muted"), 1, null, 0.45);
+    if (opt.allSegs) for (const [sg, c] of trails) if (!s || sg !== s.seg) {
+      const so = segs.find((x) => x.seg === sg);
+      if (!windowed(so)) polyline(g, c, upTo(c, tw), css("--muted"), 1, null, 0.45);
+    }
     let bodyAt = null;
     if (s) {
-      const gc = gtrails.get(s.seg);
-      if (gc && opt.ghost) ghostLine(g, gc, upTo(gc, tw), (gapsides.get(s.seg) || []).filter((a) => a.t <= tw));
+      const gc = gtrails.get(s.seg), gi1 = ghostInfo.get(s.seg);
+      if (gc && opt.ghost) ghostLine(g, gc, upTo(gc, tw), windowed(s) ? [] : (gapsides.get(s.seg) || []).filter((a) => a.t <= tw),
+        ghostCol(gi1), fromIdx(s, gc, tw));
       const c = trails.get(s.seg);
-      const n = upTo(c, tw);
-      polyline(g, c, n, accent, 1.6, null, 1);
+      const n = upTo(c, tw), i0 = fromIdx(s, c, tw);
+      if (c && i0) polyline(g, { x: c.x.subarray(i0), y: c.y.subarray(i0) }, n - i0, accent, 1.6, null, 1);
+      else polyline(g, c, n, accent, 1.6, null, 1);
       // from the last revealed sample to the body's current position
       if (c && n && frame && frame.seg === s.seg) {
         g.save(); g.strokeStyle = accent; g.lineWidth = 1.6; g.beginPath();
@@ -432,7 +502,7 @@ export function createView(ctx) {
     // the body and the ghost
     if (frame && s && frame.seg === s.seg) {
       if (frame.ghost && opt.ghost) {
-        g.save(); g.strokeStyle = "#f08c00"; g.lineWidth = 2; g.beginPath();
+        g.save(); g.strokeStyle = ghostCol(ghostInfo.get(s.seg)); g.lineWidth = 2; g.beginPath();
         g.arc(plane.X(frame.ghost.x), plane.Y(frame.ghost.y), 6, 0, 2 * Math.PI); g.stroke(); g.restore();
       }
       g.save();
@@ -446,7 +516,8 @@ export function createView(ctx) {
         g.strokeStyle = css("--bad"); g.lineWidth = 2;
         g.beginPath(); g.moveTo(X - 6, Y - 6); g.lineTo(X + 6, Y + 6); g.moveTo(X - 6, Y + 6); g.lineTo(X + 6, Y - 6); g.stroke();
         g.restore();
-        const b1 = label(g, END_TEXT[frame.status] || frame.status, X + 9, Y - 8, { color: css("--bad"), font: "12px system-ui", kind: "end", bg: SCR });
+        const endText = frame.status === "horizon" && sp.spin ? t("at the outer horizon r₊ (beyond it t → ∞)") : (END_TEXT[frame.status] || frame.status);
+        const b1 = label(g, endText, X + 9, Y - 8, { color: css("--bad"), font: "12px system-ui", kind: "end", bg: SCR });
         // past the stop at the horizon the body's own clock goes on to r = 0 (EX2 §11 item 34): said where it stopped
         const ms = frame.meas || {};
         if (frame.status === "horizon" && ms.tau_centre !== null && ms.tau_centre !== undefined)
@@ -461,18 +532,25 @@ export function createView(ctx) {
     g.beginPath(); g.moveTo(xr - bw, yb); g.lineTo(xr, yb); g.stroke(); g.restore();
     label(g, `${num(wM, 3)} M = ${length(wM * M(), { au: AU_M }, 3)}`, xr, yb - 5, { color: css("--ink"), align: "right", kind: "scale" });
     const gi = s ? ghostInfo.get(s.seg) : null;
-    const note = gi && opt.ghost
-      ? t("The orbit plane from above. Solid: the orbit of this world ({law}), dashed: the ghost ({ghost}) from the same initial data. The green arrow is the initial velocity. Wheel: zoom, drag: pan.",
-        { law: lawShort(H.law), ghost: lawShort(gi.law) })
-      : t("The orbit plane from above. Solid: the orbit of this world ({law}). The green arrow is the initial velocity. Wheel: zoom, drag: pan.",
-        { law: lawShort(H.law) });
+    let note = gi && opt.ghost && isTwin(gi)
+      ? t("The orbit plane from above. Solid: the orbit of this world ({law}), dashed teal: its twin, launched the other way round from the same r₀ at the same fraction of its own circular speed. The green arrow is the initial velocity. Wheel: zoom, drag: pan.",
+        { law: lawShort(H.law) })
+      : gi && opt.ghost
+        ? t("The orbit plane from above. Solid: the orbit of this world ({law}), dashed: the ghost ({ghost}) from the same initial data. The green arrow is the initial velocity. Wheel: zoom, drag: pan.",
+          { law: lawShort(H.law), ghost: lawShort(gi.law) })
+        : t("The orbit plane from above. Solid: the orbit of this world ({law}). The green arrow is the initial velocity. Wheel: zoom, drag: pan.",
+          { law: lawShort(H.law) });
+    if (sp.spin) note = `${note} ${t("A hole of spin a = {a}: shaded, the ergosphere (r₊ to 2M); solid circles, this direction's photon orbit and ISCO, dashed, the other direction's.", { a: num(sp.spin, 4) })}`;
+    if (s && windowed(s)) note = `${note} ${t("The body radiates and spirals in: its last two turns are drawn.")}`;
     const note2 = SCR && traces.length ? `${note} ${t("Faded: earlier points, labelled with what differs.")}` : note;
     if (ovOrb.textContent !== note2) ovOrb.textContent = note2;
     cvOrb.__layout = { w: plane.w, h: plane.h, labels: layOf(cvOrb), body: bodyAt, R: SCR && s ? screenR(s) : null,
       centre: { x: plane.X(0), y: plane.Y(0) }, scale: plane.sx, capBand, screen: ctx.screen || "live" };
   }
   function drawApsides(g, s, tw) {
-    const list = (apsides.get(s.seg) || []).filter((a) => a.t <= tw);
+    const w = windowed(s) ? winAt(s.seg, tw) : null;
+    if (windowed(s)) return;  // an inspiral's 10⁴ apsides: the turns' events say where they are, the plots how they shrink
+    const list = (apsides.get(s.seg) || []).filter((a) => a.t <= tw && (!w || a.t >= tw - w.win));
     const peri = list.filter((a) => a.kind === "peri"), apo = list.filter((a) => a.kind === "apo");
     g.save();
     g.fillStyle = css("--muted");
@@ -492,7 +570,7 @@ export function createView(ctx) {
     }
     if (opt.ghost) for (const a of (gapsides.get(s.seg) || []).filter((q) => q.t <= tw).slice(-8)) {
       const X = plane.X(a.x), Y = plane.Y(a.y);
-      g.strokeStyle = "#f08c00"; g.lineWidth = 1.2;
+      g.strokeStyle = ghostCol(ghostInfo.get(s.seg)); g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(X, Y - 5); g.lineTo(X + 5, Y); g.lineTo(X, Y + 5); g.lineTo(X - 5, Y); g.closePath(); g.stroke();
     }
     g.restore();
@@ -527,6 +605,7 @@ export function createView(ctx) {
     g.fillStyle = css("--canvas"); g.fillRect(0, 0, W, Hh);
     const s = segAt(tw);
     if (!H || !s || W < 2 || Hh < 2) { cvPlot.__layout = { w: W, h: Hh, labels: [] }; return; }
+    if (windowed(s)) { drawInspiralPlots(g, s, frame, tw, W, Hh); return; }
     const c = trails.get(s.seg), gc = opt.ghost ? gtrails.get(s.seg) : null;
     const n = upTo(c, tw), ng = upTo(gc, tw);
     const t1 = tw, t0 = opt.history ? s.t : Math.max(s.t, tw - (s.t_window || (tw - s.t)));
@@ -553,12 +632,17 @@ export function createView(ctx) {
     g.restore();
     axes(g, left, top1, W - left - right, h1, lo, hi, (v) => num(v, dig), "r, M");
     if (H.law === "GR" || (gc && ghostInfo.get(s.seg) && ghostInfo.get(s.seg).law === "GR")) {
-      for (const [r, lab, col] of [[H.special.isco, "ISCO", "#e8590c"], [H.special.horizon, "2M", "#868e96"], [H.special.photon, "3M", "#ae3ec9"]]) {
+      const sp = H.special, retro = !!sp.spin && s.init && s.init.prograde === false;
+      const lines = sp.spin
+        ? [[retro ? sp.isco_retro : sp.isco, "ISCO", "#e8590c"], [sp.horizon, "r₊", "#868e96"],
+          [retro ? sp.photon_retro : sp.photon, `${num(retro ? sp.photon_retro : sp.photon, 3)}M`, "#ae3ec9"]]
+        : [[sp.isco, "ISCO", "#e8590c"], [sp.horizon, "2M", "#868e96"], [sp.photon, "3M", "#ae3ec9"]];
+      for (const [r, lab, col] of lines) {
         if (r > lo && r < hi) { g.save(); g.strokeStyle = col; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(left, Y1(r)); g.lineTo(W - right, Y1(r)); g.stroke(); g.restore();
           label(g, lab, W - right - 4, Y1(r) - 3, { color: col, align: "right", font: "10px system-ui", kind: "radius" }); }
       }
     }
-    series(g, gc, gi0, ng, X, (i) => Y1(gc.r[i]), "#f08c00", [6, 5]);
+    series(g, gc, gi0, ng, X, (i) => Y1(gc.r[i]), ghostCol(ghostInfo.get(s.seg)), [6, 5]);
     series(g, c, i0, n, X, (i) => Y1(c.r[i]), css("--accent"), null);
     if (frame && frame.seg === s.seg) dot(g, X(tw), Y1(frame.r), css("--accent"));
     // 1 − dτ/dt
@@ -585,6 +669,49 @@ export function createView(ctx) {
       : t("r(t) of the body (dashed: the ghost) and the lag of its clock 1 − dτ/dt; the axis is the world's time t (the last orbits).");
     if (ovPlot.textContent !== pn) ovPlot.textContent = pn;
     cvPlot.__layout = { w: W, h: Hh, labels: layOf(cvPlot) };
+  }
+  // a radiating body (EX2b §5.5): the osculating p(t) with the separatrix 6 + 2e(t), e(t), and the orbit's (e, p) beside
+  // the separatrix p = 6 + 2e, for the whole inspiral (one point per frame: the trail messages' meta)
+  function drawInspiralPlots(g, s, frame, tw, W, Hh) {
+    const pts = (wins.get(s.seg) || []).filter((x) => x.t <= tw && x.p !== null && x.p !== undefined);
+    const ms = (frame && frame.seg === s.seg && frame.meas) || {};
+    if (ms.p_osc !== null && ms.p_osc !== undefined && (!pts.length || pts[pts.length - 1].t < tw))
+      pts.push({ t: tw, p: ms.p_osc, e: ms.e_osc });
+    const right = 10, top1 = SCR ? 22 : 74, gap = SCR ? 36 : 40;
+    const h = Math.max(30, (Hh - top1 - 2 * gap - 24) / 3), tops = [top1, top1 + h + gap, top1 + 2 * (h + gap)];
+    let left = 56;
+    const t0 = s.t, t1 = Math.max(tw, s.t + 1e-300);
+    let pHi = 6.5, eHi = 0.02;
+    for (const q of pts) { pHi = Math.max(pHi, q.p, 6 + 2 * q.e); eHi = Math.max(eHi, q.e); }
+    const pLo = 5.5;
+    pHi += 0.04 * (pHi - pLo); eHi *= 1.12;
+    const X = (tt) => left + (W - left - right) * (tt - t0) / (t1 - t0);
+    const Yp = (v) => tops[0] + h * (1 - (v - pLo) / (pHi - pLo)), Ye = (v) => tops[1] + h * (1 - v / eHi);
+    const Xe = (v) => left + (W - left - right) * v / eHi, Yq = (v) => tops[2] + h * (1 - (v - pLo) / (pHi - pLo));
+    axes(g, left, tops[0], W - left - right, h, pLo, pHi, (v) => num(v, 4), t("p, M (dashed: 6 + 2e)"));
+    axes(g, left, tops[1], W - left - right, h, 0, eHi, (v) => num(v, 3), t("e"));
+    axes(g, left, tops[2], W - left - right, h, pLo, pHi, (v) => num(v, 4), t("(e, p) and the separatrix p = 6 + 2e"));
+    const line = (xy, col, dash) => {
+      if (xy.length < 1) return;
+      g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.setLineDash(dash || []); g.beginPath();
+      xy.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.restore();
+    };
+    line(pts.map((q) => [X(q.t), Yp(6 + 2 * q.e)]), "#c92a2a", [5, 4]);
+    line(pts.map((q) => [X(q.t), Yp(q.p)]), css("--accent"));
+    line(pts.map((q) => [X(q.t), Ye(q.e)]), "#2b8a3e");
+    line([[Xe(0), Yq(6)], [Xe(eHi), Yq(6 + 2 * eHi)]], "#c92a2a", [5, 4]);
+    line(pts.map((q) => [Xe(q.e), Yq(q.p)]), css("--accent"));
+    if (pts.length) {
+      const q = pts[pts.length - 1];
+      dot(g, X(q.t), Yp(q.p), css("--accent")); dot(g, X(q.t), Ye(q.e), "#2b8a3e"); dot(g, Xe(q.e), Yq(q.p), css("--accent"));
+    }
+    label(g, tfmt(t0, 5), left, tops[1] + h + 13, { kind: "time" });
+    label(g, tfmt(t1, 5), W - right, tops[1] + h + 13, { align: "right", kind: "time" });
+    label(g, "e = 0", left, Hh - 6, { kind: "tick" });
+    label(g, `e = ${num(eHi, 3)}`, W - right, Hh - 6, { align: "right", kind: "tick" });
+    const pn = t("The radiating body's osculating orbit, the whole inspiral: p(t) with the separatrix 6 + 2e(t) (dashed), e(t), and the orbit's (e, p) beside the separatrix p = 6 + 2e, past which no stable orbit is left; the axis is the world's time t.");
+    if (ovPlot.textContent !== pn) ovPlot.textContent = pn;
+    cvPlot.__layout = { w: W, h: Hh, labels: layOf(cvPlot), inspiral: true };
   }
   function axes(g, x, y, w, h, lo, hi, fmt, title) {
     g.save(); g.strokeStyle = css("--line"); g.strokeRect(x, y, w, h); g.restore();
@@ -646,8 +773,15 @@ export function createView(ctx) {
         ? t("{m:.6g} M☉, R = {R:.6g} M ({km:.6g} km)", { m: H.body.mass_msun, R: H.body.R, km: H.body.R_km })
         : t("{m:.6g} M☉, {body}", { m: H.body.mass_msun, body: H.law === "GR" ? t("a black hole") : t("a point mass") })],
       ["1 M = GM/c²", length(M(), { au: AU_M }, 6)], [t("Segment"), t("{seg:d}: {reason}", { seg: s.seg, reason: s.reason })], [t("Orbit"), t(s.kind_text)],
+      ...(H.special && H.special.spin ? [[t("Spin a/M"), num(H.special.spin, 6)],
+        [t("Direction"), s.init && s.init.prograde === false ? t("retrograde (against the spin)") : t("prograde (with the hole's spin)")],
+        [t("ISCO of this direction"), lenM(s.isco)]] : []),
+      ...(H.body && H.body.q ? [[t("Mass ratio q = m/M"), num(H.body.q, 6)],
+        [t("Osculating p, e now"), frame && frame.meas && frame.meas.p_osc !== null && frame.meas.p_osc !== undefined
+          ? `${num(frame.meas.p_osc, 8)} M, ${num(frame.meas.e_osc, 6)}` : "—"]] : []),
       [t("Start"), `r = ${lenM(i.r0)}`], [t("Speed"), t("{v:.7g} c = {k:.6g} × circular, angle {a:.5g}°", { v: i.v, k: i.k, a: i.alpha })]];
     if (H.law === "GR") rows.push([t("e (energy per mc²)"), num(s.e, 12)], ["e² − 1", num(s.em1, 8)], [t("l (angular momentum, M·c)"), num(s.l, 10)]);
+    if (H.body && H.body.q) rows.push([t("(the launch's geodesic: the body radiates, E and L decrease)"), ""]);
     else rows.push([t("E (per c²)"), num(s.E, 10)], ["h (M·c)", num(s.h, 10)]);
     if (s.r_peri && s.kind !== "plunge") rows.push([t("Periapsis"), lenM(s.r_peri)]);
     if (s.r_apo) rows.push([t("Apoapsis"), lenM(s.r_apo)]);
@@ -661,12 +795,12 @@ export function createView(ctx) {
     const items = [kv(rows)];
     const gi = ghostInfo.get(s.seg);
     if (gi) {
-      const grow = [[t("Law"), lawShort(gi.law)], [t("Orbit"), t(gi.kind_text)]];
+      const grow = [[t("Law"), isTwin(gi) ? t("the twin, launched the other way round") : lawShort(gi.law)], [t("Orbit"), t(gi.kind_text)]];
       if (gi.r_peri && gi.kind !== "plunge") grow.push([t("Periapsis"), lenM(gi.r_peri)]);
       if (gi.r_apo) grow.push([t("Apoapsis"), lenM(gi.r_apo)]);
       const gp = (gapsides.get(s.seg) || []).filter((a) => a.t <= tw);
       grow.push([t("Periapses passed"), String(gp.length)]);
-      items.push(el("h5", { style: { margin: "10px 0 4px" } }, t("Ghost (dashed)")), kv(grow));
+      items.push(el("h5", { style: { margin: "10px 0 4px" } }, isTwin(gi) ? t("Twin (dashed teal)") : t("Ghost (dashed)")), kv(grow));
     }
     orbBox.replaceChildren(...items);
   }
@@ -677,10 +811,14 @@ export function createView(ctx) {
       [t("τ, the body's clock since the launch"), tfmt(frame.tau, 10)],
       [t("τ / t (mean since the launch)"), since > 0 ? num(frame.tau / since, 12) : "—"],
       [t("dτ/dt now"), num(frame.rate, 12)], ["1 − dτ/dt", num(frame.deficit, 10)]];
-    if (H.law === "GR") {
+    const spin = H.special && H.special.spin;
+    if (H.law === "GR" && spin) {
+      rows.push(["   " + t("the ring frame's lapse α = dτ_ring/dt"), num(frame.grav, 12)], ["   " + t("motion √(1 − v²/c²) in the ring frame"), num(frame.kin, 12)]);
+    } else if (H.law === "GR") {
       rows.push(["   " + t("gravity √(1 − 2M/r)"), num(frame.grav, 12)], ["   " + t("motion √(1 − v²/c²)"), num(frame.kin, 12)]);
     }
-    rows.push([t("r now"), lenM(frame.r)], [t("Speed (a static observer)"), frame.v === null || frame.v === undefined ? "—" : num(frame.v, 8) + " c"]);
+    rows.push([t("r now"), lenM(frame.r)], [spin ? t("Speed (the ring frame)") : t("Speed (a static observer)"),
+      frame.v === null || frame.v === undefined ? "—" : num(frame.v, 8) + " c"]);
     if (frame.ghost) rows.push([t("Ghost's clock τ"), tfmt(frame.ghost.tau, 10)]);
     // past the horizon's stop: the body's own clock on to r = 0 (EX2 §11 item 34; the distant picture ends at the stop)
     const ms = frame.meas || {};
@@ -689,7 +827,9 @@ export function createView(ctx) {
         [t("τ inside the horizon, from r = 2M to r = 0"), geo(ms.dtau_inside, 8)]);
     }
     const items = [kv(rows)];
-    if (H.law === "GR") items.push(el("div", { class: "help" },
+    if (H.law === "GR" && spin) items.push(el("div", { class: "help" },
+      t("dτ/dt = α·√(1 − v²/c²): the ring frame's lapse (the clock of a ring rider at this r, who goes round with the hole's space) times the factor of the body's speed in that frame.")));
+    else if (H.law === "GR") items.push(el("div", { class: "help" },
       t("dτ/dt = (1 − 2M/r)/e along the geodesic: the product of the gravitational factor (the clock of a static observer at this r) and the factor of the speed relative to that observer.")));
     if (!frame.alive) items.push(el("div", { class: "st-bad" }, END_TEXT[frame.status] || frame.status));
     if (frame.lag === true) items.push(el("div", { class: "st-bad" }, t("The computation cannot keep up with the chosen speed: the world runs slower.")));
@@ -705,7 +845,7 @@ export function createView(ctx) {
     quantSafe: QUANT_SAFE,
     overlays: OVERLAYS.map((o) => ({ ...o, label: t(o.label) })),
     setOverlay(id, on) {
-      const k = { newton: "ghost", radii: "radii", apsides: "apsides", plots: "plots", follow: "follow" }[id];
+      const k = { newton: "ghost", twin: "ghost", radii: "radii", apsides: "apsides", plots: "plots", iplots: "plots", follow: "follow" }[id];
       if (!k) return;
       opt[k] = !!on;
       if (k === "plots") center.classList.toggle("u34-noplots", !on);
@@ -739,22 +879,25 @@ export function createView(ctx) {
       el("p", {}, t("On the right: r(t) and the lag of the body's clock 1 − dτ/dt: the body's clock runs slower because of gravity (√(1 − 2M/r)) and because of its speed relative to the static observer (√(1 − v²/c²)).")),
       el("p", {}, t("The launch of the body (r₀, the speed as a fraction of the circular one, the angle to the tangent) changes apply at once: the body is launched again at the world's current moment from its current direction to the centre. “Push” changes the speed along the motion instantly; the body's clock keeps running. The law of gravitation and the mass and radius of the central body are the world's laws: changing them is a new world in the same run.")),
       el("p", {}, t("A fall through the horizon: for a distant observer the body only approaches r = 2M asymptotically (the time t grows logarithmically), while the body's proper time to the horizon is finite; the computation stops at r − 2M = 2·10⁻⁶ M.")),
-      el("p", {}, t("Past that stop the body's own clock goes on: the proper time through the horizon to r = 0 is the quadrature ∫dr/√R(r), which the panel “Clocks” and the readout show; inside the horizon it is at most πM. The distant observer's picture ends at the stop, as it should."))),
+      el("p", {}, t("Past that stop the body's own clock goes on: the proper time through the horizon to r = 0 is the quadrature ∫dr/√R(r), which the panel “Clocks” and the readout show; inside the horizon it is at most πM. The distant observer's picture ends at the stop, as it should.")),
+      el("p", {}, t("A spinning hole (spin a > 0): the orbit is the equatorial Kerr geodesic, launched with a speed measured in the ring frame (the local frame that goes round with the hole's space; at a = 0 the static observer's). Shaded: the ergosphere, from the outer horizon r₊ to 2M, where nothing can stay at rest. Solid circles: this direction's circular photon orbit and ISCO, dashed: the other direction's; an orbit with the spin can come closer than one against it. The teal dashed orbit is the twin, launched the other way round. The computation stops just above r₊: the inner (Cauchy) horizon beyond is not modelled.")),
+      el("p", {}, t("A radiating body (q > 0): it loses energy and angular momentum to gravitational waves (the leading-order fluxes of Peters and Mathews, averaged over an orbit) and spirals in on its osculating orbit; near the separatrix p = 6 + 2e the averaging ends, the transition follows, then the plunge on the last geodesic. Its last two turns are drawn; the plots show the osculating p and e of the whole inspiral. The drawer says how large the next orders of the flux are at the start."))),
     reset() {
       H = null; units = null; liveVals = {}; segs = []; trails = new Map(); gtrails = new Map(); apsides = new Map();
-      gapsides = new Map(); ghostInfo = new Map(); lastT = 0; changed = true;  // fittedSeg kept: the same world keeps its view
+      gapsides = new Map(); ghostInfo = new Map(); wins = new Map(); lastT = 0; changed = true;  // fittedSeg kept: the same world keeps its view
     },
     // key frames (player.js): the columns and lists only grow (their objects and lengths are kept, so a ghost orbit
     // switched off later comes back); the small maps and the live values are copied
     snapshot() {
       const lens = (m) => new Map([...m].map(([k, v]) => [k, { o: v, n: Array.isArray(v) ? v.length : v.n }]));
       return { segs: segs.length, trails: lens(trails), gtrails: lens(gtrails), apsides: lens(apsides),
-               gapsides: lens(gapsides), ghostInfo: new Map(ghostInfo), liveVals: { ...liveVals } };
+               gapsides: lens(gapsides), wins: lens(wins), ghostInfo: new Map(ghostInfo), liveVals: { ...liveVals } };
     },
     restore(k) {
       const back = (m) => new Map([...m].map(([key, { o, n }]) => { if (Array.isArray(o)) o.length = n; else o.n = n; return [key, o]; }));
       segs.length = k.segs; trails = back(k.trails); gtrails = back(k.gtrails); apsides = back(k.apsides);
-      gapsides = back(k.gapsides); ghostInfo = new Map(k.ghostInfo); liveVals = { ...k.liveVals }; changed = true;
+      gapsides = back(k.gapsides); wins = back(k.wins || new Map()); ghostInfo = new Map(k.ghostInfo); liveVals = { ...k.liveVals };
+      changed = true;
     },
     onHeader(meta) {
       H = meta; units = meta.units; liveVals = { ...(meta.live || {}) }; changed = true;
@@ -763,7 +906,10 @@ export function createView(ctx) {
     onMessage(meta, blobs) {
       switch (meta.type) {
         case "segment": segs.push(meta); ghostInfo.set(meta.seg, meta.ghost || null); break;
-        case "trail": if (blobs && blobs.t) push(trails, meta.seg, blobs, true); break;
+        case "trail":
+          if (blobs && blobs.t) push(trails, meta.seg, blobs, !!blobs.lag);
+          if (meta.win !== undefined) { if (!wins.has(meta.seg)) wins.set(meta.seg, []); wins.get(meta.seg).push({ t: meta.t, win: meta.win, p: meta.p, e: meta.e }); }
+          break;
         case "gtrail": if (blobs && blobs.t) push(gtrails, meta.seg, blobs, false); break;
         case "apsis": { if (!apsides.has(meta.seg)) apsides.set(meta.seg, []); apsides.get(meta.seg).push(meta); break; }
         case "gapsis": { if (!gapsides.has(meta.seg)) gapsides.set(meta.seg, []); gapsides.get(meta.seg).push(meta); break; }
@@ -785,6 +931,10 @@ export function createView(ctx) {
       changed = false; lastFrame = frame;
       lastT = tw;
       if (WATCH && story && !capBand) syncBand();
+      const ins = windowed(segAt(tw));
+      if (SCR) center.classList.toggle("u34-ins", ins);
+      if (foldBtn && ins !== foldIns) { foldIns = ins; foldBtn.textContent = `${center.classList.contains("u34-open") ? "▾" : "▸"} ${ins
+        ? t("Plots p(t), e(t) and (e, p), and what the lines are") : t("Plots r(t) and 1 − dτ/dt, and what the lines are")}`; }
       drawOrbit(frame, tw);
       drawPlots(frame, tw);
       if (shownBox(orbBox)) drawOrbPanel(frame, tw);

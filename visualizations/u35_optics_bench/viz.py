@@ -117,6 +117,14 @@ MEASURABLES = [
 class Simulation(BaseSimulation):
     speed_range = (1e-15, 1e3)
 
+    def __new__(cls, params=None, seed=1, emit=None):
+        """The world of a set-up whose experiment is the beam shifts (EX2b §6.5) is ``beam_world.BeamSimulation``, built
+        here (it is not a subclass, so Python does not call this class's ``__init__`` on it)."""
+        if cls is Simulation and params is not None and params.get("experiment") == "beam_shifts":
+            from .beam_world import BeamSimulation  # noqa: PLC0415 - it imports this world's engine, not this module
+            return BeamSimulation(params, seed, emit)
+        return super().__new__(cls)
+
     def __init__(self, params, seed, emit):
         super().__init__(params, seed, emit)
         self.params = dict(params)
@@ -182,7 +190,11 @@ class Simulation(BaseSimulation):
 
     @classmethod
     def check_params(cls, params):
-        """Refuse a wavelength outside a material's data (``materials``: a coded refusal there too)."""
+        """Refuse a wavelength outside a material's data (``materials``: a coded refusal there too); the beam shifts'
+        own refusals (``BeamSimulation.check_params``)."""
+        if params.get("experiment") == "beam_shifts":
+            from .beam_world import BeamSimulation  # noqa: PLC0415
+            BeamSimulation.check_params(params)
         lo, hi = lam_range(params)
         lam, w = float(params["lam_nm"]), float(params["dlam_nm"])
         span = 4.0 * w * pd.FWHM_TO_SIGMA
@@ -549,7 +561,8 @@ class Simulation(BaseSimulation):
                  "crosses it along a radius and meets its curved face at normal incidence (Fresnel, s and p alike; no "
                  "total reflection there), and the glass absorbs along the radius (Beer–Lambert with the material's κ "
                  "at the photon's wavelength); the rest of each {arm:.3g} cm arm is in air. The detectors take the "
-                 "whole beam (the curved face's focusing is not followed). Light the curved face reflects back is lost "
+                 "whole beam, so the curved face's focusing changes no count (the screen «Beam shifts» follows it). "
+                 "Light the curved face reflects back is lost "
                  "to both detectors but for a ghost toward the reflection detector (its size in the checks; not "
                  "added). The reference count N₀ is made with the block lifted off, by the transmission detector in "
                  "line with the source, with the analysers out of the beam.", r=r, arm=ARM_M * 100)
@@ -1555,7 +1568,7 @@ VIZ = {
     "purpose": T("How reflection, transmission, absorption and polarisation come out of Maxwell's equations at the "
                  "boundaries of real materials (transfer matrices, Jones matrices), and how single photons add up to "
                  "these fractions by the Born rule, as real detectors count them."),
-    "version": "1.1",
+    "version": "1.2",
     "schema": SCHEMA,
     "simulation": Simulation,
     "audience": "university",

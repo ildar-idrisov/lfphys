@@ -5,9 +5,9 @@
 * ``Law``      - the world's law for one pair type: the outcome probabilities of the analysers' ports come from the
                  engine (the Born rule on the source's state, ``lfphys.core.quantum.qubits``, or a local model of
                  ``lfphys.theories.alternatives.local_hidden``), and so do the outcome probabilities of a time slot
-                 (``lfphys.tools.bell_stats.slot_probabilities``). Nothing here computes a probability of the physics
-                 by itself; ``or_tables`` combines independent click patterns by their union (the logic of a
-                 threshold detector).
+                 (``lfphys.tools.bell_stats.slot_probabilities``; Gisin and Gisin's model by
+                 ``bell_stats.gisin_slot_table``, STATUS V53 (f)). Nothing here computes a probability of the physics by
+                 itself.
 * ``Stream``   - the time stream of a run (EX2 design §4.7): Poisson emissions, locally defined slots with a random
                  setting bit per station and slot, the ports by the law, each detector by the engine's model
                  (``lfphys.theories.models.photodetector.detect``: efficiency, dark and background counts, the
@@ -28,6 +28,7 @@ each station draws its setting bit for slot k from its own generator and makes i
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
@@ -49,7 +50,6 @@ MODEL_LABEL = {"polarization_model": T("polarisation model of local hidden varia
 # the outcomes of a station with two detectors in one trial (bell_stats.outcome_labels(2)): "+" only, "−" only, none,
 # both; their click sets as bit masks (bit 0: the "+" detector, bit 1: the "−" detector)
 OUTCOMES = Q.TWO_DETECTOR_OUTCOMES
-CLICKS = np.array([0b01, 0b10, 0b00, 0b11], np.int64)
 CODE_OF = np.array([2, 0, 1, 3], np.int64)  # click set (mask) -> outcome index
 
 
@@ -59,8 +59,11 @@ def setup_key(params: dict) -> int:
     which share one seed, draws its own independent sample (RULES §10). With the seed alone every point of a grid drew
     the same emission times, setting bits and outcome draws (common random numbers): E's residuals at β = 22.5° and 30°
     correlated with r = 0.36 over 400 seeds (0.07 with different seeds), and τ = 5 µs gave the same draws as
-    τ = 100 ns (integrator I-P, 2026-11-19)."""
-    text = json.dumps({k: params[k] for k in sorted(params)}, sort_keys=True, default=repr)
+    τ = 100 ns (integrator I-P, 2026-11-19). The parameters of the pulsed trials (``pulsed_*``, EX2b) enter only a pulsed
+    world's key, so that every set-up of the other countings keeps the key, and the sample, it had before them."""
+    keep = {k: params[k] for k in sorted(params)
+            if not k.startswith("pulsed_") or params.get("counting") == "pulsed"}
+    text = json.dumps(keep, sort_keys=True, default=repr)
     return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "little")
 
 
@@ -68,22 +71,6 @@ def spin_direction(theta: float) -> np.ndarray:
     """Unit vector of a Stern-Gerlach direction at angle theta (rad) in the plane transverse to the flight (x, z of
     the spin's frame; theta from the z axis)."""
     return np.array([math.sin(theta), 0.0, math.cos(theta)])
-
-
-def or_tables(p1, p2) -> np.ndarray:
-    """The outcome table (4 x 4, ``OUTCOMES`` at A and B) of a trial in which two independent processes each give a
-    click pattern (``p1``, ``p2``): a threshold detector clicks when either process makes it click, so the patterns
-    combine by the union of the click sets."""
-    out = np.zeros((4, 4))
-    for a1 in range(4):
-        for b1 in range(4):
-            w = p1[a1, b1]
-            if w == 0.0:
-                continue
-            for a2 in range(4):
-                for b2 in range(4):
-                    out[CODE_OF[CLICKS[a1] | CLICKS[a2]], CODE_OF[CLICKS[b1] | CLICKS[b2]]] += w * p2[a2, b2]
-    return out
 
 
 _PZ = [np.diag([1.0, 0.0]).astype(complex), np.diag([0.0, 1.0]).astype(complex)]  # the computational basis's ports
@@ -238,9 +225,9 @@ class Law:
         """P[o_A, o_B] over ``OUTCOMES`` for one slot with a Poisson number of pairs (mean μ), two detectors per
         station of efficiencies η and dark-click probabilities p_d (``bell_stats.slot_probabilities``). The local
         models: a classical port table is a state diagonal in the computational basis measured in that basis (exact
-        for the table); Gisin and Gisin's pairs split (Poisson splitting) into three independent streams, both
-        particles with an outcome (½ of the pairs, the table (1 + A·B·E)/4), Alice's alone (¼), Bob's alone (¼), whose
-        click patterns combine by ``or_tables``."""
+        for the table); Gisin and Gisin's model by ``bell_stats.gisin_slot_table`` (its pairs split by Poisson splitting
+        into three independent streams whose click patterns combine by their union; moved there from this file, STATUS
+        V53 (f))."""
         key = ("st", round(a_deg, 9), round(b_deg, 9), eta_a, eta_b, pd_a, pd_b, mu)
         if key in self._cache:
             return self._cache[key]
@@ -251,18 +238,7 @@ class Law:
             rho = np.diag(self.port_table(a_deg, b_deg).ravel()).astype(complex)
             out = BS.slot_probabilities(rho, _PZ, _PZ, eta_a, eta_b, pd_a, pd_b, mu)
         else:
-            P = self.port_table(a_deg, b_deg)
-            both = P[:2, :2] / P[:2, :2].sum()
-            w_both, w_a, w_b = float(P[:2, :2].sum()), float(P[:2, 2].sum()), float(P[2, :2].sum())
-            t1 = BS.slot_probabilities(np.diag(both.ravel()).astype(complex), _PZ, _PZ, eta_a, eta_b, pd_a, pd_b,
-                                       mu * w_both)
-            pa = P[:2, 2] / max(P[:2, 2].sum(), 1e-300)
-            t2 = BS.slot_probabilities(np.diag(np.kron(pa, [0.5, 0.5])).astype(complex), _PZ, _PZ, eta_a, 0.0, 0.0,
-                                       0.0, mu * w_a)
-            pb = P[2, :2] / max(P[2, :2].sum(), 1e-300)
-            t3 = BS.slot_probabilities(np.diag(np.kron([0.5, 0.5], pb)).astype(complex), _PZ, _PZ, 0.0, eta_b, 0.0,
-                                       0.0, mu * w_b)
-            out = or_tables(or_tables(t1, t2), t3)
+            out = BS.gisin_slot_table(self.port_table(a_deg, b_deg), eta_a, eta_b, pd_a, pd_b, mu)
         self._cache[key] = out
         return out
 
@@ -321,6 +297,10 @@ class Store:
         # keeps the comparison exact)
         self.timed: dict = {}
         self.timed_exp: dict = {}
+        # Klyshko's heralding of the same trials simulated in time (STATUS V53 (aj): a statistic aimed at η): per side
+        # X the two-fold coincidences C, the other side's singles S, the expectation Σ S·h of C given those singles
+        # (h = P(both)/P(other side) of the engine's tables, per pair of angles) and its binomial variance Σ S·h(1 − h)
+        self.herald = {s: np.zeros(4) for s in "AB"}
         self.singles = {"A": {}, "B": {}}
         self.time = {"A": {}, "B": {}}
 
@@ -808,6 +788,15 @@ class Stream:
         return min(c)
 
 
+def herald_add(acc: dict, both: int, s_a: int, s_b: int, p_ab: float, p_a: float, p_b: float):
+    """Add one sample of trials of one pair of angles to Klyshko's heralding sums ``acc`` (``Store.herald``): side A's
+    heralding C/S_B, side B's C/S_A, with the expectation of C given the singles and its binomial variance from the
+    engine's probabilities of the trials (h_A = P(AB)/P(B), h_B = P(AB)/P(A))."""
+    for side, s_other, p_other in (("A", s_b, p_b), ("B", s_a, p_a)):
+        h = p_ab / p_other if p_other > 0 else 0.0
+        acc[side] += np.array([both, s_other, s_other * h, s_other * h * (1.0 - h)])
+
+
 # --- the counting by slots (part 4 of the lab) ----------------------------------------------------------------------
 class Slots:
     """The counting of many slots at once (EX2 design §4.7, «Statistics of long runs»): the trials whose slots end in
@@ -826,7 +815,7 @@ class Slots:
     probabilities); its last ``N_SHOW`` slots are shown."""
 
     N_SHOW = 40
-    N_TIME = 100_000
+    N_TIME = 400_000  # EX2b §2.6: 4·10⁵ per step (10⁵ before), for the heralding statistic's power (STATUS V53 (aj))
 
     def __init__(self, law: Law, P: dict, rng, seed: tuple[int, int], v: float):
         self.law, self.rng, self.v = law, rng, float(v)
@@ -927,7 +916,13 @@ class Slots:
                 np.add.at(store._cell(store.timed, key, (4, 4)), (oA[sel], oB[sel]), 1)
                 if key not in store.timed_exp:
                     store.timed_exp[key] = np.zeros((4, 4))
-                store.timed_exp[key] += n * law.slot_table(A[x], B[y], P["eta_A"], P["eta_B"], pd, pd, mu)
+                tab = law.slot_table(A[x], B[y], P["eta_A"], P["eta_B"], pd, pd, mu)
+                store.timed_exp[key] += n * tab
+                # a station "clicks" in a trial when any of its detectors does (outcomes +, −, ±: indices 0, 1, 3)
+                any_a, any_b = oA[sel] != 2, oB[sel] != 2
+                pa, pb = 1.0 - tab[2, :].sum(), 1.0 - tab[:, 2].sum()
+                pab = 1.0 - tab[2, :].sum() - tab[:, 2].sum() + tab[2, 2]
+                herald_add(store.herald, int(np.sum(any_a & any_b)), int(any_a.sum()), int(any_b.sum()), pab, pa, pb)
         k = self.N_SHOW
         rec = np.stack([np.arange(k_end - k, k_end, dtype=float), sa[-k:].astype(float), sb[-k:].astype(float),
                         oA[-k:].astype(float), oB[-k:].astype(float), np.zeros(k)], axis=1)
@@ -943,3 +938,289 @@ class Slots:
 
     def next_time(self):
         return None
+
+
+# --- the pulsed trials of the loophole-free tests (part 5 of the lab; EX2b design §2.6) ------------------------------
+PULSED_SOURCE = {"vienna": "vienna_2015", "nist": "nist_2015"}
+#: each party's excess predictability of the settings as the papers used it in their p-values: Giustina et al.,
+#: supplement (S8)–(S17), ε = 2.4·10⁻⁴ (r = 8.000 001 382); Shalm et al., Table I's adjusted p-values, ε = 3·10⁻³
+PULSED_EPS = {"vienna": 2.4e-4, "nist": 3e-3}
+#: Giustina et al.'s failure probability of the settings' bound q_f and its streak rule s (supplement (S15)–(S17))
+HOEFFDING_FAIL = {"vienna": (4e-9, 10 ** 6)}
+#: where in its trial a pump pulse peaks: not in the texts read; Vienna's 12 ns pulse at the middle of its 1 µs trial
+#: (a trigger then blinds the digitizer for the next two trials: 0.5 + 2.176 µs < 3 µs), Boulder's first pulse slot
+#: 100 ns into its 10.09 µs trial
+PULSE_OFFSET = {"vienna": 0.5e-6, "nist": 100e-9}
+SPCM = PD.DEVICES["spcm_nir_800_13"]
+TES = PD.DEVICES["tes_vienna_2015"]
+
+
+def pulsed_stop(setup: str, n_pulses: int) -> int:
+    """The number N_χ of contributing trials at which a set-up's analysis stops, as published: Shalm et al.'s Table I
+    (chosen before the data were analysed), Giustina et al.'s evaluated block (the sum of its four counts, (S3)–(S6))."""
+    src = PD.SOURCES[PULSED_SOURCE[setup]]
+    if setup == "vienna":
+        return int(sum(src["counts"]))
+    return int(src["table_1"][int(n_pulses)][1])
+
+
+def spcm_stations() -> tuple:
+    """The Excelitas SPCM-NIR in place of Vienna's TES (way 26): each station's system efficiency η_TES·0.68/0.95 (the
+    TES's ≥ 0.95 replaced by the SPCM's 0.68 at 800 nm, the rest of the chain kept), the SPCM's 250 dark counts per
+    second, its dead time and jitter."""
+    d = SPCM["detector"]
+    swap = d.eta / TES["detector"].eta
+    return tuple(PD.Detector(eta=s.eta * swap, dark_rate=d.dark_rate, dead_time=d.dead_time, jitter_sigma=d.jitter_sigma)
+                 for s in (TES["stations"]["A"], TES["stations"]["B"]))
+
+
+def _contrib(tables) -> tuple:
+    """The four contributing probabilities of J's terms (++ a1b1, +0 a1b2, 0+ a2b1, ++ a2b2) of 2 × 2 tables."""
+    return (float(tables[0][0][0, 0]), float(tables[0][1][0, 1]), float(tables[1][0][1, 0]), float(tables[1][1][0, 0]))
+
+
+@functools.lru_cache(maxsize=None)
+def pulsed_windows(setup: str, window: str):
+    """The windows (w_A, w_B) in s of a choice of part 5, or None (the whole trial): "published" (Boulder 625 and 781
+    ps; Vienna none), "x3" and "third" (three times and a third of the published ones; at Vienna only a third of the
+    1 µs trial), "spacing" (Boulder's pulse spacing, 12.6 ns)."""
+    src = PD.SOURCES[PULSED_SOURCE[setup]]
+    if setup == "vienna":
+        if window == "published":
+            return None
+        if window == "third":
+            return (src["trial"] / 3.0,) * 2
+        raise ValueError(T("Vienna's trial has no window {w}", w=window))
+    w = src["windows"]
+    return {"published": tuple(w), "x3": (3 * w[0], 3 * w[1]), "third": (w[0] / 3, w[1] / 3),
+            "spacing": (src["pulse_period"],) * 2}[window]
+
+
+def pulsed_setup(setup: str, detector: str, n_pulses: int, state: str, law: str, window: str) -> dict:
+    """One set-up of part 5, all from the engine: ``setup`` "vienna" | "nist" (``photodetector.SOURCES``), ``detector``
+    "published" (the measured stations of ``DEVICES``) | "spcm" (Vienna only, ``spcm_stations``), the aggregated pulses,
+    ``state`` "published" | "max" (|Φ+⟩ of the source's visibility at the angles that maximise J for these devices,
+    ``bell_stats.best_j``), ``law`` "quantum" | "gg" (Gisin and Gisin's local model at the published settings,
+    ``bell_stats.gisin_slot_table`` with one detector per station), the window (``pulsed_windows``). The pair probability is the one derived from
+    the published singles (``bell_stats.pairs_from_singles``). Returns the trial's outcome tables (2 × 2, "+", "0") in
+    J's order, the stations, windows, efficiencies (with the window's share), backgrounds, μ, J, the contributing
+    probability p_χ of a trial with fair setting bits and Shalm's success fraction f, the settings (degrees from H),
+    the port tables of one pair for the time stream, the stop N_χ and the invalid fraction of Vienna's digitizers."""
+    key = PULSED_SOURCE[setup]
+    src = PD.SOURCES[key]
+    stations = spcm_stations() if detector == "spcm" else (PD.DEVICES[src["device"]]["stations"]["A"],
+                                                          PD.DEVICES[src["device"]]["stations"]["B"])
+    windows = pulsed_windows(setup, window)
+    base = BS.source_trial(key, n_pulses, windows=windows, stations=stations)
+    rho, ang = base["rho"], base["settings"]
+    if state == "max":
+        rho = Q.werner(Q.PHI_PLUS, src["visibility"])
+        ang = tuple(float(x) for x in BS.best_j(rho, *base["eta"], *base["p_bg"], base["mu"], starts=4,
+                                                x0=(0.0, math.pi / 4, math.pi / 8, 3 * math.pi / 8))[1])
+    deg = tuple(math.degrees(x) for x in ang)
+    if law == "gg":
+        lw = Law("photon", "gg")
+        ports = [[lw.port_table(deg[i], deg[2 + j]) for j in (0, 1)] for i in (0, 1)]
+        tables = [[BS.gisin_slot_table(ports[i][j], *base["eta"], *base["p_bg"], base["mu"], n_detectors=(1, 1))
+                   for j in (0, 1)] for i in (0, 1)]
+    else:
+        r = BS.source_trial(key, n_pulses, windows=windows, stations=stations, state=rho, settings=ang)
+        tables = r["tables"]
+        ports = [[Q.joint_probabilities(rho, Q.polarizer_projectors(ang[i]), Q.polarizer_projectors(ang[2 + j]))
+                  for j in (0, 1)] for i in (0, 1)]
+    tables = [[np.asarray(t, float) for t in row] for row in tables]
+    c = _contrib(tables)
+    p_chi = sum(c) / 4.0
+    f_inv = 0.0
+    if setup == "vienna" and detector == "published":
+        # the digitizers' triggers: the photons' (one detector per station, the trial table averaged over the fair
+        # setting pairs; a pair seen at both stations invalidates the same trials) at the pulse's time in the trial
+        # (PULSE_OFFSET, not in the texts), and the noise triggers the supplement mentions, their probability taken
+        # from the published count of invalid trials with the published singles (a consistency value, not a
+        # prediction; ``pulsed_noise_triggers``)
+        avg = sum(t for row in tables for t in row) / 4.0
+        q = pulsed_noise_triggers()
+        f_inv = PD.invalid_trials(avg, TES["blind_time"], src["trial"], PULSE_OFFSET["vienna"], (q / 2, q / 2))
+    return {"setup": setup, "key": key, "detector": detector, "n_pulses": int(n_pulses), "state": state, "law": law,
+            "window": window, "stations": stations, "windows": windows, "rho": rho,
+            "settings_rad": ang, "settings_deg": deg, "ports": ports, "tables": tables, "eta": base["eta"],
+            "p_bg": base["p_bg"], "mu": base["mu"], "J": BS.j_value(tables), "p_chi": p_chi,
+            "f": c[0] / (4.0 * p_chi) if p_chi > 0 else 0.0, "trial": float(src["trial"]),
+            "rate": 1.0 / float(src["trial"]), "stop": pulsed_stop(setup, n_pulses), "f_invalid": f_inv,
+            "eps": PULSED_EPS[setup]}
+
+
+@functools.lru_cache(maxsize=None)
+def pulsed_noise_triggers() -> float:
+    """Vienna's noise triggers per trial (both digitizers together) that, with the photons' triggers of the published
+    singles (S18) and counts (S3)–(S6) at ``PULSE_OFFSET``, give the published 7 848 298 invalid trials of
+    3 510 632 448 (``photodetector.invalid_trials``; 3.67·10⁻⁴; E37P's consistency check)."""
+    from scipy import optimize  # noqa: PLC0415
+    V = PD.SOURCES["vienna_2015"]
+    sA, sB, n, c = V["singles"]["A"], V["singles"]["B"], V["trials_per_pair"], V["counts"]
+    pp = {(0, 0): c[0] / n[(0, 0)], (1, 1): c[3] / n[(1, 1)], (0, 1): sA[(0, 1)] - c[1] / n[(0, 1)],
+          (1, 0): sB[(1, 0)] - c[2] / n[(1, 0)]}
+    tab = sum(np.array([[pp[k], sA[k] - pp[k]], [sB[k] - pp[k], 1 - sA[k] - sB[k] + pp[k]]]) for k in pp) / 4
+    f_pub = 1 - V["valid_trials"] / V["laser_pulses"]
+    return float(optimize.brentq(lambda x: PD.invalid_trials(tab, TES["blind_time"], V["trial"],
+                                                             PULSE_OFFSET["vienna"], (x / 2, x / 2)) - f_pub,
+                                 0.0, 1e-2, xtol=1e-12))
+
+
+#: the contributing cells of the 16 outcomes of a trial with fair settings, flattened [sa][sb][oA][oB] (o: 0 "+",
+#: 1 "0"): ++ at a1b1, +0 at a1b2, 0+ at a2b1, ++ at a2b2
+CONTRIB = np.zeros(16, bool)
+for _i in ((0, 0, 0, 0), (0, 1, 0, 1), (1, 0, 1, 0), (1, 1, 0, 0)):
+    CONTRIB[np.ravel_multi_index(_i, (2, 2, 2, 2))] = True
+SUCCESS = int(np.ravel_multi_index((0, 0, 0, 0), (2, 2, 2, 2)))
+
+
+class Pulsed:
+    """The counting of pulsed trials (part 5; EX2b design §2.6): per step, the source's trials of the step (1 MHz at
+    Vienna, 79.3 MHz/800 at Boulder), Vienna's invalid trials removed (each binomially with the stationary invalid
+    fraction of ``photodetector.invalid_trials``, as the published analysis removed them), the valid ones split among
+    the four setting pairs by each station's fair bit and their outcomes drawn from the engine's exact trial tables
+    (one multinomial over the 16 outcomes of a setting pair and an outcome pair). The analysis stops at the N_χ-th
+    contributing trial, fixed in advance (``pulsed_stop``): in the step where it falls, the trials up to it are taken
+    exactly (the positions of the step's contributing trials a uniformly random subset of its trials, so the stop is
+    the N_χ-th of them; the outcomes before it a multivariate hypergeometric draw of the step's), and the counts stay
+    as they are from then on. ``N_TIME`` trials per step are simulated in time (``photodetector.pulse_trials``: the
+    pump pulses, Poisson pairs in each, the polarisers, each detector's efficiency, background, dead time and jitter,
+    the windows; Vienna's digitizers flag their invalid trials, ``flag_invalid``): a separate sample of the same
+    process, not added to the counts, against the engine's tables (the independent check) and its latest trials with
+    a click shown."""
+
+    N_SHOW = 40
+    N_TIME = 400_000
+
+    def __init__(self, S: dict, rng, seed: tuple[int, int]):
+        self.S, self.rng = S, rng
+        ss = np.random.SeedSequence([*(int(x) for x in seed), 39])
+        self.g_time = np.random.default_rng(ss.spawn(1)[0])
+        self.P16 = np.array([0.25 * S["tables"][i][j] for i in (0, 1) for j in (0, 1)]).ravel()
+        self.P16 = self.P16 / self.P16.sum()
+        self.counts = np.zeros(16, np.int64)      # the analysed valid trials' outcomes, [sa][sb][oA][oB]
+        self.pulses = 0                           # the source's trials (laser pulses) so far
+        self.invalid = 0
+        self.stopped = False
+        self.t_stop = None
+        self.timed = np.zeros(16, np.int64)
+        self.timed_exp = np.zeros(16)
+        self.timed_n = 0
+        self.herald = {s: np.zeros(4) for s in "AB"}
+        self.recent_slots = np.zeros((0, 6))
+        self.k_done = 0
+
+    @property
+    def n_valid(self) -> int:
+        return int(self.counts.sum())
+
+    def tables(self) -> list:
+        """The analysed counts as four 2 × 2 tables in J's order."""
+        c = self.counts.reshape(2, 2, 2, 2)
+        return [[c[i, j] for j in (0, 1)] for i in (0, 1)]
+
+    def n_chi(self) -> int:
+        return int(self.counts[CONTRIB].sum())
+
+    def step(self, t_target: float) -> dict:
+        S, rng = self.S, self.rng
+        out = {"stop": None, "shown": None}
+        if self.stopped:
+            return out
+        k_end = int(math.floor(t_target * S["rate"] + 1e-9))
+        n = k_end - self.pulses
+        if n <= 0:
+            return out
+        n_inv = int(rng.binomial(n, S["f_invalid"])) if S["f_invalid"] > 0 else 0
+        n_val = n - n_inv
+        c = rng.multinomial(n_val, self.P16)
+        need = S["stop"] - self.n_chi()
+        C = int(c[CONTRIB].sum())
+        if C >= need:
+            # the stop falls in this step: the trials up to the need-th contributing one (positions uniformly random)
+            pos = np.sort(rng.choice(n_val, C, replace=False))
+            T_ = int(pos[need - 1]) + 1
+            take = np.zeros(16, np.int64)
+            take[CONTRIB] = rng.multivariate_hypergeometric(c[CONTRIB], need)
+            take[~CONTRIB] = rng.multivariate_hypergeometric(c[~CONTRIB], T_ - need)
+            # the laser pulses up to the stop: the T-th valid one among the step's pulses (invalid ones interleaved)
+            if n_inv:
+                bad = np.sort(rng.choice(n, n_inv, replace=False))
+                # the index of the T-th valid pulse: the smallest k with k + 1 − (invalid ≤ k) = T
+                lo, hi = T_ - 1, n - 1
+                while lo < hi:
+                    mid = (lo + hi) // 2
+                    if mid + 1 - int(np.searchsorted(bad, mid, side="right")) >= T_:
+                        hi = mid
+                    else:
+                        lo = mid + 1
+                p_stop = lo + 1
+                inv_used = int(np.searchsorted(bad, lo, side="right"))
+            else:
+                p_stop, inv_used = T_, 0
+            self.counts += take
+            self.invalid += inv_used
+            self.t_stop = (self.pulses + p_stop) / S["rate"]
+            self.pulses += p_stop
+            self.stopped = True
+            out["stop"] = self.t_stop
+        else:
+            self.counts += c
+            self.invalid += n_inv
+            self.pulses = k_end
+        self.k_done = self.pulses
+        out["shown"] = self._in_time()
+        return out
+
+    def _in_time(self) -> np.ndarray:
+        """``N_TIME`` trials simulated in time (the module's docstring) added to ``timed`` with the heralding sums; the
+        latest ``N_SHOW`` trials with a click returned for the view: (k, setting A, setting B, outcome A, outcome B, 0),
+        the outcomes as the slots' codes (0 "+", 2 "0")."""
+        S, g = self.S, self.g_time
+        m = self.N_TIME
+        src = PD.SOURCES[S["key"]]
+        sa, sb = g.integers(0, 2, m), g.integers(0, 2, m)
+        pulses = tuple(range(src["slots"]))
+        agg = src["aggregates"][S["n_pulses"]]
+        sig_p = (src["pulse_fwhm"] or 0.0) * PD.FWHM_TO_SIGMA
+        dA, dB = S["stations"]
+        t0 = self.k_done * S["trial"]
+        (ca, cb), (ta, tb) = PD.pulse_trials(m, S["trial"], src["pulse_period"], S["ports"], sa, sb, dA, dB, g,
+                                             mu=S["mu"] / (S["n_pulses"] if src["pairs_per"] == "pulse" else 1),
+                                             pulses=pulses, aggregate=agg, windows=S["windows"] or (None, None),
+                                             pulse_sigma=sig_p, offset=PULSE_OFFSET[S["setup"]], t0=t0)
+        valid = np.ones(m, bool)
+        if S["f_invalid"] > 0:
+            valid = ~PD.flag_invalid(ta, tb, TES["blind_time"], S["trial"], m, t0, t0)
+        oA, oB = (~ca).astype(np.int64), (~cb).astype(np.int64)  # 0 "+", 1 "0"
+        idx = ((sa * 2 + sb) * 2 + oA) * 2 + oB
+        self.timed += np.bincount(idx[valid], minlength=16)  # (expected: per setting pair below, its trials × table)
+        self.timed_n += int(valid.sum())
+        for i in (0, 1):
+            for j in (0, 1):
+                sel = valid & (sa == i) & (sb == j)
+                t = S["tables"][i][j]
+                self.timed_exp[(i * 2 + j) * 4:(i * 2 + j + 1) * 4] += int(sel.sum()) * t.ravel()
+                pa, pb, pab = float(t[0].sum()), float(t[:, 0].sum()), float(t[0, 0])
+                herald_add(self.herald, int(np.sum(ca[sel] & cb[sel])), int(ca[sel].sum()), int(cb[sel].sum()), pab,
+                           pa, pb)
+        k = np.flatnonzero(valid & (ca | cb))[-self.N_SHOW:]
+        rec = np.stack([(self.k_done - m + k).astype(float), sa[k].astype(float), sb[k].astype(float),
+                        (2 * oA[k]).astype(float), (2 * oB[k]).astype(float), np.zeros(len(k))], axis=1)
+        self.recent_slots = rec
+        return rec
+
+    # the Stream/Slots interface the world's frame uses
+    def in_flight(self, limit: int = 120) -> np.ndarray:
+        return np.zeros((0, 4))
+
+    @property
+    def n_flight(self) -> int:
+        return 0
+
+    def next_time(self):
+        return None
+
+    def change(self, new: dict, now: float):
+        pass

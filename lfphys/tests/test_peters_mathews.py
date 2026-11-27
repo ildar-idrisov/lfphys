@@ -290,3 +290,43 @@ def test_evolve_stops_where_orbit_averaging_fails():
     assert status == "a_stop" and st["a"] == pytest.approx(2e3, rel=1e-12)
     st, status = PM.evolve({"t": 0.0, "a": 1e7, "e": 0.999}, 1.0, GM1, GM2)
     assert status == "averaging_limit" and st["t"] == 0.0
+
+
+# --- the post-Newtonian flux beyond the leading order (EX2b design §5.1, §5.4) -------------------------------------
+def _mp_flux_ratio(x, order):
+    """Blanchet 2024 (arXiv:1310.1528v5), Eq. (480) with nu -> 0, typed again from the source, summed at 50 digits."""
+    import mpmath as mp
+    with mp.workdps(50):
+        x = mp.mpf(x)
+        g, pi = mp.euler, mp.pi
+        c = {0: 1, 1: mp.mpf(-1247) / 336, 1.5: 4 * pi, 2: mp.mpf(-44711) / 9072, 2.5: -mp.mpf(8191) / 672 * pi,
+             3: (mp.mpf(6643739519) / 69854400 + mp.mpf(16) / 3 * pi**2 - mp.mpf(1712) / 105 * g
+                 - mp.mpf(856) / 105 * mp.log(16 * x)),
+             3.5: -mp.mpf(16285) / 504 * pi,
+             4: (-mp.mpf(323105549467) / 3178375200 + mp.mpf(232597) / 4410 * g - mp.mpf(1369) / 126 * pi**2
+                 + mp.mpf(39931) / 294 * mp.log(2) - mp.mpf(47385) / 1568 * mp.log(3)
+                 + mp.mpf(232597) / 8820 * mp.log(x)),
+             4.5: (mp.mpf(265978667519) / 745113600 - mp.mpf(6848) / 105 * g
+                   - mp.mpf(3424) / 105 * mp.log(16 * x)) * pi}
+        return float(sum(v * x ** mp.mpf(k) for k, v in c.items() if k <= order))
+
+
+def test_pn_flux_ratio_against_the_series_at_50_digits():
+    for order in PM.PN_ORDERS:
+        for x in (1 / 6, 0.1, 1 / 30, 1e-2, 1e-4):
+            assert PM.pn_flux_ratio(x, order) == pytest.approx(_mp_flux_ratio(x, order), rel=1e-14, abs=1e-15)
+    xs = np.array([0.1, 0.05])
+    assert np.allclose(PM.pn_flux_ratio(xs), [PM.pn_flux_ratio(0.1), PM.pn_flux_ratio(0.05)], rtol=1e-15)
+
+
+def test_pn_flux_ratio_the_designs_values():
+    """EX2b design §5.1 (u34_inspiral.txt): F/F_N at 3.5PN 0.9583 (p = 10), 0.9361 (15), 0.9359 (20), 0.9441 (30),
+    0.9582 (50), 0.9747 (100), 1.0769 (6; 3PN 1.2688: the series unreliable there); 1PN 0.6289, 2PN 0.9770 at 10."""
+    for p, v in ((10, 0.9583), (15, 0.9361), (20, 0.9359), (30, 0.9441), (50, 0.9582), (100, 0.9747), (6, 1.0769)):
+        assert PM.pn_flux_ratio(1 / p) == pytest.approx(v, abs=6e-5)
+    assert PM.pn_flux_ratio(1 / 6, 3.0) == pytest.approx(1.2688, abs=6e-5)
+    assert PM.pn_flux_ratio(0.1, 1.0) == pytest.approx(0.6289, abs=6e-5)
+    assert PM.pn_flux_ratio(0.1, 2.0) == pytest.approx(0.9770, abs=6e-5)
+    assert PM.pn_flux_ratio(0.1, 0.0) == 1.0
+    with pytest.raises(ValueError):
+        PM.pn_flux_ratio(0.1, 3.25)

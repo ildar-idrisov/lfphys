@@ -25,7 +25,8 @@ The forms, each as its source writes it (lambda in micrometres inside the formul
   between the nodes from 0.2 to 2.5 um; the largest excess elsewhere is aluminium's L edge near 17 nm (1.8 times the
   estimate).
 
-``dindex`` is the derivative d(n + i kappa)/d lambda (per nm, in the same wavelength), exact for the formulas and for the interpolant (the
+``internal_transmittance`` is tau_i = exp(-4 pi kappa d / lambda) of a path of length d through the material (the
+data sheets' quantity, reflections at the faces excluded). ``dindex`` is the derivative d(n + i kappa)/d lambda (per nm, in the same wavelength), exact for the formulas and for the interpolant (the
 derivative of the cubic, kappa' = kappa (ln kappa)'), as ``interfaces.group_delay`` needs it. Outside a material's
 range a coded refusal ``material.out_of_range``.
 
@@ -56,8 +57,9 @@ ABOUT = {
                    "glasses N-BK7, N-F2 and N-SF11 (SCHOTT's Sellmeier formula, relative to air at the wavelength in "
                    "air; κ from the internal transmittance), MgF₂ and fused silica (Dodge's and Malitson's Sellmeier "
                    "formulas), MgF₂, SiO₂ and Ta₂O₅ films, gold, silver and aluminium (measured tables, interpolated "
-                   "by a shape-preserving cubic); the derivative dn/dλ for group delays; each material's range, "
-                   "temperature, source and the check made."),
+                   "by a shape-preserving cubic); the derivative dn/dλ for group delays; the internal transmittance "
+                   "τᵢ = exp(−4πκd/λ) of a path through the material; each material's range, temperature, source and "
+                   "the check made."),
     "validity": T("each material within its stated range and at its stated temperature, as the source measured it (a "
                   "film's constants depend on its preparation); between the nodes of a table within the interpolation "
                   "error the module states"),
@@ -366,6 +368,21 @@ def dindex(material: str, lam_nm):
     m = _get(material)
     lam = m.check(lam_nm)
     return _out(m.dn(lam) + 1j * m.dkappa(lam))
+
+
+def internal_transmittance(material: str, lam_nm, d_mm):
+    """The internal transmittance tau_i = exp(-4 pi kappa d / lambda) of a path of length d_mm (mm; a number or an
+    array, >= 0) through the material at the wavelength lam_nm (nm, in the material's own reference as ``index``):
+    the fraction of the power that survives the absorption, reflections at the faces excluded (SCHOTT's definition
+    of the data sheets' tau_i, which ``index``'s kappa reproduces at the sheets' wavelengths for the thickness it was
+    taken from; tests). Outside the material's range a coded ValueError ``material.out_of_range``."""
+    d = np.asarray(d_mm, float)
+    if np.any(~np.isfinite(d)) or np.any(d < 0):
+        raise ValueError(T("a path length d ≥ 0 (mm) is needed"))
+    lam = np.asarray(lam_nm, float)
+    kap = np.asarray(index(material, lam_nm)).imag
+    out = np.exp(-4 * math.pi * kap * (d * 1e6) / lam)
+    return float(out) if np.ndim(out) == 0 else out
 
 
 def interpolation_error(material: str, lam_nm) -> tuple:

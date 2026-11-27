@@ -7,9 +7,11 @@
 //    (on a desktop it lies in the band the view leaves under them, on a phone under the view); one scale for the whole
 //    story (the plane's px per M the same at every caption of a recording); the plots shown with the clock's caption;
 //  - Explore, the default point and the grid's corners, the zoom-whirl and a circle, each launched to its end: every
-//    label inside its canvas and clear of the others; the body inside; on a phone the readouts laid over the view's
-//    corner clear of the fitted orbit's box; an earlier point's trace labelled inside the canvas; the fold «Plots …»
-//    opens the plots on a phone;
+//    label inside its canvas and clear of the others; the body inside; on a phone the readouts set under the orbit
+//    plane, not over it (STATUS V53 (p), EX2b); an earlier point's trace labelled inside the canvas; the fold «Plots …»
+//    opens the plots on a phone; the same on EX2b's «Spinning hole» (a prograde ellipse, an escape against the spin, a
+//    = 0.99 from 3 M, a long retrograde orbit, a circle) and «Inspiral» (a circle, an eccentric start, q = 3·10⁻²; its
+//    plots p(t), e(t), (e, p) behind the fold);
 //  - Lab work, every part: at 390 px the view, the step's control, «Measure» and the time bar on the screen together;
 //    the labels inside;
 //  - every screen: no horizontal scroll, no page error; screenshots of every screen per language and size.
@@ -45,6 +47,7 @@ const snap = (page) => page.evaluate(() => {
     plot: cv[1] && cv[1].__layout ? JSON.parse(JSON.stringify(cv[1].__layout)) : null, plotBox: box(cv[1]),
     cap: cap && !cap.hidden && cap.textContent ? box(cap) : null, capText: cap ? cap.textContent : "",
     readouts: rd && getComputedStyle(rd).position === "absolute" ? box(rd) : null,
+    readBox: box(rd), readPos: rd ? getComputedStyle(rd).position : null,
     bar: box([...S.querySelectorAll(".dm-bar")].find((e) => getComputedStyle(e).position === "sticky")),
     sw: document.scrollingElement.scrollWidth };
 });
@@ -81,6 +84,14 @@ async function together(page, ctlQ, bottomQ) {
   }, [ctlQ, bottomQ]);
 }
 
+const PLOTS = "Plots r(t) and 1 − dτ/dt, and what the lines are", IPLOTS = "Plots p(t), e(t) and (e, p), and what the lines are";
+const EXPLORES = [
+  [scr("explore").id, [{ r0: 20, speed: 1.1 }, { r0: 7, speed: 0.9 }, { r0: 7, speed: 1.05 }, { r0: 30, speed: 1.1 },
+    { r0: 30, speed: 0.9 }, { r0: 10, speed: 0.95 }, { r0: 15, speed: 1.0 }], PLOTS],
+  ["kerr", [{ spin_dir: "a09p", r0: 10, speed: 1.1 }, { spin_dir: "a09r", r0: 5, speed: 1.1 }, { spin_dir: "a099p", r0: 3, speed: 1.1 },
+    { spin_dir: "a05r", r0: 7, speed: 1.1 }, { spin_dir: "a0", r0: 15, speed: 1.0 }, { spin_dir: "a09r", r0: 15, speed: 1.1 }], PLOTS],
+  ["inspiral", [{ q: 0.01, start: "c10" }, { q: 0.001, start: "e20" }, { q: 0.03, start: "e10" }], IPLOTS],
+];
 const br = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 async function open(ctx, screen) {
   const page = await ctx.newPage();
@@ -135,24 +146,25 @@ for (const [W, H] of SIZES) {
     check(`${tag} watch: no page error`, !errs.length, { errs });
     await ctx.close();
   }
-  // --- Explore: the default point, the corners, the zoom-whirl, a circle ------------------------------------------------
-  {
-    const ex = scr("explore");
+  // --- Explore: the default point, the corners, the zoom-whirl, a circle; EX2b's «Spinning hole» and «Inspiral» --------
+  for (const [sid, pts, plotsMsgid] of EXPLORES) {
     const ctx = await br.newContext({ viewport: { width: W, height: H } });
-    const { page, errs } = await open(ctx, ex.id);
-    const X = `(window.__lfExplore || {})[${JSON.stringify(ex.id)}]`;
+    const { page, errs } = await open(ctx, sid);
+    const X = `(window.__lfExplore || {})[${JSON.stringify(sid)}]`;
     await page.waitForFunction(`${X} && ${X}.point()`, null, { timeout: 30000 });
     const mf = await page.evaluate(`${X}.atlas.manifest`);
     const grid = Object.fromEntries(mf.controls.map((c) => [c.param, c.values]));
     const pick = async (vals) => {
-      await page.evaluate(([v, g]) => {
-        const E = (window.__lfExplore || {}).explore;
+      await page.evaluate(([v, g, id]) => {
+        const E = (window.__lfExplore || {})[id];
         for (const [p, x] of Object.entries(v)) {
           if (E.values()[p] === x) continue;
-          document.querySelectorAll(`.dm-screen:not([hidden]) .dm-ctl[data-param="${p}"] .dm-detent`)[g[p].indexOf(x)].click();
+          const row = document.querySelector(`.dm-screen:not([hidden]) .dm-ctl[data-param="${p}"]`);
+          const btn = row.querySelector(`button[data-value='${JSON.stringify(x)}']`);
+          if (btn) btn.click(); else row.querySelectorAll(".dm-detent")[g[p].indexOf(x)].click();
         }
-      }, [vals, grid]);
-      await page.waitForFunction(([v]) => { const p = (window.__lfExplore || {}).explore.point(); return p && Object.entries(v).every(([k, x]) => p.values[k] === x); }, [vals], { timeout: 20000 });
+      }, [vals, grid, sid]);
+      await page.waitForFunction(([v, id]) => { const p = (window.__lfExplore || {})[id].point(); return p && Object.entries(v).every(([k, x]) => p.values[k] === x); }, [vals, sid], { timeout: 30000 });
       await settle(page);
     };
     // ▶ Launch, then the time bar to the point's end (the flight itself takes a minute of played time at the far points)
@@ -163,8 +175,6 @@ for (const [W, H] of SIZES) {
       await page.waitForFunction(`!${X}.state.playing`, null, { timeout: 30000 });
       await settle(page);
     };
-    const pts = [{ r0: 20, speed: 1.1 }, { r0: 7, speed: 0.9 }, { r0: 7, speed: 1.05 }, { r0: 30, speed: 1.1 }, { r0: 30, speed: 0.9 },
-      { r0: 10, speed: 0.95 }, { r0: 15, speed: 1.0 }];
     const bad = [];
     for (const [j, v] of pts.entries()) {
       await pick(v);
@@ -173,33 +183,41 @@ for (const [W, H] of SIZES) {
       const lo = labelsOk(s.orb), lp = labelsOk(s.plot);
       const L = s.orb;
       const body = L && L.body && L.body.x >= 0 && L.body.x <= L.w && L.body.y >= 0 && L.body.y <= L.h;
-      // the fitted orbit's box (centre ± R) on the page, and the readouts laid over the stage on a phone
+      // the fitted orbit's box (centre ± R) on the page, and readouts that would lie over the stage
       const ob = L && s.orbBox ? { l: s.orbBox.l + L.centre.x - L.R * L.scale, r: s.orbBox.l + L.centre.x + L.R * L.scale,
         t: s.orbBox.t + L.centre.y - L.R * L.scale, b: s.orbBox.t + L.centre.y + L.R * L.scale } : null;
       const covered = s.readouts && ob && meets(s.readouts, ob);
-      if (!lo.ok || !lp.ok || !body || covered) bad.push({ v, lo, lp, body: L && L.body, covered, ob, readouts: s.readouts });
-      if (j === 0 || j === 5) await page.screenshot({ path: `${SHOTS}/u34_explore_r${v.r0}_v${v.speed}_${LANG}_${tag}.png` });
+      // a phone (STATUS V53 (p)): the readouts in their own row under the plane, inside the page's width
+      const under = !phone || (s.readPos === "static" && s.readBox && s.orbBox && s.readBox.t >= s.orbBox.b - 1 && s.readBox.r <= W + 0.5);
+      if (!lo.ok || !lp.ok || !body || covered || !under) bad.push({ v, lo, lp, body: L && L.body, covered, under, ob, readouts: s.readBox, orb: s.orbBox });
+      if (j === 0 || j === pts.length - 1) await page.screenshot({ path: `${SHOTS}/u34_${sid}_p${j}_${LANG}_${tag}.png` });
     }
-    check(`${tag} explore: at ${pts.length} points launched to their end the labels are inside and apart, the body inside${phone ? ", the readouts clear of the orbit" : ""}`,
+    check(`${tag} ${sid}: at ${pts.length} points launched to their end the labels are inside and apart, the body inside${phone ? ", the readouts in a row under the plane" : ""}`,
       !bad.length, { bad: bad.slice(0, 2) });
-    // an earlier point's trace, labelled with what differs, inside the canvas
     const s2 = await snap(page);
-    const traceLab = (s2.orb && s2.orb.labels || []).filter((q) => q.kind === "trace");
-    check(`${tag} explore: earlier points are traces labelled inside the canvas («${traceLab.length ? traceLab[traceLab.length - 1].text : ""}»)`,
-      traceLab.length >= 1 && traceLab.every((q) => q.x0 >= 0 && q.x1 <= s2.orb.w && q.y0 >= 0 && q.y1 <= s2.orb.h), { traceLab });
+    if (sid !== "inspiral") {  // an earlier point's trace, labelled with what differs, inside the canvas (the inspiral keeps none)
+      const traceLab = (s2.orb && s2.orb.labels || []).filter((q) => q.kind === "trace");
+      check(`${tag} ${sid}: earlier points are traces labelled inside the canvas («${traceLab.length ? traceLab[traceLab.length - 1].text : ""}»)`,
+        traceLab.length >= 1 && traceLab.every((q) => q.x0 >= 0 && q.x1 <= s2.orb.w && q.y0 >= 0 && q.y1 <= s2.orb.h), { traceLab });
+    } else {
+      check(`${tag} ${sid}: the plots are the inspiral's p(t), e(t) and (e, p)`, !!s2.plot && (s2.plot.inspiral || (phone && s2.plot.w === 0)), { plot: s2.plot && { inspiral: s2.plot.inspiral, w: s2.plot.w } });
+    }
     if (phone) {  // the plots fold under the plane; the fold opens them
       const before = await snap(page);
       await page.locator(".dm-screen:not([hidden]) .u34-foldbtn").click();
       await settle(page);
       const after = await snap(page);
-      check(`${tag} explore: the plots fold under the plane and «${tr("Plots r(t) and 1 − dτ/dt, and what the lines are").slice(0, 20)}…» opens them`,
-        !before.plotBox && after.plotBox && after.plotBox.b - after.plotBox.t > 150, { before: before.plotBox, after: after.plotBox });
+      const fold = await page.locator(".dm-screen:not([hidden]) .u34-foldbtn").textContent();
+      check(`${tag} ${sid}: the plots fold under the plane and «${fold.slice(2, 24)}…» opens them`,
+        !before.plotBox && after.plotBox && after.plotBox.b - after.plotBox.t > 150 && fold.includes(tr(plotsMsgid)) && labelsOk(after.plot).ok,
+        { before: before.plotBox, after: after.plotBox, fold, lp: labelsOk(after.plot) });
+      if (sid === "inspiral") await page.screenshot({ path: `${SHOTS}/u34_${sid}_plots_${LANG}_${tag}.png`, fullPage: true });
       await page.locator(".dm-screen:not([hidden]) .u34-foldbtn").click();
       const vis = await together(page, ".dm-ctl", ".dm-bar");
-      check(`${tag} explore: the view, a control and the time bar on the screen together, the control between them`, vis.ok, vis);
+      check(`${tag} ${sid}: the view, a control and the time bar on the screen together, the control between them`, vis.ok, vis);
     }
-    check(`${tag} explore: no horizontal scroll`, s2.sw <= W, { sw: s2.sw });
-    check(`${tag} explore: no page error`, !errs.length, { errs });
+    check(`${tag} ${sid}: no horizontal scroll`, s2.sw <= W, { sw: s2.sw });
+    check(`${tag} ${sid}: no page error`, !errs.length, { errs });
     await ctx.close();
   }
   // --- Lab work: every part ----------------------------------------------------------------------------------------------

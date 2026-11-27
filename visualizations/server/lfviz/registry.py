@@ -175,9 +175,77 @@ def load(viz_id: str) -> dict:
         viz.setdefault("ui", aud["ui"])
         viz.setdefault("kind", "playground" if aud["id"] == "playground" else "demo")
     problems = check(viz)
+    # the measurables a world keeps as its module's MEASURABLES (the list its header sends; EX2b §7 F3-2): checked here,
+    # before any run; a world that builds them per run (s03) has them checked with its atlas (site/atlas.py)
+    ms = getattr(mod, "MEASURABLES", None)
+    if isinstance(ms, (list, tuple)):
+        problems += _check_measurables(list(ms), viz)
+        # the ids of its log10 measurables, for the catalogue's instruments (screens_of: the printed task sheet lists a
+        # log10 instrument «on the log₁₀ scale» without a header at hand)
+        viz["log10_measurables"] = sorted(m["id"] for m in ms if isinstance(m, dict) and m.get("log10") is True
+                                          and isinstance(m.get("id"), str))
     if problems:
         raise ValueError(f"{viz_id}/viz.py: " + "; ".join(problems))
     return viz
+
+
+def _check_measurables(ms, viz: dict | None = None, where: str = "measurables") -> list[str]:
+    """What is wrong with a world's measurables (its header's ``measurables``: ``[{id, label, unit?, sigma?, ref?,
+    ref_label?, log10?}]``; EX2 §5 F4, F7; EX2b §7 F3-2): a list of maps with unique ids; ``sigma`` and ``ref`` name
+    other measurables of the list. ``log10: true`` declares that the measurable holds the base-10 logarithm of its
+    quantity (u37's p-values reach below the double's 10⁻³⁰⁸), written «10^−149.9» (``explore.js log10Text``): it is a
+    pure number (no unit), has no ``sigma`` (an error of the logarithm is not a readout's error), and its ``ref`` is a
+    log10 measurable too, while no other measurable takes a log10 one as its ``sigma`` or ``ref`` (a logarithm beside a
+    value would be read as the value). With ``viz``, its lab instruments: only a readout without ``sigma`` reads a log10
+    measurable (a counter reads a whole count; a ruler, a protractor or a stopwatch a length, an angle or a time), and no
+    instrument's ``sigma`` names one."""
+    if not isinstance(ms, list):
+        return [f"{where}: a list of {{id, label, unit?, sigma?, ref?, ref_label?, log10?}}"]
+    out, ids, log = [], set(), set()
+    for m in ms:
+        if not isinstance(m, dict) or not isinstance(m.get("id"), str) or not m["id"]:
+            out.append(f"{where}: {m!r} is not a map with an id (a string)")
+            continue
+        if m["id"] in ids:
+            out.append(f"{where}: the id {m['id']!r} twice")
+        ids.add(m["id"])
+        if "log10" in m and not isinstance(m["log10"], bool):
+            out.append(f"{where}: {m['id']}: log10 is true or false (the measurable holds the base-10 logarithm of "
+                       f"its quantity)")
+        elif m.get("log10"):
+            log.add(m["id"])
+    for m in ms:
+        if not isinstance(m, dict) or not isinstance(m.get("id"), str) or not m["id"]:
+            continue
+        w = f"{where}: {m['id']}"
+        for k in ("sigma", "ref"):
+            if m.get(k) is not None and (m[k] not in ids or m[k] == m["id"]):
+                out.append(f"{w}: its {k} {m[k]!r} is not another measurable of the list")
+        if m["id"] in log:
+            if m.get("unit") not in (None, ""):
+                out.append(f"{w}: a log10 measurable is a pure number (the logarithm of a quantity without a unit), "
+                           f"not {m['unit']!r}")
+            if m.get("sigma") is not None:
+                out.append(f"{w}: a log10 measurable has no sigma (its readout is «10^−149.9», without an error)")
+            if m.get("ref") is not None and m["ref"] in ids and m["ref"] not in log:
+                out.append(f"{w}: the reference of a log10 measurable is a log10 measurable too ({m['ref']!r} is not)")
+        else:
+            for k in ("sigma", "ref"):
+                if m.get(k) in log:
+                    out.append(f"{w}: its {k} {m[k]!r} is a log10 measurable (a logarithm beside a value)")
+    for sc in (viz or {}).get("screens") or []:
+        if not isinstance(sc, dict) or sc.get("kind") != "lab" or not isinstance(sc.get("instruments"), dict):
+            continue
+        for iid, d in sc["instruments"].items():
+            if not isinstance(d, dict):
+                continue
+            w = f"screen {sc.get('id')}: instrument {iid}"
+            if d.get("reads") in log and (d.get("kind") != "readout" or d.get("sigma") is not None):
+                out.append(f"{w}: reads the log10 measurable {d['reads']!r}: only a readout without sigma reads a "
+                           f"logarithm")
+            if d.get("sigma") in log:
+                out.append(f"{w}: its sigma {d['sigma']!r} is a log10 measurable")
+    return out
 
 
 def _is_text(x) -> bool:
@@ -1252,7 +1320,8 @@ def screens_of(viz: dict) -> list[dict]:
     Explore screen and each lab step with the id of its atlas (``atlases_of``; a step on an Explore screen's atlas has
     ``shared: true``, the screen's atlas id and its spec, EX2 §5 F9); a lab step's ``laws`` (the world's computed values
     for the bench: «Computed for this bench», EX2 §5 F6 (d)), ``overlays`` and ``readouts`` are always lists; the
-    worksheet is the task sheet (``record_rows`` filled in)."""
+    worksheet is the task sheet (``record_rows`` filled in); an instrument reading a log10 measurable of the world's
+    ``MEASURABLES`` has ``log10: true`` (EX2b §7 F3-2; a world building its measurables per run: from the header)."""
     out = []
     for sc in viz.get("screens") or []:
         kind = sc["kind"]
@@ -1273,7 +1342,10 @@ def screens_of(viz: dict) -> list[dict]:
                 instr[iid] = {"kind": i["kind"], "label": i["label"], "unit": i["unit"], "division": div,
                               "error": err, "sigma": i.get("sigma"), "reads": i.get("reads"),
                               "manual": bool(i.get("manual")), "error_note": i.get("error_note"),
-                              "event": i.get("event")}
+                              "event": i.get("event"),
+                              # reads a log10 measurable of the module's MEASURABLES (load; EX2b §7 F3-2): lab.js
+                              # instrumentText writes «on the log₁₀ scale», on the step card and the printed sheet
+                              "log10": i.get("reads") in (viz.get("log10_measurables") or ())}
             steps = []
             for st in sc["steps"]:
                 screen = shared_screen(viz, st)

@@ -323,3 +323,215 @@ def test_step_wise_advance_and_exact_state():
     a1 = [o.advance(0.37) for _ in range(3)]
     a2 = [o2.advance(0.37) for _ in range(3)]
     assert a1 == a2
+
+
+# --- equatorial launches in the ring frame (EX2b design §4.4, E34K) ------------------------------------------------
+from lfphys.codes import code_of  # noqa: E402
+from lfphys.core.gravity import kerr_newman as KN, orbit_stream as OS  # noqa: E402
+
+A_EBH = math.sqrt(0.75)  # Exploring Black Holes, ch. 19: a/M = (3/4)^(1/2)
+# Table 19.1 (ch. 19, «Numerical values at r = 20M and r = rISCO for a/M = (3/4)^1/2»), read in the downloaded text of
+# Ch19OrbitingSpin180113v1.pdf (sha256 44abdd0fc35cb748...): rows R^2, R, omega, r H, r H/R; Type 1 (circular) L, E,
+# v_ring; transfer L, E and v_ring at both radii; insert (E = 1.001) L and v_ring at r = 20M
+EBH_20 = {"R2": 400.825000, "R": 20.0206144, "omega": 2.16060726e-4, "rH": 18.9934199, "rH/R": 0.948693158,
+          "L1": 4.71249561, "E1": 0.975638130, "v1": 0.229120545, "Ltr": 2.67868702, "Etr": 0.957725762,
+          "vtr": 0.132614709, "Lins": 6.64372495, "Eins": 1.001, "vins": 0.314955478}
+EBH_ISCO = {"r": 2.53733195, "R2": 7.77922558, "R": 2.78912631, "omega": 0.0877499695, "rH": 1.45375016,
+            "rH/R": 0.521220626, "L1": 2.20853040, "E1": 0.858636605, "v1": 0.620784509, "vtr": 0.692683307}
+
+
+def test_ring_frame_against_exploring_black_holes_table_19_1():
+    """Both columns of Table 19.1 to 1e-8 (the table prints nine digits; its v_ring at the ISCO, 0.620784509, is one
+    unit of the ninth digit below the computed 0.62078450989)."""
+    assert kerr.isco(A_EBH) == pytest.approx(EBH_ISCO["r"], abs=1e-8)
+    for r, tab in ((20.0, EBH_20), (kerr.isco(A_EBH), EBH_ISCO)):
+        alpha, varpi, omega = KO.ring_frame(A_EBH, r)
+        got = {"R2": varpi * varpi, "R": varpi, "omega": omega, "rH": alpha * varpi, "rH/R": alpha}
+        for k, v in got.items():
+            assert v == pytest.approx(tab[k], abs=1e-8 * max(1.0, abs(tab[k]))), (r, k, v, tab[k])
+        v1 = KO.circular_ring_speed(A_EBH, r)
+        E1, L1 = KO.ring_to_constants(A_EBH, r, 0.0, v1)
+        assert (v1, E1, L1) == pytest.approx((tab["v1"], tab["E1"], tab["L1"]), abs=1e-8)
+        # the transfer orbit's tangential ring speed at both of its ends from the table's E and L (eq. (24))
+        v_r, v_tr = KO.ring_velocity(A_EBH, r, EBH_20["Etr"], EBH_20["Ltr"])
+        assert v_r == 0.0 and v_tr == pytest.approx(tab["vtr"], abs=1e-8)
+    # the insertion: E = 1.001 and tangential motion at r = 20M
+    E, L = KO.ring_to_constants(A_EBH, 20.0, 0.0, EBH_20["vins"])
+    assert (E, L) == pytest.approx((EBH_20["Eins"], EBH_20["Lins"]), abs=1e-8)
+    # the transfer orbit launched from r = 20M at its tabulated speed turns at the ISCO (the nine digits of v give
+    # r_peri to ~1e-7)
+    d = KO.equatorial_launch(A_EBH, 20.0, 0.0, EBH_20["vtr"])
+    assert d["kind"] == "bound" and d["r_apo"] == 20.0 and d["r_peri"] == pytest.approx(EBH_ISCO["r"], abs=2e-7)
+    assert KO.equatorial_launch(A_EBH, 20.0, 0.0, EBH_20["vins"])["kind"] == "escape"
+
+
+def test_ring_frame_is_the_static_frame_at_zero_spin():
+    """a = 0: alpha = sqrt(1 - 2/r), varpi = r, omega = 0, and the launch is orbit_stream's static-observer launch
+    (E, L and E^2 - 1 to the rounding)."""
+    for r in (2.5, 6.0, 37.0, 1e3, 3.1e7):
+        alpha, varpi, omega = KO.ring_frame(0.0, r)
+        assert alpha == pytest.approx(math.sqrt(1 - 2 / r), rel=1e-15) and varpi == r and omega == 0.0
+        for vr, vp in ((0.0, 0.3), (0.1, -0.2), (-0.05, 1.9e-4), (0.0, 0.0)):
+            d = KO._launch(0.0, r, vr, vp)
+            k = OS.local_velocity_to_constants(r, vr, vp)
+            assert d["E"] == pytest.approx(k["e"], rel=4e-16) and d["L"] == pytest.approx(k["l"], rel=4e-16, abs=0)
+            assert d["em1"] == pytest.approx(k["em1"], rel=1e-14)
+
+
+@pytest.mark.parametrize("chi", [0.3, A_EBH, 0.9, 0.99])
+def test_ring_launch_against_the_metric_and_kerr_newman(chi):
+    """Independent routes: kerr_newman.momentum_from_zamo (q = 0, theta = pi/2) gives the same E and L; the
+    4-velocity built from E, L and dr/dlambda through the Mino-time rates has g(u, u) = -1 with kerr_geodesics.metric,
+    -u_t = E, u_phi = L; E^2 - 1 equals the 40-digit difference; ring_velocity inverts the launch."""
+    rp = 1 + math.sqrt(1 - chi * chi)
+    for r in (rp * 1.01, rp + 0.3, 3.0, 12.0, 400.0):
+        for vr, vp in ((0.0, 0.4), (0.3, -0.5), (-0.6, 0.1), (0.2, 0.0)):
+            d = KO._launch(chi, r, vr, vp)
+            p = KN.momentum_from_zamo(r, math.pi / 2, chi, 0.0, v=(vr, 0.0, vp))
+            assert d["E"] == pytest.approx(-p[0], rel=1e-14) and d["L"] == pytest.approx(p[3], rel=1e-14, abs=1e-15)
+            dt, dphi, dtau = KO.equatorial_rates(chi, d["E"], d["L"], r)
+            u = np.array([dt, d["rdot"], 0.0, dphi]) / dtau
+            g = KG.metric(r, math.pi / 2, chi)
+            assert float(u @ g @ u) == pytest.approx(-1.0, abs=1e-12)
+            assert -float((g @ u)[0]) == pytest.approx(d["E"], rel=1e-12)
+            assert float((g @ u)[3]) == pytest.approx(d["L"], rel=1e-12, abs=1e-12)
+            with mp.workdps(40):
+                al, vpw, om = (mp.mpf(x) for x in KO.ring_frame(chi, r))
+                gm = 1 / mp.sqrt(1 - mp.mpf(vr) ** 2 - mp.mpf(vp) ** 2)
+                em1 = (gm * (al + om * vpw * mp.mpf(vp))) ** 2 - 1
+            assert d["em1"] == pytest.approx(float(em1), rel=1e-13)
+            assert KO.ring_velocity(chi, r, d["E"], d["L"], d["rdot"]) == pytest.approx((vr, vp), abs=1e-14)
+
+
+@pytest.mark.parametrize("chi", [0.0, 0.5, 0.9, 0.99])
+@pytest.mark.parametrize("pro", [True, False])
+def test_circular_ring_speed_and_frequency(chi, pro):
+    """The circular orbit's ring speed equals Exploring Black Holes' eq. (24) with kerr.circular_e_l's E, L; launched
+    at it, the orbit is circular (a double root) with dphi/dt = +-1/(r^{3/2} +- a) (Stella, Vietri & Morsink 1999,
+    eq. (1)) to 1e-12, and the epicyclic limit of the stable circle's advance is eq. (2)."""
+    rph = kerr.photon_orbit(chi, pro)
+    for r in (rph * 1.05, kerr.isco(chi, pro) * 1.2, 15.0, 100.0, 1e4):
+        v = KO.circular_ring_speed(chi, r, pro)
+        E, L = kerr.circular_e_l(r, chi, pro)
+        alpha, varpi, omega = KO.ring_frame(chi, r)
+        assert v == pytest.approx(alpha * L / (varpi * (E - omega * L)), rel=1e-12)
+        assert (v > 0) == pro and abs(v) < 1
+        d = KO.equatorial_launch(chi, r, 0.0, v)
+        assert d["kind"] == "circular" and d["start_turning"]
+        assert (d["E"], d["L"]) == pytest.approx((E, L), rel=1e-12)
+        s = 1 if pro else -1
+        assert d["dphi_dt"] == pytest.approx(s / (r ** 1.5 + s * chi), rel=1e-12)
+        assert d["Omega"] == s / (r ** 1.5 + s * chi)
+        if d["stable"]:
+            ratio = 1 - 6 / r + s * 8 * chi / r ** 1.5 - 3 * chi * chi / r ** 2  # (nu_r/nu_phi)^2, eq. (2)
+            # the advance is the small difference |Upsilon_phi|/Upsilon_r - 1 of KerrOrbit's elliptic frequencies:
+            # at r = 1e4 (advance 2e-3 rad) their ~1e-12 relative rounding is 1e-8 of it (measured 6e-9)
+            tol = 1e-11 if r <= 100 else 1e-7
+            assert d["advance"] == pytest.approx(2 * math.pi * (ratio ** -0.5 - 1), rel=tol)
+            assert d["period_r"] == pytest.approx(2 * math.pi / abs(d["Omega"]) / math.sqrt(ratio), rel=1e-11)
+
+
+@pytest.mark.parametrize("chi", [0.0, 0.5, 0.9, 0.99])
+@pytest.mark.parametrize("pro", [True, False])
+def test_nearly_circular_launches_approach_the_epicyclic_limit(chi, pro):
+    """Launches at 1 + 1e-3 and 1 + 2e-3 of the circular speed: the advance per radial period, less the epicyclic
+    value (2) at each orbit's own p, extrapolated in e^2 to e = 0, vanishes to 1e-5 of the advance. (The design's form
+    - the advance itself extrapolated in e^2 and compared at r0 - leaves the first-order term of p = r0 (1 + e): it is
+    off by 1e-3 to 1e-2; checked below.)"""
+    s = 1 if pro else -1
+
+    def epi(p):
+        return 2 * math.pi * ((1 - 6 / p + s * 8 * chi / p ** 1.5 - 3 * chi * chi / p ** 2) ** -0.5 - 1)
+    for r0 in (12.0, 20.0, 50.0):
+        vc = KO.circular_ring_speed(chi, r0, pro)
+        ds = [KO.equatorial_launch(chi, r0, 0.0, k * vc) for k in (1.001, 1.002)]
+        assert all(d["kind"] == "bound" and d["r_peri"] == r0 for d in ds)
+        e2 = [d["e"] ** 2 for d in ds]
+        dl = [d["advance"] - epi(d["p"]) for d in ds]
+        assert abs(dl[0] - e2[0] * (dl[1] - dl[0]) / (e2[1] - e2[0])) <= 1e-5 * epi(r0)
+        adv = [d["advance"] for d in ds]
+        literal = adv[0] - e2[0] * (adv[1] - adv[0]) / (e2[1] - e2[0])
+        assert abs(literal - epi(r0)) > 1e-3 * epi(r0)
+
+
+@pytest.mark.parametrize("chi", [0.0, 0.5, 0.9, 0.99])
+@pytest.mark.parametrize("pro", [True, False])
+def test_launches_across_the_isco(chi, pro):
+    """At r_ISCO (1 + 1e-3) a launch at 1 - 1e-8 of the circular speed stays bound and at r_ISCO (1 - 1e-3) it plunges.
+    The well outside the ISCO holds only a small deficit (about 3e-7 of the speed at 1e-3 outside, growing as the
+    square of the distance): at the design's 1 - 1e-4 both launches plunge (checked)."""
+    ri = kerr.isco(chi, pro)
+    out, ins = ri * (1 + 1e-3), ri * (1 - 1e-3)
+    d = KO.equatorial_launch(chi, out, 0.0, (1 - 1e-8) * KO.circular_ring_speed(chi, out, pro))
+    assert d["kind"] == "bound" and d["r_apo"] == out and d["r_peri"] > ri * (1 - 1e-3)
+    assert d["advance"] > 0 and d["orbit"] is not None
+    d = KO.equatorial_launch(chi, ins, 0.0, (1 - 1e-8) * KO.circular_ring_speed(chi, ins, pro))
+    assert d["kind"] == "plunge" and d["r_peri"] is None and d["r_apo"] == ins
+    for r in (out, ins):
+        assert KO.equatorial_launch(chi, r, 0.0, (1 - 1e-4) * KO.circular_ring_speed(chi, r, pro))["kind"] == "plunge"
+
+
+def test_turning_points_are_roots_of_the_radial_potential():
+    """The launch's (dr/dlambda)^2 equals R(r0) (kerr.radial_potential, an independent formula); its turning points
+    are roots of R; the bound orbit's KerrOrbit has them as r1, r2."""
+    for chi, r0, vr, vp in ((0.9, 10.0, 0.05, 0.325), (0.99, 3.0, -0.05, 0.54), (0.0, 12.0, 0.02, 0.31),
+                            (0.9, 30.0, -0.05, -0.196), (0.9, 30.0, 0.02, -0.188)):
+        d = KO.equatorial_launch(chi, r0, vr, vp)
+        scale = (d["E"] * (r0 * r0 + chi * chi)) ** 2 + (r0 * r0) * (r0 * r0 + (d["L"] - chi * d["E"]) ** 2)
+        assert d["rdot"] ** 2 == pytest.approx(kerr.radial_potential(r0, d["E"], d["L"], chi), abs=1e-14 * scale)
+        R, _ = KO.equatorial_potential(chi, d["em1"], d["L"], d["L"] - chi * d["E"], r0)
+        assert R == pytest.approx(kerr.radial_potential(r0, d["E"], d["L"], chi), abs=1e-14 * scale)
+        assert d["kind"] == "bound", d["kind"]
+        for rt in (d["r_peri"], d["r_apo"]):
+            sc = (d["E"] * (rt * rt + chi * chi)) ** 2 + rt * rt * (rt * rt + (d["L"] - chi * d["E"]) ** 2)
+            assert abs(kerr.radial_potential(rt, d["E"], d["L"], chi)) <= 1e-13 * sc
+        o = d["orbit"]
+        assert (o.r1, o.r2) == pytest.approx((d["r_apo"], d["r_peri"]), rel=1e-14)
+        assert d["r_peri"] < r0 < d["r_apo"]
+
+
+def test_launch_kinds_and_refusals():
+    """Plunges, escapes, an unstable circle, and the refusals with their codes (the Schwarzschild launch's codes:
+    orbit.no_circular below the photon orbit, orbit.superluminal, gr.inside_horizon, orbit.horizon; kerr.spin)."""
+    assert KO.equatorial_launch(0.9, 7.0, 0.0, 1.1 * KO.circular_ring_speed(0.9, 7.0, False))["kind"] == "escape"
+    d = KO.equatorial_launch(0.9, 7.0, 0.0, KO.circular_ring_speed(0.9, 7.0, False))
+    assert d["kind"] == "circular" and not d["stable"] and d["orbit"] is None
+    d = KO.equatorial_launch(0.9, 5.0, 0.0, KO.circular_ring_speed(0.9, 5.0, False))  # inside r_mb: E > 1
+    assert d["kind"] == "circular" and d["E"] > 1 and r_mb_check(0.9, 5.0)
+    assert KO.equatorial_launch(0.9, 1.8, -0.1, 0.3)["kind"] == "plunge"  # inside the ergosphere
+    assert KO.equatorial_launch(0.9, 20.0, 0.99, 0.0)["kind"] == "escape"
+    assert KO.equatorial_launch(0.0, 20.0, -0.3, 0.0)["kind"] == "plunge"
+    for fn, args, code in ((KO.circular_ring_speed, (0.9, 3.0, False), "orbit.no_circular"),
+                           (KO.circular_ring_speed, (0.0, 3.0, True), "orbit.no_circular"),
+                           (KO.ring_to_constants, (0.9, 5.0, 0.8, 0.7), "orbit.superluminal"),
+                           (KO.ring_frame, (0.9, 1.4, ), "gr.inside_horizon"),
+                           (KO.ring_frame, (1.0, 5.0), "kerr.spin"),
+                           (KO.equatorial_launch, (0.9, 5.0, 0.0, 0.3, 6.0), "orbit.horizon")):
+        with pytest.raises(ValueError) as ex:
+            fn(*args)
+        assert code_of(ex.value) == code, (fn.__name__, args, code_of(ex.value))
+
+
+def r_mb_check(chi, r):
+    return kerr.photon_orbit(chi, False) < r < kerr.marginally_bound(chi, False)
+
+
+def test_the_design_tables():
+    """EX2b design §4.2 (ISCOs, photon orbits, ring speeds at the ISCO, printed to four digits) and cells of §4.5's
+    grid (advance per radial period in degrees, apoapsis, T_r in GM/c^3, as printed), from the launch."""
+    rows = {0.5: (1.8660, 4.2330, 7.5546, 2.3473, 3.5321, 0.5616, 0.4563),
+            0.9: (1.4359, 2.3209, 8.7174, 1.5579, 3.9103, 0.6245, 0.4291),
+            0.99: (1.1411, 1.4545, 8.9719, 1.1676, 3.9911, 0.5969, 0.4237)}
+    for chi, (rh, ip, ir, pp, pr, vp, vr) in rows.items():
+        got = (KO._horizons(chi)[0], kerr.isco(chi, True), kerr.isco(chi, False), kerr.photon_orbit(chi, True),
+               kerr.photon_orbit(chi, False), KO.circular_ring_speed(chi, kerr.isco(chi, True), True),
+               -KO.circular_ring_speed(chi, kerr.isco(chi, False), False))
+        assert got == pytest.approx((rh, ip, ir, pp, pr, vp, vr), abs=5e-5)
+    cells = [(0.0, True, 7.0, 182.6, 24.5, 521), (0.0, True, 10.0, 120.4, 22.0, 515),
+             (0.5, True, 5.0, 218.3, 17.5, 333), (0.5, False, 7.0, 200.3, 64.9, 1564),
+             (0.9, True, 3.0, 323.7, 8.4, 151), (0.9, False, 10.0, 159.0, 34.9, 850),
+             (0.99, True, 3.0, 292.8, 6.3, 117), (0.99, False, 15.0, 99.8, 32.1, 880)]
+    for chi, pro, r0, adv, ra, tr in cells:
+        d = KO.equatorial_launch(chi, r0, 0.0, 1.1 * KO.circular_ring_speed(chi, r0, pro))
+        assert d["kind"] == "bound"
+        assert (round(math.degrees(d["advance"]), 1), round(d["r_apo"], 1), round(d["period_r"])) == (adv, ra, tr)

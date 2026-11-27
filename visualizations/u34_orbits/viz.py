@@ -15,7 +15,14 @@ What the run computes (README.md of this folder has the model in full):
 * checks against closed forms: the exact elliptic integral of the advance, the weak-field formula 6 pi M/p (leading
   order), dtau/dt = sqrt(1 - 3M/r) and Kepler's period on circular orbits, the cycloid of a radial fall, the
   impact speed, an independent second integration scheme; in a Newton world energy, angular momentum, Kepler's
-  period and the closed ellipse.
+  period and the closed ellipse;
+* around a spinning hole (spin a > 0; EX2b design lfphys/sources/explore_EX2b_2026-11-27_design.md §4): the equatorial
+  Kerr geodesic launched in the ring frame (lfphys.core.gravity.kerr_orbit_stream), prograde or retrograde, checked
+  against KerrOrbit's closed-form advance and radial period, the roots of R(r), the circular orbits' closed forms and the
+  proper time to the horizon by quadrature; the twin (the same launch the other way round) as a ghost;
+* a body of mass ratio q > 0 (EX2b §5): the adiabatic inspiral by the leading-order fluxes, the transition and the
+  plunge (lfphys.theories.approx.inspiral), its osculating elements checked against a second integration of the
+  averaged rates, the size of the next post-Newtonian orders stated at every point.
 """
 
 from __future__ import annotations
@@ -28,11 +35,11 @@ from lfviz.params import Param, Schema
 from lfviz.sim import Simulation as BaseSimulation
 
 from lfphys.core.constants import AU, C, DAY, GM_SUN, R_SUN
-from lfphys.core.gravity import kerr, orbit_stream, orbits
+from lfphys.core.gravity import kerr, kerr_orbits, orbit_stream, orbits
 from lfphys.i18n import T, text_of
-from lfphys.theories.approx import ppn
+from lfphys.theories.approx import inspiral, peters_mathews, ppn
 
-from .engine.body import GRTrack, NewtonTrack
+from .engine.body import GRTrack, InspiralTrack, KerrTrack, NewtonTrack
 
 # Mercury: NASA NSSDCA Mercury Fact Sheet, J2000 mean elements (a = 0.38709893 AU, e = 0.20563069); the GR perihelion
 # advance 42.98"/century: Will, Living Rev. Relativ. 17, 4 (2014), Eq. (65) with gamma = beta = 1 and no solar J2.
@@ -52,8 +59,13 @@ APSIS_PHASE_NEWTON = 2e-13  # Newton: the apsis direction ~ (integration error ~
 ARCSEC = math.pi / 180.0 / 3600.0
 
 LAWS = [("GR", T("GR (Schwarzschild)")), ("newton", T("Newton (approximation)"))]
-LIVE_INIT = ("r0", "speed", "angle")
+LIVE_INIT = ("r0", "speed", "angle", "direction")
 G_LAWS, G_BODY, G_LAUNCH, G_VIEW = T("Laws"), T("Central body"), T("Launch of the body"), T("Display")
+G_SMALL = T("Orbiting body")
+SPIN_MAX = 0.999   # the schema's largest spin (the extremal hole a = M is excluded: kerr.spin)
+INSPIRAL_PLAYED_S = 25.0  # «pace: inspiral»: the whole inspiral in this many played seconds (EX2b §5.5)
+FAR_R0 = 10.0      # an unbound orbit's event «far»: beyond FAR_R0 × r₀ (a screen's stop: the escape itself is at 1000 r₀)
+DIRECTIONS = [("prograde", T("prograde (with the hole's spin)")), ("retrograde", T("retrograde (against the spin)"))]
 
 
 def _p(*a, **k):
@@ -81,6 +93,10 @@ SCHEMA = Schema([
     _p("radius_km", T("Radius of the body, km (0: a black hole)"), "float", 0.0, group=G_BODY, min=0.0, max=1e8,
        help=T("In GR the radius must be larger than 2M (otherwise the body is a black hole: set 0). The exterior "
               "field of any spherical body is the Schwarzschild solution (Birkhoff's theorem).")),
+    _p("spin", T("Spin of the black hole a/M"), "float", 0.0, group=G_BODY, min=0.0, max=SPIN_MAX,
+       help=T("The hole's angular momentum J = aMc, 0 ≤ a < M (0: Schwarzschild's hole). A spinning hole drags the "
+              "space around it with its rotation (Kerr's solution); the body moves in its equatorial plane. A property "
+              "of the hole, not a modification of physics; only a black hole (radius 0) in GR spins here.")),
     _p("r0", T("Initial radius r₀, M (GM/c²)"), "float", 20.0, group=G_LAUNCH, min=2.1, max=1e8, log=True,
        live=True, help=T("The starting radius in units of M = GM/c². A change applies at once: the body is launched "
                          "again at the world's current moment, from its current direction to the centre.")),
@@ -88,15 +104,36 @@ SCHEMA = Schema([
        live=True,
        help=T("The speed measured by a static observer at the starting point, as a fraction of the circular-orbit "
               "speed there: √(M/(r−2M)) in GR, √(GM/r) for Newton. Below 3M there are no circular orbits: there it "
-              "is a fraction of the speed of light.")),
+              "is a fraction of the speed of light. Around a spinning hole the speed is measured in the ring frame "
+              "(the zero-angular-momentum frame, the only local frame that exists down to the horizon), as a fraction "
+              "of the circular speed of the chosen direction; at a = 0 the ring frame is the static observer's.")),
     _p("angle", T("Direction of the velocity, ° from the tangent (+ outward)"), "float", 0.0, group=G_LAUNCH,
-       min=-90.0, max=90.0, live=True, help=T("0: along the tangent (anticlockwise), +90: straight away from the "
-                                              "centre, −90: straight towards the centre.")),
+       min=-90.0, max=90.0, live=True, help=T("0: along the tangent (anticlockwise for a prograde launch), +90: "
+                                              "straight away from the centre, −90: straight towards the centre.")),
+    _p("direction", T("Direction of the orbit"), "select", "prograde", group=G_LAUNCH, live=True, options=DIRECTIONS,
+       help=T("Prograde: the body goes round with the hole's spin (anticlockwise on the picture); retrograde: against "
+              "it (clockwise). Around a hole without spin the two are mirror images.")),
+    _p("q", T("Mass ratio of the body q = m/M (0: a test body)"), "float", 0.0, group=G_SMALL, min=0.0, max=0.1,
+       help=T("A body of mass m = qM radiates gravitational waves and spirals in (radiation reaction, general "
+              "relativity's own: no modified physics). Computed to first order in q with the leading-order "
+              "(quadrupole) fluxes of Peters and Mathews; the drawer gives the size of the next orders. Around a "
+              "black hole without spin only.")),
     _p("ghost", T("Ghost of the other theory"), "bool", False, group=G_VIEW, live=True,
        help=T("The orbit from the same initial data (the same r₀ and speed) under the other theory: Newton in a GR "
               "world, GR in a Newton world. Dashed; it does not affect the world.")),
+    _p("ghost_kind", T("What the ghost is"), "select", "theory", group=G_VIEW, live=True,
+       options=[("theory", T("the other theory (Newton ↔ GR)")),
+                ("twin", T("the twin: the same launch the other way round"))],
+       help=T("The other theory's orbit from the same initial data, or the twin: the same world's orbit from the "
+              "same r₀, speed and angle in the other direction (around a spinning hole one goes with the spin and "
+              "one against it). Dashed; it does not affect the world.")),
     _p("time_units", T("Time on the panels"), "select", "si", group=G_VIEW, live=True,
        options=[("si", T("seconds (hours, days, years)")), ("geo", T("units of GM/c³"))]),
+    _p("pace", T("Playback pace"), "select", "orbit", group=G_VIEW,
+       options=[("orbit", T("one orbit in 8 played seconds")),
+                ("inspiral", T("a radiating body's whole inspiral in 25 played seconds"))],
+       help=T("How fast the world plays by default: an orbit's radial period (a circle's turn) in 8 seconds, or the whole "
+              "inspiral of a radiating body in 25 (its time by the averaged rates: a display scale, not a measurement)")),
 ], presets={
     "default": {"label": T("Black hole {m} M☉: a rosette (periapsis {rp}M)", m=10, rp=20), "params": {}},
     # Watch's story (EX2 §2.1): the rosette beside Newton's closed ellipse from the same start
@@ -129,7 +166,8 @@ SCHEMA = Schema([
 
 KIND_TEXT = {"bound": T("bound (an ellipse with precession)"), "circular": T("circular"),
              "plunge": T("a plunge into the centre"), "escape": T("escape to infinity"),
-             "radial_fall": T("radial: a fall"), "radial_escape": T("radial: escape")}
+             "radial_fall": T("radial: a fall"), "radial_escape": T("radial: escape"),
+             "inspiral": T("an inspiral (radiation reaction)")}
 KIND_TEXT_NEWTON = {**KIND_TEXT, "bound": T("bound (a Kepler ellipse)")}
 LAW_SHORT = {"GR": T("GR"), "newton": T("Newton")}
 
@@ -167,6 +205,23 @@ MEASURABLES = [
      "ref_label": T("without the integrator")},
     {"id": "tau_centre_ref", "label": T("Body's clock at r = 0 without the integrator"), "unit": GEO},
     {"id": "dtau_inside", "label": T("Body's time inside the horizon"), "unit": GEO},
+    # turns as a clock of the orbit (EX2b §5.5: the inspiral's period of a turn shrinks)
+    {"id": "P_turn", "label": T("Period of the latest turn"), "unit": GEO},
+    {"id": "P_first", "label": T("Period of the first turn"), "unit": GEO},
+    {"id": "t_first", "label": T("Distant observer's clock at the first turn"), "unit": GEO},
+    # a spinning hole (EX2b §4.5): the launch's own frame and the twin launched the other way round
+    {"id": "isco_this", "label": T("ISCO of this direction"), "unit": "M"},
+    {"id": "v_ring_launch", "label": T("Launch speed in the ring frame"), "unit": "c"},
+    {"id": "twin_peri_shift", "label": T("Turn of the twin's periapsis since its first"), "unit": "°"},
+    {"id": "twin_r_peri", "label": T("Radius of the twin's latest periapsis"), "unit": "M"},
+    {"id": "twin_r_apo", "label": T("Radius of the twin's latest apoapsis"), "unit": "M"},
+    {"id": "turn_ten", "label": T("Turn of the periapsis after ten orbits"), "unit": "°"},
+    {"id": "twin_turn_ten", "label": T("Turn of the twin's periapsis after ten orbits"), "unit": "°"},
+    # a radiating body (EX2b §5.5): the osculating geodesic, the size of the next orders of the flux, the separatrix
+    {"id": "p_osc", "label": T("Osculating semi-latus rectum p"), "unit": "M"},
+    {"id": "e_osc", "label": T("Osculating eccentricity e")},
+    {"id": "flux_ratio_pn", "label": T("3.5PN flux ÷ leading-order flux at this p")},
+    {"id": "t_separatrix", "label": T("Distant observer's clock at the separatrix"), "unit": GEO},
 ]
 MEAS_IDS = [m["id"] for m in MEASURABLES]
 #: Buchdahl's bound: no static spherical star (a perfect fluid whose density does not grow outward) has R <= 9M/4
@@ -175,6 +230,9 @@ BUCHDAHL = 9.0 / 4.0
 
 END_TEXT = {"horizon": T("a fall through the horizon"), "surface": T("an impact on the body's surface"),
             "center": T("a fall into the centre"), "escape": T("escape to infinity")}
+STAGE_TEXT = {"transition": T("the adiabatic inspiral ends: the transition to the plunge begins"),
+              "separatrix": T("the body crosses the separatrix p = 6 + 2e: no stable orbit is left"),
+              "plunge": T("the plunge on the last geodesic begins")}
 
 
 def _counted(n: int) -> bool:
@@ -183,9 +241,19 @@ def _counted(n: int) -> bool:
     return n <= 12 or n % 100 == 0
 
 
+def _counted_sparse(n: int) -> bool:
+    """An inspiral's events of its own (10⁴ turns): the first twelve, then every 1000th."""
+    return n <= 12 or n % 1000 == 0
+
+
 def _due(n: int) -> bool:
     """Which periapsis / turn numbers refresh the checks (all early ones, then sparsely: the record stays small)."""
     return n <= 4 or n in (6, 11, 21, 51) or (n - 1) % 100 == 0
+
+
+def _due_inspiral(n: int) -> bool:
+    """The turns of an inspiral at which its elements are checked (10⁴ turns: a few, logarithmically)."""
+    return n in (1, 2, 3, 5, 11, 21, 51, 101, 201, 501, 1001, 2001, 5001, 10001)
 
 
 def _same(a, b):
@@ -212,6 +280,45 @@ def _angle_text(rad: float):
     return T("{v:.6g}°", v=math.degrees(rad))
 
 
+def _kerr_leg(a, em1, L, W, r_lo, r_hi, root_lo=False, root_hi=False):
+    """∫ r² dr/√R(r) from r_lo to r_hi on the Kerr equator (dτ = r² dλ, (dr/dλ)² = R(r) = (E² − 1)r⁴ + 2r³ +
+    (a²(E² − 1) − L²)r² + 2(L − aE)²r): the proper time of a monotonic radial leg, without the integrator. With
+    r = r_lo + h(1 − cos θ) (h = (r_hi − r_lo)/2) and R divided by its root at a turning end (R = (r − r_t)·Q(r), Q by
+    synthetic division), the integrand is smooth at a simple turning point and R is never formed where it cancels;
+    Gauss–Kronrod (scipy.integrate.quad), relative 1e-12."""
+    from scipy import integrate as _int
+    c = [em1, 2.0, a * a * em1 - L * L, 2.0 * W * W, 0.0]  # R's coefficients, the highest power first
+
+    def deflate(rt):
+        q = [c[0]]
+        for ck in c[1:-1]:
+            q.append(ck + rt * q[-1])
+        return q
+
+    def ev(q, r):
+        v = 0.0
+        for ck in q:
+            v = v * r + ck
+        return v
+
+    qlo, qhi = (deflate(r_lo) if root_lo else None), (deflate(r_hi) if root_hi else None)
+    h = 0.5 * (r_hi - r_lo)
+    sq = math.sqrt(2.0 * h)
+
+    def g(th):
+        r = r_lo + h * (1.0 - math.cos(th))
+        if qlo is not None:
+            w = sq * math.cos(0.5 * th) / math.sqrt(ev(qlo, r))
+        elif qhi is not None:
+            w = sq * math.sin(0.5 * th) / math.sqrt(-ev(qhi, r))
+        else:
+            w = h * math.sin(th) / math.sqrt(ev(c, r))
+        return r * r * w
+
+    val, _err = _int.quad(g, 0.0, math.pi, epsabs=0.0, epsrel=1e-12, limit=400)
+    return float(val)
+
+
 class Simulation(BaseSimulation):
     speed_range = (1e-10, 1e18)
 
@@ -225,25 +332,55 @@ class Simulation(BaseSimulation):
         self.M_m = self.gm / C**2   # metres per M
         self.T_s = self.M_m / C     # seconds per GM/c^3
         self.R = p["radius_km"] * 1e3 / self.M_m  # body radius in M; 0 = black hole (GR) / point mass (Newton)
+        self.spin = float(p.get("spin", 0.0) or 0.0)  # a/M of the hole (EX2b §4); 0: Schwarzschild's
+        self.q = float(p.get("q", 0.0) or 0.0)        # the body's mass ratio m/M (EX2b §5); 0: a test body
         self.check_params(p)
-        # special radii of the Schwarzschild geometry (the Kerr closed forms at zero spin)
-        self.special = {"horizon": kerr.horizons(0.0)[0], "photon": kerr.photon_orbit(0.0),
-                        "mb": kerr.marginally_bound(0.0), "isco": kerr.isco(0.0)}
+        # special radii of the Schwarzschild geometry (the Kerr closed forms at zero spin); a spinning hole's for both
+        # directions (the prograde ones under the old names), its equatorial ergosphere r = 2M
+        a = self.spin
+        self.special = {"horizon": kerr.horizons(a)[0], "photon": kerr.photon_orbit(a),
+                        "mb": kerr.marginally_bound(a), "isco": kerr.isco(a)}
+        if a > 0.0:
+            self.special.update(spin=a, ergo=2.0, photon_retro=kerr.photon_orbit(a, False),
+                                mb_retro=kerr.marginally_bound(a, False), isco_retro=kerr.isco(a, False))
         self._buf = []
         self.seg = -1
         self.track = self.ghost = None
         self.t_launch = 0.0
+        self._wbuf = {}  # the windowed trails of an inspiral, sent with the next frame (EX2b §5.5)
         init = self._launch_data(p, 0.0)
         self._start_segment(init, T("launch of the body"), launch=True, ghost_on=bool(p["ghost"]))
         dyn = self._period_estimate(self.track) or self.track.dyn
+        if p.get("pace") == "inspiral" and self.info["kind"] == "inspiral":
+            dyn = 8.0 * self._inspiral_time_estimate() / INSPIRAL_PLAYED_S  # the whole inspiral in 25 played seconds
         self.default_speed = float(min(max(dyn * self.T_s / 8.0, self.speed_range[0]), self.speed_range[1]))
 
     @classmethod
     def check_params(cls, params):
         """A central body that GR does not allow (EX2 §11 item 13): R ≤ 2M is a black hole; 2M < R ≤ 9M/4 is no
         static star (Buchdahl 1959: a static spherical perfect-fluid star whose density does not grow outward has
-        R > 9M/4, or its central pressure would be infinite). Refused before anything is built."""
-        if params.get("gravity", "GR") != "GR":
+        R > 9M/4, or its central pressure would be infinite). Refused before anything is built. A spin and a mass ratio
+        are general relativity's and a black hole's (EX2b §4, §5): Newton's gravity has neither frame dragging nor
+        gravitational waves, the exterior of a spinning star is not Kerr's solution, and an inspiral around a spinning
+        hole is not modelled (EX2b §12 item 2: no published Kerr inspiral was read to test one against)."""
+        spin, q = float(params.get("spin", 0.0) or 0.0), float(params.get("q", 0.0) or 0.0)
+        newton_world = params.get("gravity", "GR") != "GR"
+        if spin > 0.0 and newton_world:
+            raise Refusal(T("a spinning central body needs general relativity: Newton's gravity has no frame dragging"),
+                          hint=T("set the spin to 0, or the law of gravitation to GR"))
+        if q > 0.0 and newton_world:
+            raise Refusal(T("radiation reaction needs general relativity: Newton's gravity emits no gravitational waves"),
+                          hint=T("set the mass ratio to 0, or the law of gravitation to GR"))
+        if spin > 0.0 and float(params.get("radius_km", 0.0)) > 0.0:
+            raise Refusal(T("only a black hole spins here: the exterior of a spinning star is not Kerr's solution"),
+                          hint=T("set the radius to 0 (a black hole) or the spin to 0"))
+        if q > 0.0 and float(params.get("radius_km", 0.0)) > 0.0:
+            raise Refusal(T("the inspiral is computed into a black hole: set the radius to 0"),
+                          hint=T("set the radius to 0 (a black hole) or the mass ratio to 0"))
+        if q > 0.0 and spin > 0.0:
+            raise Refusal(T("an inspiral around a spinning hole is not modelled: the mass ratio needs a hole without "
+                            "spin"), hint=T("set the spin or the mass ratio to 0"))
+        if newton_world:
             return
         M_m = float(params["mass_msun"]) * GM_SUN / C**2
         R = float(params["radius_km"]) * 1e3 / M_m
@@ -312,11 +449,42 @@ class Simulation(BaseSimulation):
                 return {"value": 0.0, "unit": "", "label": T("slope of Newton's Δφ against M/p"),
                         "how": T("Newton's orbit around one point mass is a closed ellipse: its radial and angular "
                                  "frequencies are equal"), "kind": "closed form"}
+        if step_id == "dragging":
+            a = max(float(v) for v in (values.get("spin") or [fixed.get("spin", 0.9)]))
+            if reference in ("drag", "drag_slope"):
+                return {"value": 16.0 * math.pi * a, "unit": "",
+                        "label": T("intercept of Δ·p̄^{3/2} against M/p̄ (a = {a:g})", a=a) if reference == "drag"
+                        else T("slope of Δ against p̄^{−3/2} (a = {a:g})", a=a),
+                        "how": T("16πa: the retrograde minus the prograde advance per orbit to leading order (Stella, Vietri "
+                                 "& Morsink 1999, eqs. (1), (2))"),
+                        "kind": "closed form"}
+            if reference == "mean":
+                return {"value": 6.0 * math.pi, "unit": "", "label": T("intercept of Σ·p̄ against M/p̄"),
+                        "how": T("6π: the spin cancels in the mean of the two directions (to leading order)"), "kind": "closed form"}
+        if step_id == "inspiral":
+            q = max(float(v) for v in (values.get("q") or [fixed.get("q", 0.01)]))
+            peters = -192.0 * math.pi / 5.0 * q
+            if reference in ("peters", "peters_y"):
+                return {"value": peters, "unit": "",
+                        "label": (T("slope of dP/dt against r₀^(−5/2) (q = {q:g})", q=q) if reference == "peters"
+                                  else T("intercept of dP/dt · r₀^(5/2) against M/r₀ (q = {q:g})", q=q)),
+                        "how": T("Peters's law: dP/dt = −(192π/5)q(M/r)^(5/2) on a circle (inspiral.circular_pdot, weak "
+                                 "field)"),
+                        "kind": "closed form"}
+            if reference == "gr_next":
+                return {"value": 1.5 * peters, "unit": "",
+                        "label": T("slope of dP/dt · r₀^(5/2) against M/r₀ (q = {q:g})", q=q),
+                        "how": T("the exact circular rate −(192π/5)q p^(−5/2)(1 + 3M/(2p) + …): 3/2 of the intercept "
+                                 "(inspiral.circular_pdot)"), "kind": "closed form"}
         raise ValueError(T("no computed value {ref} for the step {step}", ref=str(reference), step=str(step_id)))
 
     # --- engine modules of this world ------------------------------------------------------------------------
     def engine_modules(self):
         gr = ["core.gravity.orbit_stream", "core.gravity.orbits", "core.gravity.kerr"]
+        if self.spin > 0.0:
+            gr = ["core.gravity.kerr_orbit_stream", "core.gravity.kerr_orbits", "core.gravity.kerr"]
+        if self.q > 0.0:
+            gr = gr + ["theories.approx.inspiral", "theories.approx.peters_mathews"]
         if self.law == "GR":
             mods = ["core.constants"] + gr + ["theories.approx.ppn"]
             if self.params["ghost"]:
@@ -328,10 +496,16 @@ class Simulation(BaseSimulation):
         return mods
 
     # --- initial data ------------------------------------------------------------------------------------------
-    def _v_ref(self, r, law):
+    def _v_ref(self, r, law, prograde=True):
         """The reference speed of the 'speed' parameter: the local circular speed (GR: sqrt(M/(r - 2M)), measured by
-        the static observer; below 3M, where there is no circular orbit, c) or Newton's sqrt(GM/r)."""
+        the static observer; below 3M, where there is no circular orbit, c) or Newton's sqrt(GM/r). Around a spinning
+        hole the circular orbit's speed of that direction in the ring frame (``kerr_orbits.circular_ring_speed``), c
+        inside that direction's circular photon orbit (EX2b §4.5)."""
         if law == "GR":
+            if self.spin > 0.0:
+                if r > kerr.photon_orbit(self.spin, prograde):
+                    return abs(kerr_orbits.circular_ring_speed(self.spin, r, prograde))
+                return 1.0
             return min(math.sqrt(1.0 / (r - 2.0)), 1.0)
         return math.sqrt(1.0 / r)
 
@@ -342,16 +516,19 @@ class Simulation(BaseSimulation):
                           hint=T("set r₀ larger than {R:.6g}M", R=self.R))
         if self.law == "GR" and r0 <= 2.0:
             raise Refusal(T("r₀ is inside the horizon"), hint=T("set r₀ larger than 2M"))
+        prograde = p.get("direction", "prograde") != "retrograde"
         k, alpha = float(p["speed"]), math.radians(float(p["angle"]))
-        v = k * self._v_ref(r0, self.law)
+        v = k * self._v_ref(r0, self.law, prograde)
         if self.law == "GR" and v >= 1.0:
             raise Refusal(T("the local speed {v:.6g} c is not below the speed of light", v=v),
                           hint=T("lower the speed"))
         v_r, v_phi = v * math.sin(alpha), v * math.cos(alpha)
         if abs(v_phi) <= 1e-12 * v:
             v_phi = 0.0  # radial launch (cos 90 deg is not exactly zero in floating point)
+        if not prograde:
+            v_phi = -v_phi  # against the spin: clockwise on the picture
         return {"r0": r0, "phi0": float(phi0), "v_r": v_r, "v_phi": v_phi, "v": v, "k": k,
-                "alpha": float(p["angle"]), "how": "launch"}
+                "alpha": float(p["angle"]), "how": "launch", "prograde": prograde}
 
     def _make_track(self, law, init, t0, tau0):
         r_stop = self.R if self.R > 0 else (2.0 if law == "GR" else 0.0)
@@ -361,11 +538,39 @@ class Simulation(BaseSimulation):
                 raise Refusal(T("in GR the local speed must be below c"))
             if init["r0"] <= 2.0:
                 raise Refusal(T("the start is inside the horizon"))
+            try:  # the engine's refusals of a launch (an unbound start of a radiating body: pn.unbound)
+                if self.spin > 0.0:
+                    return KerrTrack(self.spin, *args, t0=t0, tau0=tau0)
+                if self.q > 0.0:
+                    return InspiralTrack(self.q, *args, t0=t0, tau0=tau0)
+            except ValueError as e:
+                if isinstance(e, Refusal):
+                    raise
+                raise Refusal(text_of(e)) from e
             return GRTrack(*args, t0=t0, tau0=tau0, r_stop=r_stop)
         return NewtonTrack(*args, t0=t0, tau0=tau0, r_stop=r_stop)
 
     def _other(self):
         return "newton" if self.law == "GR" else "GR"
+
+    def _twin_on(self, params=None):
+        return (params or self.params).get("ghost_kind", "theory") == "twin"
+
+    def _make_ghost(self, init, t0, tau0, params=None):
+        """The ghost of a segment: the other theory's orbit from the same initial data, or the twin (EX2b §4.5): this
+        world's orbit launched the other way round, from the same r₀, speed (of its own direction's circular speed)
+        and angle; a push's state mirrored."""
+        params = params or self.params
+        if not self._twin_on(params):
+            return self._make_track(self._other(), init, t0, tau0)
+        if init["how"] == "launch":
+            other = "prograde" if params.get("direction", "prograde") == "retrograde" else "retrograde"
+            mir = self._launch_data({**params, "r0": init["r0"], "direction": other}, init["phi0"])
+        else:
+            mir = {**init, "v_phi": -init["v_phi"], "prograde": not init.get("prograde", True)}
+        g = self._make_track(self.law, mir, t0, tau0)
+        g.twin, g.init = True, mir
+        return g
 
     # --- segments -------------------------------------------------------------------------------------------------
     def _start_segment(self, init, reason, launch, ghost_on):
@@ -379,7 +584,7 @@ class Simulation(BaseSimulation):
         ghost, ghost_note = None, None
         if ghost_on:
             try:
-                ghost = self._make_track(self._other(), init, tg, tau0)
+                ghost = self._make_ghost(init, tg, tau0)
             except ValueError as e:
                 ghost_note = T("the ghost is not built: {why}", why=text_of(e))
         # commit
@@ -389,7 +594,9 @@ class Simulation(BaseSimulation):
         self.track, self.ghost, self.init = track, ghost, dict(init)
         self.seg_t0, self.seg_tau0 = self.t, tau0
         self.S = {"peri": [], "apo": [], "laps": [], "second": None, "notes": set(), "maxdev": 0.0,
-                  "ghost_ends": set(), "gperi": [], "interior": None, "end": None}
+                  "ghost_ends": set(), "gperi": [], "gapo": [], "interior": None, "end": None, "ten": None,
+                  "far": None, "stages": {}, "osc": None}
+        self._wbuf = {}
         info = self._orbit_info(track, init)
         self.info = info
         p_est = self._period_estimate(track, init) or track.dyn
@@ -399,23 +606,39 @@ class Simulation(BaseSimulation):
         self._msg({"type": "event", "t": self.t, "kind": "segment", "text": self._segment_text(reason, init, info)})
         if ghost_note:
             self._msg({"type": "notice", "t": self.t, "text": ghost_note})
-        if info["kind"] == "circular" and self.law == "GR" and init["r0"] < self.special["isco"]:
+        if info["kind"] == "circular" and self.law == "GR" and init["r0"] < self._isco():
             self._msg({"type": "notice", "t": self.t,
                        "text": T("The circular orbit at r₀ = {r0:.6g}M < ISCO = {isco:.6g}M is unstable: rounding "
                                  "errors (~10⁻¹⁶) grow, and the body will leave it.",
-                                 r0=init["r0"], isco=self.special["isco"])})
+                                 r0=init["r0"], isco=self._isco())})
+        if isinstance(track, InspiralTrack):
+            self._notes_inspiral(track)
         self.advance(self.t)  # what happens at the launch instant itself (e.g. a start at a turning point)
+
+    def _isco(self, init=None):
+        """The ISCO of the segment's direction (Schwarzschild's 6M; a spinning hole's prograde or retrograde one)."""
+        init = init or getattr(self, "init", None) or {}
+        if self.spin > 0.0 and not init.get("prograde", True):
+            return self.special["isco_retro"]
+        return self.special["isco"]
 
     def _orbit_info(self, track, init):
         """Kind of orbit and the closed-form references for this segment (the run's checks compare with them)."""
         kind = track.info["kind"]
+        if isinstance(track, InspiralTrack) and track.info.get("radiation") == "inspiral":
+            kind = "inspiral"
         ti = track.info
         d = {"kind": kind, "kind_text": _kind_text(kind, self.law), "r_peri": ti.get("r_peri"),
              "r_apo": ti.get("r_apo"), "e": None, "l": None, "em1": None, "elements": None,
              "adv_exact": None, "adv_ppn": None, "adv_series2": None, "period_ref": None, "period_t_ref": None,
              "rate_circ": None, "spread": ti.get("spread"), "moving": ti.get("moving"),
              "start_turning": ti.get("start_turning"), "double_root": ti.get("double_root"),
-             "nearest_root": ti.get("nearest_root"), "u_cond": None, "u_sens": None}
+             "nearest_root": ti.get("nearest_root"), "u_cond": None, "u_sens": None,
+             "isco": self._isco(init) if self.law == "GR" else None}
+        if self.law == "GR" and isinstance(track, KerrTrack):
+            return self._kerr_info(d, track, init)
+        if self.law == "GR" and isinstance(track, InspiralTrack):
+            return self._inspiral_info(d, track, init)
         if self.law == "GR":
             d.update(e=track.e, l=track.l, em1=track.em1)
             if kind == "bound":
@@ -455,10 +678,97 @@ class Simulation(BaseSimulation):
             d["h"] = track.h0  # specific angular momentum in M c
         return d
 
+    def _kerr_info(self, d, track, init):
+        """A spinning hole's segment (EX2b §4): the launch's constants and the engine's closed-form references
+        (``kerr_orbits.equatorial_launch``: KerrOrbit's advance per radial period 2π(|Υ_φ|/Υ_r − 1) and radial period
+        2πΓ/Υ_r; the circular orbit's period 2π(r^{3/2} ± a) and clock rate)."""
+        L = track.launch
+        kind = d["kind"]
+        d.update(e=track.e, l=track.l, em1=track.em1, spin=self.spin, prograde=bool(L["prograde"]),
+                 photon=float(L["photon"]), frame="ring")
+        if kind == "bound" and L.get("p"):
+            p, ecc = float(L["p"]), float(L["e"])
+            d["elements"] = {"p": p, "ecc": ecc, "r_peri": float(L["r_peri"]), "r_apo": float(L["r_apo"]),
+                             "a": p / (1.0 - ecc * ecc)}
+            if L.get("advance") is not None:
+                d["adv_exact"] = float(L["advance"])
+                d["period_t_ref"] = float(L["period_r"]) * self.T_s
+        if kind == "circular":
+            r, a = init["r0"], self.spin
+            sg = 1.0 if L["prograde"] else -1.0
+            # Bardeen, Press & Teukolsky 1972: u^t = (r^{3/2} ± a)/(r^{3/4} √(r^{3/2} − 3r^{1/2} ± 2a)); Ω = ±1/(r^{3/2} ± a)
+            d["rate_circ"] = r ** 0.75 * math.sqrt(r ** 1.5 - 3.0 * math.sqrt(r) + 2.0 * sg * a) / (r ** 1.5 + sg * a)
+            d["period_ref"] = 2.0 * math.pi * (r ** 1.5 + sg * a) * self.T_s
+            d["stable"] = bool(L.get("stable"))
+        return d
+
+    def _inspiral_info(self, d, track, init):
+        """A radiating body's segment (EX2b §5): the launch's geodesic, its osculating (p, e) at the start, the
+        separatrix parameter at the start and the size of the next post-Newtonian orders of the flux there."""
+        s = track.s
+        d.update(e=track.e, l=track.l, em1=track.em1, q=self.q, radiation=s.info.get("radiation"),
+                 eps_sep_start=s.diagnostics.get("eps_sep_start"))
+        if d["kind"] == "inspiral":
+            p, ecc = track.p0, track.e0
+            d["elements"] = {"p": p, "ecc": ecc, "r_peri": p / (1.0 + ecc), "r_apo": p / (1.0 - ecc),
+                             "a": p / (1.0 - ecc * ecc)}
+            d["flux_ratio0"] = float(peters_mathews.pn_flux_ratio(1.0 / p)) if p >= 6.0 else None
+        return d
+
+    def _inspiral_time_estimate(self):
+        """A display scale (the screen's speed, EX2b §5.5: the whole inspiral in 25 played seconds), not a measured or
+        reference quantity: the time to the separatrix by the averaged rates, ``inspiral.adiabatic_rates`` integrated
+        in t from the start's (p, e) (the transition and the plunge add about 1 % to it)."""
+        from scipy import integrate as _int
+        el = self.info.get("elements") or {}
+        p0, e0 = el.get("p"), el.get("ecc") or 0.0
+        if not p0 or p0 <= 6.0 + 2.0 * e0:
+            return self.track.dyn
+
+        def rhs(t, y):
+            p, ecc = y[0], max(y[1], 0.0)
+            if not p > 6.0 + 2.0 * ecc + 1e-6:  # a trial step past the separatrix (the event stops before it)
+                return [-1.0, 0.0]
+            return list(inspiral.adiabatic_rates(p, ecc, self.q))
+
+        def near(t, y):
+            return y[0] - 6.0 - 2.0 * max(y[1], 0.0) - 0.05
+        near.terminal = True
+        sol = _int.solve_ivp(rhs, (0.0, 1e15), [p0, e0], rtol=1e-6, events=near)
+        return float(sol.t[-1])
+
+    def _notes_inspiral(self, track):
+        """What the drawer says about an inspiral at its start (EX2b §5.1, E34R): the leading-order flux against the
+        3.5PN test-mass flux at p₀; the separatrix parameter at the start."""
+        info = self.info
+        if info["kind"] != "inspiral":
+            return
+        p0 = info["elements"]["p"]
+        fr = info.get("flux_ratio0")
+        if fr is not None:
+            self._check("pn", T("The radiated flux: the 3.5PN test-mass flux of a circular orbit at p = {p:.4g}M ÷ the "
+                                "leading order used here", p=p0), fr, None, "", info=True,
+                        note=T("lfphys.theories.approx.peters_mathews.pn_flux_ratio (Blanchet 2024, eq. (480), ν → 0): "
+                               "the bench's leading-order (Peters–Mathews) fluxes are {d:.2g} % too large here, so the "
+                               "inspiral is about that much too fast; the exact (Teukolsky) fluxes and the conservative "
+                               "self-force are not computed (exact for circular orbits only)", d=100.0 * (1.0 / fr - 1.0)))
+        eps = info.get("eps_sep_start")
+        if eps is not None:
+            self._check("eps0", T("Separatrix parameter at the start ε = T_r·|dΔ/dt|/Δ (Δ = p − 6 − 2e)"), eps, None, "",
+                        info=True,
+                        note=T("the adiabatic (orbit-averaged) stage ends where ε reaches κ = {k:g}, the onset of the "
+                               "transition region of width O(q^(2/5)) (Ori & Thorne 2000); from ε ≥ κ the transition "
+                               "starts at once (lfphys.theories.approx.inspiral.separatrix_parameter)",
+                               k=inspiral.SEP_KAPPA))
+
     def _ghost_info(self, g):
         i = dict(g.info)
         i["law"] = g.theory
         i["kind_text"] = _kind_text(i["kind"], g.theory)
+        if getattr(g, "twin", False):
+            i["twin"] = True
+            i["prograde"] = bool(g.init.get("prograde", True))
+        i = {k: v for k, v in i.items() if k not in ("orbit", "frequencies")}
         return {k: (float(v) if isinstance(v, (np.floating,)) else v) for k, v in i.items()}
 
     def _segment_text(self, reason, init, info):
@@ -483,6 +793,8 @@ class Simulation(BaseSimulation):
         info = getattr(self, "info", None) or {}
         if track is self.track and self.law == "GR" and i.get("kind") == "bound" and info.get("period_t_ref"):
             return info["period_t_ref"] / self.T_s
+        if track is self.track and self.spin > 0.0 and info.get("kind") == "circular" and info.get("period_ref"):
+            return info["period_ref"] / self.T_s  # a spinning hole's circle: 2π(r^{3/2} ± a)
         if i.get("kind") == "bound" and i.get("r_apo"):
             a = 0.5 * (i["r_peri"] + i["r_apo"])
             return 2 * math.pi * a**1.5
@@ -514,12 +826,12 @@ class Simulation(BaseSimulation):
                 self.params = old
                 raise
             return desc
-        if "ghost" in changed:
+        if "ghost" in changed or ("ghost_kind" in changed and new["ghost"]):
             if new["ghost"]:
                 st = self.init
-                try:  # the other theory from this segment's initial data, from the segment's start
-                    self.ghost = self._make_track(self._other(), st, self.seg_t0 / self.T_s, self.seg_tau0)
-                    self.S["gperi"] = []
+                try:  # the other theory (or the twin) from this segment's initial data, from the segment's start
+                    self.ghost = self._make_ghost(st, self.seg_t0 / self.T_s, self.seg_tau0, params=new)
+                    self.S["gperi"], self.S["gapo"], self.S["ten"] = [], [], None
                 except ValueError as e:
                     raise Refusal(T("the ghost is not built: {why}", why=text_of(e))) from e
                 self._msg({"type": "ghost", "t": self.t, "seg": self.seg, "info": self._ghost_info(self.ghost)})
@@ -561,6 +873,9 @@ class Simulation(BaseSimulation):
             dv = float(args.get("dv", 0.05))
             if not -1.0 <= dv <= 1.0:
                 raise Refusal(T("Δv is a fraction of the speed from −1 to 1"))
+            if isinstance(self.track, InspiralTrack):
+                raise Refusal(T("a push is not offered to a radiating body: its orbit is an inspiral, not one "
+                                "geodesic"), hint=T("set the mass ratio to 0, or launch the body again"))
             if self.track.ended(tg):
                 raise Refusal(T("the body is no longer on its orbit ({end})",
                                 end=END_TEXT.get(self.track.end_event["kind"], "")))
@@ -582,10 +897,11 @@ class Simulation(BaseSimulation):
                 raise Refusal(T("after the push the speed would be {v:.6g} c, not below c", v=math.hypot(vr, vp)),
                               hint=T("take a smaller Δv"))
             r = st["r"]
-            vref = self._v_ref(r, self.law)
+            prograde = vp > 0.0 if vp else self.init.get("prograde", True)
+            vref = self._v_ref(r, self.law, prograde)
             init = {"r0": r, "phi0": st["phi"], "v_r": vr, "v_phi": vp, "v": math.hypot(vr, vp),
                     "k": math.hypot(vr, vp) / vref, "alpha": math.degrees(math.atan2(vr, abs(vp))) if vp or vr else 0.0,
-                    "how": "boost"}
+                    "how": "boost", "prograde": prograde}
             self._start_segment(init, T("a push Δv = {dv:+.4g} of the speed", dv=dv), launch=False,
                                 ghost_on=bool(self.params["ghost"]))
             return T("push: speed {v0:.6g} c → {v1:.6g} c at r = {r:.6g}M", v0=v, v1=math.hypot(vr, vp), r=r)
@@ -603,7 +919,7 @@ class Simulation(BaseSimulation):
         for meta, blobs in buf:
             self.emit(meta, blobs)
 
-    def _check(self, cid, label, value, ref, unit="", note="", tol=1e-9, ok=None):
+    def _check(self, cid, label, value, ref, unit="", note="", tol=1e-9, ok=None, info=False):
         rel = None
         if ref is not None and value is not None and ref != 0 and math.isfinite(value):
             rel = (value - ref) / abs(ref)
@@ -611,6 +927,8 @@ class Simulation(BaseSimulation):
              "unit": unit, "rel": rel, "group": self._group(), "note": note, "tol": tol}
         if ok is not None:
             d["ok"] = bool(ok)
+        if info:
+            d["info"] = True
         self._msg(d)
 
     def _group(self):
@@ -618,21 +936,53 @@ class Simulation(BaseSimulation):
 
     # --- time ---------------------------------------------------------------------------------------------------
     def max_step(self):
+        if self._windowed():  # an inspiral of 10⁴ turns: long steps (its trail is sent with the frames)
+            return 64.0 * self.track.dyn * self.T_s
         return 0.5 * self.track.dyn * self.T_s
+
+    def _windowed(self):
+        """An inspiral's trail is windowed (EX2b §5.5): the last two turns are drawn, sent with each frame."""
+        return self.info["kind"] == "inspiral"
 
     def advance(self, t_target):
         tg = t_target / self.T_s
         self.t = max(self.t, t_target)  # checks and messages carry the time they are revealed at
         out, evs = self.track.take(tg)
         if out is not None:
-            self._trail("trail", out, rate=True)
+            if self._windowed():
+                self._window_add("trail", out)
+            else:
+                self._trail("trail", out, rate=True)
             if self.info["kind"] == "circular":  # the largest departure from r0 seen so far (circle checks)
                 r0 = self.init["r0"]
                 self.S["maxdev"] = max(self.S["maxdev"], float(np.max(np.abs(out["r"] - r0))) / r0)
+            if self.info["kind"] in ("escape", "radial_escape") and self.S["far"] is None:
+                self._far(out)
         for e in evs:
             self._on_event(e)
-        self._reveal_ghost(tg, budget=GHOST_SLICE_S)
+        # the twin keeps pace with the body once it has caught up (an atlas's frames must not depend on the CPU's speed)
+        twin = self.ghost is not None and getattr(self.ghost, "twin", False) and self.ghost.caught_up
+        self._reveal_ghost(tg, budget=None if twin else GHOST_SLICE_S)
         self.t = t_target
+
+    def _far(self, out):
+        """An unbound orbit passes FAR_R0 × r₀ (EX2b §4.5: the screens stop there; the escape itself, at 1000 r₀, can
+        be 10⁴ M later): an event at the first revealed sample beyond, its time interpolated between the samples."""
+        rf = FAR_R0 * self.init["r0"]
+        k = np.nonzero(out["r"] >= rf)[0]
+        if not k.size:
+            return
+        i = int(k[0])
+        t_e = float(out["t"][i])
+        if i > 0 and out["r"][i] > out["r"][i - 1]:
+            w = (rf - out["r"][i - 1]) / (out["r"][i] - out["r"][i - 1])
+            t_e = float(out["t"][i - 1] + w * (out["t"][i] - out["t"][i - 1]))
+        st = self.track.state(t_e, exact=True)
+        self.S["far"] = {"t": t_e, "r": st["r"], "tau": st["tau"]}
+        self._msg({"type": "event", "t": t_e * self.T_s, "kind": "far",
+                   "text": T("The body is beyond {k:g} r₀ = {r:.6g}M on an orbit that does not come back (no turning "
+                             "point outward): it escapes", k=FAR_R0, r=st["r"])})
+        self._checks_far()
 
     def _reveal_ghost(self, tg, budget=None):
         if self.ghost is not None:
@@ -642,21 +992,96 @@ class Simulation(BaseSimulation):
                 self._msg({"type": "notice", "t": self.t,
                            "text": T("The ghost is being computed from the start of the segment in parts while the "
                                      "world runs; until then its trace is shorter.")})
+            twin = getattr(self.ghost, "twin", False)
             if gout is not None:
-                self._trail("gtrail", gout, rate=False)
+                if self._windowed():
+                    self._window_add("gtrail", gout)
+                else:
+                    self._trail("gtrail", gout, rate=False)
             for e in gevs:
                 if e["kind"] in END_TEXT:
                     key = (e["kind"], round(e["t"], 6))
                     if key in self.S["ghost_ends"]:
                         continue  # the ghost was rebuilt after a toggle: its end is not reported twice (V4-14)
                     self.S["ghost_ends"].add(key)
-                    self._msg({"type": "event", "t": e["t"] * self.T_s, "kind": "ghost",
-                               "text": T("Ghost ({law}): {end} at r = {r:.6g}M", law=LAW_SHORT[self.ghost.theory],
-                                         end=END_TEXT[e["kind"]], r=e["r"])})
+                    txt = (T("Twin: {end} at r = {r:.6g}M", end=END_TEXT[e["kind"]], r=e["r"]) if twin else
+                           T("Ghost ({law}): {end} at r = {r:.6g}M", law=LAW_SHORT[self.ghost.theory],
+                             end=END_TEXT[e["kind"]], r=e["r"]))
+                    self._msg({"type": "event", "t": e["t"] * self.T_s, "kind": "ghost", "text": txt})
                 elif e["kind"] == "peri":
-                    self.S["gperi"].append(e)  # its periapses (their swept angle) for the protractor on Newton's orbit
-                    self._msg({"type": "gapsis", "t": e["t"] * self.T_s, "seg": self.seg,
-                               "x": e["x"], "y": e["y"], "r": e["r"]})
+                    self.S["gperi"].append(e)  # its periapses (their swept angle) for the protractor on the ghost
+                    if not (self._windowed() and len(self.S["gperi"]) > 12):
+                        self._msg({"type": "gapsis", "t": e["t"] * self.T_s, "seg": self.seg,
+                                   "x": e["x"], "y": e["y"], "r": e["r"]})
+                    if twin:
+                        self._ten_orbits()
+                elif e["kind"] == "apo":
+                    self.S["gapo"].append(e)
+
+    def _ten_orbits(self):
+        """Lab «Frame dragging» (EX2b §4.5): the body's and the twin's turn of the periapsis after ten orbits each
+        (each latched at its own eleventh periapsis, the launch's counted); once both are, the event «ten orbits»."""
+        S = self.S
+        P, G = S["peri"], S["gperi"]
+        if S["ten"] is not None or len(P) < 11 or len(G) < 11:
+            return
+        S["ten"] = max(P[10]["t"], G[10]["t"])
+        self._msg({"type": "event", "t": S["ten"] * self.T_s, "kind": "ten_orbits",
+                   "text": T("Both bodies have made ten orbits: the turn of the periapsis {a:.6g}° (this body), "
+                             "{b:.6g}° (the twin)", a=math.degrees(P[10]["psi"] - P[0]["psi"] - 20.0 * math.pi),
+                             b=math.degrees(G[10]["psi"] - G[0]["psi"] - 20.0 * math.pi))})
+
+    # --- an inspiral's windowed trail (EX2b §5.5: the last two turns, sent with each frame) ----------------------------
+    WINDOW_TURNS = 2.0
+    WINDOW_SAMPLES = 32  # samples per turn sent (the stream's 240 per turn thinned: drawing only; EX2b §8's budget)
+
+    def _window_add(self, typ, out):
+        b = self._wbuf.get(typ)
+        cols = ("t", "x", "y", "r", "p", "e") if "p" in out else ("t", "x", "y", "r")
+        if b is None:
+            b = self._wbuf[typ] = {k: np.zeros(0) for k in cols}
+            b["sent"] = -math.inf
+        for k in cols:
+            b[k] = np.concatenate([b[k], np.asarray(out[k], float)])
+        self._window_trim(b)
+
+    def _window_span(self):
+        """The time of the last two turns: from the body's turns (the latest two intervals), else from r: 2·2πr^{3/2}."""
+        L = self.S["laps"]
+        if len(L) >= 3:
+            return float(L[-1]["t"] - L[-3]["t"])
+        r = self.track.last["r"] if self.track.last else self.init["r0"]
+        return self.WINDOW_TURNS * 2.0 * math.pi * r ** 1.5
+
+    def _window_trim(self, b):
+        if not len(b["t"]):
+            return
+        lo = max(b["sent"], float(b["t"][-1]) - 1.05 * self._window_span())
+        k = int(np.searchsorted(b["t"], lo, side="right"))
+        if k:
+            for key in [x for x in b if x != "sent"]:
+                b[key] = b[key][k:]
+
+    def _window_flush(self):
+        """Send what the windows hold (the newest two turns, thinned to WINDOW_SAMPLES per turn), once: the next
+        flush sends only later samples, so a trail's samples stay in time order."""
+        for typ, b in self._wbuf.items():
+            n = len(b["t"])
+            if not n:
+                continue
+            k = max(1, int(round(240 / self.WINDOW_SAMPLES)))
+            idx = np.unique(np.concatenate([np.arange(0, n, k), [n - 1]]))
+            blobs = {c: b[c][idx] * (self.T_s if c == "t" else 1.0) for c in ("t", "x", "y")}  # (r: drawn from x, y)
+            meta = {"type": typ, "t": float(b["t"][-1]) * self.T_s, "seg": self.seg, "n": int(len(idx)),
+                    "win": self._window_span() * self.T_s}
+            if "p" in b:
+                p, e = float(b["p"][-1]), float(b["e"][-1])
+                meta["p"] = p if math.isfinite(p) else None
+                meta["e"] = e if (math.isfinite(e) and math.isfinite(p)) else None
+            self._msg(meta, blobs)
+            b["sent"] = float(b["t"][-1])
+            for key in [x for x in b if x != "sent"]:
+                b[key] = b[key][:0]
 
     def _trail(self, typ, out, rate):
         """Send revealed samples. A step that reveals more than ~3 turns (high speed) keeps the newest two turns at
@@ -682,21 +1107,25 @@ class Simulation(BaseSimulation):
             n = len(lst)
             adv = (lst[-1]["psi"] - lst[-2]["psi"] - 2 * math.pi) if n >= 2 else None
             shift = (lst[-1]["psi"] - lst[0]["psi"] - 2 * math.pi * (n - 1)) if n >= 2 else 0.0
-            self._msg({"type": "apsis", "t": te, "seg": self.seg, "kind": k, "n": n, "x": e["x"], "y": e["y"],
-                       "r": e["r"], "phi": e["phi"], "adv": adv, "shift": shift,
-                       "dt": (lst[-1]["t"] - lst[-2]["t"]) * self.T_s if n >= 2 else None})
-            if k == "peri" and _counted(n):
+            if not self._windowed():  # (an inspiral's 10⁴ apsides are not drawn: its turns' events say where it is)
+                self._msg({"type": "apsis", "t": te, "seg": self.seg, "kind": k, "n": n, "x": e["x"], "y": e["y"],
+                           "r": e["r"], "phi": e["phi"], "adv": adv, "shift": shift,
+                           "dt": (lst[-1]["t"] - lst[-2]["t"]) * self.T_s if n >= 2 else None})
+            if k == "peri" and (_counted_sparse(n) if self._windowed() else _counted(n)):
                 txt = T("Periapsis no. {k:d}: r = {r:.8g}M, φ = {phi:.6g}°", k=n, r=e["r"],
                         phi=math.degrees(e["phi"]) % 360)
                 if adv is not None:
                     txt = T("{a}; advance per orbit {adv}", a=txt, adv=_angle_text(adv))
                 self._msg({"type": "event", "t": te, "kind": "periapsis", "text": txt})
+            kerr_track = isinstance(self.track, KerrTrack)
             if k == "peri" and n >= 2 and _due(n):
-                self._checks_advance()
+                self._checks_advance_kerr() if kerr_track else self._checks_advance()
             if k == "apo" and _due(n):
-                self._checks_turning(e, "apo")
+                self._checks_turning_kerr(e, "apo") if kerr_track else self._checks_turning(e, "apo")
             if k == "peri" and _due(n):
-                self._checks_turning(e, "peri")
+                self._checks_turning_kerr(e, "peri") if kerr_track else self._checks_turning(e, "peri")
+            if k == "peri" and self.ghost is not None and getattr(self.ghost, "twin", False):
+                self._ten_orbits()
             if self._mercury() and S["peri"] and S["apo"] and "merc" not in S["notes"]:
                 S["notes"].add("merc")
                 rp, ra = S["peri"][0]["r"], S["apo"][0]["r"]
@@ -717,8 +1146,29 @@ class Simulation(BaseSimulation):
                            "text": T("Turn no. {k:d} of the circular orbit: the distant clock {t:.8g} GM/c³ and the "
                                      "body's clock {tau:.8g} GM/c³ since the start", k=n,
                                      t=e["t"] - self.seg_t0 / self.T_s, tau=e["tau"] - self.seg_tau0)})
+            if self.info["kind"] == "inspiral" and _counted_sparse(n):  # an inspiral's turns: Lab part 4 counts them
+                txt = T("Turn no. {k:d}: the distant clock {t:.8g} GM/c³ since the start", k=n,
+                        t=e["t"] - self.seg_t0 / self.T_s)
+                if e.get("p") is not None and math.isfinite(e["p"]):
+                    txt = T("{a}; the osculating orbit p = {p:.8g}M, e = {e:.4g}", a=txt, p=e["p"], e=e["e"])
+                self._msg({"type": "event", "t": te, "kind": "turn", "text": txt})
             if self.info["kind"] == "circular" and _due(n):
                 self._checks_circular()
+            if self.info["kind"] == "inspiral" and _due_inspiral(n):
+                self._checks_inspiral(e, n)
+        elif k == "reverse":
+            self._msg({"type": "event", "t": te, "kind": "reverse",
+                       "text": T("Dragged round by the hole: the retrograde body's angle φ stops and turns with the "
+                                 "spin (dφ/dt = 0 at r = {r:.8g}M = 2M + 2aE/|L|; inside, every orbit turns with the "
+                                 "hole)", r=e["r"])})
+        elif k in STAGE_TEXT:
+            S["stages"][k] = e
+            txt = T("{what:cap}: r = {r:.8g}M at the distant clock {t:.8g} GM/c³", what=STAGE_TEXT[k], r=e["r"],
+                    t=e["t"] - self.seg_t0 / self.T_s)
+            if e.get("p") is not None and math.isfinite(e["p"]) and k == "transition":
+                txt = T("{a}; the osculating orbit p = {p:.6g}M, e = {e:.4g}", a=txt, p=e["p"], e=e["e"])
+            self._msg({"type": "event", "t": te, "kind": k, "text": txt})
+            self._checks_stage(e, k)
         elif k in END_TEXT:
             S["end"] = e
             v = math.hypot(e.get("v_r") or 0.0, e.get("v_phi") or 0.0)
@@ -927,7 +1377,19 @@ class Simulation(BaseSimulation):
             return T("{a}; the orbit is circular with a spread of the turning points s = {s:.2g}, the tolerance "
                      "includes 3s", a=base, s=s)
 
-        if self.law == "GR":
+        if self.law == "GR" and isinstance(self.track, KerrTrack):
+            tol = 1e-10 + 3.0 * s
+            self._check("rate", T("dτ/dt on a circular orbit: Δτ/Δt on the orbit ↔ r^{3/4}√(r^{3/2} − 3r^{1/2} ± 2a)/"
+                                  "(r^{3/2} ± a)"), dtau / dt, self.info["rate_circ"], "", tol=tol,
+                        note=note_s(T("the ratio of the body's proper time to the coordinate time over the orbits "
+                                      "observed ({turns:d}); reference: Bardeen, Press & Teukolsky 1972 (u^t of the "
+                                      "circular equatorial orbit; + with the spin, − against it)", turns=n)))
+            self._check("period", T("Orbital period (t) ↔ 2π(r^{3/2} ± a) (exact for a circular Kerr geodesic)"),
+                        dt / n, self.info["period_ref"], T("s"), tol=tol,
+                        note=note_s(T("the time of one turn in φ, the mean; reference: Ω = ±1/(r^{3/2} ± a) (Stella, "
+                                      "Vietri & Morsink 1999, eq. (1))")))
+            self._check_drift_kerr(e)
+        elif self.law == "GR":
             tol = 1e-10 + 3.0 * s
             self._check("rate", T("dτ/dt on a circular orbit: Δτ/Δt on the orbit ↔ √(1 − 3M/r)"), dtau / dt,
                         self.info["rate_circ"], "", tol=tol,
@@ -953,6 +1415,186 @@ class Simulation(BaseSimulation):
                         note=note_s(T("the time of one turn in φ, the mean")))
             self._checks_newton_conservation()
 
+    # --- a spinning hole's checks (EX2b §4.4: the engine's closed forms, the roots of R(r), quadratures) ------------
+    def _checks_advance_kerr(self):
+        P = self.S["peri"]
+        n = len(P)
+        info = self.info
+        ref = info.get("adv_exact")
+        if ref is None:
+            return
+        mean = (P[-1]["psi"] - P[0]["psi"]) / (n - 1) - 2 * math.pi
+        period = (P[-1]["t"] - P[0]["t"]) / (n - 1) * self.T_s
+        spread = info.get("spread") or 1.0
+        unit, sc = self._adv_unit(ref)
+        self._check("adv", T("Periapsis advance per orbit: measured on the orbit ↔ the closed form 2π(|Υ_φ|/Υ_r − 1)"),
+                    mean / sc, ref / sc, unit, tol=self._apsis_tol(ref),
+                    note=T("the angle between successive periapses (zeros of dr/dλ on the integrator's output) minus "
+                           "360°, the mean over the orbits observed ({turns:d}); reference: the Mino frequencies of "
+                           "the bound Kerr geodesic in closed form (lfphys.core.gravity.kerr_orbits.KerrOrbit."
+                           "frequencies, Fujita & Hikida 2009, eq. (21)), from the launch's E and L", turns=n - 1))
+        el = info["elements"]
+        mp, a = 1.0 / el["p"], self.spin
+        sg = 1.0 if info.get("prograde", True) else -1.0
+        lead = 6.0 * math.pi * mp - sg * 8.0 * math.pi * a * mp ** 1.5
+        self._check("epi", T("The same ↔ 6πM/p ∓ 8πa√M/p^{3/2} (the leading terms: − with the spin, + against it)"),
+                    mean / sc, lead / sc, unit, info=True,
+                    note=T("the advance of a nearly circular orbit expanded in M/p (Stella, Vietri & Morsink 1999, "
+                           "eq. (2), 2π(ν_φ/ν_r − 1)); here M/p = {mp:.3g} and e = {e:.3g}: the higher orders and the "
+                           "eccentricity make the difference", mp=mp, e=el["ecc"]))
+        self._check("period", T("Radial period (t), measured ↔ the closed form 2πΓ/Υ_r"), period,
+                    info.get("period_t_ref"), T("s"), tol=1e-9 + 2.0 * APSIS_PHASE / spread,
+                    note=T("the time between periapses; reference: KerrOrbit.frequencies (closed form)"))
+
+    def _checks_turning_kerr(self, e, which):
+        info = self.info
+        if info["kind"] != "bound" or not info.get("elements"):
+            return
+        el = info["elements"]
+        ref = el["r_peri"] if which == "peri" else el["r_apo"]
+        spread = info.get("spread") or 1.0
+        lab = (T("Periapsis: r at the event dr/dλ = 0 on the orbit ↔ the root of R(r) (a turning point)")
+               if which == "peri" else
+               T("Apoapsis: r at the event dr/dλ = 0 on the orbit ↔ the root of R(r) (a turning point)"))
+        self._check("r_" + which, lab, e["r"], ref, "M", tol=1e-10 + APSIS_PHASE / spread,
+                    note=T("reference: the real roots of R(r) at 30 digits from the launch's E and L "
+                           "(lfphys.core.gravity.kerr_orbits.equatorial_launch); tolerance 10⁻¹⁰ + 10⁻¹⁴/s, s = {s:.3g} "
+                           "the spread of the turning points", s=spread))
+        self._check_drift_kerr(e)
+
+    def _check_drift_kerr(self, e):
+        d = abs(float(e.get("drift") or 0.0))
+        self._check("drift", T("The first integral (dr/dλ)² = R(r): its drift along the orbit"), d, None, "", tol=1e-10,
+                    ok=d <= 1e-10,
+                    note=T("((dy/ds)² − G(y)) − (its value at the launch), relative to the sum of the magnitudes of "
+                           "G's terms, at this event (lfphys.core.gravity.kerr_orbit_stream); E² − 1 from the state "
+                           "{em:.12g} against the launch's {em0:.12g}", em=e.get("em1_state"), em0=self.track.em1))
+
+    def _kerr_tau_ref(self, r_end):
+        """The body's proper time from the launch to r_end along the launch's orbit, by quadrature (``_kerr_leg``,
+        leg by leg: inward to the periapsis and out, or outward to the apoapsis and in); None from a circle."""
+        tr, info, init = self.track, self.info, self.init
+        if info.get("double_root") or info["kind"] in ("circular", "bound"):
+            return None
+        a, em1, L = self.spin, tr.em1, tr.l
+        W = L - a * tr.e
+        r0 = init["r0"]
+        rp, ra, turn = info.get("r_peri"), info.get("r_apo"), bool(info.get("start_turning"))
+        inward = (info.get("moving") or 0) < 0 or (turn and ra is not None and abs(ra - r0) <= 1e-12 * r0)
+        leg = lambda lo, hi, tl, th: _kerr_leg(a, em1, L, W, lo, hi, tl, th)  # noqa: E731
+        if inward:
+            if r_end < r0 and (rp is None or rp < r_end):
+                return leg(r_end, r0, False, turn)
+            if rp is not None:
+                return leg(rp, r0, True, turn) + leg(rp, r_end, True, False)
+            return None
+        if ra is None:
+            return leg(r0, r_end, turn, False)
+        return leg(r0, ra, turn, True) + leg(r_end, ra, False, True)
+
+    def _checks_far(self):
+        """At the event «far» of an unbound orbit: the proper time from the launch by quadrature, the outcome, and the
+        integration's own measures (a spinning hole: the first integral; Schwarzschild: the second scheme)."""
+        F = self.S["far"]
+        if self.law != "GR":  # Newton's escape: the outcome alone (its energy and angular momentum rows stand as they are)
+            self._check("outcome", T("Outcome of the orbit: predicted “{pred}”, observed “{seen}”", pred=T("escape"),
+                                     seen=T("beyond {k:g} r₀, outward, no turning point", k=FAR_R0)), None, None, "",
+                        ok=self.info["kind"] in ("escape", "radial_escape"),
+                        note=T("the prediction is from the turning points at the start of the segment"))
+            return
+        tau = (F["tau"] - self.seg_tau0) * self.T_s
+        ref = None
+        if isinstance(self.track, KerrTrack):
+            ref = self._kerr_tau_ref(F["r"])
+            how = T("the quadrature ∫r²dr/√R(r) along the launch's orbit (no differential equation)")
+        else:
+            init, info = self.init, self.info
+            if info.get("start_turning") and info.get("r_peri") and abs(info["r_peri"] - init["r0"]) <= 1e-12 * init["r0"]:
+                ref = orbit_stream.proper_time_between(self.track.em1, abs(self.track.l), init["r0"], F["r"])
+            elif (info.get("moving") or 0) > 0:
+                ref = orbit_stream.proper_time_between(self.track.em1, abs(self.track.l), init["r0"], F["r"])
+            how = T("the quadrature ∫dr/√R(r) (lfphys.core.gravity.orbit_stream.proper_time_between)")
+        self._check("far_tau", T("Proper time from the launch to r = {r:.8g}M ↔ the quadrature", r=F["r"]), tau,
+                    ref * self.T_s if ref is not None else None, T("s"), tol=1e-9,
+                    note=T("measured: the run's τ at that radius on the dense output; reference: {how}", how=how))
+        ok = self.info["kind"] in ("escape", "radial_escape")
+        self._check("outcome", T("Outcome of the orbit: predicted “{pred}”, observed “{seen}”", pred=T("escape"),
+                                 seen=T("beyond {k:g} r₀, outward, no turning point", k=FAR_R0)), None, None, "", ok=ok,
+                    note=T("the prediction is from the turning points at the start of the segment"))
+        if isinstance(self.track, KerrTrack):
+            d = float(self.track.s.drift_max)
+            self._check("drift", T("The first integral (dr/dλ)² = R(r): the largest drift so far"), d, None, "",
+                        tol=1e-10, ok=d <= 1e-10,
+                        note=T("relative to the sum of the magnitudes of the terms (lfphys.core.gravity."
+                               "kerr_orbit_stream)"))
+        elif self.S["second"] is None:
+            g = orbit_stream.geodesic_tau(self.init["r0"], self.init["v_r"], self.init["v_phi"],
+                                          F["tau"] - self.seg_tau0)
+            self.S["second"] = g
+            self._check("far2", T("Second scheme: r at the same proper time ↔ the main one"), float(g["r"][-1]), F["r"],
+                        "M", tol=1e-8, note=T("lfphys.core.gravity.orbit_stream.geodesic_tau: (t, r, φ) from the "
+                                              "Christoffel symbols, from the same initial data"))
+            self._drift_checks(g)
+
+    # --- an inspiral's checks (EX2b §5.4) -----------------------------------------------------------------------------
+    def _checks_inspiral(self, e, n):
+        """At a turn of the adiabatic stage: the osculating (p, e) and the time against a second computation of the
+        averaged rates without the stream (a circular orbit: the quadrature t(p) = ∫dp/|dp/dt|; an eccentric one: the
+        rates (dp/dt, de/dt) integrated in t by another scheme)."""
+        tr = self.track
+        if tr.stage0 != "inspiral" or "transition" in self.S["stages"] or not math.isfinite(e.get("p", math.nan)):
+            return
+        q, p0, e0 = self.q, tr.p0, tr.e0
+        t_rel = e["t"] - self.seg_t0 / self.T_s
+        from scipy import integrate as _int
+        if e0 == 0.0:
+            ref, _err = _int.quad(lambda p: 1.0 / abs(inspiral.adiabatic_rates(p, 0.0, q)[0]), e["p"], p0,
+                                  epsabs=0.0, epsrel=1e-13, limit=200)
+            self._check(f"osc_t{n}", T("Turn {k:d}: the distant clock when the orbit has shrunk to p = {p:.10g}M ↔ the "
+                                   "quadrature ∫dp/|dp/dt|", k=n, p=e["p"]), t_rel, ref, GEO, tol=1e-9,
+                        note=T("measured: the stream's time at this turn and its osculating p (the averaged rates "
+                               "integrated in the anomaly χ together with the motion); reference: the circular rate "
+                               "dp/dt = −(64/5)q(p − 3)^(3/2)/(p^(7/2)(p − 6)) integrated over p by quadrature "
+                               "(lfphys.theories.approx.inspiral.adiabatic_rates)"))
+            return
+        S = self.S
+        st = S["osc"] or {"t": 0.0, "y": [p0, e0]}
+
+        def rhs(t, y):
+            return list(inspiral.adiabatic_rates(y[0], max(y[1], 0.0), q))
+        sol = _int.solve_ivp(rhs, (st["t"], t_rel), st["y"], method="DOP853", rtol=1e-13, atol=[1e-13 * p0, 1e-15])
+        y = [float(sol.y[0][-1]), float(sol.y[1][-1])]
+        S["osc"] = {"t": t_rel, "y": y}
+        note = T("measured: the osculating elements of the stream at this turn (the averaged rates integrated in the "
+                 "anomaly χ together with the motion, Glampedakis & Kennefick 2002); reference: the same averaged rates "
+                 "(dp/dt, de/dt) integrated in the distant observer's time t by another scheme (scipy DOP853, "
+                 "relative 10⁻¹³) from the start's p₀ = {p0:.8g}M, e₀ = {e0:.6g}", p0=p0, e0=e0)
+        self._check(f"osc_p{n}", T("Turn {k:d}: the osculating p ↔ a second integration of the averaged rates", k=n),
+                    e["p"], y[0], "M", tol=1e-9, note=note)
+        self._check(f"osc_e{n}", T("Turn {k:d}: the osculating e ↔ a second integration of the averaged rates", k=n),
+                    e["e"], y[1], "", tol=1e-8, note=note)
+
+    def _checks_stage(self, e, k):
+        tr = self.track
+        if k == "transition" and math.isfinite(e.get("p", math.nan)):
+            eps = inspiral.separatrix_parameter(e["p"], e["e"], self.q)
+            self._check("eps", T("The end of the adiabatic stage: ε = T_r·|dΔ/dt|/Δ at p = {p:.6g}M, e = {e:.4g} ↔ κ",
+                                 p=e["p"], e=e["e"]), eps, inspiral.SEP_KAPPA, "", tol=1e-7,
+                        note=T("measured: the separatrix parameter computed anew at the stream's osculating elements "
+                               "(lfphys.theories.approx.inspiral.separatrix_parameter); κ = {k:g}: the onset of the "
+                               "transition region (Ori & Thorne 2000), where the orbit average stops holding",
+                               k=inspiral.SEP_KAPPA))
+        if k == "plunge":
+            d = tr.s.diagnostics
+            dE, dF = d.get("dE_transition"), d.get("dE_flux_transition")
+            if dE is not None and dF:
+                self._check("ebal", T("The transition: the energy lost (E from the normalisation) ↔ the averaged flux "
+                                      "integrated over it"), dE, dF, "", info=True,
+                            note=T("the transition is computed with its leading structure (Ori & Thorne 2000: the "
+                                   "averaged angular-momentum flux applied to the radial equation), not exactly: the two "
+                                   "agree within about 2 % for a circular start and up to 12 % for an eccentric one "
+                                   "(E34R); the eccentric transition is the least certain part of the inspiral"))
+
     def _checks_newton_conservation(self):
         """E and h along every integration sample. The integration keeps a relative tolerance 1e-12 of the local
         terms, so near a deep periapsis the error of E is ~1e-12 of the largest term v^2/2 + GM/r there, which can be
@@ -974,6 +1616,24 @@ class Simulation(BaseSimulation):
         if self.law != "GR":
             if k in ("center", "surface"):
                 self._checks_newton_conservation()
+            return
+        if isinstance(self.track, KerrTrack):
+            if k == "horizon":
+                ref = None if self._on_double() else self._kerr_tau_ref(e["r"])
+                note = (T("no reference: the start is at an (almost) double root of R(r), on an unstable circular "
+                          "orbit; the time to the fall is set by the growth of rounding errors") if self._on_double()
+                        else T("a reference without differential equations: ∫r²dr/√R(r) along the launch's orbit, "
+                               "R = (E² − 1)r⁴ + 2r³ + (a²(E² − 1) − L²)r² + 2(L − aE)²r"))
+                self._check("fall_tau", T("Proper time to r = {r:.10g}M (just above the outer horizon r₊) ↔ the "
+                                          "quadrature ∫r²dr/√R(r)", r=e["r"]), tau,
+                            ref * self.T_s if ref is not None else None, T("s"), tol=1e-9, note=note)
+                self._check_drift_kerr(e)
+            if k == "escape":
+                self._check_drift_kerr(e)
+            return
+        if isinstance(self.track, InspiralTrack):
+            if k == "horizon":
+                self._checks_interior()
             return
         if k in ("horizon", "surface"):
             if init["v"] == 0.0 and init["how"] == "launch":
@@ -1029,14 +1689,23 @@ class Simulation(BaseSimulation):
         S = self.S
         if S.get("interior") is not None:
             return S["interior"]
-        if self.law != "GR" or not isinstance(self.track, GRTrack):
-            return None
+        if self.law != "GR" or not isinstance(self.track, GRTrack) or isinstance(self.track, KerrTrack):
+            return None  # (a spinning hole's stream stops above r₊: the inner, Cauchy horizon is not modelled)
         I = self.track.s.interior()
         if I is None:
             return None
         init = self.init
         ref, how = None, None
-        if init["v"] == 0.0 and init["how"] == "launch":
+        pl = S["stages"].get("plunge")
+        if isinstance(self.track, InspiralTrack) and self.info["kind"] == "inspiral":
+            # the plunge on its last geodesic: from where it began, by quadrature (E, L of the plunge)
+            info = self.track.s.info
+            if pl is not None and info.get("E_plunge"):
+                E, L = info["E_plunge"], info["L_plunge"]
+                ref = (pl["tau"] - self.track.tau0) + orbit_stream.proper_time_to_centre((E - 1.0) * (E + 1.0), L,
+                                                                                          pl["r"], 0.0)
+                how = "plunge"
+        elif init["v"] == 0.0 and init["how"] == "launch":
             ref, how = orbit_stream.cycloid_proper_time(init["r0"], 0.0), "cycloid"
         elif not self._on_double():
             try:
@@ -1054,7 +1723,12 @@ class Simulation(BaseSimulation):
         if I is None:
             return
         T_s = self.T_s
-        if I["how"] == "cycloid":
+        if I["how"] == "plunge":
+            lab = T("Proper time to r = 0, from the start of the plunge ↔ the quadrature ∫dr/√R(r) on the last geodesic")
+            note = T("measured: the run's τ at the stop (r − 2M = 2·10⁻⁶ M) plus the quadrature from the stop to r = 0; "
+                     "reference: the body's τ where the plunge began plus one quadrature of the whole fall from there "
+                     "with the plunge's E and L (lfphys.core.gravity.orbit_stream.proper_time_to_centre)")
+        elif I["how"] == "cycloid":
             lab = T("Proper time of the fall from rest to r = 0, inside the horizon ↔ the cycloid π√(r₀³/8M)")
             note = T("measured: the run's τ at the stop (r − 2M = 2·10⁻⁶ M) plus the quadrature ∫dr/√R(r) from the stop "
                      "to r = 0 (lfphys.core.gravity.orbit_stream.interior); reference: τ = √(r₀³/8M)(η + sin η) at η = π, "
@@ -1082,17 +1756,24 @@ class Simulation(BaseSimulation):
         kind = self.info["kind"]
         r0 = self.init["r0"]
         fall = {"horizon", "surface", "center"}
-        expect = {"plunge": fall, "radial_fall": fall, "escape": {"escape"}, "radial_escape": {"escape"}}.get(kind)
-        unstable_circle = kind == "circular" and (self.law == "GR" and r0 < self.special["isco"])
+        expect = {"plunge": fall, "radial_fall": fall, "escape": {"escape"}, "radial_escape": {"escape"},
+                  "inspiral": {"horizon"}}.get(kind)
+        unstable_circle = kind == "circular" and (self.law == "GR" and r0 < self._isco())
         if unstable_circle:
             expect = fall | {"escape"}
         ok = expect is not None and k in expect
         pred = {"plunge": T("a fall"), "radial_fall": T("a fall"), "escape": T("escape"), "radial_escape": T("escape"),
-                "bound": T("bound: no end"), "circular": T("circular")}.get(kind, kind)
+                "bound": T("bound: no end"), "circular": T("circular"),
+                "inspiral": T("an inspiral to the horizon")}.get(kind, kind)
         note = T("the prediction is from the turning points at the start of the segment (lfphys.core.gravity.orbit_stream)")
-        if unstable_circle or (kind == "plunge" and self.law == "GR" and self.special["photon"] < r0 < self.special["isco"]):
+        if (unstable_circle or (kind == "plunge" and self.law == "GR" and self.special["photon"] < r0 < self._isco())) \
+                and self.spin == 0.0:
             note = T("{a}; r₀ = {r0:.4g}M < ISCO = {isco:.6g}M (lfphys.core.gravity.kerr.isco(0)): outside the ISCO the "
                      "same perturbation gives a bound orbit (test u34)", a=note, r0=r0, isco=self.special["isco"])
+        elif unstable_circle:
+            note = T("{a}; r₀ = {r0:.4g}M < the ISCO of this direction, {isco:.6g}M (lfphys.core.gravity.kerr.isco): "
+                     "the circle is unstable and rounding decides the way the body leaves it", a=note, r0=r0,
+                     isco=self._isco())
         self._check("outcome", T("Outcome of the orbit: predicted “{pred}”, observed “{seen}”", pred=pred,
                                  seen=END_TEXT.get(k, k)), None, None, "", ok=ok, note=note)
 
@@ -1106,6 +1787,7 @@ class Simulation(BaseSimulation):
 
     # --- frames ---------------------------------------------------------------------------------------------------
     def frame(self):
+        self._window_flush()  # an inspiral's newest turns, with this frame
         tg = self.t / self.T_s
         st = self.track.state(tg)
         d = {"seg": self.seg, "x": st["x"], "y": st["y"], "r": st["r"], "phi": st["phi"], "alive": st["alive"],
@@ -1113,7 +1795,19 @@ class Simulation(BaseSimulation):
              "tau": st["tau"] * self.T_s, "t_launch": self.t_launch, "rate": st["rate"], "deficit": st["lag"],
              "n_peri": len(self.S["peri"]), "n_lap": len(self.S["laps"]), "meas": self._meas(st)}
         vr, vp = st.get("v_r"), st.get("v_phi")
-        if self.law == "GR":
+        if self.law == "GR" and isinstance(self.track, KerrTrack):
+            # the ring frame: its lapse α = dτ_ring/dt and the body's speed in it, dτ/dt = α·√(1 − v²)
+            r = st["r"]
+            alpha = kerr_orbits.ring_frame(self.spin, r)[0] if r > self.special["horizon"] else 0.0
+            v = math.hypot(vr, vp) if vr is not None else None
+            d.update(v=v, grav=alpha, kin=math.sqrt(max(1.0 - v * v, 0.0)) if v is not None else None)
+        elif self.law == "GR" and isinstance(self.track, InspiralTrack):
+            r = st["r"]
+            grav = math.sqrt(max(1.0 - 2.0 / r, 0.0))
+            kin = st["rate"] / grav if (st.get("rate") is not None and grav > 0) else None
+            v = math.sqrt(max(1.0 - kin * kin, 0.0)) if kin is not None else None
+            d.update(v=v, grav=grav, kin=kin)
+        elif self.law == "GR":
             r = st["r"]
             v = math.hypot(vr, vp) if vr is not None else orbit_stream.local_speed_from_e(r, self.track.e)
             d.update(v=v, grav=math.sqrt(max(1.0 - 2.0 / r, 0.0)), kin=math.sqrt(max(1.0 - v * v, 0.0)))
@@ -1151,8 +1845,34 @@ class Simulation(BaseSimulation):
                 m["T_r"] = m["t_peri"] / (n - 1)
         if A:
             m["r_apo"] = float(A[-1]["r"])
-        if G:
+        twin = self.ghost is not None and getattr(self.ghost, "twin", False)
+        if G and twin:
+            GA = S["gapo"]
+            m["twin_peri_shift"] = math.degrees(G[-1]["psi"] - G[0]["psi"] - 2.0 * math.pi * (len(G) - 1))
+            m["twin_r_peri"] = float(G[-1]["r"])
+            if GA:
+                m["twin_r_apo"] = float(GA[-1]["r"])
+            if len(G) >= 11:
+                m["twin_turn_ten"] = math.degrees(G[10]["psi"] - G[0]["psi"] - 20.0 * math.pi)
+        elif G:
             m["ghost_peri_shift"] = math.degrees(G[-1]["psi"] - G[0]["psi"] - 2.0 * math.pi * (len(G) - 1))
+        if len(P) >= 11:
+            m["turn_ten"] = math.degrees(P[10]["psi"] - P[0]["psi"] - 20.0 * math.pi)
+        if L:  # the turns as a clock: the first turn's period and the latest's
+            m["t_first"] = m["P_first"] = float(L[0]["t"] - t0)
+            m["P_turn"] = float(L[-1]["t"] - (L[-2]["t"] if len(L) >= 2 else t0))
+        if self.law == "GR":
+            m["isco_this"] = float(info["isco"]) if info.get("isco") is not None else None
+            m["v_ring_launch"] = float(self.init["v"])
+        if isinstance(self.track, InspiralTrack):
+            p, ecc = st.get("p"), st.get("e")
+            if p is not None and ecc is not None:
+                m["p_osc"], m["e_osc"] = float(p), float(ecc)
+                if p >= 6.0:
+                    m["flux_ratio_pn"] = float(peters_mathews.pn_flux_ratio(1.0 / p))
+            sep = S["stages"].get("separatrix")
+            if sep is not None:
+                m["t_separatrix"] = float(sep["t"] - t0)
         if info.get("adv_exact") is not None and info["kind"] == "bound":
             m["adv_ref_deg"] = math.degrees(info["adv_exact"])
         ref_t = info.get("period_t_ref") if self.law == "GR" else info.get("period_ref")
@@ -1181,8 +1901,9 @@ class Simulation(BaseSimulation):
         return m
 
     def next_event_time(self):
-        kinds = {"peri", "apo", "horizon", "surface", "center", "escape"}
-        if self.info["kind"] == "circular":
+        kinds = {"peri", "apo", "horizon", "surface", "center", "escape", "reverse", "transition", "separatrix",
+                 "plunge"}
+        if self.info["kind"] in ("circular", "inspiral"):
             kinds.add("lap")
         te = self.track.next_event_after(self.t / self.T_s, kinds)
         return None if te is None else te * self.T_s
@@ -1190,6 +1911,10 @@ class Simulation(BaseSimulation):
     def header(self):
         body = T("a black hole") if self.R == 0 and self.law == "GR" else (
             T("a point mass") if self.R == 0 else T("a body of radius {r:.6g} km", r=self.params["radius_km"]))
+        if self.spin > 0.0:
+            body = T("a black hole of spin a = {a:.6g}M", a=self.spin)
+        if self.q > 0.0:
+            body = T("{b}, a body of mass ratio q = {q:.6g}", b=body, q=self.q)
         return {
             "title": T("Orbits and clocks: {law}, {m:.6g} M☉, {body}", law=LAW_SHORT[self.law], m=self.msun, body=body),
             "text": T("A test body in the equatorial plane of the central body. The orbit is computed in this run from "
@@ -1198,14 +1923,18 @@ class Simulation(BaseSimulation):
                       "shows the orbit as the world's time t (the clock of a distant static observer) reaches it; the "
                       "periapses, their advance and the body's clock are the run's measurements. GR's closed forms "
                       "are only references in “Checks”. A change of r₀, the speed or the angle launches the body "
-                      "again at the current moment; “Push” changes the speed on the fly."),
+                      "again at the current moment; “Push” changes the speed on the fly. Around a spinning hole (spin a > 0) "
+                      "the orbit is the equatorial Kerr geodesic, launched in the ring frame with the spin or against "
+                      "it; a body of mass ratio q > 0 radiates gravitational waves and spirals in (leading-order fluxes, "
+                      "adiabatic, then the transition and the plunge)."),
             "modifications": SCHEMA.modifications(self.params),
             "law": self.law,
             "units": {"M_m": self.M_m, "T_s": self.T_s, "au_m": AU, "gm": self.gm,
                       # the screens' time label in GM/c³ when the panels show it so (Explore, Lab work: EX2 §5 F1)
                       **({"t_show": {"unit": T("GM/c³"), "s": self.T_s}} if self.params["time_units"] == "geo" else {})},
             "measurables": MEASURABLES,
-            "body": {"mass_msun": self.msun, "R": self.R, "R_km": self.params["radius_km"]},
+            "body": {"mass_msun": self.msun, "R": self.R, "R_km": self.params["radius_km"], "spin": self.spin,
+                     "q": self.q},
             "special": self.special,
             "actions": self._actions(),
         }, {}
@@ -1241,6 +1970,32 @@ INSTRUMENTS = {
                    "error": 0.005, "reads": "peri_shift"},
     "protractor_newton": {"kind": "readout", "label": T("Protractor on the rays of Newton's periapses"), "unit": "°",
                           "division": 0.1, "error": 0.05, "reads": "ghost_peri_shift"},
+    # part 3 «Frame dragging» (EX2b §4.5): the body and its twin, each latched after its own ten orbits
+    "spin": {"kind": "readout", "label": T("Spin of the hole on the console"), "unit": "", "division": 0.01, "error": 0,
+             "error_note": T("the console sets the hole's spin exactly"), "reads": "control:spin"},
+    "fine_ten": {"kind": "readout", "label": T("Fine scale on the rays of the 1st and the 11th periapsis (with the spin)"),
+                 "unit": "°", "division": 0.01, "error": 0.005, "reads": "turn_ten"},
+    "fine_ten_twin": {"kind": "readout",
+                      "label": T("Fine scale on the rays of the twin's 1st and 11th periapsis (against the spin)"),
+                      "unit": "°", "division": 0.01, "error": 0.005, "reads": "twin_turn_ten"},
+    "r_peri_twin": {"kind": "readout", "label": T("Radius scale at the twin's periapsis"), "unit": "M", "division": 1,
+                    "error": 0.5, "reads": "twin_r_peri"},
+    "r_apo_twin": {"kind": "readout", "label": T("Radius scale at the twin's apoapsis"), "unit": "M", "division": 1,
+                   "error": 0.5, "reads": "twin_r_apo"},
+    # part 4 «The inspiral» (EX2b §5.5): the periods of the first and of the latest turn, and when they ended
+    "q_console": {"kind": "readout", "label": T("Mass ratio of the body on the console"), "unit": "",
+                  "division": 0.001, "error": 0, "error_note": T("the console sets the body's mass ratio exactly"),
+                  "reads": "control:q"},
+    "period_first": {"kind": "readout", "label": T("Turn clock: the first turn's period"), "unit": GEO,
+                     "division": 0.001, "error": 0.0005, "reads": "P_first"},
+    "period_turn": {"kind": "readout", "label": T("Turn clock: the latest turn's period, latched as the turn ends"),
+                    "unit": GEO, "division": 0.001, "error": 0.0005, "reads": "P_turn"},
+    "clock_first": {"kind": "readout", "label": T("Distant observer's clock at the end of the first turn"), "unit": GEO,
+                    "division": 0.1, "error": 0.05, "reads": "t_first"},
+    "period_first_coarse": {"kind": "readout", "label": T("Coarse turn clock: the first turn's period"), "unit": GEO,
+                            "division": 0.1, "error": 0.05, "reads": "P_first"},
+    "period_turn_coarse": {"kind": "readout", "label": T("Coarse turn clock: the latest turn's period"), "unit": GEO,
+                           "division": 0.1, "error": 0.05, "reads": "P_turn"},
 }
 _FITS = ["line0", "line", "quadratic", "power"]
 STEPS = [
@@ -1307,10 +2062,85 @@ STEPS = [
               {"x": "x", "y": "dphin", "model": "line0", "quantity": "slope",
                "label": T("slope of Newton's Δφ against M/p"), "unit": "", "reference": "newton"}],
      "overlays": ["newton", "apsides", "plots"], "readouts": ["adv_deg", "T_r"]},
+    {"id": "dragging", "title": T("Frame dragging"),
+     "goal": T("Measure how the spin of a black hole changes the advance of the periapsis: compare an orbit that goes "
+               "round with the spin and its twin launched against it"),
+     "hint": T("Each fine scale is latched at its body's eleventh periapsis (ten orbits, the launch's periapsis "
+               "counted): read them once both bodies have made ten orbits (the event «ten orbits»)."),
+     "preset": "default", "fixed": {"speed": 1.1, "angle": 0.0, "ghost": True, "ghost_kind": "twin",
+                                    "direction": "prograde", "time_units": "geo"},
+     "controls": [{**_R0, "values": [20.0, 50.0, 100.0, 200.0, 300.0, 500.0, 700.0, 1000.0], "default": 300.0},
+                  {"param": "spin", "values": [0.0, 0.9], "default": 0.9, "label": T("Spin a/M")}],
+     "fps": 1.2, "speed": "world", "stop": {"events": {"ten_orbits": 1}, "max_world_s": 400.0},
+     "quantize": dict(_Q_TRAIL),
+     "instruments": ["radius", "spin", "fine_ten", "fine_ten_twin", "r_peri_scale", "r_apo_scale", "r_peri_twin",
+                     "r_apo_twin"],
+     "columns": [{"id": "r0", "label": T("r₀, M"), "from": "radius"},
+                 {"id": "a", "label": T("a/M"), "from": "spin"},
+                 {"id": "sp", "label": T("s_pro, ° (ten orbits with the spin)"), "from": "fine_ten"},
+                 {"id": "sr", "label": T("s_retro, ° (ten orbits against it)"), "from": "fine_ten_twin"},
+                 {"id": "rp", "label": T("r_p, M"), "from": "r_peri_scale"},
+                 {"id": "ra", "label": T("r_a, M"), "from": "r_apo_scale"},
+                 {"id": "rpt", "label": T("twin's r_p, M"), "from": "r_peri_twin"},
+                 {"id": "rat", "label": T("twin's r_a, M"), "from": "r_apo_twin"},
+                 {"id": "pp", "label": T("p_pro = 2r_p r_a/(r_p + r_a), M"), "expr": "2 * rp * ra / (rp + ra)"},
+                 {"id": "pr", "label": T("p_retro, M"), "expr": "2 * rpt * rat / (rpt + rat)"},
+                 {"id": "pm", "label": T("p̄ = (p_pro + p_retro)/2, M"), "expr": "(pp + pr) / 2"},
+                 {"id": "D", "label": T("Δ = (s_retro − s_pro)·π/1800, rad per orbit"), "expr": "(sr - sp) * pi / 1800"},
+                 {"id": "S", "label": T("Σ = (s_retro + s_pro)·π/3600, rad per orbit"), "expr": "(sr + sp) * pi / 3600"},
+                 {"id": "dpro", "label": T("Δφ_pro = s_pro·π/1800, rad per orbit"), "expr": "sp * pi / 1800"},
+                 {"id": "x", "label": T("M/p̄"), "expr": "1 / pm"},
+                 {"id": "y1", "label": T("Δ·p̄^{3/2}"), "expr": "D * pm^1.5"},
+                 {"id": "y2", "label": T("Σ·p̄"), "expr": "S * pm"},
+                 {"id": "x3", "label": T("p̄^{−3/2}"), "expr": "1 / pm^1.5"},
+                 {"id": "xp", "label": T("M/p_pro"), "expr": "1 / pp"}],
+     "plot": {"x": "x", "y": "y1", "fit": "line", "fits": _FITS},
+     "laws": [{"x": "x", "y": "y1", "model": "line", "quantity": "intercept",
+               "label": T("intercept of Δ·p̄^{3/2} against M/p̄"), "unit": "", "reference": "drag"},
+              {"x": "x3", "y": "D", "model": "line0", "quantity": "slope", "label": T("slope of Δ against p̄^{−3/2}"),
+               "unit": "", "reference": "drag_slope"},
+              {"x": "x", "y": "y2", "model": "line", "quantity": "intercept", "label": T("intercept of Σ·p̄ against M/p̄"),
+               "unit": "", "reference": "mean"}],
+     "overlays": ["twin", "radii", "apsides", "plots"], "readouts": ["turn_ten", "twin_turn_ten"]},
+    {"id": "inspiral", "title": T("The inspiral"),
+     "goal": T("Measure how fast the period of a circular orbit shrinks when the orbiting body radiates gravitational "
+               "waves, and compare it with Peters's law"),
+     "hint": T("Read after the eleventh turn: the turn clock keeps the first turn's period on its own scale and latches "
+               "the latest turn's as it ends; the distant observer's clock is latched at the end of each turn."),
+     "preset": "default", "fixed": {"speed": 1.0, "angle": 0.0, "ghost": False, "time_units": "geo"},
+     "controls": [{**_R0, "values": [20.0, 30.0, 50.0, 100.0, 200.0], "default": 50.0},
+                  {"param": "q", "values": [0.0, 0.001, 0.01], "default": 0.01, "label": T("Mass ratio q")}],
+     "fps": 2, "speed": "world", "stop": {"events": {"turn": 11}, "max_world_s": 100.0},
+     "quantize": {"trail.t|x|y|r|lag": "u16"},
+     "instruments": ["radius", "q_console", "turns", "period_first", "period_turn", "clock_first", "clock_far",
+                     "period_first_coarse", "period_turn_coarse"],
+     "columns": [{"id": "r", "label": T("r₀, M"), "from": "radius"},
+                 {"id": "qq", "label": T("q"), "from": "q_console"},
+                 {"id": "n", "label": T("turns n"), "from": "turns"},
+                 {"id": "P1", "label": T("P₁, GM/c³"), "from": "period_first"},
+                 {"id": "Pn", "label": T("P_n, GM/c³ (the latest turn)"), "from": "period_turn"},
+                 {"id": "t1", "label": T("t₁, GM/c³"), "from": "clock_first"},
+                 {"id": "tn", "label": T("t_n, GM/c³"), "from": "clock_far"},
+                 {"id": "Pd", "label": T("dP/dt = (P_n − P₁)/(t_n − t₁)"), "expr": "(Pn - P1) / (tn - t1)"},
+                 {"id": "x", "label": T("r₀^(−5/2)"), "expr": "1 / r^2.5"},
+                 {"id": "y", "label": T("dP/dt · r₀^(5/2)"), "expr": "Pd * r^2.5"},
+                 {"id": "z", "label": T("M/r₀"), "expr": "1 / r"},
+                 {"id": "P1c", "label": T("P₁ coarse, GM/c³"), "from": "period_first_coarse"},
+                 {"id": "Pnc", "label": T("P_n coarse, GM/c³"), "from": "period_turn_coarse"},
+                 {"id": "Pdc", "label": T("dP/dt from the coarse clock"), "expr": "(Pnc - P1c) / (tn - t1)"}],
+     "plot": {"x": "x", "y": "Pd", "fit": "line0", "fits": _FITS},
+     "laws": [{"x": "x", "y": "Pd", "model": "line0", "quantity": "slope", "label": T("slope of dP/dt against r₀^(−5/2)"),
+               "unit": "", "reference": "peters"},
+              {"x": "z", "y": "y", "model": "line", "quantity": "intercept",
+               "label": T("intercept of dP/dt · r₀^(5/2) against M/r₀"), "unit": "", "reference": "peters_y"},
+              {"x": "z", "y": "y", "model": "line", "quantity": "slope", "label": T("slope of dP/dt · r₀^(5/2) against M/r₀"),
+               "unit": "", "reference": "gr_next"}],
+     "overlays": ["radii", "iplots", "follow"], "readouts": ["P_turn", "p_osc"]},
 ]
 _CLEA = "CLEA, «The Revolution of the Moons of Jupiter», Student Manual v1.1.1, Gettysburg College"
 _EBH = ("E. F. Taylor, J. A. Wheeler, E. Bertschinger, Exploring Black Holes, 2nd ed. (draft of 2020-03-31), ch. 10 "
         "«Advance of Mercury's Perihelion»")
+_EBH_BOOK = "E. F. Taylor, J. A. Wheeler, E. Bertschinger, Exploring Black Holes, 2nd ed."
 WORKSHEET = {
     # the quotations are verbatim (checked in the downloaded texts: EX2 design Appendix B, again by W34 on 2026-11-18)
     "basis": [
@@ -1332,10 +2162,14 @@ WORKSHEET = {
          "source": _EBH + ", Query 11",
          "quote": "Compare the JPL-computed advances of the perihelia of Venus, Earth, and Mars in Table 10.1 with "
                   "approximate results calculated using equation (23).", "quote_lang": "en"},
+        # parts 3 and 4 (EX2b §4.5, §5.5); the quotations checked in the downloaded texts (EX2b design Appendix B, again
+        # by W34b on 2026-11-27)
+        {"text": T("Parts 3 and 4: the spinning hole's ring frame (ch. 19) and the inspiral (ch. 16)."),
+         "source": _EBH_BOOK + ", ch. 16, 19"},  # (their quotations: README; the sheet keeps to one A4 page)
     ],
-    "goal": T("Find how the period of an orbit around a black hole depends on its size, by both clocks; measure the "
-              "advance of the periapsis per orbit and compare it with 6πM/p. The bench is computed: no laboratory "
-              "measures orbits near a black hole."),
+    "goal": T("Find how an orbit's period around a black hole depends on its size, by both clocks; measure the advance "
+              "of the periapsis (also around a spinning hole) and how a radiating body's period shrinks. The bench is "
+              "computed: no laboratory measures orbits near a black hole."),
     "bench": [
         T("Part 1: a test body around a black hole of 10 M☉, launched at r₀ from 7 to 100 M with the circular speed or "
           "1.1 of it; the distant observer's clock and the body's clock, both latched at each turn (division "
@@ -1344,6 +2178,7 @@ WORKSHEET = {
           "ten orbits; a protractor (0.1°) and a fine scale (0.01°) on the periapsis rays, Newton's orbit from the same "
           "start (dashed) with its own protractor, radius scales at the periapsis and the apoapsis (division 1 M), a "
           "periapsis counter and a clock latched at each periapsis."),
+        T("Parts 3 and 4: a body and its twin around a hole of spin 0 or 0.9; a radiating body (q ≤ 10⁻²) on a circle."),
     ],
     "procedure": [
         T("Part 1. For each r₀ launch a circular orbit and read both clocks after four turns. Plot T = t/n against r₀ "
@@ -1356,7 +2191,7 @@ WORKSHEET = {
         T("each fit: the model, the points used, the parameters with their errors, χ² and p"),
         T("your conclusion, and why you chose these orbits and these moments of reading"),
     ],
-    "record_rows": 13,
+    "record_rows": 16,
     "variants": [
         {"id": "kepler_circles", "label": T("A: Kepler's law with circular orbits"), "steps": ["periods"],
          "values": {"periods": {"speed": 1.0}},
@@ -1375,8 +2210,63 @@ WORKSHEET = {
          "values": {"advance": {"r0": 20.0}},
          "text": {"goal": T("Measure the advance of the periapsis from r₀ = 20 M on: where does 6πM/p stop "
                             "describing it?")}},
+        {"id": "dragging_difference", "label": T("E: frame dragging, the difference of the two directions"),
+         "steps": ["dragging"], "values": {"dragging": {"spin": 0.9, "r0": 300.0}},
+         "text": {"goal": T("Measure 16πa and 6π from r₀ = 300 M on"), "procedure": [T("Part 3. From 300 M plot the difference of the two advances × p^{3/2}, and their mean × p, against M/p.")]}},
+        {"id": "dragging_single", "label": T("F: frame dragging, a single direction"), "steps": ["dragging"],
+         "values": {"dragging": {"spin": 0.9, "r0": 300.0}},
+         "text": {"goal": T("Measure the advance of the orbit that goes with the spin alone, from r₀ = 300 M on, and "
+                            "compare its slope against M/p with Einstein's 6π"),
+                  "procedure": [T("Part 3. For each r₀ from 300 M read the turn after ten orbits of the body with the "
+                                  "spin and its p; plot Δφ_pro against M/p_pro and fit a line through 0.")]}},
+        {"id": "dragging_strong", "label": T("G: frame dragging in the strong field"), "steps": ["dragging"],
+         "values": {"dragging": {"spin": 0.9, "r0": 20.0}},
+         "text": {"goal": T("Measure the difference of the two advances from r₀ = 20 M on: where does 16πa√M/p^{3/2} "
+                            "stop describing it?"), "procedure": [T("Part 3. From 300 M plot the difference of the two advances × p^{3/2}, and their mean × p, against M/p.")]}},
+        {"id": "inspiral_peters", "label": T("H: Peters's law"), "steps": ["inspiral"],
+         "values": {"inspiral": {"q": 0.01, "r0": 50.0}},
+         "text": {"goal": T("Measure dP/dt for q = 10⁻² and find 192π/5"), "procedure": [T("Part 4. Compute dP/dt from the 1st and the 11th turn; plot it against r₀^(−5/2), then × r₀^(5/2) against M/r₀.")]}},
+        {"id": "inspiral_strong", "label": T("I: the inspiral in the strong field"), "steps": ["inspiral"],
+         "values": {"inspiral": {"q": 0.01, "r0": 20.0}},
+         "text": {"goal": T("Measure dP/dt for q = 10⁻² from r₀ = 20 M on: where does Peters's law stop describing "
+                            "it?"), "procedure": [T("Part 4. Compute dP/dt from the 1st and the 11th turn; plot it against r₀^(−5/2), then × r₀^(5/2) against M/r₀.")]}},
+        {"id": "inspiral_small_q", "label": T("J: a smaller mass ratio"), "steps": ["inspiral"],
+         "values": {"inspiral": {"q": 0.001, "r0": 50.0}},
+         "text": {"goal": T("Measure dP/dt for q = 10⁻³ and compare it with q = 10⁻²: is it linear in q?"),
+                  "procedure": [T("Part 4. Compute dP/dt from the 1st and the 11th turn; plot it against r₀^(−5/2), then × r₀^(5/2) against M/r₀.")]}},
     ],
 }
+# EX2b (design lfphys/sources/explore_EX2b_2026-11-27_design.md §4.5, §5.5): two more Explore screens
+SPIN_DIR = {"id": "spin_dir", "label": T("Spin and direction"),
+            "values": ["a0", "a05p", "a05r", "a09p", "a09r", "a099p", "a099r"], "default": "a09p",
+            "labels": [T("a = 0"), T("a = {a}, prograde", a=0.5), T("a = {a}, retrograde", a=0.5),
+                       T("a = {a}, prograde", a=0.9), T("a = {a}, retrograde", a=0.9),
+                       T("a = {a}, prograde", a=0.99), T("a = {a}, retrograde", a=0.99)],
+            "sets": {"spin": [0.0, 0.5, 0.5, 0.9, 0.9, 0.99, 0.99],
+                     "direction": ["prograde", "prograde", "retrograde", "prograde", "retrograde", "prograde",
+                                   "retrograde"]}}
+SCREEN_KERR = {
+    "id": "kerr", "kind": "explore", "label": T("Spinning hole"), "preset": "default",
+    "fixed": {"ghost": True, "ghost_kind": "twin", "angle": 0.0, "time_units": "geo"},
+    "controls": [SPIN_DIR, {**_R0, "values": [3.0, 5.0, 7.0, 10.0, 15.0], "default": 10.0},
+                 {**_SPEED, "values": [1.0, 1.1], "default": 1.1}],
+    "acts": "next", "time": "flight", "fps": 4, "speed": "world",
+    "stop": {"events": {"periapsis": 3, "turn": 2, "horizon": 1, "far": 1}, "max_world_s": 1.0},
+    "quantize": dict(_Q_TRAIL), "overlays": ["twin", "radii", "apsides", "plots", "follow"], "traces": 3,
+    "readouts": ["adv_deg", "T_r", "isco_this", "v_ring_launch"]}
+START = {"id": "start", "label": T("Start"), "values": ["c10", "c15", "c20", "e10", "e15", "e20"], "default": "c15",
+         "labels": [T("a circle at {r} M", r=10), T("a circle at {r} M", r=15), T("a circle at {r} M", r=20),
+                    T("{k} × circular at {r} M", k=1.1, r=10), T("{k} × circular at {r} M", k=1.1, r=15),
+                    T("{k} × circular at {r} M", k=1.1, r=20)],
+         "sets": {"r0": [10.0, 15.0, 20.0, 10.0, 15.0, 20.0], "speed": [1.0, 1.0, 1.0, 1.1, 1.1, 1.1]}}
+SCREEN_INSPIRAL = {
+    "id": "inspiral", "kind": "explore", "label": T("Inspiral"), "preset": "default",
+    "fixed": {"ghost": False, "angle": 0.0, "time_units": "geo", "pace": "inspiral"},
+    "controls": [{"param": "q", "values": [0.001, 0.01, 0.03], "default": 0.01, "label": T("Mass ratio q")}, START],
+    "acts": "next", "time": "flight", "fps": 6, "speed": "world",
+    "stop": {"events": {"horizon": 1}, "max_world_s": 1000.0},
+    "quantize": {"trail.t|x|y": "u16"}, "overlays": ["radii", "iplots", "follow"], "traces": 0,
+    "readouts": ["t_separatrix", "p_osc", "e_osc", "flux_ratio_pn"]}
 SCREENS = [
     {"id": "watch", "kind": "watch", "recording": "story", "more": ["rosette", "mercury", "plunge"]},
     {"id": "explore", "kind": "explore", "preset": "default", "fixed": {"ghost": True, "angle": 0.0, "time_units": "geo"},
@@ -1386,6 +2276,7 @@ SCREENS = [
      "stop": {"events": {"periapsis": 4, "turn": 3, "horizon": 1}, "max_world_s": 1.0},
      "quantize": dict(_Q_TRAIL), "overlays": ["newton", "radii", "apsides", "plots", "follow"], "traces": 3,
      "readouts": ["adv_deg", "T_r", "rate_mean", "tau_centre"]},
+    SCREEN_KERR, SCREEN_INSPIRAL,
     {"id": "lab", "kind": "lab", "instruments": INSTRUMENTS, "steps": STEPS, "worksheet": WORKSHEET},
 ]
 
@@ -1449,7 +2340,7 @@ VIZ = {
                  "distant observer; a comparison with the Newtonian orbit from the same initial data.", adv=43),
     "purpose": T("To see how GR's equations of motion give the precession, the instability of orbits near the ISCO and "
                  "the slowing of clocks, and how Newton differs; the laws can be deliberately replaced by Newton's."),
-    "version": "1.1",
+    "version": "1.2",
     "schema": SCHEMA,
     "simulation": Simulation,
     "audience": "university",

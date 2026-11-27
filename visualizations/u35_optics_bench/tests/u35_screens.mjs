@@ -8,12 +8,15 @@
 //  - Watch, every recording and every caption (its chapter tick): the caption never covers what it describes (on a
 //    desktop it lies in the band the view leaves under the pictures, on a phone under the view); one scale for the
 //    whole story (the bench's canvas keeps its size at every caption);
-//  - Explore («Boundary», «Coatings», «Polarisation»), the default point and the grid's corners, each played to its
+//  - Explore («Boundary», «Coatings», «Polarisation», «Beam shifts»), the default point and the grid's corners, each played to its
 //    end: every label inside its canvas; on a phone the readouts under the view, not over it; the fold «Curves …»
 //    opens the curves on a phone;
 //  - Lab work, every part: at 390 px the view, the step's control, «Measure» and the time bar on the screen together;
 //    the labels inside;
-//  - the five tabs fit the phone's tab bar (no tab wider than its box);
+//  - «Beam shifts» (EX2b §6.5): the detector's spot and the clicks' mean with its error drawn at the default point and
+//    at the grid's corners;
+//  - the tabs and the Explore screens' select (EX2b F3-1: six screens, the four Explore ones folded into one select)
+//    fit the phone's tab bar (none wider than its box);
 //  - every screen: no horizontal scroll, no page error; screenshots of every screen and lab part per language and size.
 // Run against a PRIVATE server (never the shared one on 8479) with u35's recordings and atlases built by the code
 // under test (site/fixtures.py --world u35_optics_bench), as tests/browser/demo_screens.mjs says, with this file:
@@ -157,6 +160,12 @@ for (const [W, H] of SIZES) {
       corners.push(...labelsOutside(s));
     }
     check(`${tag0} ${ex.id}: at the grid's corners every label inside its canvas`, !corners.length, { out: corners.slice(0, 5) });
+    if (ex.id === "beams") {  // EX2b §6.5: the detector's image and the clicks' mean with its error, at the last corner's end
+      const s = await snap(page);
+      const marks = s.cvs.flatMap((c) => (c.L ? c.L.marks.map((m) => `${c.which}:${m.kind}`) : []));
+      check(`${tag0} beams: the detector's spot and the clicks' mean ± its error are drawn`,
+        marks.includes("bench:spot") && (W < 1000 || marks.includes("curves:centroid")), { marks: [...new Set(marks)] });
+    }
     await common(page, `${tag0} ${ex.id}`, errs);
     await ctx.close();
   }
@@ -195,8 +204,13 @@ for (const [W, H] of SIZES) {
     // (the narrower tabs are the player's demo.css, from the first paint; measured once the view is on the page too)
     await page.waitForSelector(".u35-c", { timeout: 20000 });
     await settle(page);
-    const tabs = await page.evaluate(() => [...document.querySelectorAll(".dm-tab")].map((e) => { const b = e.getBoundingClientRect(); return { text: e.textContent.trim(), l: b.left, r: b.right, sw: e.scrollWidth, cw: e.clientWidth }; }));
-    check(`${tag0}: the ${tabs.length} tabs fit the phone's tab bar`, tabs.length === viz.screens.length && tabs.every((x) => x.l >= -1 && x.r <= W + 1 && x.sw <= x.cw + 1), { tabs });
+    const tabs = await page.evaluate(() => [...document.querySelectorAll(".dm-tab")].filter((e) => !e.hidden && e.offsetParent !== null)
+      .map((e) => { const b = e.getBoundingClientRect(); return { text: (e.tagName === "SELECT" ? e.options[e.selectedIndex].text : e.textContent).trim(), select: e.tagName === "SELECT", l: b.left, r: b.right, sw: e.scrollWidth, cw: e.clientWidth }; }));
+    // EX2b F3-1: below 1000 px the Explore screens are one select of the bar (a select's text is its option's, cut by
+    // an ellipsis if need be: its scrollWidth is not its text's)
+    const want = viz.screens.length - explores.length + 1;
+    check(`${tag0}: the ${tabs.length} tabs (the ${explores.length} Explore screens one select) fit the phone's tab bar`,
+      tabs.length === want && tabs.filter((x) => x.select).length === 1 && tabs.every((x) => x.l >= -1 && x.r <= W + 1 && (x.select || x.sw <= x.cw + 1)), { tabs });
     await common(page, `${tag0} tabs`, errs);
     await ctx.close();
   }
