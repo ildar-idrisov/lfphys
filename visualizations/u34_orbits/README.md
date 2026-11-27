@@ -331,8 +331,9 @@ orbit (≤ 10⁻¹⁰ of its terms); a circle's dτ/dt against Bardeen, Press & 
 (r^{3/2} ± a) and its period against 2π(r^{3/2} ± a); the proper time to the stop above r₊, or to 10 r₀ on an escape,
 against the quadrature ∫r²dr/√R(r) along the launch's orbit (no differential equation); the outcome predicted from the
 turning points. **A radiating body**: at turns 1, 2, 3, 5, 11, 21, … of the adiabatic stage the osculating p (a circle:
-the time against the quadrature t(p) = ∫dp/|dp/dt|; an ellipse: p and e against the averaged rates integrated in t by
-a second scheme), 10⁻⁹; the separatrix parameter where the adiabatic stage ends against κ = 0.1; the body's clock at
+p against the quadrature t = ∫dp/|dp/dt| solved for p at the same time; an ellipse: p and e against the averaged rates integrated in t by
+a second scheme), 10⁻¹¹ for a circle (in p: a check in t would multiply p's rounding by p/Δp, 7·10⁶ at the
+first turn from 200 M), 10⁻⁹ for an ellipse; the separatrix parameter where the adiabatic stage ends against κ = 0.1; the body's clock at
 r = 0 against the quadrature of the whole fall from where the plunge began; information rows: the leading-order flux
 against the 3.5PN test-mass flux at the start, the separatrix parameter at the start, the transition's energy balance.
 

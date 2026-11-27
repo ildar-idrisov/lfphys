@@ -411,3 +411,17 @@ def test_the_schwarzschild_screens_launch_as_before():
     assert type(h.sim.track) is GRTrack and h.sim.init["v_phi"] == 1.1 * math.sqrt(1.0 / 18.0)
     assert type(Harness(W, "default", {"spin": 0.5}).sim.track) is KerrTrack
     assert type(Harness(W, "default", {"q": 0.001, "speed": 1.0}).sim.track) is InspiralTrack
+
+
+# --- CI 2026-11-27 (run 46045114207): Lab part 4 at r0 200 M, q 10⁻³ failed its checks on the AVX-512 runner ----------
+@pytest.mark.parametrize("j", range(12))
+def test_a_slow_inspiral_s_elements_are_checked_in_p_not_in_t_at_ulp_perturbed_starts(j):
+    """The circular inspiral's check compared the time at a turn with the quadrature t(p) = ∫dp/|dp/dt|: at the first
+    turn from 200 M with q = 10⁻³ the orbit has shrunk by Δp/p = 1.4·10⁻⁷, so p's rounding (10⁻¹⁵ of p) became 7·10⁻⁹
+    in t, against a tolerance of 10⁻⁹ — starts perturbed by ulps failed it by up to 3.4 times (W34b's ci_fix). The check
+    now compares p with the quadrature solved for p at the same time: within 10⁻¹¹ of p (measured ≤ 4·10⁻¹⁵)."""
+    msgs, oc = AT.run_point(W, ATLASES["lab.inspiral"], {"r0": 200.0 * (1 + j * 2.2e-16), "q": 0.001},
+                            log=lambda *a: None)
+    assert oc.check_counts()["failed"] == 0
+    osc = [m for m, _b in msgs if m["type"] == "check" and ".osc_p" in m["id"]]
+    assert len(osc) == 5 and all(abs(m["rel"]) < 1e-13 for m in osc)

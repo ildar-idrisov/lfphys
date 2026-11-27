@@ -64,6 +64,9 @@ G_LAWS, G_BODY, G_LAUNCH, G_VIEW = T("Laws"), T("Central body"), T("Launch of th
 G_SMALL = T("Orbiting body")
 SPIN_MAX = 0.999   # the schema's largest spin (the extremal hole a = M is excluded: kerr.spin)
 INSPIRAL_PLAYED_S = 25.0  # «pace: inspiral»: the whole inspiral in this many played seconds (EX2b §5.5)
+# the osculating p of a circular inspiral against the quadrature: measured ≤ 1.3·10⁻¹³ of p over Explore's circles (to
+# 6 706 turns) and ≤ 4·10⁻¹⁵ over Lab part 4's points from 48 ulp-perturbed starts (W34b's CI fix, 2026-11-27)
+OSC_P_TOL = 1e-11
 FAR_R0 = 10.0      # an unbound orbit's event «far»: beyond FAR_R0 × r₀ (a screen's stop: the escape itself is at 1000 r₀)
 DIRECTIONS = [("prograde", T("prograde (with the hole's spin)")), ("retrograde", T("retrograde (against the spin)"))]
 
@@ -1548,14 +1551,30 @@ class Simulation(BaseSimulation):
         t_rel = e["t"] - self.seg_t0 / self.T_s
         from scipy import integrate as _int
         if e0 == 0.0:
-            ref, _err = _int.quad(lambda p: 1.0 / abs(inspiral.adiabatic_rates(p, 0.0, q)[0]), e["p"], p0,
-                                  epsabs=0.0, epsrel=1e-13, limit=200)
-            self._check(f"osc_t{n}", T("Turn {k:d}: the distant clock when the orbit has shrunk to p = {p:.10g}M ↔ the "
-                                   "quadrature ∫dp/|dp/dt|", k=n, p=e["p"]), t_rel, ref, GEO, tol=1e-9,
-                        note=T("measured: the stream's time at this turn and its osculating p (the averaged rates "
-                               "integrated in the anomaly χ together with the motion); reference: the circular rate "
-                               "dp/dt = −(64/5)q(p − 3)^(3/2)/(p^(7/2)(p − 6)) integrated over p by quadrature "
-                               "(lfphys.theories.approx.inspiral.adiabatic_rates)"))
+            # the reference p at the stream's time t: t = ∫ du/|dp/dt(p₀ − u)| over the decrement u = p₀ − p, solved for
+            # u (well conditioned in u). Compared in p, not in t: the time is p's decrement divided by its rate, so an
+            # error in p of 10⁻¹⁵ of p becomes (p/Δp)·10⁻¹⁵ in t — 7·10⁻⁹ at the first turn from 200 M with q = 10⁻³
+            # (Δp/p = 1.4·10⁻⁷), which a check in t at 10⁻⁹ failed by rounding (CI's AVX-512 runner; ulp-perturbed
+            # starts here: up to 3.4 times its tolerance, while p itself agreed to 3.7·10⁻¹⁵)
+            def rate(u):
+                return 1.0 / abs(inspiral.adiabatic_rates(p0 - u, 0.0, q)[0])
+
+            def gap(u):
+                return _int.quad(rate, 0.0, u, epsabs=0.0, epsrel=1e-13, limit=200)[0] - t_rel
+            from scipy import optimize as _opt
+            u0 = t_rel * abs(inspiral.adiabatic_rates(p0, 0.0, q)[0])
+            cap = p0 - 6.0 - 1e-9 * p0  # (the adiabatic stage ends before the separatrix: the root lies below)
+            lo, hi = 0.5 * u0, min(1.5 * u0, cap)
+            while gap(hi) < 0.0 and hi < cap:
+                lo, hi = hi, min(2.0 * hi, cap)
+            u = _opt.brentq(gap, lo, hi, xtol=1e-17 * p0, rtol=1e-15, maxiter=200)
+            self._check(f"osc_p{n}", T("Turn {k:d}: the osculating p ↔ the quadrature t = ∫dp/|dp/dt| solved for p at "
+                                       "the same distant clock", k=n), e["p"], p0 - u, "M", tol=OSC_P_TOL,
+                        note=T("measured: the stream's osculating p at this turn (the averaged rates integrated in the "
+                               "anomaly χ together with the motion); reference: the circular rate dp/dt = "
+                               "−(64/5)q(p − 3)^(3/2)/(p^(7/2)(p − 6)) integrated by quadrature over the decrement "
+                               "p₀ − p and solved for it at the stream's time t (lfphys.theories.approx.inspiral."
+                               "adiabatic_rates); here the orbit has shrunk by {d:.3g} of p₀", d=u / p0))
             return
         S = self.S
         st = S["osc"] or {"t": 0.0, "y": [p0, e0]}
