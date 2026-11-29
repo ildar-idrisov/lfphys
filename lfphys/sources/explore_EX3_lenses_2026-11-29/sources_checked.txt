@@ -1,0 +1,21 @@
+# Sources downloaded and read for the EX3 lenses design (2026-11-29). sha256 prefix (16 hex) of the file as fetched.
+# No PDF is kept in the repository. No e-mail address or personal identifier was sent in any request.
+https://raw.githubusercontent.com/phetsims/geometric-optics/main/doc/model.md  6c6b656068188692  PhET Geometric Optics model description (quoted: ideal lens; same radius both surfaces; f = R/(2(1-n)); thin lens equation; screen spot brightness)
+https://raw.githubusercontent.com/phetsims/geometric-optics/main/doc/implementation-notes.md  dff90d1d00d71a73  PhET Geometric Optics implementation notes (projection screen, light spots)
+https://raw.githubusercontent.com/phetsims/bending-light/main/doc/model.md  549b8eaeb3340ec7  PhET Bending Light model (Fresnel s only; no attenuation; Sellmeier)
+https://raw.githubusercontent.com/ricktu288/ray-optics/master/README.md  9b01115929446bc0  Ray Optics Simulation features and licence (Apache-2.0)
+https://ciechanow.ski/cameras-and-lenses/  6dd3f202c5522ba8  B. Ciechanowski, Cameras and Lenses (2020): idealized thin lens, spherical aberration shown
+https://web.stanford.edu/~wandell/data/papers/2019-RayTracing-Lian-bioRxiv.pdf  48bc3c2738bb7803  Lian, MacKenzie, Brainard, Cottaris & Wandell, bioRxiv 589234 (2019): Tables 1-3 (Navarro 1999, Arizona, Le Grand eyes)
+https://zospy.readthedocs.io/en/latest/examples/Escudero-Sanz%20eye%20model/Escudero-Sanz%20eye%20model.html  b72f51dd9f371e30  ZOSPy example (MIT): Escudero-Sanz & Navarro 1999 eye with indices at 458/543/589.3/632.8 nm
+https://wp.optics.arizona.edu/visualopticslab/wp-content/uploads/sites/52/2016/08/Class02_08.pdf  db74bc0013d0a664  J. Schwiegerling, course notes: the Arizona eye model with its accommodation formulas, indices and Abbe numbers
+https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2324310&rettype=abstract&retmode=xml  43a5b88eff6c7e99  Curcio, Sloan, Kalina & Hendrickson, J Comp Neurol 292, 497 (1990), abstract: peak foveal cone density 199,000/mm2 (100,000-324,000)
+https://api.creol.ucf.edu/Publications/5412.pdf  e274df8b5a2afc9d  Harvey, Schroeder, Choi & Duparre, Total integrated scatter from surfaces with arbitrary roughness, correlation widths, and incident angles: TIS eqs. (1)-(6)
+https://pypi.org/pypi/rayoptics/json  (metadata)  rayoptics 0.9.10, BSD 3 Clause, Python >= 3.12
+https://pypi.org/pypi/optiland/json  (metadata)  optiland 0.6.3, MIT License, Python >= 3.11
+# Not obtained (no value taken from them):
+# Navarro, Santamaria & Bescos, JOSA A 2, 1273 (1985) - the accommodation formulas: paywalled; typeset.io and PMC copies refused automated fetches
+# Escudero-Sanz & Navarro, JOSA A 16, 1881 (1999) - read only through Lian et al. Table 1 and the ZOSPy example's index table
+# Watson & Yellott, J Vision 12(10):12 (2012), the unified pupil formula: NASA copy timed out, eScholarship returned HTML
+# Atchison & Smith, Optics of the Human Eye, 2nd ed. (2023): not open access
+# Thorlabs and Edmund Optics lens data pages: JavaScript-rendered or refused; no catalogue lens is used
+# Duane / Hofstetter accommodation amplitude by age; CIE disability glare (intraocular straylight); cone fundamentals: not searched further, recorded for E-L3

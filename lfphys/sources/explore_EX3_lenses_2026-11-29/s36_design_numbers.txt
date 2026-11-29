@@ -1,0 +1,183 @@
+== 1. Paraxial: engine ABCD against Gullstrand's thick-lens formula and the thin-lens formula (lambda_d)
+biconvex N-BK7 R +-100, t 8, D 50: n_d 1.516800, V_d 64.17; EFL(ABCD) 98.086004 mm, thick formula 98.086004 (rel diff 1.4e-16), thin 96.7492 (-1.363 %); BFL 95.4124, FFL 95.4124; rear principal plane at z 5.3264 mm (lens from 0 to 8.0), front principal plane at z 2.6736
+plano-convex N-BK7 R 51.68 / flat, t 6, D 40 (curved side first): n_d 1.516800, V_d 64.17; EFL(ABCD) 99.999993 mm, thick formula 99.999993 (rel diff 1.4e-16), thin 100.0000 (-0.000 %); BFL 96.0443, FFL 100.0000; rear principal plane at z 2.0443 mm (lens from 0 to 6.0), front principal plane at z 0.0000
+plano-convex N-BK7 flat / R -51.68, t 6, D 40 (flat side first): n_d 1.516800, V_d 64.17; EFL(ABCD) 99.999993 mm, thick formula 99.999993 (rel diff 1.4e-16), thin 100.0000 (-0.000 %); BFL 100.0000, FFL 96.0443; rear principal plane at z 6.0000 mm (lens from 0 to 6.0), front principal plane at z 3.9557
+biconcave N-BK7 R -100 / +100, t 3, D 40: n_d 1.516800, V_d 64.17; EFL(ABCD) -96.257272 mm, thick formula -96.257272 (rel diff 1.5e-16), thin -96.7492 (+0.511 %); BFL -97.2412, FFL -97.2412; rear principal plane at z 2.0161 mm (lens from 0 to 3.0), front principal plane at z 0.9839
+biconvex N-SF11 R +-100, t 8, D 50: n_d 1.784720, V_d 25.68; EFL(ABCD) 64.857685 mm, thick formula 64.857685 (rel diff 0.0e+00), thin 63.7170 (-1.759 %); BFL 62.5763, FFL 62.5763; rear principal plane at z 5.7186 mm (lens from 0 to 8.0), front principal plane at z 2.2814
+biconvex N-F2 R +-100, t 8, D 50: n_d 1.620053, V_d 36.43; EFL(ABCD) 81.891971 mm, thick formula 81.891971 (rel diff 0.0e+00), thin 80.6383 (-1.531 %); BFL 79.3845, FFL 79.3845; rear principal plane at z 5.4926 mm (lens from 0 to 8.0), front principal plane at z 2.5074
+
+== 2. Exact rays: longitudinal spherical aberration LSA(h) = z_paraxial - z(h), object at infinity, lambda_d; third order from Seidel's S_I
+biconvex N-BK7 R +-100, t 8, D 50: paraxial focus z 103.41244 mm
+   h   0.250 mm: LSA +9.902349e-04 mm, third-order +9.902263e-04, ratio 1.000009, Fresnel x bulk transmittance 0.91591
+   h   0.500 mm: LSA +3.961044e-03 mm, third-order +3.960905e-03, ratio 1.000035, Fresnel x bulk transmittance 0.91591
+   h   1.250 mm: LSA +2.476106e-02 mm, third-order +2.475566e-02, ratio 1.000218, Fresnel x bulk transmittance 0.91592
+   h   2.500 mm: LSA +9.910923e-02 mm, third-order +9.902263e-02, ratio 1.000875, Fresnel x bulk transmittance 0.91592
+   h   6.250 mm: LSA +6.222984e-01 mm, third-order +6.188914e-01, ratio 1.005505, Fresnel x bulk transmittance 0.91598
+   h  12.500 mm: LSA +2.531512e+00 mm, third-order +2.475566e+00, ratio 1.022599, Fresnel x bulk transmittance 0.91613
+   h  18.750 mm: LSA +5.866430e+00 mm, third-order +5.570023e+00, ratio 1.053215, Fresnel x bulk transmittance 0.91617
+   h  25.000 mm: LSA +1.090607e+01 mm, third-order +9.902263e+00, ratio 1.101371, Fresnel x bulk transmittance 0.91551
+plano-convex N-BK7 R 51.68 / flat, t 6, D 40 (curved side first): paraxial focus z 102.04430 mm
+   h   0.200 mm: LSA +4.340815e-04 mm, third-order +4.340796e-04, ratio 1.000004, Fresnel x bulk transmittance 0.91630
+   h   0.400 mm: LSA +1.736349e-03 mm, third-order +1.736318e-03, ratio 1.000018, Fresnel x bulk transmittance 0.91630
+   h   1.000 mm: LSA +1.085318e-02 mm, third-order +1.085199e-02, ratio 1.000109, Fresnel x bulk transmittance 0.91630
+   h   2.000 mm: LSA +4.342697e-02 mm, third-order +4.340796e-02, ratio 1.000438, Fresnel x bulk transmittance 0.91630
+   h   5.000 mm: LSA +2.720459e-01 mm, third-order +2.712997e-01, ratio 1.002750, Fresnel x bulk transmittance 0.91634
+   h  10.000 mm: LSA +1.097347e+00 mm, third-order +1.085199e+00, ratio 1.011194, Fresnel x bulk transmittance 0.91646
+   h  15.000 mm: LSA +2.505069e+00 mm, third-order +2.441698e+00, ratio 1.025954, Fresnel x bulk transmittance 0.91658
+   h  20.000 mm: LSA +4.550157e+00 mm, third-order +4.340796e+00, ratio 1.048231, Fresnel x bulk transmittance 0.91658
+plano-convex N-BK7 flat / R -51.68, t 6, D 40 (flat side first): paraxial focus z 105.99999 mm
+   h   0.200 mm: LSA +1.722838e-03 mm, third-order +1.722827e-03, ratio 1.000007, Fresnel x bulk transmittance 0.91630
+   h   0.400 mm: LSA +6.891491e-03 mm, third-order +6.891307e-03, ratio 1.000027, Fresnel x bulk transmittance 0.91630
+   h   1.000 mm: LSA +4.307786e-02 mm, third-order +4.307067e-02, ratio 1.000167, Fresnel x bulk transmittance 0.91630
+   h   2.000 mm: LSA +1.723979e-01 mm, third-order +1.722827e-01, ratio 1.000669, Fresnel x bulk transmittance 0.91630
+   h   5.000 mm: LSA +1.081305e+00 mm, third-order +1.076767e+00, ratio 1.004214, Fresnel x bulk transmittance 0.91634
+   h  10.000 mm: LSA +4.381839e+00 mm, third-order +4.307067e+00, ratio 1.017360, Fresnel x bulk transmittance 0.91635
+   h  15.000 mm: LSA +1.008987e+01 mm, third-order +9.690901e+00, ratio 1.041170, Fresnel x bulk transmittance 0.91591
+   h  20.000 mm: LSA +1.859830e+01 mm, third-order +1.722827e+01, ratio 1.079522, Fresnel x bulk transmittance 0.91369
+biconvex N-SF11 R +-100, t 8, D 50: paraxial focus z 70.57631 mm
+   h   0.250 mm: LSA +1.064785e-03 mm, third-order +1.064771e-03, ratio 1.000013, Fresnel x bulk transmittance 0.84310
+   h   0.500 mm: LSA +4.259302e-03 mm, third-order +4.259085e-03, ratio 1.000051, Fresnel x bulk transmittance 0.84310
+   h   1.250 mm: LSA +2.662776e-02 mm, third-order +2.661928e-02, ratio 1.000319, Fresnel x bulk transmittance 0.84311
+   h   2.500 mm: LSA +1.066130e-01 mm, third-order +1.064771e-01, ratio 1.001277, Fresnel x bulk transmittance 0.84313
+   h   6.250 mm: LSA +6.708468e-01 mm, third-order +6.654820e-01, ratio 1.008061, Fresnel x bulk transmittance 0.84329
+   h  12.500 mm: LSA +2.751110e+00 mm, third-order +2.661928e+00, ratio 1.033503, Fresnel x bulk transmittance 0.84371
+   h  18.750 mm: LSA +6.473177e+00 mm, third-order +5.989338e+00, ratio 1.080783, Fresnel x bulk transmittance 0.84366
+   h  25.000 mm: LSA +1.235810e+01 mm, third-order +1.064771e+01, ratio 1.160634, Fresnel x bulk transmittance 0.84072
+biconvex N-F2 R +-100, t 8, D 50: paraxial focus z 87.38453 mm
+   h   0.250 mm: LSA +1.009572e-03 mm, third-order +1.009562e-03, ratio 1.000010, Fresnel x bulk transmittance 0.88910
+   h   0.500 mm: LSA +4.038413e-03 mm, third-order +4.038248e-03, ratio 1.000041, Fresnel x bulk transmittance 0.88910
+   h   1.250 mm: LSA +2.524552e-02 mm, third-order +2.523905e-02, ratio 1.000256, Fresnel x bulk transmittance 0.88911
+   h   2.500 mm: LSA +1.010598e-01 mm, third-order +1.009562e-01, ratio 1.001027, Fresnel x bulk transmittance 0.88912
+   h   6.250 mm: LSA +6.350580e-01 mm, third-order +6.309762e-01, ratio 1.006469, Fresnel x bulk transmittance 0.88919
+   h  12.500 mm: LSA +2.591220e+00 mm, third-order +2.523905e+00, ratio 1.026671, Fresnel x bulk transmittance 0.88937
+   h  18.750 mm: LSA +6.038327e+00 mm, third-order +5.678786e+00, ratio 1.063313, Fresnel x bulk transmittance 0.88929
+   h  25.000 mm: LSA +1.133039e+01 mm, third-order +1.009562e+01, ratio 1.122307, Fresnel x bulk transmittance 0.88792
+
+== 3. Chromatic: paraxial EFL at F, d, C (SCHOTT Sellmeier via core.optics.materials); thin-lens f/V
+biconvex N-BK7 R +-100, t 8, D 50: EFL F 97.0485, d 98.0860, C 98.5542; f_C - f_F +1.5057 mm (thin-lens f_d/V_d +1.5286); BFL_C - BFL_F +1.4920 mm; 400 nm EFL 95.5137, 700 nm 98.7937
+plano-convex N-BK7 R 51.68 / flat, t 6, D 40 (curved side first): EFL F 98.9325, d 100.0000, C 100.4817; f_C - f_F +1.5492 mm (thin-lens f_d/V_d +1.5584); BFL_C - BFL_F +1.5283 mm; 400 nm EFL 97.3536, 700 nm 100.7282
+plano-convex N-BK7 flat / R -51.68, t 6, D 40 (flat side first): EFL F 98.9325, d 100.0000, C 100.4817; f_C - f_F +1.5492 mm (thin-lens f_d/V_d +1.5584); BFL_C - BFL_F +1.5492 mm; 400 nm EFL 97.3536, 700 nm 100.7282
+biconcave N-BK7 R -100 / +100, t 3, D 40: EFL F -95.2263, d -96.2573, C -96.7225; f_C - f_F -1.4962 mm (thin-lens f_d/V_d -1.5001); BFL_C - BFL_F -1.5015 mm; 400 nm EFL -93.7014, 700 nm -96.9606
+biconvex N-SF11 R +-100, t 8, D 50: EFL F 63.1225, d 64.8577, C 65.5829; f_C - f_F +2.4604 mm (thin-lens f_d/V_d +2.5256); BFL_C - BFL_F +2.4225 mm; 400 nm EFL 60.2460, 700 nm 65.9366
+biconvex N-F2 R +-100, t 8, D 50: EFL F 80.3489, d 81.8920, C 82.5507; f_C - f_F +2.2018 mm (thin-lens f_d/V_d +2.2479); BFL_C - BFL_F +2.1762 mm; 400 nm EFL 77.8666, 700 nm 82.8764
+
+== 4. Fresnel losses and ghosts (N-BK7 biconvex, uncoated), lambda_d
+normal incidence R per surface 0.042165 (engine interfaces.fresnel 0.042165); two surfaces T 0.91745; a two-reflection ghost carries R^2 = 1.778e-03 of the light (x the number of surface pairs: 1 in a singlet) 
+unpolarised T at 40 deg: prototype 0.951985961162, engine 0.951985961162
+N-BK7 internal transmittance over 8 mm at 400/550/700 nm: 0.99743 0.99872 0.99872
+
+== 5. Lab work numbers, N-BK7 biconvex (EFL 98.0860 mm, rear principal plane 1.3264 mm from the middle)
+5a. Focal length from a distant object: paraxial image distance from the lens's middle
+   object at 1.0 m: image 110.095 mm from the middle; minus f +12.009 mm
+   object at 2.0 m: image 104.474 mm from the middle; minus f +6.388 mm
+   object at 3.0 m: image 102.729 mm from the middle; minus f +4.643 mm
+   object at 5.0 m: image 101.376 mm from the middle; minus f +3.290 mm
+   object at 10.0 m: image 100.384 mm from the middle; minus f +2.298 mm
+   object at 30.0 m: image 99.734 mm from the middle; minus f +1.648 mm
+   object at inf m: image 99.412 mm from the middle; minus f +1.326 mm
+5b. Thin-lens formula from the middle: object d, image d' (paraxial), 1/d + 1/d' against 1/f
+   d 150 mm: d' 289.595 mm; 1/d + 1/d' = 0.0101198 /mm, 1/f = 0.0101951; magnification -d'/d -1.9306, paraxial m -1.9389
+   d 200 mm: d' 195.059 mm; 1/d + 1/d' = 0.0101267 /mm, 1/f = 0.0101951; magnification -d'/d -0.9753, paraxial m -0.9751
+   d 250 mm: d' 163.301 mm; 1/d + 1/d' = 0.0101237 /mm, 1/f = 0.0101951; magnification -d'/d -0.6532, paraxial m -0.6514
+   d 300 mm: d' 147.376 mm; 1/d + 1/d' = 0.0101187 /mm, 1/f = 0.0101951; magnification -d'/d -0.4913, paraxial m -0.4890
+   d 400 mm: d' 131.419 mm; 1/d + 1/d' = 0.0101092 /mm, 1/f = 0.0101951; magnification -d'/d -0.3285, paraxial m -0.3263
+   d 500 mm: d' 123.429 mm; 1/d + 1/d' = 0.0101018 /mm, 1/f = 0.0101951; magnification -d'/d -0.2469, paraxial m -0.2449
+5c. Best focus against the paraxial image, on axis, lambda_d, with an iris diaphragm (clear semi-diameter a) in contact before the lens: the smallest RMS spot, and the largest geometric MTF at 1 and 3 lines/mm
+   object 300 mm, a  5.0 mm: paraxial image 147.376 mm from the middle; smallest RMS 4 um at -0.45 mm; best MTF(1/mm) 1.000 at -0.45; best MTF(3/mm) 0.999 at -0.45; at the paraxial image RMS 11 um, MTF(1/mm) 0.999
+   object 300 mm, a 10.0 mm: paraxial image 147.376 mm from the middle; smallest RMS 30 um at -1.75 mm; best MTF(1/mm) 0.991 at -1.75; best MTF(3/mm) 0.921 at -1.75; at the paraxial image RMS 91 um, MTF(1/mm) 0.922
+   object 300 mm, a 15.0 mm: paraxial image 147.376 mm from the middle; smallest RMS 105 um at -3.95 mm; best MTF(1/mm) 0.897 at -3.90; best MTF(3/mm) 0.458 at -2.35; at the paraxial image RMS 315 um, MTF(1/mm) 0.433
+   object 300 mm, a 20.0 mm: paraxial image 147.376 mm from the middle; smallest RMS 256 um at -7.10 mm; best MTF(1/mm) 0.522 at -6.15; best MTF(3/mm) 0.263 at -2.75; at the paraxial image RMS 775 um, MTF(1/mm) 0.245
+   object 300 mm, a 25.0 mm: paraxial image 147.376 mm from the middle; smallest RMS 502 um at -11.05 mm; best MTF(1/mm) 0.350 at -5.10; best MTF(3/mm) 0.169 at -2.60; at the paraxial image RMS 1526 um, MTF(1/mm) 0.158
+   object 3000 mm, a  5.0 mm: paraxial image 102.729 mm from the middle; smallest RMS 3 um at -0.25 mm; best MTF(1/mm) 1.000 at -0.25; best MTF(3/mm) 0.999 at -0.25; at the paraxial image RMS 10 um, MTF(1/mm) 0.999
+   object 3000 mm, a 10.0 mm: paraxial image 102.729 mm from the middle; smallest RMS 27 um at -1.10 mm; best MTF(1/mm) 0.993 at -1.10; best MTF(3/mm) 0.935 at -1.10; at the paraxial image RMS 82 um, MTF(1/mm) 0.936
+   object 3000 mm, a 15.0 mm: paraxial image 102.729 mm from the middle; smallest RMS 96 um at -2.50 mm; best MTF(1/mm) 0.913 at -2.50; best MTF(3/mm) 0.472 at -1.70; at the paraxial image RMS 286 um, MTF(1/mm) 0.489
+   object 3000 mm, a 20.0 mm: paraxial image 102.729 mm from the middle; smallest RMS 238 um at -4.60 mm; best MTF(1/mm) 0.569 at -4.15; best MTF(3/mm) 0.280 at -1.75; at the paraxial image RMS 708 um, MTF(1/mm) 0.272
+   object 3000 mm, a 25.0 mm: paraxial image 102.729 mm from the middle; smallest RMS 495 um at -7.40 mm; best MTF(1/mm) 0.358 at -3.40; best MTF(3/mm) 0.177 at -1.85; at the paraxial image RMS 1470 um, MTF(1/mm) 0.161
+   a 10 mm, screen -4.0 mm from the paraxial image: blur diameter (95 % of the light) 0.267 mm
+   a 10 mm, screen -2.0 mm from the paraxial image: blur diameter (95 % of the light) 0.094 mm
+   a 10 mm, screen -1.0 mm from the paraxial image: blur diameter (95 % of the light) 0.197 mm
+   a 10 mm, screen +0.0 mm from the paraxial image: blur diameter (95 % of the light) 0.333 mm
+   a 10 mm, screen +1.0 mm from the paraxial image: blur diameter (95 % of the light) 0.469 mm
+   a 10 mm, screen +2.0 mm from the paraxial image: blur diameter (95 % of the light) 0.606 mm
+   a 10 mm, screen +4.0 mm from the paraxial image: blur diameter (95 % of the light) 0.878 mm
+   a 25 mm, screen -4.0 mm from the paraxial image: blur diameter (95 % of the light) 4.415 mm
+   a 25 mm, screen -2.0 mm from the paraxial image: blur diameter (95 % of the light) 5.163 mm
+   a 25 mm, screen -1.0 mm from the paraxial image: blur diameter (95 % of the light) 5.537 mm
+   a 25 mm, screen +0.0 mm from the paraxial image: blur diameter (95 % of the light) 5.911 mm
+   a 25 mm, screen +1.0 mm from the paraxial image: blur diameter (95 % of the light) 6.285 mm
+   a 25 mm, screen +2.0 mm from the paraxial image: blur diameter (95 % of the light) 6.660 mm
+   a 25 mm, screen +4.0 mm from the paraxial image: blur diameter (95 % of the light) 7.408 mm
+   a 5 mm: Airy radius 0.61 lambda / sin U' = 10.57 um
+   a 25 mm: Airy radius 0.61 lambda / sin U' = 2.14 um
+5d. Image irradiance against the paraxial closed form, d = 300 mm: object a Lambertian plane of radiance L
+   object height  0.0 mm: E'/L = 0.083851 sr (rays: Fresnel, bulk, the clear aperture, obliquity); live rays 7080/7200
+   object height 10.0 mm: E'/L = 0.083173 sr (rays: Fresnel, bulk, the clear aperture, obliquity); live rays 7038/7200
+   object height 20.0 mm: E'/L = 0.082833 sr (rays: Fresnel, bulk, the clear aperture, obliquity); live rays 7056/7200
+   object height 30.0 mm: E'/L = 0.081719 sr (rays: Fresnel, bulk, the clear aperture, obliquity); live rays 7038/7200
+   on-axis second method (radiance conserved, the entrance pupil the first surface's rim): E'/L = pi sin^2 U T0 / m^2 = 0.083586 sr (sin U 0.083273, T0 0.91745, m -0.48899)
+   the school's thin-lens estimate pi sin^2 U' T0 with sin U' from the image distance: 0.080619 sr
+
+== 6. The Arizona eye (Schwiegerling 2004 as in the author's course notes Class02_08.pdf): accommodation and LCA
+   [587.6 nm] A  0.0 D: power 60.623 D (n'/f'), paraxial focus for infinity -0.0026 mm from the retina; the retina sees sharply at 0.007 D (137978.0 mm)
+   [587.6 nm] A  1.0 D: power 61.844 D (n'/f'), paraxial focus for infinity -0.3534 mm from the retina; the retina sees sharply at 0.997 D (1003.0 mm)
+   [587.6 nm] A  2.0 D: power 63.058 D (n'/f'), paraxial focus for infinity -0.6892 mm from the retina; the retina sees sharply at 1.994 D (501.6 mm)
+   [587.6 nm] A  4.0 D: power 65.456 D (n'/f'), paraxial focus for infinity -1.3193 mm from the retina; the retina sees sharply at 4.005 D (249.7 mm)
+   [587.6 nm] A  6.0 D: power 67.808 D (n'/f'), paraxial focus for infinity -1.8978 mm from the retina; the retina sees sharply at 6.031 D (165.8 mm)
+   [587.6 nm] A  8.0 D: power 70.104 D (n'/f'), paraxial focus for infinity -2.4285 mm from the retina; the retina sees sharply at 8.061 D (124.0 mm)
+   [587.6 nm] A 10.0 D: power 72.330 D (n'/f'), paraxial focus for infinity -2.9137 mm from the retina; the retina sees sharply at 10.080 D (99.2 mm)
+   [555.0 nm] A  0.0 D: power 60.841 D (n'/f'), paraxial focus for infinity -0.0619 mm from the retina; the retina sees sharply at 0.171 D (5852.2 mm)
+   [555.0 nm] A  1.0 D: power 62.068 D (n'/f'), paraxial focus for infinity -0.4116 mm from the retina; the retina sees sharply at 1.166 D (857.6 mm)
+   [555.0 nm] A  2.0 D: power 63.286 D (n'/f'), paraxial focus for infinity -0.7465 mm from the retina; the retina sees sharply at 2.168 D (461.2 mm)
+   [555.0 nm] A  4.0 D: power 65.695 D (n'/f'), paraxial focus for infinity -1.3750 mm from the retina; the retina sees sharply at 4.191 D (238.6 mm)
+   [555.0 nm] A  6.0 D: power 68.058 D (n'/f'), paraxial focus for infinity -1.9521 mm from the retina; the retina sees sharply at 6.230 D (160.5 mm)
+   [555.0 nm] A  8.0 D: power 70.366 D (n'/f'), paraxial focus for infinity -2.4817 mm from the retina; the retina sees sharply at 8.274 D (120.9 mm)
+   [555.0 nm] A 10.0 D: power 72.604 D (n'/f'), paraxial focus for infinity -2.9662 mm from the retina; the retina sees sharply at 10.307 D (97.0 mm)
+   A 0, 450.0 nm: focus -0.3420 mm from the retina; power 61.896 D
+   A 0, 486.1 nm: focus -0.2262 mm from the retina; power 61.456 D
+   A 0, 555.0 nm: focus -0.0619 mm from the retina; power 60.841 D
+   A 0, 587.6 nm: focus -0.0026 mm from the retina; power 60.623 D
+   A 0, 656.3 nm: focus +0.0957 mm from the retina; power 60.264 D
+   A 0, 700.0 nm: focus +0.1442 mm from the retina; power 60.088 D
+   LCA (power F - C) 1.192 D
+   Navarro 1999, 458 nm: power 61.749 D, focus -0.275727 mm from the retina
+   Navarro 1999, 543 nm: power 60.724 D, focus +0.000014 mm from the retina
+   Navarro 1999, 589.3 nm: power 60.416 D, focus +0.083676 mm from the retina
+   Navarro 1999, 632.8 nm: power 60.170 D, focus +0.151849 mm from the retina
+   Navarro LCA 458 - 632.8 nm: 1.579 D
+   Arizona (Cauchy from n_d, V_d) LCA 458 - 632.8 nm: 1.417 D
+   retinal scale: f' 21.975 mm in vitreous (n' 1.3370), object-side f 16.436 mm; 1 deg of field ~ f tan(1 deg) = 0.2869 mm on the retina (paraxial, small field)
+   pupil 2.0 mm, 555 nm: Airy radius 1.22 lambda / D = 1.164 arcmin
+   pupil 3.0 mm, 555 nm: Airy radius 1.22 lambda / D = 0.776 arcmin
+   pupil 4.0 mm, 555 nm: Airy radius 1.22 lambda / D = 0.582 arcmin
+   pupil 6.0 mm, 555 nm: Airy radius 1.22 lambda / D = 0.388 arcmin
+
+== 7. Off-axis, N-BK7 biconvex with an iris a = 10 mm, object at 300 mm: field curvature, distortion, coma, lateral colour (exact rays; best focus = smallest RMS spot)
+   object height  0.0 mm (field 0.00 deg): best focus -1.75 mm from the paraxial image plane, RMS 30 um, centroid -0.000 mm against paraxial m y -0.000 (distortion +0.000 %), lateral colour F - C +0.0 um
+   object height 10.0 mm (field 1.91 deg): best focus -2.05 mm from the paraxial image plane, RMS 32 um, centroid -4.832 mm against paraxial m y -4.890 (distortion -1.187 %), lateral colour F - C +2.2 um
+   object height 20.0 mm (field 3.81 deg): best focus -2.95 mm from the paraxial image plane, RMS 41 um, centroid -9.603 mm against paraxial m y -9.780 (distortion -1.807 %), lateral colour F - C +4.3 um
+   object height 30.0 mm (field 5.71 deg): best focus -4.40 mm from the paraxial image plane, RMS 62 um, centroid -14.258 mm against paraxial m y -14.670 (distortion -2.807 %), lateral colour F - C +6.4 um
+
+== 8. The eye behind a lens (Arizona eye, 587.6 nm paraxial): the accommodation needed and the image size
+   magnifier: object 80 mm before the lens's middle, eye 20 mm behind it: accommodation 2.41 D (focus residual -0.5 um); retinal magnification -0.19764 (a 40 mm picture -> 7.906 mm on the retina, inverted on the retina)
+   magnifier: object 90 mm, eye 20 mm: accommodation 1.06 D (focus residual +1.5 um); retinal magnification -0.18130 (a 40 mm picture -> 7.252 mm on the retina, inverted on the retina)
+   aerial image: object 300 mm, eye 400 mm behind the lens (real image at 147 mm): accommodation 3.95 D (focus residual +1.5 um); retinal magnification +0.03125 (a 40 mm picture -> 1.250 mm on the retina, upright on the retina)
+   aerial image: object 300 mm, eye 200 mm behind the lens (inside the converging beam's focus distance): accommodation 12.00 D (focus residual +2443.2 um); retinal magnification +0.15802 (a 40 mm picture -> 6.321 mm on the retina, upright on the retina)
+   no lens: the picture at 250 mm: accommodation 4.00 D (focus residual -1.6 um); retinal magnification -0.06456 (a 40 mm picture -> 2.582 mm on the retina, inverted on the retina)
+   foveal cones at 199,000 /mm^2 on a hexagonal lattice: spacing 2.409 um; Nyquist 1/(sqrt3 s) = 240 cycles/mm = 69.0 cycles/deg (0.2879 mm per degree); range 100,000-324,000 /mm^2: 48.9-88.1 cycles/deg
+
+== 9. Extras for the screens and the lab
+   N-BK7 at 450 nm: n 1.525320, dn/dlambda -9.1664e-05 /nm, group index n_g 1.566568; extra delay of 8 mm of glass over air 15.12 ps; per mm 1.890 ps
+   N-BK7 at 550 nm: n 1.518522, dn/dlambda -5.0318e-05 /nm, group index n_g 1.546197; extra delay of 8 mm of glass over air 14.58 ps; per mm 1.822 ps
+   N-BK7 at 650 nm: n 1.514520, dn/dlambda -3.1949e-05 /nm, group index n_g 1.535287; extra delay of 8 mm of glass over air 14.28 ps; per mm 1.786 ps
+   picture at 60 mm (inside f), a = 25 mm: the narrowest blur behind the lens is 49.59 mm wide (95 % of the light) at 6 mm from the middle; the virtual image (paraxial) at -144.7 mm
+   picture at 60 mm (inside f), a = 10 mm: the narrowest blur behind the lens is 21.15 mm wide (95 % of the light) at 6 mm from the middle; the virtual image (paraxial) at -144.7 mm
+   power through the iris (object at 3 m, on axis): a 10 / a 25 = 0.1600, a 5 / a 25 = 0.0400
+   far object at 1000 mm: f from d d'/(d + d') = 99.176 mm (f 98.086; +1.090 mm)
+   far object at 3000 mm: f from d d'/(d + d') = 99.328 mm (f 98.086; +1.242 mm)
+   far object at 5000 mm: f from d d'/(d + d') = 99.361 mm (f 98.086; +1.275 mm)
+
+== 10. Part 4: axially longer Arizona eyes (A = 0, 587.6 nm): far point and the correcting thin lens
+   eye +0.0 mm: far point 166646 mm before the cornea (vergence -0.006 D, focus residual -0.5 um); the thin spectacle lens 12 mm before the cornea that corrects it: +0.00 D
+   eye +0.5 mm: far point 739 mm before the cornea (vergence -1.354 D, focus residual -0.4 um); the thin spectacle lens 12 mm before the cornea that corrects it: -1.33 D
+   eye +1.0 mm: far point 378 mm before the cornea (vergence -2.649 D, focus residual -0.3 um); the thin spectacle lens 12 mm before the cornea that corrects it: -2.57 D
+   eye +1.5 mm: far point 257 mm before the cornea (vergence -3.894 D, focus residual -0.2 um); the thin spectacle lens 12 mm before the cornea that corrects it: -3.72 D

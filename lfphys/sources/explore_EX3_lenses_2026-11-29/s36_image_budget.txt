@@ -1,0 +1,27 @@
+lens: N-BK7 biconvex R +-100, t 8, clear D 50 with an iris of a = 10 mm; object 40 x 40 mm at 300 mm; paraxial image at 147.376 mm from the middle (lambda_d)
+object 96^2 px, pupil grid 8 x 16 = 128 rays per pixel per wavelength, 9 wavelengths: CPU 6.7 s for 37 screen planes
+object 128^2 px, pupil grid 12 x 24 = 288 rays per pixel per wavelength, 9 wavelengths: CPU 33.4 s for 37 screen planes
+   288 jittered rays per pixel per wavelength, screen 80 mm: relative rms difference of two independent samples (Y, lit pixels) 0.0266 (the error of one sample is this / sqrt 2)
+   288 jittered rays per pixel per wavelength, screen 145 mm: relative rms difference of two independent samples (Y, lit pixels) 0.0026 (the error of one sample is this / sqrt 2)
+   288 jittered rays per pixel per wavelength, screen 260 mm: relative rms difference of two independent samples (Y, lit pixels) 0.0681 (the error of one sample is this / sqrt 2)
+   1152 jittered rays per pixel per wavelength, screen 80 mm: relative rms difference of two independent samples (Y, lit pixels) 0.0098 (the error of one sample is this / sqrt 2)
+   1152 jittered rays per pixel per wavelength, screen 145 mm: relative rms difference of two independent samples (Y, lit pixels) 0.0008 (the error of one sample is this / sqrt 2)
+   1152 jittered rays per pixel per wavelength, screen 260 mm: relative rms difference of two independent samples (Y, lit pixels) 0.0288 (the error of one sample is this / sqrt 2)
+images 96 x 96 RGB 6-bit per plane (1152 jittered rays): gzip 2.49 kB mean, 5.20 kB largest; 31 planes 77 kB
+images 128 x 128 RGB uint8 per screen plane (1152 jittered rays; fixed 60 x 60 mm window, one exposure for the whole strip): gzip 6.9 kB mean, 16.7 kB largest; 6-bit 3.7 kB; a strip of 37 planes 253 kB (6-bit 137 kB)
+   the strip as one blob (37 planes, 128^2, uint8, gzip): 251 kB; 6-bit 136 kB
+   the same strip at 64^2 (2 x 2 binned): 65 kB; 6-bit 39 kB
+   screen   80.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.744
+   screen  100.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.867
+   screen  120.0 mm: light in the window 1.000 of that at the image; peak irradiance 1.042
+   screen  140.0 mm: light in the window 1.000 of that at the image; peak irradiance 1.020
+   screen  160.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.781
+   screen  180.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.490
+   screen  200.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.304
+   screen  220.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.235
+   screen  240.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.175
+   screen  260.0 mm: light in the window 1.000 of that at the image; peak irradiance 0.131
+   screen 0.5 mm in front of the picture (no lens): kernel captured 1.0007 of pi; contrast of the F (max - min)/(max + min) in its box 1.000
+   screen 2.0 mm in front of the picture (no lens): kernel captured 1.0000 of pi; contrast of the F (max - min)/(max + min) in its box 0.997
+   screen 5.0 mm in front of the picture (no lens): kernel captured 0.9998 of pi; contrast of the F (max - min)/(max + min) in its box 0.977
+   screen 20.0 mm in front of the picture (no lens): kernel captured 0.9968 of pi; contrast of the F (max - min)/(max + min) in its box 0.666
