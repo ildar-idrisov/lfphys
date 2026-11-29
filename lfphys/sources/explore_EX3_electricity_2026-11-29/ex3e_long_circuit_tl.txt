@@ -1,0 +1,51 @@
+== (1) Lenz 2025, coax Z = 50 ohm shorted at 10 m, U = 2.5 V (the paper's Appendix C and an independent Bergeron step)
+R = 150 ohm  recursion: 1.5000 2.7000 2.4600 2.5080 2.4984 2.5003 2.4999 2.5000 2.5000 2.5000
+             Bergeron : 1.5000 2.7000 2.4600 2.5080 2.4984 2.5003 2.4999 2.5000 2.5000 2.5000
+             max |difference| = 8.88e-16 V; steady U = 2.5000 V
+R = 30 ohm  recursion: 0.5769 1.4645 1.9424 2.1998 2.3383 2.4129 2.4531 2.4748 2.4864 2.4927
+             Bergeron : 0.5769 1.4645 1.9424 2.1998 2.3383 2.4129 2.4531 2.4748 2.4864 2.4927
+             max |difference| = 8.88e-16 V; steady U = 2.5000 V
+
+== (2) Abbott (bigcircuit slides): lamp voltage / V per round trip, lossless shorted lines
+matched, R = 2 Z0: 0.5000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 ... ; 95 % after 1 round trips
+   exponential limit: the shorted lines are inductances Z0 tau_1 each, so tau = 2 Z0 tau_1 / R and tau / round trip = Z0 / R = 0.50
+Z0 ten times R/2, R = 0.2 Z0: 0.0909 0.2562 0.3914 0.5021 0.5926 0.6667 0.7273 0.7769 ... ; 95 % after 15 round trips
+   exponential limit: the shorted lines are inductances Z0 tau_1 each, so tau = 2 Z0 tau_1 / R and tau / round trip = Z0 / R = 5.00
+
+== (3) Veritasium geometry: gap D = 1 m, wire radius a (not given in the video: 1 mm assumed), lines 0.5 light-second per side
+Z0 = (eta0/pi) acosh(D/2a) = 828.36 ohm (eta0 = 376.7303); a = 0.5 mm: 911.5; a = 5 mm: 635.4
+12 V 5 W lamp hot, R = V^2/P: R = 28.800 ohm; first current 7.119 mA, lamp voltage 0.2050 V (1.709 % of V), power 1.4598 mW (0.02920 % of 5 W)
+   lossless staircase: steps every 1.0 s; exponential time constant 2 Z0 tau1 / R = 28.8 s
+   90 % of V after 66 round trips = 66 s
+its cold filament, R_hot/15.58 (ex3e_devices, 2700 K): R = 1.849 ohm; first current 7.235 mA, lamp voltage 0.0134 V (0.111 % of V), power 0.0968 mW (0.00194 % of 5 W)
+   lossless staircase: steps every 1.0 s; exponential time constant 2 Z0 tau1 / R = 448.1 s
+   90 % of V after 1032 round trips = 1032 s
+
+== (4) real copper wires (rho = 1.7241e-8 ohm m at 20 °C), D = 1 m, a = 1 mm, each side 1.5e8 m
+R' (DC, one wire) = 5.4881 mohm/m; loop of 4 x 1.499e+08 m = 3.291e+06 ohm; L' = 2.7631 uH/m, C' = 4.0268 pF/m
+steady current 12 V / (3.291e+06 + R): 3.647 uA
+wire radius for a DC loop resistance equal to 28.8 ohm: 0.338 m
+diffusion time of the RC line over its length, R'C' l^2 (two wires): 993.1 s
+low-loss attenuation at high frequency is larger still (skin effect); DC alone: alpha l = R'l/(Z0) = 993.1 nepers
+
+lamp current with copper wires (cold filament R = 1.849 ohm), inverse Laplace by two methods (Talbot; de Hoog): the lossless line is the staircase above (its poles on the imaginary axis defeat both)
+  (the two inversions share mpmath's machinery, so their agreement checks the inversion only; the independent check is the closed form of the semi-infinite RC line, i = (V/2) sqrt(C'/(pi R' t)) with R' of both wires, valid for L'/R' << t << R'C' l^2, and the DC limit)
+      t, s   Talbot, mA  de Hoog, mA  rel. diff  RC line, mA  lamp power, uW
+     1e-08     7.228238     7.228238   0.00e+00   648.382240         96.5806
+     1e-07     7.213030     7.213030   0.00e+00   205.036467         96.1746
+     1e-06     7.163037     7.163037   0.00e+00    64.838224         94.8461
+     1e-05     6.980686     6.980686   0.00e+00    20.503647         90.0785
+    0.0001     5.921855     5.921855   0.00e+00     6.483822         64.8247
+     0.001     2.252261     2.252271   4.30e-06     2.050365          9.3770
+      0.01     0.652742     0.652742   0.00e+00     0.648382          0.7876
+       0.1     0.205171     0.205171   0.00e+00     0.205036          0.0778
+       0.3     0.118404     0.118404   0.00e+00     0.118378          0.0259
+       0.9     0.068350     0.068350   0.00e+00     0.068345          0.0086
+       1.5     0.052942     0.052942   0.00e+00     0.052940          0.0052
+        10     0.020504     0.020504   0.00e+00     0.020504          0.0008
+       100     0.006484     0.006484   0.00e+00     0.006484          0.0001
+     1e+03     0.003647     0.003647   0.00e+00     0.002050          0.0000
+     1e+04     0.003647     0.003647   0.00e+00     0.000648          0.0000
+(the lossless line: 7.2352 mA until the first return at 1 s; DC limit with copper 0.003647 mA)
+
+energy into the cold lamp (R = 1.849 ohm) from 0 to 1e4 s with copper wires: 3.6940e-07 J (of it before 1 ms: 2.990e-08 J); the filament's adiabatic warming E / (m c_p) = 3.085 mK (m = 911.96 ug, c_p(300 K) = 131.3 J/(kg K))

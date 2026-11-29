@@ -1,0 +1,75 @@
+== (A) copper
+n = 8.4249e+28 m^-3; electrons per metre of 1 mm^2 wire 8.425e+22; their charge 1.3498e+04 C/m
+1 A in 1 mm^2: v_d = 0.0741 mm/s; in one minute 4.45 mm; field rho J = 17.241 mV/m
+0.26 A (MN 3.5-0.26 lamp) in 0.5 mm^2: v_d = 0.0385 mm/s; in one minute 2.31 mm; field rho J = 8.966 mV/m
+10 A in 2.5 mm^2: v_d = 0.2963 mm/s; in one minute 17.78 mm; field rho J = 68.966 mV/m
+Fermi speed 1.5701e+06 m/s; Drude tau = m/(n e^2 rho) = 2.4430e-14 s; mean free path v_F tau = 38.36 nm
+v_d / v_F at 1 A/mm^2 = 4.719e-11; electrons through a cross-section per second at 1 A: 6.2415e+18
+diffusion constant D = v_F^2 tau / 3 = 0.02007 m^2/s; in 1 s a tagged electron wanders sqrt(2Dt) = 0.200 m while drifting 74.1 um (1 A in 1 mm^2)
+  N = 1e+10 tagged electrons for 1 s: sigma of the mean 2 um against the drift 74.08 um (2.7 %)
+  N = 1e+08 tagged electrons for 60 s: sigma of the mean 155 um against the drift 4445 um (3.49 %)
+  N = 1e+06 tagged electrons for 1 s: sigma of the mean 200 um against the drift 74.08 um (270 %)
+  N = 1e+00 tagged electrons for 1 s: sigma of the mean 2e+05 um against the drift 74.08 um (2.7e+05 %)
+
+== (B) filament lamps (tungsten data; straight filament in vacuum; T_op assumed)
+MN 3.5-0.26 (school), 3.5 V 0.26 A: T_op 2500 K -> d = 30.39 um, l = 12.97 mm, mass 181.05 ug; R_hot 13.462 ohm, R_cold(20 °C) 0.9490 ohm, ratio 14.19; inrush 3.688 A vs 0.260 A
+   warm-up (constant V): T reaches 90 % of the rise at 38.50 ms; current within 10 % of the rated at 41.37 ms; small-signal thermal time constant at T_op 23.92 ms; T(2 s) = 2500.0 K
+   T 1200 K: visible (380-780 nm) share of the black-body exitance 0.014 %
+   T 1800 K: visible (380-780 nm) share of the black-body exitance 0.796 %
+   T 2200 K: visible (380-780 nm) share of the black-body exitance 3.010 %
+   T 2500 K: visible (380-780 nm) share of the black-body exitance 5.902 %
+MN 3.5-0.26 at 2700 K: T_op 2700 K -> d = 28.14 um, l = 10.12 mm, mass 121.20 ug; R_hot 13.462 ohm, R_cold(20 °C) 0.8640 ohm, ratio 15.58; inrush 4.051 A vs 0.260 A
+   warm-up (constant V): T reaches 90 % of the rise at 28.47 ms; current within 10 % of the rated at 30.79 ms; small-signal thermal time constant at T_op 18.31 ms; T(2 s) = 2700.0 K
+   T 1200 K: visible (380-780 nm) share of the black-body exitance 0.014 %
+   T 1800 K: visible (380-780 nm) share of the black-body exitance 0.796 %
+   T 2200 K: visible (380-780 nm) share of the black-body exitance 3.010 %
+   T 2700 K: visible (380-780 nm) share of the black-body exitance 8.365 %
+12 V 5 W (research bench): T_op 2700 K -> d = 38.54 um, l = 40.61 mm, mass 911.96 ug; R_hot 28.800 ohm, R_cold(20 °C) 1.8485 ohm, ratio 15.58; inrush 6.492 A vs 0.417 A
+   warm-up (constant V): T reaches 90 % of the rise at 38.98 ms; current within 10 % of the rated at 42.16 ms; small-signal thermal time constant at T_op 25.08 ms; T(2 s) = 2700.0 K
+   T 1200 K: visible (380-780 nm) share of the black-body exitance 0.014 %
+   T 1800 K: visible (380-780 nm) share of the black-body exitance 0.796 %
+   T 2200 K: visible (380-780 nm) share of the black-body exitance 3.010 %
+   T 2700 K: visible (380-780 nm) share of the black-body exitance 8.365 %
+
+== (C) half-wave rectifier, 1N4007 (Vishay/Thomatronik SPICE: IS 1.43733e-8 A, N 1.80829, RS 0.0414712 ohm)
+V_F(0.01 A) = 0.6296 V (data sheet: max 1.1 V at 1 A)
+V_F(0.1 A) = 0.7410 V (data sheet: max 1.1 V at 1 A)
+V_F(1.0 A) = 0.8861 V (data sheet: max 1.1 V at 1 A)
+C_j(4 V) from CJO, VJ, M = 14.53 pF (data sheet: typical 15 pF at 4 V, 1 MHz)
+C = 100 uF, R_L 1 kOhm, 9 V RMS 50 Hz, source 1 ohm: mean 11.0572 V, ripple p-p 1958.16 mV (closed form (V_p - V_F)/(R f C) = 2385.58 mV with V_F 0.8 V), max 12.0316 V, RMS 11.0727 V; V_peak of the source 12.7279 V
+C = 470 uF, R_L 1 kOhm, 9 V RMS 50 Hz, source 1 ohm: mean 11.6483 V, ripple p-p 453.28 mV (closed form (V_p - V_F)/(R f C) = 507.57 mV with V_F 0.8 V), max 11.8745 V, RMS 11.6491 V; V_peak of the source 12.7279 V
+C = 1000 uF, R_L 1 kOhm, 9 V RMS 50 Hz, source 1 ohm: mean 11.6883 V, ripple p-p 214.22 mV (closed form (V_p - V_F)/(R f C) = 238.56 mV with V_F 0.8 V), max 11.7953 V, RMS 11.6884 V; V_peak of the source 12.7279 V
+
+== (D) ZVS of a half-bridge leg (two equal MOSFETs) at 400 V
+IPP60R180P7: Qoss(400 V) = Co(tr) V = 125.6 nC; energy needed Qoss V = 50.24 uJ; 2 Eoss = 5.20 uJ (Co(er) check: Co(er) V^2/2 = 2.64 uJ vs Eoss 2.60); ratio 9.7
+   L = 25.3 uH (AN201709: 21 uH + 4.3 uH): ZVS needs I >= 1.993 A (x22 = 43.8 A at the output, 65 % of 67 A); the 2 Eoss estimate says 0.641 A (14.1 A)
+   transition time at constant current 0.5 A: 2 Co(tr) V / I = 502.4 ns
+   transition time at constant current 1.0 A: 2 Co(tr) V / I = 251.2 ns
+   transition time at constant current 2.0 A: 2 Co(tr) V / I = 125.6 ns
+   transition time at constant current 3.0 A: 2 Co(tr) V / I = 83.7 ns
+IPA60R280CFD7: Qoss(400 V) = Co(tr) V = 99.6 nC; energy needed Qoss V = 39.84 uJ; 2 Eoss = 4.00 uJ (Co(er) check: Co(er) V^2/2 = 2.00 uJ vs Eoss 2.00); ratio 10.0
+   L = 25.3 uH (AN201709: 21 uH + 4.3 uH): ZVS needs I >= 1.775 A (x22 = 39.0 A at the output, 58 % of 67 A); the 2 Eoss estimate says 0.562 A (12.4 A)
+   transition time at constant current 0.5 A: 2 Co(tr) V / I = 398.4 ns
+   transition time at constant current 1.0 A: 2 Co(tr) V / I = 199.2 ns
+   transition time at constant current 2.0 A: 2 Co(tr) V / I = 99.6 ns
+   transition time at constant current 3.0 A: 2 Co(tr) V / I = 66.4 ns
+
+== (E) the school lamp MN 3.5-0.26 (T_op 2500 K at 3.5 V): static I(U), over-voltage, AC flicker
+  U, V     T, K     I, A   R, ohm     P, W  visible / rated
+  0.05    520.1   0.0256    1.953   0.0013        7.859e-14
+  0.10    667.1   0.0376    2.657   0.0038        2.598e-10
+  0.25    937.1   0.0619    4.040   0.0155        1.127e-06
+  0.50   1213.7   0.0900    5.558   0.0450        0.0001397
+  1.00   1571.5   0.1309    7.637   0.1309         0.006323
+  1.50   1827.1   0.1633    9.186   0.2449          0.04062
+  2.00   2032.9   0.1911   10.464   0.3822           0.1324
+  2.50   2207.9   0.2160   11.573   0.5401            0.309
+  3.00   2361.8   0.2388   12.561   0.7165           0.5925
+  3.50   2500.0   0.2600   13.462   0.9100                1
+  4.00   2626.0   0.2799   14.292   1.1195            1.544
+  4.50   2742.2   0.2986   15.068   1.3439            2.235
+  6.00   3046.8   0.3499   17.149   2.0993            5.233
+the filament reaches tungsten's melting point 3695 K (Tolias) in the steady state at U = 10.22 V (the fits end at 3600 K and 3400 K: this is an extrapolation of c_p, not used by the steady state)
+U = 9.0 V: no melting within 1 s
+U = 12.0 V on the 3.5 V lamp: melting point reached after 13.91 ms
+AC 3.5 V RMS 50 Hz: T between 2457.5 and 2540.3 K (mean 2499.2); visible light between 0.856 and 1.154 of the DC 3.5 V value, modulation (max-min)/(max+min) = 14.8 % at 100 Hz

@@ -1,0 +1,154 @@
+found   Lenses at school, and electricity for every audience
+found   с отображением как течет ток
+found   после включения ток должен очень долго течь по проводу, но лампа включается раньше, т.к. энергия не только передается по проводу
+found   мы делаем достоверные и точные симуляции. это суть движка и всего проекта. это не анимация и не упрощения, все должно строго считаться и соответствова
+found   до реальных физических явлений
+name    M2 `core.circuits`
+name    How the current flows
+found   antenna
+found   modified nodal analysis … diode (Shockley) and lamp filament R(T) as `theories.models`
+found   Electricity and magnetism
+name    A lamp in a circuit
+name    Alternating current, a diode and a capacitor
+name    Transformer, inverter and soft switching
+name    Electrons in a wire: I = nqvA
+name    The light-second circuit: where the lamp's energy comes from
+found   This simulation uses Kirchoff's laws to determine   voltages and currents with the Modified Nodal Analysis strategy
+found   we use companion models for the   nonlinear circuit elements such as Inductors and Capacitors
+found   Ammeters have zero resistance,   and will always have zero voltage across them
+found   Voltmeters have infinite resistance, and will always have zero   current flowing through them
+found   are constrained to have small but nonzero resistivity to avoid numerical   errors
+found   The minimum wire resistivity is 1E-10 Ohm*meters
+found   Pencil - 25 Ohms
+found   ChargeNode can render   positive or negative charges
+found   show the electrons going "through" the socket
+found   GNU General Public License … version 2 … or (at your option) any later   version
+found   based on http://www.intusoft.com/nlpdf/nl11.pdf
+name    construction kit
+name    M2 `core.circuits`
+found   a simplified form of a law the engine *also* has in fuller form, kept for comparison or speed
+found   builds
+found   если нужно собрать электрическую цепь и измерить напряжение в определенных точках, то они просто ее собирают и измеряют
+found   если страница открывается с github pages, то только воспроизведение сохраненной записи
+found   open
+name    in series at A
+name    across the lamp
+name    across the lamp
+name    across the lamp and the ammeter
+found   assembling
+name    ▶ Compute live
+name    ▶ Compute live
+found   1.0 A … VF … 1.1
+found   ρel = −0.9680 + 1.9274 × 10−2 T + 7.8260 × 10−6 T 2 − 1.8517 × 10−9 T 3 + 2.0790 × 10−13 T 4 100 K ≤ T ≤ 3600 K
+found   in the temperature range 2300 to 3400 K
+found   Co(er) is a fixed capacitance that gives the same stored energy as Coss while VDS is rising from 0 to 400V
+found   Co(tr) is a fixed capacitance that gives the same charging time as Coss while VDS is rising from 0 to 400V
+found   Magnetizing inductance … 2.1 mH
+found   Leakage inductance … 4.3 μH
+found   Inductor inductance … 21 μH
+found   280 mΩ max.
+found   3 W core losses, 8 W copper losses
+found   BS (25 °C) mT 490
+found   BS (100 °C) mT 390
+found   25 kHz, 200 mT, 100 °C … 57
+found   100 kHz, 200 mT, 100 °C … 375
+found   300 kHz, 100 mT, 100 °C … 390
+found   500 kHz, 50 mT, 100 °C … 215
+found   Volume resistivity of annealed copper at 20 °C=100/58=1.7241 microhm-cm
+found   temperature coefficient of standard copper to be 0.00393 at 20 °C
+found   The international standard density for copper, at 20 °C, is 8.89 g/cm3
+name    how the current flows
+name    A lamp in a circuit
+found   Работа и мощность электрического тока. Закон Джоуля–Ленца…
+found   Исследование зависимости силы тока, идущего через лампочку, от напряжения на ней
+found   Закон Джоуля–Ленца. Мощность электрического тока
+name    The circuit
+name    A lamp's current against its voltage
+name    Current against voltage
+name    Cold and hot
+name    Above the rating
+name    Alternating current, a diode and a capacitor
+found   Переменный ток…
+found   Свойства p–n-перехода…
+found   Односторонняя проводимость диода
+name    Filter
+name    Peak, RMS and ripple
+name    The time constant
+name    Transformer, inverter and soft switching
+found   800 W ZVS phase shift full bridge evaluation board
+found   In order to reach a zero-voltage turn-on, the energy stored in the resonant inductance is used to discharge the output capacitance of MOSFET C and cha
+found   C–D starts a ZVS transition after a power transfer phase, so with more resonant energy available compared to A–B, which starts the transition before t
+found   Nominal input voltage: 400 V DC
+found   Output voltage: 12 V±4%
+found   Max. output current/power: 67 A/800 W
+found   Magnetizing inductance … 2.1 mH
+found   Leakage inductance … 4.3 μH
+found   Inductor inductance … 21 μH
+found   280 mΩ max.
+found   0.6 mΩ max.
+name    Transformer
+name    Inverter
+name    Soft switching
+name    The transformer's two inductances
+found   @ 100 kHz, 0.5 Vrms
+name    When does a leg switch softly?
+found   the minimum load current needed to achieve ZVS. This corresponds to around 24% of full load
+found   around 89% of full load
+found   achieves ZVS at 16 A
+found   at 60 A
+name    Dead time and distortion
+found   3 W core losses, 8 W copper losses
+name    Electrons in a wire: I = nqvA
+name    Drift and diffusion
+name    Find n from the drift
+name    Find n from the Hall voltage
+name    The light-second circuit: where the lamp's energy comes from
+found   The Big Misconception About Electricity
+found   The   misconception is that electrons carry potential energy around a complete conducting loop, transferring their energy   to the load.
+found   Is it half a second, one second, two   seconds, 1 m/c or none of the above?
+found   Richard Abbott for running a real-life experiment to   test the model
+found   bigcircuit
+found   bigcircuit
+found   antenna
+found   transmission line
+found   the ratio of applied pulsed voltage to     input current is approximately resistive and in the vicinity of 400 Ohms
+found   The initial current     would be approximately V divided by (2 Z0 +2R). Given that Z0 for open wire transmission lines is around 400 Ohms,     the "tr
+found   the voltage     across the bulb would instantly (practically speaking) go to half of the applied voltage
+found   At t = 0, the bulb turns on to around 1/10th of the applied voltage
+found   over ~20 years or so
+found   the light comes on immediately at some intermediate value, and doesn't shut     off
+found   How Electricity Actually Works
+found   Ansys for help with the simulations
+found   Richard Abbott from Caltech for all his modeling
+found   the voltage across the load   resistor increases almost instantly from 0 to 1.5 V and remains at this value
+found   increases from 1.5 V   to approximately 2.5 V
+found   at least 5 distinguishable voltage steps
+found   because the   supply voltage collapses under load
+found   approximately 2.5 V
+found   ~20 years
+name    very long
+name    In the light-second circuit with real wires and a real lamp, when does the lamp get energy, how much, and through where — and how long does the field-
+found   bigcircuit
+name    infinitely long
+found   half of the applied voltage
+name    Lenz's bench
+name    Veritasium, lossless wires
+name    Veritasium, copper wires
+name    A matched lamp
+name    A 1 km bench
+name    inside the wire
+name    inside   the wire
+name    The circuit
+name    Filter
+name    Transformer
+name    Inverter
+name    Soft switching
+name    Drift and diffusion
+name    Inverter
+name    Soft switching
+name    Transformer
+found   core.circuits
+name    How the current flows
+found   bigcircuit
+
+94 found, 0 missing of 94 segments

@@ -1,0 +1,37 @@
+EX3 electricity design (2026-11-29): the texts downloaded and read for lfphys/sources/explore_EX3_electricity_2026-11-29_design.md.
+Each file was fetched into its own scratch folder outside the repository with a generic client name and no e-mail
+address or personal identifier, converted with pdftotext (HTML stripped of tags), and searched for every quotation of
+the design (quotes_check.py, its output quotes_check.txt). No source file is copied here (several forbid redistribution:
+TDK's material sheet, the data sheets, the papers under CC BY-NC-ND).
+
+url | sha256 (first 16 hex) | what was used
+https://arxiv.org/pdf/2501.03896 (Lenz, The Cable to the Moon, v1) | 2c9f33810b0ac314 | the measurements (1.5 V, ~2.5 V, 88 ns, 30 ohm steps), the recursion of Appendix C, the cable speed
+https://ve42.co/bigcircuit -> docs.google.com/presentation/d/1onHMsDkEARxagluUmHHS2as6YPWWAyDO (export/pdf) | def0168f7156a797 | Olsen's modes and 400 ohm, Abbott's claims and experiment (the .pptx download c457cd4ecdf08da8, same content)
+https://www.veritasium.com/videos/2021/11/19/the-big-misconception-about-electricity | d17473bff627fa38 | the description's sentence, the credits
+https://veritasium.com/videos/2022/5/5/how-electricity-actually-works | 38db4fff8fb23e16 | the credits (Ansys, Abbott)
+https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf (NBS Handbook 100, Copper Wire Tables, 1966) | 3128aaa9fac5688c | copper's resistivity, temperature coefficient, density
+https://www.ciaaw.org/copper.htm | 876966c0b54999d6 | A_r(Cu) = 63.546
+https://www.ciaaw.org/tungsten.htm | b997d72d2e2cff59 | A_r(W) = 183.84(1)
+https://arxiv.org/pdf/1703.06302 (Tolias 2017, tungsten thermophysical properties) | b88ed97d049529fc | White-Minges fits of rho and c_p, density, melting point 3695 K
+https://srd.nist.gov/jpcrdreprint/1.555723.pdf (Desai et al. 1984, J. Phys. Chem. Ref. Data 13, 1069) | 1b45c6f97f1da7e0 | downloaded as the second source for rho_W; not quoted (step E-D uses it as the test's second method)
+https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p283_A1b.pdf (Cezairliyan & McClure 1971) | 01f405f51151e03c | eps_h(T), eps(650 nm, T), Table 2
+https://www.vishay.com/docs/89789/1n4007.txt (model file, (c) Thomatronik) | 00aa704a24609b18 | IS, N, RS, CJO, VJ, M, TT, BV
+https://www.vishay.com/docs/88503/1n4001.pdf (1N4001-1N4007 data sheet) | 56a77c6615c90c11 | VF 1.1 V at 1 A, CJ 15 pF
+https://www.farnell.com/datasheets/2362697.pdf (Infineon IPP60R180P7) | 2a49ff2ac484e2fe | RDS(on), Co(er), Co(tr), Eoss, Coss, VSD, trr, Qrr, the definitions of Co(er) and Co(tr)
+https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipa60r280cfd7-datasheet-en.pdf | 82be75aecbb62a56 | Co(er), Co(tr), Eoss
+https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-eval-800w-zvs-cfd7-applicationnotes-en.pdf (AN201709) | ede1029d2cf3bfd9 | the converter's data, the transformer module, the ZVS thresholds, the principle of operation
+https://fi.farnell.com/wcsstore/ExtendedSitesCatalogAssetStore/cms/asset/pdf/common/infineon-usb/600v-application-notes-en.pdf (Infineon AN on 600 V CoolMOS PFD7) | 7419733729afc8a9 | the ZVS energy balance with Delta Qoss V_in (read; the design derives the half-bridge form itself)
+https://www.tdk-electronics.tdk.com/download/528882/71b8c7e2d3c6a7de2eb5a96f3c5b8adf/pdf-n87.pdf (SIFERRIT N87, June 2025) | e7a16a2b14000076 | B_s, mu_i, four P_V points (values cited; the sheet itself not redistributed)
+https://raw.githubusercontent.com/phetsims/circuit-construction-kit-common/main/doc/model.md | 73ff4c9f4d7cce0c | PhET CCK's model
+https://raw.githubusercontent.com/phetsims/circuit-construction-kit-common/main/doc/implementation-notes.md | 8fc0e322ecbbe7a3 | PhET CCK's charges drawn
+https://raw.githubusercontent.com/sharpie7/circuitjs1/master/README.md | f93efa8df3ce1e09 | CircuitJS1's licence (GPL-2.0-or-later)
+https://raw.githubusercontent.com/sharpie7/circuitjs1/master/src/com/lushprojects/circuitjs1/client/LampElm.java | b74e4690febdcda8 | the lamp model (read only; GPL code, nothing copied)
+https://raw.githubusercontent.com/sharpie7/circuitjs1/master/src/com/lushprojects/circuitjs1/client/CirSim.java | a8484b1d497eb044 | the time-step rule (read only)
+
+Not obtained (no value taken from them):
+- the YouTube captions of Veritasium's two videos and AlphaPhoenix's (the timedtext endpoint returned nothing);
+- https://www.physics.usu.edu/riffe/bio/JOSAB%204%20351.pdf (tungsten's emissivity 300-1000 K): connection timed out;
+- https://lamptech.co.uk/Documents/IN%20Starting.htm (lamp inrush timing): HTTP 500;
+- Landt & Miller 1976, Umashankar, Taflove & Beker 1987, Piket-May, Taflove & Baron 1994, Gustavsen & Semlyen 1999,
+  Bank et al. 1985 (IEEE, not open): cited as what the steps must read; Galili & Goihbarg 2005 (open PDF linked from the
+  video): not read for this design.
