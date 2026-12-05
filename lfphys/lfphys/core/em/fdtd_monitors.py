@@ -27,6 +27,13 @@ sample times (E at t_n = n dt, H at t_n - dt/2), so E and H spectra refer to the
   for reflected and transmitted plane waves along that axis. For scattering into all directions neither choice removes
   the bias on the scattered waves (review B8-fdtd F5: the earlier statement that I_inc is "exact for the grid's plane
   wave" hid that the monitor sees the wave weaker by (k dx)^2/8, error in earlier).
+* **Currents and voltages** (3-D; ``CurrentLoop``, ``VoltagePath``): the current through a grid edge by Ampère's law
+  around it, I = dx sum of the four H nodes circulating around the edge (positive along the edge's axis; at
+  t_{n+1/2}, the H nodes' time: the conduction current of a wire or a lumped element plus the displacement current of
+  the edge), and the line integral of E along a path of grid edges, V = int E . dl from the path's first node to its
+  last = phi(first) - phi(last) (at t_n). On a thin wire of a given radius (``fdtd_lumped``) the radial E nodes carry the
+  potential difference between the wire's surface and the next node, so the sum stays the voltage of the wire of that
+  radius (Railton, Paul & Dumanli 2006, §III.A, compute a coaxial line's voltage and current the same way).
 * **Near to far field**: on a closed box in the scattered-field region the equivalent currents J = n x H,
   M = -n x E (face-centred, as for the flux) radiate through the free-space Green's function of the background
   (derived from the vector potentials A = mu int J g, F = eps int M g, E = i omega A_t - (1/eps) curl F in the far
@@ -50,8 +57,9 @@ from .. import backend
 
 ABOUT = {
     "layer": "core", "kind": "numerics",
-    "title": T("FDTD: probes, spectra, fluxes, cross-sections, the far field"),
-    "statement": T("Fields at points; a running discrete Fourier transform on lines, planes and in volumes; the "
+    "title": T("FDTD: probes, currents, voltages, spectra, fluxes, cross-sections, the far field"),
+    "statement": T("Fields at points; currents through grid edges (Ampère's loop) and voltages along paths of grid "
+                   "edges; a running discrete Fourier transform on lines, planes and in volumes; the "
                    "Poynting flux through planes and closed boxes (in time and per frequency); scattering, absorption "
                    "and extinction cross-sections; the near-to-far-field transform (2-D and 3-D) through equivalent "
                    "currents on a closed surface."),
@@ -59,7 +67,8 @@ ABOUT = {
                   "nodes, so the monitor sees the grid's plane wave weaker by a factor 1 − O((k dx)²) that depends on "
                   "the direction; at normal incidence cos(k dx/2)); cross-sections with the exact or the “monitor” "
                   "normalisation of the incident wave; the far field by the Green's function of a homogeneous "
-                  "lossless background"),
+                  "lossless background; a current by Ampère's loop of the four H nodes around an edge (at the H "
+                  "times) and a voltage by the line integral of E along grid edges (at the E times)"),
     "basis": [T("the equivalence theorem and the vector potentials in the far zone (derived; checked in the tests "
                 "against the exact series of the cylinder and of Mie)"),
               T("the asymptotics of the Hankel function, DLMF 10.17.5 (2-D)")],
@@ -325,3 +334,50 @@ def far_field_3d(faces, sim, freq_index: int, theta, phi, k: float, eta: float):
     Nt, Np = (N * et).sum(0), (N * ep).sum(0)
     Lt, Lp = (L * et).sum(0), (L * ep).sum(0)
     return (eta * Nt + Lp).reshape(shp), (eta * Np - Lt).reshape(shp)
+
+
+class CurrentLoop:
+    """Ampère's loop around one E edge (3-D): ``I = dx sum sign H`` of its four circulating H nodes, positive along the
+    edge's axis; recorded at the H times t_{n+1/2}."""
+
+    def __init__(self, sim, comp: str, idx):
+        from .fdtd_lumped import loop_of
+        a = "xyz".index(comp[1])
+        self.comp, self.idx = comp, tuple(int(i) for i in idx)
+        self.items = []
+        for c, h, s in loop_of(a, self.idx):
+            if not all(0 <= h[u] < sim.shape[u] for u in range(3)):
+                raise coded(ValueError(T("the current monitor is outside the grid")), "fdtd.outside_grid")
+            self.items.append((c, int(np.ravel_multi_index(h, sim.shape)), s * sim.dx))
+
+    def value(self, sim):
+        return sum(w * sim.F[c].reshape(-1)[k] for c, k, w in self.items)
+
+
+class VoltagePath:
+    """The line integral of E along a path of grid edges between grid nodes (3-D): V = int E . dl from the first node
+    to the last = phi(first) - phi(last); recorded at the E times t_n."""
+
+    def __init__(self, sim, nodes):
+        self.nodes = [tuple(int(i) for i in n) for n in nodes]
+        if len(self.nodes) < 2:
+            raise ValueError(T("a voltage path: at least two points"))
+        items = {}
+        for n0, n1 in zip(self.nodes[:-1], self.nodes[1:]):
+            diff = [u for u in range(3) if n0[u] != n1[u]]
+            if len(diff) != 1:
+                raise ValueError(T("a voltage path runs along the grid's axes: consecutive points must differ along "
+                                   "one axis (after rounding to the nearest nodes)"))
+            a = diff[0]
+            step = 1 if n1[a] > n0[a] else -1
+            for i in range(min(n0[a], n1[a]), max(n0[a], n1[a])):
+                e = list(n0)
+                e[a] = i
+                if not all(0 <= e[u] < sim.shape[u] for u in range(3)):
+                    raise coded(ValueError(T("the voltage path is outside the grid")), "fdtd.outside_grid")
+                key = ("e" + "xyz"[a], int(np.ravel_multi_index(tuple(e), sim.shape)))
+                items[key] = items.get(key, 0.0) + step * sim.dx
+        self.items = [(c, k, w) for (c, k), w in items.items() if w != 0.0]
+
+    def value(self, sim):
+        return sum(w * sim.F[c].reshape(-1)[k] for c, k, w in self.items)

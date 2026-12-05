@@ -65,6 +65,10 @@ ACCEPTED = {
                                          "messages in every point (about 1.05 MB of its 6.63 MB, 0.45 MB of them the "
                                          "information rows: the constant C_d, the Magnus band, the air's shares, the "
                                          "Earth's rotation, the history force's bound), under the 12 MB limit",
+    ("s36_lenses", "atlas:eye"): "the eye looking at the aerial image in white light (EX3 W-S36b; pupil 2 and 6 mm: "
+                                 "160 and 158 kB, 2026-12-05): every accommodation's retinal image and visual field "
+                                 "(rgb6, 128²) carries the colour fringes of the lens's real image, which compress "
+                                 "least; the atlas 1.75 MB, within its 6 MB target, the points under the 400 kB limit",
 }
 
 

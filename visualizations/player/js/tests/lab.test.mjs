@@ -78,6 +78,10 @@ test("a reading to the decimals of its division or its error; a unit after a val
   assert.ok(!stand.includes("±"));
   assert.equal(instrumentText({ division: 0.01, error: 0, unit: "m" }), "division 0.01\u00a0m; exact");
   assert.equal(instrumentText({ division: 0.001, error: 0.0005, unit: "m" }), "division 0.001\u00a0m, error ±0.0005\u00a0m");
+  // a sigma instrument: the run's own standard error, or an instrument's accuracy per reading named by its error_note
+  assert.equal(instrumentText({ division: 0.0001, sigma: "u_err", unit: "V" }), "division 0.0001\u00a0V; error: the run's own standard error");
+  assert.equal(instrumentText({ division: 0.0001, sigma: "u_err", unit: "V", error_note: "the manual's accuracy, ±(0.05 % + 1 count)" }),
+    "division 0.0001\u00a0V; error: the manual's accuracy, ±(0.05 % + 1 count)");
   assert.equal(withUnit("41.9", "°"), "41.9°", "no space before the degree sign (F16)");
   assert.equal(withUnit("0.677", "m"), "0.677\u00a0m");
 });

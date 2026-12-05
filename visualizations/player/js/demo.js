@@ -28,13 +28,18 @@
 // option opens that screen; the tabs' ← / → reach the select (the select's own keys then choose among its options; Tab
 // leaves it). The fold follows the viewport's width as it changes.
 //
+// The view switch (EX3 F-L2): a world whose view module declares MODES (two or more of "2d", "3d") gets «2D | 3D» in the
+// top bar, after the tabs. The choice is a view state of the page, not a control: it is not in an atlas's key, every
+// view of every screen (the traces' too) is told it (view.setMode), it is kept in the address (&view=3d; the first mode
+// is the default and leaves the address without it) and across points, screens and tabs.
+//
 // Atlases and recordings (integrator D11, review EX1-screens F9): a screen uses the local atlas only when its key is the
 // one this server would build now (GET /api/recordings "expected"); else, on a server whose public site is published
 // (site/site.json), the site's atlas of the same world version and the same key; else the screen says «Not built here:
 // run site/record.py --world …». Watch plays the local recording, else the site's of the same version (as the player).
 import { MODE, apiGet, getJSON, page, postJSON, url } from "./api.js";
 import { lang, t, withLang } from "./i18n.js";
-import { FOLD_WIDTH, barPlan, foldText } from "./explore.js";
+import { FOLD_WIDTH, barPlan, foldText, modeFrom, modesOf } from "./explore.js";
 import { asOf } from "./record_core.js";
 import { el, fill, fmt, initTheme, modal, num, time, toast, toggleTheme } from "./ui.js";
 
@@ -46,7 +51,9 @@ const quickStart = () => (lang() === "ru" ? `${GITHUB}/blob/main/README.ru.md#%D
 const ICON = { watch: "▷", explore: "◎", lab: "✎" };
 
 const D = { viz: null, index: null, screens: [], mods: {}, built: new Map(), active: null, drawerOpen: false, expected: null,
-  site: "", published: false, siteIndex: null };
+  site: "", published: false, siteIndex: null, modes: [], viewMode: null, views: [] };
+// the names of the views on the switch (EX3 F-L2)
+const MODE_LABEL = { "2d": "2D", "3d": "3D" };
 
 if (DEMO) main().catch((e) => { console.error(e); fail(t("The demonstration could not be opened: {why}", { why: e.message })); });
 
@@ -88,6 +95,8 @@ async function main() {
     fail(t("This demonstration has no screens and no recording yet.")); return;
   }
   D.mod = await import(`/viz/${world}/view.js`);  // the import map points /viz/ at the site's copy
+  D.modes = modesOf(D.mod);
+  D.viewMode = modeFrom(D.modes, Q.get("view"));
   app.style.display = "none";
   box.hidden = false;
   document.title = t(D.viz.title) + " · lfphys";
@@ -128,8 +137,12 @@ function layout(box) {
       el("button", { class: "link", onclick: () => { menu.open = false; showHelp(); } }, t("? Help"))));
   const sw = document.querySelector(".lang-switch");  // i18n.js put the switch EN | RU into the player's top bar
   const title = el("span", { class: "dm-title", title: t(D.viz.title) }, t(D.viz.title));
-  D.bar = el("div", { class: "topbar dm-top" }, back, el("span", { class: "dm-sep muted" }, "·"), title, D.tabs, el("span", { class: "grow" }),
+  // the view switch «2D | 3D» (EX3 F-L2): a view state, not a control
+  D.modeSeg = D.modes.length ? el("span", { class: "dm-seg dm-modes", role: "group", "aria-label": t("View"), title: t("Two views of the same computation: only the drawing changes") },
+    D.modes.map((m) => el("button", { "data-mode": m, "aria-pressed": "false", onclick: () => setViewMode(m) }, t(MODE_LABEL[m])))) : null;
+  D.bar = el("div", { class: "topbar dm-top" }, back, el("span", { class: "dm-sep muted" }, "·"), title, D.tabs, D.modeSeg, el("span", { class: "grow" }),
     how, live, sw, theme, help, menu);
+  markMode();
   D.stage = el("div", { class: "dm-screens" });
   D.drawer = el("aside", { class: "dm-drawer", role: "dialog", "aria-modal": "true", "aria-labelledby": "dm-drawer-title", "aria-hidden": "true", inert: "" },
     el("div", { class: "dm-drawer-head" }, el("h2", { id: "dm-drawer-title", tabindex: "-1" }, t("How we know this is right")),
@@ -222,6 +235,23 @@ function setBar({ fold: want, compact }) {
   }
 }
 
+// the page's view (EX3 F-L2): every view made so far told, the address and the switch updated, every screen redrawn
+function setViewMode(m) {
+  if (!D.modes.includes(m) || m === D.viewMode) return;
+  D.viewMode = m;
+  for (const v of D.views) if (v.setMode) { try { v.setMode(m); } catch (e) { console.error(e); } }
+  const u = new URL(location.href);
+  if (m === D.modes[0]) u.searchParams.delete("view"); else u.searchParams.set("view", m);
+  history.replaceState(null, "", u.href);
+  markMode();
+  for (const s of D.built.values()) s.dirty = true;
+  window.dispatchEvent(new Event("resize"));
+}
+function markMode() {
+  if (!D.modeSeg) return;
+  for (const b of D.modeSeg.children) { const on = b.dataset.mode === D.viewMode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
+}
+
 const uiOf = () => (D.viz.ui === "school" || D.viz.ui === "full" ? D.viz.ui : D.viz.audience === "school" ? "school" : "standard");
 
 // at phone width the view (Explore, Lab work) stays at the top and the time bar (with Lab work's dock) at the bottom:
@@ -240,6 +270,9 @@ const padsObserver = typeof ResizeObserver === "function" ? new ResizeObserver((
 async function show(id) {
   const spec = D.screens.find((s) => s.id === id);
   if (!spec) return;
+  // a later show() while this screen is still being made wins (F-L, found by demo_screens.mjs on s97: a tab chosen while
+  // another screen's first point loaded left both screens shown once that load ended)
+  const seq = D.showSeq = (D.showSeq || 0) + 1;
   for (const b of D.tabs.querySelectorAll("button.dm-tab")) {
     const on = b.dataset.screen === id;
     b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1;
@@ -252,6 +285,7 @@ async function show(id) {
   }
   const u = new URL(location.href);
   u.searchParams.set("screen", id);
+  if (D.modes.length && D.viewMode !== D.modes[0]) u.searchParams.set("view", D.viewMode);  // the view switch's (F-L2)
   history.replaceState(null, "", u.href);
   for (const s of D.built.values()) { s.box.hidden = true; if (s.hide) s.hide(); }
   let s = D.built.get(id);
@@ -268,6 +302,7 @@ async function show(id) {
       fill(host, el("div", { class: "page dm-error" }, t("This screen could not be opened: {why}", { why: e.message })));
     }
     s.loading = false;
+    if (seq !== D.showSeq) { s.box.hidden = true; if (s.hide) s.hide(); return; }
   }
   s.box.hidden = false;
   D.active = s;
@@ -325,6 +360,7 @@ function showHelp() {
     D.viz.teaser ? el("p", {}, t(D.viz.teaser)) : null,
     sc("watch") ? el("p", {}, el("b", {}, t("Watch")), " — ", t("a recording of a real run with captions: what to look at, step by step. ◀◀ and ▶▶ go to the previous or the next caption.")) : null,
     sc("explore") ? el("p", {}, el("b", {}, t("Explore")), " — ", t("change the controls and launch: every position of a slider is a point the engine computed beforehand, so the picture is the engine's result, not a drawing. The earlier launches stay as faded traces.")) : null,
+    D.modes.length ? el("p", {}, el("b", {}, t("2D | 3D")), " — ", t("two views of the same computation: the points are the same, only the drawing changes. The choice is kept in the address and across the screens.")) : null,
     sc("lab") ? el("p", {}, el("b", {}, t("Lab work")), " — ", t("a lab bench: set it up, launch, measure with the instruments, fill the table, plot any two columns and fit them. Some ways lead to the right result and some do not; the teacher judges. The task sheet prints the task.")) : null,
     el("p", {}, t("“How we know this is right” shows the checks of what is shown against the accepted formulas, the physics of this world, its events and where the data come from.")),
     MODE === "server" ? el("p", {}, t("“▶ Compute live” starts a run of the same set-up on this server, where everything can be changed."))
@@ -384,10 +420,11 @@ function kit(spec, s) {
         liveControl: () => el("span"), setScene: () => {}, jumpTo: (tt) => s.jumpTo && s.jumpTo(tt),
         isArchived: () => true, readOnly: () => t("computed points: they cannot be changed here"), atEnd: () => true,
         runMeta: () => null, recordState: () => null, busy: () => null, cancel: () => {},
-        frameBlobs: () => (s.frame ? s.frame.blobs : null), speed: () => s.rate || 1, ...extra,
+        frameBlobs: () => (s.frame ? s.frame.blobs : null), speed: () => s.rate || 1, viewMode: () => D.viewMode, ...extra,
       };
       const v = D.mod.createView(ctx);
       if (!s.view) s.view = v;  // the screen's own view (the first made; later ones draw traces)
+      if (D.modes.length && v.setMode) { D.views.push(v); v.setMode(D.viewMode); }  // the page's view (EX3 F-L2)
       return v;
     },
     howWeKnow: (o) => howWeKnow({ ...o, view: s.view }),
@@ -488,8 +525,11 @@ function passportBox(rows, note) {
 }
 
 // --- the transport bar: ▶/❚❚ (a launch at Explore), ⟲, the timeline over the frames, the time, normal / slow ----------------
-// opts: {play(), reset(), scrub(i), rate(r), prev(), next(), launchLabel, slow: bool}. Returns {el, update({playing,
-// i, max, label, canPlay, why, launch}), ticks(list of {at (0..1), title, onclick}), setSlowAllowed(ok, why)}
+// opts: {play(), reset(), scrub(i), rate(r), prev(), next(), launchLabel, slow: bool, axis: bool}. Returns {el,
+// update({playing, i, max, label, canPlay, why, launch}), ticks(list of {at (0..1), title, onclick}), setSlowAllowed(ok,
+// why), setAxis(on)}. On an axis screen or step (EX3 F-L1: opts.axis, or setAxis(true) when a lab's part is one) the
+// timeline is a slider over the positions: ▶, ⟲ and the speed are not shown (nothing is played) and the slider is named
+// for positions; its label is the screen's («Screen 26.11 mm»)
 function transport(opts) {
   const play = el("button", { class: "dm-play primary", onclick: () => opts.play() }, "▶");
   const reset = el("button", { class: "dm-reset", title: t("Back to the start (Home)"), "aria-label": t("Back to the start (Home)"), onclick: () => opts.reset() }, "⟲");
@@ -506,9 +546,22 @@ function transport(opts) {
     [[1, t("normal")], [0.25, t("slow")]].map(([r, lab]) => el("button", { "data-rate": String(r), class: r === 1 ? "on" : "", "aria-pressed": String(r === 1),
       onclick: (e) => { if (e.currentTarget.disabled) return; rate = r; mark(); opts.rate(r); } }, lab)));
   const mark = () => { for (const b of seg.children) { const on = Number(b.dataset.rate) === rate; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); } };
-  const bar = el("div", { class: "dm-bar" }, play, reset, prev, next, tlBox, label, el("span", { class: "muted dm-speed-l" }, t("speed:")), seg);
+  const speedL = el("span", { class: "muted dm-speed-l" }, t("speed:"));
+  const bar = el("div", { class: "dm-bar" }, play, reset, prev, next, tlBox, label, speedL, seg);
+  let axis = null;
+  const setAxis = (on) => {
+    on = !!on;
+    if (on === axis) return;
+    axis = on;
+    for (const x of [play, reset, speedL, seg]) x.style.display = on ? "none" : "";
+    const name = on ? t("The position shown: every step is a computed position") : t("The time shown: every step is a computed frame");
+    tl.title = name; tl.setAttribute("aria-label", name);
+    bar.classList.toggle("dm-axis", on);
+  };
+  setAxis(!!opts.axis);
   return {
     el: bar,
+    setAxis,
     update({ playing, i = 0, max = 0, text = "", title = "", canPlay = true, why = "", launch = false }) {
       const p = playing ? "❚❚" : launch ? (opts.launchLabel || "▶") : "▶";
       if (play.textContent !== p) play.textContent = p;

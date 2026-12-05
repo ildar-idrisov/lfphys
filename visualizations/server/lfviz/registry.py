@@ -404,8 +404,9 @@ QUANT_TYPES_REFUSED = frozenset({"end", "check", "event", "error", "notice", "ca
 
 def _check_quantize(qmap) -> list[str]:
     """A ``quantize`` map: keys ``<message type>.<blob>[|<blob>…]``, values an encoding of
-    ``protocol.QUANT_ENCODINGS`` (design §1.3, §2.5); never the blobs of a check, an event or another type that says
-    the run is right (``QUANT_TYPES_REFUSED``)."""
+    ``protocol.QUANT_ENCODINGS`` (design §1.3, §2.5) or of ``IMAGE_ENCODINGS`` (EX3 F-L3: an image, one range, no
+    suffix); never the blobs of a check, an event or another type that says the run is right
+    (``QUANT_TYPES_REFUSED``)."""
     from .protocol import QUANT_ENCODINGS, quant_encoding_ok  # noqa: PLC0415
     if qmap is None:
         return []
@@ -418,8 +419,9 @@ def _check_quantize(qmap) -> list[str]:
         elif key.partition(".")[0] in QUANT_TYPES_REFUSED:
             out.append(f"quantize key {key!r}: a {key.partition('.')[0]} message is never quantised (only what is "
                        f"drawn: never measurables, events or checks)")
-        if not quant_encoding_ok(enc):
-            out.append(f"quantize {key!r}: {enc!r} is none of {sorted(QUANT_ENCODINGS)} (optionally ':col' or ':all')")
+        if not quant_encoding_ok(enc) and enc not in IMAGE_ENCODINGS:
+            out.append(f"quantize {key!r}: {enc!r} is none of {sorted(QUANT_ENCODINGS)} (optionally ':col' or ':all') "
+                       f"or of the images' {list(IMAGE_ENCODINGS)} (no suffix: one range per image)")
     return out
 
 
@@ -428,7 +430,17 @@ SCREEN_KINDS = ("watch", "explore", "lab")
 #: the default tab labels (the glossary of the design §10, question 1)
 SCREEN_LABELS = {"watch": T("Watch"), "explore": T("Explore"), "lab": T("Lab work")}
 ACTS = ("next", "now")
-TIMES = ("flight", "buildup", "none")
+#: an Explore screen's time: ``flight`` (▶ Launch from t = 0), ``buildup`` (the cursor is the build-up), ``none``
+#: (static), ``axis`` (EX3 F-L1: the frames are positions along an axis, not times: the time bar is a slider over them,
+#: nothing is launched or played; ``axis: {label, unit, measurable}``)
+TIMES = ("flight", "buildup", "none", "axis")
+#: the views a world's view may offer (EX3 F-L2): its ``MODES`` literal, a view state of the page (``&view=3d``), never a
+#: control or a part of an atlas's key
+VIEW_MODES = ("2d", "3d")
+#: the quantisations of an image (EX3 F-L3, ``headless.quantize_image``): a float array (H, W, 3) stored as one byte per
+#: value with 6 significant bits (codes 0…63), one range for the whole image (its colours keep their ratios), linear or
+#: on a square-root scale; the decoders read it as an ordinary ``u1`` blob (``protocol.py``, ``api.js`` unchanged)
+IMAGE_ENCODINGS = ("rgb6", "rgb6sqrt")
 INSTRUMENT_KINDS = ("ruler", "protractor", "stopwatch", "readout", "counter")
 #: the instruments drawn over the view at the world's places (the view's ``anchors()`` and ``worldToPx``; EX2 §5 F8)
 PLACED_KINDS = ("ruler", "protractor")
@@ -523,7 +535,9 @@ def view_declarations(viz: dict) -> dict:
     ``const QUANT_SAFE = {…}``) and the ids of its ``overlays`` (an array literal of ``{id: "…", …}``, ``overlays: […]`` or
     ``const OVERLAYS = […]``). None for a key the view does not declare. ``anchors`` and ``worldToPx``: whether the view
     defines them (a method or a property, ``anchors() {…}`` or ``anchors: …``; EX2 §5 F8: a lab step with a ruler or a
-    protractor needs both, so that its instruments are drawn where the world is)."""
+    protractor needs both, so that its instruments are drawn where the world is). ``modes``: the views it offers (EX3
+    F-L2: ``export const MODES = ["2d", "3d"]``; the page's switch «2D | 3D»), only when it declares them (the key is
+    absent otherwise, so that the declarations of every other view keep their form)."""
     js = _view_js(viz)
     out = {"quantSafe": None, "overlays": None, "anchors": False, "worldToPx": False}
     if js is None:
@@ -539,6 +553,9 @@ def view_declarations(viz: dict) -> dict:
     if m:
         body = _bracketed(js, m.end() - 1, "[", "]")
         out["overlays"] = re.findall(r"\bid\s*:\s*[\"']([\w.-]+)[\"']", body)
+    m = re.search(r"\bexport\s+const\s+MODES\s*=\s*\[", js)  # the views it offers (EX3 F-L2): ["2d", "3d"]
+    if m:
+        out["modes"] = re.findall(r"[\"']([^\"']*)[\"']", _bracketed(js, m.end() - 1, "[", "]"))
     return out
 
 
@@ -547,12 +564,21 @@ def view_declarations(viz: dict) -> dict:
 _SUFFIX_RANK = {"all": 0, "": 1, "col": 2}
 
 
+#: an image's quantisation (EX3 F-L3) and the finer ones of the same transform (8 or 16 bits where 6 are safe)
+_IMAGE_FINER = {"rgb6": ("u8", "u16", "u8:all", "u16:all"), "rgb6sqrt": ("u8sqrt", "u16sqrt", "u8sqrt:all", "u16sqrt:all")}
+
+
 def _quant_safe(enc: str, declared: str | None) -> bool:
     """A quantisation the view declared safe: the same encoding, or a finer one of the same transform (u16 where u8 is
     safe, u16sqrt where u8sqrt is), with ranges at least as fine as declared (``:all`` is refused where the view
     declared the default or ``:col``: one range over a table's columns widens the step of its narrow columns; review
-    R-F F9)."""
+    R-F F9). An image's ``rgb6`` (EX3 F-L3) is safe where the view declared it; u8 or u16 (one range or the default)
+    are finer, so safe there too; ``rgb6`` where the view declared u8 is coarser: refused."""
     if not declared:
+        return False
+    if declared in _IMAGE_FINER:
+        return enc == declared or enc in _IMAGE_FINER[declared]
+    if enc in IMAGE_ENCODINGS:
         return False
     want, _, wsuf = enc.partition(":")
     have, _, hsuf = declared.partition(":")
@@ -569,7 +595,7 @@ def _check_quant_declared(qmap, decl: dict, where: str) -> list[str]:
 
 def _enc_ok(enc) -> bool:
     from .protocol import quant_encoding_ok  # noqa: PLC0415
-    return quant_encoding_ok(enc)
+    return quant_encoding_ok(enc) or enc in IMAGE_ENCODINGS
 
 
 _DROP_BLOB = re.compile(r"^[a-z_][a-z0-9_]*\.[A-Za-z0-9_]+\*?$")
@@ -794,8 +820,45 @@ def _check_clock(sc, where: str) -> list[str]:
     return out
 
 
+#: the stop rule of an axis screen (EX3 F-L1): every position the world gives is a frame, none is dropped
+AXIS_STOP = {"frames": "all"}
+
+
+def is_axis(sc) -> bool:
+    """Whether a screen or a lab step's own atlas takes its frames along an axis (EX3 F-L1: ``time: "axis"``)."""
+    return isinstance(sc, dict) and sc.get("time") == "axis"
+
+
+def _check_axis(sc, where: str) -> list[str]:
+    """An axis screen or lab step (EX3 F-L1): ``axis: {label: T, unit: T or a symbol, measurable: <id>}`` (the frames
+    are the positions the world's ``axis_values()`` gives; the time bar is a slider over them, labelled «label value
+    unit» by the measurable at the cursor); no clock (``frame_dt``, ``fps``) and no ``speed``: nothing is played; the
+    stop rule ``{"frames": "all"}`` (every position a frame, no event stop)."""
+    out = []
+    ax = sc.get("axis")
+    if not isinstance(ax, dict) or set(ax) - {"label", "unit", "measurable"}:
+        out.append(f"{where}: axis {ax!r} is {{'label': T, 'unit': T or a symbol, 'measurable': <a measurable's id>}}")
+    else:
+        if not _is_text(ax.get("label")):
+            out.append(f"{where}: axis: label is a T («Screen»)")
+        if ax.get("unit") is not None and not _is_text(ax["unit"]):
+            out.append(f"{where}: axis: unit is a T or a symbol («mm»)")
+        if not isinstance(ax.get("measurable"), str) or not _SLUG.match(ax["measurable"]):
+            out.append(f"{where}: axis: measurable names the world's measurable of the position (a slug, in every "
+                       f"frame's meas)")
+    clock = sorted(k for k in ("frame_dt", "fps", "speed") if sc.get(k) is not None)
+    if clock:
+        out.append(f"{where}: an axis screen declares no {clock}: its frames are positions, not times, and nothing is "
+                   f"played")
+    if sc.get("stop") != AXIS_STOP:
+        out.append(f"{where}: an axis screen's stop is {AXIS_STOP!r} (every position a frame; no event stop), not "
+                   f"{sc.get('stop')!r}")
+    return out
+
+
 def _check_atlas_common(viz, sc, where: str, decl: dict) -> list[str]:
     out = []
+    axis = is_axis(sc)
     presets = getattr(viz.get("schema"), "presets", {}) or {}
     if sc.get("preset") not in presets:
         out.append(f"{where}: preset {sc.get('preset')!r} is not one of the world's")
@@ -812,10 +875,13 @@ def _check_atlas_common(viz, sc, where: str, decl: dict) -> list[str]:
             if mods:
                 out.append(f"{where}: its preset and fixed values set the law parameters {mods}: no modified physics "
                            f"at school (rule 4)")
-    out += _check_clock(sc, where)
+    out += _check_axis(sc, where) if axis else _check_clock(sc, where)
+    if not axis and sc.get("axis") is not None:
+        out.append(f"{where}: axis is declared by an axis screen only (time \"axis\")")
     if not isinstance(sc.get("seed", 1), int) or isinstance(sc.get("seed", 1), bool):
         out.append(f"{where}: seed is an integer")
-    out += _check_stop(sc.get("stop"), where)
+    if not axis:
+        out += _check_stop(sc.get("stop"), where)
     out += _check_drop(sc.get("drop"), where)
     out += [f"{where}: {x}" for x in _check_quantize(sc.get("quantize"))]
     out += _check_quant_declared(sc.get("quantize"), decl, where)
@@ -889,7 +955,9 @@ def _check_laws(viz, st: dict, w: str, cids: list, fits: list) -> list[str]:
 
 
 #: what a step on an Explore screen's atlas takes from the screen (EX2 §5 F9) and so may not declare itself
-SHARED_FIELDS = ("preset", "fixed", "controls", "frame_dt", "fps", "stop", "seed", "quantize", "drop")
+SHARED_FIELDS = ("preset", "fixed", "controls", "frame_dt", "fps", "stop", "seed", "quantize", "drop", "time", "axis")
+#: a lab step's own atlas: its frames in time (▶ Launch, the default) or along an axis (EX3 F-L1)
+STEP_TIMES = ("flight", "axis")
 #: the task sheet's fields (EX2 §5 F8): ``frp`` at school, ``basis`` at university
 WORKSHEET_FIELDS = ("frp", "basis", "goal", "bench", "procedure", "record", "record_rows", "variants")
 
@@ -1004,6 +1072,8 @@ def _check_lab(viz, sc, where: str, decl: dict) -> list[str]:
                 out.append(f"{w}: speed {st['speed']!r} is world seconds per played second (> 0) or \"world\"")
             controls = list((screen or {}).get("controls") or [])
         else:
+            if st.get("time", "flight") not in STEP_TIMES:
+                out.append(f"{w}: time {st.get('time')!r} is none of {STEP_TIMES} (a step's own atlas)")
             out += _check_atlas_common(viz, st, w, decl)
             controls = list(st.get("controls") or []) if isinstance(st.get("controls"), list) else []
         out += _check_step_view(viz, st, w, decl)
@@ -1013,6 +1083,9 @@ def _check_lab(viz, sc, where: str, decl: dict) -> list[str]:
             used = [u for u in used or [] if u in instr] if isinstance(used, list) else []
         speed = st.get("speed") if st.get("speed") is not None or "atlas" not in st \
             else (shared_screen(viz, st) or {}).get("speed")
+        axis = is_axis(st) or is_axis(shared_screen(viz, st))
+        if axis and any(isinstance(instr.get(u), dict) and instr[u].get("manual") for u in used):
+            out.append(f"{w}: a manual stopwatch times a flight: an axis step (EX3 F-L1) has nothing to time")
         if any(isinstance(instr.get(u), dict) and instr[u].get("manual") for u in used) and speed is not None:
             # RULES §10: «its step declares no speed» (review R2-F F5 (b): speed 1 was let through)
             out.append(f"{w}: a manual stopwatch times the flight on the wall clock: its step plays in real time and "
@@ -1228,6 +1301,9 @@ def check_screens(viz: dict) -> list[str]:
         if "lab" not in kinds and not _is_text(viz.get("lab_absent")):
             out.append("a school world needs a Lab work screen, or lab_absent: T(why the programme has none)")
     decl = view_declarations(viz) if screens else {}
+    modes = decl.get("modes")
+    if modes is not None and (len(modes) < 2 or len(set(modes)) != len(modes) or not set(modes) <= set(VIEW_MODES)):
+        out.append(f"the view's MODES {modes!r}: two or more of {list(VIEW_MODES)}, each once (EX3 F-L2)")
     recs = {r.get("id"): r for r in viz.get("recordings") or [] if isinstance(r, dict)}
     ids = set()
     for sc in screens:
@@ -1257,6 +1333,8 @@ def check_screens(viz: dict) -> list[str]:
             out += _check_atlas_common(viz, sc, w, decl)
             if sc.get("acts", "next") not in ACTS:
                 out.append(f"{w}: acts {sc.get('acts')!r} is none of {ACTS}")
+            elif is_axis(sc) and sc.get("acts", "now") != "now":
+                out.append(f"{w}: an axis screen launches nothing: acts \"now\" (a change keeps the position)")
             if sc.get("time", "flight") not in TIMES:
                 out.append(f"{w}: time {sc.get('time')!r} is none of {TIMES}")
             tr = sc.get("traces", 0)
@@ -1301,17 +1379,22 @@ def _atlas_part(viz, sc: dict) -> dict:
     """What an Explore screen and a lab step share: the atlas's spec (``sitelib.atlas_spec_of`` keys it) and the
     screen's playback ``speed`` (EX2 §5 F1: world seconds per played second, ``"world"`` or None for 1). The clock is
     ``frame_dt`` or ``fps`` (the other None); ``drop.blobs`` only when declared, so that an atlas without it keeps its
-    spec's form."""
+    spec's form. An axis screen or step (EX3 F-L1) has neither clock and its ``axis`` (``{label, unit, measurable}``),
+    only then, so that every other atlas keeps its spec's form (the key covers its stop ``{"frames": "all"}``)."""
     drop = sc.get("drop") or {}
     d = {"types": list(drop.get("types", [])), "frame_blobs": list(drop.get("frame_blobs", []))}
     if drop.get("blobs"):
         d["blobs"] = list(drop["blobs"])
-    return {"preset": sc["preset"], "fixed": dict(sc.get("fixed") or {}),
-            "controls": [_control(viz, c) for c in sc["controls"]], "seed": int(sc.get("seed", 1)),
-            "frame_dt": float(sc["frame_dt"]) if sc.get("frame_dt") is not None else None,
-            "fps": float(sc["fps"]) if sc.get("fps") is not None else None,
-            "speed": sc.get("speed") if sc.get("speed") in (None, SPEED_WORLD) else float(sc["speed"]),
-            "stop": dict(sc["stop"]), "drop": d, "quantize": dict(sc.get("quantize") or {})}
+    out = {"preset": sc["preset"], "fixed": dict(sc.get("fixed") or {}),
+           "controls": [_control(viz, c) for c in sc["controls"]], "seed": int(sc.get("seed", 1)),
+           "frame_dt": float(sc["frame_dt"]) if sc.get("frame_dt") is not None else None,
+           "fps": float(sc["fps"]) if sc.get("fps") is not None else None,
+           "speed": sc.get("speed") if sc.get("speed") in (None, SPEED_WORLD) else float(sc["speed"]),
+           "stop": dict(sc["stop"]), "drop": d, "quantize": dict(sc.get("quantize") or {})}
+    if is_axis(sc):
+        ax = sc["axis"]
+        out["axis"] = {"label": ax["label"], "unit": ax.get("unit"), "measurable": ax["measurable"]}
+    return out
 
 
 def screens_of(viz: dict) -> list[dict]:
@@ -1329,7 +1412,7 @@ def screens_of(viz: dict) -> list[dict]:
         if kind == "watch":
             d.update(recording=sc["recording"], more=list(sc.get("more") or []))
         elif kind == "explore":
-            d.update(atlas=sc["id"], **_atlas_part(viz, sc), acts=sc.get("acts", "next"),
+            d.update(atlas=sc["id"], **_atlas_part(viz, sc), acts=sc.get("acts", "now" if is_axis(sc) else "next"),
                      time=sc.get("time", "flight"), traces=int(sc.get("traces", 0)),
                      overlays=list(sc.get("overlays") or []), readouts=list(sc.get("readouts") or []))
         else:
@@ -1363,6 +1446,8 @@ def screens_of(viz: dict) -> list[dict]:
                       "laws": [dict(x) for x in st.get("laws") or []],
                       "overlays": list(st.get("overlays") or []), "readouts": list(st.get("readouts") or [])}
                 s2["plot"].setdefault("fits", [s2["plot"]["fit"]] if s2["plot"].get("fit") else [])
+                if part.get("axis") is not None:  # its frames are positions along an axis (EX3 F-L1)
+                    s2["time"] = "axis"
                 steps.append(s2)
             ws = dict(sc["worksheet"])
             ws.setdefault("record_rows", 10)

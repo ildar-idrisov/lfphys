@@ -203,3 +203,16 @@ def test_infinities_are_refused_nan_is_coded():
         protocol.quantize(np.array([[1.0, -np.inf]]), "u8:col")
     q = protocol.quantize(np.array([1.0, np.nan, 2.0]), "u16")
     assert q.q["nan"] is True and np.isnan(protocol.dequantize(q.codes, "u2", q.q)[1])
+
+
+def test_col_on_a_flat_blob_is_refused():
+    """EX3 step I (W26's time column): ``:col`` on a 1-D blob took one range for the whole message without a word (t from
+    0 to 0.25 s under a range up to 2500 K: 38 ms steps, out of order); it is refused, and a blob with its columns is
+    quantised per column."""
+    flat = np.column_stack([np.linspace(0.0, 0.25, 50), np.linspace(293.0, 2500.0, 50)])
+    with pytest.raises(ValueError, match="1-D"):
+        protocol.quantize(flat.ravel(), "u16:col")
+    q = protocol.quantize(flat, "u16:col")
+    t = protocol.dequantize(q.codes, "u2", q.q).reshape(flat.shape)[:, 0]
+    assert np.all(np.diff(t) > 0) and np.max(np.abs(t - flat[:, 0])) <= 0.25 / 65535
+    assert protocol.quantize(np.array([3.0]), "u16:col").q["lo"] == 3.0  # one value: nothing to crush

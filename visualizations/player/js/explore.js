@@ -8,7 +8,11 @@
 // frame: nothing is computed or interpolated in the browser.
 //
 //   time "flight"   ▶ Launch starts the armed point at t = 0; "buildup": the cursor is the point's time and a change
-//                   keeps it; "none": the point at its end, no time bar
+//                   keeps it; "none": the point at its end, no time bar; "axis" (EX3 F-L1): the frames are positions
+//                   along an axis, not times — the time bar is a slider over them («Screen 26.11 mm», axisText), nothing
+//                   is launched or played, a change shows the new point's position nearest the one shown (nearestFrame),
+//                   the view holds the whole point and is told every frame and the one shown (view.setAxis), the
+//                   drawer's checks and events are those computed by the position shown
 //   acts "next"     a change arms the next point: the view shows the new set-up at once, earlier shots go on as traces;
 //                   "now": the shown point is replaced and the cursor kept
 import { openAtlas, snap, gridIndex } from "./atlas.js";
@@ -53,6 +57,37 @@ export function timeLabel({ tt, tEnd, speed, rate = 1, header = null, school = f
   const f = factorText(speed * rate);
   return [t("world {t}", { t: worldTime(tt, header, school) }), f, `${secs(tt / speed)} / ${secs(tEnd / speed)}`].filter(Boolean).join(" · ");
 }
+
+// --- an axis screen (EX3 F-L1): frames that are positions, not times ---------------------------------------------------
+// the frame of F whose t (the world's coordinate along the axis) is nearest to tt (the earlier one at a tie); 0 for an
+// empty list
+export function nearestFrame(F, tt) {
+  if (!F || !F.length || !Number.isFinite(tt)) return 0;
+  const i = frameIndexAt(F, tt);
+  return i + 1 < F.length && Math.abs(F[i + 1].t - tt) < Math.abs(F[i].t - tt) ? i + 1 : i;
+}
+// the axis's measurable at a frame (the position as the world states it: «screen_z»), or null
+export function axisValue(axis, f) {
+  const v = axis && f && f.meta && f.meta.meas ? f.meta.meas[axis.measurable] : null;
+  return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+// the slider's label: «Screen 26.11 mm» (the axis's label, its measurable at the frame to 4 significant digits, its unit)
+export function axisText(axis, f) {
+  const v = axisValue(axis, f), u = axis && axis.unit ? t(axis.unit) : "";
+  const x = v === null ? "—" : readoutText(v, 4);
+  return `${axis ? t(axis.label) : ""} ${x}${u && v !== null ? (u === "°" ? u : "\u00a0" + u) : ""}`.trim();
+}
+
+// --- the view switch (EX3 F-L2) ------------------------------------------------------------------------------------------
+// the views a world's view may offer (registry.VIEW_MODES); a view module declares its own as MODES
+export const VIEW_MODES = ["2d", "3d"];
+// the modes a view module declares (its MODES: two or more known ones, each once), else none (no switch)
+export function modesOf(mod) {
+  const m = mod && Array.isArray(mod.MODES) ? mod.MODES.filter((x, i, a) => VIEW_MODES.includes(x) && a.indexOf(x) === i) : [];
+  return m.length >= 2 ? m : [];
+}
+// the mode the address asks for (&view=…), else the first (the default)
+export function modeFrom(modes, asked) { return modes.includes(asked) ? asked : modes[0] || null; }
 
 // --- the tabs (EX2b §7 F3-1) --------------------------------------------------------------------------------------------
 // Whether the Explore screens fold into one select in the top bar (demo.js): a world with two Explore screens or more,
@@ -228,14 +263,15 @@ export function measText(m, meas) {
 // spreadsheet cannot hold 10⁻⁴⁰⁰); a symbol, the same in every language
 export const log10Head = (label) => `log₁₀ ${label}`;
 // «CSV of this point» (EX2 §5 F7; ui "standard"): one row per frame up to the time shown, t and every declared
-// measurable (not those that serve as another's sigma, which are its «σ» column), built from the decoded point
+// measurable (not those that serve as another's sigma, which are its «σ» column), built from the decoded point; on an
+// axis screen (EX3 F-L1) every frame, its first column the axis's measurable (tOf) under the axis's own heading
 // A CSV's format in the viewer's language (review R2-P F18): a spreadsheet opens a CSV with its locale's list separator
 // and decimal sign, so a Russian one (Excel, LibreOffice in a Russian locale: «;» and «,») gets «;» between the fields
 // and the decimal comma, an English one «,» and «.»; every CSV starts with the UTF-8 byte order mark, without which
 // Excel reads it in the system's 8-bit code page and the headers' «σ», «²» and Cyrillic come out garbled
 export const csvFormat = (code = lang()) => (code === "ru" ? { sep: ";", dec: "," } : { sep: ",", dec: "." });
 // «CSV of this point» in that format
-export function pointCsv(W, tt, measurables, label = (m) => m.id, tHead = "t, s", { sep = ",", dec = "." } = {}) {
+export function pointCsv(W, tt, measurables, label = (m) => m.id, tHead = "t, s", { sep = ",", dec = "." } = {}, tOf = (f) => f.t) {
   const ms = measurables || [];
   const sig = new Set(ms.map((m) => m.sigma).filter(Boolean));
   const cols = ms.filter((m) => !sig.has(m.id));
@@ -247,7 +283,7 @@ export function pointCsv(W, tt, measurables, label = (m) => m.id, tHead = "t, s"
   const eps = 1e-12 * Math.abs(tt);
   const lines = (W ? W.frames : []).filter((f) => f.t <= tt + eps).map((f) => {
     const meas = (f.meta && f.meta.meas) || {};
-    return [num(f.t), ...cols.flatMap((m) => (m.sigma ? [cell(meas[m.id]), cell(meas[m.sigma])] : [cell(meas[m.id])]))].join(sep);
+    return [cell(tOf(f)), ...cols.flatMap((m) => (m.sigma ? [cell(meas[m.id]), cell(meas[m.sigma])] : [cell(meas[m.id])]))].join(sep);
   });
   return [head.join(sep), ...lines].join("\n") + "\n";
 }
@@ -261,7 +297,11 @@ export function detentLabels(texts, pos, { rowPx = 290, charPx = 7, padPx = 6, s
   const n = texts.length;
   if (!n) return [];
   const w = (i) => String(texts[i]).length * charPx + padPx;
-  const fits = (a, b) => ((pos[b] - pos[a]) / 100) * rowPx >= (w(a) + w(b)) / 2 + sepPx;
+  // the first label reaches right of its tick by its width less 9 px, the last left of its tick likewise (they lie
+  // inward: demo.css .dm-edge-l, .dm-edge-r); the others by half their width
+  const right = (i) => (i === 0 && n > 1 ? Math.max(w(i) / 2, w(i) - 9) : w(i) / 2);
+  const left = (i) => (i === n - 1 && n > 1 ? Math.max(w(i) / 2, w(i) - 9) : w(i) / 2);
+  const fits = (a, b) => ((pos[b] - pos[a]) / 100) * rowPx >= right(a) + left(b) + sepPx;
   for (let k = n <= 12 ? 1 : Math.ceil(n / 10); k < Math.max(n, 2); k++) {
     const on = texts.map((_, i) => i % k === 0 || i === n - 1);
     const prev = Math.floor((n - 2) / k) * k;  // the labelled detent before the last
@@ -336,10 +376,14 @@ export function controlRow(c, value, onPick, { server = false } = {}) {
   // 38 buttons of u35's θ read in browse mode)
   const ticks = el("div", { class: "dm-detents", "aria-hidden": "true" }, vals.map((v, i) => {
     const gapPct = Math.min(i > 0 ? pos(v, i) - pos(vals[i - 1], i - 1) : Infinity, i < vals.length - 1 ? pos(vals[i + 1], i + 1) - pos(v, i) : Infinity);
+    // the first and the last label lie inward from their ticks (a long last label, «100,000», widened a 390 px page;
+    // EX3 step I): the button stays centred on its tick (its tick, its hit area and its centre where they were), its
+    // label (.dm-dl) runs inward from it (demo.css .dm-edge-l, .dm-edge-r)
+    const edge = vals.length < 2 ? "" : i === 0 ? " dm-edge-l" : i === vals.length - 1 ? " dm-edge-r" : "";
     const b = el("button", {
-      class: "dm-detent", tabindex: "-1", "aria-pressed": "false", style: { left: `${pos(v, i).toFixed(3)}%` },
+      class: `dm-detent${edge}`, tabindex: "-1", "aria-pressed": "false", style: { left: `${pos(v, i).toFixed(3)}%` },
       title: valueText(c, v), "aria-label": valueUnitText(c, v), onclick: () => onPick(v, { final: true }) },
-    labelled[i] ? valueText(c, v) : "");
+    labelled[i] ? el("span", { class: "dm-dl" }, valueText(c, v)) : "");
     b.style.setProperty("--gap", Number.isFinite(gapPct) ? gapPct.toFixed(3) : "100");
     return b;
   }));
@@ -386,8 +430,9 @@ export async function create(host, kit, spec) {
   // the manifest's grid with the catalogue's labels, units and kinds (registry.screens_of)
   A.controls = A.controls.map((c) => ({ ...((spec.controls || []).find((x) => x.param === c.param) || {}), ...c }));
   const timeMode = spec.time || "flight", acts = spec.acts || "next", maxTraces = Math.max(0, spec.traces || 0);
+  const axisMode = timeMode === "axis";  // EX3 F-L1: the frames are positions; the cursor is a frame's index (axisI)
   const E = { values: { ...A.defaults }, cur: null, traces: [], clock: 0, playing: false, rate: 1, wall: 0, loading: 0,
-    sig: "", tracesSig: "", refused: null, seq: 0, live: null, readSig: "" };
+    sig: "", tracesSig: "", refused: null, seq: 0, live: null, readSig: "", axisI: 0, axisSig: "" };
   const view = kit.newView();
   const stage = el("div", { class: "dm-stage" }, view.center);
   const refusedBox = el("div", { class: "dm-refusal", role: "status", hidden: true });
@@ -424,7 +469,7 @@ export async function create(host, kit, spec) {
     ovBox, readBox, el("div", { class: "row" }, clearBtn, anotherBtn, csvBtn));
   const sideRefusal = side.querySelector(".dm-refusal-side");
   const bar = timeMode === "none" ? null : kit.transport({
-    launchLabel: timeMode === "flight" ? t("▶ Launch") : "▶",
+    launchLabel: timeMode === "flight" ? t("▶ Launch") : "▶", axis: axisMode,
     play: () => playPressed(), reset: () => resetPressed(), scrub: (i) => scrub(i), rate: (r) => { E.rate = r === 1 ? 1 : SLOW; kit.dirty(); },
   });
   fill(host, el("div", { class: "dm-main" }, stage, side), bar ? bar.el : null);
@@ -466,7 +511,12 @@ export async function create(host, kit, spec) {
   }
   function setPoint(pt) {
     const old = E.cur;
-    if (acts === "now" || timeMode !== "flight") {
+    if (axisMode) {  // the new point at the position nearest the one shown (its positions are its own)
+      const was = old && old.pt.W ? old.pt.W.frames[cursorI(old)] : null;
+      if (old && old.pt !== pt) pushTrace(old);
+      E.axisI = was ? nearestFrame(pt.W.frames, was.t) : 0;
+      E.cur = { pt, launchedAt: 0, label: valuesText(A.controls, pt.values) };
+    } else if (acts === "now" || timeMode !== "flight") {
       const keep = old ? localT(old, E.clock) : 0;
       if (old && old.pt !== pt) pushTrace(old);
       E.cur = { pt, launchedAt: timeMode === "none" ? E.clock - pt.tEnd : E.clock - Math.min(keep, pt.tEnd), label: valuesText(A.controls, pt.values) };
@@ -498,9 +548,17 @@ export async function create(host, kit, spec) {
   }
 
   // --- time ----------------------------------------------------------------------------------------------------------
+  // the frame shown of a shot: on an axis screen the cursor's index, else the frame at or before the shot's local time
+  function cursorI(c) {
+    const F = c && c.pt && c.pt.W ? c.pt.W.frames : [];
+    if (axisMode) return Math.max(0, Math.min(E.axisI, F.length - 1));
+    return frameIndexAt(F, timeMode === "none" ? c.pt.tEnd : localT(c, E.clock));
+  }
+  // the time (on an axis screen, the position: the frame's t) the drawer, the CSV and the readouts are taken at
+  const shownT = (c) => { const W = c && c.pt && c.pt.W; const f = W ? W.frames[cursorI(c)] : null; return f ? f.t : 0; };
   const flying = () => [E.cur, ...E.traces].some((s) => s && s.launchedAt !== null && s.pt && s.pt.W && !ended(s, E.clock));
   function playPressed() {
-    if (E.refused || !E.cur || !E.cur.pt.W) return;
+    if (axisMode || E.refused || !E.cur || !E.cur.pt.W) return;  // an axis screen plays nothing
     if (E.playing) { E.playing = false; kit.dirty(); return; }
     if (timeMode === "flight") {
       const c = E.cur;
@@ -513,6 +571,7 @@ export async function create(host, kit, spec) {
     E.playing = true; E.wall = performance.now(); kit.dirty();
   }
   function resetPressed() {
+    if (axisMode) { scrub(0); return; }  // Home: the first position
     E.playing = false;
     if (E.cur) E.cur.launchedAt = timeMode === "flight" ? null : E.clock;
     kit.dirty();
@@ -520,6 +579,7 @@ export async function create(host, kit, spec) {
   function scrub(i) {
     const c = E.cur;
     if (!c || !c.pt.W) return;
+    if (axisMode) { E.axisI = Math.max(0, Math.min(i, c.pt.W.frames.length - 1)); kit.dirty(); return; }
     const f = c.pt.W.frames[Math.max(0, Math.min(i, c.pt.W.frames.length - 1))];
     if (c.launchedAt === null) c.launchedAt = E.clock;
     E.clock = c.launchedAt + f.t;  // the shared clock moves: the traces move with it
@@ -529,7 +589,7 @@ export async function create(host, kit, spec) {
   function stepFrame(d) {
     const c = E.cur;
     if (!c || !c.pt.W) return;
-    const F = c.pt.W.frames, i = frameIndexAt(F, localT(c, E.clock));
+    const F = c.pt.W.frames, i = cursorI(c);
     scrub(Math.max(0, Math.min(F.length - 1, i + d)));
   }
 
@@ -539,11 +599,12 @@ export async function create(host, kit, spec) {
     const n = E.traces.length;
     return E.traces.filter((s) => s.pt && s.pt.W).map((s, k) => {
       const tl = timeMode === "flight" ? localT(s, E.clock) : localT(E.cur, E.clock);
-      const f = frameAt(s.pt.W, tl);
+      // an axis screen: the earlier point at its position nearest the one shown, the whole point held by its view
+      const f = axisMode ? s.pt.W.frames[nearestFrame(s.pt.W.frames, shownT(E.cur))] : frameAt(s.pt.W, tl);
       const tt = f ? f.t : 0;
       let tv = traceViews.get(s.pt.W);
       if (!tv) { tv = kit.newView({ requestRender: () => {} }); traceViews.set(s.pt.W, tv); }
-      showAt(tv, s.pt.W, tt);
+      showAt(tv, s.pt.W, axisMode ? s.pt.tEnd : tt);
       s.pt.W.view = tv;  // a view may draw a trace from the trace's own view (design §2.4: W, a decoded world)
       const diff = diffText(A.controls, s.pt.values, E.cur ? E.cur.pt.values : null);
       const label = s.pt.live ? (diff ? `${diff} · ${t("computed live")}` : t("computed live")) : diff;
@@ -554,13 +615,16 @@ export async function create(host, kit, spec) {
     const c = E.cur;
     if (!c || !c.pt || !c.pt.W) return;
     const W = c.pt.W, F = W.frames;
-    const tl = timeMode === "none" ? c.pt.tEnd : localT(c, E.clock);
-    const i = frameIndexAt(F, tl), f = F[i] || null;
+    const i = cursorI(c), f = F[i] || null;
     const tt = f ? f.t : 0;
     const traces = maxTraces ? traceList() : [];
     const tsig = traces.map((x) => `${x.key}@${x.t}`).join("|");
     if (tsig !== E.tracesSig && view.setTraces) { E.tracesSig = tsig; view.setTraces(traces); }
-    showAt(view, W, tt);
+    showAt(view, W, axisMode ? c.pt.tEnd : tt);  // an axis screen's view holds the whole point (the strip)
+    if (axisMode && view.setAxis) {
+      const asig = `${c.pt.i}|${c.pt.key}|${c.pt.live}|${i}`;
+      if (asig !== E.axisSig) { E.axisSig = asig; view.setAxis({ frames: F, i, axis: spec.axis, pick: (j) => scrub(j) }); }
+    }
     kit.self.frame = f;
     if (f) { try { view.render(f.meta, f.t, f.blobs); } catch (e) { console.error(e); } }
     // modified physics: the shown point's own declaration (its header's modifications), at the controls and in the bar
@@ -573,18 +637,25 @@ export async function create(host, kit, spec) {
     // readouts: each with its error and its reference when the world declares them (EX2 §5 F7)
     const ms = (W.header.measurables || []).filter((m) => (spec.readouts || []).includes(m.id));
     const meas = (f && f.meta.meas) || {};
-    const rsig = JSON.stringify(ms.map((m) => [m.id, meas[m.id], m.sigma ? meas[m.sigma] : null, m.ref ? meas[m.ref] : null]));
+    const notes = (f && f.meta.meas_note) || {};
+    const rsig = JSON.stringify(ms.map((m) => [m.id, meas[m.id], m.sigma ? meas[m.sigma] : null, m.ref ? meas[m.ref] : null, notes[m.id] || null]));
     if (rsig !== E.readSig) {
       E.readSig = rsig;
       fill(readBox, ms.map((m) => {
         const x = measText(m, meas);
+        // a value the bench gives as no number has its reason in the frame's meas_note (a meter's «OL»; EX3 step I)
+        const note = x.value === null && f && f.meta.meas_note ? f.meta.meas_note[m.id] : null;
         return el("div", { class: "dm-readout", "data-readout": m.id }, el("span", {}, t(m.label)),
-          el("span", { class: "dm-rv" }, el("b", { class: "mono" }, x.value === null ? "—" : x.value), x.ref ? el("span", { class: "mono dm-ref" }, x.ref) : null));
+          el("span", { class: "dm-rv" }, el("b", { class: "mono" }, x.value === null ? (note ? t(note) : "—") : x.value), x.ref ? el("span", { class: "mono dm-ref" }, x.ref) : null));
       }));
     }
     const speed = speedOf(spec, c.pt);
     kit.self.rate = speed * E.rate;  // the view's ctx.speed(): world seconds per played second
-    if (bar) {
+    if (bar && axisMode) {
+      const text = axisText(spec.axis, f);
+      bar.update({ playing: false, i: Math.max(0, i), max: Math.max(0, F.length - 1), text,
+        title: t("The position shown: every step is a computed position; nothing between them is drawn"), canPlay: false, why: E.refused || "" });
+    } else if (bar) {
       const launched = c.launchedAt !== null;
       const declared = spec.speed !== undefined && spec.speed !== null;
       bar.update({ playing: E.playing, i: Math.max(0, i), max: Math.max(0, F.length - 1),
@@ -597,15 +668,17 @@ export async function create(host, kit, spec) {
   function pointCsvHref() {
     const c = E.cur, W = c && c.pt && c.pt.W;
     if (!W) return null;
-    const tt = (frameAt(W, timeMode === "none" ? c.pt.tEnd : localT(c, E.clock)) || {}).t ?? 0;
+    const tt = axisMode ? c.pt.tEnd : shownT(c);  // an axis screen: every position
     const lab = (m) => (m.unit ? `${t(m.label)}, ${t(m.unit)}` : t(m.label));
-    const text = pointCsv(W, tt, W.header.measurables || [], lab, t("t, {unit}", { unit: t("s") }), csvFormat());
+    const ax = spec.axis;
+    const text = axisMode ? pointCsv(W, tt, W.header.measurables || [], lab, ax.unit ? `${t(ax.label)}, ${t(ax.unit)}` : t(ax.label), csvFormat(), (f) => axisValue(ax, f))
+      : pointCsv(W, tt, W.header.measurables || [], lab, t("t, {unit}", { unit: t("s") }), csvFormat());
     return "data:text/csv;charset=utf-8," + encodeURIComponent("\ufeff" + text);  // the BOM: Excel reads it as UTF-8
   }
 
   const API = {
     tick(now) {
-      if (E.playing) {
+      if (E.playing && !axisMode) {
         const dt = Math.min(0.25, (now - E.wall) / 1000);
         E.wall = now;
         E.clock += dt * E.rate * speedOf(spec, E.cur && E.cur.pt);  // world seconds: the screen's speed × normal or slow (EX2 §5 F1)
@@ -617,23 +690,23 @@ export async function create(host, kit, spec) {
     show() { this.dirty = true; },
     hide() { E.playing = false; },
     key(e) {
-      if (e.key === " ") { e.preventDefault(); playPressed(); }
+      if (e.key === " ") { e.preventDefault(); if (!axisMode) playPressed(); }
       else if (e.key === "ArrowRight") { e.preventDefault(); stepFrame(+1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); stepFrame(-1); }
       else if (e.key === "Home") { e.preventDefault(); resetPressed(); }
     },
-    jumpTo(tt) { if (E.cur && E.cur.pt.W) scrub(frameIndexAt(E.cur.pt.W.frames, tt)); },
+    jumpTo(tt) { if (E.cur && E.cur.pt.W) scrub(axisMode ? nearestFrame(E.cur.pt.W.frames, tt) : frameIndexAt(E.cur.pt.W.frames, tt)); },
     drawerKey() {
       const c = E.cur, W = c && c.pt.W;
       if (!W) return "none";
-      const tt = (frameAt(W, timeMode === "none" ? c.pt.tEnd : localT(c, E.clock)) || {}).t ?? 0;
+      const tt = shownT(c);
       let n = 0;
       for (const vs of W.checks.values()) for (const x of vs) if ((x.t ?? 0) <= tt) n++;
       return `${c.pt.i}|${c.pt.live}|${c.pt.key}|${n}|${W.events.filter((e) => (e.t ?? 0) <= tt).length}`;
     },
     drawer() {
       const c = E.cur, pt = c && c.pt, W = pt && pt.W;
-      const tt = W ? (frameAt(W, timeMode === "none" ? pt.tEnd : localT(c, E.clock)) || {}).t ?? 0 : 0;
+      const tt = W ? shownT(c) : 0;
       const m = A.manifest;
       // a live point's passport is its own (integrator D13): its key, the code that computed it and when, and where the
       // server took it from; an atlas point's is the atlas's
@@ -658,7 +731,8 @@ export async function create(host, kit, spec) {
   };
   const m0 = () => A.manifest;
   window.__lfExplore = window.__lfExplore || {};
-  window.__lfExplore[spec.id] = { atlas: A, state: E, values: () => ({ ...E.values }), point: () => (E.cur ? E.cur.pt : null) };
+  window.__lfExplore[spec.id] = { atlas: A, state: E, values: () => ({ ...E.values }), point: () => (E.cur ? E.cur.pt : null),
+    frameIndex: () => (E.cur && E.cur.pt.W ? cursorI(E.cur) : -1) };
   // the first point: the defaults
   const first = await load(E.values);
   if (first && first.state === "computed") setPoint(first);

@@ -170,6 +170,19 @@ The same day, on real detectors in u37 and real dispersive materials in u35:
 > очень долго течь по проводу, но лампа включается раньше, т.к. энергия не только передается по проводу.
 > предлагаю это сделать сейчас или поставить в план, если что-то сейчас мешает и нужно делать другое
 
+The owner chose «сейчас». On 2026-12-04 the owner answered the two open questions of the EX3 designs: (1) build the
+time-domain thin-wire solver for the long circuit's common (antenna) mode; (2) the lenses' glass: a wide catalogue of real
+glasses plus a «model glass» with free n_d and V_d, marked as an idealisation:
+
+> 1. решатель делай. 2. да, так подходит
+
+On 2026-12-05 the owner chose both remedies for new screens being hard to find on the site (offered after EX2b): show
+the screens as tabs on a wide screen while they fit, instead of folding them into a drop-down list; and mark new screens
+and worlds as «new» in the catalogue and on the start page for a limited time. To be done after the current EX3
+integration pass, before EX3 is deployed:
+
+> ок, делаем оба варианта после текущего прохода
+
 ## 2. Layout
 
 | path | content |

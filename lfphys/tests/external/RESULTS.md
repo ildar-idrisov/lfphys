@@ -1,6 +1,6 @@
 # Comparison of lfphys with third-party libraries (plan item P13)
 
-Generated 2026-11-10 by `tests/external/make_results.py` in the image lfphys-ext (Python 3.11.17). Do not edit by hand; regenerate (README.md).
+Generated 2026-12-05 by `tests/external/make_results.py` in the image lfphys-ext (Python 3.11.17). Do not edit by hand; regenerate (README.md).
 
 Each row is one assertion of `tests/external/test_ext_*.py`: the engine's value, the library's value, their difference and the tolerance derived for it (the derivations are in each module's docstring; the key is in the column *basis*). Where an exact reference exists (closed forms or the same equations in 30-50-digit mpmath for the same binary64 inputs), *eng err* and *lib err* are each side's distance to it. *status*: pass, FAIL, or xfail (a known disagreement, recorded with its numbers and asserted to persist).
 
@@ -16,6 +16,7 @@ Each row is one assertion of `tests/external/test_ext_*.py`: the engine's value,
 | Astropy | `astropy` | 8.0.2 | License-Expression: BSD-3-Clause | BSD-3-Clause (LICENSE.rst) |
 | Astropy (FLRW cosmology) | `astropy` | 8.0.2 | License-Expression: BSD-3-Clause | BSD-3-Clause (LICENSE.rst) |
 | miepython (Mie scattering) | `miepython` | 3.3.0 | License-Expression: MIT | MIT (LICENSE.txt, 2026-11-04) |
+| Optiland (real rays) | `optiland` | 0.6.3 | License: MIT License | MIT (LICENSE, 2026-12-05) |
 
 Engine side: lfphys from this repository, numpy 2.4.6, scipy 1.17.1, mpmath 1.3.0 (the runtime image's pinned versions). The libraries are used only here, in a separate image that is never distributed (README.md); their audit: `../../sources/dependencies.md`, section "Comparison-only libraries (plan P13)".
 
@@ -31,12 +32,13 @@ Editions of the constants:
 |---|---|---|---|---|---|---|---|---|
 | CRunDec 3.1 via rundec | 216 | 208 | 8 | 0 | 0.060 | 120 | 0 | 96 |
 | KerrGeoPy | 1056 | 1056 | 0 | 0 | 0.232 | 562 | 314 | 108 |
-| tmm | 476 | 472 | 4 | 0 | 0.077 | 285 | 132 | 59 |
+| tmm | 476 | 472 | 4 | 0 | 0.077 | 301 | 112 | 63 |
 | QuTiP | 110 | 110 | 0 | 0 | 0.111 | 13 | 21 | 27 |
 | QuTiP (open systems) | 91 | 91 | 0 | 0 | 0.448 | 41 | 42 | 8 |
 | Astropy | 25 | 25 | 0 | 0 | 0.000 | 0 | 0 | 0 |
 | Astropy (FLRW cosmology) | 661 | 660 | 1 | 0 | 0.996 | 344 | 57 | 118 |
 | miepython (Mie scattering) | 326 | 320 | 6 | 0 | 0.998 | 292 | 20 | 14 |
+| Optiland (real rays) | 720 | 720 | 0 | 0 | 0.389 | 351 | 239 | 130 |
 
 *engine closer / library closer / equal*: among the rows with an exact reference, which side is nearer to it.
 
@@ -106,6 +108,7 @@ Editions of the constants:
 | propagated + closed form 64u | the bounds of D_C (engine + library as in the other bases) carried through sinh/sin and the factors (1+z), log10, plus 2u per extra operation; Astropy: closed form 64u |
 | propagated + quad 1.49e-8 | the bounds of D_C (engine + library as in the other bases) carried through sinh/sin and the factors (1+z), log10, plus 2u per extra operation; Astropy: QUADPACK's 1.49e-8 request |
 | propagated + quad 1.49e-8 + Komatsu fit 0.35 % | the bounds of D_C (engine + library as in the other bases) carried through sinh/sin and the factors (1+z), log10, plus 2u per extra operation; Astropy: QUADPACK's 1.49e-8 request; the massive neutrino through Komatsu et al. 2011's fit: 0.35 % of its density (half of its largest share over the range for integrals and E) |
+| ray conditioning | at most 32 roundings per component of every surface's intersection point and refracted direction on each side, carried to the output with its mpmath sensitivities (K u sum \|d out/d s\| \|s\|), plus 4u \|out\| for the last step; both sides added |
 | residual | running error bound of the engine's R(r) with KerrGeoPy's E, L carrying their own bounds |
 | running error | first-order running error bounds of both sides along their actual operations (_common.Fe) |
 | same decimal | both sides parse the same published decimal: 0 |
@@ -1435,10 +1438,10 @@ Editions of the constants:
 | fresnel t (s) | air/glass, th0=89 deg | 0.0307362787687722 | 0.0307362787687691 | 3.08e-15 | 3.79e-13 | pass | TMM rounding | 1.99e-18 | 3.08e-15 |
 | fresnel R (s) | air/glass, th0=89 deg | 0.939472161295007 | 0.939472161295013 | 6.11e-15 | 7.30e-13 | pass | TMM rounding | 1.63e-16 | 5.94e-15 |
 | fresnel T (s) | air/glass, th0=89 deg | 0.0605278387049927 | 0.0605278387049806 | 1.21e-14 | 7.19e-13 | pass | TMM rounding | 3.44e-18 | 1.21e-14 |
-| fresnel r (p) | air/glass, th0=89 deg | -0.932146843724405 | -0.932146843724412 | 6.77e-15 | 8.26e-13 | pass | TMM rounding | 6.80e-17 | 6.70e-15 |
-| fresnel t (p) | air/glass, th0=89 deg | 0.0452354375170634 | 0.045235437517059 | 4.45e-15 | 5.47e-13 | pass | TMM rounding | 9.34e-19 | 4.45e-15 |
-| fresnel R (p) | air/glass, th0=89 deg | 0.86889773826537 | 0.868897738265383 | 1.27e-14 | 1.51e-12 | pass | TMM rounding | 1.23e-16 | 1.25e-14 |
-| fresnel T (p) | air/glass, th0=89 deg | 0.13110226173463 | 0.131102261734604 | 2.58e-14 | 1.50e-12 | pass | TMM rounding | 1.56e-17 | 2.58e-14 |
+| fresnel r (p) | air/glass, th0=89 deg | -0.932146843724405 | -0.932146843724412 | 6.88e-15 | 8.26e-13 | pass | TMM rounding | 1.79e-16 | 6.70e-15 |
+| fresnel t (p) | air/glass, th0=89 deg | 0.0452354375170634 | 0.045235437517059 | 4.45e-15 | 5.47e-13 | pass | TMM rounding | 6.01e-18 | 4.45e-15 |
+| fresnel R (p) | air/glass, th0=89 deg | 0.86889773826537 | 0.868897738265383 | 1.29e-14 | 1.51e-12 | pass | TMM rounding | 3.45e-16 | 1.25e-14 |
+| fresnel T (p) | air/glass, th0=89 deg | 0.13110226173463 | 0.131102261734604 | 2.58e-14 | 1.50e-12 | pass | TMM rounding | 1.22e-17 | 2.58e-14 |
 | fresnel r (s) | air/glass, th0=89.9 deg | -0.996882731774177 | -0.996882731774171 | 6.44e-15 | 3.66e-12 | pass | TMM rounding | 1.29e-16 | 6.57e-15 |
 | fresnel t (s) | air/glass, th0=89.9 deg | 0.00311726822582268 | 0.00311726822582902 | 6.34e-15 | 3.66e-12 | pass | TMM rounding | 1.76e-19 | 6.34e-15 |
 | fresnel R (s) | air/glass, th0=89.9 deg | 0.993775180909546 | 0.993775180909533 | 1.28e-14 | 7.28e-12 | pass | TMM rounding | 2.73e-16 | 1.30e-14 |
@@ -1463,22 +1466,22 @@ Editions of the constants:
 | fresnel t (p) | glass/air, th0=0 deg | 1.2 | 1.2 | 2.22e-16 | 1.40e-14 | pass | TMM rounding | 4.44e-17 | 1.78e-16 |
 | fresnel R (p) | glass/air, th0=0 deg | 0.04 | 0.04 | 0.00e+00 | 3.60e-15 | pass | TMM rounding | 7.77e-18 | 7.77e-18 |
 | fresnel T (p) | glass/air, th0=0 deg | 0.96 | 0.96 | 2.22e-16 | 8.27e-15 | pass | TMM rounding | 3.55e-17 | 1.87e-16 |
-| fresnel r (s) | glass/air, th0=30 deg | 0.325227291513248 | 0.325227291513248 | 0.00e+00 | 2.40e-14 | pass | TMM rounding | 3.76e-17 | 3.76e-17 |
+| fresnel r (s) | glass/air, th0=30 deg | 0.325227291513248 | 0.325227291513248 | 5.55e-17 | 2.40e-14 | pass | TMM rounding | 1.79e-17 | 3.76e-17 |
 | fresnel t (s) | glass/air, th0=30 deg | 1.32522729151325 | 1.32522729151325 | 0.00e+00 | 2.53e-14 | pass | TMM rounding | 3.76e-17 | 3.76e-17 |
-| fresnel R (s) | glass/air, th0=30 deg | 0.105772791145043 | 0.105772791145043 | 0.00e+00 | 1.20e-14 | pass | TMM rounding | 3.06e-17 | 3.06e-17 |
-| fresnel T (s) | glass/air, th0=30 deg | 0.894227208854957 | 0.894227208854957 | 0.00e+00 | 1.54e-14 | pass | TMM rounding | 1.55e-16 | 1.55e-16 |
-| fresnel r (p) | glass/air, th0=30 deg | -0.067878888070656 | -0.067878888070656 | 0.00e+00 | 1.82e-14 | pass | TMM rounding | 1.68e-18 | 1.68e-18 |
-| fresnel t (p) | glass/air, th0=30 deg | 1.39818166789402 | 1.39818166789402 | 2.22e-16 | 3.78e-14 | pass | TMM rounding | 1.78e-16 | 4.42e-17 |
-| fresnel R (p) | glass/air, th0=30 deg | 0.00460754344570865 | 0.00460754344570865 | 0.00e+00 | 1.63e-15 | pass | TMM rounding | 3.17e-19 | 3.17e-19 |
+| fresnel R (s) | glass/air, th0=30 deg | 0.105772791145043 | 0.105772791145043 | 4.16e-17 | 1.20e-14 | pass | TMM rounding | 1.11e-17 | 3.06e-17 |
+| fresnel T (s) | glass/air, th0=30 deg | 0.894227208854957 | 0.894227208854957 | 2.22e-16 | 1.54e-14 | pass | TMM rounding | 6.66e-17 | 1.55e-16 |
+| fresnel r (p) | glass/air, th0=30 deg | -0.067878888070656 | -0.067878888070656 | 5.55e-17 | 1.82e-14 | pass | TMM rounding | 5.72e-17 | 1.68e-18 |
+| fresnel t (p) | glass/air, th0=30 deg | 1.39818166789402 | 1.39818166789402 | 0.00e+00 | 3.78e-14 | pass | TMM rounding | 4.42e-17 | 4.42e-17 |
+| fresnel R (p) | glass/air, th0=30 deg | 0.00460754344570864 | 0.00460754344570865 | 7.81e-18 | 1.63e-15 | pass | TMM rounding | 8.12e-18 | 3.17e-19 |
 | fresnel T (p) | glass/air, th0=30 deg | 0.995392456554291 | 0.995392456554292 | 2.22e-16 | 7.16e-15 | pass | TMM rounding | 3.35e-17 | 1.89e-16 |
-| fresnel r (s) | glass/air, th0=41.8103 deg | 0.999646670877049 | 0.99964667087827 | 1.22e-12 | 1.23e-10 | pass | TMM rounding | 2.96e-14 | 1.25e-12 |
-| fresnel t (s) | glass/air, th0=41.8103 deg | 1.99964667087705 | 1.99964667087827 | 1.22e-12 | 1.23e-10 | pass | TMM rounding | 2.96e-14 | 1.25e-12 |
-| fresnel R (s) | glass/air, th0=41.8103 deg | 0.999293466595567 | 0.999293466598008 | 2.44e-12 | 2.45e-10 | pass | TMM rounding | 5.93e-14 | 2.50e-12 |
-| fresnel T (s) | glass/air, th0=41.8103 deg | 0.000706533404433529 | 0.000706533401992396 | 2.44e-12 | 2.45e-10 | pass | TMM rounding | 5.89e-14 | 2.50e-12 |
-| fresnel r (p) | glass/air, th0=41.8103 deg | 0.999205184992915 | 0.999205184995661 | 2.75e-12 | 2.76e-10 | pass | TMM rounding | 6.63e-14 | 2.81e-12 |
-| fresnel t (p) | glass/air, th0=41.8103 deg | 2.99880777748937 | 2.99880777749349 | 4.12e-12 | 4.14e-10 | pass | TMM rounding | 9.90e-14 | 4.22e-12 |
-| fresnel R (p) | glass/air, th0=41.8103 deg | 0.998411001716726 | 0.998411001722214 | 5.49e-12 | 5.52e-10 | pass | TMM rounding | 1.32e-13 | 5.62e-12 |
-| fresnel T (p) | glass/air, th0=41.8103 deg | 0.00158899828327378 | 0.00158899827778608 | 5.49e-12 | 5.52e-10 | pass | TMM rounding | 1.32e-13 | 5.62e-12 |
+| fresnel r (s) | glass/air, th0=41.8103 deg | 0.999646670878054 | 0.99964667087827 | 2.16e-13 | 1.23e-10 | pass | TMM rounding | 1.03e-12 | 1.25e-12 |
+| fresnel t (s) | glass/air, th0=41.8103 deg | 1.99964667087805 | 1.99964667087827 | 2.16e-13 | 1.23e-10 | pass | TMM rounding | 1.03e-12 | 1.25e-12 |
+| fresnel R (s) | glass/air, th0=41.8103 deg | 0.999293466597576 | 0.999293466598008 | 4.32e-13 | 2.45e-10 | pass | TMM rounding | 2.07e-12 | 2.50e-12 |
+| fresnel T (s) | glass/air, th0=41.8103 deg | 0.000706533402424311 | 0.000706533401992396 | 4.32e-13 | 2.45e-10 | pass | TMM rounding | 2.07e-12 | 2.50e-12 |
+| fresnel r (p) | glass/air, th0=41.8103 deg | 0.999205184995176 | 0.999205184995661 | 4.86e-13 | 2.76e-10 | pass | TMM rounding | 2.33e-12 | 2.81e-12 |
+| fresnel t (p) | glass/air, th0=41.8103 deg | 2.99880777749276 | 2.99880777749349 | 7.29e-13 | 4.14e-10 | pass | TMM rounding | 3.49e-12 | 4.22e-12 |
+| fresnel R (p) | glass/air, th0=41.8103 deg | 0.998411001721243 | 0.998411001722214 | 9.71e-13 | 5.52e-10 | pass | TMM rounding | 4.65e-12 | 5.62e-12 |
+| fresnel T (p) | glass/air, th0=41.8103 deg | 0.00158899827875703 | 0.00158899827778608 | 9.71e-13 | 5.52e-10 | pass | TMM rounding | 4.65e-12 | 5.62e-12 |
 | fresnel r (s) | glass/air, th0=41.8103 deg | 0.999999937557-0.000353391555218j | 0.999999937557-0.000353391554931j | 2.87e-13 | 1.23e-10 | pass | TMM rounding | 3.21e-13 | 3.43e-14 |
 | fresnel t (s) | glass/air, th0=41.8103 deg | 1.99999993756-0.000353391555218j | 1.99999993756-0.000353391554931j | 2.87e-13 | 1.23e-10 | pass | TMM rounding | 3.21e-13 | 3.43e-14 |
 | fresnel R (s) | glass/air, th0=41.8103 deg | 1 | 1 | 0.00e+00 | 2.74e-14 | pass | TMM rounding | 2.22e-16 | 2.22e-16 |
@@ -1495,13 +1498,13 @@ Editions of the constants:
 | fresnel t (p) | glass/air, th0=45 deg | 1.92-1.44j | 1.92-1.44j | 1.11e-15 | 2.70e-13 | pass | TMM rounding | 1.28e-15 | 1.02e-15 |
 | fresnel R (p) | glass/air, th0=45 deg | 1 | 0.999999999999999 | 1.55e-15 | 5.97e-14 | pass | TMM rounding | 4.44e-16 | 1.11e-15 |
 | fresnel T (p) | glass/air, th0=45 deg | 0 | 3.52698278154438e-16 | 3.53e-16 | 3.35e-14 | pass | TMM rounding | 0.00e+00 | 3.53e-16 |
-| fresnel r (s) | glass/air, th0=60 deg | -0.1-0.994987437107j | -0.1-0.994987437107j | 5.34e-16 | 9.00e-14 | pass | TMM rounding | 7.14e-17 | 4.87e-16 |
-| fresnel t (s) | glass/air, th0=60 deg | 0.9-0.994987437107j | 0.9-0.994987437107j | 4.44e-16 | 8.80e-14 | pass | TMM rounding | 1.11e-16 | 3.37e-16 |
+| fresnel r (s) | glass/air, th0=60 deg | -0.1-0.994987437107j | -0.1-0.994987437107j | 4.12e-16 | 9.00e-14 | pass | TMM rounding | 7.65e-17 | 4.87e-16 |
+| fresnel t (s) | glass/air, th0=60 deg | 0.9-0.994987437107j | 0.9-0.994987437107j | 2.22e-16 | 8.80e-14 | pass | TMM rounding | 1.17e-16 | 3.37e-16 |
 | fresnel R (s) | glass/air, th0=60 deg | 1 | 1 | 4.44e-16 | 5.52e-14 | pass | TMM rounding | 0.00e+00 | 4.44e-16 |
 | fresnel T (s) | glass/air, th0=60 deg | 0 | 1.90903542970483e-16 | 1.91e-16 | 2.23e-14 | pass | TMM rounding | 0.00e+00 | 1.91e-16 |
-| fresnel r (p) | glass/air, th0=60 deg | -0.721739130435-0.692165173639j | -0.721739130435-0.692165173639j | 4.00e-16 | 7.42e-14 | pass | TMM rounding | 1.32e-16 | 3.74e-16 |
-| fresnel t (p) | glass/air, th0=60 deg | 0.417391304348-1.03824776046j | 0.417391304348-1.03824776046j | 4.97e-16 | 8.94e-14 | pass | TMM rounding | 1.18e-16 | 3.78e-16 |
-| fresnel R (p) | glass/air, th0=60 deg | 1 | 1 | 2.22e-16 | 4.18e-14 | pass | TMM rounding | 2.22e-16 | 0.00e+00 |
+| fresnel r (p) | glass/air, th0=60 deg | -0.721739130435-0.692165173639j | -0.721739130435-0.692165173639j | 2.48e-16 | 7.42e-14 | pass | TMM rounding | 1.38e-16 | 3.74e-16 |
+| fresnel t (p) | glass/air, th0=60 deg | 0.417391304348-1.03824776046j | 0.417391304348-1.03824776046j | 4.74e-16 | 8.94e-14 | pass | TMM rounding | 1.07e-16 | 3.78e-16 |
+| fresnel R (p) | glass/air, th0=60 deg | 1 | 1 | 0.00e+00 | 4.18e-14 | pass | TMM rounding | 0.00e+00 | 0.00e+00 |
 | fresnel T (p) | glass/air, th0=60 deg | 0 | 1.32802464675119e-16 | 1.33e-16 | 1.55e-14 | pass | TMM rounding | 0.00e+00 | 1.33e-16 |
 | fresnel r (s) | glass/air, th0=89.9 deg | -0.999989033784-0.00468319460376j | -0.999989033784-0.00468319460377j | 9.53e-15 | 5.51e-12 | pass | TMM rounding | 9.10e-17 | 9.53e-15 |
 | fresnel t (s) | glass/air, th0=89.9 deg | 1.09662159773e-05-0.00468319460376j | 1.09662159774e-05-0.00468319460377j | 9.53e-15 | 5.50e-12 | pass | TMM rounding | 2.56e-19 | 9.53e-15 |
@@ -1583,29 +1586,29 @@ Editions of the constants:
 | stack t (p) | Bragg (2.3/1.38)^10 on 1.52, th0=60 deg | -0.625440062937+0.0868891295608j | -0.625440062937+0.0868891295608j | 2.56e-15 | 3.32e-12 | pass | TMM rounding | 7.70e-16 | 2.93e-15 |
 | stack R (p) | Bragg (2.3/1.38)^10 on 1.52, th0=60 deg | 0.00385760030569578 | 0.00385760030569601 | 2.25e-16 | 6.05e-13 | pass | TMM rounding | 1.17e-16 | 3.42e-16 |
 | stack T (p) | Bragg (2.3/1.38)^10 on 1.52, th0=60 deg | 0.996142399694303 | 0.996142399694306 | 3.00e-15 | 7.87e-12 | pass | TMM rounding | 1.71e-15 | 1.29e-15 |
-| stack r (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | -0.999999021003+0.00111680328766j | -0.999999021003+0.00111680328766j | 3.14e-15 | 6.28e-12 | pass | TMM rounding | 9.53e-16 | 2.19e-15 |
-| stack t (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 2.53444619615e-05-2.10072288606e-05j | 2.53444619616e-05-2.10072288606e-05j | 9.70e-17 | 3.88e-14 | pass | TMM rounding | 2.99e-17 | 6.71e-17 |
-| stack R (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.999999289257152 | 0.999999289257152 | 2.22e-16 | 9.95e-12 | pass | TMM rounding | 2.32e-16 | 1.04e-17 |
-| stack T (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 7.10742848140986e-07 | 7.10742848144528e-07 | 3.54e-18 | 8.38e-16 | pass | TMM rounding | 6.44e-19 | 2.90e-18 |
-| stack r (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | -0.994140515585-0.000979578251359j | -0.994140515585-0.000979578251362j | 1.73e-14 | 1.28e-11 | pass | TMM rounding | 5.27e-15 | 1.21e-14 |
-| stack t (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.00410924249049+0.00096323860445j | 0.0041092424905+0.000963238604453j | 1.24e-14 | 4.96e-12 | pass | TMM rounding | 3.83e-15 | 8.56e-15 |
-| stack R (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.988316324301645 | 0.988316324301611 | 3.40e-14 | 2.53e-11 | pass | TMM rounding | 1.03e-14 | 2.37e-14 |
-| stack T (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.0116836756983552 | 0.0116836756984131 | 5.79e-14 | 1.37e-11 | pass | TMM rounding | 1.06e-14 | 4.74e-14 |
-| stack r (s) | Kretschmann 50 nm metal, th0=40 deg | -0.739930317195-0.599161993705j | -0.739930317195-0.599161993705j | 1.57e-16 | 3.76e-14 | pass | TMM rounding | 7.82e-17 | 1.25e-16 |
-| stack t (s) | Kretschmann 50 nm metal, th0=40 deg | 0.123389642605-0.192272526552j | 0.123389642605-0.192272526552j | 1.00e-16 | 1.92e-14 | pass | TMM rounding | 3.27e-17 | 1.33e-16 |
-| stack R (s) | Kretschmann 50 nm metal, th0=40 deg | 0.906491969005739 | 0.906491969005739 | 0.00e+00 | 4.64e-14 | pass | TMM rounding | 1.76e-16 | 1.76e-16 |
-| stack T (s) | Kretschmann 50 nm metal, th0=40 deg | 0.0120480874056627 | 0.0120480874056627 | 1.04e-17 | 3.55e-15 | pass | TMM rounding | 7.69e-18 | 2.72e-18 |
-| stack r (p) | Kretschmann 50 nm metal, th0=40 deg | 0.420452781154+0.791998785463j | 0.420452781154+0.791998785463j | 3.14e-16 | 4.47e-14 | pass | TMM rounding | 2.37e-16 | 9.71e-17 |
-| stack t (p) | Kretschmann 50 nm metal, th0=40 deg | 0.648995530273-0.0260392405812j | 0.648995530273-0.0260392405812j | 2.28e-16 | 1.23e-13 | pass | TMM rounding | 3.10e-16 | 4.81e-16 |
+| stack r (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | -0.999999021003+0.00111680328766j | -0.999999021003+0.00111680328766j | 2.21e-15 | 6.28e-12 | pass | TMM rounding | 2.30e-17 | 2.19e-15 |
+| stack t (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 2.53444619616e-05-2.10072288606e-05j | 2.53444619616e-05-2.10072288606e-05j | 6.70e-17 | 3.88e-14 | pass | TMM rounding | 9.67e-20 | 6.71e-17 |
+| stack R (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.999999289257152 | 0.999999289257152 | 0.00e+00 | 9.95e-12 | pass | TMM rounding | 1.04e-17 | 1.04e-17 |
+| stack T (s) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 7.10742848141634e-07 | 7.10742848144528e-07 | 2.89e-18 | 8.38e-16 | pass | TMM rounding | 4.01e-21 | 2.90e-18 |
+| stack r (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | -0.994140515585-0.00097957825136j | -0.994140515585-0.000979578251362j | 1.20e-14 | 1.28e-11 | pass | TMM rounding | 4.05e-17 | 1.21e-14 |
+| stack t (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.00410924249049+0.000963238604451j | 0.0041092424905+0.000963238604453j | 8.55e-15 | 4.96e-12 | pass | TMM rounding | 1.26e-17 | 8.56e-15 |
+| stack R (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.988316324301634 | 0.988316324301611 | 2.36e-14 | 2.53e-11 | pass | TMM rounding | 5.52e-17 | 2.37e-14 |
+| stack T (p) | Bragg (2.3/1.38)^10 on 1.52, th0=89.9 deg | 0.0116836756983658 | 0.0116836756984131 | 4.74e-14 | 1.37e-11 | pass | TMM rounding | 1.36e-17 | 4.74e-14 |
+| stack r (s) | Kretschmann 50 nm metal, th0=40 deg | -0.739930317195-0.599161993705j | -0.739930317195-0.599161993705j | 2.48e-16 | 3.76e-14 | pass | TMM rounding | 3.52e-16 | 1.25e-16 |
+| stack t (s) | Kretschmann 50 nm metal, th0=40 deg | 0.123389642605-0.192272526552j | 0.123389642605-0.192272526552j | 9.31e-17 | 1.92e-14 | pass | TMM rounding | 4.14e-17 | 1.33e-16 |
+| stack R (s) | Kretschmann 50 nm metal, th0=40 deg | 0.906491969005739 | 0.906491969005739 | 4.44e-16 | 4.64e-14 | pass | TMM rounding | 6.20e-16 | 1.76e-16 |
+| stack T (s) | Kretschmann 50 nm metal, th0=40 deg | 0.0120480874056627 | 0.0120480874056627 | 8.67e-18 | 3.55e-15 | pass | TMM rounding | 5.95e-18 | 2.72e-18 |
+| stack r (p) | Kretschmann 50 nm metal, th0=40 deg | 0.420452781154+0.791998785463j | 0.420452781154+0.791998785463j | 3.55e-16 | 4.47e-14 | pass | TMM rounding | 2.71e-16 | 9.71e-17 |
+| stack t (p) | Kretschmann 50 nm metal, th0=40 deg | 0.648995530273-0.0260392405812j | 0.648995530273-0.0260392405812j | 1.21e-16 | 1.23e-13 | pass | TMM rounding | 3.99e-16 | 4.81e-16 |
 | stack R (p) | Kretschmann 50 nm metal, th0=40 deg | 0.804042617355752 | 0.804042617355752 | 2.22e-16 | 5.75e-14 | pass | TMM rounding | 2.30e-16 | 7.86e-18 |
-| stack T (p) | Kretschmann 50 nm metal, th0=40 deg | 0.097382690083064 | 0.097382690083064 | 4.16e-17 | 1.25e-14 | pass | TMM rounding | 7.60e-18 | 4.92e-17 |
+| stack T (p) | Kretschmann 50 nm metal, th0=40 deg | 0.097382690083064 | 0.097382690083064 | 2.78e-17 | 1.25e-14 | pass | TMM rounding | 2.15e-17 | 4.92e-17 |
 | stack r (s) | Kretschmann 50 nm metal, th0=43 deg | -0.767341050677-0.57884419239j | -0.767341050677-0.57884419239j | 1.11e-16 | 3.74e-14 | pass | TMM rounding | 1.48e-16 | 2.57e-16 |
 | stack t (s) | Kretschmann 50 nm metal, th0=43 deg | 0.0929235346612-0.183523887744j | 0.0929235346612-0.183523887744j | 2.55e-16 | 1.84e-14 | pass | TMM rounding | 3.93e-17 | 2.45e-16 |
 | stack R (s) | Kretschmann 50 nm metal, th0=43 deg | 0.923872887117774 | 0.923872887117774 | 2.22e-16 | 4.36e-14 | pass | TMM rounding | 2.22e-16 | 4.44e-16 |
 | stack T (s) | Kretschmann 50 nm metal, th0=43 deg | 0 | 2.41623563590295e-18 | 2.42e-18 | 2.11e-16 | pass | TMM rounding | 0.00e+00 | 2.42e-18 |
-| stack r (p) | Kretschmann 50 nm metal, th0=43 deg | 0.621113950361+0.728239014776j | 0.621113950361+0.728239014776j | 1.29e-15 | 3.01e-13 | pass | TMM rounding | 2.48e-15 | 1.23e-15 |
+| stack r (p) | Kretschmann 50 nm metal, th0=43 deg | 0.621113950361+0.728239014776j | 0.621113950361+0.728239014776j | 1.34e-15 | 3.01e-13 | pass | TMM rounding | 2.57e-15 | 1.23e-15 |
 | stack t (p) | Kretschmann 50 nm metal, th0=43 deg | 2.36595654988+0.92985514002j | 2.36595654988+0.92985514002j | 8.19e-15 | 2.00e-12 | pass | TMM rounding | 1.97e-14 | 1.19e-14 |
-| stack R (p) | Kretschmann 50 nm metal, th0=43 deg | 0.916114601975235 | 0.916114601975234 | 8.88e-16 | 1.92e-13 | pass | TMM rounding | 6.36e-16 | 2.52e-16 |
+| stack R (p) | Kretschmann 50 nm metal, th0=43 deg | 0.916114601975234 | 0.916114601975234 | 2.22e-16 | 1.92e-13 | pass | TMM rounding | 3.01e-17 | 2.52e-16 |
 | stack T (p) | Kretschmann 50 nm metal, th0=43 deg | 0 | 3.69002475771025e-16 | 3.69e-16 | 3.22e-14 | pass | TMM rounding | 0.00e+00 | 3.69e-16 |
 | stack r (s) | Kretschmann 50 nm metal, th0=44 deg | -0.775396446193-0.569886130406j | -0.775396446193-0.569886130406j | 3.14e-16 | 3.71e-14 | pass | TMM rounding | 1.04e-16 | 2.20e-16 |
 | stack t (s) | Kretschmann 50 nm metal, th0=44 deg | 0.0878975589303-0.176938147957j | 0.0878975589303-0.176938147957j | 1.39e-16 | 1.69e-14 | pass | TMM rounding | 2.68e-17 | 1.12e-16 |
@@ -1631,46 +1634,46 @@ Editions of the constants:
 | stack t (p) | Kretschmann 50 nm metal, th0=50 deg | -0.598532884817-0.871410400186j | -0.598532884817-0.871410400186j | 4.97e-16 | 2.79e-13 | pass | TMM rounding | 8.57e-16 | 3.74e-16 |
 | stack R (p) | Kretschmann 50 nm metal, th0=50 deg | 0.765857228921286 | 0.765857228921286 | 0.00e+00 | 1.14e-13 | pass | TMM rounding | 1.64e-16 | 1.64e-16 |
 | stack T (p) | Kretschmann 50 nm metal, th0=50 deg | 0 | 8.15554193381976e-17 | 8.16e-17 | 8.63e-15 | pass | TMM rounding | 0.00e+00 | 8.16e-17 |
-| stack r (s) | Kretschmann 50 nm metal, th0=70 deg | -0.942198175834-0.28355883931j | -0.942198175834-0.28355883931j | 2.00e-16 | 3.86e-14 | pass | TMM rounding | 1.18e-16 | 3.17e-16 |
-| stack t (s) | Kretschmann 50 nm metal, th0=70 deg | 0.0207129355586-0.0723321016182j | 0.0207129355586-0.0723321016182j | 4.65e-17 | 9.69e-15 | pass | TMM rounding | 5.52e-17 | 1.02e-16 |
+| stack r (s) | Kretschmann 50 nm metal, th0=70 deg | -0.942198175834-0.28355883931j | -0.942198175834-0.28355883931j | 3.51e-16 | 3.86e-14 | pass | TMM rounding | 7.85e-17 | 3.17e-16 |
+| stack t (s) | Kretschmann 50 nm metal, th0=70 deg | 0.0207129355586-0.0723321016182j | 0.0207129355586-0.0723321016182j | 9.31e-17 | 9.69e-15 | pass | TMM rounding | 8.92e-18 | 1.02e-16 |
 | stack R (s) | Kretschmann 50 nm metal, th0=70 deg | 0.968143017895273 | 0.968143017895273 | 0.00e+00 | 4.05e-14 | pass | TMM rounding | 1.51e-16 | 1.51e-16 |
 | stack T (s) | Kretschmann 50 nm metal, th0=70 deg | 0 | 9.52368381567672e-19 | 9.52e-19 | 1.16e-16 | pass | TMM rounding | 0.00e+00 | 9.52e-19 |
-| stack r (p) | Kretschmann 50 nm metal, th0=70 deg | -0.407481161046+0.82189471208j | -0.407481161046+0.82189471208j | 5.55e-17 | 9.92e-14 | pass | TMM rounding | 7.65e-16 | 8.15e-16 |
-| stack t (p) | Kretschmann 50 nm metal, th0=70 deg | -0.10790442066-0.244778393728j | -0.10790442066-0.244778393728j | 1.95e-16 | 4.45e-14 | pass | TMM rounding | 2.57e-16 | 4.20e-16 |
-| stack R (p) | Kretschmann 50 nm metal, th0=70 deg | 0.841551814353052 | 0.841551814353052 | 0.00e+00 | 7.87e-14 | pass | TMM rounding | 1.33e-16 | 1.33e-16 |
+| stack r (p) | Kretschmann 50 nm metal, th0=70 deg | -0.407481161046+0.82189471208j | -0.407481161046+0.82189471208j | 4.58e-16 | 9.92e-14 | pass | TMM rounding | 3.71e-16 | 8.15e-16 |
+| stack t (p) | Kretschmann 50 nm metal, th0=70 deg | -0.10790442066-0.244778393728j | -0.10790442066-0.244778393728j | 2.94e-16 | 4.45e-14 | pass | TMM rounding | 1.40e-16 | 4.20e-16 |
+| stack R (p) | Kretschmann 50 nm metal, th0=70 deg | 0.841551814353052 | 0.841551814353052 | 2.22e-16 | 7.87e-14 | pass | TMM rounding | 8.89e-17 | 1.33e-16 |
 | stack T (p) | Kretschmann 50 nm metal, th0=70 deg | 0 | 1.20388295043647e-17 | 1.20e-17 | 1.47e-15 | pass | TMM rounding | 0.00e+00 | 1.20e-17 |
-| stack r (s) | FTIR gap 100 nm, th0=60 deg | -0.0460435553294-0.676990062192j | -0.0460435553294-0.676990062192j | 1.62e-16 | 8.25e-14 | pass | TMM rounding | 3.14e-16 | 2.48e-16 |
-| stack t (s) | FTIR gap 100 nm, th0=60 deg | 0.732857489666-0.0498432196549j | 0.732857489666-0.0498432196549j | 2.33e-16 | 7.75e-14 | pass | TMM rounding | 3.37e-16 | 3.16e-16 |
-| stack R (s) | FTIR gap 100 nm, th0=60 deg | 0.460435553294212 | 0.460435553294212 | 1.67e-16 | 7.18e-14 | pass | TMM rounding | 2.64e-17 | 1.93e-16 |
+| stack r (s) | FTIR gap 100 nm, th0=60 deg | -0.0460435553294-0.676990062192j | -0.0460435553294-0.676990062192j | 1.73e-16 | 8.25e-14 | pass | TMM rounding | 1.58e-16 | 2.48e-16 |
+| stack t (s) | FTIR gap 100 nm, th0=60 deg | 0.732857489666-0.0498432196549j | 0.732857489666-0.0498432196549j | 3.29e-16 | 7.75e-14 | pass | TMM rounding | 5.26e-17 | 3.16e-16 |
+| stack R (s) | FTIR gap 100 nm, th0=60 deg | 0.460435553294212 | 0.460435553294212 | 0.00e+00 | 7.18e-14 | pass | TMM rounding | 1.93e-16 | 1.93e-16 |
 | stack T (s) | FTIR gap 100 nm, th0=60 deg | 0.539564446705789 | 0.539564446705788 | 2.22e-16 | 5.69e-14 | pass | TMM rounding | 8.46e-17 | 1.37e-16 |
-| stack r (p) | FTIR gap 100 nm, th0=60 deg | -0.460557500851-0.652693363639j | -0.460557500851-0.652693363639j | 3.33e-16 | 1.01e-13 | pass | TMM rounding | 3.88e-16 | 4.16e-16 |
-| stack t (p) | FTIR gap 100 nm, th0=60 deg | 0.491517042311-0.346827274864j | 0.491517042311-0.346827274864j | 2.22e-16 | 8.69e-14 | pass | TMM rounding | 3.28e-16 | 4.32e-16 |
-| stack R (p) | FTIR gap 100 nm, th0=60 deg | 0.638121838528838 | 0.638121838528838 | 4.44e-16 | 1.06e-13 | pass | TMM rounding | 1.76e-16 | 6.20e-16 |
-| stack T (p) | FTIR gap 100 nm, th0=60 deg | 0.361878161471162 | 0.361878161471163 | 1.11e-16 | 7.29e-14 | pass | TMM rounding | 2.31e-16 | 1.20e-16 |
-| stack r (s) | FTIR gap 1 um, th0=60 deg | -0.099999971881-0.99498729863j | -0.099999971881-0.99498729863j | 3.33e-16 | 1.02e-13 | pass | TMM rounding | 7.31e-16 | 3.98e-16 |
-| stack t (s) | FTIR gap 1 um, th0=60 deg | 0.000527615156674-5.30273109054e-05j | 0.000527615156674-5.30273109054e-05j | 2.79e-19 | 2.82e-16 | pass | TMM rounding | 7.03e-19 | 9.36e-19 |
-| stack R (s) | FTIR gap 1 um, th0=60 deg | 0.999999718810351 | 0.999999718810351 | 0.00e+00 | 7.96e-14 | pass | TMM rounding | 1.33e-16 | 1.33e-16 |
-| stack T (s) | FTIR gap 1 um, th0=60 deg | 2.81189649253601e-07 | 2.81189649253601e-07 | 5.29e-23 | 2.35e-19 | pass | TMM rounding | 6.54e-22 | 7.07e-22 |
-| stack r (p) | FTIR gap 1 um, th0=60 deg | -0.721739032223-0.69216517775j | -0.721739032223-0.69216517775j | 1.11e-16 | 8.50e-14 | pass | TMM rounding | 3.52e-16 | 4.12e-16 |
-| stack t (p) | FTIR gap 1 um, th0=60 deg | 0.000255329867124-0.000266239240459j | 0.000255329867124-0.000266239240459j | 4.23e-19 | 2.10e-16 | pass | TMM rounding | 5.42e-19 | 7.13e-19 |
-| stack R (p) | FTIR gap 1 um, th0=60 deg | 0.999999863923326 | 0.999999863923326 | 2.22e-16 | 6.33e-14 | pass | TMM rounding | 2.77e-16 | 5.48e-17 |
-| stack T (p) | FTIR gap 1 um, th0=60 deg | 1.36076674205703e-07 | 1.36076674205703e-07 | 7.94e-23 | 1.26e-19 | pass | TMM rounding | 4.47e-22 | 3.68e-22 |
-| stack r (s) | FTIR gap 5 um, th0=60 deg | -0.1-0.994987437107j | -0.1-0.994987437107j | 3.34e-16 | 1.02e-13 | pass | TMM rounding | 6.18e-16 | 3.37e-16 |
-| stack t (s) | FTIR gap 5 um, th0=60 deg | 2.66026990624e-18-2.67367185457e-19j | 2.66026990624e-18-2.67367185457e-19j | 2.13e-32 | 6.46e-30 | pass | TMM rounding | 7.39e-33 | 2.84e-32 |
+| stack r (p) | FTIR gap 100 nm, th0=60 deg | -0.460557500851-0.652693363639j | -0.460557500851-0.652693363639j | 4.00e-16 | 1.01e-13 | pass | TMM rounding | 3.85e-17 | 4.16e-16 |
+| stack t (p) | FTIR gap 100 nm, th0=60 deg | 0.491517042311-0.346827274864j | 0.491517042311-0.346827274864j | 4.00e-16 | 8.69e-14 | pass | TMM rounding | 6.81e-17 | 4.32e-16 |
+| stack R (p) | FTIR gap 100 nm, th0=60 deg | 0.638121838528837 | 0.638121838528838 | 5.55e-16 | 1.06e-13 | pass | TMM rounding | 6.49e-17 | 6.20e-16 |
+| stack T (p) | FTIR gap 100 nm, th0=60 deg | 0.361878161471163 | 0.361878161471163 | 1.67e-16 | 7.29e-14 | pass | TMM rounding | 4.62e-17 | 1.20e-16 |
+| stack r (s) | FTIR gap 1 um, th0=60 deg | -0.099999971881-0.99498729863j | -0.099999971881-0.99498729863j | 3.38e-16 | 1.02e-13 | pass | TMM rounding | 1.71e-16 | 3.98e-16 |
+| stack t (s) | FTIR gap 1 um, th0=60 deg | 0.000527615156674-5.30273109054e-05j | 0.000527615156674-5.30273109054e-05j | 6.19e-19 | 2.82e-16 | pass | TMM rounding | 6.22e-19 | 9.36e-19 |
+| stack R (s) | FTIR gap 1 um, th0=60 deg | 0.999999718810351 | 0.999999718810351 | 2.22e-16 | 7.96e-14 | pass | TMM rounding | 3.55e-16 | 1.33e-16 |
+| stack T (s) | FTIR gap 1 um, th0=60 deg | 2.81189649253601e-07 | 2.81189649253601e-07 | 5.29e-23 | 2.35e-19 | pass | TMM rounding | 7.60e-22 | 7.07e-22 |
+| stack r (p) | FTIR gap 1 um, th0=60 deg | -0.721739032223-0.69216517775j | -0.721739032223-0.69216517775j | 4.97e-16 | 8.50e-14 | pass | TMM rounding | 1.34e-16 | 4.12e-16 |
+| stack t (p) | FTIR gap 1 um, th0=60 deg | 0.000255329867124-0.000266239240459j | 0.000255329867124-0.000266239240459j | 5.00e-19 | 2.10e-16 | pass | TMM rounding | 4.58e-19 | 7.13e-19 |
+| stack R (p) | FTIR gap 1 um, th0=60 deg | 0.999999863923326 | 0.999999863923326 | 2.22e-16 | 6.33e-14 | pass | TMM rounding | 1.67e-16 | 5.48e-17 |
+| stack T (p) | FTIR gap 1 um, th0=60 deg | 1.36076674205703e-07 | 1.36076674205703e-07 | 2.65e-23 | 1.26e-19 | pass | TMM rounding | 3.41e-22 | 3.68e-22 |
+| stack r (s) | FTIR gap 5 um, th0=60 deg | -0.1-0.994987437107j | -0.1-0.994987437107j | 4.36e-16 | 1.02e-13 | pass | TMM rounding | 2.00e-16 | 3.37e-16 |
+| stack t (s) | FTIR gap 5 um, th0=60 deg | 2.66026990624e-18-2.67367185457e-19j | 2.66026990624e-18-2.67367185457e-19j | 2.23e-32 | 6.46e-30 | pass | TMM rounding | 7.01e-33 | 2.84e-32 |
 | stack R (s) | FTIR gap 5 um, th0=60 deg | 1 | 1 | 4.44e-16 | 7.96e-14 | pass | TMM rounding | 4.44e-16 | 7.15e-36 |
 | stack T (s) | FTIR gap 5 um, th0=60 deg | 7.14852118590485e-36 | 7.14852118590476e-36 | 9.76e-50 | 2.77e-47 | pass | TMM rounding | 4.06e-50 | 1.38e-49 |
-| stack r (p) | FTIR gap 5 um, th0=60 deg | -0.721739130435-0.692165173639j | -0.721739130435-0.692165173639j | 2.48e-16 | 8.50e-14 | pass | TMM rounding | 4.50e-16 | 2.20e-16 |
-| stack t (p) | FTIR gap 5 um, th0=60 deg | 1.28738959546e-18-1.3423955474e-18j | 1.28738959546e-18-1.3423955474e-18j | 1.50e-32 | 4.57e-30 | pass | TMM rounding | 5.98e-33 | 2.06e-32 |
+| stack r (p) | FTIR gap 5 um, th0=60 deg | -0.721739130435-0.692165173639j | -0.721739130435-0.692165173639j | 1.57e-16 | 8.50e-14 | pass | TMM rounding | 7.69e-17 | 2.20e-16 |
+| stack t (p) | FTIR gap 5 um, th0=60 deg | 1.28738959546e-18-1.3423955474e-18j | 1.28738959546e-18-1.3423955474e-18j | 1.62e-32 | 4.57e-30 | pass | TMM rounding | 5.00e-33 | 2.06e-32 |
 | stack R (p) | FTIR gap 5 um, th0=60 deg | 1 | 1 | 0.00e+00 | 6.33e-14 | pass | TMM rounding | 3.46e-36 | 3.46e-36 |
-| stack T (p) | FTIR gap 5 um, th0=60 deg | 3.45939777616568e-36 | 3.45939777616563e-36 | 4.74e-50 | 1.37e-47 | pass | TMM rounding | 2.21e-50 | 6.95e-50 |
-| stack r (s) | FTIR gap 20 um, th0=60 deg | -0.1-0.994987437107j | -0.1-0.994987437107j | 2.99e-16 | 1.02e-13 | pass | TMM rounding | 6.18e-16 | 3.20e-16 |
-| stack t (s) | FTIR gap 20 um, th0=60 deg | 6.45219130623e-72-6.48469625405e-73j | 6.45219130623e-72-6.48469625405e-73j | 2.11e-85 | 6.16e-83 | pass | TMM rounding | 7.25e-86 | 2.78e-85 |
+| stack T (p) | FTIR gap 5 um, th0=60 deg | 3.45939777616568e-36 | 3.45939777616563e-36 | 5.01e-50 | 1.37e-47 | pass | TMM rounding | 1.94e-50 | 6.95e-50 |
+| stack r (s) | FTIR gap 20 um, th0=60 deg | -0.1-0.994987437107j | -0.1-0.994987437107j | 3.64e-16 | 1.02e-13 | pass | TMM rounding | 2.00e-16 | 3.20e-16 |
+| stack t (s) | FTIR gap 20 um, th0=60 deg | 6.45219130623e-72-6.48469625405e-73j | 6.45219130623e-72-6.48469625405e-73j | 2.12e-85 | 6.16e-83 | pass | TMM rounding | 7.28e-86 | 2.78e-85 |
 | stack R (s) | FTIR gap 20 um, th0=60 deg | 1 | 1 | 0.00e+00 | 7.96e-14 | pass | TMM rounding | 4.44e-16 | 4.44e-16 |
 | stack T (s) | FTIR gap 20 um, th0=60 deg | 4.20512855072444e-143 | 4.2051285507242e-143 | 2.39e-156 | 6.42e-154 | pass | TMM rounding | 9.45e-157 | 3.33e-156 |
-| stack r (p) | FTIR gap 20 um, th0=60 deg | -0.721739130435-0.692165173639j | -0.721739130435-0.692165173639j | 2.48e-16 | 8.50e-14 | pass | TMM rounding | 4.50e-16 | 2.20e-16 |
-| stack t (p) | FTIR gap 20 um, th0=60 deg | 3.12242150169e-72-3.25583237254e-72j | 3.12242150169e-72-3.25583237254e-72j | 1.46e-85 | 4.30e-83 | pass | TMM rounding | 5.33e-86 | 1.95e-85 |
+| stack r (p) | FTIR gap 20 um, th0=60 deg | -0.721739130435-0.692165173639j | -0.721739130435-0.692165173639j | 1.57e-16 | 8.50e-14 | pass | TMM rounding | 7.69e-17 | 2.20e-16 |
+| stack t (p) | FTIR gap 20 um, th0=60 deg | 3.12242150169e-72-3.25583237254e-72j | 3.12242150169e-72-3.25583237254e-72j | 1.49e-85 | 4.30e-83 | pass | TMM rounding | 5.08e-86 | 1.95e-85 |
 | stack R (p) | FTIR gap 20 um, th0=60 deg | 1 | 1 | 0.00e+00 | 6.33e-14 | pass | TMM rounding | 0.00e+00 | 0.00e+00 |
-| stack T (p) | FTIR gap 20 um, th0=60 deg | 2.03499604723149e-143 | 2.03499604723137e-143 | 1.15e-156 | 3.13e-154 | pass | TMM rounding | 4.75e-157 | 1.63e-156 |
+| stack T (p) | FTIR gap 20 um, th0=60 deg | 2.03499604723149e-143 | 2.03499604723137e-143 | 1.17e-156 | 3.13e-154 | pass | TMM rounding | 4.59e-157 | 1.63e-156 |
 | stack r (s) | absorbing 4 layers, th0=0 deg | 0.162601385557-0.52363169855j | 0.162601385557-0.52363169855j | 2.22e-16 | 1.75e-13 | pass | TMM rounding | 6.04e-16 | 7.01e-16 |
 | stack t (s) | absorbing 4 layers, th0=0 deg | 0.492456081549-0.206069682645j | 0.492456081549-0.206069682645j | 2.78e-17 | 9.80e-14 | pass | TMM rounding | 3.40e-16 | 3.13e-16 |
 | stack R (s) | absorbing 4 layers, th0=0 deg | 0.300629366311125 | 0.300629366311125 | 2.22e-16 | 1.13e-13 | pass | TMM rounding | 3.02e-17 | 1.92e-16 |
@@ -1679,30 +1682,30 @@ Editions of the constants:
 | stack t (p) | absorbing 4 layers, th0=0 deg | 0.492456081549-0.206069682645j | 0.492456081549-0.206069682645j | 1.24e-16 | 9.80e-14 | pass | TMM rounding | 2.46e-16 | 3.13e-16 |
 | stack R (p) | absorbing 4 layers, th0=0 deg | 0.300629366311125 | 0.300629366311125 | 1.11e-16 | 1.13e-13 | pass | TMM rounding | 8.08e-17 | 1.92e-16 |
 | stack T (p) | absorbing 4 layers, th0=0 deg | 0.427466559540229 | 0.427466559540229 | 0.00e+00 | 9.35e-14 | pass | TMM rounding | 8.27e-17 | 8.27e-17 |
-| stack r (s) | absorbing 4 layers, th0=40 deg | -0.339484382552-0.516946370952j | -0.339484382552-0.516946370952j | 2.78e-16 | 1.55e-13 | pass | TMM rounding | 1.54e-16 | 4.07e-16 |
-| stack t (s) | absorbing 4 layers, th0=40 deg | 0.229993623374-0.296263739379j | 0.229993623374-0.296263739379j | 1.57e-16 | 6.73e-14 | pass | TMM rounding | 9.20e-17 | 2.47e-16 |
-| stack R (s) | absorbing 4 layers, th0=40 deg | 0.382483196436471 | 0.382483196436471 | 1.11e-16 | 1.17e-13 | pass | TMM rounding | 2.91e-17 | 1.40e-16 |
-| stack T (s) | absorbing 4 layers, th0=40 deg | 0.248873726353623 | 0.248873726353623 | 5.55e-17 | 5.71e-14 | pass | TMM rounding | 8.81e-17 | 3.26e-17 |
-| stack r (p) | absorbing 4 layers, th0=40 deg | 0.114334868531+0.496117773694j | 0.114334868531+0.496117773694j | 2.56e-16 | 1.55e-13 | pass | TMM rounding | 2.40e-16 | 2.68e-16 |
-| stack t (p) | absorbing 4 layers, th0=40 deg | 0.351295973438-0.313912380294j | 0.351295973438-0.313912380294j | 1.76e-16 | 8.39e-14 | pass | TMM rounding | 1.65e-16 | 2.45e-16 |
-| stack R (p) | absorbing 4 layers, th0=40 deg | 0.259205307537493 | 0.259205307537493 | 1.11e-16 | 9.29e-14 | pass | TMM rounding | 2.70e-16 | 1.59e-16 |
+| stack r (s) | absorbing 4 layers, th0=40 deg | -0.339484382552-0.516946370952j | -0.339484382552-0.516946370952j | 2.00e-16 | 1.55e-13 | pass | TMM rounding | 2.28e-16 | 4.07e-16 |
+| stack t (s) | absorbing 4 layers, th0=40 deg | 0.229993623374-0.296263739379j | 0.229993623374-0.296263739379j | 2.00e-16 | 6.73e-14 | pass | TMM rounding | 8.12e-17 | 2.47e-16 |
+| stack R (s) | absorbing 4 layers, th0=40 deg | 0.382483196436471 | 0.382483196436471 | 0.00e+00 | 1.17e-13 | pass | TMM rounding | 1.40e-16 | 1.40e-16 |
+| stack T (s) | absorbing 4 layers, th0=40 deg | 0.248873726353623 | 0.248873726353623 | 5.55e-17 | 5.71e-14 | pass | TMM rounding | 2.30e-17 | 3.26e-17 |
+| stack r (p) | absorbing 4 layers, th0=40 deg | 0.114334868531+0.496117773694j | 0.114334868531+0.496117773694j | 3.24e-16 | 1.55e-13 | pass | TMM rounding | 1.34e-16 | 2.68e-16 |
+| stack t (p) | absorbing 4 layers, th0=40 deg | 0.351295973438-0.313912380294j | 0.351295973438-0.313912380294j | 2.22e-16 | 8.39e-14 | pass | TMM rounding | 2.37e-16 | 2.45e-16 |
+| stack R (p) | absorbing 4 layers, th0=40 deg | 0.259205307537493 | 0.259205307537493 | 0.00e+00 | 9.29e-14 | pass | TMM rounding | 1.59e-16 | 1.59e-16 |
 | stack T (p) | absorbing 4 layers, th0=40 deg | 0.392676272361336 | 0.392676272361336 | 2.78e-16 | 7.36e-14 | pass | TMM rounding | 4.49e-16 | 1.71e-16 |
-| stack r (s) | absorbing 4 layers, th0=85 deg | -0.931438667662-0.0364784648371j | -0.931438667662-0.0364784648371j | 2.33e-16 | 1.17e-13 | pass | TMM rounding | 2.32e-16 | 2.56e-17 |
-| stack t (s) | absorbing 4 layers, th0=85 deg | 0.00024167375658-0.043062804697j | 0.00024167375658-0.043062804697j | 6.39e-17 | 3.15e-14 | pass | TMM rounding | 7.56e-17 | 1.18e-17 |
-| stack R (s) | absorbing 4 layers, th0=85 deg | 0.868908670013265 | 0.868908670013265 | 4.44e-16 | 1.89e-13 | pass | TMM rounding | 4.18e-16 | 2.63e-17 |
-| stack T (s) | absorbing 4 layers, th0=85 deg | 0.0238612334262984 | 0.0238612334262984 | 3.47e-17 | 1.72e-14 | pass | TMM rounding | 4.85e-17 | 1.38e-17 |
-| stack r (p) | absorbing 4 layers, th0=85 deg | -0.539007206871+0.0864913689331j | -0.539007206871+0.0864913689331j | 5.88e-16 | 3.59e-13 | pass | TMM rounding | 4.90e-16 | 1.26e-16 |
-| stack t (p) | absorbing 4 layers, th0=85 deg | 0.0619154898657-0.159373414649j | 0.0619154898657-0.159373414649j | 2.65e-16 | 1.23e-13 | pass | TMM rounding | 2.73e-16 | 4.69e-17 |
-| stack R (p) | absorbing 4 layers, th0=85 deg | 0.298009525958367 | 0.298009525958367 | 6.11e-16 | 3.33e-13 | pass | TMM rounding | 4.13e-16 | 1.98e-16 |
-| stack T (p) | absorbing 4 layers, th0=85 deg | 0.376143976552523 | 0.376143976552523 | 5.55e-16 | 1.95e-13 | pass | TMM rounding | 4.80e-16 | 7.52e-17 |
-| stack r (s) | absorbing 4 layers, th0=89.99 deg | -0.999858459327-7.63756417163e-05j | -0.999858459327-7.63756417038e-05j | 2.61e-14 | 1.88e-11 | pass | TMM rounding | 2.53e-13 | 2.79e-13 |
-| stack t (s) | absorbing 4 layers, th0=89.99 deg | -1.54971821447e-06-8.91532237739e-05j | -1.54971821422e-06-8.91532237593e-05j | 1.46e-14 | 1.04e-11 | pass | TMM rounding | 1.40e-13 | 1.55e-13 |
-| stack R (s) | absorbing 4 layers, th0=89.99 deg | 0.999716944521533 | 0.999716944521579 | 4.60e-14 | 3.31e-11 | pass | TMM rounding | 4.45e-13 | 4.91e-13 |
-| stack T (s) | absorbing 4 layers, th0=89.99 deg | 5.09310882277144e-05 | 5.09310881310111e-05 | 9.67e-14 | 5.94e-12 | pass | TMM rounding | 8.00e-14 | 1.77e-13 |
-| stack r (p) | absorbing 4 layers, th0=89.99 deg | -0.998809129147+0.000274317243447j | -0.998809129147+0.000274317243402j | 2.00e-13 | 1.43e-10 | pass | TMM rounding | 1.92e-12 | 2.12e-12 |
-| stack t (p) | absorbing 4 layers, th0=89.99 deg | 0.000176958869847-0.000410092760703j | 0.000176958869818-0.000410092760636j | 7.29e-14 | 5.21e-11 | pass | TMM rounding | 7.02e-13 | 7.75e-13 |
-| stack R (p) | absorbing 4 layers, th0=89.99 deg | 0.997619751716983 | 0.997619751717372 | 3.89e-13 | 2.78e-10 | pass | TMM rounding | 3.74e-12 | 4.13e-12 |
-| stack T (p) | absorbing 4 layers, th0=89.99 deg | 0.00127790890475022 | 0.00127790890232406 | 2.43e-12 | 1.49e-10 | pass | TMM rounding | 2.01e-12 | 4.43e-12 |
+| stack r (s) | absorbing 4 layers, th0=85 deg | -0.931438667662-0.0364784648371j | -0.931438667662-0.0364784648371j | 1.11e-16 | 1.17e-13 | pass | TMM rounding | 1.03e-16 | 2.56e-17 |
+| stack t (s) | absorbing 4 layers, th0=85 deg | 0.00024167375658-0.043062804697j | 0.00024167375658-0.043062804697j | 2.36e-17 | 3.15e-14 | pass | TMM rounding | 1.72e-17 | 1.18e-17 |
+| stack R (s) | absorbing 4 layers, th0=85 deg | 0.868908670013265 | 0.868908670013265 | 2.22e-16 | 1.89e-13 | pass | TMM rounding | 1.96e-16 | 2.63e-17 |
+| stack T (s) | absorbing 4 layers, th0=85 deg | 0.0238612334262984 | 0.0238612334262984 | 1.04e-17 | 1.72e-14 | pass | TMM rounding | 3.44e-18 | 1.38e-17 |
+| stack r (p) | absorbing 4 layers, th0=85 deg | -0.539007206871+0.0864913689331j | -0.539007206871+0.0864913689331j | 8.33e-17 | 3.59e-13 | pass | TMM rounding | 1.69e-16 | 1.26e-16 |
+| stack t (p) | absorbing 4 layers, th0=85 deg | 0.0619154898657-0.159373414649j | 0.0619154898657-0.159373414649j | 1.18e-16 | 1.23e-13 | pass | TMM rounding | 1.64e-16 | 4.69e-17 |
+| stack R (p) | absorbing 4 layers, th0=85 deg | 0.298009525958367 | 0.298009525958367 | 0.00e+00 | 3.33e-13 | pass | TMM rounding | 1.98e-16 | 1.98e-16 |
+| stack T (p) | absorbing 4 layers, th0=85 deg | 0.376143976552523 | 0.376143976552523 | 1.67e-16 | 1.95e-13 | pass | TMM rounding | 9.13e-17 | 7.52e-17 |
+| stack r (s) | absorbing 4 layers, th0=89.99 deg | -0.999858459327-7.63756418363e-05j | -0.999858459327-7.63756417038e-05j | 2.79e-13 | 1.88e-11 | pass | TMM rounding | 1.28e-16 | 2.79e-13 |
+| stack t (s) | absorbing 4 layers, th0=89.99 deg | -1.5497182169e-06-8.9153223914e-05j | -1.54971821422e-06-8.91532237593e-05j | 1.55e-13 | 1.04e-11 | pass | TMM rounding | 1.86e-20 | 1.55e-13 |
+| stack R (s) | absorbing 4 layers, th0=89.99 deg | 0.999716944521088 | 0.999716944521579 | 4.91e-13 | 3.31e-11 | pass | TMM rounding | 3.71e-16 | 4.91e-13 |
+| stack T (s) | absorbing 4 layers, th0=89.99 deg | 5.09310883077612e-05 | 5.09310881310111e-05 | 1.77e-13 | 5.94e-12 | pass | TMM rounding | 2.00e-20 | 1.77e-13 |
+| stack r (p) | absorbing 4 layers, th0=89.99 deg | -0.998809129145+0.000274317243878j | -0.998809129147+0.000274317243402j | 2.12e-12 | 1.43e-10 | pass | TMM rounding | 1.46e-16 | 2.12e-12 |
+| stack t (p) | absorbing 4 layers, th0=89.99 deg | 0.000176958870125-0.000410092761348j | 0.000176958869818-0.000410092760636j | 7.75e-13 | 5.21e-11 | pass | TMM rounding | 1.62e-19 | 7.75e-13 |
+| stack R (p) | absorbing 4 layers, th0=89.99 deg | 0.997619751713246 | 0.997619751717372 | 4.13e-12 | 2.78e-10 | pass | TMM rounding | 1.98e-16 | 4.13e-12 |
+| stack T (p) | absorbing 4 layers, th0=89.99 deg | 0.00127790890675656 | 0.00127790890232406 | 4.43e-12 | 1.49e-10 | pass | TMM rounding | 3.21e-19 | 4.43e-12 |
 | stack r (s) | opaque metal 2 um, th0=17.1887 deg | -0.820799701123-0.514246146159j | -0.820799701123-0.514246146159j | 1.57e-16 | 2.86e-14 | pass | TMM rounding | 1.66e-16 | 2.09e-17 |
 | stack t (s) | opaque metal 2 um, th0=17.1887 deg | -2.65323176197e-29+4.15101565198e-31j | -6.14272361968e-16+9.61037111668e-18j | 6.14e-16 | 3.29e-41 | xfail | TMM rounding | 1.50e-43 | 6.14e-16 |
 | stack R (s) | opaque metal 2 um, th0=17.1887 deg | 0.938161248204209 | 0.938161248204209 | 2.22e-16 | 4.03e-14 | pass | TMM rounding | 1.71e-16 | 5.14e-17 |
@@ -1728,9 +1731,9 @@ Editions of the constants:
 | single_film (Airy sum) r (p) | free-standing n=2.3, th0=45 deg | 0.154325978813+0.227582371312j | 0.154325978813+0.227582371312j | 1.00e-16 | 4.84e-13 | pass | TMM rounding + stated err | 1.39e-15 | 1.49e-15 |
 | single_film (Airy sum) t (p) | free-standing n=2.3, th0=45 deg | 0.795748561406-0.539605396148j | 0.795748561406-0.539605396148j | 1.11e-16 | 9.45e-13 | pass | TMM rounding + stated err | 2.76e-15 | 2.84e-15 |
 | single_film (Airy sum) r (s) | free-standing n=2.3, th0=80 deg | -0.867525302534+0.320778482105j | -0.867525302534+0.320778482105j | 2.22e-16 | 8.44e-13 | pass | TMM rounding + stated err | 5.17e-15 | 5.02e-15 |
-| single_film (Airy sum) t (s) | free-standing n=2.3, th0=80 deg | -0.131835061867-0.356539663072j | -0.131835061867-0.356539663072j | 1.76e-16 | 7.77e-13 | pass | TMM rounding + stated err | 4.90e-15 | 5.06e-15 |
-| single_film (Airy sum) r (p) | free-standing n=2.3, th0=80 deg | -0.181190236747+0.298572043161j | -0.181190236747+0.298572043161j | 7.85e-17 | 8.97e-13 | pass | TMM rounding + stated err | 5.10e-15 | 5.17e-15 |
-| single_film (Airy sum) t (p) | free-standing n=2.3, th0=80 deg | -0.801063288684-0.486130065593j | -0.801063288684-0.486130065593j | 4.00e-16 | 1.17e-12 | pass | TMM rounding + stated err | 6.92e-15 | 6.99e-15 |
+| single_film (Airy sum) t (s) | free-standing n=2.3, th0=80 deg | -0.131835061867-0.356539663072j | -0.131835061867-0.356539663072j | 6.41e-16 | 7.77e-13 | pass | TMM rounding + stated err | 4.49e-15 | 5.06e-15 |
+| single_film (Airy sum) r (p) | free-standing n=2.3, th0=80 deg | -0.181190236747+0.298572043161j | -0.181190236747+0.298572043161j | 6.09e-16 | 8.97e-13 | pass | TMM rounding + stated err | 4.59e-15 | 5.17e-15 |
+| single_film (Airy sum) t (p) | free-standing n=2.3, th0=80 deg | -0.801063288684-0.486130065593j | -0.801063288684-0.486130065593j | 7.77e-16 | 1.17e-12 | pass | TMM rounding + stated err | 6.45e-15 | 6.99e-15 |
 | single_film (Airy sum) r (s) | metal film, th0=0 deg | -0.664652394119-0.511815437842j | -0.664652394119-0.511815437842j | 1.57e-16 | 2.68e-14 | pass | TMM rounding + stated err | 7.95e-17 | 2.30e-16 |
 | single_film (Airy sum) t (s) | metal film, th0=0 deg | 0.307422154107-0.218706813117j | 0.307422154107-0.218706813117j | 1.14e-16 | 1.80e-14 | pass | TMM rounding + stated err | 9.63e-17 | 2.23e-17 |
 | single_film (Airy sum) r (p) | metal film, th0=0 deg | 0.664652394119+0.511815437842j | 0.664652394119+0.511815437842j | 1.57e-16 | 2.68e-14 | pass | TMM rounding + stated err | 7.95e-17 | 2.30e-16 |
@@ -1743,10 +1746,10 @@ Editions of the constants:
 | single_film (Airy sum) t (s) | Kretschmann, th0=44 deg | 0.0878975589303-0.176938147957j | 0.0878975589303-0.176938147957j | 1.18e-16 | 1.67e-14 | pass | TMM rounding + stated err | 1.64e-17 | 1.12e-16 |
 | single_film (Airy sum) r (p) | Kretschmann, th0=44 deg | 0.680628714666+0.217715871854j | 0.680628714666+0.217715871854j | 1.89e-15 | 1.09e-12 | pass | TMM rounding + stated err | 2.89e-16 | 1.70e-15 |
 | single_film (Airy sum) t (p) | Kretschmann, th0=44 deg | 5.65873914123-1.41309054657j | 5.65873914123-1.41309054657j | 1.55e-14 | 8.37e-12 | pass | TMM rounding + stated err | 2.74e-15 | 1.32e-14 |
-| single_film (Airy sum) r (s) | gap beyond TIR, th0=60 deg | -0.0972009833891-0.981102340594j | -0.0972009833891-0.981102340594j | 2.00e-16 | 9.27e-14 | pass | TMM rounding + stated err | 6.27e-16 | 4.53e-16 |
-| single_film (Airy sum) t (s) | gap beyond TIR, th0=60 deg | 0.166487533894-0.0164944586787j | 0.166487533894-0.0164944586787j | 1.04e-17 | 3.49e-14 | pass | TMM rounding + stated err | 1.22e-16 | 1.30e-16 |
-| single_film (Airy sum) r (p) | gap beyond TIR, th0=60 deg | -0.711819646444-0.692509153424j | -0.711819646444-0.692509153424j | 3.14e-16 | 7.96e-14 | pass | TMM rounding + stated err | 4.14e-16 | 4.08e-16 |
-| single_film (Airy sum) t (p) | gap beyond TIR, th0=60 deg | 0.0817494940269-0.0840290639445j | 0.0817494940269-0.0840290639445j | 9.81e-17 | 2.83e-14 | pass | TMM rounding + stated err | 1.26e-16 | 1.01e-16 |
+| single_film (Airy sum) r (s) | gap beyond TIR, th0=60 deg | -0.0972009833891-0.981102340594j | -0.0972009833891-0.981102340594j | 3.75e-16 | 9.27e-14 | pass | TMM rounding + stated err | 7.93e-17 | 4.53e-16 |
+| single_film (Airy sum) t (s) | gap beyond TIR, th0=60 deg | 0.166487533894-0.0164944586787j | 0.166487533894-0.0164944586787j | 9.77e-17 | 3.49e-14 | pass | TMM rounding + stated err | 4.84e-17 | 1.30e-16 |
+| single_film (Airy sum) r (p) | gap beyond TIR, th0=60 deg | -0.711819646444-0.692509153424j | -0.711819646444-0.692509153424j | 2.22e-16 | 7.96e-14 | pass | TMM rounding + stated err | 2.23e-16 | 4.08e-16 |
+| single_film (Airy sum) t (p) | gap beyond TIR, th0=60 deg | 0.0817494940269-0.0840290639445j | 0.0817494940269-0.0840290639445j | 1.08e-16 | 2.83e-14 | pass | TMM rounding + stated err | 3.68e-17 | 1.01e-16 |
 | airy T (s) | 1.0/2.3/1.0, d=1700 nm, lam=450, th0=25 deg | 0.933745706123413 | 0.933745706123412 | 5.55e-16 | 9.36e-13 | pass | TMM rounding + stated err | 3.20e-15 | 2.65e-15 |
 | airy T (p) | 1.0/2.3/1.0, d=1700 nm, lam=450, th0=25 deg | 0.957837844415807 | 0.957837844415807 | 3.33e-16 | 7.70e-13 | pass | TMM rounding + stated err | 2.46e-15 | 2.12e-15 |
 | airy T (s) | 1.0/2.3/1.0, d=1700 nm, lam=633, th0=25 deg | 0.827736360340027 | 0.827736360340027 | 1.11e-16 | 6.60e-13 | pass | TMM rounding + stated err | 1.10e-15 | 9.86e-16 |
@@ -1816,40 +1819,40 @@ Editions of the constants:
 | \|E\|^2 (s) | absorbing 4 layers, th0=0 deg, layer 4, depth 0 nm | 0.136501856307884 | 0.136501856307884 | 1.67e-16 | 3.59e-14 | pass | TMM rounding | 1.39e-16 | 2.78e-17 |
 | \|E\|^2 (s) | absorbing 4 layers, th0=0 deg, layer 4, depth 24 nm | 0.05470166572596 | 0.05470166572596 | 6.94e-18 | 1.26e-14 | pass | TMM rounding | 6.94e-18 | 0.00e+00 |
 | \|E\|^2 (s) | absorbing 4 layers, th0=0 deg, layer 4, depth 79.92 nm | 0.284976581369974 | 0.284976581369974 | 5.55e-17 | 6.39e-14 | pass | TMM rounding | 0.00e+00 | 5.55e-17 |
-| absorption in layer 1 (s) | absorbing 4 layers, th0=40 deg | 0.00950198019004767 | 0.00950198019004711 | 5.60e-16 | 5.98e-14 | pass | TMM rounding (fluxes) | 1.04e-17 | 5.71e-16 |
-| absorption in layer 2 (s) | absorbing 4 layers, th0=40 deg | 0.351201297263815 | 0.351201297263815 | 1.67e-16 | 7.88e-14 | pass | TMM rounding (fluxes) | 0.00e+00 | 1.67e-16 |
+| absorption in layer 1 (s) | absorbing 4 layers, th0=40 deg | 0.00950198019004767 | 0.00950198019004711 | 5.59e-16 | 5.98e-14 | pass | TMM rounding (fluxes) | 1.21e-17 | 5.71e-16 |
+| absorption in layer 2 (s) | absorbing 4 layers, th0=40 deg | 0.351201297263815 | 0.351201297263815 | 2.22e-16 | 7.88e-14 | pass | TMM rounding (fluxes) | 5.55e-17 | 1.67e-16 |
 | absorption in layer 3 (s) | absorbing 4 layers, th0=40 deg | 0 | 1.11022302462516e-16 | 1.11e-16 | 3.43e-14 | pass | TMM rounding (fluxes) | 5.74e-42 | 1.11e-16 |
 | absorption in layer 4 (s) | absorbing 4 layers, th0=40 deg | 0.00793979975604331 | 0.00793979975604331 | 1.73e-18 | 2.49e-14 | pass | TMM rounding (fluxes) | 5.20e-18 | 3.47e-18 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 0, depth -100 nm | 2.10340256131299 | 2.10340256131299 | 0.00e+00 | 3.28e-13 | pass | TMM rounding | 4.44e-16 | 4.44e-16 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 0, depth -100 nm | 2.10340256131299 | 2.10340256131299 | 8.88e-16 | 3.28e-13 | pass | TMM rounding | 1.33e-15 | 4.44e-16 |
 | \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 1, depth 0 nm | 0.70351443133308 | 0.70351443133308 | 3.33e-16 | 1.77e-13 | pass | TMM rounding | 5.55e-16 | 2.22e-16 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 1, depth 36 nm | 0.296318667416733 | 0.296318667416733 | 5.55e-17 | 9.34e-14 | pass | TMM rounding | 2.22e-16 | 1.67e-16 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 1, depth 119.88 nm | 0.319220761438952 | 0.319220761438952 | 3.89e-16 | 7.18e-14 | pass | TMM rounding | 5.55e-17 | 4.44e-16 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 2, depth 0 nm | 0.320365810385092 | 0.320365810385092 | 3.89e-16 | 6.94e-14 | pass | TMM rounding | 0.00e+00 | 3.89e-16 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 1, depth 36 nm | 0.296318667416733 | 0.296318667416733 | 2.22e-16 | 9.34e-14 | pass | TMM rounding | 3.89e-16 | 1.67e-16 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 1, depth 119.88 nm | 0.319220761438952 | 0.319220761438952 | 5.00e-16 | 7.18e-14 | pass | TMM rounding | 5.55e-17 | 4.44e-16 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 2, depth 0 nm | 0.320365810385092 | 0.320365810385092 | 4.44e-16 | 6.94e-14 | pass | TMM rounding | 5.55e-17 | 3.89e-16 |
 | \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 2, depth 10.5 nm | 0.423956601870677 | 0.423956601870678 | 5.55e-16 | 8.24e-14 | pass | TMM rounding | 2.22e-16 | 3.33e-16 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 2, depth 34.965 nm | 0.643089928393834 | 0.643089928393834 | 1.11e-16 | 1.05e-13 | pass | TMM rounding | 1.11e-16 | 2.22e-16 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 2, depth 34.965 nm | 0.643089928393833 | 0.643089928393834 | 3.33e-16 | 1.05e-13 | pass | TMM rounding | 1.11e-16 | 2.22e-16 |
 | \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 3, depth 0 nm | 0.643336627649802 | 0.643336627649802 | 3.33e-16 | 1.05e-13 | pass | TMM rounding | 1.11e-16 | 2.22e-16 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 3, depth 60 nm | 0.862198033140231 | 0.862198033140231 | 6.66e-16 | 1.54e-13 | pass | TMM rounding | 5.55e-16 | 1.11e-16 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 3, depth 60 nm | 0.862198033140231 | 0.862198033140231 | 8.88e-16 | 1.54e-13 | pass | TMM rounding | 7.77e-16 | 1.11e-16 |
 | \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 3, depth 199.8 nm | 0.0610632983419718 | 0.0610632983419718 | 6.94e-18 | 1.98e-14 | pass | TMM rounding | 3.47e-17 | 4.16e-17 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 4, depth 0 nm | 0.0604611630583248 | 0.0604611630583248 | 1.39e-17 | 1.76e-14 | pass | TMM rounding | 3.47e-17 | 4.86e-17 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 4, depth 24 nm | 0.0231890445010296 | 0.0231890445010297 | 3.47e-17 | 5.84e-15 | pass | TMM rounding | 2.08e-17 | 1.39e-17 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 4, depth 0 nm | 0.0604611630583248 | 0.0604611630583248 | 1.39e-17 | 1.76e-14 | pass | TMM rounding | 6.25e-17 | 4.86e-17 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 4, depth 24 nm | 0.0231890445010296 | 0.0231890445010297 | 3.82e-17 | 5.84e-15 | pass | TMM rounding | 2.43e-17 | 1.39e-17 |
 | \|E\|^2 (s) | absorbing 4 layers, th0=40 deg, layer 4, depth 79.92 nm | 0.14066871475114 | 0.14066871475114 | 1.67e-16 | 3.30e-14 | pass | TMM rounding | 1.11e-16 | 5.55e-17 |
-| absorption in layer 1 (s) | absorbing 4 layers, th0=85 deg | 0.0021905976483532 | 0.00219059764835319 | 4.77e-18 | 1.32e-14 | pass | TMM rounding (fluxes) | 3.90e-18 | 8.67e-18 |
-| absorption in layer 2 (s) | absorbing 4 layers, th0=85 deg | 0.104165561156914 | 0.104165561156914 | 2.22e-16 | 7.22e-14 | pass | TMM rounding (fluxes) | 1.94e-16 | 2.78e-17 |
+| absorption in layer 1 (s) | absorbing 4 layers, th0=85 deg | 0.0021905976483532 | 0.00219059764835319 | 8.24e-18 | 1.32e-14 | pass | TMM rounding (fluxes) | 4.34e-19 | 8.67e-18 |
+| absorption in layer 2 (s) | absorbing 4 layers, th0=85 deg | 0.104165561156914 | 0.104165561156914 | 2.78e-17 | 7.22e-14 | pass | TMM rounding (fluxes) | 0.00e+00 | 2.78e-17 |
 | absorption in layer 3 (s) | absorbing 4 layers, th0=85 deg | 0 | 3.46944695195361e-18 | 3.47e-18 | 4.12e-15 | pass | TMM rounding (fluxes) | 0.00e+00 | 3.47e-18 |
-| absorption in layer 4 (s) | absorbing 4 layers, th0=85 deg | 0.000873937755169323 | 0.000873937755169342 | 1.85e-17 | 3.09e-15 | pass | TMM rounding (fluxes) | 1.73e-18 | 1.68e-17 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 0, depth -100 nm | 0.0334186632154931 | 0.0334186632154932 | 1.46e-16 | 4.31e-14 | pass | TMM rounding | 1.53e-16 | 6.94e-18 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 1, depth 0 nm | 0.00603133468880244 | 0.00603133468880246 | 2.17e-17 | 8.31e-15 | pass | TMM rounding | 2.34e-17 | 1.73e-18 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 1, depth 36 nm | 0.00432006699206307 | 0.00432006699206309 | 1.73e-17 | 5.90e-15 | pass | TMM rounding | 1.65e-17 | 8.67e-19 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 1, depth 119.88 nm | 0.0140221266041242 | 0.0140221266041243 | 4.68e-17 | 1.79e-14 | pass | TMM rounding | 4.68e-17 | 0.00e+00 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 2, depth 0 nm | 0.0140442889248185 | 0.0140442889248186 | 4.86e-17 | 1.78e-14 | pass | TMM rounding | 4.51e-17 | 3.47e-18 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 2, depth 10.5 nm | 0.0158171968286815 | 0.0158171968286816 | 5.55e-17 | 1.99e-14 | pass | TMM rounding | 5.55e-17 | 0.00e+00 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 2, depth 34.965 nm | 0.0180030813460795 | 0.0180030813460796 | 7.29e-17 | 2.23e-14 | pass | TMM rounding | 6.59e-17 | 6.94e-18 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 3, depth 0 nm | 0.018003787075013 | 0.018003787075013 | 6.59e-17 | 2.23e-14 | pass | TMM rounding | 6.59e-17 | 0.00e+00 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 3, depth 60 nm | 0.0157169483747845 | 0.0157169483747845 | 6.94e-17 | 1.95e-14 | pass | TMM rounding | 6.25e-17 | 6.94e-18 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 3, depth 199.8 nm | 0.000666501930070175 | 0.00066650193007018 | 4.23e-18 | 9.39e-16 | pass | TMM rounding | 3.69e-18 | 5.42e-19 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 4, depth 0 nm | 0.000658766346943145 | 0.000658766346943149 | 3.58e-18 | 9.03e-16 | pass | TMM rounding | 3.79e-18 | 2.17e-19 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 4, depth 24 nm | 0.000232824065984865 | 0.000232824065984866 | 8.67e-19 | 3.11e-16 | pass | TMM rounding | 8.13e-19 | 5.42e-20 |
-| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 4, depth 79.92 nm | 0.00185445623379958 | 0.00185445623379959 | 7.16e-18 | 2.38e-15 | pass | TMM rounding | 7.59e-18 | 4.34e-19 |
+| absorption in layer 4 (s) | absorbing 4 layers, th0=85 deg | 0.000873937755169325 | 0.000873937755169342 | 1.69e-17 | 3.09e-15 | pass | TMM rounding (fluxes) | 1.08e-19 | 1.68e-17 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 0, depth -100 nm | 0.0334186632154932 | 0.0334186632154932 | 2.08e-17 | 4.31e-14 | pass | TMM rounding | 2.78e-17 | 6.94e-18 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 1, depth 0 nm | 0.00603133468880246 | 0.00603133468880246 | 0.00e+00 | 8.31e-15 | pass | TMM rounding | 1.73e-18 | 1.73e-18 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 1, depth 36 nm | 0.00432006699206309 | 0.00432006699206309 | 1.73e-18 | 5.90e-15 | pass | TMM rounding | 8.67e-19 | 8.67e-19 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 1, depth 119.88 nm | 0.0140221266041243 | 0.0140221266041243 | 1.73e-18 | 1.79e-14 | pass | TMM rounding | 1.73e-18 | 0.00e+00 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 2, depth 0 nm | 0.0140442889248186 | 0.0140442889248186 | 0.00e+00 | 1.78e-14 | pass | TMM rounding | 3.47e-18 | 3.47e-18 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 2, depth 10.5 nm | 0.0158171968286816 | 0.0158171968286816 | 3.47e-18 | 1.99e-14 | pass | TMM rounding | 3.47e-18 | 0.00e+00 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 2, depth 34.965 nm | 0.0180030813460795 | 0.0180030813460796 | 1.39e-17 | 2.23e-14 | pass | TMM rounding | 6.94e-18 | 6.94e-18 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 3, depth 0 nm | 0.018003787075013 | 0.018003787075013 | 0.00e+00 | 2.23e-14 | pass | TMM rounding | 0.00e+00 | 0.00e+00 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 3, depth 60 nm | 0.0157169483747845 | 0.0157169483747845 | 1.04e-17 | 1.95e-14 | pass | TMM rounding | 3.47e-18 | 6.94e-18 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 3, depth 199.8 nm | 0.000666501930070178 | 0.00066650193007018 | 1.73e-18 | 9.39e-16 | pass | TMM rounding | 1.19e-18 | 5.42e-19 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 4, depth 0 nm | 0.000658766346943148 | 0.000658766346943149 | 1.08e-18 | 9.03e-16 | pass | TMM rounding | 1.30e-18 | 2.17e-19 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 4, depth 24 nm | 0.000232824065984866 | 0.000232824065984866 | 5.42e-20 | 3.11e-16 | pass | TMM rounding | 0.00e+00 | 5.42e-20 |
+| \|E\|^2 (s) | absorbing 4 layers, th0=85 deg, layer 4, depth 79.92 nm | 0.00185445623379959 | 0.00185445623379959 | 2.17e-19 | 2.38e-15 | pass | TMM rounding | 6.51e-19 | 4.34e-19 |
 | absorption in layer 1 (s) | metal film 30 nm, th0=0 deg | 0.082770576168342 | 0.0827705761683424 | 3.47e-16 | 1.10e-14 | pass | TMM rounding (fluxes) | 0.00e+00 | 3.47e-16 |
 | \|E\|^2 (s) | metal film 30 nm, th0=0 deg, layer 0, depth -100 nm | 3.17594885513718 | 3.17594885513718 | 1.78e-15 | 9.68e-14 | pass | TMM rounding | 4.44e-16 | 1.33e-15 |
 | \|E\|^2 (s) | metal film 30 nm, th0=0 deg, layer 1, depth 0 nm | 0.374413059183051 | 0.37441305918305 | 1.11e-16 | 1.97e-14 | pass | TMM rounding | 5.55e-17 | 5.55e-17 |
@@ -1870,11 +1873,11 @@ Editions of the constants:
 | \|E\|^2 (s) | weak absorber 500 nm, th0=0 deg, layer 1, depth 0 nm | 1.01424287350945 | 1.01424287350945 | 6.66e-16 | 4.06e-14 | pass | TMM rounding | 0.00e+00 | 6.66e-16 |
 | \|E\|^2 (s) | weak absorber 500 nm, th0=0 deg, layer 1, depth 150 nm | 0.84380881024527 | 0.84380881024527 | 0.00e+00 | 3.84e-14 | pass | TMM rounding | 3.33e-16 | 3.33e-16 |
 | \|E\|^2 (s) | weak absorber 500 nm, th0=0 deg, layer 1, depth 499.5 nm | 0.609954836931706 | 0.609954836931706 | 2.22e-16 | 4.31e-14 | pass | TMM rounding | 3.33e-16 | 1.11e-16 |
-| absorption in layer 1 (s) | weak absorber 500 nm, th0=70 deg | 0.665723675810707 | 0.665723675810707 | 1.11e-16 | 4.66e-14 | pass | TMM rounding (fluxes) | 1.11e-16 | 0.00e+00 |
-| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 0, depth -100 nm | 1.25150190144364 | 1.25150190144364 | 4.44e-16 | 1.31e-13 | pass | TMM rounding | 6.66e-16 | 1.11e-15 |
-| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 1, depth 0 nm | 0.932630469146541 | 0.932630469146541 | 2.22e-16 | 1.18e-13 | pass | TMM rounding | 7.77e-16 | 9.99e-16 |
-| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 1, depth 150 nm | 0.539926537054245 | 0.539926537054245 | 5.55e-16 | 7.79e-14 | pass | TMM rounding | 2.22e-16 | 7.77e-16 |
-| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 1, depth 499.5 nm | 0.276636467920453 | 0.276636467920453 | 5.55e-17 | 5.85e-14 | pass | TMM rounding | 1.11e-16 | 1.67e-16 |
+| absorption in layer 1 (s) | weak absorber 500 nm, th0=70 deg | 0.665723675810706 | 0.665723675810707 | 3.33e-16 | 4.66e-14 | pass | TMM rounding (fluxes) | 3.33e-16 | 0.00e+00 |
+| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 0, depth -100 nm | 1.25150190144364 | 1.25150190144364 | 1.55e-15 | 1.31e-13 | pass | TMM rounding | 4.44e-16 | 1.11e-15 |
+| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 1, depth 0 nm | 0.93263046914654 | 0.932630469146541 | 9.99e-16 | 1.18e-13 | pass | TMM rounding | 0.00e+00 | 9.99e-16 |
+| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 1, depth 150 nm | 0.539926537054244 | 0.539926537054245 | 9.99e-16 | 7.79e-14 | pass | TMM rounding | 2.22e-16 | 7.77e-16 |
+| \|E\|^2 (s) | weak absorber 500 nm, th0=70 deg, layer 1, depth 499.5 nm | 0.276636467920453 | 0.276636467920453 | 0.00e+00 | 5.85e-14 | pass | TMM rounding | 1.67e-16 | 1.67e-16 |
 
 ## QuTiP (`test_ext_qubits_qutip.py`)
 
@@ -3113,3 +3116,728 @@ Editions of the constants:
 | coefficient b_n | m=(10+10j), x=50, n=33 | 0.181806818281+0.338118776363j | 0.181806818281+0.338118776363j | 3.88e-15 | 1.81e-13 | pass | stated bound + 16N u | 3.14e-16 | 3.80e-15 |
 | coefficient a_n | m=(10+10j), x=50, n=66 | 1.52999570096e-09-1.32085467184e-08j | 1.52999570096e-09-1.32085467184e-08j | 4.43e-21 | 1.51e-13 | pass | stated bound + 16N u | 2.49e-23 | 4.43e-21 |
 | coefficient b_n | m=(10+10j), x=50, n=66 | 9.01608597275e-10+1.02738579616e-08j | 9.01608597277e-10+1.02738579616e-08j | 2.63e-21 | 1.51e-13 | pass | stated bound + 16N u | 1.50e-23 | 2.63e-21 |
+
+## Optiland (real rays) (`test_ext_rays_optiland.py`)
+
+| quantity | inputs | engine | library | diff | tol | status | basis | eng err | lib err |
+|---|---|---|---|---|---|---|---|---|---|
+| y on the screen | biconvex N-BK7, 486.133 nm, parallel, ray 1 | -0.147352908431526 | -0.147352908431523 | 2.66e-15 | 8.41e-14 | pass | ray conditioning | 9.44e-16 | 1.72e-15 |
+| M | biconvex N-BK7, 486.133 nm, parallel, ray 1 | -0.0257761250300669 | -0.0257761250300669 | 1.04e-17 | 8.46e-16 | pass | ray conditioning | 1.04e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 486.133 nm, parallel, ray 1 | 117.18092619886 | 117.18092619886 | 7.11e-14 | 1.98e-13 | pass | ray conditioning | 0.00e+00 | 7.11e-14 |
+| y on the screen | biconvex N-BK7, 486.133 nm, parallel, ray 2 | -0.507787894118581 | -0.507787894118581 | 0.00e+00 | 2.55e-13 | pass | ray conditioning | 2.22e-16 | 2.22e-16 |
+| M | biconvex N-BK7, 486.133 nm, parallel, ray 2 | -0.0777120432164291 | -0.0777120432164291 | 1.39e-17 | 2.55e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 486.133 nm, parallel, ray 2 | 117.200127899233 | 117.200127899233 | 1.42e-14 | 2.11e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| y on the screen | biconvex N-BK7, 486.133 nm, parallel, ray 3 | -1.07548013899716 | -1.07548013899716 | 0.00e+00 | 4.33e-13 | pass | ray conditioning | 2.00e-15 | 2.00e-15 |
+| M | biconvex N-BK7, 486.133 nm, parallel, ray 3 | -0.130840664132324 | -0.130840664132324 | 2.78e-17 | 4.32e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 486.133 nm, parallel, ray 3 | 117.260514314952 | 117.260514314952 | 2.84e-14 | 2.40e-13 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| y on the screen | biconvex N-BK7, 486.133 nm, parallel, ray 4 | -2.02589679260723 | -2.02589679260722 | 7.11e-15 | 6.24e-13 | pass | ray conditioning | 5.33e-15 | 1.78e-15 |
+| M | biconvex N-BK7, 486.133 nm, parallel, ray 4 | -0.186108821146977 | -0.186108821146977 | 8.33e-17 | 6.18e-15 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | biconvex N-BK7, 486.133 nm, parallel, ray 4 | 117.413168338066 | 117.413168338066 | 1.42e-14 | 2.90e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | biconvex N-BK7, 486.133 nm, parallel, ray 5 | -3.60625148291244 | -3.60625148291244 | 7.11e-15 | 8.41e-13 | pass | ray conditioning | 4.88e-15 | 1.20e-14 |
+| M | biconvex N-BK7, 486.133 nm, parallel, ray 5 | -0.244743420067581 | -0.244743420067581 | 5.55e-17 | 8.20e-15 | pass | ray conditioning | 0.00e+00 | 5.55e-17 |
+| optical path | biconvex N-BK7, 486.133 nm, parallel, ray 5 | 117.756934251292 | 117.756934251292 | 2.84e-14 | 3.72e-13 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| x on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | 0.418206589548251 | 0.41820658954825 | 8.88e-16 | 4.30e-14 | pass | ray conditioning | 2.22e-16 | 6.66e-16 |
+| y on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | -6.28451580407399 | -6.28451580407399 | 0.00e+00 | 3.33e-13 | pass | ray conditioning | 8.88e-16 | 8.88e-16 |
+| L | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0106341346428685 | -0.0106341346428685 | 6.94e-18 | 5.18e-16 | pass | ray conditioning | 1.73e-18 | 5.20e-18 |
+| M | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0788817175249063 | -0.0788817175249063 | 0.00e+00 | 6.83e-15 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| optical path | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | 413.024619108154 | 413.024619108154 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | 1.21963368159429 | 1.21963368159429 | 1.33e-15 | 1.31e-13 | pass | ray conditioning | 4.44e-16 | 1.78e-15 |
+| y on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | -5.24338117355528 | -5.24338117355528 | 4.44e-15 | 4.13e-13 | pass | ray conditioning | 1.78e-15 | 6.22e-15 |
+| L | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.0321375188082151 | -0.0321375188082151 | 0.00e+00 | 1.57e-15 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| M | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.107516685076487 | -0.107516685076487 | 1.39e-17 | 6.87e-15 | pass | ray conditioning | 2.78e-17 | 4.16e-17 |
+| optical path | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | 412.910887764141 | 412.910887764141 | 5.68e-14 | 2.60e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | 1.91953853271391 | 1.91953853271391 | 1.78e-15 | 2.21e-13 | pass | ray conditioning | 2.00e-15 | 2.22e-16 |
+| y on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | -4.34960987174423 | -4.34960987174422 | 1.78e-15 | 4.99e-13 | pass | ray conditioning | 7.11e-15 | 5.33e-15 |
+| L | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.0543741900778297 | -0.0543741900778296 | 6.25e-17 | 2.69e-15 | pass | ray conditioning | 4.16e-17 | 2.08e-17 |
+| M | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.13704336648227 | -0.13704336648227 | 2.78e-17 | 6.95e-15 | pass | ray conditioning | 5.55e-17 | 2.78e-17 |
+| optical path | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | 412.772212033362 | 412.772212033362 | 5.68e-14 | 2.62e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | 2.43846456024692 | 2.43846456024691 | 1.42e-14 | 3.15e-13 | pass | ray conditioning | 1.33e-15 | 1.29e-14 |
+| y on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | -3.71195656276663 | -3.71195656276666 | 2.49e-14 | 5.96e-13 | pass | ray conditioning | 0.00e+00 | 2.49e-14 |
+| L | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.0779177428477773 | -0.0779177428477774 | 9.71e-17 | 3.91e-15 | pass | ray conditioning | 2.78e-17 | 6.94e-17 |
+| M | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.168222524942265 | -0.168222524942265 | 1.11e-16 | 7.08e-15 | pass | ray conditioning | 0.00e+00 | 1.11e-16 |
+| optical path | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | 412.642022943467 | 412.642022943467 | 1.14e-13 | 2.65e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| x on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | 2.66782933332771 | 2.66782933332772 | 1.24e-14 | 4.13e-13 | pass | ray conditioning | 1.78e-15 | 1.42e-14 |
+| y on the screen | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | -3.48006246932598 | -3.48006246932596 | 1.78e-14 | 7.21e-13 | pass | ray conditioning | 1.33e-15 | 1.91e-14 |
+| L | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.103488874089967 | -0.103488874089967 | 0.00e+00 | 5.31e-15 | pass | ray conditioning | 4.16e-17 | 4.16e-17 |
+| M | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.202007841897437 | -0.202007841897437 | 2.78e-17 | 7.24e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| optical path | biconvex N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | 412.580572355019 | 412.580572355019 | 1.14e-13 | 2.70e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| y on the screen | biconvex N-BK7, 587.562 nm, parallel, ray 1 | -0.11956494409971 | -0.119564944099711 | 4.44e-16 | 8.34e-14 | pass | ray conditioning | 7.08e-16 | 1.15e-15 |
+| M | biconvex N-BK7, 587.562 nm, parallel, ray 1 | -0.025503387313728 | -0.025503387313728 | 0.00e+00 | 8.37e-16 | pass | ray conditioning | 1.04e-17 | 1.04e-17 |
+| optical path | biconvex N-BK7, 587.562 nm, parallel, ray 1 | 117.135941295157 | 117.135941295157 | 1.42e-14 | 1.98e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | biconvex N-BK7, 587.562 nm, parallel, ray 2 | -0.423047874256794 | -0.423047874256792 | 1.78e-15 | 2.52e-13 | pass | ray conditioning | 2.61e-15 | 8.33e-16 |
+| M | biconvex N-BK7, 587.562 nm, parallel, ray 2 | -0.0768877793479827 | -0.0768877793479827 | 4.16e-17 | 2.53e-15 | pass | ray conditioning | 4.16e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 587.562 nm, parallel, ray 2 | 117.152015527134 | 117.152015527134 | 1.42e-14 | 2.11e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| y on the screen | biconvex N-BK7, 587.562 nm, parallel, ray 3 | -0.929353158207526 | -0.929353158207523 | 3.55e-15 | 4.29e-13 | pass | ray conditioning | 1.78e-15 | 1.78e-15 |
+| M | biconvex N-BK7, 587.562 nm, parallel, ray 3 | -0.129445734894722 | -0.129445734894722 | 2.78e-17 | 4.27e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 587.562 nm, parallel, ray 3 | 117.205407577335 | 117.205407577335 | 0.00e+00 | 2.39e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | biconvex N-BK7, 587.562 nm, parallel, ray 4 | -1.80981739852982 | -1.80981739852982 | 3.55e-15 | 6.19e-13 | pass | ray conditioning | 2.89e-15 | 6.44e-15 |
+| M | biconvex N-BK7, 587.562 nm, parallel, ray 4 | -0.184107625124295 | -0.184107625124295 | 2.78e-17 | 6.11e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 587.562 nm, parallel, ray 4 | 117.345424036145 | 117.345424036145 | 4.26e-14 | 2.88e-13 | pass | ray conditioning | 0.00e+00 | 4.26e-14 |
+| y on the screen | biconvex N-BK7, 587.562 nm, parallel, ray 5 | -3.30508599125544 | -3.30508599125542 | 1.78e-14 | 8.32e-13 | pass | ray conditioning | 4.44e-16 | 1.73e-14 |
+| M | biconvex N-BK7, 587.562 nm, parallel, ray 5 | -0.242076552493956 | -0.242076552493956 | 1.11e-16 | 8.11e-15 | pass | ray conditioning | 2.78e-17 | 8.33e-17 |
+| optical path | biconvex N-BK7, 587.562 nm, parallel, ray 5 | 117.667269655045 | 117.667269655045 | 2.84e-14 | 3.67e-13 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| x on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | 0.435148101077732 | 0.435148101077732 | 0.00e+00 | 4.28e-14 | pass | ray conditioning | 5.55e-17 | 5.55e-17 |
+| y on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | -6.26439834890927 | -6.26439834890927 | 1.78e-15 | 3.32e-13 | pass | ray conditioning | 8.88e-16 | 2.66e-15 |
+| L | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0104693153776843 | -0.0104693153776843 | 1.73e-18 | 5.10e-16 | pass | ray conditioning | 0.00e+00 | 1.73e-18 |
+| M | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0786750056787351 | -0.0786750056787351 | 0.00e+00 | 6.77e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | 412.978507685499 | 412.978507685499 | 5.68e-14 | 2.58e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | 1.2712894295941 | 1.2712894295941 | 4.44e-16 | 1.30e-13 | pass | ray conditioning | 4.44e-16 | 0.00e+00 |
+| y on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | -5.176591307866 | -5.176591307866 | 8.88e-16 | 4.11e-13 | pass | ray conditioning | 1.78e-15 | 8.88e-16 |
+| L | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.0316390064387399 | -0.0316390064387399 | 6.94e-18 | 1.55e-15 | pass | ray conditioning | 6.94e-18 | 1.39e-17 |
+| M | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.106866322218619 | -0.106866322218619 | 0.00e+00 | 6.80e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | 412.860416060558 | 412.860416060558 | 0.00e+00 | 2.60e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | 2.00818148830701 | 2.00818148830701 | 3.55e-15 | 2.20e-13 | pass | ray conditioning | 8.88e-16 | 2.66e-15 |
+| y on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | -4.23286165274398 | -4.23286165274398 | 3.55e-15 | 4.96e-13 | pass | ray conditioning | 5.33e-15 | 1.78e-15 |
+| L | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.0535300170325793 | -0.0535300170325792 | 5.55e-17 | 2.65e-15 | pass | ray conditioning | 2.08e-17 | 3.47e-17 |
+| M | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.135934616352019 | -0.135934616352019 | 0.00e+00 | 6.89e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | 412.715334266626 | 412.715334266626 | 5.68e-14 | 2.62e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | 2.56820750163923 | 2.56820750163923 | 4.44e-15 | 3.13e-13 | pass | ray conditioning | 4.44e-15 | 0.00e+00 |
+| y on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | -3.53942851123201 | -3.53942851123201 | 0.00e+00 | 5.91e-13 | pass | ray conditioning | 2.66e-15 | 2.66e-15 |
+| L | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.0767063766404748 | -0.0767063766404748 | 4.16e-17 | 3.85e-15 | pass | ray conditioning | 2.78e-17 | 1.39e-17 |
+| M | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.166627971251932 | -0.166627971251932 | 0.00e+00 | 7.01e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | 412.57538836876 | 412.57538836876 | 1.14e-13 | 2.65e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | 2.8456302860868 | 2.84563028608681 | 5.33e-15 | 4.11e-13 | pass | ray conditioning | 4.44e-16 | 5.77e-15 |
+| y on the screen | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | -3.24198397369567 | -3.24198397369565 | 1.78e-14 | 7.14e-13 | pass | ray conditioning | 4.00e-15 | 1.38e-14 |
+| L | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.101875471704285 | -0.101875471704285 | 4.16e-17 | 5.23e-15 | pass | ray conditioning | 2.78e-17 | 1.39e-17 |
+| M | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.199882447516998 | -0.199882447516998 | 2.78e-17 | 7.16e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| optical path | biconvex N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | 412.498326863225 | 412.498326863225 | 1.14e-13 | 2.70e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| y on the screen | biconvex N-BK7, 656.273 nm, parallel, ray 1 | -0.107215929698795 | -0.107215929698794 | 1.33e-15 | 8.31e-14 | pass | ray conditioning | 2.08e-16 | 1.12e-15 |
+| M | biconvex N-BK7, 656.273 nm, parallel, ray 1 | -0.0253821913931335 | -0.0253821913931335 | 3.47e-18 | 8.33e-16 | pass | ray conditioning | 3.47e-18 | 0.00e+00 |
+| optical path | biconvex N-BK7, 656.273 nm, parallel, ray 1 | 117.115955643857 | 117.115955643857 | 2.84e-14 | 1.98e-13 | pass | ray conditioning | 1.42e-14 | 4.26e-14 |
+| y on the screen | biconvex N-BK7, 656.273 nm, parallel, ray 2 | -0.385395469102797 | -0.385395469102797 | 8.88e-16 | 2.51e-13 | pass | ray conditioning | 2.94e-15 | 3.83e-15 |
+| M | biconvex N-BK7, 656.273 nm, parallel, ray 2 | -0.0765215166012883 | -0.0765215166012883 | 1.39e-17 | 2.52e-15 | pass | ray conditioning | 2.78e-17 | 1.39e-17 |
+| optical path | biconvex N-BK7, 656.273 nm, parallel, ray 2 | 117.130660496597 | 117.130660496597 | 2.84e-14 | 2.11e-13 | pass | ray conditioning | 1.42e-14 | 4.26e-14 |
+| y on the screen | biconvex N-BK7, 656.273 nm, parallel, ray 3 | -0.864447504866726 | -0.86444750486673 | 3.55e-15 | 4.27e-13 | pass | ray conditioning | 9.99e-16 | 2.55e-15 |
+| M | biconvex N-BK7, 656.273 nm, parallel, ray 3 | -0.128825946966569 | -0.128825946966569 | 0.00e+00 | 4.25e-15 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| optical path | biconvex N-BK7, 656.273 nm, parallel, ray 3 | 117.18099102631 | 117.18099102631 | 2.84e-14 | 2.39e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | biconvex N-BK7, 656.273 nm, parallel, ray 4 | -1.71389697637635 | -1.71389697637634 | 1.42e-14 | 6.16e-13 | pass | ray conditioning | 8.88e-16 | 1.51e-14 |
+| M | biconvex N-BK7, 656.273 nm, parallel, ray 4 | -0.183218590286043 | -0.183218590286043 | 5.55e-17 | 6.08e-15 | pass | ray conditioning | 0.00e+00 | 5.55e-17 |
+| optical path | biconvex N-BK7, 656.273 nm, parallel, ray 4 | 117.315479477715 | 117.315479477715 | 4.26e-14 | 2.87e-13 | pass | ray conditioning | 0.00e+00 | 4.26e-14 |
+| y on the screen | biconvex N-BK7, 656.273 nm, parallel, ray 5 | -3.17151773370392 | -3.1715177337039 | 1.42e-14 | 8.28e-13 | pass | ray conditioning | 1.78e-14 | 3.55e-15 |
+| M | biconvex N-BK7, 656.273 nm, parallel, ray 5 | -0.240892071302279 | -0.240892071302279 | 1.39e-16 | 8.08e-15 | pass | ray conditioning | 1.39e-16 | 0.00e+00 |
+| optical path | biconvex N-BK7, 656.273 nm, parallel, ray 5 | 117.627747688027 | 117.627747688027 | 1.42e-14 | 3.65e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| x on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | 0.442677276645868 | 0.442677276645868 | 6.66e-16 | 4.27e-14 | pass | ray conditioning | 2.22e-16 | 4.44e-16 |
+| y on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | -6.25546369417549 | -6.25546369417549 | 3.55e-15 | 3.32e-13 | pass | ray conditioning | 2.66e-15 | 8.88e-16 |
+| L | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.0103960726250907 | -0.0103960726250907 | 5.20e-18 | 5.07e-16 | pass | ray conditioning | 1.73e-18 | 3.47e-18 |
+| M | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.0785831761794255 | -0.0785831761794255 | 2.78e-17 | 6.74e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | 412.958021543047 | 412.958021543047 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | 1.29424234239099 | 1.29424234239099 | 1.33e-15 | 1.30e-13 | pass | ray conditioning | 1.78e-15 | 4.44e-16 |
+| y on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | -5.14692069238028 | -5.14692069238027 | 1.78e-15 | 4.11e-13 | pass | ray conditioning | 1.78e-15 | 3.55e-15 |
+| L | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.0314174860043553 | -0.0314174860043554 | 2.08e-17 | 1.54e-15 | pass | ray conditioning | 6.94e-18 | 1.39e-17 |
+| M | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.106577352787898 | -0.106577352787898 | 0.00e+00 | 6.78e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | 412.838013022524 | 412.838013022524 | 5.68e-14 | 2.60e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | 2.04755675821067 | 2.04755675821067 | 2.66e-15 | 2.20e-13 | pass | ray conditioning | 2.66e-15 | 0.00e+00 |
+| y on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | -4.18101132096448 | -4.18101132096447 | 3.55e-15 | 4.95e-13 | pass | ray conditioning | 5.33e-15 | 1.78e-15 |
+| L | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.0531549300367765 | -0.0531549300367764 | 4.86e-17 | 2.63e-15 | pass | ray conditioning | 4.16e-17 | 6.94e-18 |
+| M | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.135441995043737 | -0.135441995043737 | 2.78e-17 | 6.85e-15 | pass | ray conditioning | 5.55e-17 | 2.78e-17 |
+| optical path | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | 412.690131835863 | 412.690131835863 | 1.14e-13 | 2.62e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | 2.62581007396806 | 2.62581007396806 | 2.66e-15 | 3.13e-13 | pass | ray conditioning | 1.78e-15 | 8.88e-16 |
+| y on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | -3.46284360266225 | -3.46284360266224 | 7.11e-15 | 5.89e-13 | pass | ray conditioning | 7.99e-15 | 8.88e-16 |
+| L | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.0761682133320336 | -0.0761682133320336 | 0.00e+00 | 3.82e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| M | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.165919590408651 | -0.165919590408651 | 5.55e-17 | 6.97e-15 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | 412.545936194661 | 412.545936194661 | 0.00e+00 | 2.65e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | 2.92450839384998 | 2.92450839384999 | 1.24e-14 | 4.10e-13 | pass | ray conditioning | 3.11e-15 | 9.33e-15 |
+| y on the screen | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | -3.13638419189488 | -3.13638419189486 | 1.78e-14 | 7.11e-13 | pass | ray conditioning | 4.44e-15 | 1.33e-14 |
+| L | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.101158861451916 | -0.101158861451916 | 4.16e-17 | 5.19e-15 | pass | ray conditioning | 1.39e-17 | 2.78e-17 |
+| M | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.198938440452113 | -0.198938440452112 | 5.55e-17 | 7.13e-15 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | biconvex N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | 412.462087731726 | 412.462087731726 | 1.14e-13 | 2.69e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, parallel, ray 1 | -0.102195578906181 | -0.102195578906181 | 8.88e-16 | 8.82e-14 | pass | ray conditioning | 4.72e-16 | 4.16e-16 |
+| M | plano-convex, curved side first, 486.133 nm, parallel, ray 1 | -0.0202257523037927 | -0.0202257523037927 | 1.04e-17 | 7.37e-16 | pass | ray conditioning | 3.47e-18 | 6.94e-18 |
+| optical path | plano-convex, curved side first, 486.133 nm, parallel, ray 1 | 114.135295734481 | 114.135295734482 | 2.84e-14 | 1.81e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, parallel, ray 2 | -0.329400337910786 | -0.329400337910785 | 8.88e-16 | 2.66e-13 | pass | ray conditioning | 9.99e-16 | 1.11e-16 |
+| M | plano-convex, curved side first, 486.133 nm, parallel, ray 2 | -0.0609177907210384 | -0.0609177907210384 | 0.00e+00 | 2.22e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | plano-convex, curved side first, 486.133 nm, parallel, ray 2 | 114.144660352373 | 114.144660352373 | 2.84e-14 | 1.94e-13 | pass | ray conditioning | 1.42e-14 | 4.26e-14 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, parallel, ray 3 | -0.627186024739624 | -0.62718602473962 | 3.55e-15 | 4.49e-13 | pass | ray conditioning | 4.44e-15 | 8.88e-16 |
+| M | plano-convex, curved side first, 486.133 nm, parallel, ray 3 | -0.102346851910231 | -0.102346851910231 | 4.16e-17 | 3.72e-15 | pass | ray conditioning | 5.55e-17 | 1.39e-17 |
+| optical path | plano-convex, curved side first, 486.133 nm, parallel, ray 3 | 114.169276504265 | 114.169276504265 | 0.00e+00 | 2.22e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, parallel, ray 4 | -1.05023385792065 | -1.05023385792065 | 3.55e-15 | 6.42e-13 | pass | ray conditioning | 1.55e-15 | 5.11e-15 |
+| M | plano-convex, curved side first, 486.133 nm, parallel, ray 4 | -0.145058198018758 | -0.145058198018758 | 0.00e+00 | 5.27e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | plano-convex, curved side first, 486.133 nm, parallel, ray 4 | 114.222108539842 | 114.222108539842 | 2.84e-14 | 2.65e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, parallel, ray 5 | -1.66661017347734 | -1.66661017347734 | 7.11e-15 | 8.49e-13 | pass | ray conditioning | 1.55e-15 | 8.66e-15 |
+| M | plano-convex, curved side first, 486.133 nm, parallel, ray 5 | -0.189687549503093 | -0.189687549503093 | 8.33e-17 | 6.89e-15 | pass | ray conditioning | 0.00e+00 | 8.33e-17 |
+| optical path | plano-convex, curved side first, 486.133 nm, parallel, ray 5 | 114.326025053079 | 114.326025053079 | 0.00e+00 | 3.26e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 1 | 0.351221689992811 | 0.351221689992809 | 2.44e-15 | 4.67e-14 | pass | ray conditioning | 3.89e-16 | 2.05e-15 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 1 | -6.46681032591971 | -6.46681032591972 | 1.69e-14 | 3.46e-13 | pass | ray conditioning | 3.55e-15 | 2.04e-14 |
+| L | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.00814519506909515 | -0.00814519506909514 | 1.39e-17 | 4.43e-16 | pass | ray conditioning | 0.00e+00 | 1.39e-17 |
+| M | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0773753013793228 | -0.077375301379323 | 1.80e-16 | 6.78e-15 | pass | ray conditioning | 2.78e-17 | 2.08e-16 |
+| optical path | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 1 | 409.996196415216 | 409.996196415217 | 2.27e-13 | 2.57e-12 | pass | ray conditioning | 0.00e+00 | 2.27e-13 |
+| x on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 2 | 1.04510302577615 | 1.04510302577615 | 2.66e-15 | 1.41e-13 | pass | ray conditioning | 6.66e-16 | 2.00e-15 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 2 | -5.54554049395893 | -5.54554049395892 | 7.99e-15 | 4.41e-13 | pass | ray conditioning | 3.55e-15 | 4.44e-15 |
+| L | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.0245484397590582 | -0.0245484397590582 | 1.39e-17 | 1.33e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| M | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.09907249083173 | -0.0990724908317299 | 6.94e-17 | 6.88e-15 | pass | ray conditioning | 2.78e-17 | 4.16e-17 |
+| optical path | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 2 | 409.90367705498 | 409.90367705498 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 3 | 1.69655646295523 | 1.69655646295522 | 4.44e-15 | 2.38e-13 | pass | ray conditioning | 6.66e-16 | 3.77e-15 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 3 | -4.66990364495374 | -4.66990364495376 | 1.51e-14 | 5.40e-13 | pass | ray conditioning | 0.00e+00 | 1.51e-14 |
+| L | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.041508176880289 | -0.0415081768802889 | 5.55e-17 | 2.27e-15 | pass | ray conditioning | 6.94e-18 | 4.86e-17 |
+| M | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.121281794615126 | -0.121281794615126 | 4.16e-17 | 7.04e-15 | pass | ray conditioning | 1.39e-17 | 5.55e-17 |
+| optical path | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 3 | 409.786011031439 | 409.786011031439 | 1.14e-13 | 2.61e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 4 | 2.26383586512242 | 2.26383586512242 | 5.33e-15 | 3.39e-13 | pass | ray conditioning | 2.22e-15 | 3.11e-15 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 4 | -3.89510127225858 | -3.89510127225859 | 1.24e-14 | 6.45e-13 | pass | ray conditioning | 8.88e-16 | 1.15e-14 |
+| L | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.0595578135388101 | -0.0595578135388101 | 2.78e-17 | 3.28e-15 | pass | ray conditioning | 2.08e-17 | 4.86e-17 |
+| M | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.144690881710311 | -0.144690881710312 | 5.55e-17 | 7.25e-15 | pass | ray conditioning | 0.00e+00 | 5.55e-17 |
+| optical path | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 4 | 409.654892371893 | 409.654892371893 | 5.68e-14 | 2.64e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 5 | 2.6951750501574 | 2.69517505015741 | 7.11e-15 | 4.45e-13 | pass | ray conditioning | 3.11e-15 | 4.00e-15 |
+| y on the screen | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 5 | -3.28920603147321 | -3.2892060314732 | 1.42e-14 | 7.63e-13 | pass | ray conditioning | 1.33e-15 | 1.29e-14 |
+| L | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.0793335382086812 | -0.0793335382086812 | 1.39e-17 | 4.43e-15 | pass | ray conditioning | 4.16e-17 | 5.55e-17 |
+| M | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.170105602874788 | -0.170105602874788 | 5.55e-17 | 7.49e-15 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | plano-convex, curved side first, 486.133 nm, skew from (0, 20, -300), ray 5 | 409.530488253501 | 409.530488253501 | 1.14e-13 | 2.69e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, parallel, ray 1 | -0.0800381433664261 | -0.0800381433664257 | 4.44e-16 | 8.74e-14 | pass | ray conditioning | 3.33e-16 | 1.11e-16 |
+| M | plano-convex, curved side first, 587.562 nm, parallel, ray 1 | -0.0200098829369547 | -0.0200098829369547 | 1.39e-17 | 7.29e-16 | pass | ray conditioning | 3.47e-18 | 1.04e-17 |
+| optical path | plano-convex, curved side first, 587.562 nm, parallel, ray 1 | 114.101605410599 | 114.101605410599 | 4.26e-14 | 1.81e-13 | pass | ray conditioning | 0.00e+00 | 4.26e-14 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, parallel, ray 2 | -0.262520140038314 | -0.262520140038309 | 4.44e-15 | 2.64e-13 | pass | ray conditioning | 2.22e-16 | 4.22e-15 |
+| M | plano-convex, curved side first, 587.562 nm, parallel, ray 2 | -0.0602684948481761 | -0.0602684948481761 | 2.08e-17 | 2.19e-15 | pass | ray conditioning | 6.94e-18 | 2.78e-17 |
+| optical path | plano-convex, curved side first, 587.562 nm, parallel, ray 2 | 114.109074043921 | 114.109074043921 | 1.42e-14 | 1.94e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, parallel, ray 3 | -0.514310280454254 | -0.514310280454254 | 0.00e+00 | 4.45e-13 | pass | ray conditioning | 2.22e-16 | 2.22e-16 |
+| M | plano-convex, curved side first, 587.562 nm, parallel, ray 3 | -0.101258999597934 | -0.101258999597934 | 0.00e+00 | 3.68e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | plano-convex, curved side first, 587.562 nm, parallel, ray 3 | 114.129711269684 | 114.129711269684 | 0.00e+00 | 2.21e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, parallel, ray 4 | -0.889064040740543 | -0.889064040740548 | 5.33e-15 | 6.36e-13 | pass | ray conditioning | 1.11e-16 | 5.22e-15 |
+| M | plano-convex, curved side first, 587.562 nm, parallel, ray 4 | -0.14352301109535 | -0.14352301109535 | 5.55e-17 | 5.22e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | plano-convex, curved side first, 587.562 nm, parallel, ray 4 | 114.176068386491 | 114.176068386491 | 7.11e-14 | 2.63e-13 | pass | ray conditioning | 1.42e-14 | 5.68e-14 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, parallel, ray 5 | -1.45350205061741 | -1.45350205061742 | 1.07e-14 | 8.41e-13 | pass | ray conditioning | 2.22e-16 | 1.09e-14 |
+| M | plano-convex, curved side first, 587.562 nm, parallel, ray 5 | -0.187692236266242 | -0.187692236266242 | 0.00e+00 | 6.82e-15 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| optical path | plano-convex, curved side first, 587.562 nm, parallel, ray 5 | 114.270280609484 | 114.270280609484 | 4.26e-14 | 3.24e-13 | pass | ray conditioning | 0.00e+00 | 4.26e-14 |
+| x on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 1 | 0.364619270269355 | 0.364619270269353 | 2.00e-15 | 4.64e-14 | pass | ray conditioning | 6.66e-16 | 1.33e-15 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 1 | -6.44983906292279 | -6.4498390629228 | 1.42e-14 | 3.46e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| L | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.00801565221944662 | -0.00801565221944661 | 1.21e-17 | 4.37e-16 | pass | ray conditioning | 3.47e-18 | 1.56e-17 |
+| M | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0772028556609694 | -0.0772028556609696 | 1.94e-16 | 6.72e-15 | pass | ray conditioning | 0.00e+00 | 1.94e-16 |
+| optical path | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 1 | 409.961490870588 | 409.961490870588 | 1.71e-13 | 2.57e-12 | pass | ray conditioning | 0.00e+00 | 1.71e-13 |
+| x on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 2 | 1.08553659126167 | 1.08553659126167 | 2.66e-15 | 1.40e-13 | pass | ray conditioning | 6.66e-16 | 3.33e-15 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 2 | -5.49238752682972 | -5.49238752682971 | 7.11e-15 | 4.39e-13 | pass | ray conditioning | 8.88e-16 | 7.99e-15 |
+| L | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.0241588367703143 | -0.0241588367703142 | 6.94e-18 | 1.31e-15 | pass | ray conditioning | 3.47e-18 | 3.47e-18 |
+| M | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.0985555289503928 | -0.0985555289503928 | 4.16e-17 | 6.82e-15 | pass | ray conditioning | 0.00e+00 | 4.16e-17 |
+| optical path | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 2 | 409.865852879528 | 409.865852879528 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 3 | 1.76472500572791 | 1.7647250057279 | 2.66e-15 | 2.37e-13 | pass | ray conditioning | 0.00e+00 | 2.66e-15 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 3 | -4.57965415534938 | -4.57965415534939 | 1.69e-14 | 5.36e-13 | pass | ray conditioning | 1.78e-15 | 1.87e-14 |
+| L | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.0408541749621281 | -0.040854174962128 | 6.94e-17 | 2.23e-15 | pass | ray conditioning | 6.94e-18 | 6.25e-17 |
+| M | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.120416838988131 | -0.120416838988132 | 8.33e-17 | 6.98e-15 | pass | ray conditioning | 2.78e-17 | 1.11e-16 |
+| optical path | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 3 | 409.744165335773 | 409.744165335774 | 1.14e-13 | 2.61e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| x on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 4 | 2.36097922984197 | 2.36097922984196 | 7.99e-15 | 3.37e-13 | pass | ray conditioning | 1.33e-15 | 6.66e-15 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 4 | -3.76611300578902 | -3.76611300578903 | 1.24e-14 | 6.40e-13 | pass | ray conditioning | 3.11e-15 | 1.55e-14 |
+| L | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.0586311867204917 | -0.0586311867204917 | 1.39e-17 | 3.23e-15 | pass | ray conditioning | 2.78e-17 | 4.16e-17 |
+| M | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.143469473820713 | -0.143469473820713 | 2.78e-17 | 7.18e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| optical path | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 4 | 409.607745173696 | 409.607745173696 | 5.68e-14 | 2.64e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 5 | 2.8232634207472 | 2.82326342074721 | 9.77e-15 | 4.43e-13 | pass | ray conditioning | 3.55e-15 | 6.22e-15 |
+| y on the screen | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 5 | -3.11885227276234 | -3.11885227276232 | 2.66e-14 | 7.57e-13 | pass | ray conditioning | 2.66e-15 | 2.40e-14 |
+| L | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.0781216653453006 | -0.0781216653453006 | 1.39e-17 | 4.37e-15 | pass | ray conditioning | 4.16e-17 | 2.78e-17 |
+| M | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.16851378164852 | -0.16851378164852 | 1.39e-16 | 7.42e-15 | pass | ray conditioning | 5.55e-17 | 8.33e-17 |
+| optical path | plano-convex, curved side first, 587.562 nm, skew from (0, 20, -300), ray 5 | 409.476077216309 | 409.476077216309 | 5.68e-14 | 2.68e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, parallel, ray 1 | -0.0701917270367431 | -0.0701917270367431 | 0.00e+00 | 8.70e-14 | pass | ray conditioning | 3.75e-16 | 3.75e-16 |
+| M | plano-convex, curved side first, 656.273 nm, parallel, ray 1 | -0.0199139659323483 | -0.0199139659323483 | 0.00e+00 | 7.25e-16 | pass | ray conditioning | 3.47e-18 | 3.47e-18 |
+| optical path | plano-convex, curved side first, 656.273 nm, parallel, ray 1 | 114.086637374049 | 114.086637374049 | 0.00e+00 | 1.81e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, parallel, ray 2 | -0.232801644714298 | -0.232801644714299 | 8.88e-16 | 2.63e-13 | pass | ray conditioning | 2.78e-17 | 9.16e-16 |
+| M | plano-convex, curved side first, 656.273 nm, parallel, ray 2 | -0.0599799899014972 | -0.0599799899014972 | 6.94e-18 | 2.18e-15 | pass | ray conditioning | 6.94e-18 | 1.39e-17 |
+| optical path | plano-convex, curved side first, 656.273 nm, parallel, ray 2 | 114.093275987947 | 114.093275987947 | 0.00e+00 | 1.94e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, parallel, ray 3 | -0.464160502713575 | -0.464160502713572 | 3.55e-15 | 4.43e-13 | pass | ray conditioning | 7.22e-16 | 2.83e-15 |
+| M | plano-convex, curved side first, 656.273 nm, parallel, ray 3 | -0.100775614992452 | -0.100775614992452 | 2.78e-17 | 3.67e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | plano-convex, curved side first, 656.273 nm, parallel, ray 3 | 114.112171422738 | 114.112171422738 | 1.42e-14 | 2.20e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, parallel, ray 4 | -0.817473542751243 | -0.817473542751243 | 0.00e+00 | 6.33e-13 | pass | ray conditioning | 2.66e-15 | 2.66e-15 |
+| M | plano-convex, curved side first, 656.273 nm, parallel, ray 4 | -0.142840824763598 | -0.142840824763597 | 8.33e-17 | 5.19e-15 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | plano-convex, curved side first, 656.273 nm, parallel, ray 4 | 114.155694433083 | 114.155694433083 | 5.68e-14 | 2.62e-13 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, parallel, ray 5 | -1.35887146057055 | -1.35887146057054 | 1.42e-14 | 8.38e-13 | pass | ray conditioning | 1.55e-15 | 1.27e-14 |
+| M | plano-convex, curved side first, 656.273 nm, parallel, ray 5 | -0.186805531651319 | -0.186805531651319 | 8.33e-17 | 6.79e-15 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | plano-convex, curved side first, 656.273 nm, parallel, ray 5 | 114.24565989834 | 114.245659898339 | 2.84e-14 | 3.22e-13 | pass | ray conditioning | 1.42e-14 | 4.26e-14 |
+| x on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 1 | 0.370572999017753 | 0.370572999017751 | 2.11e-15 | 4.63e-14 | pass | ray conditioning | 3.89e-16 | 1.72e-15 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 1 | -6.44229955205761 | -6.44229955205763 | 1.51e-14 | 3.46e-13 | pass | ray conditioning | 1.78e-15 | 1.69e-14 |
+| L | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.00795809257303267 | -0.00795809257303265 | 1.21e-17 | 4.34e-16 | pass | ray conditioning | 3.47e-18 | 1.56e-17 |
+| M | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.077126233025286 | -0.0771262330252862 | 2.08e-16 | 6.69e-15 | pass | ray conditioning | 0.00e+00 | 2.08e-16 |
+| optical path | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 1 | 409.946071773317 | 409.946071773317 | 1.71e-13 | 2.57e-12 | pass | ray conditioning | 0.00e+00 | 1.71e-13 |
+| x on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 2 | 1.10350330388373 | 1.10350330388373 | 8.88e-16 | 1.40e-13 | pass | ray conditioning | 6.66e-16 | 2.22e-16 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 2 | -5.46877199085762 | -5.46877199085761 | 2.66e-15 | 4.39e-13 | pass | ray conditioning | 0.00e+00 | 2.66e-15 |
+| L | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.0239857234997369 | -0.0239857234997369 | 1.39e-17 | 1.30e-15 | pass | ray conditioning | 0.00e+00 | 1.39e-17 |
+| M | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.0983258259844823 | -0.0983258259844822 | 4.16e-17 | 6.79e-15 | pass | ray conditioning | 1.39e-17 | 5.55e-17 |
+| optical path | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 2 | 409.849060661666 | 409.849060661666 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 3 | 1.79501195805007 | 1.79501195805007 | 5.33e-15 | 2.36e-13 | pass | ray conditioning | 1.33e-15 | 4.00e-15 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 3 | -4.53956130139157 | -4.53956130139158 | 9.77e-15 | 5.35e-13 | pass | ray conditioning | 8.88e-16 | 8.88e-15 |
+| L | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.0405635727356614 | -0.0405635727356613 | 4.16e-17 | 2.22e-15 | pass | ray conditioning | 6.94e-18 | 3.47e-17 |
+| M | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.120032500618442 | -0.120032500618442 | 5.55e-17 | 6.95e-15 | pass | ray conditioning | 0.00e+00 | 5.55e-17 |
+| optical path | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 3 | 409.725612749719 | 409.725612749719 | 5.68e-14 | 2.61e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 4 | 2.4041317826553 | 2.40413178265529 | 4.44e-15 | 3.36e-13 | pass | ray conditioning | 1.78e-15 | 2.66e-15 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 4 | -3.70882135468795 | -3.70882135468795 | 1.78e-15 | 6.38e-13 | pass | ray conditioning | 8.88e-16 | 2.66e-15 |
+| L | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.0582194253814127 | -0.0582194253814127 | 6.94e-18 | 3.21e-15 | pass | ray conditioning | 2.08e-17 | 1.39e-17 |
+| M | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.142926721832274 | -0.142926721832274 | 2.78e-17 | 7.15e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| optical path | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 4 | 409.58687995964 | 409.58687995964 | 5.68e-14 | 2.64e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 5 | 2.88014792681681 | 2.88014792681682 | 8.88e-15 | 4.41e-13 | pass | ray conditioning | 1.78e-15 | 7.11e-15 |
+| y on the screen | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 5 | -3.04320776434868 | -3.04320776434865 | 2.31e-14 | 7.54e-13 | pass | ray conditioning | 8.88e-16 | 2.22e-14 |
+| L | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.0775831123426867 | -0.0775831123426866 | 1.39e-17 | 4.34e-15 | pass | ray conditioning | 2.78e-17 | 1.39e-17 |
+| M | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.167806380627393 | -0.167806380627393 | 1.39e-16 | 7.38e-15 | pass | ray conditioning | 2.78e-17 | 1.11e-16 |
+| optical path | plano-convex, curved side first, 656.273 nm, skew from (0, 20, -300), ray 5 | 409.452048608843 | 409.452048608843 | 5.68e-14 | 2.68e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, parallel, ray 1 | -0.0250871918643427 | -0.0250871918643423 | 4.44e-16 | 4.43e-14 | pass | ray conditioning | 4.37e-16 | 8.81e-16 |
+| M | plano-convex, flat side first, 486.133 nm, parallel, ray 1 | -0.0202388886655157 | -0.0202388886655157 | 0.00e+00 | 5.94e-16 | pass | ray conditioning | 3.47e-18 | 3.47e-18 |
+| optical path | plano-convex, flat side first, 486.133 nm, parallel, ray 1 | 114.134529218958 | 114.134529218958 | 1.42e-14 | 1.80e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, parallel, ray 2 | -0.160994382866112 | -0.160994382866107 | 4.44e-15 | 1.38e-13 | pass | ray conditioning | 2.22e-16 | 4.22e-15 |
+| M | plano-convex, flat side first, 486.133 nm, parallel, ray 2 | -0.0612799944016431 | -0.0612799944016431 | 1.39e-17 | 1.81e-15 | pass | ray conditioning | 6.94e-18 | 6.94e-18 |
+| optical path | plano-convex, flat side first, 486.133 nm, parallel, ray 2 | 114.140648671512 | 114.140648671512 | 4.26e-14 | 1.83e-13 | pass | ray conditioning | 1.42e-14 | 5.68e-14 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, parallel, ray 3 | -0.568859210930945 | -0.568859210930942 | 3.55e-15 | 2.47e-13 | pass | ray conditioning | 1.55e-15 | 2.00e-15 |
+| M | plano-convex, flat side first, 486.133 nm, parallel, ray 3 | -0.104097649936835 | -0.104097649936835 | 4.16e-17 | 3.12e-15 | pass | ray conditioning | 1.39e-17 | 2.78e-17 |
+| optical path | plano-convex, flat side first, 486.133 nm, parallel, ray 3 | 114.175636413022 | 114.175636413022 | 1.42e-14 | 1.91e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, parallel, ray 4 | -1.48593014493612 | -1.48593014493612 | 1.78e-15 | 3.89e-13 | pass | ray conditioning | 3.77e-15 | 2.00e-15 |
+| M | plano-convex, flat side first, 486.133 nm, parallel, ray 4 | -0.150200034651584 | -0.150200034651584 | 2.78e-17 | 4.63e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | plano-convex, flat side first, 486.133 nm, parallel, ray 4 | 114.29443891046 | 114.29443891046 | 1.42e-14 | 2.09e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, parallel, ray 5 | -3.26348046943761 | -3.26348046943762 | 1.07e-14 | 5.89e-13 | pass | ray conditioning | 4.44e-15 | 6.22e-15 |
+| M | plano-convex, flat side first, 486.133 nm, parallel, ray 5 | -0.201734948712605 | -0.201734948712605 | 8.33e-17 | 6.46e-15 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | plano-convex, flat side first, 486.133 nm, parallel, ray 5 | 114.610925775306 | 114.610925775306 | 1.42e-14 | 2.49e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| x on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 1 | 0.378904912150253 | 0.378904912150255 | 1.11e-15 | 3.39e-14 | pass | ray conditioning | 7.22e-16 | 3.89e-16 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 1 | -6.16544499494688 | -6.16544499494687 | 5.33e-15 | 3.01e-13 | pass | ray conditioning | 1.78e-15 | 3.55e-15 |
+| L | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.00834103169095711 | -0.0083410316909571 | 8.67e-18 | 4.73e-16 | pass | ray conditioning | 8.67e-18 | 0.00e+00 |
+| M | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0750139222017469 | -0.0750139222017468 | 2.78e-17 | 6.69e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 1 | 409.977104261506 | 409.977104261506 | 5.68e-14 | 2.56e-12 | pass | ray conditioning | 1.14e-13 | 5.68e-14 |
+| x on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 2 | 1.08324647112561 | 1.08324647112561 | 1.78e-15 | 1.05e-13 | pass | ray conditioning | 6.66e-16 | 1.11e-15 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 2 | -5.2615502030111 | -5.26155020301109 | 7.11e-15 | 3.34e-13 | pass | ray conditioning | 8.88e-16 | 6.22e-15 |
+| L | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.0253971939347791 | -0.025397193934779 | 1.39e-17 | 1.45e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| M | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.0978971255481188 | -0.0978971255481188 | 4.16e-17 | 6.70e-15 | pass | ray conditioning | 2.78e-17 | 1.39e-17 |
+| optical path | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 2 | 409.887629198318 | 409.887629198318 | 5.68e-14 | 2.57e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 3 | 1.64361575511364 | 1.64361575511365 | 3.55e-15 | 1.81e-13 | pass | ray conditioning | 4.00e-15 | 4.44e-16 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 3 | -4.57579434566637 | -4.57579434566637 | 3.55e-15 | 3.80e-13 | pass | ray conditioning | 4.44e-15 | 8.88e-16 |
+| L | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.0434328992785263 | -0.0434328992785262 | 4.86e-17 | 2.51e-15 | pass | ray conditioning | 4.16e-17 | 6.94e-18 |
+| M | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.122206533639172 | -0.122206533639172 | 6.94e-17 | 6.80e-15 | pass | ray conditioning | 4.16e-17 | 2.78e-17 |
+| optical path | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 3 | 409.793908486686 | 409.793908486686 | 5.68e-14 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 4 | 1.95165215856931 | 1.9516521585693 | 8.88e-15 | 2.67e-13 | pass | ray conditioning | 2.89e-15 | 6.00e-15 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 4 | -4.25824642915096 | -4.25824642915097 | 1.24e-14 | 4.50e-13 | pass | ray conditioning | 3.55e-15 | 8.88e-15 |
+| L | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.0631558968880699 | -0.0631558968880699 | 5.55e-17 | 3.72e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| M | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.148902943068263 | -0.148902943068263 | 5.55e-17 | 7.01e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 4 | 409.736125083426 | 409.736125083426 | 5.68e-14 | 2.59e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 5 | 1.85304730680746 | 1.85304730680746 | 7.11e-15 | 3.70e-13 | pass | ray conditioning | 8.44e-15 | 1.33e-15 |
+| y on the screen | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 5 | -4.52470272793243 | -4.52470272793242 | 1.07e-14 | 5.65e-13 | pass | ray conditioning | 1.24e-14 | 1.78e-15 |
+| L | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.0855525386767432 | -0.0855525386767431 | 5.55e-17 | 5.21e-15 | pass | ray conditioning | 9.71e-17 | 4.16e-17 |
+| M | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.17933105257552 | -0.17933105257552 | 8.33e-17 | 7.33e-15 | pass | ray conditioning | 1.11e-16 | 2.78e-17 |
+| optical path | plano-convex, flat side first, 486.133 nm, skew from (0, 20, -300), ray 5 | 409.789841770013 | 409.789841770013 | 5.68e-14 | 2.61e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, parallel, ray 1 | -0.00345270791187957 | -0.00345270791188002 | 4.44e-16 | 4.37e-14 | pass | ray conditioning | 4.59e-16 | 1.47e-17 |
+| M | plano-convex, flat side first, 587.562 nm, parallel, ray 1 | -0.0200227589974261 | -0.0200227589974261 | 6.94e-18 | 5.87e-16 | pass | ray conditioning | 3.47e-18 | 3.47e-18 |
+| optical path | plano-convex, flat side first, 587.562 nm, parallel, ray 1 | 114.100852047795 | 114.100852047795 | 0.00e+00 | 1.80e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, parallel, ray 2 | -0.0947469402245202 | -0.0947469402245193 | 8.88e-16 | 1.36e-13 | pass | ray conditioning | 8.60e-16 | 1.75e-15 |
+| M | plano-convex, flat side first, 587.562 nm, parallel, ray 2 | -0.0606235026342037 | -0.0606235026342037 | 0.00e+00 | 1.79e-15 | pass | ray conditioning | 6.94e-18 | 6.94e-18 |
+| optical path | plano-convex, flat side first, 587.562 nm, parallel, ray 2 | 114.105102025576 | 114.105102025576 | 1.42e-14 | 1.83e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, parallel, ray 3 | -0.453631226847495 | -0.453631226847495 | 0.00e+00 | 2.44e-13 | pass | ray conditioning | 4.05e-15 | 4.05e-15 |
+| M | plano-convex, flat side first, 587.562 nm, parallel, ray 3 | -0.102974815741772 | -0.102974815741772 | 0.00e+00 | 3.09e-15 | pass | ray conditioning | 4.16e-17 | 4.16e-17 |
+| optical path | plano-convex, flat side first, 587.562 nm, parallel, ray 3 | 114.135695057606 | 114.135695057606 | 1.42e-14 | 1.90e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, parallel, ray 4 | -1.31311539695959 | -1.3131153969596 | 1.60e-14 | 3.83e-13 | pass | ray conditioning | 5.33e-15 | 1.07e-14 |
+| M | plano-convex, flat side first, 587.562 nm, parallel, ray 4 | -0.14856107954442 | -0.14856107954442 | 8.33e-17 | 4.58e-15 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | plano-convex, flat side first, 587.562 nm, parallel, ray 4 | 114.245941826806 | 114.245941826806 | 4.26e-14 | 2.07e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, parallel, ray 5 | -3.01725348819798 | -3.01725348819799 | 1.42e-14 | 5.80e-13 | pass | ray conditioning | 6.22e-15 | 7.99e-15 |
+| M | plano-convex, flat side first, 587.562 nm, parallel, ray 5 | -0.199492388128427 | -0.199492388128427 | 8.33e-17 | 6.39e-15 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | plano-convex, flat side first, 587.562 nm, parallel, ray 5 | 114.546116370421 | 114.546116370421 | 1.42e-14 | 2.46e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 1 | 0.392123758156658 | 0.392123758156659 | 9.99e-16 | 3.39e-14 | pass | ray conditioning | 3.33e-16 | 6.66e-16 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 1 | -6.15056580141304 | -6.15056580141304 | 5.33e-15 | 3.01e-13 | pass | ray conditioning | 8.88e-16 | 4.44e-15 |
+| L | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.00820994562097327 | -0.00820994562097327 | 8.67e-18 | 4.67e-16 | pass | ray conditioning | 5.20e-18 | 3.47e-18 |
+| M | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0748577568055889 | -0.0748577568055888 | 4.16e-17 | 6.62e-15 | pass | ray conditioning | 2.78e-17 | 1.39e-17 |
+| optical path | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 1 | 409.942574684632 | 409.942574684633 | 5.68e-14 | 2.56e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 2 | 1.12377708285895 | 1.12377708285896 | 2.66e-15 | 1.05e-13 | pass | ray conditioning | 2.22e-15 | 4.44e-16 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 2 | -5.2098381591034 | -5.2098381591034 | 3.55e-15 | 3.33e-13 | pass | ray conditioning | 2.66e-15 | 8.88e-16 |
+| L | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.0249984790783327 | -0.0249984790783326 | 2.43e-17 | 1.43e-15 | pass | ray conditioning | 2.78e-17 | 3.47e-18 |
+| M | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.0973834563226088 | -0.0973834563226088 | 2.78e-17 | 6.64e-15 | pass | ray conditioning | 4.16e-17 | 1.39e-17 |
+| optical path | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 2 | 409.849952600975 | 409.849952600975 | 0.00e+00 | 2.57e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 3 | 1.71385950678401 | 1.71385950678401 | 1.78e-15 | 1.80e-13 | pass | ray conditioning | 2.22e-15 | 4.44e-16 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 3 | -4.48370152465838 | -4.48370152465838 | 1.78e-15 | 3.77e-13 | pass | ray conditioning | 5.33e-15 | 3.55e-15 |
+| L | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.0427514583170184 | -0.0427514583170183 | 3.47e-17 | 2.48e-15 | pass | ray conditioning | 3.47e-17 | 0.00e+00 |
+| M | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.121314389739278 | -0.121314389739278 | 5.55e-17 | 6.74e-15 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 3 | 409.75157339613 | 409.75157339613 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 4 | 2.05602509503189 | 2.0560250950319 | 9.77e-15 | 2.65e-13 | pass | ray conditioning | 8.88e-15 | 8.88e-16 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 4 | -4.11942043630301 | -4.119420436303 | 1.07e-14 | 4.45e-13 | pass | ray conditioning | 1.24e-14 | 1.78e-15 |
+| L | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.0621644066223381 | -0.062164406622338 | 9.71e-17 | 3.68e-15 | pass | ray conditioning | 9.71e-17 | 0.00e+00 |
+| M | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.147594888964393 | -0.147594888964393 | 1.11e-16 | 6.94e-15 | pass | ray conditioning | 1.11e-16 | 0.00e+00 |
+| optical path | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 4 | 409.686286895889 | 409.686286895889 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 5 | 1.99924738464559 | 1.9992473846456 | 1.42e-14 | 3.67e-13 | pass | ray conditioning | 6.88e-15 | 7.33e-15 |
+| y on the screen | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 5 | -4.32817942252687 | -4.32817942252685 | 1.42e-14 | 5.56e-13 | pass | ray conditioning | 7.99e-15 | 6.22e-15 |
+| L | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.0842048750629344 | -0.0842048750629342 | 1.25e-16 | 5.14e-15 | pass | ray conditioning | 6.94e-17 | 5.55e-17 |
+| M | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.177544272077817 | -0.177544272077817 | 1.39e-16 | 7.25e-15 | pass | ray conditioning | 8.33e-17 | 5.55e-17 |
+| optical path | plano-convex, flat side first, 587.562 nm, skew from (0, 20, -300), ray 5 | 409.72697234487 | 409.72697234487 | 0.00e+00 | 2.61e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, parallel, ray 1 | 0.00615995405699765 | 0.00615995405699588 | 1.78e-15 | 4.34e-14 | pass | ray conditioning | 6.75e-16 | 1.10e-15 |
+| M | plano-convex, flat side first, 656.273 nm, parallel, ray 1 | -0.0199267270804811 | -0.0199267270804811 | 1.04e-17 | 5.85e-16 | pass | ray conditioning | 6.94e-18 | 3.47e-18 |
+| optical path | plano-convex, flat side first, 656.273 nm, parallel, ray 1 | 114.085889835563 | 114.085889835563 | 4.26e-14 | 1.80e-13 | pass | ray conditioning | 0.00e+00 | 4.26e-14 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, parallel, ray 2 | -0.0653155400218637 | -0.0653155400218655 | 1.78e-15 | 1.35e-13 | pass | ray conditioning | 2.90e-15 | 4.68e-15 |
+| M | plano-convex, flat side first, 656.273 nm, parallel, ray 2 | -0.0603318212240814 | -0.0603318212240813 | 2.78e-17 | 1.78e-15 | pass | ray conditioning | 3.47e-17 | 6.94e-18 |
+| optical path | plano-convex, flat side first, 656.273 nm, parallel, ray 2 | 114.089321859155 | 114.089321859155 | 7.11e-14 | 1.83e-13 | pass | ray conditioning | 1.42e-14 | 5.68e-14 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, parallel, ray 3 | -0.402453666706958 | -0.402453666706959 | 1.78e-15 | 2.42e-13 | pass | ray conditioning | 1.05e-15 | 7.22e-16 |
+| M | plano-convex, flat side first, 656.273 nm, parallel, ray 3 | -0.102475991647726 | -0.102475991647726 | 0.00e+00 | 3.08e-15 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| optical path | plano-convex, flat side first, 656.273 nm, parallel, ray 3 | 114.117991709949 | 114.117991709949 | 1.42e-14 | 1.90e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, parallel, ray 4 | -1.2363980290252 | -1.23639802902521 | 1.07e-14 | 3.80e-13 | pass | ray conditioning | 6.00e-15 | 1.67e-14 |
+| M | plano-convex, flat side first, 656.273 nm, parallel, ray 4 | -0.147833107507892 | -0.147833107507892 | 2.78e-17 | 4.55e-15 | pass | ray conditioning | 5.55e-17 | 8.33e-17 |
+| optical path | plano-convex, flat side first, 656.273 nm, parallel, ray 4 | 114.224494326218 | 114.224494326218 | 5.68e-14 | 2.07e-13 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, parallel, ray 5 | -2.90803412378686 | -2.90803412378688 | 2.49e-14 | 5.76e-13 | pass | ray conditioning | 3.11e-15 | 2.18e-14 |
+| M | plano-convex, flat side first, 656.273 nm, parallel, ray 5 | -0.198496644600344 | -0.198496644600344 | 1.11e-16 | 6.36e-15 | pass | ray conditioning | 2.78e-17 | 8.33e-17 |
+| optical path | plano-convex, flat side first, 656.273 nm, parallel, ray 5 | 114.51753395036 | 114.51753395036 | 7.11e-14 | 2.45e-13 | pass | ray conditioning | 1.42e-14 | 5.68e-14 |
+| x on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 1 | 0.397997526462737 | 0.397997526462737 | 1.11e-16 | 3.39e-14 | pass | ray conditioning | 2.78e-16 | 3.89e-16 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 1 | -6.14396099565132 | -6.14396099565132 | 8.88e-16 | 3.00e-13 | pass | ray conditioning | 8.88e-16 | 1.78e-15 |
+| L | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.00815169790184688 | -0.00815169790184688 | 1.73e-18 | 4.65e-16 | pass | ray conditioning | 0.00e+00 | 1.73e-18 |
+| M | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.0747884088649242 | -0.0747884088649242 | 1.39e-17 | 6.60e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| optical path | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 1 | 409.927233898733 | 409.927233898733 | 5.68e-14 | 2.56e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 2 | 1.14178421761205 | 1.14178421761205 | 2.22e-15 | 1.05e-13 | pass | ray conditioning | 2.00e-15 | 2.22e-16 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 2 | -5.18687063880206 | -5.18687063880206 | 5.33e-15 | 3.32e-13 | pass | ray conditioning | 5.33e-15 | 0.00e+00 |
+| L | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.0248213208758243 | -0.0248213208758243 | 1.73e-17 | 1.42e-15 | pass | ray conditioning | 1.73e-17 | 0.00e+00 |
+| M | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.0971552632350217 | -0.0971552632350217 | 4.16e-17 | 6.61e-15 | pass | ray conditioning | 4.16e-17 | 0.00e+00 |
+| optical path | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 2 | 409.833226378825 | 409.833226378825 | 0.00e+00 | 2.57e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 3 | 1.74505922317074 | 1.74505922317074 | 8.88e-16 | 1.80e-13 | pass | ray conditioning | 2.00e-15 | 1.11e-15 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 3 | -4.44280595510534 | -4.44280595510533 | 8.88e-15 | 3.76e-13 | pass | ray conditioning | 4.44e-15 | 4.44e-15 |
+| L | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.0424487138200581 | -0.0424487138200581 | 6.94e-18 | 2.46e-15 | pass | ray conditioning | 2.08e-17 | 1.39e-17 |
+| M | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.120918074099532 | -0.120918074099532 | 6.94e-17 | 6.71e-15 | pass | ray conditioning | 4.16e-17 | 2.78e-17 |
+| optical path | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 3 | 409.732807715898 | 409.732807715898 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 4 | 2.10236291547538 | 2.10236291547538 | 2.66e-15 | 2.64e-13 | pass | ray conditioning | 0.00e+00 | 2.66e-15 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 4 | -4.05779784939659 | -4.05779784939658 | 5.33e-15 | 4.43e-13 | pass | ray conditioning | 0.00e+00 | 5.33e-15 |
+| L | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.0617240051981452 | -0.0617240051981451 | 1.39e-17 | 3.66e-15 | pass | ray conditioning | 1.39e-17 | 2.78e-17 |
+| M | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.14701390746368 | -0.14701390746368 | 2.78e-17 | 6.90e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| optical path | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 4 | 409.664245251301 | 409.664245251301 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 5 | 2.0641082293893 | 2.0641082293893 | 3.55e-15 | 3.66e-13 | pass | ray conditioning | 5.77e-15 | 2.22e-15 |
+| y on the screen | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 5 | -4.24100840185937 | -4.24100840185937 | 3.55e-15 | 5.52e-13 | pass | ray conditioning | 7.11e-15 | 1.07e-14 |
+| L | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.0836064677936419 | -0.0836064677936419 | 5.55e-17 | 5.11e-15 | pass | ray conditioning | 8.33e-17 | 2.78e-17 |
+| M | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.176750904616828 | -0.176750904616828 | 2.78e-17 | 7.22e-15 | pass | ray conditioning | 8.33e-17 | 5.55e-17 |
+| optical path | plano-convex, flat side first, 656.273 nm, skew from (0, 20, -300), ray 5 | 409.699248515475 | 409.699248515475 | 5.68e-14 | 2.61e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| y on the screen | biconcave N-BK7, 486.133 nm, parallel, ray 1 | 4.12203640838166 | 4.12203640838166 | 0.00e+00 | 1.15e-13 | pass | ray conditioning | 1.78e-15 | 1.78e-15 |
+| M | biconcave N-BK7, 486.133 nm, parallel, ray 1 | 0.0210113305843197 | 0.0210113305843197 | 0.00e+00 | 6.91e-16 | pass | ray conditioning | 6.94e-18 | 6.94e-18 |
+| optical path | biconcave N-BK7, 486.133 nm, parallel, ray 1 | 109.610430848383 | 109.610430848383 | 0.00e+00 | 1.56e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | biconcave N-BK7, 486.133 nm, parallel, ray 2 | 12.3948946026386 | 12.3948946026386 | 0.00e+00 | 3.46e-13 | pass | ray conditioning | 1.78e-15 | 1.78e-15 |
+| M | biconcave N-BK7, 486.133 nm, parallel, ray 2 | 0.0632452536485262 | 0.0632452536485262 | 1.39e-17 | 2.08e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| optical path | biconcave N-BK7, 486.133 nm, parallel, ray 2 | 109.958863263807 | 109.958863263807 | 1.42e-14 | 1.75e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | biconcave N-BK7, 486.133 nm, parallel, ray 3 | 20.7564729598899 | 20.7564729598899 | 0.00e+00 | 5.82e-13 | pass | ray conditioning | 3.55e-15 | 3.55e-15 |
+| M | biconcave N-BK7, 486.133 nm, parallel, ray 3 | 0.106128334861354 | 0.106128334861354 | 2.78e-17 | 3.50e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconcave N-BK7, 486.133 nm, parallel, ray 3 | 110.666796026768 | 110.666796026768 | 4.26e-14 | 2.13e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | biconcave N-BK7, 486.133 nm, parallel, ray 4 | 29.2743580792258 | 29.2743580792259 | 3.55e-15 | 8.30e-13 | pass | ray conditioning | 0.00e+00 | 3.55e-15 |
+| M | biconcave N-BK7, 486.133 nm, parallel, ray 4 | 0.15014765116623 | 0.150147651166229 | 2.78e-17 | 4.97e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconcave N-BK7, 486.133 nm, parallel, ray 4 | 111.757975429798 | 111.757975429798 | 2.84e-14 | 2.72e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | biconcave N-BK7, 486.133 nm, parallel, ray 5 | 38.0310213613235 | 38.0310213613235 | 7.11e-15 | 1.09e-12 | pass | ray conditioning | 1.42e-14 | 7.11e-15 |
+| M | biconcave N-BK7, 486.133 nm, parallel, ray 5 | 0.195883689075324 | 0.195883689075324 | 1.11e-16 | 6.53e-15 | pass | ray conditioning | 1.11e-16 | 0.00e+00 |
+| optical path | biconcave N-BK7, 486.133 nm, parallel, ray 5 | 113.272613431397 | 113.272613431397 | 4.26e-14 | 3.56e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| x on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | 2.88724018110505 | 2.88724018110504 | 2.22e-15 | 1.23e-13 | pass | ray conditioning | 8.88e-16 | 1.33e-15 |
+| y on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | -3.01056874914343 | -3.01056874914343 | 1.33e-15 | 1.37e-12 | pass | ray conditioning | 6.66e-15 | 7.99e-15 |
+| L | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | 0.0166519161118895 | 0.0166519161118895 | 1.39e-17 | 7.70e-16 | pass | ray conditioning | 1.04e-17 | 3.47e-18 |
+| M | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0450191344675967 | -0.0450191344675967 | 1.39e-17 | 7.99e-15 | pass | ray conditioning | 4.16e-17 | 5.55e-17 |
+| optical path | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 1 | 405.271688780917 | 405.271688780917 | 1.14e-13 | 2.56e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| x on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | 8.668515428819 | 8.668515428819 | 0.00e+00 | 3.67e-13 | pass | ray conditioning | 1.78e-15 | 1.78e-15 |
+| y on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | 4.70485779746652 | 4.70485779746652 | 8.88e-16 | 1.17e-12 | pass | ray conditioning | 8.88e-16 | 0.00e+00 |
+| L | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | 0.0500532531133125 | 0.0500532531133124 | 2.08e-17 | 2.32e-15 | pass | ray conditioning | 2.08e-17 | 0.00e+00 |
+| M | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.000482422684990911 | -0.000482422684990921 | 1.04e-17 | 6.21e-15 | pass | ray conditioning | 5.26e-18 | 5.10e-18 |
+| optical path | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 2 | 405.288820810363 | 405.288820810363 | 5.68e-14 | 2.54e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | 14.5029877998452 | 14.5029877998452 | 1.78e-15 | 6.17e-13 | pass | ray conditioning | 0.00e+00 | 1.78e-15 |
+| y on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | 12.4822342368973 | 12.4822342368973 | 5.33e-15 | 1.11e-12 | pass | ray conditioning | 5.33e-15 | 0.00e+00 |
+| L | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | 0.0838234907113545 | 0.0838234907113545 | 0.00e+00 | 3.89e-15 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| M | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | 0.0445910770619737 | 0.0445910770619737 | 2.78e-17 | 5.86e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 3 | 405.850763026333 | 405.850763026333 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | 20.449518974385 | 20.449518974385 | 7.11e-15 | 8.78e-13 | pass | ray conditioning | 3.55e-15 | 1.07e-14 |
+| y on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | 20.3985542509527 | 20.3985542509527 | 7.11e-15 | 1.14e-12 | pass | ray conditioning | 7.11e-15 | 0.00e+00 |
+| L | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | 0.118281773062775 | 0.118281773062775 | 1.39e-17 | 5.52e-15 | pass | ray conditioning | 5.55e-17 | 4.16e-17 |
+| M | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | 0.0906249699262511 | 0.090624969926251 | 5.55e-17 | 6.29e-15 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 4 | 406.986777529445 | 406.986777529445 | 0.00e+00 | 2.67e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | 26.5810276043135 | 26.5810276043135 | 7.11e-15 | 1.16e-12 | pass | ray conditioning | 0.00e+00 | 7.11e-15 |
+| y on the screen | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | 28.5479628835806 | 28.5479628835806 | 2.13e-14 | 1.19e-12 | pass | ray conditioning | 3.55e-15 | 2.49e-14 |
+| L | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | 0.153819167562361 | 0.153819167562361 | 5.55e-17 | 7.24e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| M | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | 0.13813668951698 | 0.13813668951698 | 1.39e-16 | 6.75e-15 | pass | ray conditioning | 0.00e+00 | 1.39e-16 |
+| optical path | biconcave N-BK7, 486.133 nm, skew from (0, 20, -300), ray 5 | 408.753049464711 | 408.753049464711 | 1.14e-13 | 2.79e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| y on the screen | biconcave N-BK7, 587.562 nm, parallel, ray 1 | 4.0993705592719 | 4.0993705592719 | 8.88e-16 | 1.14e-13 | pass | ray conditioning | 0.00e+00 | 8.88e-16 |
+| M | biconcave N-BK7, 587.562 nm, parallel, ray 1 | 0.0207862418642972 | 0.0207862418642972 | 3.47e-18 | 6.84e-16 | pass | ray conditioning | 3.47e-18 | 0.00e+00 |
+| optical path | biconcave N-BK7, 587.562 nm, parallel, ray 1 | 109.593002593179 | 109.593002593179 | 1.42e-14 | 1.56e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| y on the screen | biconcave N-BK7, 587.562 nm, parallel, ray 2 | 12.3262580893282 | 12.3262580893282 | 3.55e-15 | 3.43e-13 | pass | ray conditioning | 3.55e-15 | 0.00e+00 |
+| M | biconcave N-BK7, 587.562 nm, parallel, ray 2 | 0.0625665467224165 | 0.0625665467224165 | 2.78e-17 | 2.06e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconcave N-BK7, 587.562 nm, parallel, ray 2 | 109.935780333528 | 109.935780333528 | 0.00e+00 | 1.74e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | biconcave N-BK7, 587.562 nm, parallel, ray 3 | 20.6398662591951 | 20.6398662591951 | 0.00e+00 | 5.78e-13 | pass | ray conditioning | 3.55e-15 | 3.55e-15 |
+| M | biconcave N-BK7, 587.562 nm, parallel, ray 3 | 0.104985312863895 | 0.104985312863895 | 1.39e-17 | 3.46e-15 | pass | ray conditioning | 2.78e-17 | 1.39e-17 |
+| optical path | biconcave N-BK7, 587.562 nm, parallel, ray 3 | 110.632077363247 | 110.632077363247 | 5.68e-14 | 2.12e-13 | pass | ray conditioning | 1.42e-14 | 4.26e-14 |
+| y on the screen | biconcave N-BK7, 587.562 nm, parallel, ray 4 | 29.1061472034656 | 29.1061472034656 | 7.11e-15 | 8.24e-13 | pass | ray conditioning | 7.11e-15 | 0.00e+00 |
+| M | biconcave N-BK7, 587.562 nm, parallel, ray 4 | 0.148521135969974 | 0.148521135969974 | 8.33e-17 | 4.92e-15 | pass | ray conditioning | 5.55e-17 | 2.78e-17 |
+| optical path | biconcave N-BK7, 587.562 nm, parallel, ray 4 | 111.704918994257 | 111.704918994257 | 0.00e+00 | 2.70e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | biconcave N-BK7, 587.562 nm, parallel, ray 5 | 37.8053792165249 | 37.8053792165249 | 2.13e-14 | 1.08e-12 | pass | ray conditioning | 7.11e-15 | 1.42e-14 |
+| M | biconcave N-BK7, 587.562 nm, parallel, ray 5 | 0.193743588437347 | 0.193743588437347 | 1.39e-16 | 6.46e-15 | pass | ray conditioning | 8.33e-17 | 5.55e-17 |
+| optical path | biconcave N-BK7, 587.562 nm, parallel, ray 5 | 113.193234174279 | 113.193234174279 | 2.84e-14 | 3.53e-13 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| x on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | 2.87364025710766 | 2.87364025710766 | 8.88e-16 | 1.22e-13 | pass | ray conditioning | 0.00e+00 | 8.88e-16 |
+| y on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | -3.02875620574402 | -3.02875620574403 | 3.55e-15 | 1.36e-12 | pass | ray conditioning | 5.33e-15 | 8.88e-15 |
+| L | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | 0.0165165401937189 | 0.0165165401937189 | 6.94e-18 | 7.64e-16 | pass | ray conditioning | 3.47e-18 | 3.47e-18 |
+| M | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0451949018258358 | -0.0451949018258358 | 3.47e-17 | 7.94e-15 | pass | ray conditioning | 2.78e-17 | 6.25e-17 |
+| optical path | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 1 | 405.255328671628 | 405.255328671628 | 5.68e-14 | 2.56e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | 8.62747413293386 | 8.62747413293386 | 5.33e-15 | 3.65e-13 | pass | ray conditioning | 1.78e-15 | 3.55e-15 |
+| y on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | 4.65013620476923 | 4.65013620476922 | 2.66e-15 | 1.16e-12 | pass | ray conditioning | 1.78e-15 | 8.88e-16 |
+| L | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | 0.0496455440724527 | 0.0496455440724527 | 1.39e-17 | 2.30e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| M | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.00102194276727579 | -0.00102194276727582 | 3.10e-17 | 6.17e-15 | pass | ray conditioning | 1.58e-17 | 1.52e-17 |
+| optical path | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 2 | 405.268068822413 | 405.268068822413 | 5.68e-14 | 2.54e-12 | pass | ray conditioning | 5.68e-14 | 1.14e-13 |
+| x on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | 14.4332176986907 | 14.4332176986907 | 3.55e-15 | 6.14e-13 | pass | ray conditioning | 1.78e-15 | 5.33e-15 |
+| y on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | 12.3894999199893 | 12.3894999199893 | 5.33e-15 | 1.11e-12 | pass | ray conditioning | 0.00e+00 | 5.33e-15 |
+| L | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | 0.0831373888894269 | 0.0831373888894269 | 0.00e+00 | 3.86e-15 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| M | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | 0.0436791079545012 | 0.0436791079545013 | 2.08e-17 | 5.79e-15 | pass | ray conditioning | 1.39e-17 | 6.94e-18 |
+| optical path | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 3 | 405.818454371132 | 405.818454371132 | 5.68e-14 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | 20.3483648266559 | 20.3483648266559 | 3.55e-15 | 8.73e-13 | pass | ray conditioning | 1.07e-14 | 7.11e-15 |
+| y on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | 20.2645548734786 | 20.2645548734786 | 0.00e+00 | 1.14e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| L | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | 0.117305687497549 | 0.117305687497549 | 2.78e-17 | 5.47e-15 | pass | ray conditioning | 6.94e-17 | 4.16e-17 |
+| M | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | 0.0893244953139549 | 0.0893244953139549 | 2.78e-17 | 6.22e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 4 | 406.934871427322 | 406.934871427322 | 5.68e-14 | 2.66e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | 26.4439557178352 | 26.4439557178352 | 1.42e-14 | 1.15e-12 | pass | ray conditioning | 7.11e-15 | 7.11e-15 |
+| y on the screen | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | 28.3670444211849 | 28.3670444211848 | 2.49e-14 | 1.18e-12 | pass | ray conditioning | 7.11e-15 | 1.78e-14 |
+| L | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | 0.152534176589939 | 0.152534176589939 | 2.78e-17 | 7.17e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| M | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | 0.136421913288424 | 0.136421913288424 | 1.11e-16 | 6.67e-15 | pass | ray conditioning | 5.55e-17 | 5.55e-17 |
+| optical path | biconcave N-BK7, 587.562 nm, skew from (0, 20, -300), ray 5 | 408.671766718174 | 408.671766718174 | 1.14e-13 | 2.79e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| y on the screen | biconcave N-BK7, 656.273 nm, parallel, ray 1 | 4.08929961486516 | 4.08929961486516 | 8.88e-16 | 1.14e-13 | pass | ray conditioning | 8.88e-16 | 0.00e+00 |
+| M | biconcave N-BK7, 656.273 nm, parallel, ray 1 | 0.0206862323683903 | 0.0206862323683903 | 3.47e-18 | 6.80e-16 | pass | ray conditioning | 0.00e+00 | 3.47e-18 |
+| optical path | biconcave N-BK7, 656.273 nm, parallel, ray 1 | 109.585260375443 | 109.585260375443 | 0.00e+00 | 1.56e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| y on the screen | biconcave N-BK7, 656.273 nm, parallel, ray 2 | 12.2957645626772 | 12.2957645626772 | 0.00e+00 | 3.42e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| M | biconcave N-BK7, 656.273 nm, parallel, ray 2 | 0.0622649977188362 | 0.0622649977188362 | 6.94e-18 | 2.05e-15 | pass | ray conditioning | 6.94e-18 | 0.00e+00 |
+| optical path | biconcave N-BK7, 656.273 nm, parallel, ray 2 | 109.925539181648 | 109.925539181648 | 1.42e-14 | 1.74e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | biconcave N-BK7, 656.273 nm, parallel, ray 3 | 20.5880721218719 | 20.5880721218719 | 3.55e-15 | 5.77e-13 | pass | ray conditioning | 7.11e-15 | 3.55e-15 |
+| M | biconcave N-BK7, 656.273 nm, parallel, ray 3 | 0.104477498411615 | 0.104477498411615 | 5.55e-17 | 3.45e-15 | pass | ray conditioning | 8.33e-17 | 2.78e-17 |
+| optical path | biconcave N-BK7, 656.273 nm, parallel, ray 3 | 110.616695722253 | 110.616695722253 | 1.42e-14 | 2.11e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | biconcave N-BK7, 656.273 nm, parallel, ray 4 | 29.0314580209565 | 29.0314580209565 | 3.55e-15 | 8.21e-13 | pass | ray conditioning | 3.55e-15 | 7.11e-15 |
+| M | biconcave N-BK7, 656.273 nm, parallel, ray 4 | 0.147798587313815 | 0.147798587313815 | 5.55e-17 | 4.90e-15 | pass | ray conditioning | 8.33e-17 | 2.78e-17 |
+| optical path | biconcave N-BK7, 656.273 nm, parallel, ray 4 | 111.681440558405 | 111.681440558405 | 7.11e-14 | 2.69e-13 | pass | ray conditioning | 1.42e-14 | 5.68e-14 |
+| y on the screen | biconcave N-BK7, 656.273 nm, parallel, ray 5 | 37.7052417097963 | 37.7052417097963 | 0.00e+00 | 1.08e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| M | biconcave N-BK7, 656.273 nm, parallel, ray 5 | 0.192793028215093 | 0.192793028215093 | 0.00e+00 | 6.43e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | biconcave N-BK7, 656.273 nm, parallel, ray 5 | 113.158143455043 | 113.158143455043 | 0.00e+00 | 3.51e-13 | pass | ray conditioning | 1.42e-14 | 1.42e-14 |
+| x on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | 2.86759737985876 | 2.86759737985876 | 8.88e-16 | 1.22e-13 | pass | ray conditioning | 8.88e-16 | 0.00e+00 |
+| y on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | -3.03683757390167 | -3.03683757390167 | 4.88e-15 | 1.36e-12 | pass | ray conditioning | 5.33e-15 | 1.02e-14 |
+| L | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | 0.0164563900203684 | 0.0164563900203684 | 0.00e+00 | 7.61e-16 | pass | ray conditioning | 3.47e-18 | 3.47e-18 |
+| M | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.0452729871180985 | -0.0452729871180985 | 4.16e-17 | 7.91e-15 | pass | ray conditioning | 2.78e-17 | 6.94e-17 |
+| optical path | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 1 | 405.248061019369 | 405.248061019369 | 5.68e-14 | 2.56e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | 8.60923990981171 | 8.60923990981171 | 3.55e-15 | 3.64e-13 | pass | ray conditioning | 1.78e-15 | 1.78e-15 |
+| y on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | 4.6258229551123 | 4.62582295511229 | 1.78e-15 | 1.16e-12 | pass | ray conditioning | 2.66e-15 | 8.88e-16 |
+| L | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | 0.0494643954375916 | 0.0494643954375916 | 3.47e-17 | 2.29e-15 | pass | ray conditioning | 2.78e-17 | 6.94e-18 |
+| M | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.00126164341156846 | -0.00126164341156848 | 1.71e-17 | 6.15e-15 | pass | ray conditioning | 1.47e-17 | 2.39e-18 |
+| optical path | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 2 | 405.258863113203 | 405.258863113203 | 0.00e+00 | 2.54e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | 14.4022269091027 | 14.4022269091027 | 3.55e-15 | 6.12e-13 | pass | ray conditioning | 3.55e-15 | 0.00e+00 |
+| y on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | 12.3483058593809 | 12.3483058593809 | 8.88e-15 | 1.10e-12 | pass | ray conditioning | 5.33e-15 | 3.55e-15 |
+| L | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | 0.0828325650197745 | 0.0828325650197745 | 1.39e-17 | 3.84e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| M | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | 0.0432739501268081 | 0.0432739501268082 | 7.63e-17 | 5.76e-15 | pass | ray conditioning | 4.16e-17 | 3.47e-17 |
+| optical path | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 3 | 405.80414274542 | 405.80414274542 | 0.00e+00 | 2.58e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | 20.3034518534488 | 20.3034518534488 | 3.55e-15 | 8.71e-13 | pass | ray conditioning | 3.55e-15 | 7.11e-15 |
+| y on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | 20.2050523567678 | 20.2050523567678 | 3.55e-15 | 1.13e-12 | pass | ray conditioning | 0.00e+00 | 3.55e-15 |
+| L | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | 0.116872069894344 | 0.116872069894344 | 2.78e-17 | 5.45e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| M | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | 0.0887467895412587 | 0.0887467895412587 | 4.16e-17 | 6.18e-15 | pass | ray conditioning | 1.39e-17 | 2.78e-17 |
+| optical path | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 4 | 406.911903397172 | 406.911903397172 | 0.00e+00 | 2.66e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | 26.3831326248048 | 26.3831326248048 | 2.13e-14 | 1.15e-12 | pass | ray conditioning | 1.07e-14 | 1.07e-14 |
+| y on the screen | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | 28.2867542362687 | 28.2867542362687 | 3.20e-14 | 1.17e-12 | pass | ray conditioning | 1.42e-14 | 1.78e-14 |
+| L | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | 0.151963416187385 | 0.151963416187385 | 8.33e-17 | 7.15e-15 | pass | ray conditioning | 8.33e-17 | 0.00e+00 |
+| M | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | 0.135660276903476 | 0.135660276903476 | 1.94e-16 | 6.64e-15 | pass | ray conditioning | 1.11e-16 | 8.33e-17 |
+| optical path | biconcave N-BK7, 656.273 nm, skew from (0, 20, -300), ray 5 | 408.635833424367 | 408.635833424367 | 1.71e-13 | 2.79e-12 | pass | ray conditioning | 0.00e+00 | 1.71e-13 |
+| y on the screen | biconvex N-SF11, 486.133 nm, parallel, ray 1 | -1.55652290422669 | -1.55652290422669 | 4.44e-16 | 1.21e-13 | pass | ray conditioning | 6.66e-16 | 1.11e-15 |
+| M | biconvex N-SF11, 486.133 nm, parallel, ray 1 | -0.0396361539627299 | -0.0396361539627298 | 6.94e-18 | 1.30e-15 | pass | ray conditioning | 6.94e-18 | 0.00e+00 |
+| optical path | biconvex N-SF11, 486.133 nm, parallel, ray 1 | 119.483003591579 | 119.483003591579 | 2.84e-14 | 2.03e-13 | pass | ray conditioning | 1.42e-14 | 4.26e-14 |
+| y on the screen | biconvex N-SF11, 486.133 nm, parallel, ray 2 | -4.83410721549697 | -4.83410721549697 | 1.78e-15 | 3.68e-13 | pass | ray conditioning | 4.44e-15 | 2.66e-15 |
+| M | biconvex N-SF11, 486.133 nm, parallel, ray 2 | -0.119656439818195 | -0.119656439818195 | 4.16e-17 | 3.92e-15 | pass | ray conditioning | 5.55e-17 | 1.39e-17 |
+| optical path | biconvex N-SF11, 486.133 nm, parallel, ray 2 | 119.745866121738 | 119.745866121738 | 1.42e-14 | 2.39e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | biconvex N-SF11, 486.133 nm, parallel, ray 3 | -8.6453147772311 | -8.6453147772311 | 7.11e-15 | 6.36e-13 | pass | ray conditioning | 8.88e-15 | 1.78e-15 |
+| M | biconvex N-SF11, 486.133 nm, parallel, ray 3 | -0.202038281253706 | -0.202038281253706 | 5.55e-17 | 6.62e-15 | pass | ray conditioning | 8.33e-17 | 2.78e-17 |
+| optical path | biconvex N-SF11, 486.133 nm, parallel, ray 3 | 120.363008840615 | 120.363008840615 | 0.00e+00 | 3.20e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | biconvex N-SF11, 486.133 nm, parallel, ray 4 | -13.5042513110846 | -13.5042513110846 | 2.49e-14 | 9.80e-13 | pass | ray conditioning | 1.42e-14 | 1.07e-14 |
+| M | biconvex N-SF11, 486.133 nm, parallel, ray 4 | -0.288803343926859 | -0.288803343926859 | 1.67e-16 | 9.47e-15 | pass | ray conditioning | 2.22e-16 | 5.55e-17 |
+| optical path | biconvex N-SF11, 486.133 nm, parallel, ray 4 | 121.563252368638 | 121.563252368637 | 2.84e-14 | 4.70e-13 | pass | ray conditioning | 1.42e-14 | 4.26e-14 |
+| y on the screen | biconvex N-SF11, 486.133 nm, parallel, ray 5 | -20.2837999284404 | -20.2837999284405 | 3.55e-14 | 1.49e-12 | pass | ray conditioning | 1.07e-14 | 2.49e-14 |
+| M | biconvex N-SF11, 486.133 nm, parallel, ray 5 | -0.38289685065724 | -0.38289685065724 | 1.67e-16 | 1.26e-14 | pass | ray conditioning | 1.67e-16 | 0.00e+00 |
+| optical path | biconvex N-SF11, 486.133 nm, parallel, ray 5 | 123.855015817808 | 123.855015817808 | 4.26e-14 | 7.48e-13 | pass | ray conditioning | 1.42e-14 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.439815202025275 | -0.439815202025273 | 2.00e-15 | 6.46e-14 | pass | ray conditioning | 5.00e-16 | 1.50e-15 |
+| y on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 1 | -7.32418980310309 | -7.32418980310308 | 7.11e-15 | 5.16e-13 | pass | ray conditioning | 8.88e-16 | 6.22e-15 |
+| L | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0190018644208239 | -0.0190018644208239 | 3.47e-18 | 9.11e-16 | pass | ray conditioning | 3.47e-18 | 0.00e+00 |
+| M | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0894785358945524 | -0.0894785358945524 | 0.00e+00 | 1.00e-14 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| optical path | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 1 | 415.384330434559 | 415.384330434559 | 1.14e-13 | 2.59e-12 | pass | ray conditioning | 5.68e-14 | 1.71e-13 |
+| x on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 2 | -1.41515512179193 | -1.41515512179193 | 2.66e-15 | 2.01e-13 | pass | ray conditioning | 4.44e-16 | 3.11e-15 |
+| y on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 2 | -8.67571240050438 | -8.67571240050438 | 1.78e-15 | 6.47e-13 | pass | ray conditioning | 1.78e-15 | 0.00e+00 |
+| L | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.0574853980943867 | -0.0574853980943868 | 2.78e-17 | 2.77e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| M | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.140681785687837 | -0.140681785687837 | 0.00e+00 | 1.02e-14 | pass | ray conditioning | 5.55e-17 | 5.55e-17 |
+| optical path | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 2 | 415.5786840127 | 415.5786840127 | 5.68e-14 | 2.64e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 3 | -2.66342385492859 | -2.66342385492859 | 3.55e-15 | 3.58e-13 | pass | ray conditioning | 3.55e-15 | 0.00e+00 |
+| y on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 3 | -10.4217421264237 | -10.4217421264237 | 8.88e-15 | 7.92e-13 | pass | ray conditioning | 8.88e-15 | 0.00e+00 |
+| L | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.0974326723981215 | -0.0974326723981215 | 8.33e-17 | 4.75e-15 | pass | ray conditioning | 5.55e-17 | 2.78e-17 |
+| M | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.193679893990888 | -0.193679893990888 | 5.55e-17 | 1.05e-14 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 3 | 415.970297344506 | 415.970297344506 | 1.14e-13 | 2.72e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| x on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 4 | -4.41993368393939 | -4.41993368393939 | 1.78e-15 | 5.56e-13 | pass | ray conditioning | 0.00e+00 | 1.78e-15 |
+| y on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 4 | -12.8868683921997 | -12.8868683921997 | 5.33e-15 | 9.64e-13 | pass | ray conditioning | 3.55e-15 | 1.78e-15 |
+| L | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.140039317924863 | -0.140039317924863 | 5.55e-17 | 6.94e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| M | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.250057217288227 | -0.250057217288227 | 1.11e-16 | 1.08e-14 | pass | ray conditioning | 5.55e-17 | 5.55e-17 |
+| optical path | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 4 | 416.731134685439 | 416.731134685439 | 0.00e+00 | 2.84e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 5 | -7.06991107424813 | -7.06991107424816 | 3.38e-14 | 8.57e-13 | pass | ray conditioning | 4.44e-15 | 3.82e-14 |
+| y on the screen | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 5 | -16.6066339953646 | -16.6066339953646 | 3.55e-14 | 1.24e-12 | pass | ray conditioning | 1.07e-14 | 4.62e-14 |
+| L | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.186976880717966 | -0.186976880717967 | 1.39e-16 | 9.53e-15 | pass | ray conditioning | 0.00e+00 | 1.39e-16 |
+| M | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.312024636183039 | -0.312024636183039 | 5.55e-17 | 1.12e-14 | pass | ray conditioning | 0.00e+00 | 5.55e-17 |
+| optical path | biconvex N-SF11, 486.133 nm, skew from (0, 20, -300), ray 5 | 418.219499580197 | 418.219499580197 | 5.68e-14 | 3.08e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | biconvex N-SF11, 587.562 nm, parallel, ray 1 | -1.44882046965332 | -1.44882046965331 | 5.33e-15 | 1.18e-13 | pass | ray conditioning | 2.66e-15 | 2.66e-15 |
+| M | biconvex N-SF11, 587.562 nm, parallel, ray 1 | -0.0385752877797245 | -0.0385752877797245 | 2.78e-17 | 1.27e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconvex N-SF11, 587.562 nm, parallel, ray 1 | 119.305753943202 | 119.305753943202 | 5.68e-14 | 2.02e-13 | pass | ray conditioning | 1.42e-14 | 7.11e-14 |
+| y on the screen | biconvex N-SF11, 587.562 nm, parallel, ray 2 | -4.50119614111129 | -4.50119614111128 | 1.78e-15 | 3.59e-13 | pass | ray conditioning | 3.55e-15 | 5.33e-15 |
+| M | biconvex N-SF11, 587.562 nm, parallel, ray 2 | -0.116441991740515 | -0.116441991740515 | 1.39e-17 | 3.82e-15 | pass | ray conditioning | 4.16e-17 | 2.78e-17 |
+| optical path | biconvex N-SF11, 587.562 nm, parallel, ray 2 | 119.54400925673 | 119.54400925673 | 2.84e-14 | 2.36e-13 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| y on the screen | biconvex N-SF11, 587.562 nm, parallel, ray 3 | -8.05416462480336 | -8.05416462480336 | 0.00e+00 | 6.20e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| M | biconvex N-SF11, 587.562 nm, parallel, ray 3 | -0.196566802655486 | -0.196566802655486 | 2.78e-17 | 6.45e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconvex N-SF11, 587.562 nm, parallel, ray 3 | 120.103838147044 | 120.103838147044 | 0.00e+00 | 3.12e-13 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | biconvex N-SF11, 587.562 nm, parallel, ray 4 | -12.5846264342248 | -12.5846264342247 | 2.13e-14 | 9.43e-13 | pass | ray conditioning | 1.78e-15 | 1.95e-14 |
+| M | biconvex N-SF11, 587.562 nm, parallel, ray 4 | -0.280870768524396 | -0.280870768524396 | 1.67e-16 | 9.22e-15 | pass | ray conditioning | 5.55e-17 | 1.11e-16 |
+| optical path | biconvex N-SF11, 587.562 nm, parallel, ray 4 | 121.192391554897 | 121.192391554897 | 1.42e-14 | 4.52e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | biconvex N-SF11, 587.562 nm, parallel, ray 5 | -18.8890227854941 | -18.8890227854941 | 0.00e+00 | 1.43e-12 | pass | ray conditioning | 1.07e-14 | 1.07e-14 |
+| M | biconvex N-SF11, 587.562 nm, parallel, ray 5 | -0.372124568504566 | -0.372124568504566 | 1.11e-16 | 1.23e-14 | pass | ray conditioning | 5.55e-17 | 5.55e-17 |
+| optical path | biconvex N-SF11, 587.562 nm, parallel, ray 5 | 123.264047472693 | 123.264047472693 | 2.84e-14 | 7.08e-13 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| x on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.374297853593338 | -0.374297853593337 | 4.44e-16 | 6.20e-14 | pass | ray conditioning | 5.55e-17 | 5.00e-16 |
+| y on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 1 | -7.24355830466957 | -7.24355830466957 | 0.00e+00 | 4.92e-13 | pass | ray conditioning | 8.88e-16 | 8.88e-16 |
+| L | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0183618641574963 | -0.0183618641574963 | 6.94e-18 | 8.81e-16 | pass | ray conditioning | 0.00e+00 | 6.94e-18 |
+| M | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0886619893731615 | -0.0886619893731614 | 1.39e-17 | 9.79e-15 | pass | ray conditioning | 1.39e-17 | 0.00e+00 |
+| optical path | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 1 | 415.202643255828 | 415.202643255828 | 0.00e+00 | 2.59e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 2 | -1.21253150869159 | -1.21253150869159 | 1.78e-15 | 1.92e-13 | pass | ray conditioning | 4.44e-16 | 1.33e-15 |
+| y on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 2 | -8.41016779200911 | -8.41016779200912 | 7.11e-15 | 6.20e-13 | pass | ray conditioning | 5.33e-15 | 1.78e-15 |
+| L | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.0555440135444605 | -0.0555440135444605 | 1.39e-17 | 2.68e-15 | pass | ray conditioning | 6.94e-18 | 2.08e-17 |
+| M | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.1381359915297 | -0.1381359915297 | 2.78e-17 | 9.95e-15 | pass | ray conditioning | 2.78e-17 | 0.00e+00 |
+| optical path | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 2 | 415.367303364856 | 415.367303364856 | 0.00e+00 | 2.63e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 3 | -2.30607826273497 | -2.30607826273495 | 1.60e-14 | 3.42e-13 | pass | ray conditioning | 7.11e-15 | 8.88e-15 |
+| y on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 3 | -9.94593327679436 | -9.94593327679434 | 2.31e-14 | 7.64e-13 | pass | ray conditioning | 8.88e-15 | 1.42e-14 |
+| L | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.0941253129726136 | -0.0941253129726135 | 1.39e-16 | 4.59e-15 | pass | ray conditioning | 8.33e-17 | 5.55e-17 |
+| M | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.189324687280573 | -0.189324687280573 | 1.11e-16 | 1.02e-14 | pass | ray conditioning | 8.33e-17 | 2.78e-17 |
+| optical path | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 3 | 415.703352101255 | 415.703352101255 | 0.00e+00 | 2.71e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 4 | -3.87275601292665 | -3.87275601292667 | 1.42e-14 | 5.31e-13 | pass | ray conditioning | 8.44e-15 | 5.77e-15 |
+| y on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 4 | -12.1511422132272 | -12.1511422132272 | 7.11e-15 | 9.24e-13 | pass | ray conditioning | 1.24e-14 | 5.33e-15 |
+| L | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.135243276428269 | -0.135243276428269 | 1.39e-16 | 6.71e-15 | pass | ray conditioning | 8.33e-17 | 5.55e-17 |
+| M | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.243735556767655 | -0.243735556767655 | 5.55e-17 | 1.05e-14 | pass | ray conditioning | 1.11e-16 | 5.55e-17 |
+| optical path | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 4 | 416.365366113706 | 416.365366113706 | 0.00e+00 | 2.82e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 5 | -6.26360244440356 | -6.26360244440356 | 1.78e-15 | 8.06e-13 | pass | ray conditioning | 1.78e-15 | 3.55e-15 |
+| y on the screen | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 5 | -15.5135090777656 | -15.5135090777656 | 1.07e-14 | 1.19e-12 | pass | ray conditioning | 1.60e-14 | 5.33e-15 |
+| L | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.180473521860991 | -0.180473521860991 | 2.78e-17 | 9.20e-15 | pass | ray conditioning | 0.00e+00 | 2.78e-17 |
+| M | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.303452756407866 | -0.303452756407866 | 5.55e-17 | 1.09e-14 | pass | ray conditioning | 1.11e-16 | 5.55e-17 |
+| optical path | biconvex N-SF11, 587.562 nm, skew from (0, 20, -300), ray 5 | 417.671347308439 | 417.671347308439 | 0.00e+00 | 3.04e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| y on the screen | biconvex N-SF11, 656.273 nm, parallel, ray 1 | -1.40548946219576 | -1.40548946219576 | 1.33e-15 | 1.17e-13 | pass | ray conditioning | 4.44e-16 | 8.88e-16 |
+| M | biconvex N-SF11, 656.273 nm, parallel, ray 1 | -0.0381485324440925 | -0.0381485324440924 | 2.08e-17 | 1.25e-15 | pass | ray conditioning | 1.39e-17 | 6.94e-18 |
+| optical path | biconvex N-SF11, 656.273 nm, parallel, ray 1 | 119.234498000911 | 119.234498000911 | 1.42e-14 | 2.02e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| y on the screen | biconvex N-SF11, 656.273 nm, parallel, ray 2 | -4.36737495736715 | -4.36737495736713 | 1.78e-14 | 3.56e-13 | pass | ray conditioning | 1.07e-14 | 7.11e-15 |
+| M | biconvex N-SF11, 656.273 nm, parallel, ray 2 | -0.115149100229144 | -0.115149100229144 | 1.11e-16 | 3.78e-15 | pass | ray conditioning | 8.33e-17 | 2.78e-17 |
+| optical path | biconvex N-SF11, 656.273 nm, parallel, ray 2 | 119.463137201234 | 119.463137201234 | 4.26e-14 | 2.35e-13 | pass | ray conditioning | 1.42e-14 | 2.84e-14 |
+| y on the screen | biconvex N-SF11, 656.273 nm, parallel, ray 3 | -7.8169922826642 | -7.81699228266418 | 1.78e-14 | 6.14e-13 | pass | ray conditioning | 5.33e-15 | 1.24e-14 |
+| M | biconvex N-SF11, 656.273 nm, parallel, ray 3 | -0.194366832734409 | -0.194366832734408 | 8.33e-17 | 6.38e-15 | pass | ray conditioning | 5.55e-17 | 2.78e-17 |
+| optical path | biconvex N-SF11, 656.273 nm, parallel, ray 3 | 120.000634550976 | 120.000634550976 | 4.26e-14 | 3.09e-13 | pass | ray conditioning | 1.42e-14 | 5.68e-14 |
+| y on the screen | biconvex N-SF11, 656.273 nm, parallel, ray 4 | -12.2169268947481 | -12.2169268947481 | 1.07e-14 | 9.28e-13 | pass | ray conditioning | 5.33e-15 | 5.33e-15 |
+| M | biconvex N-SF11, 656.273 nm, parallel, ray 4 | -0.277683252088111 | -0.27768325208811 | 1.67e-16 | 9.12e-15 | pass | ray conditioning | 5.55e-17 | 1.11e-16 |
+| optical path | biconvex N-SF11, 656.273 nm, parallel, ray 4 | 121.045906907129 | 121.045906907129 | 1.42e-14 | 4.45e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| y on the screen | biconvex N-SF11, 656.273 nm, parallel, ray 5 | -18.3346843025901 | -18.3346843025901 | 2.84e-14 | 1.40e-12 | pass | ray conditioning | 1.07e-14 | 1.78e-14 |
+| M | biconvex N-SF11, 656.273 nm, parallel, ray 5 | -0.36780125241154 | -0.367801252411539 | 1.67e-16 | 1.22e-14 | pass | ray conditioning | 1.11e-16 | 5.55e-17 |
+| optical path | biconvex N-SF11, 656.273 nm, parallel, ray 5 | 123.033067169819 | 123.033067169819 | 1.42e-14 | 6.92e-13 | pass | ray conditioning | 0.00e+00 | 1.42e-14 |
+| x on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.347936566976361 | -0.347936566976363 | 2.44e-15 | 6.09e-14 | pass | ray conditioning | 3.89e-16 | 2.05e-15 |
+| y on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 1 | -7.21116625874856 | -7.21116625874857 | 7.11e-15 | 4.82e-13 | pass | ray conditioning | 8.88e-16 | 7.99e-15 |
+| L | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.0181043916427551 | -0.0181043916427551 | 1.04e-17 | 8.69e-16 | pass | ray conditioning | 3.47e-18 | 6.94e-18 |
+| M | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.0883337360224516 | -0.0883337360224516 | 0.00e+00 | 9.69e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 1 | 415.12960343194 | 415.12960343194 | 5.68e-14 | 2.59e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 2 | -1.13107832849678 | -1.13107832849678 | 3.55e-15 | 1.89e-13 | pass | ray conditioning | 2.44e-15 | 1.11e-15 |
+| y on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 2 | -8.30348784783858 | -8.30348784783858 | 7.11e-15 | 6.10e-13 | pass | ray conditioning | 5.33e-15 | 1.78e-15 |
+| L | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.0547631173577419 | -0.0547631173577418 | 2.78e-17 | 2.64e-15 | pass | ray conditioning | 3.47e-17 | 6.94e-18 |
+| M | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.137112208806487 | -0.137112208806486 | 5.55e-17 | 9.85e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 2 | 415.28261002767 | 415.28261002767 | 5.68e-14 | 2.63e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 3 | -2.16268669079101 | -2.162686690791 | 1.78e-15 | 3.36e-13 | pass | ray conditioning | 4.44e-15 | 2.66e-15 |
+| y on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 3 | -9.75511002827182 | -9.75511002827182 | 5.33e-15 | 7.52e-13 | pass | ray conditioning | 7.11e-15 | 1.78e-15 |
+| L | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.0927954262724738 | -0.0927954262724737 | 6.94e-17 | 4.53e-15 | pass | ray conditioning | 5.55e-17 | 1.39e-17 |
+| M | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.187573659462351 | -0.187573659462351 | 5.55e-17 | 1.01e-14 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 3 | 415.597045764545 | 415.597045764545 | 5.68e-14 | 2.70e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 4 | -3.65386747163309 | -3.65386747163308 | 7.11e-15 | 5.20e-13 | pass | ray conditioning | 1.07e-14 | 3.55e-15 |
+| y on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 4 | -11.8570002083967 | -11.8570002083967 | 1.42e-14 | 9.08e-13 | pass | ray conditioning | 1.42e-14 | 0.00e+00 |
+| L | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.133315998680033 | -0.133315998680033 | 5.55e-17 | 6.61e-15 | pass | ray conditioning | 8.33e-17 | 2.78e-17 |
+| M | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.241195360463124 | -0.241195360463123 | 1.39e-16 | 1.04e-14 | pass | ray conditioning | 1.11e-16 | 2.78e-17 |
+| optical path | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 4 | 416.220904695386 | 416.220904695386 | 0.00e+00 | 2.81e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 5 | -5.94273604145894 | -5.94273604145893 | 8.88e-15 | 7.86e-13 | pass | ray conditioning | 4.44e-15 | 1.33e-14 |
+| y on the screen | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 5 | -15.0788024424175 | -15.0788024424175 | 2.49e-14 | 1.17e-12 | pass | ray conditioning | 3.55e-15 | 2.13e-14 |
+| L | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.177863166235812 | -0.177863166235812 | 5.55e-17 | 9.06e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| M | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.300012206519857 | -0.300012206519857 | 5.55e-17 | 1.07e-14 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | biconvex N-SF11, 656.273 nm, skew from (0, 20, -300), ray 5 | 417.457122505008 | 417.457122505008 | 1.14e-13 | 3.02e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 1 | 0.229682822767189 | 0.229682822767193 | 3.77e-15 | 2.42e-13 | pass | ray conditioning | 2.89e-15 | 8.88e-16 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 1 | -0.0113372112305969 | -0.0113372112305968 | 1.91e-17 | 1.63e-15 | pass | ray conditioning | 2.43e-17 | 5.20e-18 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 1 | 161.744848705423 | 161.744848705423 | 8.53e-14 | 1.12e-12 | pass | ray conditioning | 0.00e+00 | 8.53e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 2 | 0.601536254535175 | 0.601536254535175 | 4.44e-16 | 7.26e-13 | pass | ray conditioning | 0.00e+00 | 4.44e-16 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 2 | -0.034588761035569 | -0.0345887610355689 | 6.94e-18 | 4.93e-15 | pass | ray conditioning | 6.94e-18 | 0.00e+00 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 2 | 161.736689044042 | 161.736689044042 | 5.68e-14 | 1.14e-12 | pass | ray conditioning | 2.84e-14 | 2.84e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 3 | 0.694980550345772 | 0.694980550345765 | 7.11e-15 | 1.22e-12 | pass | ray conditioning | 1.11e-15 | 6.00e-15 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 3 | -0.0596689020758975 | -0.0596689020758975 | 5.55e-17 | 8.34e-15 | pass | ray conditioning | 2.08e-17 | 3.47e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 3 | 161.733112959347 | 161.733112959347 | 2.84e-14 | 1.17e-12 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 4 | 0.264866127152066 | 0.264866127152077 | 1.07e-14 | 1.75e-12 | pass | ray conditioning | 4.72e-15 | 5.94e-15 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 4 | -0.0881574762831202 | -0.0881574762831201 | 9.71e-17 | 1.19e-14 | pass | ray conditioning | 2.78e-17 | 6.94e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 4 | 161.766350530113 | 161.766350530113 | 5.68e-14 | 1.23e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 5 | -1.05183451489023 | -1.05183451489022 | 1.60e-14 | 2.33e-12 | pass | ray conditioning | 4.44e-16 | 1.64e-14 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 5 | -0.122330419794935 | -0.122330419794935 | 8.33e-17 | 1.59e-14 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, parallel, ray 5 | 161.907352605534 | 161.907352605534 | 2.84e-14 | 1.33e-12 | pass | ray conditioning | 2.84e-14 | 5.68e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 1 | 1.08871465047481 | 1.0887146504748 | 6.66e-16 | 1.18e-13 | pass | ray conditioning | 2.22e-16 | 4.44e-16 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 1 | -11.3390694076815 | -11.3390694076815 | 3.55e-15 | 1.03e-12 | pass | ray conditioning | 1.78e-15 | 5.33e-15 |
+| L | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 1 | 0.000402513852447738 | 0.000402513852447734 | 4.39e-18 | 6.07e-16 | pass | ray conditioning | 9.22e-19 | 3.47e-18 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 1 | -0.0958776239067715 | -0.0958776239067715 | 2.78e-17 | 7.40e-15 | pass | ray conditioning | 4.16e-17 | 1.39e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 1 | 457.890618390783 | 457.890618390783 | 5.68e-14 | 3.57e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 2 | 3.21827253568939 | 3.2182725356894 | 1.78e-15 | 3.56e-13 | pass | ray conditioning | 8.88e-16 | 2.66e-15 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 2 | -8.53358491024686 | -8.53358491024685 | 8.88e-15 | 1.18e-12 | pass | ray conditioning | 3.55e-15 | 5.33e-15 |
+| L | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 2 | 0.000877037281901134 | 0.000877037281901145 | 1.19e-17 | 1.84e-15 | pass | ray conditioning | 1.63e-18 | 1.36e-17 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 2 | -0.0954314776778811 | -0.095431477677881 | 9.71e-17 | 8.61e-15 | pass | ray conditioning | 2.78e-17 | 6.94e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 2 | 457.623943347646 | 457.623943347646 | 5.68e-14 | 3.58e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 3 | 5.20950931721822 | 5.20950931721822 | 2.66e-15 | 5.95e-13 | pass | ray conditioning | 4.44e-15 | 1.78e-15 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 3 | -5.92710665824048 | -5.92710665824047 | 8.88e-15 | 1.39e-12 | pass | ray conditioning | 1.69e-14 | 7.99e-15 |
+| L | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 3 | 0.000395446290685865 | 0.0003954462906859 | 3.47e-17 | 3.11e-15 | pass | ray conditioning | 4.21e-17 | 7.43e-18 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 3 | -0.0963450410252243 | -0.0963450410252242 | 5.55e-17 | 1.01e-14 | pass | ray conditioning | 1.25e-16 | 6.94e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 3 | 457.375918779816 | 457.375918779816 | 5.68e-14 | 3.59e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 4 | 6.95203339021 | 6.95203339020999 | 1.33e-14 | 8.38e-13 | pass | ray conditioning | 1.78e-15 | 1.15e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 4 | -3.67206633209698 | -3.67206633209701 | 3.91e-14 | 1.66e-12 | pass | ray conditioning | 1.78e-15 | 3.73e-14 |
+| L | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.00180575514939447 | -0.00180575514939456 | 9.02e-17 | 4.58e-15 | pass | ray conditioning | 1.58e-17 | 7.44e-17 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 4 | -0.0996544536903765 | -0.0996544536903767 | 2.08e-16 | 1.17e-14 | pass | ray conditioning | 0.00e+00 | 2.08e-16 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 4 | 457.154761988072 | 457.154761988072 | 1.71e-13 | 3.61e-12 | pass | ray conditioning | 5.68e-14 | 1.14e-13 |
+| x on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 5 | 8.28953123842492 | 8.28953123842493 | 1.42e-14 | 1.11e-12 | pass | ray conditioning | 1.78e-15 | 1.60e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 5 | -1.98614257909319 | -1.98614257909315 | 3.38e-14 | 1.98e-12 | pass | ray conditioning | 2.89e-15 | 3.09e-14 |
+| L | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.00680433981568038 | -0.00680433981568032 | 5.81e-17 | 6.42e-15 | pass | ray conditioning | 2.95e-17 | 8.76e-17 |
+| M | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 5 | -0.106828212402903 | -0.106828212402903 | 1.25e-16 | 1.35e-14 | pass | ray conditioning | 4.16e-17 | 8.33e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 486.133 nm, skew from (0, 20, -300), ray 5 | 456.976647226389 | 456.976647226389 | 1.71e-13 | 3.65e-12 | pass | ray conditioning | 0.00e+00 | 1.71e-13 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 1 | 0.265306368067699 | 0.2653063680677 | 4.44e-16 | 2.40e-13 | pass | ray conditioning | 2.66e-15 | 2.22e-15 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 1 | -0.0110987704779483 | -0.0110987704779483 | 3.47e-18 | 1.61e-15 | pass | ray conditioning | 2.26e-17 | 1.91e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 1 | 161.683339293643 | 161.683339293643 | 0.00e+00 | 1.12e-12 | pass | ray conditioning | 2.84e-14 | 2.84e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 2 | 0.710664019657393 | 0.710664019657401 | 8.88e-15 | 7.20e-13 | pass | ray conditioning | 1.01e-14 | 1.22e-15 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 2 | -0.0338582414795336 | -0.0338582414795335 | 8.33e-17 | 4.87e-15 | pass | ray conditioning | 8.33e-17 | 0.00e+00 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 2 | 161.67369756945 | 161.67369756945 | 2.84e-14 | 1.13e-12 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 3 | 0.884946566638093 | 0.8849465666381 | 7.11e-15 | 1.20e-12 | pass | ray conditioning | 5.77e-15 | 1.33e-15 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 3 | -0.0583974087583186 | -0.0583974087583186 | 6.94e-17 | 8.22e-15 | pass | ray conditioning | 4.86e-17 | 2.08e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 3 | 161.666463635466 | 161.666463635466 | 5.68e-14 | 1.16e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 4 | 0.55007626400595 | 0.550076264005941 | 8.88e-15 | 1.73e-12 | pass | ray conditioning | 4.11e-15 | 1.30e-14 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 4 | -0.0862509319536831 | -0.0862509319536831 | 1.39e-17 | 1.18e-14 | pass | ray conditioning | 4.16e-17 | 5.55e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 4 | 161.6920874638 | 161.6920874638 | 5.68e-14 | 1.22e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 5 | -0.645238575439208 | -0.645238575439178 | 3.02e-14 | 2.30e-12 | pass | ray conditioning | 9.99e-16 | 3.12e-14 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 5 | -0.11962376740527 | -0.11962376740527 | 1.80e-16 | 1.56e-14 | pass | ray conditioning | 1.39e-17 | 1.67e-16 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, parallel, ray 5 | 161.817479826921 | 161.817479826921 | 5.68e-14 | 1.32e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 1 | 1.1080971958428 | 1.1080971958428 | 2.22e-16 | 1.18e-13 | pass | ray conditioning | 2.22e-16 | 4.44e-16 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 1 | -11.2841090711558 | -11.2841090711558 | 1.78e-15 | 1.03e-12 | pass | ray conditioning | 7.11e-15 | 5.33e-15 |
+| L | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 1 | 0.000523290479513857 | 0.000523290479513858 | 1.63e-18 | 6.00e-16 | pass | ray conditioning | 9.76e-19 | 2.60e-18 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 1 | -0.0954105005706446 | -0.0954105005706446 | 5.55e-17 | 7.36e-15 | pass | ray conditioning | 6.94e-17 | 1.39e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 1 | 457.824057612166 | 457.824057612166 | 5.68e-14 | 3.57e-12 | pass | ray conditioning | 1.14e-13 | 5.68e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 2 | 3.27766907064843 | 3.27766907064843 | 1.33e-15 | 3.55e-13 | pass | ray conditioning | 2.66e-15 | 1.33e-15 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 2 | -8.42434092982526 | -8.42434092982526 | 1.78e-15 | 1.17e-12 | pass | ray conditioning | 0.00e+00 | 1.78e-15 |
+| L | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 2 | 0.00124816592614531 | 0.00124816592614529 | 1.43e-17 | 1.82e-15 | pass | ray conditioning | 1.67e-17 | 2.39e-18 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 2 | -0.0946267607101362 | -0.0946267607101362 | 2.78e-17 | 8.54e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 2 | 457.554559887135 | 457.554559887135 | 1.14e-13 | 3.58e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 3 | 5.31255944637637 | 5.31255944637638 | 5.33e-15 | 5.93e-13 | pass | ray conditioning | 8.88e-16 | 4.44e-15 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 3 | -5.75826767117995 | -5.75826767117995 | 7.11e-15 | 1.39e-12 | pass | ray conditioning | 7.11e-15 | 0.00e+00 |
+| L | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 3 | 0.00104315893075577 | 0.00104315893075582 | 4.86e-17 | 3.07e-15 | pass | ray conditioning | 1.73e-17 | 3.12e-17 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 3 | -0.0951656786142685 | -0.0951656786142684 | 2.78e-17 | 9.95e-15 | pass | ray conditioning | 6.94e-17 | 4.16e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 3 | 457.304513481898 | 457.304513481898 | 5.68e-14 | 3.59e-12 | pass | ray conditioning | 5.68e-14 | 0.00e+00 |
+| x on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 4 | 7.10550542463796 | 7.10550542463795 | 1.07e-14 | 8.31e-13 | pass | ray conditioning | 1.07e-14 | 0.00e+00 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 4 | -3.4339256631103 | -3.43392566311029 | 4.44e-15 | 1.64e-12 | pass | ray conditioning | 4.00e-15 | 8.44e-15 |
+| L | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.000832820786275348 | -0.000832820786275446 | 9.70e-17 | 4.47e-15 | pass | ray conditioning | 8.84e-17 | 8.67e-18 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 4 | -0.0980327303868698 | -0.0980327303868697 | 2.78e-17 | 1.15e-14 | pass | ray conditioning | 2.78e-17 | 5.55e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 4 | 457.081208925406 | 457.081208925406 | 0.00e+00 | 3.61e-12 | pass | ray conditioning | 0.00e+00 | 0.00e+00 |
+| x on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 5 | 8.50507697096725 | 8.50507697096725 | 1.78e-15 | 1.09e-12 | pass | ray conditioning | 1.78e-15 | 0.00e+00 |
+| y on the screen | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 5 | -1.66205242417566 | -1.66205242417564 | 2.31e-14 | 1.95e-12 | pass | ray conditioning | 7.99e-15 | 1.51e-14 |
+| L | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.00542378026734641 | -0.00542378026734644 | 3.38e-17 | 6.26e-15 | pass | ray conditioning | 1.73e-18 | 3.21e-17 |
+| M | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 5 | -0.104649915431246 | -0.104649915431246 | 5.55e-17 | 1.34e-14 | pass | ray conditioning | 6.94e-17 | 1.39e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 587.562 nm, skew from (0, 20, -300), ray 5 | 456.898917970638 | 456.898917970638 | 2.27e-13 | 3.64e-12 | pass | ray conditioning | 5.68e-14 | 1.71e-13 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 1 | 0.281056114846901 | 0.281056114846903 | 2.00e-15 | 2.39e-13 | pass | ray conditioning | 6.66e-16 | 1.33e-15 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 1 | -0.0109936275442995 | -0.0109936275442995 | 1.21e-17 | 1.60e-15 | pass | ray conditioning | 5.20e-18 | 6.94e-18 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 1 | 161.656011977548 | 161.656011977548 | 8.53e-14 | 1.12e-12 | pass | ray conditioning | 2.84e-14 | 5.68e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 2 | 0.75890239597403 | 0.75890239597403 | 0.00e+00 | 7.17e-13 | pass | ray conditioning | 4.66e-15 | 4.66e-15 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 2 | -0.0335361485277906 | -0.0335361485277906 | 2.08e-17 | 4.83e-15 | pass | ray conditioning | 4.16e-17 | 2.08e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 2 | 161.645737679261 | 161.645737679261 | 5.68e-14 | 1.13e-12 | pass | ray conditioning | 2.84e-14 | 2.84e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 3 | 0.968885425158952 | 0.968885425158945 | 7.11e-15 | 1.20e-12 | pass | ray conditioning | 3.33e-15 | 3.77e-15 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 3 | -0.0578369350904864 | -0.0578369350904864 | 5.55e-17 | 8.17e-15 | pass | ray conditioning | 2.78e-17 | 2.78e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 3 | 161.636939792265 | 161.636939792265 | 2.84e-14 | 1.16e-12 | pass | ray conditioning | 0.00e+00 | 2.84e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 4 | 0.676015610452389 | 0.676015610452399 | 1.07e-14 | 1.72e-12 | pass | ray conditioning | 4.66e-15 | 1.53e-14 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 4 | -0.0854108849577332 | -0.0854108849577331 | 6.94e-17 | 1.17e-14 | pass | ray conditioning | 1.39e-17 | 8.33e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 4 | 161.659302650579 | 161.659302650579 | 0.00e+00 | 1.22e-12 | pass | ray conditioning | 2.84e-14 | 2.84e-14 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 5 | -0.465893500167335 | -0.465893500167317 | 1.78e-14 | 2.29e-12 | pass | ray conditioning | 3.40e-14 | 1.63e-14 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 5 | -0.118431996763349 | -0.118431996763349 | 2.22e-16 | 1.55e-14 | pass | ray conditioning | 2.64e-16 | 4.16e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, parallel, ray 5 | 161.778003858251 | 161.778003858251 | 8.53e-14 | 1.31e-12 | pass | ray conditioning | 0.00e+00 | 8.53e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 1 | 1.11666120380892 | 1.11666120380892 | 1.55e-15 | 1.17e-13 | pass | ray conditioning | 6.66e-16 | 8.88e-16 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 1 | -11.2597545168897 | -11.2597545168897 | 1.24e-14 | 1.03e-12 | pass | ray conditioning | 8.88e-15 | 3.55e-15 |
+| L | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 1 | 0.000576465532422358 | 0.00057646553242237 | 1.21e-17 | 5.97e-16 | pass | ray conditioning | 5.75e-18 | 6.40e-18 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 1 | -0.0952035418705857 | -0.0952035418705857 | 5.55e-17 | 7.35e-15 | pass | ray conditioning | 5.55e-17 | 0.00e+00 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 1 | 457.794498113113 | 457.794498113113 | 5.68e-14 | 3.57e-12 | pass | ray conditioning | 5.68e-14 | 1.14e-13 |
+| x on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 2 | 3.30390817947247 | 3.30390817947246 | 2.22e-15 | 3.54e-13 | pass | ray conditioning | 1.78e-15 | 4.44e-16 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 2 | -8.37601205080744 | -8.37601205080744 | 1.78e-15 | 1.17e-12 | pass | ray conditioning | 1.78e-15 | 3.55e-15 |
+| L | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 2 | 0.0014115486866592 | 0.00141154868665917 | 2.43e-17 | 1.81e-15 | pass | ray conditioning | 9.97e-18 | 1.43e-17 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 2 | -0.0942711974507459 | -0.0942711974507459 | 0.00e+00 | 8.51e-15 | pass | ray conditioning | 1.39e-17 | 1.39e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 2 | 457.523782444197 | 457.523782444197 | 0.00e+00 | 3.58e-12 | pass | ray conditioning | 5.68e-14 | 5.68e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 3 | 5.35806807512578 | 5.35806807512578 | 3.55e-15 | 5.92e-13 | pass | ray conditioning | 5.33e-15 | 1.78e-15 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 3 | -5.68363922463264 | -5.68363922463263 | 1.07e-14 | 1.38e-12 | pass | ray conditioning | 1.69e-14 | 6.22e-15 |
+| L | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 3 | 0.00132824818916556 | 0.0013282481891656 | 4.51e-17 | 3.05e-15 | pass | ray conditioning | 5.05e-17 | 5.42e-18 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 3 | -0.0946452738083699 | -0.0946452738083698 | 1.11e-16 | 9.89e-15 | pass | ray conditioning | 1.39e-16 | 2.78e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 3 | 457.272894931666 | 457.272894931666 | 5.68e-14 | 3.59e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 4 | 7.17324564778969 | 7.1732456477897 | 7.11e-15 | 8.28e-13 | pass | ray conditioning | 8.88e-16 | 6.22e-15 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 4 | -3.32875223641437 | -3.32875223641435 | 2.22e-14 | 1.63e-12 | pass | ray conditioning | 1.73e-14 | 4.88e-15 |
+| L | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.000404721866178147 | -0.000404721866178112 | 3.49e-17 | 4.42e-15 | pass | ray conditioning | 5.48e-18 | 4.03e-17 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 4 | -0.097317833193775 | -0.0973178331937748 | 2.08e-16 | 1.15e-14 | pass | ray conditioning | 1.25e-16 | 8.33e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 4 | 457.04873122878 | 457.04873122878 | 5.68e-14 | 3.61e-12 | pass | ray conditioning | 0.00e+00 | 5.68e-14 |
+| x on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 5 | 8.60013850420747 | 8.60013850420748 | 1.42e-14 | 1.09e-12 | pass | ray conditioning | 5.33e-15 | 8.88e-15 |
+| y on the screen | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 5 | -1.51906669607138 | -1.51906669607135 | 2.84e-14 | 1.94e-12 | pass | ray conditioning | 9.10e-15 | 1.93e-14 |
+| L | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.00481663003308389 | -0.00481663003308383 | 5.72e-17 | 6.19e-15 | pass | ray conditioning | 2.78e-17 | 2.95e-17 |
+| M | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 5 | -0.103690587097251 | -0.103690587097251 | 1.11e-16 | 1.33e-14 | pass | ray conditioning | 6.94e-17 | 4.16e-17 |
+| optical path | biconvex and biconcave 40 mm behind, 656.273 nm, skew from (0, 20, -300), ray 5 | 456.864754985097 | 456.864754985097 | 1.14e-13 | 3.64e-12 | pass | ray conditioning | 0.00e+00 | 1.14e-13 |

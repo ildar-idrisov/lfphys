@@ -171,7 +171,7 @@ def test_the_memory_limit_and_the_timeout_end_the_process_not_the_server(tmp_pat
 def test_beyond_the_queue_a_request_is_429(tmp_path, monkeypatch):
     gate = {"n": 0}
 
-    async def slow(self, world, atlas, values, seed, folder, want):
+    async def slow(self, world, atlas, values, seed, folder, want, cpu_s=None):
         gate["n"] += 1
         await asyncio.sleep(0.5)
         return b"x", {"key": f"k{seed}", "base_key": "b", "code_hash": "c", "stable": True}
@@ -362,3 +362,25 @@ def test_a_compound_control_takes_its_grid_values_only(tmp_path):
     head = headless.read_stream(live[1])[0][0]
     assert head["params"]["v0"] == 2.0 and head["params"]["angle_deg"] == 0.0 and head["params"]["h_m"] == 0.75
     assert param[0] == 400  # a parameter the compound control sets is not a control of the screen
+
+
+def test_a_live_points_cpu_limit_follows_its_atlass_measured_cost(tmp_path, monkeypatch):
+    """EX3 step I: S36's strip took 116 s of CPU a point on average and its off-grid point ended at the default 120 s.
+    The limit is CPU_FACTOR × the CPU per point the atlas's local build measured, never below the default nor above
+    LFVIZ_POINT_TIMEOUT_MAX_S; without a local build, the default."""
+    monkeypatch.setenv("LFVIZ_POINT_TIMEOUT_S", "120")
+    monkeypatch.delenv("LFVIZ_POINT_TIMEOUT_MAX_S", raising=False)
+    rec = tmp_path / "rec"
+    (rec / "w").mkdir(parents=True)
+    (rec / "w" / "index.json").write_text(json.dumps({"atlases": [
+        {"id": "strip", "points": 108, "cpu_s": 12816.2}, {"id": "cheap", "points": 40, "cpu_s": 109.1},
+        {"id": "slow", "points": 9, "cpu_s": 9000.0}, {"id": "none", "points": 0, "cpu_s": 0.0}]}))
+    assert atlas_live.point_cpu_s("w", "strip", rec) == pytest.approx(3 * 12816.2 / 108)
+    assert atlas_live.point_cpu_s("w", "cheap", rec) == 120.0  # the default is the floor
+    assert atlas_live.point_cpu_s("w", "slow", rec) == 1800.0  # the cap
+    assert atlas_live.point_cpu_s("w", "none", rec) == 120.0 and atlas_live.point_cpu_s("w", "nowhere", rec) == 120.0
+    assert atlas_live.point_cpu_s("other", "strip", rec) == 120.0  # no local build
+    monkeypatch.setenv("LFVIZ_POINT_TIMEOUT_MAX_S", "600")
+    assert atlas_live.point_cpu_s("w", "slow", rec) == 600.0
+    monkeypatch.setenv("LFVIZ_POINT_TIMEOUT_S", "900")  # the default above the cap: the default
+    assert atlas_live.point_cpu_s("w", "strip", rec) == 900.0

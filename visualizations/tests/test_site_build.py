@@ -360,6 +360,18 @@ def test_the_check_fails_on_a_broken_atlas(site, extra, tmp_path, monkeypatch):
     pf = copy / "recordings" / "s98_atlas_toy" / "atlas" / "explore" / m["pool"]["file"]
     pf.write_bytes(pf.read_bytes() + b"x")
     assert any("atlas explore" in x and "its pool" in x for x in _fails(check, copy))
+    # the clock (EX2 §5 F1; EX3 F-L1): frame_dt, fps or an axis, exactly one
+    for sub, change, bad in (("k0", {"frame_dt": None, "fps": None, "axis": None}, True),
+                             ("k1", {"frame_dt": None, "fps": None, "axis": {"label": "x", "unit": "m",
+                                                                             "measurable": "x"}}, False),
+                             ("k2", {"frame_dt": 0.1, "fps": None, "axis": {"label": "x", "unit": "m",
+                                                                            "measurable": "x"}}, True)):
+        copy = _copy(site, tmp_path / sub)
+        mf = copy / "recordings" / "s98_atlas_toy" / e["file"]
+        mm = json.loads(mf.read_text(encoding="utf-8"))
+        mm.update(change)
+        mf.write_text(json.dumps(mm), encoding="utf-8")
+        assert any("atlas explore: its manifest names one clock" in x for x in _fails(check, copy)) == bad, sub
     # missing altogether
     copy = _copy(site, tmp_path / "e")
     shutil.rmtree(copy / "recordings" / "s98_atlas_toy" / "atlas" / "lab.heights")

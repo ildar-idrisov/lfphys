@@ -1579,7 +1579,7 @@ VIZ = {
         {"text": T("Hecht, Optics"), "chapters": "4, 8, 9"},
         {"text": T("Sivukhin, General Course of Physics, vol. IV: Optics"), "chapters": "V"},
     ],
-    "related": ["S35"],
+    "related": ["S35", "s36_lenses"],
     "recordings": RECORDINGS,
     "screens": SCREENS,
 }

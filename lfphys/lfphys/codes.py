@@ -41,6 +41,10 @@ CODES: dict[str, str] = {
     "fdtd.monitor_region": "a flux or far-field box lies on the wrong side of the total-field region",
     "fdtd.outside_grid": "a source, a probe or a monitor lies outside the grid",
     "fdtd.incident_memory": "the incident wave's series would take more memory than the limit",
+    "fdtd.unstable_wire": "the scheme is unstable next to a thin wire (fdtd.Unstable, Lanczos check of its neighbourhood)",
+    "fdtd.wire_radius": "a thin wire's radius lies outside 1e-4 ... 0.5 of the cell",
+    "fdtd.wire_overlap": "two thin wires of different radii share modified nodes (they meet or are closer than two cells)",
+    "fdtd.lumped_newton": "Newton's method for a nonlinear lumped element did not converge within a step",
     "slit.geometry": "the slits' widths, thickness or angle are not admissible",
     "slit.overlap": "the slits overlap",
     # optics (core.optics, theories.approx)
@@ -66,6 +70,69 @@ CODES: dict[str, str] = {
     "beams.mode_index": "a paraxial mode index out of range",
     "beam.waist_small": "k w0 below the limit: not a paraxial Gaussian beam of that waist (core.optics.beam_reflection)",
     "beam.not_tir": "no total reflection at this angle: Artmann's closed form does not apply",
+    # exact rays (core.optics.rays, EX3 E-L1)
+    "rays.edge_thickness": "a lens's edge is thinner than its minimum (0.5 mm on the school bench) or negative",
+    "rays.radius_small": "a surface does not reach its clear semi-diameter (a sphere's |R| not above it)",
+    "rays.overlap": "surfaces of a system cross or are out of order within their common clear aperture",
+    "rays.no_light": "no ray reaches the surface that rays are to be aimed at",
+    # the lens bench's glasses (core.optics.rays.ModelGlass, EX3 E-L4)
+    "glass.model_parameters": "a model glass's n_d, nu_d, Delta P_gF or tau_i(10 mm) outside the stated physical "
+                              "range, or a dispersion that is not normal over 400-700 nm",
+    # radiometric images and the wave PSF (core.optics.imaging, core.optics.pupil_psf, EX3 E-L2)
+    "imaging.window": "no light reaches a screen's window on any plane while light passes the system",
+    "imaging.diffraction_limited": "the Airy radius exceeds a quarter of the screen's pixel: the geometric image "
+                                   "is not valid there (the wave PSF is)",
+    "psf.sampling": "the pupil grid is too coarse for the wavefront (a phase step above pi/2 between neighbouring "
+                    "nodes): the PSF would wrap in the FFT's window",
+    # model eyes (theories.models.eye, EX3 E-L3)
+    "eye.accommodation_range": "an accommodation outside the model eyes' range 0-10 D",
+    "eye.pupil_size": "a pupil outside 1-8 mm, or an iris reaching beyond the lens's anterior surface at that "
+                      "accommodation",
+    "eye.pupil_input": "the pupil formula's luminance or field area not positive, eyes not 1 or 2, or an age outside "
+                       "1-83 years",
+    "eye.wavelength": "a wavelength outside an ocular medium's dispersion law (Cauchy 380-780 nm, Herzberger "
+                      "365-1014 nm) or not in its table",
+    # free electrons in a metal (theories.models.free_electrons, EX3 E-E)
+    "electrons.not_diffusive": "the normal law of a tagged electron asked for fewer than MIN_COLLISIONS mean free "
+                               "times",
+    "electrons.sample_budget": "more tagged-electron displacements asked than MAX_SAMPLES (or fewer than one)",
+    "electrons.flight_budget": "more exact flights expected than MAX_FLIGHTS (or fewer than one electron)",
+    # lumped circuits (theories.approx.circuits, EX3 E-C)
+    "circuit.floating_node": "a node without a DC path to ground (DC), or connected to nothing that fixes its voltage",
+    "circuit.loop_of_sources": "a loop of ideal voltage sources and inductors without resistance (singular at DC), or "
+                               "of ideal voltage sources and capacitors (an impulsive current)",
+    "circuit.no_dc": "no DC operating point: Newton, gmin stepping and source stepping failed",
+    "circuit.no_convergence": "the periodic steady state did not converge within its number of periods, or no "
+                              "consistent state was found after a change (a breakpoint, an event, an action)",
+    "circuit.step_too_small": "a time step that does not converge was halved below the minimum step",
+    "circuit.singular_restart": "the consistent re-initialisation at a breakpoint is singular: an unknown no equation "
+                                "fixes there (inductors in series without a node capacitance, an ideal source across "
+                                "capacitances only: index 2)",
+    "circuit.bad_element": "an element's value outside its range (R <= 0, a coupling matrix not positive definite, ...)",
+    # transmission lines (theories.approx.tline, EX3 E-T)
+    "tline.bad_line": "a transmission line's parameter outside its range (a length, radius, delay or impedance "
+                      "not positive, wires overlapping, an unknown termination)",
+    "tline.fit_failed": "a lossy line's rational fit (vector fitting) is off by more than its stated tolerance, or "
+                        "its poles are not finite",
+    "tline.no_ac": "a transmission line in the circuit solver's AC analysis (no lumped stamp; its exact frequency "
+                   "response is Line.input_impedance)",
+    "tline.no_history": "a transmission line stepped by a transient that does not keep its history (use "
+                        "tline.transient)",
+    "tline.reflections": "Talbot's inversion asked for a line whose reflections return undamped (their poles near "
+                         "the imaginary axis lie outside its contour)",
+    # thin wires (theories.approx.thin_wires, EX3 E-W)
+    "thin_wires.bad_geometry": "a thin-wire set-up's parameter outside its range (a radius, spacing, gap, length or "
+                               "rise time)",
+    "thin_wires.segment_short": "a method-of-moments segment shorter than 8 wire radii (the reduced kernel's limit)",
+    "thin_wires.bad_time": "an inverse Laplace transform asked for a time that is not finite and positive",
+    "thin_wires.inversion_failed": "de Hoog's inversion broke down (a zero divisor in its quotient-difference table "
+                                   "that is not an underflowed tail of the transform)",
+    # circuit devices and electric materials (theories.models.circuit_devices, core.data; EX3 E-D)
+    "device.bad_parameter": "a circuit device's parameter or rating outside its admissible range, or an unknown part",
+    "data.out_of_range": "a material property asked outside the range of its measured data (copper, tungsten, N87)",
+    # electrical instruments (theories.models.instruments_electric; EX3 E-M)
+    "instrument.bad_setting": "an instrument's setting, range, terminal or part outside what its manual allows, or a "
+                              "reading asked outside the computed signal",
     # photon detectors and Bell statistics (theories.models.photodetector, tools.bell_stats)
     "detector.bad_window": "a detection window, a trial or a blind time that is not finite and positive (the blind time "
                            "non-negative)",

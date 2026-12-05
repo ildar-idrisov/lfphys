@@ -53,7 +53,12 @@ RATE_KB = {"u31_light_travel": 0.33, "u32_double_slit": 1.6, "u33_quantum_1d": 9
            "u39_fast_observer": 10.6, "u40_hydrogen_3d": 0.35, "u41_quarkonium_3d": 0.42, "u42_kerr_shadow": 1.6,
            "u43_optical_vortices": 5.4, "u44_mie_scattering": 4.1, "r11_thomas_3d": 1.3, "r12_double_slit_2d": 8.3,
            "r13_arrival_times_2d": 8.8,
-           "s03_projectile": 0.07}  # S03: 46.6 kB gzip for 800 frames of "independence" (2026-11-14), with a margin
+           "s03_projectile": 0.07,  # S03: 46.6 kB gzip for 800 frames of "independence" (2026-11-14), with a margin
+           # EX3 (2026-12-04/05, the worlds' private builds; the largest recording's bytes_gz / frames_recorded): s26
+           # «drift» 23 440 B / 60, s32 «half_wave» 51 927 B / 150, s36 «flash» 190 977 B / 600, u45 «converter»
+           # 79 340 B / 200, u46 «story» 97 033 B / 320, r14 «field» 189 475 B / 160
+           "s26_lamp_circuit": 0.40, "s32_ac_filter": 0.35, "s36_lenses": 0.32, "u45_power_electronics": 0.40,
+           "u46_electrons_in_wire": 0.31, "r14_long_circuit": 1.2}
 BASE_KB = {"u38_wave_3d": 6300.0}
 #: the hard limits of the design §4.3 (the site's check fails above them; the targets are 3 MB and 12 MB)
 FILE_LIMIT_KB, WORLD_LIMIT_KB = 10_000.0, 25_000.0
@@ -182,8 +187,9 @@ def test_the_planned_items_are_well_formed():
     ids = [p["id"] for p in PLANNED]
     assert len(ids) == len(set(ids))
     counts = Counter(p["audience"] for p in PLANNED)
-    assert counts == {"school": 45, "university": 30, "research": 10, "playground": 3}, counts
-    assert [p["id"] for p in PLANNED if p["audience"] == "school"] == [f"S{i:02d}" for i in range(1, 46)]
+    # S46: the part of S32 that s32_ac_filter does not build (the oscillating circuit, resonance, the transformer; EX3)
+    assert counts == {"school": 46, "university": 30, "research": 10, "playground": 3}, counts
+    assert [p["id"] for p in PLANNED if p["audience"] == "school"] == [f"S{i:02d}" for i in range(1, 47)]
     assert [p["id"] for p in PLANNED if p["audience"] == "university"] == [f"U{i:02d}" for i in range(1, 31)]
     assert [p["id"] for p in PLANNED if p["audience"] == "research"] == [f"R{i:02d}" for i in range(1, 11)]
     for p in PLANNED:

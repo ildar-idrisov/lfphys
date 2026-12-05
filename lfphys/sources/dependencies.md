@@ -431,6 +431,9 @@ Read from the wheels' own licence files in the image:
    in a throwaway `lfphys-ext` container added exactly these three packages; `pip check` clean; installed with
    `--no-deps`. matplotlib and scipy were already present. Meep, which the plan also names, is not in this image: it
    is conda-only and was run once in a throwaway image (§10.5), where strong copyleft is present.
+5. [neutral] EX3 (2026-12-05): Optiland 0.6.3 (MIT) and the eight packages it adds, vtk 9.7.2 among them, are
+   comparison-only (§10.6); no strong copyleft among them or in VTK's bundled libraries (read from VTK's v9.7.2
+   source); weak copyleft in certifi (MPL-2.0) and, on modifications only, in gl2ps's licence.
 
 ### 10.5 Meep (plan P1): a one-off comparison, not in the repository
 
@@ -455,3 +458,67 @@ restricted (GPL-2 §0); nothing of Meep was distributed. The audit of that image
 * Role: a one-off comparison, in a separate image that was never distributed. Meep is used through its documented
   Python interface; no Meep code was read for the engine (one source header was grepped, for its licence statement).
 * The engine never imports Meep. It is not in the runtime image, its lock, `lfphys-ext`, or `ALLOWED`.
+
+### 10.6 Optiland and vtk (EX3, 2026-12-05): the ray tracer's comparison
+
+Step E-L1 compares `core.optics.rays` with Optiland (`../tests/external/test_ext_rays_optiland.py`: 720 rows, the
+largest difference 2.3·10⁻¹³ mm). Optiland and what it pulls in were installed into `lfphys-ext` with
+`pip install -c <base freeze> optiland==0.6.3` (`pip check` clean), and are pinned in
+`../tests/external/docker/requirements-external.lock`, installed with `--no-deps` like the rest. The comparison imports
+`optiland` only; none of these is imported by engine code, pinned in the runtime lock or in `ALLOWED`. Every row has the
+role **comparison tests only, separate image, not distributed**.
+
+| package | version | needed by | licence | category |
+|---|---|---|---|---|
+| `optiland` | 0.6.3 | the comparison | MIT (LICENSE, «Copyright (c) 2024 Kramer Harrison») | permissive |
+| `certifi` | 2026.11.20 | requests | MPL-2.0 | weak copyleft (per file, unmodified) |
+| `charset-normalizer` | 3.5.3 | requests | MIT | permissive |
+| `pandas` | 3.1.1 | optiland | BSD-3-Clause (its vendored parts' licences in its `LICENSES` folder) | permissive |
+| `requests` | 2.34.2 | optiland | Apache-2.0 | permissive |
+| `seaborn` | 0.13.2 | optiland | BSD-3-Clause | permissive |
+| `tabulate` | 0.10.0 | optiland | MIT | permissive |
+| `urllib3` | 2.8.0 | requests | MIT | permissive |
+| `vtk` | 9.7.2 | optiland (a hard requirement of its metadata; imported only by its visualisation modules, which the comparison never imports) | BSD-3-Clause (VTK's own, «Copyright (c) 1993-2015 Ken Martin, Will Schroeder, Bill Lorensen»), with its bundled third-party libraries below | permissive, with the bundled libraries below |
+
+**VTK 9.7.2's bundled third-party libraries** (audit of 2026-12-05). The wheel carries only VTK's own licence file;
+its shared libraries in `vtkmodules/` include VTK's third-party modules (`../tests/external/README.md` §5 lists them by
+the wheel's `libvtk*.so` names). Their licences were read from VTK's source at the tag v9.7.2 (commit 0558d4d4e4bc,
+Kitware's GitLab, fetched anonymously through its public API with no identifier in any request): for every folder of
+`ThirdParty/` its `CMakeLists.txt`, whose `vtk_module_third_party_internal` call names the library's `LICENSE_FILES`
+and its `SPDX_LICENSE_IDENTIFIER`, and the licence files themselves where the identifier is dual, non-standard or not
+plainly permissive; `Utilities/DICOMParser` and `Utilities/MetaIO` (also in the wheel) the same way. That the PyPI wheel
+9.7.2 was built from this tag is assumed from its version.
+
+| library (VTK folder) | in the wheel | licence (VTK's SPDX identifier; the file read where noted) | category |
+|---|---|---|---|
+| cgns | yes | Zlib | permissive |
+| exodusII, ioss, netcdf, h5hut, verdict, kissfft, token, theora, ogg, fides, viskores, diy2, cli11, eigen | exodusII, ioss, netcdf, h5hut, verdict, kissfft, token, theora, ogg: yes; the others header-only or not built | BSD-3-Clause | permissive |
+| hdf5 | yes | BSD-3-Clause (COPYING, COPYING_LBNL_HDF5; the subfiling driver's mercury, read: BSD-3-Clause, UChicago Argonne, The HDF Group, Intel) | permissive |
+| expat, fmt, jsoncpp, libproj, libxml2, pugixml, exprtk, fast_float, nlohmannjson, pegtl | expat, fmt, jsoncpp, libproj, libxml2, pugixml: yes | MIT | permissive |
+| lz4 | yes | BSD-2-Clause | permissive |
+| zlib, libharu | yes | Zlib | permissive |
+| jpeg | yes | IJG AND BSD-3-Clause AND Zlib (libjpeg-turbo) | permissive |
+| png | yes | Libpng | permissive |
+| tiff | yes | libtiff | permissive |
+| glad | yes | MIT for the generator's code (LICENSE, read); the Khronos specifications it is generated from under their own terms in the same file | permissive |
+| freetype | yes | FTL (VTK's identifier). LICENSE.TXT, read: «we distribute it under two mutually exclusive open-source licenses … you must choose one of the two», the FreeType License (BSD-like with a credit clause) or the GPL-2.0; VTK and this use take the FTL | permissive under the FTL option |
+| gl2ps | yes | GL2PS (VTK's identifier). README.txt, read: the GNU LGPL (COPYING.LGPL) «can also be used under an alternative license» (COPYING.GL2PS); the GL2PS License, read, permits use and distribution and asks that **modifications** be licensed under the same terms with their source made available | weak copyleft on modifications only (unmodified here) |
+| xdmf2 | yes | LicenseRef-BSD-4-Clause-Modif; Copyright.txt, read: BSD-3-Clause terms plus «Modified source versions must be plainly marked as such» (no advertising clause in the text) | permissive |
+| xdmf3 | not in the wheel's list | BSD-4-Clause (VTK's identifier; not read) | permissive (advertising clause, if as declared) |
+| DICOMParser (Utilities) | yes | BSD-4-Clause (VTK's identifier); Copyright.txt, read: BSD-3-Clause terms plus the «plainly marked» clause, no advertising clause | permissive |
+| metaio (Utilities) | yes | License.txt, read: BSD-3-Clause, «Copyright 2000-2014 Insight Software Consortium» | permissive |
+| vpic | yes | LicenseRef-BSD-3-Clause-USGov | permissive |
+| sqlite | yes | blessing (public domain) | public domain |
+| loguru | yes | public domain (LICENSE, read: «This software is in the public domain»; elsewhere a perpetual licence to copy, modify and distribute) | public domain |
+| lzma | yes | public domain (VTK's LicenseRef-PublicDomain-lzma) | public domain |
+| utf8 | header-only | BSL-1.0 | permissive |
+| scn | not in the wheel's list | Apache-2.0 AND BSL-1.0 | permissive |
+| mpi4py | not in the wheel's list (MPI) | BSD-2-Clause AND BSD-3-Clause | permissive |
+| vtkm | not in the wheel's list | no identifier in its CMakeLists (superseded by viskores) | — |
+
+**Result**: no strong copyleft, noncommercial or proprietary licence among VTK 9.7.2's bundled libraries. Copyleft
+appears only as an **alternative** (FreeType's GPL-2.0 option, gl2ps's LGPL option; the permissive option is the one
+VTK declares and the one that applies here) and as the GL2PS License's condition on **modifications** (none made).
+With certifi's MPL-2.0 (unmodified, per file), all of it stays test-only, in the separate image, off the package and
+the repository's code (`../../AGENTS.md` §3 rule 8), and is never distributed. If vtk were ever used beyond this
+image, FreeType's credit clause (FTL), the GL2PS License's terms and the BSD notices would have to travel with it.

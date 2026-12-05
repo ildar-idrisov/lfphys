@@ -41,7 +41,8 @@ poster frame (the player seeks to it), ``poster_frame`` its index among the fram
 ``--stale`` records every world whose recordings or atlases are not all present with their current key and all their
 files (``plan.py``; an atlas with a missing point or base is stale: ``sitelib.atlas_status``); a world is always recorded
 whole. The recorder runs on the CPU (``LFPHYS_NO_GPU=1``, as in CI: the key does not cover the device). ``--rec`` records only the named recordings (no atlas); ``--no-atlases`` skips the
-atlases. Exit code: 0 when everything was recorded within the hard limits, 1 otherwise.
+atlases; ``--jobs N`` computes the atlases' points in N processes (``site/atlas.py``: the same bytes; CI uses 4). Exit
+code: 0 when everything was recorded within the hard limits, 1 otherwise.
 
 The keys name the code that ran (review R2-F F1): every world's code is hashed before any world is imported
 (``sitelib.code_signature``) and again after the world's last recording or atlas, with every file of it checked not to
@@ -191,7 +192,7 @@ def thin_to(raw: Raw, target: int, start: int = 1) -> Packed:
 
 def record_world(viz_id: str, out: Path, only: list[str] | None = None,
                  atlases: list[str] | bool | None = None, sig0: tuple | None = None,
-                 since_ns: int | None = None) -> tuple[dict, list[str]]:
+                 since_ns: int | None = None, jobs: int = 1) -> tuple[dict, list[str]]:
     """Record every spec of a world (or those named in ``only``), build its atlases (all when ``only`` is None and
     ``atlases`` is None or True; those named in a list; none for False or with ``only``: their current entries are
     kept), thin the recordings to the budgets (the world's counts the atlases too), write the files and the index.
@@ -233,7 +234,8 @@ def record_world(viz_id: str, out: Path, only: list[str] | None = None,
         if only is not None and atlases in (None, True):
             which = []
         try:  # the code is compared with sig0 after the last atlas (R2-F F1)
-            atl_entries, probs, warns = A.build_world(viz_id, out, which, log=_log, sig0=sig0, since_ns=since_ns)
+            atl_entries, probs, warns = A.build_world(viz_id, out, which, log=_log, sig0=sig0, since_ns=since_ns,
+                                                      jobs=jobs)
         except L.CodeChanged as e:
             return _as_it_was(out, viz_id), problems + [str(e)]
         problems += probs
@@ -345,6 +347,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(L.RECORDINGS), help="the recordings folder (default visualizations/recordings)")
     ap.add_argument("--worker-mem-gb", type=float, default=None,
                     help="a hard memory limit for this process, as a server gives its workers (lfviz.limits)")
+    ap.add_argument("--jobs", type=A.jobs_arg, default=1, help="the atlases' points computed in this many processes "
+                                                               "(or «auto»: one per CPU; site/atlas.py); the same bytes")
     a = ap.parse_args(argv)
     os.environ["LFPHYS_NO_GPU"] = "1"  # the CPU, as in CI: a recording's key does not cover the device (review R-F F10)
     if a.worker_mem_gb:
@@ -378,7 +382,7 @@ def main(argv=None) -> int:
     for w in worlds:
         t0 = time.monotonic()
         index, probs = record_world(w, out, a.rec or None, atlases=False if a.no_atlases else None, sig0=sigs[w],
-                                    since_ns=STARTED_NS)
+                                    since_ns=STARTED_NS, jobs=a.jobs)
         problems += probs
         sizes = ", ".join(f"{e['id']} {e['bytes_gz'] / L.MB:.2f} MB" for e in index["recordings"] + index["atlases"])
         _log(f"{w}: done in {time.monotonic() - t0:.0f} s: {sizes}")

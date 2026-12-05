@@ -23,9 +23,18 @@ it); ``X-LF-Made`` (when it was computed, ISO 8601 in UTC: a cached point's orig
 
 The computation runs in a separate process, the sweeps' pattern (``lfviz.sweep``): its own hard memory limit
 (``RLIMIT_DATA``) from ``LFVIZ_POINT_MEM_GB`` (by default half a worker's budget, at least 512 MB), ``oom_score_adj``
-1000 and ``nice`` 10, a CPU-time limit ``RLIMIT_CPU`` of ``LFVIZ_POINT_TIMEOUT_S`` (120 s by default) and, from the
-server, a wall-clock limit of 1.5 × that + 10 s. A process that runs out of memory or time ends; the server answers
-``503 {error}`` and goes on. One point is computed at a time per server; up to ``QUEUE`` requests wait, the next one is
+1000 and ``nice`` 10, a CPU-time limit ``RLIMIT_CPU`` (``point_cpu_s``) and, from the server, a wall-clock limit of
+1.5 × that + 10 s. A process that runs out of memory or time ends; the server answers ``503 {error}`` and goes on.
+
+The CPU limit is the atlas's own (EX3 step I): ``CPU_FACTOR`` (3) × the CPU its build measured per computed point
+(the local index's ``cpu_s`` / ``points``: the world's own cost, all its threads), never below
+``LFVIZ_POINT_TIMEOUT_S`` (120 s by default; the limit of an atlas with no local build) and never above
+``LFVIZ_POINT_TIMEOUT_MAX_S`` (1800 s by default: one point at a time holds the server's queue). Why 3: the points of
+one atlas differ in cost, the largest measured to the mean up to 2.2 (S36's strip: 119 s on average, up to ~250 s;
+r14's «Gap and wire»: 563 s on average, ~900 s for its 0.5 mm wires); the server's load lengthens the wall time, not
+the CPU time. Measured on 2026-12-05 (the worlds' private builds): S36's strip then gets 356 s (the default 120 s
+ended its off-grid point after 116 s of CPU), its eye 131 s, u45's «Soft switching» 702 s, r14's «Gap and wire»
+1689 s; a point beyond its limit ends with 503, which names the limit. One point is computed at a time per server; up to ``QUEUE`` requests wait, the next one is
 ``429``.
 
 Cache: ``<runs>/atlas-live/<world>/<atlas>/<key16>.lfpt.gz`` (and the base header ``base-<key16>.lfpt.gz``), removed with
@@ -54,6 +63,8 @@ from .i18n import T, join, json_hook, render_in
 
 ENV_MEM = "LFVIZ_POINT_MEM_GB"
 ENV_TIMEOUT = "LFVIZ_POINT_TIMEOUT_S"
+ENV_TIMEOUT_MAX = "LFVIZ_POINT_TIMEOUT_MAX_S"
+CPU_FACTOR = 3.0  # the live point's CPU limit over the atlas's measured CPU per point (``point_cpu_s``)
 ENV_CACHE = "LFVIZ_POINT_CACHE_MB"
 QUEUE = 4  # requests that may wait while one point is computed
 MIB = 2 ** 20
@@ -67,6 +78,38 @@ def timeout_s() -> float:
     except ValueError:
         v = 120.0
     return v if v > 0 else 120.0
+
+
+def timeout_max_s() -> float:
+    """The largest CPU limit of a live point: ``LFVIZ_POINT_TIMEOUT_MAX_S`` (1800 s by default), at least the default."""
+    try:
+        v = float(os.environ.get(ENV_TIMEOUT_MAX, "") or 1800.0)
+    except ValueError:
+        v = 1800.0
+    return max(timeout_s(), v if v > 0 else 1800.0)
+
+
+def measured_cpu_s(world: str, atlas: str, folder: Path | None = None) -> float | None:
+    """The CPU per computed point of the atlas's local build (``<recordings>/<world>/index.json``: its ``cpu_s`` over its
+    ``points``), or None when there is no such build (any key: a cost, not a result)."""
+    if folder is None:
+        from .app import recordings_dir  # noqa: PLC0415
+        folder = recordings_dir()
+    try:
+        index = json.loads((Path(folder) / world / "index.json").read_text(encoding="utf-8"))
+        e = next(a for a in index.get("atlases") or [] if a.get("id") == atlas)
+        n, cpu = int(e.get("points") or 0), float(e.get("cpu_s") or 0.0)
+    except (OSError, ValueError, StopIteration, TypeError, AttributeError):
+        return None
+    return cpu / n if n > 0 and cpu > 0 else None
+
+
+def point_cpu_s(world: str, atlas: str, folder: Path | None = None) -> float:
+    """A live point's CPU limit (s): ``CPU_FACTOR`` × the atlas's measured CPU per point, within ``timeout_s()`` …
+    ``timeout_max_s()`` (the module's docstring says why)."""
+    m = measured_cpu_s(world, atlas, folder)
+    lo = timeout_s()
+    return lo if m is None else min(timeout_max_s(), max(lo, CPU_FACTOR * m))
 
 
 def cache_cap() -> int:
@@ -333,11 +376,12 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--folder", required=True, help="the cache's folder of the atlas (the base header's file)")
     ap.add_argument("--out", required=True, help="the point's file; <out>.json gets the report or a failure")
+    ap.add_argument("--cpu-s", type=float, default=None, help="the CPU limit (s; the server's point_cpu_s)")
     a = ap.parse_args(argv)
     limits.apply_hard_limit()  # before anything large is allocated (RULES.md §3, «Memory budget»)
     try:
         import resource  # noqa: PLC0415
-        cpu = int(max(1, timeout_s()))
+        cpu = int(max(1, a.cpu_s if a.cpu_s else timeout_s()))
         resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu + 5))
     except (ImportError, ValueError, OSError):
         pass
@@ -451,7 +495,7 @@ class LivePoints:
                 if hit is not None:
                     return hit[0], {**heads, "X-LF-Source": "cache", "X-LF-Made": hit[1]}
                 folder.mkdir(parents=True, exist_ok=True)
-                data, rep = await self._spawn(world, atlas, values, seed, folder, f)
+                data, rep = await self._spawn(world, atlas, values, seed, folder, f, point_cpu_s(world, atlas))
         finally:
             self.waiting -= 1
         self._cleanup()
@@ -479,7 +523,9 @@ class LivePoints:
         except (OSError, ValueError, IndexError, KeyError):
             return None
 
-    async def _spawn(self, world, atlas, values, seed, folder: Path, want: Path) -> tuple[bytes, dict]:
+    async def _spawn(self, world, atlas, values, seed, folder: Path, want: Path, cpu_s: float | None = None
+                     ) -> tuple[bytes, dict]:
+        cpu_s = timeout_s() if cpu_s is None else float(cpu_s)
         env = dict(os.environ)
         env["PYTHONPATH"] = os.pathsep.join([str(registry.SERVER), str(registry.ROOT), str(registry.ENGINE)])
         env.setdefault("OMP_NUM_THREADS", "2")
@@ -495,13 +541,13 @@ class LivePoints:
             proc = await asyncio.create_subprocess_exec(
                 sys.executable, "-m", "lfviz.atlas_live", "--world", world, "--atlas", atlas,
                 "--values", json.dumps(protocol.clean(values)), "--seed", str(seed), "--folder", str(folder),
-                "--out", str(out), stdin=asyncio.subprocess.DEVNULL, stdout=log, stderr=log, env=env,
+                "--out", str(out), "--cpu-s", f"{cpu_s:.0f}", stdin=asyncio.subprocess.DEVNULL, stdout=log, stderr=log, env=env,
                 cwd=str(registry.ROOT))
         finally:
             log.close()
         self.procs.add(proc)
         try:
-            await asyncio.wait_for(proc.wait(), timeout=1.5 * timeout_s() + 10.0)
+            await asyncio.wait_for(proc.wait(), timeout=1.5 * cpu_s + 10.0)
         except asyncio.TimeoutError:
             try:
                 proc.kill()
@@ -535,7 +581,7 @@ class LivePoints:
                                  "computed", budget=limits.fmt_bytes(point_mem(self.worker_mem))))
         if proc.returncode is not None and proc.returncode < 0 or not info:
             raise Refused(503, T("the point's computation was ended: it took longer than {s:.0f} s or more memory "
-                                 "than it is given", s=timeout_s()))
+                                 "than it is given", s=cpu_s))
         raise Refused(500, T("the point was not computed: {error}", error=str(info.get("error"))))
 
     async def shutdown(self):

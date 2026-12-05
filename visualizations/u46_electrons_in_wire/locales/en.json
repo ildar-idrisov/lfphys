@@ -1,0 +1,10 @@
+{
+  "Displacements along the wire of the {count} tagged electrons": {
+    "one": "Displacement along the wire of the {count} tagged electron",
+    "other": "Displacements along the wire of the {count} tagged electrons"
+  },
+  "{n:d} electrons' exact flights (a Poisson clock of mean τ, each flight at v_F in a random direction, accelerated by the field) for {k:g} τ = {t:.3g} s, against the normal law's exact variance; tolerance five standard errors of a sample variance, {e:.2g} %": {
+    "one": "{n:d} electron's exact flights (a Poisson clock of mean τ, each flight at v_F in a random direction, accelerated by the field) for {k:g} τ = {t:.3g} s, against the normal law's exact variance; tolerance five standard errors of a sample variance, {e:.2g} %",
+    "other": "{n:d} electrons' exact flights (a Poisson clock of mean τ, each flight at v_F in a random direction, accelerated by the field) for {k:g} τ = {t:.3g} s, against the normal law's exact variance; tolerance five standard errors of a sample variance, {e:.2g} %"
+  }
+}

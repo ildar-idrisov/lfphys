@@ -22,7 +22,7 @@
   atlas 12 MB, one poster 400 kB, the site 900 MB); over a target (3 MB, 12 MB, 150 kB, 6 MB, 150 kB, 600 MB) it warns;
   the recordings accepted over their target (``sitelib.ACCEPTED``) are warned as "over target (accepted: <reason>)";
 * an atlas of the registry (design of 2026-11-14 §1.3) is missing or stale, its manifest names no clock or two (EX2 §5
-  F1: ``frame_dt`` or ``fps``) or a compound control whose sets do not align with its values (F3), its pool (F10) is
+  F1: ``frame_dt`` or ``fps``; an axis screen's ``axis``, EX3 F-L1) or a compound control whose sets do not align with its values (F3), its pool (F10) is
   missing or differs from the manifest, its manifest disagrees with the index or
   with its files (the base's size and sha256, each point's size and hash8, the grid's size, a state naming no
   refusal), or it counts a check that ends failed (``check_atlases``).
@@ -288,9 +288,10 @@ def check_atlases(site: Path, vid: str, plan: dict, mw: dict, idx: dict, rep: Re
                     not isinstance(v, list) or len(v) != len(c.get("values") or []) for v in sets.values())):
                 rep.fail(f"{where}: its compound control {c.get('param')}: the parameters it sets do not align with "
                          f"its values")
-        if (man.get("frame_dt") is None) == (man.get("fps") is None):  # the clock (EX2 §5 F1)
-            rep.fail(f"{where}: its manifest names one clock, frame_dt or fps (frame_dt {man.get('frame_dt')!r}, fps "
-                     f"{man.get('fps')!r})")
+        clocks = [k for k in ("frame_dt", "fps", "axis") if man.get(k) is not None]  # EX2 §5 F1; EX3 F-L1: an axis
+        if len(clocks) != 1:  # screen's frames are the world's positions, so it names no time clock
+            rep.fail(f"{where}: its manifest names one clock, frame_dt, fps or an axis (frame_dt {man.get('frame_dt')!r}, "
+                     f"fps {man.get('fps')!r}, axis {man.get('axis')!r})")
         pts = man.get("points") or []
         if len(pts) != n_grid:
             rep.fail(f"{where}: {len(pts)} points in its manifest, its grid has {n_grid}")

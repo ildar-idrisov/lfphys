@@ -33,6 +33,7 @@ MODULES = [  # (module, library, distribution names, licence found in the reposi
     ("test_ext_constants_astropy", "Astropy", ["astropy"], "BSD-3-Clause (LICENSE.rst)"),
     ("test_ext_flrw_astropy", "Astropy (FLRW cosmology)", ["astropy"], "BSD-3-Clause (LICENSE.rst)"),
     ("test_ext_mie_miepython", "miepython (Mie scattering)", ["miepython"], "MIT (LICENSE.txt, 2026-11-04)"),
+    ("test_ext_rays_optiland", "Optiland (real rays)", ["optiland"], "MIT (LICENSE, 2026-12-05)"),
 ]
 BASES = {
     "coefficient budgets + truncation": "engine: its tested coefficient bound (mie.coefficient_bound: u (4N + 8s), "
@@ -42,6 +43,9 @@ BASES = {
                                         "miepython: its coefficients' measured distance to the 40-digit reference, "
                                         "propagated the same way, plus the omitted tail beyond its N = Wiscombe's; "
                                         "both: gamma_{8N} times the moduli of the summed terms",
+    "ray conditioning": "at most 32 roundings per component of every surface's intersection point and refracted "
+                        "direction on each side, carried to the output with its mpmath sensitivities "
+                        "(K u sum |d out/d s| |s|), plus 4u |out| for the last step; both sides added",
     "stated bound + 16N u": "the engine's tested coefficient bound with that order's sensitivity, u (4N + 8s), "
                             "plus 16 N u of the largest coefficient for the library's recurrences",
     "integrators": "both sides' stated error control: CRunDec pi*1e-10 per accepted Runge-Kutta step, the engine's "

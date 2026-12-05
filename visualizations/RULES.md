@@ -758,7 +758,10 @@ the tick of a table row used by the fit is "in the fit" / «в аппрокси�
 Four audiences, one per visualization (`../AGENTS.md` §3 rule 14): **school** (`sNN_`), **university** (`uNN_`),
 **research** (`rNN_`), **laboratories** (`pNN_`, internally `playground`). The number is the item's id in the plan
 (`../lfphys/sources/audiences_2026-11-12_plan.md`; owner, 2026-11-13: «Номер = id в плане»): today's university worlds
-are U31–U44, the research worlds R11–R13; S01–S45, U01–U30 and R01–R10 keep their plan ids when they land. The old
+are U31–U44, the research worlds R11–R13; S01–S45, U01–U30 and R01–R10 keep their plan ids when they land. EX3
+(2026-12-05) added the school worlds S26, S32 (its AC part; the oscillating circuit, resonance and the transformer stay
+planned as S46, «The oscillating circuit, free and forced oscillations, resonance, the transformer») and S36, and the new ids U45 (`u45_power_electronics`), U46 (`u46_electrons_in_wire`) and R14
+(`r14_long_circuit`), the next free numbers. The old
 ids (`v01_light_travel` … `v17_mie_scattering`) are aliases (`registry.ALIASES`): `registry.folder/load/describe`,
 `/viz/<old>/…` (301), `/api/viz/<old>`, `POST /api/runs {viz: <old>}` and the run records (`runs.py` maps
 `meta.json`'s `viz` at load and notes `viz_alias`; such a run resumes by replay, its checkpoints naming the old
@@ -786,7 +789,7 @@ folder's files). The archived reviews keep the old ids as written.
 | university | `courses`: `[{text: T(the book), chapters}]` |
 | research | `question` (a `T`), `prior_art` (`[{ref, url}]`), `status: "hypothesis"` until reproduced (`../AGENTS.md` rule 11) |
 | `recordings` | not for the laboratories, at least one: what the public site plays (`[{id, preset, seconds, fps, speed?, seed?, script?, poster?, captions?, quantize?}]`; `registry.RECORDING_LIMITS`: 1–180 s, 1–30 fps, ≤ 3600 frames, script commands `set`, `action`, `view`, `new_world`, `speed` (the playback speed only; a `new_world` resets the speed to the world's default, so a `speed` after it at the same `at`); `captions` `[{at, text: T, hold?}]` and `quantize` as in §10); chosen so that each file stays within the site's budget (3 MB target, 10 MB limit; a world 12 MB, 25 MB limit, its atlases included) at the measured rates (`tests/test_site_registry.py` `RATE_KB`) |
-| `screens` | school and university (optional for a university world until it is reworked; none for research and the laboratories): the demonstration's Watch, Explore and Lab work in tab order, `[{id, kind: watch \| explore \| lab, label?, …}]`; their fields, limits and checks are §10 (`registry.check_screens`, catalogue form `screens_of`, atlases `atlases_of`) |
+| `screens` | school and university (optional for a university world until it is reworked; none for the laboratories; a research world keeps the full player and may have screens without Lab work, as r14 since EX3, §10): the demonstration's Watch, Explore and Lab work in tab order, `[{id, kind: watch \| explore \| lab, label?, …}]`; their fields, limits and checks are §10 (`registry.check_screens`, catalogue form `screens_of`, atlases `atlases_of`) |
 
 `planned.json` lists the items not built yet (school S01–S45, university U01–U30, research R01–R10, the benches
 p05–p07): `id`, `audience`, `section`, `title` (an English msgid translated in `locales/`), and per audience `grades`
@@ -964,7 +967,7 @@ kept out of `code_hash`), `tests/test_recorder.py`, `tests/test_site_build.py`, 
 with the local recordings) and `site_smoke.mjs` (on a built site); `node --test player/js/tests/*.test.mjs` (`record.test.mjs`: a gzip fixture
 decoded through `openRecording`).
 
-## 10. Screens and atlases (owner, 2026-11-14 and 2026-11-18; plan P17.5, batches EX1, EX2 and EX2b)
+## 10. Screens and atlases (owner, 2026-11-14, 2026-11-18 and 2026-11-29; plan P17.5, batches EX1, EX2, EX2b and EX3)
 
 The owner's words are in `../AGENTS.md` §1 («Interactive explorations and lab work for school and university»), with the owner's
 answers of the same day: sliders snap only to computed points, nothing between them is drawn; the pilots and the
@@ -978,7 +981,15 @@ after the implementation of 2026-11-19 included) added the screens of `u34_orbit
 the implementation of 2026-11-27 included; the owner's approval of 2026-11-20) added u37's part 5 «A loophole-free
 test» (the published superconducting detectors and pulsed sources; p-values without the i.i.d. assumption), u34's
 Explore «Spinning hole» and «Inspiral» with Lab parts 3 and 4, u35's Explore «Beam shifts», and the framework's F3
-(the Explore screens folded into a select; readouts given as logarithms). This section is what the code keeps.
+(the Explore screens folded into a select; readouts given as logarithms). EX3 (designs
+`../lfphys/sources/explore_EX3_lenses_2026-11-29_design.md` and `../lfphys/sources/explore_EX3_electricity_2026-11-29_design.md`,
+their notes after the implementation of 2026-12-05 included; the owner's request of 2026-11-29 and answers of
+2026-12-04) added the school lens bench `s36_lenses`, the circuit worlds `s26_lamp_circuit`, `s32_ac_filter`,
+`u45_power_electronics`, `u46_electrons_in_wire` and the research world `r14_long_circuit`. Its step F-L (the lenses
+design §5.3) added axis screens, where the frames are positions along an axis and not times (F-L1), the view switch
+«2D | 3D» (F-L2) and images in a point (F-L3); its toy world is `tests/site_worlds/s97_axis_toy`. Its step F-S (the
+electricity design §1.4, §6) added the circuit worlds' shared schematic and oscilloscope (`player/js/schematic.js`,
+`player/js/scope.js`); its toy world is `tests/site_worlds/s96_circuit_toy`. This section is what the code keeps.
 
 **Three screens on one model.** A school or university demonstration may have, as tabs of one page
 (`run.html?demo=<world>&screen=<id>` on the site, `/run?demo=…` on a server; `player/js/demo.js`):
@@ -1007,11 +1018,15 @@ Checks, «Physics of this world», events and the passport fold into one drawer,
 «▶ Compute live»: a live run of the screen's preset with the controls' current values, in the full player (on Watch,
 of the world shown: its preset, parameters and seed from that world's header; review R-P F13). A world
 without screens opens its first recording, as before. School worlds need Explore and Lab work (or `lab_absent`);
-a university world's screens are optional until it is reworked; research worlds and the laboratories have none and
-keep the full player only. The layout is PhET-like and works at 390 px (one column, touch targets ≥ 44 px, no
+a university world's screens are optional until it is reworked; the laboratories have none and keep the full player
+only, and so did the research worlds until EX3: `r14_long_circuit` (EX3 R14) is the first research world with screens,
+Watch (the FDTD's first 53 ns) and three Explore screens (two axis screens over the time on a log₁₀ axis, F-L1, below;
+Lenz's cables in time), without Lab work (a research world has no curriculum bench); its full player stays. The layout is PhET-like and works at 390 px (one column, touch targets ≥ 44 px, no
 horizontal scroll). The player's own style holds the rules every screen needs (`assets/demo.css`, `js/explore.js`;
 integrator I-P, 2026-11-19, in place of the CSS u35's view scoped for itself): a slider's detent labels never collide
-(`explore.js detentLabels`: every k-th label, the last always, the one before it dropped when they would touch), and a
+(`explore.js detentLabels`: every k-th label, the last always, the one before it dropped when they would touch; the
+first and the last label lie inward from their ticks, `.dm-edge-l`, `.dm-edge-r`, the ticks and hit areas staying at
+the value, so a long last label such as «100,000» stays within a 390 px row: step I-F), and a
 detent's hit area is 44 px high and no wider than the gap to its neighbours, so a tap at a detent chooses it; a label
 of the top bar's tabs is under 14 px only with five tabs or more shown (13 px at 1280 px, 12.5 px on a phone, so that
 the bar keeps one line in Russian; `demo.css .dm-tabs.dm-many`, set by `demo.js` from the tabs left after the fold);
@@ -1059,6 +1074,10 @@ detent (the fine steps are for a pointer; review R2-P F2: an arrow's fine step s
 keys could not move it). For a screen reader the detents are hidden (`aria-hidden`: the slider and its
 `aria-valuetext` are the control), a table row's delete button is «Delete row k», and the drawer's checks table names
 its last column («agrees»); a wide screen's keyboard order reaches «Measure» before «▶ Launch» (`../STATUS.md` V53).
+A tab chosen while another screen is still being made (its first point loading) wins: `demo.js show()` numbers its
+calls and a screen whose making ends after a later choice stays hidden ([error in earlier], found by `demo_screens.mjs`
+on s97 in EX3 F-L, whose first points load more slowly: both screens were shown at once, and `common()`'s check of the
+selects' names failed on a control of the screen behind).
 
 **`VIZ["screens"]`** (`registry.check_screens`; the catalogue's form `screens_of`; every text a `T`):
 
@@ -1066,7 +1085,7 @@ its last column («agrees»); a wide screen's keyboard order reaches «Measure»
 |---|---|
 | all | `id` (a slug, unique), `kind`, `label?` (by default «Watch», «Explore», «Lab work») |
 | `watch` | `recording`: a recording id whose spec has `captions`; `more?`: other recording ids for «More recordings» |
-| `explore` | `preset`, `fixed?` (values on top of the preset, shown, not controls), `controls` (below), `acts` (`next`: a change arms the next launch; `now`: the shown point is replaced, the time kept), `time` (`flight`: ▶ Launch from t = 0; `buildup`: the cursor is the build-up, u32's hits; `none`: static), the clock: exactly one of `frame_dt` (world seconds between frames) and `fps` (frames per played second at the world's default speed; 0.1–120), `speed?` (world seconds per played second, or `"world"`: the point's own default speed; EX2 F1, below), `stop` (`{world_s}`, `{event, after_s?, max_world_s}` or `{events: {<kind or name>: n, …}, after_s?, max_world_s}`, below), `drop?` (`{types, frame_blobs, blobs?}`: what the screen does not draw), `quantize?`, `overlays?` (ids the view declares), `traces` (0–5 earlier points kept, fading), `readouts?` (measurables of the world's header, shown once their event is reached, «—» before; with their error and reference, F7, below), `seed?` (1) |
+| `explore` | `preset`, `fixed?` (values on top of the preset, shown, not controls), `controls` (below), `acts` (`next`: a change arms the next launch; `now`: the shown point is replaced, the time kept), `time` (`flight`: ▶ Launch from t = 0; `buildup`: the cursor is the build-up, u32's hits; `none`: static; `axis`: the frames are positions along an axis, EX3 F-L1, below), `axis` (an axis screen's only: `{label: T, unit: T or a symbol, measurable: <id>}`), the clock (not on an axis screen): exactly one of `frame_dt` (world seconds between frames) and `fps` (frames per played second at the world's default speed; 0.1–120), `speed?` (world seconds per played second, or `"world"`: the point's own default speed; EX2 F1, below), `stop` (`{world_s}`, `{event, after_s?, max_world_s}` or `{events: {<kind or name>: n, …}, after_s?, max_world_s}`, below), `drop?` (`{types, frame_blobs, blobs?}`: what the screen does not draw), `quantize?`, `overlays?` (ids the view declares), `traces` (0–5 earlier points kept, fading), `readouts?` (measurables of the world's header, shown once their event is reached, «—» before; with their error and reference, F7, below), `seed?` (1) |
 | `lab` | `instruments`, `steps`, `worksheet` (below) |
 
 A **control** is `{param, values, default, label?, unit?}`: a parameter of the schema and its grid values (2–… per
@@ -1182,12 +1201,170 @@ own header, `beam` messages, frames, checks and measurables, and `check_params` 
 that only one kind of set-up uses stays out of the other kind's random key (u35's `bench.rng_for` leaves the beam's
 parameters out of a bench world's key; u37's `setup_key` takes its `pulsed_*` parameters only when the counting is
 pulsed), so adding it changes no earlier atlas's draws ([error in earlier], W35b: the first build hashed them in and
-eight recorded bench samples changed).
+eight recorded bench samples changed). S36 (EX3) has two kinds of simulation in one world: `mode: "strip"` (the bench's strip) and
+`mode: "eye"`, for which `viz.Simulation.__new__` returns `eye_world.EyeSimulation` with its own header, `retina`
+messages, checks and measurables (below, «The EX3 worlds»).
 
 **A windowed trail** (EX2b, u34's «Inspiral»). A world whose track grows without bound sends with each frame only the
 newest part (u34: the last two turns, 32 samples per turn of t, x and y, `meta.win` its time span), later samples only,
 so the trail stays in time order; the view draws [t − win, t]. A point's size then follows its frames, not its
 history (u34's inspiral points were up to 356 kB with the whole trail at 64 samples per turn; at most 138 kB now).
+
+**Frames that are positions: axis screens** (EX3 F-L1; `registry._check_axis`, `headless.run_spec`, `site/atlas.py`,
+`explore.js`, `lab.js`). An Explore screen, or a lab step's own atlas, may declare `time: "axis"` with
+`axis: {label, unit, measurable}` (S36's strip: `{label: «Screen», unit: «mm», measurable: "screen_z"}`). Its frames are
+positions, not times: the world built for the point gives them by `axis_values()`, a strictly increasing list of finite
+numbers in the world's own coordinate (the frames' `t`; S36: mm along the bench), and `headless.run_spec` (clock
+`{"axis": True}`) makes one frame at each, after `advance(z)`, which moves the world's screen to z and sets its `t` to z
+(called directly, once per position, also below the world's start; a world without `axis_values()`, an empty, unordered
+or non-finite list, or an `advance` that leaves `t` elsewhere fails the point; no script or caption is applied). Every
+position is a place of its own: a check that is ✗ at any position fails the point (in time only a check's last state
+counts). Its stop rule is `{"frames": "all"}`: every position a frame, none dropped. The registry refuses on an axis screen
+a clock (`frame_dt`, `fps`), a `speed`, any other stop rule, `acts: "next"` (it launches nothing; `acts` is "now" by default
+there), a missing or malformed `axis`; it refuses `axis` on a screen in time and `{"frames": "all"}` there; a manual
+stopwatch on an axis step (nothing to time); a step's `time` other than "flight" or "axis"; and on a step that uses an
+Explore screen's atlas (F9) its own `time` or `axis` (`SHARED_FIELDS`: it takes the screen's). The atlas's spec carries
+`axis` only on an axis atlas (every other atlas keeps its spec's form and its key; the key covers the stop rule); the
+manifest has `axis` and `frame_dt: null`. `site/atlas.py` checks that the axis's measurable is among the header's
+measurables and is a finite number in every frame, and that every instrument of a step on an axis atlas reads at every
+frame, not only the last (`unread`, `axis_problems`).
+In the player the time bar is a slider over the positions: no ▶, ⟲ or speed (`transport(…, axis: true)`, `bar.setAxis(on)`
+when a lab's part is one), its label «Screen 26.11 mm» (`explore.js axisText`: the axis's label, its measurable at the
+frame to 4 significant digits, its unit), its name for a screen reader «The position shown: every step is a computed
+position». ← / → move one position and Home goes to the first; Space plays nothing. A change of a control opens the new
+point at its position nearest the one shown (`nearestFrame`; the set-ups' positions are their own: S36's are finest
+around each set-up's smallest blur). The view holds the whole point (it is fed every message at once) and is told the
+point's frames, the one shown and how to show another: `view.setAxis({frames, i, axis, pick(j)})` (optional; S36's strip
+of thumbnails is the view's own, a tap on one calls `pick`). Readouts, «Measure», the instruments and the drawer read at
+the position shown (the drawer's checks and events are those computed by that position: a world emits what holds for
+the whole set-up at or before its first position). «CSV of this point» (standard) has every position, its first column
+the axis's measurable under the axis's heading («Screen, mm»). In Lab work a row is at its position (`row.at`, the
+frame's `t`): the same set-up at another position is a new row, at the same position it is replaced («Row 2 replaced:
+this set-up was already measured at this position; …»). The axis need not be a length: u46's Explore is an axis over
+time (31 moments from 1 µs to 1 h, `measurable` the time), r14's history screens are axes over the time on a log₁₀
+scale (105 times, 8 per decade), S36's «The eye» an axis over the accommodation (`{label: «Accommodation», unit: «D»,
+measurable: "acc"}`), its Lab part 4 an axis over the spectacle lenses (`{label: «Spectacle lens», unit: «D»,
+measurable: "lens_power"}`: the slider chooses the lens), and S32's Lab part 2 an axis over the point's own times (the
+RC step from 1 ms to 1 s: 25 positions per nominal R·C, 251 per point), so a step whose time scale differs between
+points uses `time: "axis"` with the world's positions.
+
+**The view switch «2D | 3D»** (EX3 F-L2; `demo.js`, `explore.js modesOf`, `modeFrom`, `env3d.js setShown`). A world's view
+may offer two views of one computation: `export const MODES = ["2d", "3d"]` in its `web/view.js` (two or more of
+`registry.VIEW_MODES`, each once; `registry.view_declarations` reads the literal, and `check_screens` refuses another)
+and a method `setMode(mode)`. The top bar then shows «2D | 3D» after the tabs. The choice is a view state of the page, not
+a control: it is in no atlas's key, every view of every screen (the traces' too) is told it at once and when it is made,
+it is kept across points, screens and tabs and in the address (`&view=3d`; the first mode is the default and leaves the
+address without it), and a reload opens it. A view that draws its 3-D in the shared environment makes it when 3-D is first
+chosen and calls `env.setShown(on)` as the switch changes (hidden, the scene, its slice windows and panels are not
+displayed and draw nothing; shown again, the scene takes its box's size and draws once). **S36 is the first world with
+`MODES = ["2d", "3d"]`** (the lenses design §5.1–5.2), the toy s97 the test. The help («?») says what the switch is when
+a world has it.
+
+**The circuit worlds' schematic and oscilloscope** (EX3 F-S; `schematic.js`, `scope.js`). A circuit world's bench is a
+fixed schematic with slots (the electricity design §1.4): each slot (an element, a meter's placement, a switch) is a
+control of the screen, every combination a computed atlas point, the wrong placements included; a free circuit is the
+laboratory p06's. The world's `web/view.js` declares the bench's **layout** — named points on a grid (y down), parts
+`{id, kind, from, to}` (or `pins` for a MOSFET `d g s` and a transformer `a1 b1 a2 b2`; `at` for a ground symbol), wires
+(polylines through named points and corners; a wire with `element` is that computed element, a resistive lead), probes,
+the nodes' label points, the elements not drawn (`undrawn`), the screen's one current scale (`scale.I`, the full width),
+the room kept around the points for the labels (`margin`, grid units, 1.1 by default; a label that would run past the
+canvas is moved in) and `slots: {slot: {default?, choices: {choice: {parts, wires, points, probes, …}}}}` — and calls
+`compose(layout, header.circuit.slots)` for the point shown. The kinds drawn (IEC 60617 style, our own drawing):
+resistor, lamp, battery, dc_source, ac_source, switch, capacitor, capacitor_polar, inductor, diode, fuse, ammeter,
+voltmeter, ohmmeter, box, mosfet, transformer, ground. The world's header carries `circuit: {netlist: {element: [node,
+…]}, slots, probes}` and each frame `circuit: {i, v, t}` (each element's current from its first terminal to its second,
+as `theories.approx.circuits` gives it; a multi-terminal part's `i["id.pin"]` into that pin; each node's voltage; the
+sample's time), and, optionally, `lamps: {id: {level, rgb}}` (the glass's brightness on the display's scale and its
+colour, both computed by the world), `switches`, `blown`, `readings` (a meter's display text). The schematic **draws
+nothing it computes as physics**: what it derives is the drawing's bookkeeping, and each part of it is checked —
+the drawn points the wires join are one node, named by the parts' terminals from the netlist, and a drawing that is not
+the circuit computed (a part on other nodes, an element computed but not drawn, a node drawn twice without a wire) is
+said in red under it («The drawing does not match the circuit computed: …»), never hidden; each wire's current comes
+from the parts' currents by Kirchhoff's current law on the node's tree of wires (a node with a ground symbol takes the
+rest through it; a loop of wires has no unique split and is refused for that node; currents that do not add up to zero
+are listed). Each part's current is drawn with an arrow in its actual direction (against the part's terminals' order
+when negative, none when zero) and its value with an SI prefix in the viewer's language («4.97 mA», «4,97 мА»); every
+wire and lead is as wide as its current on the screen's one fixed scale (linear, 1.5 px at no current to 9 px at
+`scale.I`; beyond it at full width in red, the legend says so), so a meter placed wrongly is a wrong drawing with the
+current it carries. The overlay of the nodes' voltages labels each node at its `netLabels` point. The «inside the wire»
+window (`createWireWindow`) draws the electrons at the positions the world computed in a piece of the lead, a scale bar
+of 1, 2 or 5 × 10ⁿ µm and the elapsed time; a current is never drawn as particles moving at a display speed (the
+electricity design §3.1); a world shows it where it fits (the toy: not in a view narrower than 640 px, its overlay
+named «inside the wire (wide screens)»). The **oscilloscope** (`createScope`) draws two to four channels on 10 × 8
+divisions with the world's own time/div and V/div (no autoscale; «sweep»: the screen of the run that holds the moment
+shown, a moment on a screen's end staying on that screen; «fixed»: one window), the probe's ratio named, from the
+world's `scope` messages (rows: t, then one value per channel), up to the moment shown; a screen with more samples than
+pixels draws each pixel column's first, least, greatest and last sample (a peak detector: a one-sample spike among 10⁵
+is kept, sparse samples are drawn exactly); a value beyond the screen is drawn at its edge, the channel marked ▲ or ▼.
+The time bar's moment is the scope's cursor line, its reading each channel's last computed sample at or before it
+(never interpolated); a tap or a click places cursors A and B (the nearer one moves; «Clear cursors»), with Δt, 1/Δt
+and each channel's ΔV. The readings are text under the screen (a screen reader reads them). Lab work reads the meters by
+instruments of kind `readout` on the measurables the frame carries (the toy's voltmeter and ammeter read the same
+computed values the scope's cursor shows). A world that reports its samples at fixed times passes a frame's time to the
+solver as that sample's time (the toy snaps a frame's time within 10⁻⁹ of a reported sample to it: a sliver step of
+2.66·10⁻¹⁵ s once left Tellegen's balance at one sample at 0.95 of the run's largest power, fixed in the engine since,
+E-C2's floor 10⁻¹³·|t|). A part's `label` is its designator («R1», «C», «QA», «CH1» for a probe or a scope channel),
+drawn as written and never looked up as a msgid (`schematic.js designator`; step I-F): [error in earlier] the merged
+catalogue every world's `ru.json` joins had made u45's MOSFET «C» a coulomb «Кл», a «D» a dioptre «дптр» and a
+transformer «T» a tesla «Тл» (u45 keeps its names QA–QD, Cb, Cf, Lf, T1); a text `{$t}` is rendered. A part's `value`
+(«10 Ω», «12 V 5 W») and a meter's display (`frame.readings`, «13.94 V», «OL») are shown by `displayText`: a msgid the
+catalogue translates whole takes that translation, else each number followed by a unit (A, V, W, Ω, Hz, F, H, s with
+an SI prefix) keeps its digits with the language's decimal sign and its unit is the catalogue's («13,94 В»); the rest
+(OL, ~, a hold's H) stays as written. **The scope's samples** (step I-F): `createScope({…, dt})` with the world's sample
+step puts the time column back on its grid (`round(t/dt)·dt`), so a u16-quantised time column still gives «the sample at
+or before the moment» the frame's own; float32 samples are compared at float32 precision. `header.circuit.probes` maps a
+channel to a node (an ideal probe) or `{meas: id}` (the instrument's trace: `demo_screens.mjs` compares it within the
+atlas's scope quantisation); `{}` with `header.scope` is an instrument's scope checked by the world's own test (S32).
+The schematic's phone layout is each world's (at 390 px about 13–15 px per grid unit; crossing wires without a
+symbol; `../STATUS.md` V55 (an)).
+
+**The EX3 worlds on these rules.**
+* **S36** (`s36_lenses`; W-S36a, W-S36b) is the first world on an axis screen: Explore «Lens and screen» (108 points),
+  the strip's positions in mm on the bench from the first lens's middle (1 mm within ±6 mm of the run's smallest blur,
+  plus the paraxial image ±1 mm when it lies outside; 6–9 positions before the lenses, 11–28 behind); its view keeps the
+  strip in its canvas (`canvas.__layout.thumbs`, in rows), with one exposure for the screens behind the lenses and one
+  for those before them (the factor written on the image: the picture's light 2 mm before the lens is about 10³ times
+  the image's at an iris of 10 mm). Each plane's pixel follows its computed blur (128² below 0.5 mm RMS, 96² below
+  1.5 mm, 64² beyond, then coarser, 48² … 16², while the image's sampling error exceeds 3 %). Its Watch «flash» sends
+  the screens' images once, as accumulative `plane` messages (`img` rgb6, `arr` u16: the earliest group path per
+  pixel), and its frames only the light's front (`front`, mm of group path). S36 has **two kinds of points in one
+  world** (the rule «A different simulation per set-up», above): the bench's strip (`mode: "strip"`) and the eye
+  (`mode: "eye"`, `eye_world.EyeSimulation`, dispatched by `viz.Simulation.__new__`); the eye's images come once per
+  frame index as accumulative `retina` messages (`img`: the retinal image, `field`: the visual field; rgb6). It is the
+  first world with the view switch «2D | 3D» (above). Its glass select is the engine's catalogue
+  (`materials.lens_glasses()`: fused silica and thirteen SCHOTT glasses, «{glass} ({family})») plus «model glass (an
+  idealisation)», whose n_d and ν_d are shown only when it is chosen and which the header lists among the
+  approximations (the owner's answer of 2026-12-04); the Explore screens' lens sets are real glasses only.
+* **S26** (`s26_lamp_circuit`; W26) is the first circuit world: a fixed bench of slots (the element, the ammeter's
+  place and input, the voltmeter's place, the ohmmeter) whose every combination is a point, the wrong placements
+  included; its meters are the engine's Fluke 87V with their burdens, fuses and displays (a reading is the display's
+  response at the cursor, its error the manual's accuracy, named in the instrument's label because a `sigma` readout
+  is written «the run's own standard error»; since step I-F an `error_note` says so, below), and a set-up whose display
+  reads «OL» to a step's end is refused with that text (24 of part 1's 576), because a readout's measurable was a number
+  or null and null read «not reached yet» (since step I-F a null with a `meas_note` is a reading, below; S26 still
+  refuses them, `../STATUS.md` V55 (v)). Its own plot replaces a scope. Its time column is sent as a 2-D blob
+  (`samples.s`, (n, 5)): `:col` on a flat blob silently took one range for the whole message (refused since step I-F,
+  «Quantisation»).
+* **S32** (`s32_ac_filter`; W32) shows the instrument's trace on its scope (the probe setting, AC coupling and the
+  bandwidth's pole by `instruments_electric.Oscilloscope.trace`), not the node voltage: it declares the scope in
+  `header.scope` (time/div, each channel's V/div, offset, probe, coupling, the sample step `dt`) and draws its probes
+  as parts (P1, P2, each 10 MΩ ∥ 17 pF), so `header.circuit.probes` is `{}`; its view puts the u16-quantised scope time
+  back on the sample grid (`round(t/dt)·dt`); its capacitor and the RC bench's resistor are compound controls over
+  catalogue parts (no off-grid value exists as a real part); its meters' display texts were rewritten by its view into
+  the viewer's decimal form and unit (`displayText` does it for every circuit world since step I-F).
+* **u45** (`u45_power_electronics`; W45) builds every Explore atlas from transient runs of the published converter
+  (AN201709); a point the engine cannot run is refused with the solver's own text (one of «Soft switching» in W45's build,
+  computed since the engine's fix at step I-E: `../STATUS.md` V55 (z)), and set-ups that saturate the core are refused with the computed volt-seconds, time to saturate and current (no
+  `saturation` event is run). Its frequency is a compound control of four buttons (a slider's last detent label
+  «100,000» widened a 390 px page by 5–6 px, since the player centred every detent label on its tick; the edge labels
+  run inward since step I-F, and u45 keeps its buttons). Its «Inverter» starts from the DC state of the first later
+  microsecond (the engine refuses DC at the start for unipolar modulation, both upper switches on: step I-E's `dc()`
+  check).
+* **u46** (`u46_electrons_in_wire`; W46) is an axis screen over time (above) on 54 points, each holding 31 moments of
+  one consistent set of paths, so a student moves the time on one set-up; its Lab part 2 an axis over the field.
+* **r14** (`r14_long_circuit`; R14) is the first research world with screens (above); its history screens are axis
+  screens over the time (8 per decade, 1 ns to 10⁴ s), its Watch the FDTD's slices as u8; no Lab work, and no slider
+  for «an off-grid value computed live» (its geometry values are selects; a live point takes 6–15 min of CPU).
 
 **What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
 so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the
@@ -1240,6 +1417,24 @@ in its `QUANT_SAFE` (or `quantSafe`) object literal, or one coarser than declare
 blobs of `end`, `check`, `event`, `error`, `notice`, `caption`, `state` and `live`: `registry.QUANT_TYPES_REFUSED`);
 ±inf is refused (NaN keeps its code); a range a few ulps wide is kept exact (`protocol.SHORT_MIN_ULPS`, 64 ulps); and
 the largest error of each quantised blob is measured and written into the manifest (`quant`) or the index entry.
+`:col` on a 1-D blob of more than one value is refused («send it with its columns»; step I-F: S26's flat time column had
+silently taken one range up to 2500 K).
+**An image** (EX3 F-L3; `headless.quantize_image`): a float array (H, W, 3), its values in their physical unit (an
+irradiance per colour channel), quantised by `rgb6` (linear, from the image's least value) or `rgb6sqrt` (on a
+square-root scale from 0, negative values clipped): 6 bits per value, one range for the whole image (its colours keep
+their ratios), one code (0 … 63) per byte. One code per byte is stored because gzip compresses it better than four codes
+packed into three bytes (measured: the toy's strips packed are 19–27 % larger, synthetic strip images of 64²–128²
+15–56 % larger; the lenses design's word «packed» is withdrawn [error in earlier, wording]: its own budget measured one
+code per byte, so its sizes stand). It is written as an ordinary quantised `u1` blob whose range the decoders already
+read (`q.hi` = L + (H − L)·255/63, or H·(255/63)² on the square-root scale, so that the code v decodes to the 6-bit
+level v/63; `q.bits: 6` says so to a reader; `protocol.py` and `api.js` unchanged); its largest error, at most half a
+level (0.5/63 of the image's range), is measured into the manifest's `quant`. A view declares `rgb6` safe in its
+`QUANT_SAFE`; there 8 or 16 bits (one range or the default) are finer and also safe, while `rgb6` where the view
+declared `u8` is refused. The image's window in physical units is the world's, in the message's meta (the toy:
+`window: [x0, x1, y0, y1]` in mm), so that the same bytes in another window are still the same blob for the pool, which
+keeps an image several points share once (S36's planes before the lens, the same for every lens; the toy's four planes
+before its lens: 8 images stored once for 16 frames). S36's ghost (1.8·10⁻³ of the image's light for the N-BK7
+singlet) lies below one level of a 6-bit image: it is counted in the light, not seen (`../STATUS.md` V55).
 
 **The view's contract, extended** (optional; old views keep working): `ctx.screen` (`live`, `recording`, `watch`,
 `explore`, `lab`) and `ctx.ui`; `OVERLAYS` (an array literal of `{id, label, default}`, read by
@@ -1278,6 +1473,11 @@ measurable, `registry.screens_of`), unless the instrument's own label already na
 the scale is said once). A readout with a reference shows it, or «—» before it exists (`demo_screens.mjs`). At `ui: "standard"`
 Explore offers «⤓ CSV of this point» (`pointCsv`): «t, s», then every declared measurable but those that serve as
 another's `sigma` (they are its «σ …» column), one row per frame up to the time shown, built from the decoded point.
+**A null with a reason** (step I-F): a frame's `meas_note: {id: T}` gives the reason of a null measurable (a meter's
+«OL»): the Explore readout shows the note instead of «—», Lab work's «Measure» says «“{what}” gives no number here:
+{why}» instead of «not reached yet», and `site/atlas.py unread` takes a noted null as what the bench shows. An
+instrument with `sigma` whose error is an instrument's accuracy per reading (not the run's spread) says so in its
+`error_note` («division 0.0001 V; error: the manual's accuracy …»).
 
 **Lab work: a bench, not a test** (EX1 design §2.3; EX2 §1.4, F4–F6, F8, F9; the owner, 2026-11-18). The bench is
 the world itself on a narrow topic: the set-ups the student chooses (the step's controls, on its atlas's grid), the
@@ -1476,7 +1676,11 @@ a point computed while the code changed is neither cached nor served (503: try a
 is a delta naming its base (`$base`): the player merges it only when that is the manifest's `base.sha256`, and
 otherwise posts the same request with `full_header: true` and gets the same point (the same key) with a whole header.
 The point runs in a separate process with its own memory limit (`LFVIZ_POINT_MEM_GB`, by default half a worker's
-budget, at least 512 MB; `oom_score_adj` 1000, `nice` 10) and CPU-time limit (`LFVIZ_POINT_TIMEOUT_S`, 120 s); one at a
+budget, at least 512 MB; `oom_score_adj` 1000, `nice` 10) and CPU-time limit, the atlas's own since step I-F:
+`atlas_live.CPU_FACTOR` (3) × the CPU per computed point its local build measured (the index's `cpu_s`/`points`), within
+`LFVIZ_POINT_TIMEOUT_S` (120 s: the floor, and the limit without a local build) … `LFVIZ_POINT_TIMEOUT_MAX_S` (1800 s),
+the wall limit 1.5 × that + 10 s (measured 2026-12-05: S36's strip 356 s, its eye 131 s, u45's «Soft switching»
+702 s, r14's «Gap and wire» 1689 s); one at a
 time per server, four waiting, then 429 (in the viewer's language). Cache: `runs/atlas-live/<world>/<atlas>/<key16>.lfpt.gz`,
 removed with the runs' period and capped at `LFVIZ_POINT_CACHE_MB` (512 MB; the oldest files go first); a killed
 process's leftovers older than 10 minutes are removed, and `point.log` holds the last point's log only. An on-grid
@@ -1519,14 +1723,42 @@ world steps (private builds; the design's notes after the implementation have ev
 design's frame rates with the whole trail, was 14.8 MB), u35 11.87 MB (design 12.4: «Beam shifts» 0.47 MB, 80 points
 of 5.8 kB with the pool, after its approximations moved into the header), u37 11.55 MB (design 10.9: part 5's
 `lab.loophole_free` 1.24 MB for 72 points; part 4 +0.33 MB from its new p-value measurables and heralding rows); all
-three under the 12 MB target, nothing accepted.
+three under the 12 MB target, nothing accepted. Measured on 2026-12-04/05 by EX3's world steps (private builds,
+Docker, CPU, the host shared; the totals as step I's full rebuild of 2026-12-05 measured them; the designs' notes after the implementation have every atlas against the designs'
+estimates): **S36** 8.05 MB (design 10.2: Watch `flash` 0.19 MB, 600 frames, 0.32 kB a frame; Explore «Lens and
+screen» 108 points 4.53 MB, largest point 139.9 kB, 12 816 s of CPU; «The eye» 30 points × 12 accommodations 1.75 MB,
+two points over the 150 kB target, 160 and 158 kB: the eye at the aerial image in white light, whose colour fringes
+compress least, accepted in `sitelib.ACCEPTED` as `("s36_lenses", "atlas:eye")`; `lab.far` 12 points 0.16 MB;
+`lab.glasses` 16 points × 5 lenses 1.42 MB, largest 107.7 kB; 0 refused; about 1.5 h of wall time on six cores);
+**S26** 3.11 MB (design 3.0: `warmup` 0.05 MB, 240 frames; `drift` 0.02 MB, 60 frames; Explore 40 points 1.01 MB,
+largest 33.4 kB; part 1 `lab.iu` 576 points, 552 built and 24 refused (OL), 1.81 MB, largest 6.4 kB, 2.4 s of CPU a
+point; part 2 6 points 0.03 MB; part 3 5 points 0.18 MB; without the design's `field`, about 1.5 MB); **S32** 4.70 MB
+(design 2.1: three Watch recordings of 150 frames, 39–52 kB, 0.26–0.35 kB a frame; Explore «Filter» 90 points, 54
+distinct circuits, 1.15 MB, largest 46.3 kB; Lab part 1 24 points 0.36 MB; part 2 72 points 3.06 MB, largest 44.8 kB:
+250 frames a point, every frame's currents to ten digits for the schematic's Kirchhoff check where nanoamperes meet
+microamperes; about 48 min of CPU, dominated by the 1N4007's evaluation); **u45** 2.63 MB (design 8.4: Watch
+«converter» 0.08 MB, 200 frames, 0.40 kB a frame; «Transformer» 52 points and 20 refused 0.72 MB, largest 15.7 kB;
+«Inverter» 8 points 0.44 MB, largest 55.1 kB; «Soft switching» 21 points 1.29 MB, largest 64.0 kB (its one refused point computed since step I-E); Lab
+part 1 4 points 0.10 MB; about 2.4 h of CPU, each atlas in its own process: «Inverter» ~10 min a point, «Soft
+switching» 7–10 min); **u46** 0.73 MB (design 0.6: Watch «story» 0.10 MB, 320 frames; Explore 54 points × 31 moments
+0.61 MB, largest 16.9 kB; Lab part 2 10 points 0.02 MB); **r14** 0.44 MB (design 3–5 MB as recordings only: Watch
+`field` 0.19 MB, 160 frames, 1.18 kB a frame; «Light-second circuit» 8 points × 105 times 96 kB; «Gap and wire» 9
+points 133 kB; «Lenz's cables» 2 points 23 kB; 0 refused; about 2.1 h of one core, the 0.5 mm wires ~15 min a point).
+All six under the 12 MB target. The toys: s96 8 points 250 kB (scope samples as float64), s97 Explore 4 points 25 kB
+and `lab.fine` 2 points 13 kB. A live point of S36 takes 116 s of CPU on average at the atlas's 1152 rays (up to about
+250 s), at or above the former fixed limit of 120 s; the limit is now the atlas's own («Compute live», above).
 
 **Making them.** `site/record.py --world <id>` (or `--stale`, `--all`) records a world's recordings, then builds its
 atlases; `site/atlas.py --world <id> [--atlas <id>]` builds only the atlases. Locally as in §9 (Docker, CPU,
 `--memory`); in CI the `record` job's matrix entry per world makes both, cached by the world key, which covers the
 recordings' and the atlases' keys (`.github/workflows/pages.yml`). `site/build.py` copies the atlases under
 `recordings/<world>/atlas/`; `site/check.py` checks every manifest against its files (size, sha256), the base, the keys,
-the budgets and the checks.
+the budgets and the checks. `site/atlas.py --jobs N` and `site/record.py --jobs N` (step I-F) compute an atlas's points
+in N spawned processes and pack them in the grid's order: the same bytes (tested on the four toys and in
+`test_points_in_several_processes_are_the_same_bytes`); the workers have `oom_score_adj` 1000, and a point whose worker
+dies is computed in the parent. CI's record job runs `--jobs 4` with a 340 min timeout (u45's and r14's atlases take
+hours of one core); the viz-tests shard «s2 s3» (240 min) holds the EX3 school worlds; the build job's screens run on
+s98, u96, s97 and s96 (`site/fixtures.py`'s default list; 90 min).
 
 **Tests.** Engine: `lfphys/tests/test_mechanics_projectile.py`, `test_mechanics_air.py`, `test_stats_fit.py` (York's
 line against York et al. 2004 and Pearson–York, the minimum of S, NIST StRD, Monte Carlo coverage),
@@ -1593,3 +1825,37 @@ in the full player: V52 (b), (c); the screens switched back and forth without a 
 launcher at every computed point, the drag on its own scale and the legend saying so: V52 (e), (f); from the view's
 `canvas.__layout`), `start_page.mjs` (the cards' screen buttons, each enabled one clicked) and
 `site_smoke.mjs` (every screen used and the task sheet on the built site).
+EX3: engine `test_rays.py`, `test_ray_optics.py`, `test_imaging.py`, `test_pupil_psf.py`, `test_surface_scatter.py`,
+`test_eye.py`, `test_glasses.py`, `test_materials.py`, `external/test_ext_rays_optiland.py` (Optiland 0.6.3, MIT, in
+the image `lfphys-ext`), `test_circuits.py`, `test_circuits_ac.py`, `test_circuit_devices.py`, `test_data_electric.py`,
+`test_instruments_electric.py`, `test_free_electrons.py`, `test_tline.py`, `test_fdtd_lumped.py`, `test_thin_wires.py`.
+Framework F-L: `tests/test_axis_screens.py` (on `tests/site_worlds/s97_axis_toy`: the registry's refusals of an axis
+screen, the catalogue's and the atlases' forms, `run_spec` on the world's positions and its failures, a ✗ at one
+position, the toy's atlases with the axis and the pool, every frame read by the instruments, the view's `MODES`,
+`quantize_image` and its decoding, the image encodings in the registry's checks, and the gzip measurement behind «one
+code per byte»), `player/js/tests/axis.test.mjs` (`nearestFrame`, `axisText`, «CSV of this point» on an axis, a lab
+row at its position, `modesOf` / `modeFrom`, and the images of `fixtures/rgb6_cases.json`, made by
+`fixtures/make_rgb6_cases.py`, decoded bit for bit as Python decodes them), and `tests/browser/demo_screens.mjs` on
+`s97_axis_toy` (the slider over the positions and its label at every position, the keys, the strip's tap, the nearest
+position after a change, an axis lab step measured at several positions, and the view switch across points, Lab work
+and a reload). Framework F-S: `player/js/tests/schematic.test.mjs` (the slots composed, the nodes named by the netlist
+and the drawing checked against it, the wires' currents by Kirchhoff's law with a junction, a lead, a ground, a loop
+and a wrong sum, the SI prefixes in both languages, the width's scale, the arrow's sign, the scale bar; the scope's
+1–2–5 knobs, «/div», the sweep's window, the sample at or before a moment, the peak detector),
+`tests/test_circuit_toy.py` (on `tests/site_worlds/s96_circuit_toy`: its screens pass the registry, every slot
+combination's checks hold — the capacitor against the closed form of the Thevenin equivalent, the lamp against its
+steady state, Tellegen's balance —, the header's netlist and slots, the scope's samples in order with every frame's
+moment among them and the frame's state that sample, Kirchhoff's law at the node from the frame's currents, the
+ammeter across the element a near short circuit), and `tests/browser/demo_screens.mjs` on `s96_circuit_toy` (the
+drawing matches the circuit at every point, the arrows and values are the frame's currents, the ammeter's place changes
+the drawing, the scope's cursor reading is the voltmeter's, the cursors A and B, the overlays, at 390 px the scope
+below the schematic). CI's `build` job and `site/fixtures.py`'s default list name `s96_circuit_toy` and `s97_axis_toy`
+beside `s98_atlas_toy` and `u96_lab_toy`. Worlds: `s36_lenses/tests/test_s36_bench.py`,
+`test_s36_screens.py`, `test_s36_lab.py` (every way of Lab work «Lenses» against the built atlases, seeds 2–4 too) and
+`s36_screens.mjs`; `s26_lamp_circuit/tests/test_s26_bench.py`, `test_s26_screens.py`, `s26_screens.mjs`;
+`s32_ac_filter/tests/test_s32_bench.py`, `test_s32_screens.py`, `s32_screens.mjs` (the scope's cursor against the
+frame's `meas.V1`/`V2` within the quantisation); `u45_power_electronics/tests/test_u45_screens.py`, `u45_screens.mjs`;
+`u46_electrons_in_wire/tests/test_u46_screens.py` (ways on seeds 1–4), `u46_screens.mjs`;
+`r14_long_circuit/tests/test_r14_long_circuit.py`, `r14_screens.mjs`. The heavy worlds' defaults are shortened in the
+framework's tests by `SMALL` (`tests/test_restore.py`, `tests/test_i18n.py`; r14: `{"t_end": 1e-6, "field_ns": 5.0}`)
+and `tests/test_checkpoint.py`'s `PLAN`.

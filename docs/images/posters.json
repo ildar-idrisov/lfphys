@@ -48,10 +48,38 @@
   "width": 1200,
   "quality": 85
  },
+ "r14_long_circuit": {
+  "key": "bcf244296960b8ed",
+  "from": "r14_long_circuit/field",
+  "bytes": 93489,
+  "width": 1200,
+  "quality": 85
+ },
  "s03_projectile": {
   "key": "d9cab32ab13b29f7",
   "from": "s03_projectile/independence",
   "bytes": 30942,
+  "width": 1200,
+  "quality": 85
+ },
+ "s26_lamp_circuit": {
+  "key": "544749f2444132af",
+  "from": "s26_lamp_circuit/warmup",
+  "bytes": 41393,
+  "width": 1200,
+  "quality": 85
+ },
+ "s32_ac_filter": {
+  "key": "1b458c2ed28eedcf",
+  "from": "s32_ac_filter/lamp_ac",
+  "bytes": 55401,
+  "width": 1200,
+  "quality": 85
+ },
+ "s36_lenses": {
+  "key": "7d33640e46969476",
+  "from": "s36_lenses/flash",
+  "bytes": 63941,
   "width": 1200,
   "quality": 85
  },
@@ -150,6 +178,20 @@
   "key": "22bb54c96fc7ba04",
   "from": "u44_mie_scattering/rainbow",
   "bytes": 107016,
+  "width": 1200,
+  "quality": 85
+ },
+ "u45_power_electronics": {
+  "key": "f8d52b1a1cc0218c",
+  "from": "u45_power_electronics/converter",
+  "bytes": 69913,
+  "width": 1200,
+  "quality": 85
+ },
+ "u46_electrons_in_wire": {
+  "key": "93682288119e99fc",
+  "from": "u46_electrons_in_wire/story",
+  "bytes": 70772,
   "width": 1200,
   "quality": 85
  }

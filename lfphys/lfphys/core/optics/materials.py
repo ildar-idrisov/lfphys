@@ -25,6 +25,13 @@ The forms, each as its source writes it (lambda in micrometres inside the formul
   between the nodes from 0.2 to 2.5 um; the largest excess elsewhere is aluminium's L edge near 17 nm (1.8 times the
   estimate).
 
+``dispersion`` gives n_d, n_F - n_C, the Abbe number nu_d = (n_d - 1)/(n_F - n_C), the relative partial dispersion
+P_g,F = (n_g - n_F)/(n_F - n_C) and its deviation Delta P_g,F from SCHOTT's normal line P_g,F = 0.6438 - 0.001682 nu_d
+(TIE-29, eq. (9)) at the lines of TIE-29's Tab. 1 (``LINES_NM``, in air); ``lens_glasses`` lists the glasses of the
+school lens bench (EX3 step E-L4, the owner's decision of 2026-12-04): fused silica and thirteen SCHOTT glasses with
+n_d from 1.4866 to 1.9229 (``LENS_GLASSES``). A glass that is not in the data (a "model glass" of a chosen n_d and
+nu_d) is a declared medium, ``core.optics.rays.ModelGlass``, not a material of this module.
+
 ``internal_transmittance`` is tau_i = exp(-4 pi kappa d / lambda) of a path of length d through the material (the
 data sheets' quantity, reflections at the faces excluded). ``dindex`` is the derivative d(n + i kappa)/d lambda (per nm, in the same wavelength), exact for the formulas and for the interpolant (the
 derivative of the cubic, kappa' = kappa (ln kappa)'), as ``interfaces.group_delay`` needs it. Outside a material's
@@ -42,6 +49,7 @@ about (n_air - 1) = 2.7e-4 of their values (``info``: ``wavelength``).
 from __future__ import annotations
 
 import math
+import re
 from decimal import Decimal
 
 import numpy as np
@@ -53,13 +61,16 @@ from lfphys.i18n import T
 ABOUT = {
     "layer": "core", "kind": "data",
     "title": T("Optical constants of real materials (glasses, crystals, films, metals)"),
-    "statement": T("The complex refractive index n + iκ of real, dispersive materials at a wavelength: the SCHOTT "
-                   "glasses N-BK7, N-F2 and N-SF11 (SCHOTT's Sellmeier formula, relative to air at the wavelength in "
-                   "air; κ from the internal transmittance), MgF₂ and fused silica (Dodge's and Malitson's Sellmeier "
-                   "formulas), MgF₂, SiO₂ and Ta₂O₅ films, gold, silver and aluminium (measured tables, interpolated "
-                   "by a shape-preserving cubic); the derivative dn/dλ for group delays; the internal transmittance "
-                   "τᵢ = exp(−4πκd/λ) of a path through the material; each material's range, temperature, source and "
-                   "the check made."),
+    "statement": T("The complex refractive index n + iκ of real, dispersive materials at a wavelength: thirteen "
+                   "SCHOTT glasses from fluorine crown to lanthanum dense flint, N-FK51A, N-BK7, N-BAK4, N-F2, N-SK16, "
+                   "N-BAF10, N-LAK9, N-SF10, N-SF11, N-LASF44, N-LASF9, N-LASF31A and N-SF66 (SCHOTT's Sellmeier "
+                   "formula, relative to air at the wavelength in air; κ from the internal transmittance), MgF₂ and "
+                   "fused silica (Dodge's and Malitson's Sellmeier formulas), MgF₂, SiO₂ and Ta₂O₅ films, gold, "
+                   "silver and aluminium (measured tables, interpolated by a shape-preserving cubic); the derivative "
+                   "dn/dλ for group delays; the internal transmittance τᵢ = exp(−4πκd/λ) of a path through the "
+                   "material; the dispersion at SCHOTT's spectral lines (n_d, the Abbe number ν_d, the relative "
+                   "partial dispersion P_g,F and its deviation from SCHOTT's normal line); each material's range, "
+                   "temperature, source and the check made."),
     "validity": T("each material within its stated range and at its stated temperature, as the source measured it (a "
                   "film's constants depend on its preparation); between the nodes of a table within the interpolation "
                   "error the module states"),
@@ -308,7 +319,15 @@ def _schott_kappa(spec):
     to the thin one's (0.29, 1.4 %; review EX2, R2-E F9); at equal precision 25 mm. Where both are printed the node's
     precision is not taken below the difference of the two kappas: the sheets' two values disagree beyond their
     rounding at some wavelengths (N-SF11 at 380 nm: tau_i 0.430 (10 mm) and 0.120 (25 mm), kappa 0.49 % apart against
-    roundings of 0.14 % and 0.35 %)."""
+    roundings of 0.14 % and 0.35 %). Where SCHOTT's catalogue (``spec["tau25_catalogue"]``: the AGF's tau_i(25 mm) to
+    three decimals, EX3 E-L4) gives a value strictly between 0 and 1 at a node, the node's precision is not taken below
+    the difference of its kappa and the sheet's: the sheets round some values to two decimals (N-SF11 at 1970 nm:
+    0.920 on the sheet, 0.915 in the catalogue; at 370 nm 0.000 and 0.002)."""
+    cat = {}
+    for line in spec.get("tau25_catalogue", "").strip().splitlines():
+        lnm, t = line.split()
+        if 0.0 < float(t) < 1.0:
+            cat[float(lnm)] = -float(lnm) * 1e-9 * math.log(float(t)) / (4 * math.pi * 25e-3)
     lam, kap, dmm, q = [], [], [], []
     for line in spec["tau"].strip().splitlines():
         lnm, t10, t25 = line.split()
@@ -322,6 +341,8 @@ def _schott_kappa(spec):
         qk, d, k = min(cand, key=lambda c: c[0])  # the first (25 mm) at equal precision
         if len(cand) == 2:
             qk = max(qk, abs(cand[0][2] - cand[1][2]))
+        if float(lnm) in cat:
+            qk = max(qk, abs(k - cat[float(lnm)]))
         lam.append(float(lnm))
         kap.append(k)
         dmm.append(d)
@@ -410,7 +431,8 @@ def info(material: str) -> dict:
     citations from ``core.data.DATASETS``), form, range_nm, temperature_C, wavelength ("air": lambda in air and n
     relative to air; else as the database gives it), nodes (of the n and the kappa tables),
     interp_error_n, interp_error_k (the largest interval error estimates over the range; 0 for a formula), and for the
-    SCHOTT glasses kappa_nodes_from (the sample thickness in mm behind each kappa node))."""
+    SCHOTT glasses kappa_nodes_from (the sample thickness in mm behind each kappa node) and indices_nm (the first and
+    the last wavelength at which the data sheet prints an index: TIE-29 limits the formula to them))."""
     m = _get(material)
     d = dict(data.DATASETS[material])
     en, ek = m.interval_errors()
@@ -421,4 +443,66 @@ def info(material: str) -> dict:
              interp_error_k=0.0 if ek is None else float(np.max(ek)))
     if m.form == "schott":
         d["kappa_nodes_from"] = tuple(float(x) for x in _schott_kappa(m.spec)[2])
+        d["indices_nm"] = tuple(m.spec["indices_nm"])
     return d
+
+
+# --- the glasses of the lens bench (EX3 step E-L4) ------------------------------------------------------------------
+#: SCHOTT, TIE-29 (version August 2023), Tab. 1: the spectral lines' wavelengths in air (nm), at which the data sheets
+#: print their indices ("The wavelengths used in the equation have to be inserted in µm with the same number of digits
+#: as listed in Table 1")
+LINES_NM = {"t": 1013.98, "s": 852.11, "r": 706.5188, "C": 656.2725, "C'": 643.8469, "D": 589.2938, "d": 587.5618,
+            "e": 546.074, "F": 486.1327, "F'": 479.9914, "g": 435.8343, "h": 404.6561, "i": 365.0146}
+
+#: SCHOTT's normal line of the relative partial dispersion P_g,F (TIE-29, eq. (9): «Δ Pg,F = (ng – nF)/(nF – nC ) –
+#: (0.6438 – 0.001682 · νd)», the line through the glass types K7 and F2): P_g,F = a + b ν_d of a "normal glass"
+PGF_NORMAL_LINE = (0.6438, -0.001682)
+
+#: the families of SCHOTT's designations, as SCHOTT's online shop names its glass categories (www.schott.com/shop/
+#: advanced-optics/en, read 2026-12-04: «/c/glass-FK» «Fluorine Crown», «glass-BK» «Boron Crown», «glass-BAK» «Barium
+#: Crown», «glass-SK» «Dense Crown», «glass-F» «Flint», «glass-BAF» «Barium Flint», «glass-LAK» «Lanthanum Crown»,
+#: «glass-SF» «Dense Flint», «glass-LASF» «Lanthanum Dense Flint»), and fused silica
+FAMILIES = {"FK": T("fluorine crown"), "BK": T("boron crown"), "BAK": T("barium crown"), "SK": T("dense crown"),
+            "F": T("flint"), "BAF": T("barium flint"), "LAK": T("lanthanum crown"), "SF": T("dense flint"),
+            "LASF": T("lanthanum dense flint"), "SiO2": T("fused silica")}
+
+#: the glasses offered on the school lens bench (the owner's decision of 2026-12-04), in the order of their n_d: fused
+#: silica and thirteen SCHOTT glasses from fluorine crown to lanthanum dense flint
+LENS_GLASSES = ("sio2_malitson", "schott_n_fk51a", "schott_n_bk7", "schott_n_bak4", "schott_n_f2", "schott_n_sk16",
+                "schott_n_baf10", "schott_n_lak9", "schott_n_sf10", "schott_n_sf11", "schott_n_lasf44",
+                "schott_n_lasf9", "schott_n_lasf31a", "schott_n_sf66")
+
+
+def dispersion(material: str) -> dict:
+    """The dispersion of a material at TIE-29's lines (``LINES_NM``; in the material's own reference, ``index``): n_d,
+    n_F − n_C, the Abbe number ν_d = (n_d − 1)/(n_F − n_C), the relative partial dispersion P_g,F = (n_g − n_F)/(n_F −
+    n_C) and its deviation ΔP_g,F from SCHOTT's normal line (TIE-29, eq. (9)); ``kind`` "crown" for ν_d > 50, else
+    "flint" (TIE-29: «Traditionally optical glasses in the range of νd > 50 are called crown glasses, the other ones as
+    flint glasses»). For the SCHOTT glasses these reproduce the sheets' printed n_d, ν_d, P_g,F and ΔP_g,F (tests)."""
+    nd, nF, nC, ng = (float(index(material, LINES_NM[k]).real) for k in ("d", "F", "C", "g"))
+    vd = (nd - 1.0) / (nF - nC)
+    pgf = (ng - nF) / (nF - nC)
+    a, b = PGF_NORMAL_LINE
+    return {"nd": nd, "nF_nC": nF - nC, "vd": vd, "PgF": pgf, "dPgF": pgf - (a + b * vd),
+            "kind": "crown" if vd > 50 else "flint"}
+
+
+def lens_glasses() -> list:
+    """The bench's glasses (``LENS_GLASSES``), each a dict: ``id``, ``name`` (SCHOTT's designation, or "fused silica"),
+    ``maker`` ("SCHOTT"; fused silica: "Malitson 1965", a measurement, not a maker's sheet), ``family`` (the
+    designation's letters without the prefix N-: FK, BK, BAK, F, SK, BAF, LAK, SF, LASF; fused silica "SiO2"),
+    ``family_name`` (``FAMILIES``: SCHOTT's name of the family, a translatable text),
+    ``dispersion`` (``dispersion``), ``range_nm`` and ``absorbs`` (False where the data give κ = 0: fused silica, whose
+    absorption is not in the engine)."""
+    out = []
+    for key in LENS_GLASSES:
+        spec = data.OPTICAL_MATERIALS[key]
+        if spec["form"] == "schott":
+            name, maker = spec["glass"], "SCHOTT"
+            family = re.match(r"[A-Z]+", name.removeprefix("N-")).group(0)
+        else:
+            name, maker, family = "fused silica", "Malitson 1965", "SiO2"
+        out.append({"id": key, "name": name, "maker": maker, "family": family, "family_name": FAMILIES[family],
+                    "dispersion": dispersion(key),
+                    "range_nm": _get(key).range_nm, "absorbs": _get(key).k_tab is not None})
+    return out

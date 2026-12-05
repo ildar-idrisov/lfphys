@@ -1,0 +1,923 @@
+# SPDX-FileCopyrightText: 2026 Ildar Idrisov <idrisov.sci@gmail.com>
+# SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
+"""Exact (real) rays through a centred sequential system of quadric surfaces: Snell's law in 3-D, apertures, total
+internal reflection, the Fresnel power factors of every surface with the polarisation carried exactly, the bulk
+absorption of every glass path, the optical and the group path (EX3, design
+``sources/explore_EX3_lenses_2026-11-29_design.md`` §3.1, §3.5, §4.1). Units: mm for lengths, nm for wavelengths.
+
+**Surfaces.** A surface is a quadric of revolution about the z axis with its vertex at z_v; in vertex coordinates
+(x, y, z - z_v) it is F = c (x^2 + y^2 + (1 + K) z^2) - 2 z = 0 with c = 1/R (R > 0: the centre of curvature to the
+right, +z; R = inf a plane) and K the conic constant (0 a sphere, -1 a paraboloid, < -1 a hyperboloid, between -1 and
+0 a prolate and > 0 an oblate ellipsoid). Only the sheet through the vertex is the surface: the points with
+1 - (1 + K) c z >= 0, where z = c r^2 / (1 + sqrt(1 - (1 + K) c^2 r^2)) is the sag at the height r. A clear
+semi-diameter limits it; the surface must exist up to it, 1 - (1 + K) c^2 semi^2 > 0 (for a sphere |R| > semi; refused
+otherwise, ``rays.radius_small``). Outside its clear aperture a ray is stopped (the lens's mount is opaque: stated).
+
+**The intersection.** A ray p + t d meets the quadric where a t^2 + b t + q = 0 with a = c (d_x^2 + d_y^2 + (1 + K)
+d_z^2), b = 2 c (p_x d_x + p_y d_y + (1 + K) p_z d_z) - 2 d_z, q = c (p_x^2 + p_y^2 + (1 + K) p_z^2) - 2 p_z (vertex
+coordinates). Both roots are formed without cancellation, t_1 = 2 q / (-b - sgn(b) sqrt(b^2 - 4 a q)) and
+t_2 = (-b - sgn(b) sqrt(b^2 - 4 a q)) / (2 a) (t_1 tends to -p_z / d_z as c -> 0); the ray meets the surface at the
+smallest t >= -1e-9 mm whose point lies on the vertex sheet. [The design's prototype took t_1 always: the root
+nearest the start, which for a concave surface met from outside its sphere is on the far sheet; tests.] No root on
+the sheet ahead of the ray: the ray misses (``MISSED``).
+
+**Refraction.** The unit normal N = grad F / |grad F|, grad F = (c x, c y, c (1 + K) z - 1), is oriented along the
+ray (N . d > 0); with mu = n_1 / n_2, cos i = N . d, sin^2 i = |d x N|^2 (exact for small angles):
+d' = mu d + (cos t - mu cos i) N, cos t = sqrt(1 - mu^2 sin^2 i); mu^2 sin^2 i > 1 is total internal reflection
+(the ray stops there, ``TIR``, unless a ghost path reflects it). A reflection: d' = d - 2 cos i N.
+
+**The polarisation and the Fresnel factors.** At every surface s = d x N / |d x N| is normal to the plane of
+incidence, and every wave's p unit vector is p = s x k (incident, transmitted and reflected): with these vectors the
+amplitude ratios are Born & Wolf's (§1.5.2) r_s = (n_1 cos i - n_2 cos t) / (n_1 cos i + n_2 cos t),
+t_s = 2 n_1 cos i / (n_1 cos i + n_2 cos t), r_p = (n_2 cos i - n_1 cos t) / (n_2 cos i + n_1 cos t),
+t_p = 2 n_1 cos i / (n_2 cos i + n_1 cos t) (derived here from the continuity of the tangential E and H, as
+``interfaces``' docstring; the tests check the continuity on random skew rays). A transmitted amplitude is scaled by
+sqrt(n_2 cos t / (n_1 cos i)), so that its square is the power factor T = n_2 cos t |t|^2 / (n_1 cos i) of a ray tube
+(T_s = 4 n_1 n_2 cos i cos t / (n_1 cos i + n_2 cos t)^2 and likewise T_p: no cancellation); a reflected one is r.
+Each ray carries two such fields, started as two orthonormal vectors normal to it; the unpolarised lamp's power
+factor is the mean of their squared norms at the end (``Rays.T``), exact for skew rays, whose plane of incidence turns
+from surface to surface. ``Rays.Ts`` and ``Rays.Tp`` are the products of every surface's own T_s and T_p; their mean
+is the exact value for meridional rays only (``polarization="sp"`` uses it: faster, its error measured in the tests and
+stated by the design's worlds). The indices in these factors are the real parts n of n + i kappa (in the engine's
+glasses kappa / n < 1.1e-6 at 400-700 nm and < 1e-5 at the ends of their data, N-SF66 at 400 nm and N-LAK9 at
+2500 nm: an error O((kappa / n)^2)); the absorption is the bulk factor exp(-4 pi kappa L / lam) of every path L in
+a medium (``Rays.tau``, as ``materials.internal_transmittance``). A ``mirror`` surface is an ideal reflector (R = 1;
+r_s = -1, r_p = +1, a perfect conductor's: stated).
+
+**Media.** ``Medium``: the real index n(lam), dn/dlam (per nm) and kappa(lam); the group index n_g = n - lam dn/dlam.
+``Material`` takes them from ``core.optics.materials`` (the SCHOTT glasses: lam in air and n relative to air, so the
+bench stands in air of n = 1, ``AIR``; the 2.7e-4 of air itself is inside that convention, stated by the design);
+``Constant`` is a medium without dispersion (an idealisation where it is used for a real glass; the tests' reference
+media). ``ModelGlass`` is a declared glass of a chosen n_d and Abbe number nu_d (Buchdahl's quadratic dispersion
+formula through them and SCHOTT's normal line of P_g,F; EX3 E-L4): an idealisation, flagged by ``idealised``, never a
+real material. A theory's medium (the eye's Cauchy media, ``theories.models``) subclasses ``Medium``.
+
+**Paths.** ``trace`` follows the system's forward path (every surface once, in order: refraction, a ``stop`` that
+only clips — an iris, a screen, a retina —, or a ``mirror``) or any ``Path``; ``ghost_paths`` gives the two-reflection
+paths (reflected at surface i, back to surface j < i, reflected forward again), each with its Fresnel reflection
+factors, so that a ghost image is traced as its own light. Paths of four or more reflections carry <= R^4 ~ 3e-6 of
+the light of an uncoated glass and are not built (stated). Every ray carries its optical path sum n L (mm; the
+wavefront, the wave PSF) and its group path sum n_g L (mm; the arrival time t = group path / c).
+
+**Results** (``Rays``): the ray's last position and direction, ``alive``, ``fate`` (``ALIVE``, ``VIGNETTED`` — outside a
+clear aperture —, ``TIR``, ``MISSED``) and ``where`` (the step of the path where it stopped), the weights ``T``, ``Ts``,
+``Tp``, ``tau`` and ``w = T tau``, ``opl``, ``gpl``, and with ``record=True`` every intersection (the polylines of a
+drawing). ``Rays.to_plane(z)`` carries the live rays to a plane in the last medium (straight lines).
+
+**Aiming** (``aim``): the directions (or the start points, for a parallel beam) for which rays reach given points of a
+given surface (an iris inside the system, the eye's pupil), by Newton's method with a finite-difference Jacobian on
+every ray (converged to 1e-10 mm; tests). ``meridional_fan``: the rays of the meridional plane from an object point
+(or a parallel beam at a field angle) through a chosen aperture, with their polylines.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from lfphys.codes import coded
+from lfphys.core.optics import materials
+from lfphys.i18n import T
+
+ABOUT = {
+    "layer": "core", "kind": "law",
+    "title": T("Exact rays through lenses: Snell's law in 3-D at curved surfaces"),
+    "statement": T("Real rays through a centred system of spheres, planes and conic surfaces (lenses, an iris, a "
+                   "screen, mirrors): the exact intersection with every surface, Snell's law in vector form, total "
+                   "internal reflection, the clear apertures; every ray's share of the power by the Fresnel factors "
+                   "of every surface with the polarisation carried exactly and by the absorption of every glass path; "
+                   "its optical and group paths; the ghost paths of two reflections; aiming rays at a pupil; a model "
+                   "glass of a chosen n_d and Abbe number ν_d (Buchdahl's quadratic dispersion through them and "
+                   "SCHOTT's normal line), an idealisation beside the real glasses."),
+    "validity": T("geometrical optics: sizes ≫ λ (no diffraction); homogeneous isotropic media; the surfaces met in "
+                  "order (ghosts: two reflections, more not traced); the Fresnel factors with the real part of the "
+                  "index (κ/n < 1.1·10⁻⁶ in the glasses at 400–700 nm, < 10⁻⁵ at the ends of their data: an error of "
+                  "order (κ/n)²); the indices relative to air as SCHOTT gives them (the bench in air of n = 1); a "
+                  "lens's mount opaque outside its clear aperture; an ideal mirror reflects all"),
+    "basis": ["Born & Wolf, Principles of Optics, §1.5, §3.2",
+              T("the vector form of Snell's law and the p unit vector s × k of every wave derived in the module's "
+                "docstring; checked against the boundary conditions, the paraxial matrices and Seidel's sums")],
+    "conflicts": [T("wave optics (core.optics.angular_spectrum and the pupil's wave field): diffraction, which rays "
+                    "do not give; it decides where the Airy radius is not small against the rays' blur")],
+}
+
+#: a ray's fate
+ALIVE, VIGNETTED, TIR, MISSED = 0, 1, 2, 3
+FATES = ("alive", "vignetted", "tir", "missed")
+_T_TOL = 1e-9  # mm: a surface this far behind the ray's start still counts as ahead (round-off of touching surfaces)
+
+
+# --- media -------------------------------------------------------------------------------------------------------
+class Medium:
+    """A homogeneous isotropic medium: ``n(lam)`` (real part of the index), ``dn(lam)`` (per nm), ``kappa(lam)`` (lam
+    in nm). Subclasses override them; ``group_index`` = n - lam dn/dlam. ``idealised`` is True for a declared medium
+    that is not a real material (``ModelGlass``): a world flags it."""
+
+    name = "medium"
+    idealised = False
+
+    def n(self, lam_nm: float) -> float:
+        raise NotImplementedError
+
+    def dn(self, lam_nm: float) -> float:
+        return 0.0
+
+    def kappa(self, lam_nm: float) -> float:
+        return 0.0
+
+    def group_index(self, lam_nm: float) -> float:
+        return self.n(lam_nm) - lam_nm * self.dn(lam_nm)
+
+    def __repr__(self) -> str:
+        return f"{type(self).__name__}({self.name})"
+
+
+@dataclass(frozen=True, repr=False)
+class Constant(Medium):
+    """A medium of a fixed index n + i kappa at every wavelength (no dispersion: n_g = n)."""
+
+    index: float
+    absorption: float = 0.0
+    name: str = "constant"
+
+    def __post_init__(self):
+        if not (math.isfinite(self.index) and self.index > 0 and math.isfinite(self.absorption)
+                and self.absorption >= 0):
+            raise ValueError(T("an index n > 0 and κ ≥ 0 are needed (n = {n}, κ = {kappa})", n=self.index,
+                               kappa=self.absorption))
+
+    def n(self, lam_nm):
+        return self.index
+
+    def kappa(self, lam_nm):
+        return self.absorption
+
+
+@dataclass(frozen=True, repr=False)
+class Material(Medium):
+    """A material of ``core.optics.materials`` (its id): n, dn/dlam and kappa from its data at every wavelength (a
+    wavelength outside its range: ``material.out_of_range``)."""
+
+    material: str
+    name: str = ""
+
+    def __post_init__(self):
+        materials.info(self.material)  # an unknown id is refused here, not at the first ray
+        if not self.name:
+            object.__setattr__(self, "name", self.material)
+
+    def n(self, lam_nm):
+        return float(materials.index(self.material, lam_nm).real)
+
+    def dn(self, lam_nm):
+        return float(materials.dindex(self.material, lam_nm).real)
+
+    def kappa(self, lam_nm):
+        return float(materials.index(self.material, lam_nm).imag)
+
+
+@dataclass(frozen=True, repr=False)
+class ModelGlass(Medium):
+    """A model glass of a chosen n_d and Abbe number nu_d (EX3 step E-L4, the owner's decision of 2026-12-04): an
+    idealisation, not a real material (``idealised``), whose dispersion follows a law of the optical-design literature
+    through n_d and nu_d.
+
+    The law: Buchdahl's quadratic dispersion formula n(lam) = n_d + nu_1 omega + nu_2 omega^2 in the chromatic
+    coordinate omega = dlam / (1 + 2.5 dlam), dlam = lam - lam_d in um (lam_d = 587.5618 nm, the d line in air of
+    SCHOTT's TIE-29, Tab. 1), as R. I. Mercado's US patent 4,765,727 (1988) states it (the power series in omega,
+    «ω=δλ/(1+αδλ)», «The value of α calculated by Buchdahl was α=2.5»; in P. N. Robb's and R. I. Mercado's analysis
+    of 813 glasses of five catalogues the series' «first three terms», each glass with its own coefficients, gave «a
+    resulting maximum absolute error of only 0.0001 in the visible spectral range from 0.4 μm to 0.7 μm»). Its two
+    coefficients are fixed by the glass's own two numbers and SCHOTT's normal line: n_F - n_C =
+    (n_d - 1)/nu_d and (n_g - n_F)/(n_F - n_C) = P_g,F = 0.6438 - 0.001682 nu_d + dPgF (TIE-29, eq. (9); dPgF = 0 is a
+    "normal glass", the default). So n(lam_d) = n_d exactly and (n_d - 1)/(n_F - n_C) = nu_d to round-off; the lines'
+    wavelengths are in air and the index is relative to air, as for the SCHOTT glasses (the bench in air of n = 1).
+    How far this is from a real glass (tests, against SCHOTT's formula over 400-700 nm for the thirteen SCHOTT glasses
+    of the bench): with the glass's own n_d, nu_d and dPgF within 2e-5 (N-BK7) to 3.0e-4 (N-SF66), median 5e-5, near
+    the 1e-4 of the quoted fits; as a normal glass (dPgF = 0) within 4.3e-5 (N-BK7) to 4.3e-3 (N-SF66, dPgF = +0.031),
+    median 2.8e-4: the anomalous partial dispersion of a real glass is what a normal model glass leaves out. A delivered
+    melt's n_d itself lies within 1e-4 to 5e-4 of the catalogue's (TIE-29, Tab. 3).
+
+    Defined for 400-700 nm (the range of the quoted accuracy; outside, ``material.out_of_range``), for 1.30 <= n_d <=
+    2.20, 10 <= nu_d <= 100, -0.02 <= dPgF <= 0.06 (SCHOTT's catalogue of June 2025 spans n_d 1.43385 to 2.02204, nu_d
+    20.36 to 95.23 and dPgF -0.012 to +0.055 at the lines of TIE-29; outside: ``glass.model_parameters``); within these
+    the dispersion is normal over 400-700 nm (n falls and curves upwards; checked exactly for every model glass, since
+    dn/domega and the curvature are linear in omega). No absorption unless the internal transmittance tau10 of 10 mm is
+    given (0 < tau10 <= 1; then the same at every wavelength: kappa = -lam ln(tau10) / (4 pi 10 mm))."""
+
+    nd: float
+    vd: float
+    dPgF: float = 0.0
+    tau10: float = 1.0
+    name: str = ""
+
+    idealised = True
+    ALPHA = 2.5  # per um: Buchdahl's constant
+    LAM_RANGE_NM = (400.0, 700.0)
+    ND_RANGE = (1.30, 2.20)
+    VD_RANGE = (10.0, 100.0)
+    DPGF_RANGE = (-0.02, 0.06)
+
+    def __post_init__(self):
+        try:
+            vals = tuple(float(v) for v in (self.nd, self.vd, self.dPgF, self.tau10))
+        except (TypeError, ValueError):
+            vals = (math.nan,)
+        if not (all(math.isfinite(v) for v in vals)
+                and self.ND_RANGE[0] <= self.nd <= self.ND_RANGE[1] and self.VD_RANGE[0] <= self.vd <= self.VD_RANGE[1]
+                and self.DPGF_RANGE[0] <= self.dPgF <= self.DPGF_RANGE[1] and 0.0 < self.tau10 <= 1.0):
+            raise coded(ValueError(T(
+                "a model glass needs {n0} ≤ n_d ≤ {n1}, {v0} ≤ ν_d ≤ {v1}, {p0} ≤ ΔP_g,F ≤ {p1} and 0 < τᵢ(10 mm) ≤ 1 "
+                "(given: n_d = {nd}, ν_d = {vd}, ΔP_g,F = {dp}, τᵢ = {tau})", n0=self.ND_RANGE[0], n1=self.ND_RANGE[1],
+                v0=self.VD_RANGE[0], v1=self.VD_RANGE[1], p0=self.DPGF_RANGE[0], p1=self.DPGF_RANGE[1],
+                nd=self.nd, vd=self.vd, dp=self.dPgF, tau=self.tau10)), "glass.model_parameters")
+        lines = materials.LINES_NM
+        wF, wC, wg = (self._omega(lines[k]) for k in ("F", "C", "g"))
+        a, b = materials.PGF_NORMAL_LINE
+        dfc = (self.nd - 1.0) / self.vd
+        pgf = a + b * self.vd + self.dPgF
+        a11, a12, a21, a22 = wF - wC, wF * wF - wC * wC, wg - wF, wg * wg - wF * wF
+        det = a11 * a22 - a12 * a21
+        nu1 = (dfc * a22 - a12 * pgf * dfc) / det
+        nu2 = (a11 * pgf * dfc - a21 * dfc) / det
+        object.__setattr__(self, "_nu", (float(nu1), float(nu2)))
+        object.__setattr__(self, "_pgf", float(pgf))
+        for lam in self.LAM_RANGE_NM:  # dn/domega < 0 and the curvature > 0 are linear in omega: the ends decide
+            w = self._omega(lam)
+            if not (nu1 + 2 * nu2 * w < 0 and nu2 - self.ALPHA * nu1 - 3 * self.ALPHA * nu2 * w > 0):
+                raise coded(ValueError(T("a model glass of n_d = {nd}, ν_d = {vd} and ΔP_g,F = {dp} has no normal "
+                                         "dispersion over {lo}–{hi} nm", nd=float(self.nd), vd=float(self.vd),
+                                         dp=float(self.dPgF), lo=self.LAM_RANGE_NM[0], hi=self.LAM_RANGE_NM[1])),
+                            "glass.model_parameters")
+        if not self.name:
+            object.__setattr__(self, "name", f"model glass n_d {self.nd:.5f}, nu_d {self.vd:.2f}")
+
+    @classmethod
+    def _omega(cls, lam_nm):
+        d = (np.asarray(lam_nm, float) - materials.LINES_NM["d"]) / 1000.0
+        return d / (1.0 + cls.ALPHA * d)
+
+    def _check(self, lam_nm):
+        lam = np.asarray(lam_nm, float)
+        lo, hi = self.LAM_RANGE_NM
+        bad = ~((lam >= lo) & (lam <= hi))
+        if np.any(bad):
+            raise coded(ValueError(T("the model glass is defined for {lo}–{hi} nm; λ = {lam} nm", lo=lo, hi=hi,
+                                     lam=float(lam[bad].flat[0]))), "material.out_of_range")
+        return lam
+
+    @staticmethod
+    def _out(v):
+        return float(v) if np.ndim(v) == 0 else v
+
+    @property
+    def coefficients(self) -> tuple:
+        """(nu_1, nu_2): Buchdahl's coefficients of this glass."""
+        return self._nu
+
+    def n(self, lam_nm):
+        w = self._omega(self._check(lam_nm))
+        nu1, nu2 = self._nu
+        return self._out(self.nd + w * (nu1 + nu2 * w))
+
+    def dn(self, lam_nm):
+        lam = self._check(lam_nm)
+        w = self._omega(lam)
+        d = (lam - materials.LINES_NM["d"]) / 1000.0
+        nu1, nu2 = self._nu
+        return self._out((nu1 + 2 * nu2 * w) / (1.0 + self.ALPHA * d) ** 2 / 1000.0)
+
+    def kappa(self, lam_nm):
+        lam = self._check(lam_nm)
+        return self._out(lam * 1e-9 * (0.0 - math.log(self.tau10)) / (4 * math.pi * 10e-3))  # +0.0 at tau10 = 1
+
+    def info(self) -> dict:
+        """The record a world shows: n_d, nu_d, dPgF and P_g,F, tau10, Buchdahl's coefficients, the range, the law and
+        the idealisation (translatable texts)."""
+        return {"nd": self.nd, "vd": self.vd, "dPgF": self.dPgF, "PgF": self._pgf, "tau10": self.tau10,
+                "coefficients": self._nu, "range_nm": self.LAM_RANGE_NM, "idealised": True,
+                "law": T("n(λ) = n_d + ν₁ω + ν₂ω², ω = δλ/(1 + 2.5 δλ), δλ = λ − 587.5618 nm in µm (Buchdahl's "
+                         "quadratic dispersion formula, Robb and Mercado), with n_F − n_C = (n_d − 1)/ν_d and P_g,F "
+                         "on SCHOTT's normal line 0.6438 − 0.001682 ν_d (TIE-29) shifted by ΔP_g,F"),
+                "idealisation": T("a model glass: n_d and ν_d set freely, the dispersion a law of lens design through "
+                                  "them, not a measured glass; no absorption unless τᵢ(10 mm) is given")}
+
+
+#: air as the SCHOTT data's reference: n = 1
+AIR = Constant(1.0, name="air")
+
+
+# --- surfaces, lenses, systems ----------------------------------------------------------------------------------
+def _sag(c: float, K: float, r):
+    r = np.asarray(r, float)
+    if c == 0.0:
+        return np.zeros_like(r)
+    root = 1.0 - (1.0 + K) * c * c * r * r
+    return c * r * r / (1.0 + np.sqrt(np.maximum(root, 0.0)))
+
+
+@dataclass(frozen=True)
+class Surface:
+    """A centred quadric surface: vertex at ``z`` (mm), radius ``R`` at the vertex (math.inf: a plane; > 0: the centre
+    of curvature at +z), clear semi-diameter ``semi`` (math.inf only where the surface exists at every height: a plane,
+    a paraboloid or a hyperboloid), ``after`` the medium on its +z side (None: unchanged — a stop or a mirror), conic
+    constant ``K``; ``stop``: an aperture only (an iris, a screen, a retina: clips and records, no refraction);
+    ``mirror``: an ideal mirror."""
+
+    z: float
+    R: float
+    semi: float
+    after: Medium | None = None
+    K: float = 0.0
+    stop: bool = False
+    mirror: bool = False
+    name: str = ""
+
+    def __post_init__(self):
+        if not (math.isfinite(self.z) and self.semi > 0 and self.R != 0 and not math.isnan(self.R)
+                and math.isfinite(self.K) and not math.isnan(self.semi)):
+            raise ValueError(T("a surface needs a positive clear semi-diameter and a non-zero radius (semi = {semi} "
+                               "mm, R = {R} mm)", semi=self.semi, R=self.R))
+        if self.stop and self.mirror:
+            raise ValueError("a surface is either a stop or a mirror")
+        if not (self.stop or self.mirror) and self.after is None:
+            raise ValueError("a refracting surface needs the medium after it")
+        c = self.c
+        if c != 0.0 and not (1.0 - (1.0 + self.K) * c * c * self.semi ** 2 > 0.0
+                             if math.isfinite(self.semi) else (1.0 + self.K) <= 0.0):
+            raise coded(ValueError(T("the surface at z = {z} mm does not reach its clear semi-diameter {semi} mm "
+                                     "(R = {R} mm, K = {K}): a sphere needs |R| above the semi-diameter",
+                                     z=self.z, semi=self.semi, R=self.R, K=self.K)), "rays.radius_small")
+
+    @property
+    def c(self) -> float:
+        return 0.0 if math.isinf(self.R) else 1.0 / self.R
+
+    def sag(self, r):
+        """The surface's z - z_v at the height r (mm): c r^2 / (1 + sqrt(1 - (1 + K) c^2 r^2))."""
+        return _sag(self.c, self.K, r)
+
+
+def sag(surface: Surface, r):
+    """The sag z - z_v of ``surface`` at the height r (mm; a number or an array)."""
+    out = surface.sag(r)
+    return float(out) if np.ndim(out) == 0 else out
+
+
+@dataclass(frozen=True)
+class Lens:
+    """A singlet: front vertex at ``z`` (mm), radii ``R1``, ``R2`` (math.inf: flat; the sign convention of
+    ``Surface``: a biconvex lens has R1 > 0 > R2), centre thickness ``t``, clear semi-diameter ``semi``, the ``glass``
+    (a ``Medium``), the medium ``after`` it, conic constants ``K1``, ``K2``. Refused: |R| not above the semi-diameter
+    (``rays.radius_small``), an edge thinner than ``min_edge`` (0.5 mm: the design's school bench; ``rays.edge_thickness``)."""
+
+    z: float
+    R1: float
+    R2: float
+    t: float
+    semi: float
+    glass: Medium
+    after: Medium = AIR
+    K1: float = 0.0
+    K2: float = 0.0
+    min_edge: float = 0.5
+    name: str = ""
+
+    def __post_init__(self):
+        if not (math.isfinite(self.t) and self.t > 0 and self.semi > 0 and math.isfinite(self.semi)):
+            raise ValueError(T("a lens needs a positive centre thickness and a positive clear semi-diameter (t = {t} "
+                               "mm, semi = {semi} mm)", t=self.t, semi=self.semi))
+        s1, s2 = self.surfaces()
+        edge = edge_thickness(self)
+        if not edge >= self.min_edge:
+            raise coded(ValueError(T("the lens at z = {z} mm has an edge {edge:.4g} mm thick, below {min:.4g} mm",
+                                     z=self.z, edge=edge, min=self.min_edge)), "rays.edge_thickness")
+
+    def surfaces(self) -> tuple[Surface, Surface]:
+        return (Surface(self.z, self.R1, self.semi, self.glass, self.K1, name=self.name and self.name + ":1"),
+                Surface(self.z + self.t, self.R2, self.semi, self.after, self.K2, name=self.name and self.name + ":2"))
+
+
+def edge_thickness(lens: Lens) -> float:
+    """The thickness of a lens at its clear semi-diameter: t + sag_2(semi) - sag_1(semi) (mm)."""
+    return float(lens.t + _sag(1 / lens.R2 if math.isfinite(lens.R2) else 0.0, lens.K2, lens.semi)
+                 - _sag(1 / lens.R1 if math.isfinite(lens.R1) else 0.0, lens.K1, lens.semi))
+
+
+@dataclass(frozen=True)
+class Step:
+    """One step of a path: the surface's index ``k``, the ``action`` ("refract", "reflect" — Fresnel's reflection at a
+    refracting surface —, "stop", "mirror"), the media ``before`` and ``after`` it (equal for a reflection) and, for
+    "reflect", the medium ``across`` the surface (Fresnel's coefficients need it)."""
+
+    k: int
+    action: str
+    before: Medium
+    after: Medium
+    across: Medium | None = None
+
+
+@dataclass(frozen=True)
+class Path:
+    """A sequence of steps (``Step``) through a system; ``reflections``: the surfaces where it reflects (ghosts)."""
+
+    label: str
+    steps: tuple
+    reflections: tuple = ()
+
+    @property
+    def medium_in(self) -> Medium:
+        return self.steps[0].before
+
+    @property
+    def medium_out(self) -> Medium:
+        return self.steps[-1].after
+
+
+class System:
+    """A centred sequential system: ``elements`` are ``Surface`` and ``Lens`` objects in the order the light meets
+    them; ``medium_in`` the medium of the object space. Refused: surfaces that cross or are out of order within their
+    common clear aperture (``rays.overlap``). ``surfaces``: the flattened tuple; ``forward``: the forward ``Path``."""
+
+    def __init__(self, elements, medium_in: Medium = AIR):
+        surfs = []
+        for e in elements:
+            surfs.extend(e.surfaces() if isinstance(e, Lens) else [e])
+        if not surfs or not all(isinstance(s, Surface) for s in surfs):
+            raise ValueError("a system needs one or more Surface or Lens elements")
+        self.surfaces: tuple[Surface, ...] = tuple(surfs)
+        self.medium_in = medium_in
+        steps, med, sense = [], medium_in, 1
+        senses = []
+        for k, s in enumerate(surfs):
+            senses.append(sense)
+            if s.stop or s.mirror:
+                if s.after is not None and s.after != med:
+                    raise ValueError(f"surface {k}: a stop or a mirror does not change the medium")
+                steps.append(Step(k, "stop" if s.stop else "mirror", med, med))
+                if s.mirror:
+                    sense = -sense
+            else:
+                steps.append(Step(k, "refract", med, s.after))
+                med = s.after
+        self.forward = Path("forward", tuple(steps))
+        self._senses = tuple(senses)
+        self._check_order()
+
+    def __len__(self):
+        return len(self.surfaces)
+
+    @property
+    def medium_out(self) -> Medium:
+        return self.forward.medium_out
+
+    @property
+    def has_mirrors(self) -> bool:
+        return any(s.mirror for s in self.surfaces)
+
+    def _check_order(self):
+        for i in range(len(self.surfaces) - 1):
+            a, b = self.surfaces[i], self.surfaces[i + 1]
+            sense = self._senses[i + 1]  # the travel direction from a to b
+            rmax = min(a.semi, b.semi)
+            r = np.linspace(0.0, rmax, 65) if math.isfinite(rmax) else np.zeros(1)
+            gap = sense * ((b.z + b.sag(r)) - (a.z + a.sag(r)))
+            j = int(np.argmin(gap))
+            if gap[j] < -1e-12 * max(1.0, abs(a.z), abs(b.z)):
+                raise coded(ValueError(T("surfaces {i:d} and {j:d} cross or are out of order (by {gap:.3g} mm at "
+                                         "the height {r:.4g} mm)", i=i, j=i + 1, gap=float(-gap[j]), r=float(r[j]))),
+                            "rays.overlap")
+
+
+def ghost_paths(system: System, max_reflections: int = 2) -> list[Path]:
+    """The two-reflection paths of a system without mirrors: for every pair of refracting surfaces j < i, the light
+    refracted through 0 … i-1, reflected at i (Fresnel), back through i-1 … j+1, reflected at j, and forward through
+    j+1 … the last surface. ``max_reflections`` 0 gives no ghost; 2 the pairs (more are not built: ≤ R^4 of the
+    light, the module docstring)."""
+    if max_reflections not in (0, 2):
+        raise ValueError("max_reflections is 0 or 2 (paths of four reflections are not built)")
+    if system.has_mirrors:
+        raise ValueError("ghost paths are built for systems without mirrors")
+    if max_reflections == 0:
+        return []
+    S = system.surfaces
+    media = [system.medium_in]  # media[k]: before surface k; media[k + 1]: after it
+    for s in S:
+        media.append(media[-1] if s.stop else s.after)
+
+    def fwd(k):
+        return Step(k, "stop" if S[k].stop else "refract", media[k], media[k + 1])
+
+    def back(k):
+        return Step(k, "stop" if S[k].stop else "refract", media[k + 1], media[k])
+
+    refr = [k for k, s in enumerate(S) if not s.stop]
+    out = []
+    for i in refr:
+        for j in refr:
+            if j >= i:
+                continue
+            steps = [fwd(k) for k in range(i)]
+            steps.append(Step(i, "reflect", media[i], media[i], media[i + 1]))
+            steps += [back(k) for k in range(i - 1, j, -1)]
+            steps.append(Step(j, "reflect", media[j + 1], media[j + 1], media[j]))
+            steps += [fwd(k) for k in range(j + 1, len(S))]
+            out.append(Path(f"ghost {i}-{j}", tuple(steps), (i, j)))
+    return out
+
+
+# --- tracing ------------------------------------------------------------------------------------------------------
+@dataclass
+class Rays:
+    """The result of ``trace`` (N rays; module docstring). ``P``, ``D``: the last position and the direction after it
+    (a stopped ray: where it stopped); ``alive``, ``fate``, ``where`` (the step index where it stopped, -1 alive);
+    ``T`` (the unpolarised Fresnel power factor), ``Ts``, ``Tp``, ``tau`` (bulk), ``w`` = T tau; ``opl``, ``gpl`` (mm);
+    ``medium_out`` and ``n_out``, ``ng_out`` at ``lam``; ``history`` (N, steps + 1, 3: the start and every
+    intersection; NaN after a ray stopped) with ``record=True``; ``fields`` (N, 2, 3): the two carried fields of the
+    exact polarisation, scaled so that their squared norms are the power factors."""
+
+    lam: float
+    P: np.ndarray
+    D: np.ndarray
+    alive: np.ndarray
+    fate: np.ndarray
+    where: np.ndarray
+    T: np.ndarray
+    Ts: np.ndarray
+    Tp: np.ndarray
+    tau: np.ndarray
+    opl: np.ndarray
+    gpl: np.ndarray
+    medium_out: Medium
+    n_out: float
+    ng_out: float
+    history: np.ndarray | None = None
+    fields: np.ndarray | None = None
+    path: Path | None = field(default=None, repr=False)
+
+    @property
+    def w(self) -> np.ndarray:
+        return self.T * self.tau
+
+    def to_plane(self, z: float, backward: bool = False) -> dict:
+        """The live rays carried in straight lines to the plane z (mm): dict(P (N, 3), opl, gpl, ok); a ray that
+        is stopped, parallel to the plane or would have to go back to reach it (unless ``backward``: a virtual
+        extension, e.g. a virtual image) has ok False and NaN."""
+        dz = self.D[:, 2]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            t = (z - self.P[:, 2]) / dz
+        ok = self.alive & np.isfinite(t) & (dz != 0)
+        if not backward:
+            ok &= t >= -_T_TOL
+        t = np.where(ok, t, np.nan)
+        P = self.P + t[:, None] * self.D
+        P[:, 2] = np.where(ok, z, np.nan)
+        return {"P": P, "opl": self.opl + self.n_out * t, "gpl": self.gpl + self.ng_out * t, "ok": ok}
+
+
+def _orthonormal_to(D):
+    """A unit vector normal to every row of D (N, 3)."""
+    a = np.zeros_like(D)
+    use_x = np.abs(D[:, 0]) < 0.9
+    a[use_x, 0] = 1.0
+    a[~use_x, 1] = 1.0
+    e = np.cross(D, a)
+    return e / np.linalg.norm(e, axis=1)[:, None]
+
+
+def _intersect(P, D, s: Surface):
+    """(t, ok): the distance along each ray to the surface's vertex sheet (module docstring) and whether there is one
+    ahead."""
+    qx, qy, qz = P[:, 0], P[:, 1], P[:, 2] - s.z
+    dx, dy, dz = D[:, 0], D[:, 1], D[:, 2]
+    c = s.c
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        if c == 0.0:
+            t = -qz / dz
+            ok = np.isfinite(t) & (t >= -_T_TOL)
+            return np.where(ok, t, np.nan), ok
+        k1 = 1.0 + s.K
+        a = c * (dx * dx + dy * dy + k1 * dz * dz)
+        b = 2.0 * c * (qx * dx + qy * dy + k1 * qz * dz) - 2.0 * dz
+        q = c * (qx * qx + qy * qy + k1 * qz * qz) - 2.0 * qz
+        disc = b * b - 4.0 * a * q
+        real = disc >= 0
+        den = -b - np.where(b >= 0, 1.0, -1.0) * np.sqrt(np.where(real, disc, 0.0))
+        t1 = 2.0 * q / den
+        t2 = den / (2.0 * a)
+        best = np.full(len(P), np.inf)
+        for tt in (t1, t2):
+            zz = qz + tt * dz
+            good = real & np.isfinite(tt) & (tt >= -_T_TOL) & (1.0 - k1 * c * zz >= -1e-12)
+            best = np.where(good & (tt < best), tt, best)
+        ok = np.isfinite(best)
+        # one Newton step on F along the ray, F evaluated at the hit (small vertex coordinates): the root's error from
+        # the coefficients' round-off at a distant start (cancellation in q) drops to the hit's own round-off
+        tb = np.where(ok, best, 0.0)
+        x, y, z = qx + tb * dx, qy + tb * dy, qz + tb * dz
+        F = c * (x * x + y * y + k1 * z * z) - 2.0 * z
+        dF = 2.0 * c * (x * dx + y * dy + k1 * z * dz) - 2.0 * dz
+        corr = np.where(ok & (dF != 0), F / dF, 0.0)
+        best = np.where(np.abs(corr) <= 1e-9 * (1.0 + np.abs(tb)), best - corr, best)
+    return np.where(ok, best, np.nan), ok
+
+
+def _normal(Pv, s: Surface, D):
+    """Unit normals at points Pv (vertex coordinates) oriented along the rays D."""
+    c = s.c
+    if c == 0.0:
+        N = np.zeros_like(Pv)
+        N[:, 2] = np.where(D[:, 2] < 0, -1.0, 1.0)
+        return N
+    N = np.stack([c * Pv[:, 0], c * Pv[:, 1], c * (1.0 + s.K) * Pv[:, 2] - 1.0], axis=1)
+    N /= np.sqrt(_dot(N, N))[:, None]
+    return N * np.where(_dot(N, D) < 0, -1.0, 1.0)[:, None]
+
+
+def _dot(a, b):
+    return a[:, 0] * b[:, 0] + a[:, 1] * b[:, 1] + a[:, 2] * b[:, 2]
+
+
+def _cross(a, b):
+    return np.stack([a[:, 1] * b[:, 2] - a[:, 2] * b[:, 1], a[:, 2] * b[:, 0] - a[:, 0] * b[:, 2],
+                     a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]], axis=1)
+
+
+def trace(system: System, lam_nm: float, P, D, *, path: Path | None = None, record: bool = False,
+          polarization: str = "exact") -> Rays:
+    """Trace rays starting at points ``P`` (N, 3; mm) with directions ``D`` (N, 3; normalised here) in the object
+    medium through ``system`` at the wavelength ``lam_nm`` (nm), along ``path`` (default: the forward path; a ghost
+    from ``ghost_paths``). ``polarization``: "exact" (the two carried fields: the unpolarised power factor exact for
+    skew rays) or "sp" (the mean of the s and p products: exact for meridional rays, faster). Returns ``Rays``."""
+    if polarization not in ("exact", "sp"):
+        raise ValueError("polarization is 'exact' or 'sp'")
+    lam = float(lam_nm)
+    path = system.forward if path is None else path
+    P = np.array(P, float).reshape(-1, 3)
+    D = np.array(D, float).reshape(-1, 3)
+    if P.shape != D.shape:
+        raise ValueError("P and D need the same shape (N, 3)")
+    D = D / np.linalg.norm(D, axis=1)[:, None]
+    N = len(P)
+    alive = np.ones(N, bool)
+    fate = np.zeros(N, np.int8)
+    where = np.full(N, -1, np.int64)
+    Ts, Tp, tau = np.ones(N), np.ones(N), np.ones(N)
+    opl, gpl = np.zeros(N), np.zeros(N)
+    exact = polarization == "exact"
+    complex_fields = any(st.action == "reflect" for st in path.steps)
+    E = None
+    if exact:
+        e1 = _orthonormal_to(D)
+        E = np.stack([e1, _cross(D, e1)], axis=1).astype(complex if complex_fields else float)
+    hist = None
+    if record:
+        hist = np.full((N, len(path.steps) + 1, 3), np.nan)
+        hist[:, 0] = P
+    # the live rays' state, compacted when rays stop (their final values are written out then)
+    st_ = {"i": np.arange(N), "P": P.copy(), "D": D.copy(), "Ts": Ts.copy(), "Tp": Tp.copy(), "tau": tau.copy(),
+           "opl": opl.copy(), "gpl": gpl.copy()}
+    if exact:
+        st_["E"] = E.copy()
+    outs = {"P": P, "D": D, "Ts": Ts, "Tp": Tp, "tau": tau, "opl": opl, "gpl": gpl, "E": E}
+
+    def retire(mask, code, m):
+        if not mask.any():
+            return
+        j = st_["i"][mask]
+        for k, v in st_.items():
+            if k != "i":
+                outs[k][j] = v[mask]
+        alive[j], fate[j], where[j] = False, code, m
+        keep = ~mask
+        for k in list(st_):
+            st_[k] = st_[k][keep]
+
+    medium = path.medium_in
+    for m, st in enumerate(path.steps):
+        if st_["i"].size == 0:
+            break
+        s = system.surfaces[st.k]
+        n1, ng1, k1 = medium.n(lam), medium.group_index(lam), medium.kappa(lam)
+        t, hit = _intersect(st_["P"], st_["D"], s)
+        retire(~hit, MISSED, m)
+        if not hit.all():
+            t = t[hit]
+        Pa = st_["P"] + t[:, None] * st_["D"]
+        st_["P"] = Pa
+        st_["opl"] += n1 * t
+        st_["gpl"] += ng1 * t
+        if k1 > 0:
+            st_["tau"] *= np.exp(-4.0 * math.pi * k1 * (t * 1e6) / lam)
+        if record:
+            hist[st_["i"], m + 1] = Pa
+        if math.isfinite(s.semi):
+            retire(Pa[:, 0] ** 2 + Pa[:, 1] ** 2 > s.semi ** 2 * (1.0 + 1e-12), VIGNETTED, m)
+        if st.action == "stop" or st_["i"].size == 0:
+            continue
+        Pa, Da = st_["P"], st_["D"]
+        Pv = Pa.copy()
+        Pv[:, 2] -= s.z
+        Nn = _normal(Pv, s, Da)
+        cosi = _dot(Nn, Da)
+        cr = _cross(Da, Nn)
+        sin2i = _dot(cr, cr)
+        if st.action == "refract":
+            n2 = st.after.n(lam)
+            mu = n1 / n2
+            cos2t = 1.0 - mu * mu * sin2i
+            tir = cos2t < 0
+            if tir.any():
+                retire(tir, TIR, m)
+                keep = ~tir
+                Da, Nn, cosi, cr, sin2i, cos2t = Da[keep], Nn[keep], cosi[keep], cr[keep], sin2i[keep], cos2t[keep]
+            cost = np.sqrt(cos2t)
+            Dn = mu * Da + (cost - mu * cosi)[:, None] * Nn
+            Dn /= np.sqrt(_dot(Dn, Dn))[:, None]
+            g = 2.0 * np.sqrt(n1 * cosi * n2 * cost)
+            amp_s, amp_p = g / (n1 * cosi + n2 * cost), g / (n2 * cosi + n1 * cost)  # scaled to the power factor
+            st_["Ts"] *= amp_s * amp_s
+            st_["Tp"] *= amp_p * amp_p
+        else:  # "reflect" (Fresnel) or "mirror" (ideal)
+            Dn = Da - 2.0 * cosi[:, None] * Nn
+            Dn /= np.sqrt(_dot(Dn, Dn))[:, None]
+            if st.action == "mirror":
+                amp_s, amp_p = -np.ones(len(Da)), np.ones(len(Da))
+            else:
+                n2 = st.across.n(lam)
+                ct = np.sqrt((1.0 - (n1 / n2) ** 2 * sin2i).astype(complex))  # Im >= 0: the decaying branch
+                amp_s = (n1 * cosi - n2 * ct) / (n1 * cosi + n2 * ct)
+                amp_p = (n2 * cosi - n1 * ct) / (n2 * cosi + n1 * ct)
+                if not complex_fields:
+                    amp_s, amp_p = amp_s.real, amp_p.real
+            st_["Ts"] *= np.abs(amp_s) ** 2
+            st_["Tp"] *= np.abs(amp_p) ** 2
+        if exact:
+            nrm = np.sqrt(sin2i)
+            ok = nrm > 1e-15
+            sv = cr / np.where(ok, nrm, 1.0)[:, None]
+            if not ok.all():
+                sv[~ok] = _orthonormal_to(Nn[~ok])
+            p_in, p_out = _cross(sv, Da), _cross(sv, Dn)
+            Ea = st_["E"]
+            es = np.einsum("ikj,ij->ik", Ea, sv)
+            ep = np.einsum("ikj,ij->ik", Ea, p_in)
+            st_["E"] = (amp_s[:, None] * es)[:, :, None] * sv[:, None, :] + \
+                (amp_p[:, None] * ep)[:, :, None] * p_out[:, None, :]
+        st_["D"] = Dn
+        medium = st.after
+    j = st_["i"]
+    for k, v in st_.items():
+        if k != "i":
+            outs[k][j] = v
+    if exact:
+        Tu = 0.5 * np.einsum("ikj,ikj->i", E, E.conj()).real
+    else:
+        Tu = 0.5 * (Ts + Tp)
+    mo = path.medium_out
+    return Rays(lam=lam, P=P, D=D, alive=alive, fate=fate, where=where, T=Tu, Ts=Ts, Tp=Tp, tau=tau, opl=opl,
+                gpl=gpl, medium_out=mo, n_out=mo.n(lam), ng_out=mo.group_index(lam), history=hist,
+                fields=E, path=path)
+
+
+def trace_to_plane(system: System, lam_nm: float, P, D, z: float, **kw) -> tuple[Rays, dict]:
+    """``trace`` and then ``Rays.to_plane(z)``: (rays, at the plane)."""
+    r = trace(system, lam_nm, P, D, **kw)
+    return r, r.to_plane(z)
+
+
+# --- aiming and fans ----------------------------------------------------------------------------------------------
+def _partial(system: System, k: int) -> Path:
+    return Path(f"to {k}", system.forward.steps[: k + 1])
+
+
+def aim(system: System, lam_nm: float, P, targets, surface: int, *, D=None, vary: str = "direction",
+        tol: float = 1e-10, max_iter: int = 40) -> dict:
+    """Rays that reach the points ``targets`` (N, 2: x, y in mm) of the system's surface ``surface`` (its index):
+    ``vary="direction"`` finds the directions from the start points ``P`` (N, 3); ``vary="position"`` keeps the
+    directions ``D`` (N, 3; a parallel beam) and finds the start points on the planes z = P_z. Newton's method with a
+    finite-difference Jacobian per ray. Returns dict(P, D, ok (converged within tol mm), miss (mm)). No ray reaches
+    the surface at all: ``rays.no_light``."""
+    if vary not in ("direction", "position"):
+        raise ValueError("vary is 'direction' or 'position'")
+    P = np.array(P, float).reshape(-1, 3)
+    tg = np.array(targets, float).reshape(-1, 2)
+    if len(P) == 1 and len(tg) > 1:
+        P = np.repeat(P, len(tg), axis=0)
+    s = system.surfaces[surface]
+    path = _partial(system, surface)
+    if vary == "direction":
+        zt = s.z + s.sag(np.hypot(tg[:, 0], tg[:, 1]))
+        dz = zt - P[:, 2]
+        uv = np.stack([(tg[:, 0] - P[:, 0]) / dz, (tg[:, 1] - P[:, 1]) / dz], axis=1)
+        sense = np.where(dz >= 0, 1.0, -1.0)
+    else:
+        D0 = np.array(D, float).reshape(-1, 3)
+        if len(D0) == 1:
+            D0 = np.repeat(D0, len(P), axis=0)
+        D0 = D0 / np.linalg.norm(D0, axis=1)[:, None]
+        zt = s.z + s.sag(np.hypot(tg[:, 0], tg[:, 1]))
+        uv = np.stack([tg[:, 0] - D0[:, 0] / D0[:, 2] * (zt - P[:, 2]),
+                       tg[:, 1] - D0[:, 1] / D0[:, 2] * (zt - P[:, 2])], axis=1)
+
+    def rays_of(uv_, idx):
+        if vary == "direction":
+            Dd = np.stack([uv_[:, 0] * sense[idx], uv_[:, 1] * sense[idx], sense[idx]], axis=1)
+            return P[idx], Dd / np.linalg.norm(Dd, axis=1)[:, None]
+        Pp = P[idx].copy()
+        Pp[:, 0], Pp[:, 1] = uv_[:, 0], uv_[:, 1]
+        return Pp, D0[idx]
+
+    def hit(uv_, idx):
+        Pp, Dd = rays_of(uv_, idx)
+        r = trace(system, lam_nm, Pp, Dd, path=path, polarization="sp")
+        ok = r.alive | (r.fate == VIGNETTED) & (r.where == len(path.steps) - 1)  # the target may lie at the rim
+        return r.P[:, :2], ok
+
+    ok_all = np.zeros(len(P), bool)
+    miss = np.full(len(P), np.inf)
+    act = np.arange(len(P))
+    prev = np.full_like(uv, np.nan)  # the last state from which the ray reached the surface
+    halvings = np.zeros(len(P), int)
+    for _ in range(max_iter):
+        if act.size == 0:
+            break
+        h, ok = hit(uv[act], act)
+        res = h - tg[act]
+        err = np.hypot(res[:, 0], res[:, 1])
+        miss[act] = np.where(ok, err, miss[act])
+        done = ok & (err <= tol)
+        ok_all[act[done]] = True
+        # a step that lost the ray is halved back towards the last state that reached the surface (at most 30 times)
+        lost = ~ok & np.isfinite(prev[act, 0]) & (halvings[act] < 30)
+        il = act[lost]
+        uv[il] = 0.5 * (uv[il] + prev[il])
+        halvings[il] += 1
+        keep = ok & ~done
+        act_n, res = act[keep], res[keep]
+        prev[act_n] = uv[act_n]
+        if act_n.size:
+            step = 1e-7 * (1.0 + np.abs(uv[act_n]))
+            J = np.empty((act_n.size, 2, 2))
+            good = np.ones(act_n.size, bool)
+            for col in range(2):
+                uv2 = uv[act_n].copy()
+                uv2[:, col] += step[:, col]
+                h2, ok2 = hit(uv2, act_n)
+                good &= ok2
+                J[:, :, col] = (h2 - (res + tg[act_n])) / step[:, col][:, None]
+            det = J[:, 0, 0] * J[:, 1, 1] - J[:, 0, 1] * J[:, 1, 0]
+            good &= np.abs(det) > 0
+            dx = np.zeros((act_n.size, 2))
+            dx[good, 0] = (J[good, 1, 1] * res[good, 0] - J[good, 0, 1] * res[good, 1]) / det[good]
+            dx[good, 1] = (-J[good, 1, 0] * res[good, 0] + J[good, 0, 0] * res[good, 1]) / det[good]
+            uv[act_n] -= dx
+            act_n = act_n[good]
+        act = np.concatenate([act_n, il])
+    Pf, Df = rays_of(uv, np.arange(len(P)))
+    if not np.any(np.isfinite(miss)):
+        raise coded(ValueError(T("no ray reaches surface {k:d}: nothing to aim at", k=surface)), "rays.no_light")
+    return {"P": Pf, "D": Df, "ok": ok_all, "miss": miss}
+
+
+@dataclass
+class Fan:
+    """The rays of ``meridional_fan``: ``points`` (n, steps + 2, 3: the start, every intersection, the end plane;
+    NaN where a ray no longer goes), ``heights`` (the aimed heights at the aperture), and the ``rays``."""
+
+    points: np.ndarray
+    heights: np.ndarray
+    rays: Rays
+
+
+def meridional_fan(system: System, lam_nm: float, obj_y: float, obj_z: float, n: int = 9, *,
+                   field_angle: float = 0.0, aperture: int | None = None, fill: float = 0.999,
+                   z_end: float | None = None) -> Fan:
+    """``n`` rays in the meridional plane (x = 0) from the object point (0, obj_y, obj_z) — or, for obj_z = -inf, a
+    parallel beam at ``field_angle`` (rad, in the y-z plane) — aimed at heights from -fill to +fill of the clear
+    semi-diameter of the surface ``aperture`` (default: the first stop, else the first surface), traced with their
+    polylines; the live rays continued to the plane ``z_end``. For drawing (the 2-D view)."""
+    S = system.surfaces
+    if aperture is None:
+        aperture = next((k for k, s in enumerate(S) if s.stop), 0)
+    semi = S[aperture].semi
+    if not math.isfinite(semi):
+        raise ValueError("the fan's aperture needs a finite clear semi-diameter")
+    h = np.linspace(-fill * semi, fill * semi, n) if n > 1 else np.zeros(1)
+    tg = np.stack([np.zeros(n), h], axis=1)
+    if math.isfinite(obj_z):
+        a = aim(system, lam_nm, [[0.0, obj_y, obj_z]], tg, aperture)
+    else:
+        z0 = min(s.z + min(0.0, float(s.sag(min(s.semi, 1e6)))) for s in S) - 1.0
+        P0 = np.zeros((n, 3))
+        P0[:, 2] = z0
+        a = aim(system, lam_nm, P0, tg, aperture, D=[[0.0, math.sin(field_angle), math.cos(field_angle)]],
+                vary="position")
+    r = trace(system, lam_nm, a["P"], a["D"], record=True)
+    pts = np.full((n, r.history.shape[1] + 1, 3), np.nan)
+    pts[:, :-1] = r.history
+    if z_end is not None:
+        pts[:, -1] = r.to_plane(z_end)["P"]
+    return Fan(points=pts, heights=h, rays=r)

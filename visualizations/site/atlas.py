@@ -10,8 +10,10 @@ An atlas is the set of points of one Explore screen (its id is the screen's) or 
 the grid of its controls (``registry.atlases_of``). A point is the world's own run (``lfviz.headless.run_spec``): the
 screen's preset, its ``fixed`` values and the grid values on top (a compound control's value as the parameters it sets),
 the screen's seed, frames every ``frame_dt`` of world time (or ``fps`` frames per played second at the point's own
-default speed) from t = 0 until the screen's stop rule (a time, an event, or counted events: EX2 §5 F1–F3). A point the
-world refuses (``check_params``) is ``refused`` with its text; a point that fails (an error, an exception, a check
+default speed) from t = 0 until the screen's stop rule (a time, an event, or counted events: EX2 §5 F1–F3), or, on an
+axis screen (EX3 F-L1: ``time: "axis"``, stop ``{"frames": "all"}``), one frame at every position the world's
+``axis_values()`` gives, none dropped (every frame then carries the axis's measurable, a finite number, and every
+instrument of a step on it reads at every frame, not only the last). A point the world refuses (``check_params``) is ``refused`` with its text; a point that fails (an error, an exception, a check
 ending ✗, a stop event not reached) fails the atlas.
 
 Files, per world (``<out>/<world>/atlas/<atlas>/``):
@@ -26,7 +28,8 @@ Files, per world (``<out>/<world>/atlas/<atlas>/``):
 * ``atlas.<hash8>.json``, the manifest: ``{world, atlas, screen, step, atlas_version, key, version, code_hash,
   recorder_hash, seed, preset, fixed, controls: [{param, values, default, compound?, sets?}] (a compound control's
   ``param`` is its id, its ``sets`` the parameters each value sets: EX2 §5 F3), frame_dt, fps? (frames per played
-  second at the world's default speed, then ``frame_dt`` is null: EX2 §5 F1), stop, base: {file, bytes_gz,
+  second at the world's default speed, then ``frame_dt`` is null: EX2 §5 F1), axis? ({label, unit, measurable}: an
+  axis screen's, EX3 F-L1; then ``frame_dt`` is null and stop ``{"frames": "all"}``), stop, base: {file, bytes_gz,
   sha256}, points: [[file | null, bytes_gz, state]] (state 0: computed; k ≥ 1: refused, refusals[k-1]), refusals: [T],
   checks: {ok, failed, expected, info, na} (summed over the points), quant: {"<type>.<blob>": {enc, max_err,
   max_rel}}, references: {<law reference id>: {value, unit, label, how, kind}} (lab steps: one per law of the step),
@@ -53,6 +56,14 @@ atlas the code is hashed again and every file of it is checked not to have chang
 (``sitelib.check_unchanged``); when it changed, nothing of the world is installed, its index stays as it was and the
 run reports «the code changed during the build … run again».
 Exit code: 0 when every atlas was built within its hard limits, 1 otherwise.
+
+``--jobs N`` (EX3 step I; ``site/record.py`` passes it on) computes the points of an atlas in N processes (a process
+pool, ``spawn``) and packs them in the parent in the grid's order, so the files are the same bytes as with one: a point
+is the world's own run for its values and seed, whichever process runs it (each process has its own caches; a world's
+result never depends on what an earlier point computed). The worker processes take the parent's memory limit each and
+``oom_score_adj`` 1000: when the container's memory runs out the kernel ends a worker, not the builder, and the points
+not yet computed are computed one by one in the parent. CI's record job uses ``--jobs 4`` (its runner's four cores):
+u45's 2.5 h, r14's 2.1 h and S36's 4.4 h of CPU (the worlds' private builds, 2026-12-05) fit the job's limit.
 """
 
 from __future__ import annotations
@@ -113,7 +124,10 @@ def defaults(spec: dict) -> dict:
 
 def clock_of(spec: dict) -> dict:
     """An atlas's clock for ``headless.run_spec`` (EX2 §5 F1): ``{"frame_dt": dt}`` (world seconds between frames) or
-    ``{"fps": f, "speed": None}`` (frames per played second at the world's default speed: the point's own)."""
+    ``{"fps": f, "speed": None}`` (frames per played second at the world's default speed: the point's own); an axis
+    screen's ``{"axis": True}`` (EX3 F-L1: the frames at the world's positions)."""
+    if spec.get("axis") is not None:
+        return {"axis": True}
     if spec.get("fps") is not None:
         return {"fps": float(spec["fps"]), "speed": None}
     return {"frame_dt": spec["frame_dt"]}
@@ -208,6 +222,10 @@ def check_declarations(viz: dict, spec: dict, header_meta: dict) -> list[str]:
     if sc["kind"] == "explore":
         out += [f"readout {r!r} is not a measurable of the world's header ({sorted(have)})"
                 for r in sc.get("readouts") or [] if r not in have]
+    ax = spec.get("axis")
+    if ax is not None and ax.get("measurable") not in have:  # EX3 F-L1: the slider's label reads it at every frame
+        out.append(f"axis: its measurable {ax.get('measurable')!r} is not a measurable of the world's header "
+                   f"({sorted(have)})")
     settable = {c["param"] for c in spec["controls"]} | {p for c in spec["controls"] for p in c.get("sets") or {}}
     for lab, step in steps_of(viz, spec):
         out += [f"step {step['id']}: readout {r!r} is not a measurable of the world's header ({sorted(have)})"
@@ -266,12 +284,40 @@ def unread(viz: dict, spec: dict, msgs: list) -> list[str]:
     """The instruments of the atlas's lab steps that have nothing to read at a point's end (RULES §10: «Every instrument
     of a step reads on every point of its atlas»: «Measure» refuses the whole row when one has nothing; review R2-F F5
     (a): only the player knew): an instrument reading a measurable needs its value (and its ``sigma``'s) in the last
-    frame and, with ``event``, that event by then; a ``control:`` or ``manual`` instrument always reads."""
+    frame and, with ``event``, that event by then; a ``control:`` or ``manual`` instrument always reads. A null whose
+    reason the frame carries (``meas_note``: a meter's «OL», EX3 step I) is what the bench shows, not nothing: «Measure»
+    says the reason. On an axis atlas (EX3 F-L1) every frame is a place to measure at: every frame is checked, not only
+    the last."""
     frames = [m for m, _b in msgs if m.get("type") == "frame"]
     if not frames:
         return []
-    last = frames[-1]
+    out = []
+    for f in (frames if spec.get("axis") is not None else frames[-1:]):
+        for x in _unread_at(viz, spec, msgs, f):
+            if x not in out:
+                out.append(x)
+    return out
+
+
+def axis_problems(spec: dict, msgs: list) -> list[str]:
+    """An axis point's frames (EX3 F-L1): each carries the axis's measurable as a finite number (the slider's label and
+    an instrument read it at every frame)."""
+    ax = spec.get("axis")
+    if ax is None:
+        return []
+    bad = [m.get("t") for m, _b in msgs if m.get("type") == "frame"
+           and not _finite((m.get("meas") or {}).get(ax["measurable"]))]
+    return [f"the axis's measurable {ax['measurable']!r} is not a finite number at the frames t = {bad[:5]}"] if bad else []
+
+
+def _finite(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _unread_at(viz: dict, spec: dict, msgs: list, last: dict) -> list[str]:
+    """``unread`` at one frame."""
     meas, t_end = last.get("meas") or {}, last.get("t", 0.0)
+    notes = last.get("meas_note") or {}  # a null with its reason is a reading the bench gives (a meter's «OL»; EX3 I)
     events = {k for m, _b in msgs if m.get("type") == "event" and m.get("t", 0.0) <= t_end + 1e-12 * abs(t_end)
               for k in (m.get("kind"), m.get("name")) if k}
     out = []
@@ -281,11 +327,12 @@ def unread(viz: dict, spec: dict, msgs: list) -> list[str]:
             src = str(d.get("reads") or "")
             if d.get("manual") or not src or src.startswith("control:"):
                 continue
-            why = [f"{src} is null" for _ in [0] if meas.get(src) is None] \
+            why = [f"{src} is null" for _ in [0] if meas.get(src) is None and not notes.get(src)] \
                 + [f"its sigma {d['sigma']} is null" for _ in [0] if d.get("sigma") and meas.get(d["sigma"]) is None] \
                 + [f"its event {d['event']!r} has not happened" for _ in [0] if d.get("event") and d["event"] not in events]
             if why:
-                out.append(f"step {step['id']}: instrument {iid} has nothing to read at the point's end ({'; '.join(why)})")
+                at = f"at t = {t_end:g}" if spec.get("axis") is not None else "at the point's end"
+                out.append(f"step {step['id']}: instrument {iid} has nothing to read {at} ({'; '.join(why)})")
     return out
 
 
@@ -329,9 +376,75 @@ def _staged(out: Path, vid: str, aid: str) -> Path:
     return Path(out) / vid / ATLAS_DIR / f"{aid}.tmp"
 
 
-def build_atlas(vid: str, spec: dict, out: Path, plan_entry: dict, log=_log) -> tuple[dict | None, list[str], list[str]]:
+def _pool_init():
+    """A point process of ``--jobs``: the CPU (the key does not cover the device) and first to go when memory runs out."""
+    os.environ["LFPHYS_NO_GPU"] = "1"
+    try:
+        with open("/proc/self/oom_score_adj", "w") as f:
+            f.write("1000")
+    except OSError:
+        pass
+
+
+def _pool_point(vid: str, spec: dict, values: dict) -> tuple:
+    """One point in a worker process: ("ok", messages, outcome), ("refused", text, hint), ("failed", text, checks) or
+    ("value", text): the exceptions of ``run_point`` as data (their own pickling loses their fields)."""
+    try:
+        msgs, oc = run_point(vid, spec, values)
+        return ("ok", msgs, oc)
+    except headless.PointRefused as e:
+        return ("refused", e.text, e.hint)
+    except headless.RunFailed as e:
+        return ("failed", e.args[0] if e.args else str(e), e.checks)
+    except ValueError as e:
+        return ("value", str(e))
+
+
+class _Points:
+    """The points of an atlas, computed in ``jobs`` processes (or here, one by one), taken in the grid's order by
+    ``get(i, values)``, which returns (messages, outcome) or raises as ``run_point`` does."""
+
+    def __init__(self, vid: str, spec: dict, todo: list[tuple[int, dict]], jobs: int, log=_log):
+        self.vid, self.spec, self.log, self.futs, self.ex = vid, spec, log, {}, None
+        if jobs > 1 and len(todo) > 1:
+            import multiprocessing as mp  # noqa: PLC0415
+            from concurrent.futures import ProcessPoolExecutor  # noqa: PLC0415
+            self.ex = ProcessPoolExecutor(max_workers=min(jobs, len(todo)), mp_context=mp.get_context("spawn"),
+                                          initializer=_pool_init)
+            self.futs = {i: self.ex.submit(_pool_point, vid, spec, values) for i, values in todo}
+
+    def get(self, i: int, values: dict):
+        fut = self.futs.pop(i, None)
+        res = None
+        if fut is not None:
+            try:
+                res = fut.result()
+            except Exception as e:  # noqa: BLE001 - a worker ended (out of memory: the kernel's choice) or the pool broke
+                self.log(f"  {self.vid}/{self.spec['id']}: point p{i} in a worker failed ({type(e).__name__}: {e}); "
+                         f"computed here")
+        if res is None:
+            return run_point(self.vid, self.spec, values, log=self.log)
+        if res[0] == "ok":
+            return res[1], res[2]
+        if res[0] == "refused":
+            raise headless.PointRefused(res[1], res[2])
+        if res[0] == "failed":
+            raise headless.RunFailed(res[1], res[2])
+        raise ValueError(res[1])
+
+    def close(self):
+        if self.ex is not None:
+            for f in self.futs.values():
+                f.cancel()
+            self.ex.shutdown(wait=True, cancel_futures=True)
+            self.ex = None
+
+
+def build_atlas(vid: str, spec: dict, out: Path, plan_entry: dict, log=_log, jobs: int = 1
+                ) -> tuple[dict | None, list[str], list[str]]:
     """Compute one atlas and write it into its staging folder (``_staged``; ``build_world`` installs it). Returns (its
-    index entry or None when it failed, problems, warnings)."""
+    index entry or None when it failed, problems, warnings). ``jobs`` > 1: the points in that many processes (the
+    module's docstring), the files the same bytes."""
     viz = registry.load(vid)
     where = f"{vid}/{spec['id']}"
     problems, warns = [], []
@@ -370,49 +483,54 @@ def build_atlas(vid: str, spec: dict, out: Path, plan_entry: dict, log=_log) -> 
     checks = {"ok": 0, "failed": 0, "expected": 0, "info": 0, "na": 0}
     quant: dict = {}
     t0 = time.monotonic()
-    for i, combo in enumerate(pts):
-        values = dict(zip(params, combo))
-        try:
-            if i == i_def:
-                msgs, oc = msgs0, oc0
-            else:
-                msgs, oc = run_point(vid, spec, values, log=log)
-        except headless.PointRefused as e:
-            owner = T("{text}. What to change: {hint}", text=e.text, hint=e.hint) if e.hint else e.text
-            k = json.dumps(protocol.clean(owner), sort_keys=True, ensure_ascii=False)
-            if k not in rkeys:
-                refusals.append(owner)
-                rkeys[k] = len(refusals)
-            entries.append([None, 0, rkeys[k]])
-            continue
-        except (headless.RunFailed, ValueError) as e:
-            problems.append(f"{where}: point p{i} {values}: {e}")
-            entries.append([None, 0, 0])
-            continue
-        cpu += oc.cpu_s
-        if event_frame_is_last(msgs, oc):
-            problems.append(f"{where}: point p{i} {values}: its last frame is the stop event's own (R2-F F3)")
-        problems += [f"{where}: point p{i} {values}: {x}" for x in unread(viz, spec, msgs)]
-        bad_counts = not_counts(msgs, counts)
-        if bad_counts:
-            problems.append(f"{where}: point p{i} {values}: a counter reads {bad_counts}, not whole numbers ≥ 0")
-        for st, n in oc.check_counts().items():
-            checks[st] = checks.get(st, 0) + n
-        try:
-            items, pk = pack_items(spec, msgs, base, bsha)
-            for _m, bl in items:  # the quantisation's refusals (±inf) are raised when a blob is stored
-                for arr in bl.values():
-                    protocol.stored(arr)
-        except ValueError as e:  # a blob the quantisation refuses (±inf)
-            problems.append(f"{where}: point p{i} {values} cannot be packed: {e}")
-            entries.append([None, 0, 0])
-            continue
-        _merge_quant(quant, pk)
-        packed[i] = items
-        entries.append(None)  # filled once the pool is known
-        if time.monotonic() - t0 > 60:
-            t0 = time.monotonic()
-            log(f"  {where}: point {i + 1} of {len(pts)}")
+    points = _Points(vid, spec, [(i, dict(zip(params, combo))) for i, combo in enumerate(pts) if i != i_def],
+                     jobs, log)
+    try:
+        for i, combo in enumerate(pts):
+            values = dict(zip(params, combo))
+            try:
+                if i == i_def:
+                    msgs, oc = msgs0, oc0
+                else:
+                    msgs, oc = points.get(i, values)
+            except headless.PointRefused as e:
+                owner = T("{text}. What to change: {hint}", text=e.text, hint=e.hint) if e.hint else e.text
+                k = json.dumps(protocol.clean(owner), sort_keys=True, ensure_ascii=False)
+                if k not in rkeys:
+                    refusals.append(owner)
+                    rkeys[k] = len(refusals)
+                entries.append([None, 0, rkeys[k]])
+                continue
+            except (headless.RunFailed, ValueError) as e:
+                problems.append(f"{where}: point p{i} {values}: {e}")
+                entries.append([None, 0, 0])
+                continue
+            cpu += oc.cpu_s
+            if event_frame_is_last(msgs, oc):
+                problems.append(f"{where}: point p{i} {values}: its last frame is the stop event's own (R2-F F3)")
+            problems += [f"{where}: point p{i} {values}: {x}" for x in unread(viz, spec, msgs) + axis_problems(spec, msgs)]
+            bad_counts = not_counts(msgs, counts)
+            if bad_counts:
+                problems.append(f"{where}: point p{i} {values}: a counter reads {bad_counts}, not whole numbers ≥ 0")
+            for st, n in oc.check_counts().items():
+                checks[st] = checks.get(st, 0) + n
+            try:
+                items, pk = pack_items(spec, msgs, base, bsha)
+                for _m, bl in items:  # the quantisation's refusals (±inf) are raised when a blob is stored
+                    for arr in bl.values():
+                        protocol.stored(arr)
+            except ValueError as e:  # a blob the quantisation refuses (±inf)
+                problems.append(f"{where}: point p{i} {values} cannot be packed: {e}")
+                entries.append([None, 0, 0])
+                continue
+            _merge_quant(quant, pk)
+            packed[i] = items
+            entries.append(None)  # filled once the pool is known
+            if time.monotonic() - t0 > 60:
+                t0 = time.monotonic()
+                log(f"  {where}: point {i + 1} of {len(pts)}")
+    finally:
+        points.close()
     # the pool (EX2 §5 F10): a blob stored by two or more points is kept once; the points name it
     order = [i for i in range(len(pts)) if i in packed]
     pooled, pool = headless.pool_points([packed[i] for i in order])
@@ -450,6 +568,7 @@ def build_atlas(vid: str, spec: dict, out: Path, plan_entry: dict, log=_log) -> 
                 "seed": spec["seed"], "preset": spec["preset"], "fixed": spec["fixed"],
                 "controls": [_manifest_control(c) for c in spec["controls"]],
                 "frame_dt": spec["frame_dt"], **({"fps": spec["fps"]} if spec.get("fps") is not None else {}),
+                **({"axis": spec["axis"]} if spec.get("axis") is not None else {}),
                 "stop": spec["stop"],
                 "base": {"file": base_name, "bytes_gz": len(base_gz), "sha256": bsha},
                 **({"pool": {"file": pool_name, "bytes_gz": len(pool_gz), "sha256": pool_sha}} if pool_gz else {}),
@@ -479,7 +598,7 @@ def build_atlas(vid: str, spec: dict, out: Path, plan_entry: dict, log=_log) -> 
 
 
 def build_world(vid: str, out: Path, only: list[str] | None = None, log=_log, sig0: tuple | None = None,
-                since_ns: int | None = None) -> tuple[list[dict], list[str], list[str]]:
+                since_ns: int | None = None, jobs: int = 1) -> tuple[list[dict], list[str], list[str]]:
     """Build a world's atlases (all, or those named in ``only``); old entries of the atlases not built now are kept
     while their key is current. Returns (the index's ``atlases`` entries in the registry's order, problems, warnings).
     The index itself is written by the caller (``write_atlases`` or ``site/record.py``).
@@ -499,7 +618,7 @@ def build_world(vid: str, out: Path, only: list[str] | None = None, log=_log, si
             aid = pa["id"]
             if only is None or aid in only:
                 e, probs, w = build_atlas(vid, specs[aid], out, {**pa, "code_hash": plan["code_hash"],
-                                                                "recorder_hash": plan["recorder_hash"]}, log)
+                                                                "recorder_hash": plan["recorder_hash"]}, log, jobs)
                 problems += probs
                 warns += w
                 if e is not None:
@@ -541,6 +660,19 @@ def write_atlases(out: Path, vid: str, entries: list[dict]):
     L.write_index(out, vid, idx)
 
 
+def jobs_arg(x: str) -> int:
+    """``--jobs``: a whole number ≥ 1, or «auto» (the CPUs this process may use)."""
+    if x == "auto":
+        try:
+            return max(1, len(os.sched_getaffinity(0)))
+        except AttributeError:
+            return max(1, os.cpu_count() or 1)
+    n = int(x)
+    if n < 1:
+        raise argparse.ArgumentTypeError("--jobs is a whole number ≥ 1 or auto")
+    return n
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Build the atlases of the screens (design of 2026-11-14 §1).")
     ap.add_argument("--world", action="append", default=[], help="a world id (repeatable; an old id works too)")
@@ -548,6 +680,8 @@ def main(argv=None) -> int:
     ap.add_argument("--all", action="store_true", help="every world that has screens")
     ap.add_argument("--stale", action="store_true", help="the worlds whose atlases are missing or stale")
     ap.add_argument("--out", default=str(L.RECORDINGS), help="the recordings folder (default visualizations/recordings)")
+    ap.add_argument("--jobs", type=jobs_arg, default=1, help="points computed in this many processes (or «auto»: one "
+                                                            "per CPU); the files are the same bytes")
     a = ap.parse_args(argv)
     os.environ["LFPHYS_NO_GPU"] = "1"  # the CPU, as in CI: an atlas's key does not cover the device (review R-F F10)
     out = Path(a.out)
@@ -573,7 +707,7 @@ def main(argv=None) -> int:
     problems = []
     for w in worlds:
         try:
-            entries, probs, warns = build_world(w, out, a.atlas or None, sig0=sigs[w], since_ns=STARTED_NS)
+            entries, probs, warns = build_world(w, out, a.atlas or None, sig0=sigs[w], since_ns=STARTED_NS, jobs=a.jobs)
         except L.CodeChanged as e:  # nothing of the world kept, its index as it was
             problems.append(str(e))
             continue

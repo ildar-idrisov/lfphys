@@ -678,3 +678,39 @@ def test_record_world_refuses_when_the_code_changes_during_it(tmp_path, monkeypa
     _edit_on_call(monkeypatch, rec, "record", viz, n=1)
     index, problems = rec.record_world(name, tmp_path / "b", atlases=False)
     assert any("the code changed during the build" in p for p in problems) and _files(tmp_path / "b") == {}
+
+
+def test_points_in_several_processes_are_the_same_bytes(tmp_path):
+    """EX3 step I (CI's record job: u45 2.5 h, r14 2.1 h, S36 4.4 h of CPU): ``--jobs`` computes an atlas's points in a
+    process pool and packs them here in the grid's order. The files are the same bytes as one process makes, a refusal
+    by the world's constructor is still a refused point (its texts kept), and a worker that dies (the kernel's choice
+    when memory runs out) leaves its point to the parent. (The module imported by its own name, as record.py does: a
+    worker process finds the pool's function by it.)"""
+    import importlib  # noqa: PLC0415
+    if str(VIZ / "site") not in sys.path:
+        sys.path.append(str(VIZ / "site"))  # last: its scripts' names never shadow a module
+    A = importlib.import_module("atlas")
+    e1, p1, _w = A.build_world(W, tmp_path / "one", ["explore", "lab.heights"])
+    e2, p2, _w = A.build_world(W, tmp_path / "four", ["explore", "lab.heights"], jobs=4)
+    assert p1 == p2 == [] and [e["file"] for e in e1] == [e["file"] for e in e2]
+    for d in ("explore", "lab.heights"):
+        f1 = sorted(p.name for p in (tmp_path / "one" / W / "atlas" / d).iterdir())
+        assert f1 == sorted(p.name for p in (tmp_path / "four" / W / "atlas" / d).iterdir())
+        for n in f1:
+            assert (tmp_path / "one" / W / "atlas" / d / n).read_bytes() == (tmp_path / "four" / W / "atlas" / d / n).read_bytes()
+    entries, problems, _w = A.build_world("u97_atlas_hog", tmp_path / "hog", ["faults"], jobs=2)
+    assert problems == [] and entries[0]["refused"] == 2
+    man = json.loads((tmp_path / "hog" / "u97_atlas_hog" / entries[0]["file"]).read_text(encoding="utf-8"))
+    assert [p[2] for p in man["points"]] == [0, 1, 0, 1] and man["refusals"][0]["a"]["hint"]["$t"] == "choose another mode"
+
+    class Dead:  # a future whose worker ended: its point is computed here
+        def result(self):
+            raise RuntimeError("A process in the process pool was terminated abruptly")
+    spec = _spec()
+    pts = A._Points(W, spec, [], 1)
+    pts.futs = {5: Dead()}
+    vals = dict(zip([c["param"] for c in spec["controls"]], A.grid(spec["controls"])[5]))
+    msgs, oc = pts.get(5, vals)
+    ref, _oc = A.run_point(W, spec, vals)
+    assert [m["type"] for m, _b in msgs] == [m["type"] for m, _b in ref] and oc.frames == _oc.frames
+

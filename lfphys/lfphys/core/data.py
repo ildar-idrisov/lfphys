@@ -24,8 +24,11 @@ ABOUT = {
                    "T, ρ) (IAPWS R9-97) and the density of water at 0.1 MPa (IAPWS SR6-08); the nominal effective "
                    "temperature of the Sun (IAU 2015 B3); the density and viscosity of water at 1 atm (IAPWS "
                    "through the NIST WebBook) and of dry air (the U.S. Standard Atmosphere 1976); the optical "
-                   "constants of real materials: the SCHOTT glasses N-BK7, N-F2 and N-SF11, crystalline MgF₂ and "
-                   "fused silica, MgF₂, SiO₂ and Ta₂O₅ films, gold, silver and aluminium."),
+                   "constants of real materials: thirteen SCHOTT glasses from fluorine crown to lanthanum dense flint "
+                   "(N-FK51A … N-SF66), crystalline MgF₂ and fused silica, MgF₂, SiO₂ and Ta₂O₅ films, gold, silver "
+                   "and aluminium; the electric materials: "
+                   "standard annealed copper, tungsten (resistivity, heat capacity, expansion, emittance) and the "
+                   "SIFERRIT N87 ferrite."),
     "validity": T("values with the uncertainties of the source; the PDG 2026 edition differs in some lines (stated)"),
     "basis": ["PDG 2024: Phys. Rev. D 110, 030001", "NASA Mercury Fact Sheet (2024)",
               "Will, Living Rev. Relativ. 17, 4 (2014)", "Weisberg & Huang, ApJ 829, 55 (2016)",
@@ -38,6 +41,42 @@ ABOUT = {
               T("optical materials: the sources of each entry in DATASETS")],
     "conflicts": [],
 }
+
+_CHECKED_EX2 = T("against SCHOTT's data sheet: the constants, every printed index to its last digit and κ at "
+                 "every printed τᵢ (lfphys/tests/test_materials.py)")
+_SHEETS_2025 = "SCHOTT, Optical Glass Data Sheets (collection, 2025), "
+_DB_EX2 = T("the same constants in the refractiveindex.info database (CC0 1.0), from SCHOTT's catalogue of "
+            "2017-01-20")
+
+
+def _schott_glass(glass, n633, nd, lo, hi, printed, sheet, checked=None, extra_basis=()):
+    """The DATASETS entry of a SCHOTT glass (EX2 E35; EX3 E-L4 added the catalogue's τᵢ, the printed range and the
+    tolerance steps of TIE-29's Tab. 3 to the validity, for every SCHOTT glass): ``printed`` the sheet's first and last
+    printed index (nm), ``sheet`` the data sheet's citation."""
+    return {
+        "title": T("{glass} optical glass (SCHOTT): refractive index and absorption", glass=glass),
+        "statement": T("SCHOTT's Sellmeier formula n² − 1 = Σ Bᵢλ²/(λ² − Cᵢ) with the data sheet's constants (n = "
+                       "{n633:.5f} at 632.8 nm, n_d = {nd:.5f}) and the extinction coefficient κ = −λ ln τᵢ/(4πd) "
+                       "from the sheet's internal transmittance τᵢ of a sample d = 25 mm thick (10 mm where only "
+                       "that is printed), interpolated between the sheet's wavelengths.", n633=n633, nd=nd),
+        "validity": T("{lo}–{hi} µm at 20 °C and normal air pressure, SCHOTT's range of the formula; the sheet prints "
+                      "indices from {plo} to {phi} nm and TIE-29 limits the formula to the printed range (beyond it "
+                      "SCHOTT's own fit is extrapolated); the sheet's dn/dT constants are recorded for other "
+                      "temperatures. λ is the wavelength in air and n the index relative to air (SCHOTT, TIE-29); the "
+                      "formula reproduces every index the sheet prints to its last digit (10⁻⁵). These are the values "
+                      "of a melt at the nominal position: a delivered glass lies within its tolerance step, n_d within "
+                      "±50·10⁻⁵ (step 3) to ±10·10⁻⁵ (step 0.5) and ν_d within ±0.5 % to ±0.1 %, the parts of one lot "
+                      "within ±5·10⁻⁵ (TIE-29, Tab. 3). κ carries the last digit of the printed τᵢ (tens of per cent "
+                      "where τᵢ is close to 1) and, where SCHOTT's catalogue gives another τᵢ(25 mm), the difference "
+                      "of the two", lo=lo, hi=hi, plo=printed[0], phi=printed[1]),
+        "basis": [sheet, "SCHOTT, TIE-29 Refractive Index and Dispersion (version August 2023)", *extra_basis,
+                  T("the same constants and the internal transmittance of 25 mm in SCHOTT's catalogue for Zemax "
+                    "(June 2025) and its overview of optical glasses (Excel, 2025)")],
+        "checked": checked or T("against SCHOTT's data sheet: the constants, every printed index to its last digit, "
+                                "n_d, ν_d, P_g,F and ΔP_g,F as printed, κ at every printed τᵢ; against SCHOTT's "
+                                "catalogue: the constants and τᵢ(25 mm) (lfphys/tests/test_glasses.py)"),
+    }
+
 
 #: Parts of this module that a world may name on their own in its ``engine_modules`` as "core.data:<key>"
 #: (``lfphys.registry.about``): the catalogue entry of only the data the world reads, not of the whole module (a thrown
@@ -72,60 +111,36 @@ DATASETS = {
     },
     # optical materials (EX2 step E35 part 2, 2026-11-18): the numbers in OPTICAL_MATERIALS below, the module
     # lfphys.core.optics.materials; the checks in lfphys/sources/materials_2026-11-18.md
-    "schott_n_bk7": {
-        "title": T("{glass} optical glass (SCHOTT): refractive index and absorption", glass="N-BK7"),
-        "statement": T("SCHOTT's Sellmeier formula n² − 1 = Σ Bᵢλ²/(λ² − Cᵢ) with the data sheet's constants (n = "
-                       "{n633:.5f} at 632.8 nm, n_d = {nd:.5f}) and the extinction coefficient κ = −λ ln τᵢ/(4πd) "
-                       "from the sheet's internal transmittance τᵢ of a sample d = 25 mm thick (10 mm where only "
-                       "that is printed), interpolated between the sheet's wavelengths.", n633=1.51509, nd=1.51680),
-        "validity": T("{lo}–{hi} µm at 20 °C and normal air pressure (the sheet's dn/dT constants are recorded for "
-                      "other temperatures); λ is the wavelength in air and n the index relative to air (SCHOTT, "
-                      "TIE-29); the formula reproduces every index the sheet prints to its last digit (10⁻⁵), a real "
-                      "melt differs from these nominal values by up to ±5·10⁻⁵ (TIE-29); κ carries the last digit of "
-                      "the printed τᵢ (tens of per cent where τᵢ is close to 1)", lo=0.3, hi=2.5),
-        "basis": ["SCHOTT, Optical Glass Data Sheet SCHOTT N-BK7 (as of 01-Dec-2023)",
-                  "SCHOTT, TIE-29 Refractive Index and Dispersion (version August 2023)",
-                  T("the same constants in the refractiveindex.info database (CC0 1.0), from SCHOTT's catalogue of "
-                    "2017-01-20")],
-        "checked": T("against SCHOTT's data sheet: the constants, every printed index to its last digit and κ at every "
-                     "printed τᵢ (lfphys/tests/test_materials.py)"),
-    },
-    "schott_n_f2": {
-        "title": T("{glass} optical glass (SCHOTT): refractive index and absorption", glass="N-F2"),
-        "statement": T("SCHOTT's Sellmeier formula n² − 1 = Σ Bᵢλ²/(λ² − Cᵢ) with the data sheet's constants (n = "
-                       "{n633:.5f} at 632.8 nm, n_d = {nd:.5f}) and the extinction coefficient κ = −λ ln τᵢ/(4πd) "
-                       "from the sheet's internal transmittance τᵢ of a sample d = 25 mm thick (10 mm where only "
-                       "that is printed), interpolated between the sheet's wavelengths.", n633=1.61658, nd=1.62005),
-        "validity": T("{lo}–{hi} µm at 20 °C and normal air pressure (the sheet's dn/dT constants are recorded for "
-                      "other temperatures); λ is the wavelength in air and n the index relative to air (SCHOTT, "
-                      "TIE-29); the formula reproduces every index the sheet prints to its last digit (10⁻⁵), a real "
-                      "melt differs from these nominal values by up to ±5·10⁻⁵ (TIE-29); κ carries the last digit of "
-                      "the printed τᵢ (tens of per cent where τᵢ is close to 1)", lo=0.365, hi=2.5),
-        "basis": ["SCHOTT, Optical Glass Data Sheets (collection, 2025), N-F2 (as of 01-Feb-2014)",
-                  "SCHOTT, TIE-29 Refractive Index and Dispersion (version August 2023)",
-                  T("the same constants in the refractiveindex.info database (CC0 1.0), from SCHOTT's catalogue of "
-                    "2017-01-20")],
-        "checked": T("against SCHOTT's data sheet: the constants, every printed index to its last digit and κ at every "
-                     "printed τᵢ (lfphys/tests/test_materials.py)"),
-    },
-    "schott_n_sf11": {
-        "title": T("{glass} optical glass (SCHOTT): refractive index and absorption", glass="N-SF11"),
-        "statement": T("SCHOTT's Sellmeier formula n² − 1 = Σ Bᵢλ²/(λ² − Cᵢ) with the data sheet's constants (n = "
-                       "{n633:.5f} at 632.8 nm, n_d = {nd:.5f}) and the extinction coefficient κ = −λ ln τᵢ/(4πd) "
-                       "from the sheet's internal transmittance τᵢ of a sample d = 25 mm thick (10 mm where only "
-                       "that is printed), interpolated between the sheet's wavelengths.", n633=1.77860, nd=1.78472),
-        "validity": T("{lo}–{hi} µm at 20 °C and normal air pressure (the sheet's dn/dT constants are recorded for "
-                      "other temperatures); λ is the wavelength in air and n the index relative to air (SCHOTT, "
-                      "TIE-29); the formula reproduces every index the sheet prints to its last digit (10⁻⁵), a real "
-                      "melt differs from these nominal values by up to ±5·10⁻⁵ (TIE-29); κ carries the last digit of "
-                      "the printed τᵢ (tens of per cent where τᵢ is close to 1)", lo=0.37, hi=2.5),
-        "basis": ["SCHOTT, Optical Glass Data Sheets (collection, 2025), N-SF11 (as of 01-Feb-2014)",
-                  "SCHOTT, TIE-29 Refractive Index and Dispersion (version August 2023)",
-                  T("the same constants in the refractiveindex.info database (CC0 1.0), from SCHOTT's catalogue of "
-                    "2017-01-20")],
-        "checked": T("against SCHOTT's data sheet: the constants, every printed index to its last digit and κ at every "
-                     "printed τᵢ (lfphys/tests/test_materials.py)"),
-    },
+    "schott_n_bk7": _schott_glass("N-BK7", n633=1.51509, nd=1.51680, lo=0.3, hi=2.5, printed=(312.6, 2325.4),
+                                  sheet="SCHOTT, Optical Glass Data Sheet SCHOTT N-BK7 (as of 01-Dec-2023)",
+                                  checked=_CHECKED_EX2, extra_basis=(_DB_EX2,)),
+    "schott_n_f2": _schott_glass("N-F2", n633=1.61658, nd=1.62005, lo=0.365, hi=2.5, printed=(404.7, 2325.4),
+                                 sheet=_SHEETS_2025 + "N-F2 (as of 01-Feb-2014)",
+                                 checked=_CHECKED_EX2, extra_basis=(_DB_EX2,)),
+    "schott_n_sf11": _schott_glass("N-SF11", n633=1.77860, nd=1.78472, lo=0.37, hi=2.5, printed=(404.7, 2325.4),
+                                   sheet=_SHEETS_2025 + "N-SF11 (as of "
+                                         "01-Feb-2014)", checked=_CHECKED_EX2, extra_basis=(_DB_EX2,)),
+    # the lens bench's glasses (EX3 step E-L4, 2026-12-04): the sources in the comment above SCHOTT_N_FK51A_TAU
+    "schott_n_fk51a": _schott_glass("N-FK51A", n633=1.48534, nd=1.48656, lo=0.29, hi=2.5, printed=(312.6, 2325.4),
+                                    sheet=_SHEETS_2025 + "N-FK51A (as of 01-Dec-2023)"),
+    "schott_n_bak4": _schott_glass("N-BAK4", n633=1.56670, nd=1.56883, lo=0.334, hi=2.5, printed=(365.0, 2325.4),
+                                   sheet=_SHEETS_2025 + "N-BAK4 (as of 01-Feb-2014)"),
+    "schott_n_sk16": _schott_glass("N-SK16", n633=1.61824, nd=1.62041, lo=0.31, hi=2.5, printed=(312.6, 2325.4),
+                                   sheet=_SHEETS_2025 + "N-SK16 (as of 01-Feb-2014)"),
+    "schott_n_baf10": _schott_glass("N-BAF10", n633=1.66708, nd=1.67003, lo=0.35, hi=2.5, printed=(404.7, 2325.4),
+                                    sheet=_SHEETS_2025 + "N-BAF10 (as of 01-Feb-2014)"),
+    "schott_n_lak9": _schott_glass("N-LAK9", n633=1.68834, nd=1.69100, lo=0.32, hi=2.5, printed=(334.1, 2325.4),
+                                   sheet=_SHEETS_2025 + "N-LAK9 (as of 01-Feb-2014)"),
+    "schott_n_sf10": _schott_glass("N-SF10", n633=1.72314, nd=1.72828, lo=0.38, hi=2.5, printed=(404.7, 2325.4),
+                                   sheet=_SHEETS_2025 + "N-SF10 (as of 01-Feb-2014)"),
+    "schott_n_lasf44": _schott_glass("N-LASF44", n633=1.80060, nd=1.80420, lo=0.334, hi=2.5, printed=(404.7, 2325.4),
+                                     sheet=_SHEETS_2025 + "N-LASF44 (as of 01-Feb-2014)"),
+    "schott_n_lasf9": _schott_glass("N-LASF9", n633=1.84489, nd=1.85025, lo=0.37, hi=2.5, printed=(404.7, 2325.4),
+                                    sheet=_SHEETS_2025 + "N-LASF9 (as of 09-May-2014)"),
+    "schott_n_lasf31a": _schott_glass("N-LASF31A", n633=1.87853, nd=1.88300, lo=0.334, hi=2.5, printed=(365.0, 2325.4),
+                                      sheet=_SHEETS_2025 + "N-LASF31A (as of 01-Feb-2014)"),
+    "schott_n_sf66": _schott_glass("N-SF66", n633=1.91414, nd=1.92286, lo=0.39, hi=2.5, printed=(435.8, 2325.4),
+                                   sheet=_SHEETS_2025 + "N-SF66 (as of 01-Dec-2023)"),
     "mgf2_dodge_o": {
         "title": T("Magnesium fluoride crystal, ordinary ray (Dodge)"),
         "statement": T("Dodge's Sellmeier formula n² − 1 = Σ Aᵢλ²/(λ² − λᵢ²) for the ordinary ray of crystalline "
@@ -249,6 +264,79 @@ DATASETS = {
                   T("refractiveindex.info database (CC0 1.0), file {file}", file="Al/nk/Rakic")],
         "checked": T("the table as the refractiveindex.info database gives it (its file's sha256 in "
                      "lfphys/sources/materials_2026-11-18.md); the paper was not accessible to this check"),
+    },
+    # electric materials (EX3 step E-D, 2026-11-29): the numbers and laws at the end of this module, used by
+    # lfphys.theories.models.circuit_devices; the sources' sha256 prefixes beside the numbers
+    "copper_iacs": {
+        "title": T("Standard annealed copper (IACS): resistivity, its temperature coefficient, density"),
+        "statement": T("The International Annealed Copper Standard: volume resistivity 1.7241 µΩ·cm (100/58) at 20 °C, "
+                       "the temperature coefficient of a freely expanding wire's resistance 0.00393 K⁻¹ at 20 °C, "
+                       "density 8.89 g/cm³ at 20 °C; the atomic weight 63.546 (CIAAW). A wire's resistance R(t) = "
+                       "R₂₀[1 + 0.00393 (t − 20 °C)] with its length and cross-section at 20 °C."),
+        "validity": T("the coefficient was measured from 10 to 100 °C, where the resistance is linear in the temperature; "
+                      "from −100 to 500 °C the linear law departs from a measured high-purity sample (NBS Handbook "
+                      "100, Roeser's data) by up to 3 % (stated, tested); a real wire's conductivity is that of its "
+                      "copper (commercial annealed wire is close to 100 % IACS)"),
+        "basis": ["NBS Handbook 100, Copper Wire Tables (1966)", "CIAAW, Standard atomic weight of copper"],
+        "checked": T("against the downloaded texts: every number quoted (lfphys/tests/test_data_electric.py)"),
+    },
+    "copper_hall_phywe": {
+        "title": T("Copper's measured Hall coefficient (PHYWE)"),
+        "statement": T("The Hall coefficient of a copper foil 18 µm thick measured in PHYWE's laboratory experiment "
+                       "LEP 5.3.03: R_H = −(0.554 ± 0.004)·10⁻¹⁰ m³/(A·s), from the Hall voltage against the current at "
+                       "B = 0.25 T (slope −0.770·10⁻⁶ V/A)."),
+        "validity": T("one measurement on 99.95 % copper at room temperature (not stated); the same text's second value "
+                      "from the field sweep, −(0.576 ± 0.006)·10⁻¹⁰, does not follow from its own printed slope and is "
+                      "not used; the text quotes −0.53·10⁻¹⁰ m³/(A·s) as the literature value"),
+        "basis": ["PHYWE, Laboratory Experiments Physics, LEP 5.3.03 «Hall effect in metals»"],
+        "checked": T("against the downloaded text: the value, its error, the slope, the thickness and the field "
+                     "(lfphys/tests/test_data_electric.py)"),
+    },
+    "tungsten_white_minges": {
+        "title": T("Tungsten: resistivity, heat capacity, thermal expansion, density (White and Minges)"),
+        "statement": T("The resistivity of tungsten (corrected for thermal expansion) from 100 to 3600 K, its isobaric "
+                       "heat capacity from 300 K (the White–Minges fit to 3080 K, then Wilthan's to the melting point, "
+                       "as Tolias recommends), its relative length l/l₀ from 293.15 K, the density 19.25 g/cm³ at "
+                       "room temperature and the melting point 3695 K, as Tolias (2017) quotes White and Minges "
+                       "(1997); the atomic weight 183.84 (CIAAW)."),
+        "validity": T("the resistivity fit: 0.2 % r.m.s. from 100 to 3600 K, extrapolated to 3695 K with a negligible "
+                      "error (Tolias); the recommended values it fits (Desai's) are uncertain by 2 % from 300 to 2500 K and "
+                      "by 3 % above; the heat capacity: 1.1 % r.m.s.; the expansion fit from 300 to 3500 K (extrapolated to "
+                      "293.15 and to 3695 K); a wire's resistance at T is ρ(T)·l₀/A₀ divided by l/l₀"),
+        "basis": ["Tolias, arXiv:1703.06302v4 (2017)",
+                  "White and Minges, Int. J. Thermophys. 18, 1269 (1997)",
+                  "Wilthan, Cagran and Pottlacher, Int. J. Thermophys. 26, 1017 (2005)",
+                  "CIAAW, Standard atomic weight of tungsten"],
+        "checked": T("against the downloaded texts: every coefficient quoted; the resistivity against Cezairliyan and "
+                     "McClure's Table 2 (lfphys/tests/test_data_electric.py)"),
+    },
+    "tungsten_cezairliyan": {
+        "title": T("Tungsten: hemispherical total and normal spectral emittance (Cezairliyan and McClure)"),
+        "statement": T("The hemispherical total emittance of tungsten ε = 0.2627 + 2.770·10⁻⁵ T and the normal spectral "
+                       "emittance at 650 nm ε = 0.3804 − 5.060·10⁻⁷ T, measured by pulse heating; the paper's Table 2 "
+                       "(heat capacity, resistivity, both emittances, 2000–3600 K) as the second source; every value "
+                       "based on the specimen's room-temperature dimensions."),
+        "validity": T("the total emittance measured from 2300 to 3400 K (standard deviation 1 %, inaccuracy 3 %) and "
+                      "the spectral emittance from 2000 to 3000 K; outside these ranges extrapolated (stated wherever "
+                      "used: below 2000 K the true emittance of tungsten falls further, so radiation at those "
+                      "temperatures is overestimated); a polished bulk specimen, not a drawn filament"),
+        "basis": ["Cezairliyan and McClure, J. Res. NBS 75A, 283 (1971)"],
+        "checked": T("against the downloaded text: the two formulas and Table 2 (lfphys/tests/test_data_electric.py)"),
+    },
+    "ferrite_n87": {
+        "title": T("SIFERRIT N87 ferrite (TDK): magnetisation curves and core losses"),
+        "statement": T("The material sheet's values (initial permeability 2200, saturation flux density 490 mT at "
+                       "25 °C and 390 mT at 100 °C, coercive field 21 and 13 A/m, density 4850 kg/m³, the four "
+                       "relative core losses at 100 °C) and its diagrams digitised from the sheet's vector drawing: "
+                       "the dynamic magnetisation curves at 25 and 100 °C (the mean of the two branches) and the "
+                       "relative core losses against the flux density, the temperature and the frequency."),
+        "validity": T("typical values of the material measured on R34 toroids (the sheet); the curves are the sheet's "
+                      "own drawing, read from its vector paths (no reading error of a raster), so their error is the "
+                      "drawing's: the loop's centre lies 3.1 A/m (25 °C) and 1.0 A/m (100 °C) off H = 0, its half "
+                      "width 28 and 18 A/m against the printed coercive fields 21 and 13 A/m"),
+        "basis": ["TDK Electronics, SIFERRIT material N87 (June 2025)"],
+        "checked": T("the printed values quoted; the digitised loss curves against the four printed points "
+                     "(lfphys/tests/test_data_electric.py)"),
     },
 }
 
@@ -682,6 +770,569 @@ SCHOTT_N_SF11_TAU = """
 380 0.430 0.120
 370 0.080 0.000
 """
+
+# The lens bench's glasses (EX3 step E-L4, 2026-12-04; the owner's decision of 2026-12-04: a wide catalogue of real
+# glasses for the school lens bench, n_d from about 1.46 to about 1.9, each with its dispersion and internal
+# transmittance). Downloaded on 2026-12-04 from media.schott.com without any personal identifier in the requests
+# (sha256, first 16 hex): "Optical Glass Datasheet Collection", file
+# schott-optical-glass-datasheet-collection-us_2025.pdf (content 820eba3413cc4e788433a3751f8edba9; ea4176dd19fc3dfa),
+# whose N-BK7, N-F2 and N-SF11 sheets print exactly the values above (script check); SCHOTT's catalogue for Zemax,
+# "schott glasses preferred and special June-2025-B.AGF" in schott-optical-glass-overview-zemax-format.zip (content
+# a79c07aa61da4c05a2c0bbab93d09a7f; AGF 657e8c97718faee9), and the "overview of optical glass types" in Excel (content
+# 7f5a58f7fa754445abab44cafc76acb3; 4130b9a56d8f29ef); TIE-29 as above (9d07414c481e624c). From the sheets (as printed,
+# transcribed by script): tau_i as above ("lambda_nm tau_i(10 mm) tau_i(25 mm)", "-" where nothing is printed; rows
+# outside the formula's range and rows of printed zeros left out), n_d, the dn/dT constants. From the catalogue (AGF
+# "CD", "LD", "IT"; the Excel's doubles equal them): the Sellmeier constants to their full ten digits (the sheets print
+# the same rounded, tests), the formula's range, and tau_i(25 mm) to three decimals (the *_TAU25_CATALOGUE blocks, for
+# all thirteen SCHOTT glasses). The sheet and the catalogue mostly agree; where they do not (N-SF11 at 370 nm 0.000
+# against 0.002 and at 1970 nm 0.920 against 0.915, N-LASF9 at 460 nm 0.900 against 0.898, N-LASF44 at 380 nm 0.790
+# against 0.793, ...: the sheet rounded to two decimals) the engine keeps the sheet's value and the node's stated
+# precision of kappa covers the catalogue's (materials._schott_kappa). The sheets of N-BAK4 and N-BAF10 print "As of
+# 01-Feb2014" (read as 01-Feb-2014). Chosen for the bench in steps of n_d of 0.02-0.05 from fluorine crown to lanthanum
+# dense flint: N-FK51A (1.48656/84.47), N-BAK4 (1.56883/55.98), N-SK16 (1.62041/60.32: the index of N-F2 with the
+# dispersion of a crown), N-BAF10 (1.67003/47.11), N-LAK9 (1.69100/54.71), N-SF10 (1.72828/28.53), N-LASF44
+# (1.80420/46.50), N-LASF9 (1.85025/32.17), N-LASF31A (1.88300/40.76), N-SF66 (1.92286/20.88), beside N-BK7, N-F2,
+# N-SF11 and fused silica. P-SF68 (n_d 2.0052) was left out: its formula's range starts at 420 nm, above the bench's 400
+# nm.
+SCHOTT_N_FK51A_TAU = """
+2500 0.89 0.75
+2325 0.93 0.84
+1970 0.996 0.989
+1530 0.996 0.990
+1060 0.998 0.994
+700 0.998 0.995
+660 0.998 0.995
+620 0.998 0.996
+580 0.999 0.997
+546 0.999 0.997
+500 0.998 0.996
+460 0.997 0.993
+436 0.997 0.992
+420 0.997 0.992
+405 0.997 0.993
+400 0.997 0.993
+390 0.997 0.992
+380 0.995 0.988
+370 0.990 0.976
+365 0.985 0.963
+350 0.95 0.88
+334 0.83 0.63
+320 0.62 0.30
+310 0.43 0.12
+300 0.26 0.04
+290 0.14 0.01
+"""
+SCHOTT_N_BAK4_TAU = """
+2500 0.780 0.540
+2325 0.870 0.710
+1970 0.959 0.900
+1530 0.993 0.982
+1060 0.998 0.995
+700 0.999 0.997
+660 0.998 0.995
+620 0.998 0.995
+580 0.998 0.996
+546 0.998 0.996
+500 0.998 0.994
+460 0.996 0.989
+436 0.995 0.988
+420 0.995 0.987
+405 0.993 0.983
+400 0.992 0.980
+390 0.987 0.967
+380 0.976 0.940
+370 0.954 0.890
+365 0.930 0.840
+350 0.790 0.550
+334 0.350 0.070
+"""
+SCHOTT_N_SK16_TAU = """
+2500 0.580 0.260
+2325 0.780 0.540
+1970 0.950 0.880
+1530 0.989 0.973
+1060 0.998 0.995
+700 0.998 0.996
+660 0.998 0.994
+620 0.997 0.993
+580 0.998 0.994
+546 0.998 0.994
+500 0.996 0.991
+460 0.994 0.984
+436 0.992 0.981
+420 0.992 0.979
+405 0.990 0.974
+400 0.988 0.970
+390 0.982 0.956
+380 0.971 0.930
+370 0.954 0.890
+365 0.940 0.860
+350 0.870 0.700
+334 0.690 0.400
+320 0.410 0.110
+310 0.210 0.020
+"""
+SCHOTT_N_BAF10_TAU = """
+2500 0.730 0.450
+2325 0.860 0.680
+1970 0.967 0.920
+1530 0.992 0.980
+1060 0.998 0.994
+700 0.998 0.994
+660 0.996 0.990
+620 0.996 0.991
+580 0.996 0.990
+546 0.996 0.990
+500 0.992 0.981
+460 0.987 0.967
+436 0.981 0.954
+420 0.976 0.940
+405 0.959 0.900
+400 0.950 0.880
+390 0.920 0.800
+380 0.850 0.660
+370 0.720 0.440
+365 0.630 0.310
+350 0.180 0.010
+"""
+SCHOTT_N_LAK9_TAU = """
+2500 0.460 0.140
+2325 0.710 0.420
+1970 0.940 0.860
+1530 0.986 0.966
+1060 0.998 0.995
+700 0.998 0.996
+660 0.998 0.995
+620 0.998 0.995
+580 0.998 0.994
+546 0.998 0.994
+500 0.997 0.992
+460 0.994 0.984
+436 0.991 0.977
+420 0.988 0.970
+405 0.983 0.957
+400 0.980 0.950
+390 0.971 0.930
+380 0.954 0.890
+370 0.930 0.830
+365 0.910 0.780
+350 0.790 0.550
+334 0.530 0.200
+320 0.210 0.020
+"""
+SCHOTT_N_SF10_TAU = """
+2500 0.850 0.660
+2325 0.900 0.760
+1970 0.971 0.930
+1530 0.994 0.985
+1060 0.996 0.990
+700 0.993 0.983
+660 0.990 0.976
+620 0.991 0.977
+580 0.991 0.978
+546 0.989 0.973
+500 0.978 0.950
+460 0.963 0.910
+436 0.950 0.870
+420 0.920 0.820
+405 0.870 0.700
+400 0.840 0.640
+390 0.730 0.450
+380 0.530 0.200
+"""
+SCHOTT_N_LASF44_TAU = """
+2500 0.470 0.150
+2325 0.740 0.470
+1970 0.950 0.870
+1530 0.990 0.975
+1060 0.998 0.995
+700 0.998 0.996
+660 0.998 0.995
+620 0.998 0.995
+580 0.998 0.995
+546 0.998 0.995
+500 0.996 0.989
+460 0.991 0.977
+436 0.986 0.965
+420 0.980 0.950
+405 0.967 0.920
+400 0.963 0.910
+390 0.950 0.870
+380 0.910 0.790
+370 0.860 0.690
+365 0.820 0.620
+350 0.660 0.350
+334 0.380 0.090
+"""
+SCHOTT_N_LASF9_TAU = """
+2500 0.810 0.600
+2325 0.870 0.710
+1970 0.967 0.920
+1530 0.994 0.986
+1060 0.998 0.994
+700 0.994 0.986
+660 0.992 0.981
+620 0.992 0.979
+580 0.991 0.978
+546 0.989 0.972
+500 0.978 0.950
+460 0.958 0.900
+436 0.930 0.840
+420 0.900 0.770
+405 0.830 0.630
+400 0.800 0.570
+390 0.690 0.400
+380 0.530 0.200
+370 0.270 0.040
+"""
+SCHOTT_N_LASF31A_TAU = """
+2500 0.640 0.320
+2325 0.820 0.620
+1970 0.963 0.910
+1530 0.993 0.983
+1060 0.998 0.995
+700 0.997 0.992
+660 0.996 0.991
+620 0.996 0.990
+580 0.996 0.990
+546 0.996 0.990
+500 0.991 0.978
+460 0.980 0.950
+436 0.970 0.930
+420 0.960 0.900
+405 0.940 0.860
+400 0.930 0.840
+390 0.910 0.780
+380 0.860 0.690
+370 0.780 0.540
+365 0.730 0.450
+350 0.490 0.170
+334 0.130 0.010
+"""
+SCHOTT_N_SF66_TAU = """
+2500 0.79 0.56
+2325 0.84 0.64
+1970 0.95 0.87
+1530 0.989 0.973
+1060 0.996 0.991
+700 0.991 0.977
+660 0.987 0.968
+620 0.983 0.958
+580 0.976 0.94
+546 0.963 0.91
+500 0.93 0.83
+460 0.89 0.74
+436 0.83 0.63
+420 0.76 0.50
+405 0.59 0.27
+400 0.50 0.18
+390 0.25 0.02
+"""
+SCHOTT_N_BK7_TAU25_CATALOGUE = """
+2500 0.360
+2325 0.560
+1970 0.840
+1530 0.980
+1060 0.997
+700 0.996
+660 0.994
+620 0.994
+580 0.995
+546 0.996
+500 0.994
+460 0.993
+436 0.992
+420 0.993
+405 0.993
+400 0.992
+390 0.989
+380 0.983
+370 0.977
+365 0.971
+350 0.920
+334 0.780
+320 0.520
+310 0.250
+300 0.050
+"""
+SCHOTT_N_F2_TAU25_CATALOGUE = """
+2500 0.480
+2325 0.640
+1970 0.880
+1530 0.977
+1060 0.996
+700 0.992
+660 0.990
+620 0.991
+580 0.993
+546 0.992
+500 0.984
+460 0.973
+436 0.963
+420 0.950
+405 0.900
+400 0.870
+390 0.750
+380 0.510
+370 0.160
+365 0.040
+"""
+SCHOTT_N_SF11_TAU25_CATALOGUE = """
+2500 0.620
+2325 0.700
+1970 0.915
+1530 0.985
+1060 0.998
+700 0.985
+660 0.981
+620 0.981
+580 0.984
+546 0.978
+500 0.953
+460 0.920
+436 0.870
+420 0.810
+405 0.670
+400 0.600
+390 0.390
+380 0.120
+370 0.002
+"""
+SCHOTT_N_FK51A_TAU25_CATALOGUE = """
+2500 0.750
+2325 0.840
+1970 0.989
+1530 0.990
+1060 0.994
+700 0.995
+660 0.995
+620 0.996
+580 0.997
+546 0.997
+500 0.996
+460 0.993
+436 0.992
+420 0.992
+405 0.993
+400 0.993
+390 0.992
+380 0.988
+370 0.976
+365 0.963
+350 0.875
+334 0.630
+320 0.300
+310 0.120
+300 0.035
+290 0.010
+"""
+SCHOTT_N_BAK4_TAU25_CATALOGUE = """
+2500 0.540
+2325 0.710
+1970 0.900
+1530 0.982
+1060 0.995
+700 0.997
+660 0.995
+620 0.995
+580 0.996
+546 0.996
+500 0.994
+460 0.989
+436 0.988
+420 0.987
+405 0.983
+400 0.980
+390 0.967
+380 0.940
+370 0.890
+365 0.840
+350 0.550
+334 0.070
+"""
+SCHOTT_N_SK16_TAU25_CATALOGUE = """
+2500 0.260
+2325 0.540
+1970 0.880
+1530 0.973
+1060 0.995
+700 0.996
+660 0.994
+620 0.993
+580 0.994
+546 0.994
+500 0.991
+460 0.984
+436 0.981
+420 0.979
+405 0.974
+400 0.970
+390 0.956
+380 0.930
+370 0.890
+365 0.860
+350 0.700
+334 0.400
+320 0.110
+310 0.020
+"""
+SCHOTT_N_BAF10_TAU25_CATALOGUE = """
+2500 0.450
+2325 0.680
+1970 0.920
+1530 0.980
+1060 0.994
+700 0.994
+660 0.990
+620 0.991
+580 0.990
+546 0.990
+500 0.981
+460 0.967
+436 0.954
+420 0.940
+405 0.900
+400 0.880
+390 0.800
+380 0.660
+370 0.440
+365 0.310
+350 0.010
+"""
+SCHOTT_N_LAK9_TAU25_CATALOGUE = """
+2500 0.140
+2325 0.420
+1970 0.860
+1530 0.966
+1060 0.995
+700 0.996
+660 0.995
+620 0.995
+580 0.994
+546 0.994
+500 0.992
+460 0.984
+436 0.977
+420 0.970
+405 0.957
+400 0.950
+390 0.930
+380 0.890
+370 0.830
+365 0.782
+350 0.550
+334 0.200
+320 0.020
+"""
+SCHOTT_N_SF10_TAU25_CATALOGUE = """
+2500 0.660
+2325 0.760
+1970 0.930
+1530 0.985
+1060 0.990
+700 0.983
+660 0.976
+620 0.977
+580 0.978
+546 0.973
+500 0.945
+460 0.910
+436 0.870
+420 0.820
+405 0.700
+400 0.640
+390 0.450
+380 0.200
+"""
+SCHOTT_N_LASF44_TAU25_CATALOGUE = """
+2500 0.150
+2325 0.470
+1970 0.870
+1530 0.975
+1060 0.995
+700 0.996
+660 0.995
+620 0.995
+580 0.995
+546 0.995
+500 0.989
+460 0.977
+436 0.965
+420 0.950
+405 0.920
+400 0.910
+390 0.870
+380 0.793
+370 0.685
+365 0.615
+350 0.351
+334 0.088
+"""
+SCHOTT_N_LASF9_TAU25_CATALOGUE = """
+2500 0.598
+2325 0.712
+1970 0.919
+1530 0.986
+1060 0.994
+700 0.986
+660 0.981
+620 0.979
+580 0.978
+546 0.972
+500 0.945
+460 0.898
+436 0.840
+420 0.770
+405 0.630
+400 0.570
+390 0.400
+380 0.200
+370 0.040
+"""
+SCHOTT_N_LASF31A_TAU25_CATALOGUE = """
+2500 0.323
+2325 0.616
+1970 0.910
+1530 0.983
+1060 0.995
+700 0.992
+660 0.991
+620 0.990
+580 0.990
+546 0.990
+500 0.978
+460 0.950
+436 0.927
+420 0.903
+405 0.862
+400 0.841
+390 0.780
+380 0.685
+370 0.540
+365 0.453
+350 0.166
+334 0.006
+"""
+SCHOTT_N_SF66_TAU25_CATALOGUE = """
+2500 0.560
+2325 0.640
+1970 0.873
+1530 0.973
+1060 0.991
+700 0.977
+660 0.968
+620 0.958
+580 0.940
+546 0.910
+500 0.830
+460 0.740
+436 0.630
+420 0.500
+405 0.270
+400 0.180
+390 0.020
+"""
+
 
 
 # Films and metals: n and kappa tables as the refractiveindex.info database's files print them (rows "wavelength (um)
@@ -3208,21 +3859,95 @@ OPTICAL_MATERIALS = {
     "schott_n_bk7": {"form": "schott", "glass": "N-BK7", "wavelength": "air", "temperature_C": 20.0,
                      "range_um": (0.3, 2.5),
                      "B": (1.03961212, 0.231792344, 1.01046945), "C": (0.00600069867, 0.0200179144, 103.560653),
-                     "tau": SCHOTT_N_BK7_TAU, "nd": 1.51680,
+                     "tau": SCHOTT_N_BK7_TAU, "tau25_catalogue": SCHOTT_N_BK7_TAU25_CATALOGUE, "nd": 1.51680,
+                     "indices_nm": (312.6, 2325.4),
                      "dndT": {"D0": 1.86e-6, "D1": 1.31e-8, "D2": -1.37e-11, "E0": 4.34e-7, "E1": 6.27e-10,
                               "lambda_TK_um": 0.170}},
     "schott_n_f2": {"form": "schott", "glass": "N-F2", "wavelength": "air", "temperature_C": 20.0,
                     "range_um": (0.365, 2.5),
                     "B": (1.39757037, 0.159201403, 1.2686543), "C": (0.00995906143, 0.0546931752, 119.248346),
-                    "tau": SCHOTT_N_F2_TAU, "nd": 1.62005,
+                    "tau": SCHOTT_N_F2_TAU, "tau25_catalogue": SCHOTT_N_F2_TAU25_CATALOGUE, "nd": 1.62005,
+                    "indices_nm": (404.7, 2325.4),
                     "dndT": {"D0": 4.62e-7, "D1": 1.17e-8, "D2": -2.35e-11, "E0": 7.47e-7, "E1": 9.81e-10,
                              "lambda_TK_um": 0.263}},
     "schott_n_sf11": {"form": "schott", "glass": "N-SF11", "wavelength": "air", "temperature_C": 20.0,
                       "range_um": (0.37, 2.5),
                       "B": (1.73759695, 0.313747346, 1.89878101), "C": (0.013188707, 0.0623068142, 155.23629),
-                      "tau": SCHOTT_N_SF11_TAU, "nd": 1.78472,
+                      "tau": SCHOTT_N_SF11_TAU, "tau25_catalogue": SCHOTT_N_SF11_TAU25_CATALOGUE, "nd": 1.78472,
+                      "indices_nm": (404.7, 2325.4),
                       "dndT": {"D0": -3.56e-6, "D1": 9.20e-9, "D2": -2.10e-11, "E0": 9.65e-7, "E1": 1.44e-9,
                                "lambda_TK_um": 0.294}},
+    # the lens bench's glasses (EX3 step E-L4, 2026-12-04)
+    "schott_n_fk51a": {"form": "schott", "glass": "N-FK51A", "wavelength": "air", "temperature_C": 20.0,
+                      "range_um": (0.29, 2.5), "indices_nm": (312.6, 2325.4),
+                      "B": (0.971247817, 0.216901417, 0.904651666),
+                      "C": (0.00472301995, 0.0153575612, 168.68133),
+                      "tau": SCHOTT_N_FK51A_TAU, "tau25_catalogue": SCHOTT_N_FK51A_TAU25_CATALOGUE, "nd": 1.48656,
+                      "dndT": {"D0": -1.83e-05, "D1": -7.89e-09, "D2": -1.63e-12, "E0": 3.74e-07, "E1": 3.46e-10,
+                                "lambda_TK_um": 0.15}},
+    "schott_n_bak4": {"form": "schott", "glass": "N-BAK4", "wavelength": "air", "temperature_C": 20.0,
+                     "range_um": (0.334, 2.5), "indices_nm": (365.0, 2325.4),
+                     "B": (1.28834642, 0.132817724, 0.945395373),
+                     "C": (0.00779980626, 0.0315631177, 105.965875),
+                     "tau": SCHOTT_N_BAK4_TAU, "tau25_catalogue": SCHOTT_N_BAK4_TAU25_CATALOGUE, "nd": 1.56883,
+                     "dndT": {"D0": 3.06e-06, "D1": 1.44e-08, "D2": -2.23e-11, "E0": 5.46e-07, "E1": 6.05e-10,
+                               "lambda_TK_um": 0.189}},
+    "schott_n_sk16": {"form": "schott", "glass": "N-SK16", "wavelength": "air", "temperature_C": 20.0,
+                     "range_um": (0.31, 2.5), "indices_nm": (312.6, 2325.4),
+                     "B": (1.34317774, 0.241144399, 0.994317969),
+                     "C": (0.00704687339, 0.0229005, 92.7508526),
+                     "tau": SCHOTT_N_SK16_TAU, "tau25_catalogue": SCHOTT_N_SK16_TAU25_CATALOGUE, "nd": 1.62041,
+                     "dndT": {"D0": -2.37e-08, "D1": 1.32e-08, "D2": -1.29e-11, "E0": 4.09e-07, "E1": 5.17e-10,
+                               "lambda_TK_um": 0.17}},
+    "schott_n_baf10": {"form": "schott", "glass": "N-BAF10", "wavelength": "air", "temperature_C": 20.0,
+                      "range_um": (0.35, 2.5), "indices_nm": (404.7, 2325.4),
+                      "B": (1.5851495, 0.143559385, 1.08521269),
+                      "C": (0.00926681282, 0.0424489805, 105.613573),
+                      "tau": SCHOTT_N_BAF10_TAU, "tau25_catalogue": SCHOTT_N_BAF10_TAU25_CATALOGUE, "nd": 1.67003,
+                      "dndT": {"D0": 3.79e-06, "D1": 1.28e-08, "D2": -1.42e-11, "E0": 5.84e-07, "E1": 7.6e-10,
+                                "lambda_TK_um": 0.22}},
+    "schott_n_lak9": {"form": "schott", "glass": "N-LAK9", "wavelength": "air", "temperature_C": 20.0,
+                     "range_um": (0.32, 2.5), "indices_nm": (334.1, 2325.4),
+                     "B": (1.46231905, 0.344399589, 1.15508372),
+                     "C": (0.00724270156, 0.0243353131, 85.4686868),
+                     "tau": SCHOTT_N_LAK9_TAU, "tau25_catalogue": SCHOTT_N_LAK9_TAU25_CATALOGUE, "nd": 1.69100,
+                     "dndT": {"D0": 2.11e-06, "D1": 1.11e-08, "D2": 1.82e-12, "E0": 4.74e-07, "E1": -3.47e-10,
+                               "lambda_TK_um": 0.146}},
+    "schott_n_sf10": {"form": "schott", "glass": "N-SF10", "wavelength": "air", "temperature_C": 20.0,
+                     "range_um": (0.38, 2.5), "indices_nm": (404.7, 2325.4),
+                     "B": (1.62153902, 0.256287842, 1.64447552),
+                     "C": (0.0122241457, 0.0595736775, 147.468793),
+                     "tau": SCHOTT_N_SF10_TAU, "tau25_catalogue": SCHOTT_N_SF10_TAU25_CATALOGUE, "nd": 1.72828,
+                     "dndT": {"D0": -4.68e-06, "D1": 7.41e-09, "D2": -1.89e-11, "E0": 9.49e-07, "E1": 1.42e-09,
+                               "lambda_TK_um": 0.279}},
+    "schott_n_lasf44": {"form": "schott", "glass": "N-LASF44", "wavelength": "air", "temperature_C": 20.0,
+                       "range_um": (0.334, 2.5), "indices_nm": (404.7, 2325.4),
+                       "B": (1.78897105, 0.38675867, 1.30506243),
+                       "C": (0.00872506277, 0.0308085023, 92.7743824),
+                       "tau": SCHOTT_N_LASF44_TAU, "tau25_catalogue": SCHOTT_N_LASF44_TAU25_CATALOGUE, "nd": 1.80420,
+                       "dndT": {"D0": 3.32e-06, "D1": 1.12e-08, "D2": -8.52e-12, "E0": 5.88e-07, "E1": 7.13e-10,
+                                 "lambda_TK_um": 0.209}},
+    "schott_n_lasf9": {"form": "schott", "glass": "N-LASF9", "wavelength": "air", "temperature_C": 20.0,
+                      "range_um": (0.37, 2.5), "indices_nm": (404.7, 2325.4),
+                      "B": (2.00029547, 0.298926886, 1.80691843),
+                      "C": (0.0121426017, 0.0538736236, 156.530829),
+                      "tau": SCHOTT_N_LASF9_TAU, "tau25_catalogue": SCHOTT_N_LASF9_TAU25_CATALOGUE, "nd": 1.85025,
+                      "dndT": {"D0": 1.05e-06, "D1": 1.02e-08, "D2": -2.38e-11, "E0": 9.19e-07, "E1": 1.18e-09,
+                                "lambda_TK_um": 0.257}},
+    "schott_n_lasf31a": {"form": "schott", "glass": "N-LASF31A", "wavelength": "air", "temperature_C": 20.0,
+                        "range_um": (0.334, 2.5), "indices_nm": (365.0, 2325.4),
+                        "B": (1.96485075, 0.475231259, 1.48360109),
+                        "C": (0.00982060155, 0.0344713438, 110.739863),
+                        "tau": SCHOTT_N_LASF31A_TAU, "tau25_catalogue": SCHOTT_N_LASF31A_TAU25_CATALOGUE, "nd": 1.88300,
+                        "dndT": {"D0": 1.67e-06, "D1": 8.9e-09, "D2": -8.73e-12, "E0": 7.47e-07, "E1": 7.46e-10,
+                                  "lambda_TK_um": 0.207}},
+    "schott_n_sf66": {"form": "schott", "glass": "N-SF66", "wavelength": "air", "temperature_C": 20.0,
+                     "range_um": (0.39, 2.5), "indices_nm": (435.8, 2325.4),
+                     "B": (2.0245976, 0.470187196, 2.59970433),
+                     "C": (0.0147053225, 0.0692998276, 161.817601),
+                     "tau": SCHOTT_N_SF66_TAU, "tau25_catalogue": SCHOTT_N_SF66_TAU25_CATALOGUE, "nd": 1.92286,
+                     "dndT": {"D0": -4.3e-06, "D1": 1.15e-08, "D2": 4.31e-11, "E0": 9.62e-07, "E1": 1.62e-09,
+                               "lambda_TK_um": 0.322}},
     # Dodge 1984 (ordinary ray, 19 C) and Malitson 1965 (20 C): A_i, lambda_i (um) as the refractiveindex.info files
     # MgF2/nk/Dodge-o.yml (sha256 86f453a855b8eadc...) and SiO2/nk/Malitson.yml (c587670f397241ec...) give them; the
     # same numbers (with lambda_i^2) in Wikipedia's "Sellmeier equation" (revision of 2026-11-18). Malitson's range as
@@ -3237,4 +3962,295 @@ OPTICAL_MATERIALS = {
     "au_johnson_christy": {"form": "table", "temperature_C": None, "table": AU_JOHNSON_CHRISTY_NK},
     "ag_johnson_christy": {"form": "table", "temperature_C": None, "table": AG_JOHNSON_CHRISTY_NK},
     "al_rakic": {"form": "table", "temperature_C": None, "table": AL_RAKIC_NK},
+}
+
+
+# --- electric materials (appended 2026-11-29, EX3 step E-D; used by lfphys.theories.models.circuit_devices) --------
+# The DATASETS entries copper_iacs, tungsten_white_minges, tungsten_cezairliyan, ferrite_n87. Texts downloaded on
+# 2026-11-29 without any personal identifier in the requests (sha256, first 16 hex): NBS Handbook 100, Copper Wire
+# Tables (1966), nvlpubs.nist.gov (3128aaa9fac5688c); CIAAW copper (876966c0b54999d6) and tungsten (b997d72d2e2cff59)
+# pages; Tolias, arXiv:1703.06302v4 (b88ed97d049529fc); Cezairliyan and McClure, J. Res. NBS 75A, 283 (1971),
+# nvlpubs.nist.gov (01f405f51151e03c); TDK SIFERRIT N87, June 2025 (e7a16a2b14000076; the sheet forbids reproducing
+# the document: its values are quoted and its diagrams digitised as numbers, the document itself is not copied).
+
+#: International Annealed Copper Standard, NBS Handbook 100: «Volume resistivity of annealed copper at 20 °C=100/58=
+#: 1.7241 microhm-cm»; «The International Electrotechnical Commission specified the temperature coefficient of standard
+#: copper to be 0.00393 at 20 °C, for the resistance between points fixed on a wire which is allowed to expand
+#: freely. This value is based upon measurements made at the NBS by Dellinger in the intervals 10 to 100 °C»; «The
+#: international standard density for copper, at 20 °C, is 8.89 g/cm3»; the «resistivity-temperature constant» 0.006 81
+#: microhm-cm per °C. CIAAW: A_r(Cu) = 63.546(3).
+COPPER_IACS = {"rho20": 100.0 / 58.0 * 1e-8, "alpha20": 0.00393, "density": 8890.0, "A_r": 63.546,
+               "rho_per_K": 0.00681e-8, "alpha_measured_C": (10.0, 100.0), "range_C": (-100.0, 500.0)}
+#: Roeser's measurements on high-purity copper heated in vacuum (NBS Handbook 100, p. 3): t (°C) -> R_t/R_0
+COPPER_ROESER_R_OVER_R0 = ((-100.0, 0.557), (0.0, 1.000), (100.0, 1.431), (200.0, 1.862), (300.0, 2.299),
+                           (400.0, 2.747), (500.0, 3.210))
+
+
+def _out_of_range(what, x, lo, hi, unit):
+    return coded(ValueError(i18n.T("{what}: {x:.6g} {unit} is outside the data's range {lo:.6g}–{hi:.6g} {unit}",
+                                   what=what, x=float(x), lo=float(lo), hi=float(hi), unit=unit)),
+                 "data.out_of_range")
+
+
+def _check(what, x, lo, hi, unit):
+    import numpy as _np
+    a = _np.asarray(x, dtype=float)
+    if not _np.all(_np.isfinite(a)) or _np.any(a < lo) or _np.any(a > hi):
+        bad = a[~(_np.isfinite(a) & (a >= lo) & (a <= hi))].ravel()
+        raise _out_of_range(what, bad[0] if bad.size else _np.nan, lo, hi, unit)
+    return a
+
+
+def copper_resistance_ratio(t_C):
+    """R(t)/R(20 °C) of a freely expanding standard copper wire: 1 + 0.00393 (t − 20) (the IEC standard; measured from
+    10 to 100 °C, accepted from −100 to 500 °C where it departs from Roeser's high-purity sample by up to 3 %)."""
+    t = _check(i18n.T("copper's temperature coefficient"), t_C, *COPPER_IACS["range_C"], "°C")
+    r = 1.0 + COPPER_IACS["alpha20"] * (t - 20.0)
+    return float(r) if r.ndim == 0 else r
+
+
+def copper_wire_resistance(length_m: float, area_m2: float, t_C: float = 20.0) -> float:
+    """The resistance (Ω) of a standard annealed copper wire of the given length and cross-section (both at 20 °C)."""
+    if not (length_m >= 0.0 and area_m2 > 0.0):
+        raise coded(ValueError(i18n.T("a wire needs a length ≥ 0 and a cross-section > 0")), "data.out_of_range")
+    return COPPER_IACS["rho20"] * length_m / area_m2 * copper_resistance_ratio(t_C)
+
+
+#: Copper's Hall coefficient: PHYWE, «Hall effect in metals», LEP 5.3.03 (PHYWE SYSTEME GMBH, Göttingen), the copy at
+#: www.nikhef.nl/~h73/kn1c/praktikum/phywe/LEP/Experim/5_3_03.pdf (sha256 6e426a4eaa86d509…, downloaded 2026-12-04):
+#: «The measurements shown in Fig. 4 confirm for copper the relation UH , I Linear regression with the relation UH a + bI
+#: yields a straight line with slope b = – 0.770 · 10-6 V/A and standard deviation sb = 0.005 · 10-6 V/A. From this, with
+#: d = 18 · 10-6 m and B = 0.25 T,we derive the Hall coefficient RH = – (0.554 ± 0.004) · 10-10 m3/As.» (R_H = b·d/B
+#: = −5.544·10⁻¹¹.) The same page's «RH = –(0.576 ± 0.006) · 10-10 m3/As» with «slope b = -0.0384 · 10-6m2/s» at I = 10 A
+#: gives b·d/I = −6.9·10⁻¹⁴, not its R_H: not used. Literature value quoted there: «copper: RH = – 0.53 · 10-10 m3/As».
+COPPER_HALL_PHYWE = {"R_H": -0.554e-10, "sigma": 0.004e-10, "slope_V_per_A": -0.770e-6, "slope_sigma": 0.005e-6,
+                     "thickness": 18e-6, "B": 0.25, "purity": 0.9995, "literature_R_H": -0.53e-10}
+
+
+#: Tungsten. Tolias (arXiv:1703.06302v4), quoting White and Minges (1997): «ρel = −0.9680 + 1.9274 × 10−2 T + 7.8260 ×
+#: 10−6 T 2 − 1.8517 × 10−9 T 3 + 2.0790 × 10−13 T 4 100 K ≤ T ≤ 3600 K» (µΩ cm, «corrected for thermal expansion»),
+#: «cp = 21.868372 + 8.068661 × 10−3 T − 3.756196 × 10−6 T 2 + 1.075862 × 10−9 T 3 + 1.406637 × 104 / T 2 300 K ≤ T ≤
+#: 3400 K» (J/(mol K)); the recommended description: White–Minges to their highest intersection «T ≃ 3080 K» with
+#: Wilthan's «cp = 11 + 7.152 × 10−2 T [J/(kg K)]», which «can be extrapolated» to the melting point; «l/l0 = 1 + 4.64942
+#: × 10−6 (T − T0 ) + 2.99884 × 10−11 (T − T0 )2 + 1.95525 × 10−13 (T − T0 )3» (T0 = 293.15 K, fit «valid from 300 K up
+#: to 3500 K»); «ρm0 = 19.25 g cm−3»; «Tm = 3695 K». CIAAW: A_r(W) = 183.84(1).
+TUNGSTEN = {"A_r": 183.84, "density": 19250.0, "T_melt": 3695.0, "T0": 293.15,
+            "rho_coef": (-0.9680, 1.9274e-2, 7.8260e-6, -1.8517e-9, 2.0790e-13),           # µΩ cm, T^0..T^4
+            "cp_wm": (21.868372, 8.068661e-3, -3.756196e-6, 1.075862e-9, 1.406637e4),      # J/(mol K); last / T^2
+            "cp_wilthan": (11.0, 7.152e-2),                                                # J/(kg K)
+            "len_coef": (4.64942e-6, 2.99884e-11, 1.95525e-13),                            # (T - T0)^1..3
+            "range_rho": (100.0, 3695.0), "range_K": (293.15, 3695.0)}
+
+#: Cezairliyan and McClure (1971), eq. (3) «E= 0.2627 + 2.770 X 10-5 T» (hemispherical total, 2300–3400 K), eq. (4)
+#: «0.3804- 5.060 X 10-7 T» (normal spectral at 650 nm), eq. (1) c_p = −25.71 + 6.331·10⁻² T − 2.459·10⁻⁵ T² + 3.638·10⁻⁹
+#: T³ (J/(mol K), atomic weight 183.85), eq. (2) ρ = −14.08 + 3.515·10⁻² T (10⁻⁸ Ω m); all «Based on ambient-temperature
+#: (298 K) dimensions». Table 2: (T K, c_p J/(mol K), ρ 10⁻⁸ Ω m, ε_h, ε(650 nm)); None where nothing is printed; the
+#: emittances at 2000–2200 K are marked «Extrapolated from higher temperature results».
+CEZAIRLIYAN = {"eps_h": (0.2627, 2.770e-5), "eps_650": (0.3804, -5.060e-7), "eps_h_measured": (2300.0, 3400.0),
+               "eps_650_measured": (2000.0, 3000.0), "rho": (-14.08, 3.515e-2), "rho_293": 5.45,
+               "cp": (-25.71, 6.331e-2, -2.459e-5, 3.638e-9), "A_r": 183.85}
+CEZAIRLIYAN_TABLE2 = (
+    (2000, 31.65, 56.22, 0.318, 0.379), (2100, 32.49, 59.74, 0.321, 0.379), (2200, 33.29, 63.25, 0.324, 0.379),
+    (2300, 34.08, 66.77, 0.326, 0.379), (2400, 34.89, 70.28, 0.329, 0.379), (2500, 35.72, 73.80, 0.332, 0.379),
+    (2600, 36.61, 77.31, 0.335, 0.379), (2700, 37.57, 80.83, 0.338, 0.379), (2800, 38.63, 84.34, 0.340, 0.379),
+    (2900, 39.81, 87.86, 0.343, 0.379), (3000, 41.14, 91.37, 0.346, 0.379), (3100, 42.62, 94.89, 0.349, None),
+    (3200, 44.29, 98.40, 0.351, None), (3300, 46.17, 101.92, 0.354, None), (3400, 48.27, 105.43, 0.357, None),
+    (3500, 50.63, 108.95, None, None), (3600, 53.25, 112.46, None, None),
+)
+
+
+def tungsten_resistivity(T_K):
+    """The true resistivity of tungsten (Ω m, corrected for thermal expansion), White and Minges, 100–3695 K."""
+    T = _check(i18n.T("tungsten's resistivity"), T_K, *TUNGSTEN["range_rho"], "K")
+    c = TUNGSTEN["rho_coef"]
+    r = (c[0] + T * (c[1] + T * (c[2] + T * (c[3] + T * c[4])))) * 1e-8
+    return float(r) if r.ndim == 0 else r
+
+
+def tungsten_length_ratio(T_K):
+    """l(T)/l(293.15 K) of tungsten (White and Minges through Tolias; fit 300–3500 K, used 293.15–3695 K)."""
+    T = _check(i18n.T("tungsten's thermal expansion"), T_K, *TUNGSTEN["range_K"], "K")
+    x = T - TUNGSTEN["T0"]
+    a, b, c = TUNGSTEN["len_coef"]
+    r = 1.0 + x * (a + x * (b + x * c))
+    return float(r) if r.ndim == 0 else r
+
+
+def tungsten_resistivity_room_dims(T_K):
+    """ρ(T)/(l/l₀): the resistivity referred to the room-temperature dimensions (Ω m), so that a wire of room
+    length l₀ and cross-section A₀ has R(T) = ρ_room(T)·l₀/A₀ (R = ρ l/A with l = λl₀, A = λ²A₀). This is the quantity
+    Cezairliyan and McClure tabulate."""
+    return tungsten_resistivity(T_K) / tungsten_length_ratio(T_K)
+
+
+def _cp_wm_mass(T):
+    a, b, c, d, e = TUNGSTEN["cp_wm"]
+    return (a + T * (b + T * (c + T * d)) + e / (T * T)) / (TUNGSTEN["A_r"] * 1e-3)
+
+
+def _cp_wilthan_mass(T):
+    a, b = TUNGSTEN["cp_wilthan"]
+    return a + b * T
+
+
+def _cp_joint() -> float:
+    """The highest temperature at which the White–Minges and Wilthan heat capacities intersect (Tolias: «T ≃ 3080 K»),
+    by bisection between 2900 and 3300 K."""
+    lo, hi = 2900.0, 3300.0
+    f = lambda T: _cp_wm_mass(T) - _cp_wilthan_mass(T)
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if (f(lo) > 0) == (f(mid) > 0):
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+TUNGSTEN["T_cp_joint"] = _cp_joint()
+
+
+def tungsten_cp(T_K):
+    """The isobaric specific heat capacity of tungsten (J/(kg K)), 293.15–3695 K: White and Minges up to their highest
+    intersection with Wilthan's fit (3080 K), Wilthan's above (Tolias's recommended description); 293.15–300 K is a
+    7 K extrapolation of the White–Minges fit."""
+    import numpy as _np
+    T = _check(i18n.T("tungsten's heat capacity"), T_K, *TUNGSTEN["range_K"], "K")
+    r = _np.where(T <= TUNGSTEN["T_cp_joint"], _cp_wm_mass(T), _cp_wilthan_mass(T))
+    return float(r) if r.ndim == 0 else r
+
+
+def _h_wm(T):
+    a, b, c, d, e = TUNGSTEN["cp_wm"]
+    return (a * T + b * T ** 2 / 2 + c * T ** 3 / 3 + d * T ** 4 / 4 - e / T) / (TUNGSTEN["A_r"] * 1e-3)
+
+
+def tungsten_enthalpy(T_K):
+    """h(T) − h(293.15 K) of tungsten (J/kg): the exact integral of ``tungsten_cp``."""
+    import numpy as _np
+    T = _check(i18n.T("tungsten's heat capacity"), T_K, *TUNGSTEN["range_K"], "K")
+    T0, Tj = TUNGSTEN["T0"], TUNGSTEN["T_cp_joint"]
+    a, b = TUNGSTEN["cp_wilthan"]
+    low = _h_wm(_np.minimum(T, Tj)) - _h_wm(T0)
+    high = _np.where(T > Tj, a * (T - Tj) + b * (T * T - Tj * Tj) / 2, 0.0)
+    r = low + high
+    return float(r) if r.ndim == 0 else r
+
+
+def tungsten_emittance_total(T_K):
+    """The hemispherical total emittance of tungsten, 0.2627 + 2.770·10⁻⁵ T (Cezairliyan and McClure; measured
+    2300–3400 K, extrapolated within 293.15–3695 K), referred to the room-temperature surface area."""
+    T = _check(i18n.T("tungsten's emittance"), T_K, *TUNGSTEN["range_K"], "K")
+    a, b = CEZAIRLIYAN["eps_h"]
+    r = a + b * T
+    return float(r) if r.ndim == 0 else r
+
+
+def tungsten_emittance_650(T_K):
+    """The normal spectral emittance of tungsten at 650 nm, 0.3804 − 5.060·10⁻⁷ T (Cezairliyan and McClure; measured
+    2000–3000 K, extrapolated within 293.15–3695 K)."""
+    T = _check(i18n.T("tungsten's emittance"), T_K, *TUNGSTEN["range_K"], "K")
+    a, b = CEZAIRLIYAN["eps_650"]
+    r = a + b * T
+    return float(r) if r.ndim == 0 else r
+
+
+#: SIFERRIT N87 (TDK, June 2025), «Material properties»: «Initial permeability ... 2200 ... 25%» (T = 25 °C); «BS (25
+#: °C) mT 490», «BS (100 °C) mT 390» (H = 1200 A/m, f = 10 kHz); «Hc (25 °C) A/m 21», «Hc (100 °C) A/m 13»; «Curie
+#: temperature TC °C >210»; «Density (typical values) kg/m3 4850»; «Resistivity ... 10» Ω m; relative core losses
+#: (typical): «25 kHz, 200 mT, 100 °C kW/m3 57», «100 kHz, 200 mT, 100 °C kW/m3 375», «300 kHz, 100 mT, 100 °C kW/m3
+#: 390», «500 kHz, 50 mT, 100 °C kW/m3 215».
+N87 = {"mu_i": 2200.0, "mu_i_tol": 0.25, "Bs": {25.0: 0.490, 100.0: 0.390}, "H_Bs": 1200.0, "Hc": {25.0: 21.0, 100.0: 13.0},
+       "T_curie_min_C": 210.0, "density": 4850.0, "resistivity": 10.0,
+       "PV_points": ((25e3, 0.200, 100.0, 57e3), (100e3, 0.200, 100.0, 375e3), (300e3, 0.100, 100.0, 390e3),
+                     (500e3, 0.050, 100.0, 215e3))}    # (f Hz, B-hat T, T °C, P_V W/m3)
+
+# The sheet's diagrams, digitised 2026-11-29 from the vector paths of its PDF (pdftocairo -svg; the curves are stroked
+# paths, the axes' gridlines strokes whose positions calibrate the axes; Bézier segments sampled): page 4
+# «Dynamic magnetization curves (typical values) (f = 10 kHz, T = 25 °C)» and «(… T = 100 °C)» (FAL0599-4, FAL0600-B);
+# page 5 «Relative core losses versus AC field flux density», «… versus temperature», «… versus frequency» (FAL0942-W,
+# FAL0604-9, FAL0605-H; «measured on R34 toroids»). The loop's two branches are averaged at equal B and shifted by the
+# loop's centre (−3.13 A/m at 25 °C, −0.99 A/m at 100 °C: the drawing's own offset); beyond the B where the branches
+# meet, the single drawn branch. Values to 4 significant digits.
+N87_BH_25C = (  # (H in A/m, B in mT): the mean of the loop's two branches, centred
+    (0.0, 0.0), (1.467, 10.0), (2.935, 20.0), (4.402, 30.0), (5.87, 40.0), (7.337, 50.0),
+    (8.805, 60.0), (10.27, 70.0), (11.74, 80.0), (13.21, 90.0), (14.67, 100.0), (16.14, 110.0),
+    (17.62, 120.0), (19.13, 130.0), (20.67, 140.0), (22.25, 150.0), (23.87, 160.0), (25.51, 170.0),
+    (27.2, 180.0), (28.92, 190.0), (30.67, 200.0), (32.46, 210.0), (34.29, 220.0), (36.16, 230.0),
+    (38.06, 240.0), (40.01, 250.0), (42.03, 260.0), (44.15, 270.0), (46.38, 280.0), (48.71, 290.0),
+    (51.16, 300.0), (53.73, 310.0), (56.61, 320.0), (60.06, 330.0), (64.42, 340.0), (69.63, 350.0),
+    (75.75, 360.0), (83.17, 370.0), (91.97, 380.0), (102.2, 390.0), (115.1, 400.0), (133.0, 410.0),
+    (157.4, 420.0), (189.5, 430.0), (232.7, 440.0), (290.7, 450.0), (372.8, 460.0), (507.1, 470.0),
+    (632.5, 476.0), (661.7, 477.3), (723.7, 479.8), (785.9, 482.0), (848.1, 484.1), (910.5, 486.0),
+    (973.0, 487.7), (1036.0, 489.2), (1098.0, 490.5), (1161.0, 491.6),
+)
+N87_BH_100C = (  # (H in A/m, B in mT): the mean of the loop's two branches, centred
+    (0.0, 0.0), (1.833, 10.0), (3.678, 20.0), (5.522, 30.0), (7.366, 40.0), (9.21, 50.0),
+    (11.05, 60.0), (12.9, 70.0), (14.74, 80.0), (16.59, 90.0), (18.43, 100.0), (20.28, 110.0),
+    (22.12, 120.0), (23.96, 130.0), (25.91, 140.0), (27.92, 150.0), (29.97, 160.0), (32.05, 170.0),
+    (34.19, 180.0), (36.4, 190.0), (38.69, 200.0), (41.06, 210.0), (43.51, 220.0), (46.05, 230.0),
+    (48.72, 240.0), (51.58, 250.0), (54.7, 260.0), (58.17, 270.0), (62.0, 280.0), (66.2, 290.0),
+    (70.8, 300.0), (76.13, 310.0), (82.32, 320.0), (89.97, 330.0), (100.3, 340.0), (115.3, 350.0),
+    (142.9, 360.0), (204.0, 370.0), (521.6, 379.9), (546.9, 380.2), (612.0, 380.9), (677.1, 381.6),
+    (742.2, 382.2), (807.4, 382.8), (872.5, 383.4), (937.6, 383.9), (1003.0, 384.3), (1068.0, 384.7),
+    (1133.0, 385.1),
+)
+N87_PV_T_GRID_C = (25.0, 30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0)
+N87_PV_T_100KHZ = {  # kW/m3 at the temperatures of N87_PV_T_GRID_C, for B-hat in mT
+    25: (4.451, 4.15, 3.837, 3.539, 3.254, 2.984, 2.729, 2.489, 2.263, 2.054, 1.869, 1.72, 1.602, 1.508, 1.435, 1.38, 1.35, 1.363, 1.421),
+    50: (25.4, 23.56, 21.73, 19.99, 18.36, 16.82, 15.37, 14.02, 12.76, 11.58, 10.49, 9.497, 8.695, 8.081, 7.621, 7.318, 7.23, 7.339, 7.668),
+    100: (126.9, 119.7, 112.5, 105.6, 98.79, 92.23, 85.9, 79.81, 74.1, 68.87, 64.09, 59.72, 56.08, 53.64, 52.24, 51.84, 52.28, 53.73, 56.22),
+    200: (633.8, 602.3, 572.5, 544.9, 519.1, 495.1, 472.8, 451.1, 429.4, 411.5, 398.1, 388.8, 380.0, 375.7, 375.9, 380.7, 390.1, 404.5, 424.6),
+}
+N87_PV_B_100KHZ_25C = (  # (B-hat mT, P_V kW/m3)
+    (24.6, 4.363), (28.66, 6.356), (33.43, 9.251), (39.05, 13.45), (45.69, 19.56), (54.25, 29.42),
+    (64.34, 44.28), (76.22, 66.68), (90.21, 100.5), (109.2, 159.2), (132.8, 251.6), (162.2, 396.6),
+    (185.9, 536.5),
+)
+N87_PV_B_100KHZ_100C = (  # (B-hat mT, P_V kW/m3)
+    (24.72, 1.309), (30.4, 2.152), (37.19, 3.549), (45.22, 5.871), (56.57, 10.69), (62.62, 14.12),
+    (69.27, 18.66), (76.56, 24.66), (84.79, 32.89), (94.41, 44.59), (105.1, 60.46), (116.9, 82.01),
+    (130.4, 112.4), (146.5, 157.5), (164.3, 220.7), (184.2, 309.5), (191.3, 346.5),
+)
+N87_PV_F = {  # (B-hat mT, T in C): ((f kHz, P_V kW/m3), ...)
+    (25, 25): (
+    (99.98, 4.352), (133.3, 6.115), (176.5, 8.766), (231.9, 12.82), (302.5, 19.1), (391.4, 29.02),
+    (443.8, 36.01),
+    ),
+    (25, 100): (
+    (99.98, 1.294), (109.9, 1.543), (120.6, 1.847), (132.1, 2.217), (144.5, 2.67), (157.8, 3.225),
+    (177.0, 4.172), (187.4, 4.761), (198.4, 5.438), (209.9, 6.215), (222.0, 7.109), (234.6, 8.138),
+    (270.1, 11.51), (302.8, 15.2), (339.9, 20.03), (381.9, 26.36), (429.4, 34.63), (455.5, 39.67),
+    ),
+    (50, 25): (
+    (24.46, 5.087), (29.62, 6.227), (35.82, 7.657), (43.26, 9.462), (52.17, 11.75), (62.81, 14.65),
+    (80.96, 19.87), (92.97, 23.31), (106.7, 27.45), (122.2, 32.43), (139.9, 38.45), (159.9, 45.75),
+    (205.1, 64.48), (245.8, 83.66), (293.9, 109.1), (350.7, 142.9), (417.6, 188.2), (455.4, 216.3),
+    ),
+    (50, 100): (
+    (24.9, 1.214), (27.72, 1.367), (30.85, 1.541), (34.31, 1.739), (38.16, 1.964), (42.41, 2.222),
+    (50.25, 2.72), (57.03, 3.194), (64.55, 3.776), (72.88, 4.495), (82.06, 5.386), (92.13, 6.497),
+    (110.2, 8.856), (124.1, 11.01), (139.6, 13.76), (156.5, 17.27), (175.1, 21.76), (211.0, 32.58),
+    (245.6, 45.6), (285.9, 63.85), (332.7, 89.44), (387.0, 125.3), (450.1, 175.8), (485.3, 208.1),
+    ),
+    (100, 25): (
+    (24.62, 25.21), (32.85, 34.08), (43.66, 46.64), (57.79, 64.67), (76.19, 90.79), (100.0, 129.1),
+    (130.7, 185.7), (145.8, 216.1), (162.7, 251.5), (181.6, 292.7), (202.6, 340.7), (226.0, 396.7),
+    (267.9, 503.2), (301.7, 600.5), (338.8, 721.6), (379.3, 873.0), (423.3, 1063.0), (470.8, 1304.0),
+    ),
+    (100, 100): (
+    (25.04, 7.511), (28.75, 8.798), (32.95, 10.36), (37.71, 12.25), (43.08, 14.55), (49.14, 17.37),
+    (60.7, 23.37), (71.32, 29.53), (83.6, 37.53), (97.75, 47.98), (114.0, 61.7), (132.6, 79.78),
+    (176.2, 133.4), (216.5, 196.9), (265.1, 292.6), (323.6, 437.3), (393.6, 657.7), (433.6, 808.4),
+    ),
+    (200, 25): (
+    (24.58, 120.3), (32.94, 163.8), (43.98, 225.8), (58.48, 315.3), (77.44, 445.6), (102.1, 637.5),
+    (134.1, 923.3), (153.4, 1121.0), (175.4, 1361.0), (200.5, 1653.0), (229.2, 2007.0), (262.1, 2439.0),
+    (280.2, 2688.0),
+    ),
+    (200, 100): (
+    (24.58, 58.6), (31.02, 78.08), (39.08, 104.6), (49.13, 141.0), (61.63, 191.0), (77.17, 260.2),
+    (96.42, 356.5), (117.9, 478.5), (143.4, 649.2), (173.7, 890.1), (209.3, 1233.0), (251.0, 1726.0),
+    (274.4, 2049.0),
+    ),
 }

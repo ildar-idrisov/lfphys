@@ -715,6 +715,11 @@
     "topic": "B.5"
    }
   ],
+  "related": [
+   "s26_lamp_circuit",
+   "u46_electrons_in_wire",
+   "r14_long_circuit"
+  ],
   "batch": "AB2",
   "state": "planned"
  },
@@ -740,6 +745,11 @@
     "system": "AP2",
     "unit": 11
    }
+  ],
+  "related": [
+   "s26_lamp_circuit",
+   "u46_electrons_in_wire",
+   "r14_long_circuit"
   ],
   "batch": "AB2",
   "state": "planned"
@@ -788,6 +798,11 @@
     "topic": "B.5"
    }
   ],
+  "related": [
+   "s26_lamp_circuit",
+   "u46_electrons_in_wire",
+   "r14_long_circuit"
+  ],
   "batch": "AB2",
   "state": "planned"
  },
@@ -809,6 +824,12 @@
     "system": "FRP-SOO-2025-base",
     "grade": 10
    }
+  ],
+  "related": [
+   "s26_lamp_circuit",
+   "s32_ac_filter",
+   "u46_electrons_in_wire",
+   "r14_long_circuit"
   ],
   "batch": null,
   "state": "planned"
@@ -1000,7 +1021,8 @@
    }
   ],
   "related": [
-   "u35_optics_bench"
+   "u35_optics_bench",
+   "s36_lenses"
   ],
   "batch": "AB3",
   "state": "planned"
@@ -1051,7 +1073,8 @@
    }
   ],
   "related": [
-   "u44_mie_scattering"
+   "u44_mie_scattering",
+   "s36_lenses"
   ],
   "batch": "AB4",
   "state": "planned"
@@ -1290,6 +1313,31 @@
   "state": "planned"
  },
  {
+  "id": "S46",
+  "audience": "school",
+  "section": "electromagnetism",
+  "title": "The oscillating circuit, free and forced oscillations, resonance, the transformer",
+  "grades": [
+   11
+  ],
+  "curriculum": [
+   {
+    "system": "FRP-SOO-2025-base",
+    "grade": 11
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.7.5"
+   }
+  ],
+  "related": [
+   "s32_ac_filter",
+   "s26_lamp_circuit"
+  ],
+  "batch": "AB4",
+  "state": "planned"
+ },
+ {
   "id": "U01",
   "audience": "university",
   "section": "mechanics",
@@ -1394,6 +1442,12 @@
   "section": "electromagnetism",
   "title": "Circuits: RLC transients, phasor diagrams, resonance, filters, the transmission line",
   "priority": "B",
+  "related": [
+   "s32_ac_filter",
+   "u45_power_electronics",
+   "u46_electrons_in_wire",
+   "r14_long_circuit"
+  ],
   "batch": "UB3",
   "state": "planned"
  },
@@ -1686,6 +1740,9 @@
   "section": "optics",
   "title": "Optics and waves",
   "text": "sources, slits, lenses, mirrors, gratings, screens (batch B9)",
+  "related": [
+   "s36_lenses"
+  ],
   "batch": "B9",
   "state": "planned"
  },
@@ -1695,6 +1752,10 @@
   "section": "electromagnetism",
   "title": "Electricity and magnetism",
   "text": "charges, currents, magnets, conductors; fields and radiation (batch B9)",
+  "related": [
+   "u46_electrons_in_wire",
+   "r14_long_circuit"
+  ],
   "batch": "B9",
   "state": "planned"
  },

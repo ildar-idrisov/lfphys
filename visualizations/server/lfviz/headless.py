@@ -25,6 +25,13 @@ strips the frames' timing fields (``FRAME_TIMING``): the same spec and code give
   within the event's own frame, one more frame is made a full frame step later (review R2-F F3: a player's cursor a
   rounding short of the last frame then still reads the event; the 10⁻¹² tolerance of ``frameIndexAt`` did not cover
   the shared clock's rounding, ~10⁻¹⁶ of the clock, at a clock ≳ 4 500 times the point's time);
+* ``clock`` ``{"axis": True}`` with ``stop`` ``{"frames": "all"}`` (EX3 F-L1: an axis screen's point): the frames are
+  positions, not times. The world built for the point gives them, ``axis_values()`` → a strictly increasing list of
+  finite numbers (its own coordinate along the axis); frame k is made after ``advance(z_k)``, which moves the world's
+  screen to z_k and sets its ``t`` to z_k (the frame's ``t``; called directly, in one step, also when z_k is below the
+  world's start). A world without ``axis_values``, an empty or unordered list, or an ``advance`` that leaves ``t``
+  elsewhere fails the run; no script or caption is applied. Every position is a place of its own: a check that is ✗
+  at any position fails the run (in time only a check's last state counts);
 * ``script``: ``[{"at", "cmd", "args"}]`` applied at their frame (``round(at × fps)``, or ``round(at / dt)``) before the
   frame is drawn; ``captions`` (recordings, design §2.2): an accumulative ``caption {t, text, n, at, hold?}`` at its
   frame, after the script's commands of that frame;
@@ -37,8 +44,9 @@ not fail; ``RunFailed.checks`` then holds the failing checks' labels, so that a 
 
 ``Packer`` packs messages for a point file or a quantised recording: it drops the message types and blobs a screen
 does not draw (``drop.types``, ``drop.frame_blobs`` and, EX2 §5 F8, ``drop.blobs`` of any message type), quantises
-the blobs of a ``quantize`` map (``protocol.quantize``; the largest error per blob is measured) and writes a header as a
-delta against the screen's base header:
+the blobs of a ``quantize`` map (``protocol.quantize``; an image by ``rgb6`` or ``rgb6sqrt``, EX3 F-L3:
+``quantize_image``; the largest error per blob is measured) and writes a header as a delta against the screen's base
+header:
 
     {"type": "header", "t", "$delta": true, "$base": <sha256 of the base file>?, <the top-level keys whose JSON differs
      from the base header>, "$drop": [keys of the base header this header lacks]?, "$drop_blobs": [base blobs it lacks]?}
@@ -114,6 +122,7 @@ class Outcome:
     worlds: int = 0
     checks: dict = field(default_factory=dict)  # (world, check id) -> its last state (check_state)
     flips: list = field(default_factory=list)  # (world, id, t) where a check was ✗ before its last state
+    failed_at: list = field(default_factory=list)  # (world, id, t) of every check message that is ✗ (EX3 F-L1)
     errors: list = field(default_factory=list)  # the texts of the world's error messages
     cpu_s: float = 0.0
     t_end: float = 0.0
@@ -176,6 +185,8 @@ def run_spec(viz_id: str, base: str | None, values: dict | None, seed: int, cloc
                 out.flips.append((*key, meta.get("t")))
             out.checks[key] = check_state(meta)
             out.labels[key] = meta.get("label") or str(meta["id"])
+            if out.checks[key] == "failed":
+                out.failed_at.append((*key, meta.get("t")))
         elif typ == "event" and want and out.stop_event_t is None:
             for key in [k for k in want if k in (meta.get("kind"), meta.get("name"))]:  # once for each of its keys
                 out.counts[key] = out.counts.get(key, 0) + 1
@@ -208,7 +219,13 @@ def run_spec(viz_id: str, base: str | None, values: dict | None, seed: int, cloc
     except Refusal as e:
         raise PointRefused(e.text, e.hint) from None
 
-    if "fps" in clock:
+    axis = bool(clock.get("axis"))
+    if axis and (stop != registry.AXIS_STOP or script or captions):
+        raise ValueError(f"an axis run (EX3 F-L1) stops by {registry.AXIS_STOP!r} and takes no script or captions, "
+                         f"not stop {stop!r}")
+    if axis:
+        fps, step_of = 1.0, None
+    elif "fps" in clock:
         fps = float(clock["fps"])
         step_of = None  # the runner's speed decides
     else:
@@ -235,6 +252,17 @@ def run_spec(viz_id: str, base: str | None, values: dict | None, seed: int, cloc
     if out.errors:
         fail(f"the world was not built: {[render_in(e) for e in out.errors]}")
     runner._state("start")
+    if axis:  # EX3 F-L1: the frames at the positions the world gives, none dropped, nothing played
+        _run_axis(runner, keep, out, fail, label, log)
+        keep({"type": "end", "t": runner.sim.t, "reason": end_reason})
+        out.cpu_s = time.process_time() - t0
+        out.t_end = runner.sim.t
+        if out.failed_at:  # every position is a place of its own (EX3 F-L1): a check ✗ at any of them fails the point
+            keys = list(dict.fromkeys((w, cid) for w, cid, _z in out.failed_at))
+            fail(f"a check ends ✗ at a position: {[f'{cid} (world {w}) at z = {z:g}' for w, cid, z in out.failed_at]}",
+                 [out.labels.get(k, k[1]) for k in keys])
+        _fail_checks(out, fail, log, label)
+        return out
     if clock.get("speed") is not None:
         runner.handle({"cmd": "speed", "args": {"value": float(clock["speed"])}})
     runner.handle({"cmd": "play"})
@@ -321,6 +349,12 @@ def run_spec(viz_id: str, base: str | None, values: dict | None, seed: int, cloc
         fail(f"{out.frames} frames instead of {n}")
     out.cpu_s = time.process_time() - t0
     out.t_end = runner.sim.t
+    _fail_checks(out, fail, log, label)
+    return out
+
+
+def _fail_checks(out: Outcome, fail, log, label: str):
+    """A run fails when a check's last state is ✗; a check that was ✗ before its last state is logged."""
     bad = sorted(f"{cid} (world {w})" for (w, cid), st in out.checks.items() if st == "failed")
     if bad:
         fail(f"{len(bad)} check(s) end failed: {', '.join(bad)}",
@@ -328,7 +362,93 @@ def run_spec(viz_id: str, base: str | None, values: dict | None, seed: int, cloc
     if out.flips and log is not None:
         log(f"  note: {label}: a check was ✗ before its last state: "
             f"{sorted({f'{cid} (world {w})' for w, cid, _t in out.flips})}")
-    return out
+
+
+def axis_values(sim) -> list[float]:
+    """The positions of an axis point (EX3 F-L1): the world's ``axis_values()``, checked: a non-empty, strictly
+    increasing list of finite numbers (ValueError naming what is wrong)."""
+    get = getattr(sim, "axis_values", None)
+    if not callable(get):
+        raise ValueError("the world gives no positions: an axis screen's world defines axis_values() (EX3 F-L1)")
+    vals = get()
+    try:
+        zs = [float(z) for z in vals]
+    except (TypeError, ValueError):
+        raise ValueError(f"axis_values() gave {vals!r}: a list of numbers") from None
+    if not zs:
+        raise ValueError("axis_values() gave no position")
+    if not all(np.isfinite(zs)):
+        raise ValueError(f"axis_values() gave a position that is not finite: {zs}")
+    if any(b <= a for a, b in zip(zs, zs[1:])):
+        raise ValueError(f"axis_values() must increase strictly (one frame per position): {zs}")
+    return zs
+
+
+def _run_axis(runner, keep, out: Outcome, fail, label: str, log):
+    """The frames of an axis point (EX3 F-L1): one at each of the world's positions, after ``advance(z)``, which sets the
+    world's ``t`` to z."""
+    try:
+        zs = axis_values(runner.sim)
+    except Exception as e:  # noqa: BLE001 - nothing to ship without the positions
+        fail(f"{type(e).__name__}: {e}")
+    last = time.monotonic()
+    for k, z in enumerate(zs):
+        try:
+            runner.sim.advance(z)
+            if runner.sim.t != z:
+                raise ValueError(f"advance({z!r}) left the world at t = {runner.sim.t!r}: an axis world's advance(z) "
+                                 f"moves its screen to z and sets its t to z")
+            runner._frame(0.0)  # keep() drops the runner's timing fields
+        except Exception as e:  # noqa: BLE001 - the physics failed: nothing is shipped
+            fail(f"position {k} of {len(zs)} (z = {z:g}): {type(e).__name__}: {e}")
+        if out.errors:
+            fail(f"the world reported an error at position {k} (z = {z:g}): {render_in(out.errors[0])}")
+        if log is not None and time.monotonic() - last > 60:
+            last = time.monotonic()
+            log(f"  {label}: position {k + 1} of {len(zs)}, z = {z:.6g}")
+
+
+# --- an image's quantisation (EX3 F-L3) ----------------------------------------------------------------------------------
+#: an image's codes: 6 significant bits, 0 … IMAGE_TOP, one per byte (one code per byte compresses better under gzip
+#: than four codes packed into three bytes: measured for the strip's images at 64²–128², 15–56 % smaller)
+IMAGE_TOP = 63
+_U1 = 255
+
+
+def quantize_image(img, enc: str = "rgb6") -> protocol.Quantized:
+    """An image (EX3 F-L3): a float array (H, W, 3), its values in their physical unit (an irradiance per colour
+    channel), quantised to 6 bits per value with one range for the whole image (its colours keep their ratios): codes v =
+    0 … 63, one per byte, ``rgb6`` linear from the image's least value L to its greatest H (x = L + v/63·(H − L)),
+    ``rgb6sqrt`` on a square-root scale from 0 (x = H·(v/63)²; negative values clipped to 0). Stored as an ordinary
+    quantised ``u1`` blob whose ``q`` the decoders already read (``protocol.dequantize``, ``api.js dequantize``: x = L +
+    v/255·(H′ − L), or H′·(v/255)²): its range is written as H′ = L + (H − L)·255/63 (sqrt: H′ = H·(255/63)²), so that
+    the code v decodes to the 6-bit level v/63; ``q`` also says ``bits: 6`` (read by no decoder). The range is widened
+    to a short decimal form as ``protocol.quantize`` does (≤ 2·10⁻³ of it). ValueError for another shape, a value
+    that is not finite, or an encoding that is not an image's."""
+    if enc not in registry.IMAGE_ENCODINGS:
+        raise ValueError(f"{enc!r} is not an image's quantisation ({list(registry.IMAGE_ENCODINGS)})")
+    x = np.asarray(img)
+    if x.ndim != 3 or x.shape[2] != 3 or x.shape[0] < 1 or x.shape[1] < 1 or x.dtype.kind not in "fiu":
+        raise ValueError(f"an image is a numeric array (H, W, 3), not {x.dtype} {tuple(x.shape)}")
+    x = x.astype(np.float64)
+    if not np.isfinite(x).all():
+        raise ValueError(f"an image's values are finite ({int((~np.isfinite(x)).sum())} of {x.size} are not)")
+    sqrt = enc == "rgb6sqrt"
+    if sqrt:
+        x = np.clip(x, 0.0, None)
+    lo, hi = (0.0 if sqrt else float(x.min())), float(x.max())
+    lo, hi = (float(v) for v in protocol._short_range(np.float64(lo), np.float64(hi)))
+    if sqrt:
+        lo = 0.0
+        v = np.rint(np.sqrt(x / hi) * IMAGE_TOP) if hi > 0 else np.zeros_like(x)
+        hq = hi * (_U1 / IMAGE_TOP) ** 2
+    else:
+        v = np.rint((x - lo) / (hi - lo) * IMAGE_TOP) if hi > lo else np.zeros_like(x)
+        hq = lo + (hi - lo) * (_U1 / IMAGE_TOP)
+    codes = np.clip(v, 0, IMAGE_TOP).astype(np.uint8)
+    q = {"enc": "sqrt" if sqrt else "lin", "lo": lo, "hi": hq, "bits": 6}
+    dec = protocol.dequantize(codes, "u1", q).astype(np.float64)
+    return protocol.Quantized(codes, q, float(np.abs(dec - x).max()), hi - lo)
 
 
 # --- packing (design §1.3) ------------------------------------------------------------------------------------------
@@ -397,7 +517,10 @@ class Packer:
             enc = self.qmap.get((typ, name))
             if enc is not None and not isinstance(arr, protocol.Quantized):
                 a = np.asarray(arr)
-                if a.dtype.kind in "fiu" and a.size:
+                if enc in registry.IMAGE_ENCODINGS:  # an image (EX3 F-L3): 6 bits, one range
+                    arr = quantize_image(a, enc)
+                    self._note(f"{typ}.{name}", enc, arr)
+                elif a.dtype.kind in "fiu" and a.size:
                     arr = protocol.quantize(a, enc)
                     self._note(f"{typ}.{name}", enc, arr)
             out[name] = arr

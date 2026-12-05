@@ -226,6 +226,13 @@ PLAN = {
     "p02_quantum": (None, None, ("measure", {"particle": "o3", "sigma": 2.5}), False),
     "p04_fluids": (None, None, None, False),
     "p03_molecules": (None, None, None, False),
+    # EX3: no live parameters, no actions, no slice planes (every change is a new world; s36's 3-D view has no planes)
+    "s26_lamp_circuit": (None, None, None, False),
+    "s32_ac_filter": (None, None, None, False),
+    "s36_lenses": (None, None, None, False),
+    "u45_power_electronics": (None, None, None, False),
+    "u46_electrons_in_wire": (None, None, None, False),
+    "r14_long_circuit": (None, None, None, False),
 }
 
 
@@ -381,7 +388,11 @@ def test_a_checkpoint_records_the_code_it_ran_and_its_runtime(tmp_path):
 def test_shared_buffers_in_a_worlds_state_are_known():
     """Review CK-15: pickling makes two attributes that view one buffer two arrays. No world writes into such a pair in
     place today (the continuation tests above); this lists the pairs, so that a new one is looked at."""
-    known = {"r12_double_slit_2d", "r13_arrival_times_2d"}
+    known = {"r12_double_slit_2d", "r13_arrival_times_2d",
+             # the steady period's transient (``ss["chunk"]``): its node voltages ``v[n]`` are columns of the solution
+             # ``x``, both only read (the windows' starts copied by ``np.array``), so copies of them after a restore
+             # continue the same (EX3 step I)
+             "u45_power_electronics"}
     for viz_id in registry.viz_ids():
         sim, run = _world(viz_id, [])
         arrays = []

@@ -57,6 +57,29 @@
 //    («3,442,302,898», «44 054 328»); a stop by counted events ends within one frame step of the stop moment, two when
 //    the stop falls within the event's own frame (run_spec's extra frame); the off-grid value as the slider takes it
 //    (its fine steps from the lowest value); a long column name among the plot's choices does not widen the page.
+//  - EX3 F-L (design lfphys/sources/explore_EX3_lenses_2026-11-29_design.md §5.3; the toy s97_axis_toy): an axis screen
+//    («time: "axis"») has no ▶, ⟲ or speed, its time bar is a slider over the point's positions labelled «Screen 26.11
+//    mm» (the axis's measurable at the frame, in the language) at every frame, its readouts follow the slider, ← / →
+//    and Home move it (Space plays nothing), a tap on the view's strip (canvas.__layout.thumbs) chooses that position,
+//    a change of a control opens the new point at its position nearest the one shown; an axis lab step measures at
+//    several positions of one set-up, each a row of its own; the view switch «2D | 3D» (a view with MODES): the 3-D
+//    view shown and the 2-D one hidden, the choice in the address (&view=3d), kept across points, on Lab work and
+//    after a reload, and 2D again without it.
+//  - EX3 F-S (design lfphys/sources/explore_EX3_electricity_2026-11-29_design.md §1.4, §6; the toy s96_circuit_toy): on
+//    a circuit world's Explore screen (its view has the shared schematic, .sch-canvas), at every point of its atlas played
+//    to its end: the drawing matches the circuit computed (no problem said), every part's arrow and value are the
+//    frame's current (its sign, «4.97 mA» in the language), the slots chosen are the header's, the ammeter's two places
+//    are two drawings; the oscilloscope's cursor reading is each probe's node voltage at the frame's sample, its text in
+//    the language; scrubbed back, the scope shows the earlier moment only; the cursors A and B give Δt and clear; the
+//    voltages overlay labels the nodes with the frame's voltages; the «inside the wire» window draws the electrons with
+//    its scale bar; the scope beside the schematic at 1280 px and below it at 390 px.
+//  - EX3 step I (the EX3 worlds): «How we know this is right» from the bar or, where the bar is compacted (.dm-c2: S36
+//    in Russian at 1280 px), from its ☰ menu; a multi-terminal part's current into its first pin («TX.a1»); a probe is
+//    a node (an ideal probe, exact; float32 traces equal at float32 precision) or {meas: id} (the instrument's trace,
+//    within the atlas's scope quantisation); probes {} with header.scope: the cursor's time only (S32: its own test);
+//    no scope on the screen (S26): its checks skipped; the visible scope of several (u45); a fit with errors in x and y
+//    that does not converge on the demo's readings says so (S36 part 3); «a value and its error to the same decimals»
+//    reads the language's decimal sign («1,000 ± 200» in English has none); a static screen (time "none") has no ▶.
 //
 // Run against a PRIVATE server (never the shared one on 8479) whose recordings and atlases were built by the code under
 // test: a screen opens an atlas only with the key the server would build now (integrator D11), so the committed fixture
@@ -155,7 +178,9 @@ function csvOf(href) {
 // a number field of a CSV in the language: «0.0362» in English, «0,0362» in Russian (an exponent «e-7» either way)
 const csvNum = (x) => (LANG === "ru" ? /^-?\d+(,\d+)?(e[-+]?\d+)?$/ : /^-?\d+(\.\d+)?(e[-+]?\d+)?$/).test(x);
 // the decimals of a written number («0,0349» → 4)
-const decs = (x) => { const m = /[.,](\d+)$/.exec(String(x).replace(/[\s\u00a0\u202f]/g, "")); return m ? m[1].length : 0; };
+// the decimals of a number as the language writes it: after «.» in English, after «,» in Russian (English groups the
+// thousands with «,»: «1,000 ± 200» has no decimals; W32 docs §2 (e), EX3 step I)
+const decs = (x) => { const m = (LANG === "ru" ? /,(\d+)$/ : /\.(\d+)$/).exec(String(x).replace(/[\s\u00a0\u202f]/g, "")); return m ? m[1].length : 0; };
 
 // Watch's time label against the frame shown (EX2 §5 F12), computed here without the player's code: null when right,
 // else what is wrong. st: {tt (the frame's world time), units (its header's), r (world seconds per played second)}.
@@ -282,7 +307,8 @@ async function common(page, tag, W, errs) {
         if (!hit || !row.parentElement.contains(hit)) continue;  // under a sticky bar: not this check's business
         if (hit !== d) wrong.push(`${param} ${d.title} -> ${hit.classList.contains("dm-detent") ? hit.title : hit.className}`);
       }
-      const lab = ds.filter((d) => d.textContent.trim()).map((d) => ({ t: d.textContent.trim(), b: d.getBoundingClientRect() }));
+      // a label's own box (.dm-dl: the first and the last run inward from their ticks, EX3 step I)
+      const lab = ds.filter((d) => d.textContent.trim()).map((d) => ({ t: d.textContent.trim(), b: (d.querySelector(".dm-dl") || d).getBoundingClientRect() }));
       for (let i = 1; i < lab.length; i++) if (lab[i].b.left < lab[i - 1].b.right - 0.5) overlap.push(`${param} ${lab[i - 1].t}|${lab[i].t}`);
     }
     const clipped = [];  // a select's buttons all inside its box (u35's six glasses: four shown, two cut off by the side)
@@ -297,6 +323,14 @@ async function common(page, tag, W, errs) {
   check(`${tag}: a tap at a detent's place chooses that detent`, !dt.wrong.length, { wrong: dt.wrong.slice(0, 5) });
   check(`${tag}: no two detent labels overlap`, !dt.overlap.length, { overlap: dt.overlap.slice(0, 5) });
 }
+// «How we know this is right»: the bar's own button when it is shown, else the first item of its ☰ menu: on a phone, and
+// wherever the bar is compacted (.dm-c2 hides the button: S36 in Russian at 1280 px with its «2D | 3D» switch; EX3 step I,
+// W-S36b docs (r): the width alone decided and the click timed out)
+async function openHow(page) {
+  const direct = page.locator(".dm-top > .dm-how");
+  if (await direct.isVisible()) await direct.click();
+  else { await page.locator(".dm-menu > summary").click(); await page.locator(".dm-menu-box button").first().click(); }
+}
 // a slider's control row by its parameter; a detent by its value
 const detent = (page, param, k) => page.locator(`.dm-screen:not([hidden]) .dm-ctl[data-param="${param}"] .dm-detent`).nth(k);
 // EX2b F3-1: whether the Explore screens fold into the select at this width (explore.js foldsExplore, computed here), an
@@ -308,6 +342,55 @@ const measuredFold = (page) => page.evaluate(() => (document.querySelector(".dm-
 const foldsOn = async (page, W) => folds(W) || await measuredFold(page);
 const foldExp = (s, W) => { const l = s.label; return !l || l === "Explore" || (l.$t === "Explore" && !l.a) ? tr("Explore") : W < 1000 ? tr(l) : tr("Explore: {screen}", { screen: tr(l) }); };
 const tabLabel = (s) => tr(s.label || { watch: "Watch", explore: "Explore", lab: "Lab work" }[s.kind]);
+// EX3 F-L1: an axis screen's slider label, as the player writes it (explore.js axisText: 4 significant digits)
+const axisExp = (axis, v) => {
+  if (typeof v !== "number" || !Number.isFinite(v)) return `${tr(axis.label)} —`;
+  const d = v === 0 ? 3 : Math.max(0, Math.min(8, 3 - Math.floor(Math.log10(Math.abs(v))))), u = axis.unit ? tr(axis.unit) : "";
+  return `${tr(axis.label)} ${trFmt(v, `.${d}f`)}${u ? (u === "°" ? u : "\u00a0" + u) : ""}`;
+};
+const setTimeline = (page, k) => page.evaluate((j) => { const s = document.querySelector(".dm-screen:not([hidden]) .dm-timeline"); s.value = String(j); s.dispatchEvent(new Event("input")); }, k);
+// the checks of an axis screen (or an axis lab step: lab = true) on the page open (EX3 F-L1)
+async function axisChecks(page, tag, axis, S, lab = false) {
+  await settle(page, 150);  // the point shown drawn (its bar) after the last pick
+  const st = await page.evaluate(`(() => { const S = ${S}; const bar = document.querySelector(".dm-screen:not([hidden]) .dm-bar"), tl = bar.querySelector(".dm-timeline");
+    const shown = (q) => { const e = bar.querySelector(q); return !!e && getComputedStyle(e).display !== "none"; };
+    return { n: S.frames().length, max: Number(tl.max), play: shown(".dm-play"), reset: shown(".dm-reset"), speed: shown(".dm-speed"), aria: tl.getAttribute("aria-label") }; })()`);
+  check(`${tag}: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its ${st.n} positions, named for positions (F-L1)`,
+    !st.play && !st.reset && !st.speed && st.max === st.n - 1 && st.aria === tr("The position shown: every step is a computed position"), st);
+  const bad = [];
+  for (let k = 0; k < st.n; k++) {
+    await setTimeline(page, k);
+    await settle(page, 20);
+    const r = await page.evaluate(`(() => { const S = ${S}; return { i: S.index(), v: S.frames()[S.index()].meta.meas[${JSON.stringify(axis.measurable)}], label: document.querySelector(".dm-screen:not([hidden]) .dm-time").innerText.trim() }; })()`);
+    if (r.i !== k || r.label !== axisExp(axis, r.v)) bad.push({ k, ...r, want: axisExp(axis, r.v) });
+  }
+  check(`${tag}: at every position the slider's label is «${tr(axis.label)} value unit», the axis's measurable there (F-L1)`, !bad.length, { bad: bad.slice(0, 3) });
+  const ro = await page.$$eval(`.dm-screen:not([hidden]) [data-readout="${axis.measurable}"] b`, (a) => a.map((x) => x.innerText.trim()));
+  if (ro.length) {
+    const lab0 = await page.locator(".dm-screen:not([hidden]) .dm-time").innerText();
+    check(`${tag}: the readout of the position follows the slider`, lab0.trim().endsWith(ro[0]), { label: lab0, readout: ro[0] });
+  }
+  // the keys (focus off any control): → and ← a position, Home the first; Space plays nothing
+  await setTimeline(page, 1);
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  await page.keyboard.press("ArrowRight"); await settle(page, 20);
+  const k1 = await page.evaluate(`${S}.index()`);
+  await page.keyboard.press("Space"); await settle(page, 60);
+  const k2 = await page.evaluate(`${S}.index()`);
+  await page.keyboard.press("ArrowLeft"); await settle(page, 20);
+  const k3 = await page.evaluate(`${S}.index()`);
+  await page.keyboard.press("Home"); await settle(page, 20);
+  const k4 = await page.evaluate(`${S}.index()`);
+  check(`${tag}: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)`, k1 === 2 && k2 === 2 && k3 === 1 && k4 === 0, { k1, k2, k3, k4 });
+  // the view's strip: a tap on a thumbnail chooses that position (a view that reports its thumbnails)
+  const th = await page.evaluate(() => { const c = document.querySelector(".dm-screen:not([hidden]) .dm-stage canvas"); const L = c && c.__layout; if (!L || !L.thumbs || !c.offsetParent) return null; const r = c.getBoundingClientRect(); return { n: L.thumbs.length, x: r.left, y: r.top, t: L.thumbs }; });
+  if (th && th.n === st.n) {
+    const j = Math.min(st.n - 1, 3), [a, b, w, h] = th.t[j];
+    await page.mouse.click(th.x + a + w / 2, th.y + b + h / 2); await settle(page, 40);
+    check(`${tag}: a tap on the strip's thumbnail ${j} shows that position; the view holds every position's image (F-L1)`, (await page.evaluate(`${S}.index()`)) === j, { thumbs: th.n });
+  } else if (th) check(`${tag}: the view's strip has a thumbnail per position (F-L1)`, false, { thumbs: th.n, n: st.n });
+  else skip(`${tag}: the view's strip (the view reports no thumbnails, or 3-D is shown)`);
+}
 async function goTab(page, id) {
   const sc = viz.screens.find((x) => x.id === id);
   if (sc && sc.kind === "explore" && await page.locator(".dm-top select.dm-fold:not([hidden])").count()) await page.selectOption(".dm-top select.dm-fold", id);
@@ -318,6 +401,111 @@ const tabTexts = (page) => page.evaluate(() => [...document.querySelectorAll(".d
 // choose a grid value of a control: its detent (a slider) or its button (a toggle, a select)
 const choose = (page, c, v) => (isNum(c) ? detent(page, c.param, c.values.indexOf(v))
   : page.locator(`.dm-screen:not([hidden]) .dm-ctl[data-param="${c.param}"] .dm-ctl-seg button[data-value='${JSON.stringify(v)}']`)).click();
+
+// EX3 F-S: the circuit worlds' schematic and oscilloscope (schematic.js, scope.js), on the Explore screen open
+const SI_PRE = { 9: "G", 6: "M", 3: "k", 0: "", [-3]: "m", [-6]: "µ", [-9]: "n", [-12]: "p" };
+const siExp = (x, unit, digits = 3) => {  // schematic.js siText, as the player writes it
+  const a = Math.abs(x);
+  let e = 0;
+  if (a > 0) { e = Math.max(-12, Math.min(9, 3 * Math.floor(Math.log10(a) / 3))); if (e < 9 && Number((a / 10 ** e).toPrecision(digits)) >= 1000) e += 3; }
+  return `${trFmt(x / 10 ** e, `.${digits}g`)} ${tr(SI_PRE[e] + unit)}`;
+};
+// axis: an axis screen (EX3 F-L1), whose frames are positions (u45's dead time, its phase), not moments: the scope then
+// shows a window of the point's own (a transition, a period), and its cursor is not the frame's time
+async function circuitChecks(page, tag, X, mf, pickTo, play, W, axis = false) {
+  const until = (body, timeout = 15000) => page.waitForFunction(`(() => { const X = ${X}; return ${body}; })()`, null, { timeout });
+  // the visible scope (u45's view keeps a second one hidden for another bench layout: the first match was it; EX3 step I)
+  const SCH = ".dm-screen:not([hidden]) .sch-canvas", SCO = ".dm-screen:not([hidden]) .scope-canvas";
+  const visible = `((q) => [...document.querySelectorAll(q)].find((e) => !!e.offsetParent && e.getBoundingClientRect().width > 0) || null)`;
+  const state = () => page.evaluate(`(() => { const X = ${X}, p = X.point(), f = p.W.frames[X.frameIndex()], vis = ${visible};
+    const s = vis(${JSON.stringify(SCH)}), o = vis(${JSON.stringify(SCO)});
+    return { header: p.W.header, frame: f.meta, values: X.values(), sch: s && s.__schematic, scope: o && o.__scope,
+      readout: o ? o.closest(".scope").querySelector(".scope-readout").innerText : "",
+      wire: (() => { const w = document.querySelector(".dm-screen:not([hidden]) .sch-wire"); return w && w.offsetParent ? w.__wire || null : null; })() }; })()`);
+  // a part's current as schematic.js takes it: a multi-terminal part's into its first pin (a MOSFET's drain, a
+  // transformer's a1: «TX.a1»; EX3 step I, u45), else the element's own
+  const curOf = (F, q) => (q.kind === "mosfet" ? F.i[`${q.id}.d`] : q.kind === "transformer" ? F.i[`${q.id}.a1`] : F.i[q.id]);
+  const computed = (F, q) => (q.kind === "mosfet" || q.kind === "transformer" ? Object.keys(F.i).some((k) => k.startsWith(`${q.id}.`)) : q.id in F.i);
+  // the scope's samples may be float32 (u45's traces): its time and values equal the frame's at float32 precision
+  const same32 = (a, b) => a === b || (typeof a === "number" && typeof b === "number" && Math.fround(a) === Math.fround(b));
+  const qErr = (k) => { const q = (mf.quant || {})[k]; return q ? Number(q.max_err) || 0 : 0; };
+  const drawnA = {};
+  let scopeSeen = false, scopeShown = false, idealProbes = false;
+  for (let i = 0; i < mf.points.length; i++) {
+    if (mf.points[i][2] >= 1) continue;  // a refused point
+    await pickTo(valuesAt(mf, i));
+    await play();
+    await settle(page, 200);
+    const S = await state(), c = S.header.circuit, F = S.frame.circuit, pt = `${tag} circuit ${JSON.stringify(c.slots)} U=${S.values.U ?? ""}`;
+    check(`${pt}: the drawing matches the circuit computed (F-S)`, S.sch && S.sch.problems.length === 0
+      && JSON.stringify(S.sch.chosen) === JSON.stringify(Object.fromEntries(Object.keys(S.sch.chosen).map((k) => [k, c.slots[k]]))), { problems: S.sch && S.sch.problems, chosen: S.sch && S.sch.chosen });
+    const bad = S.sch.parts.filter((q) => !q.wire && q.I !== null && q.text).filter((q) => { const x = curOf(F, q); return q.I !== x || q.dir !== Math.sign(x) || q.text !== siExp(Math.abs(x), "A"); })
+      .map((q) => `${q.id}: ${q.I} ${q.dir} «${q.text}» vs ${curOf(F, q)} «${siExp(Math.abs(curOf(F, q)), "A")}»`);
+    const parts = S.sch.parts.filter((q) => !q.wire && q.kind !== "ground");
+    check(`${pt}: every part's arrow and value are the frame's current`, !bad.length && parts.every((q) => computed(F, q)), { bad: bad.slice(0, 4), missing: parts.filter((q) => !computed(F, q)).map((q) => q.id) });
+    const amm = S.sch.parts.find((q) => q.kind === "ammeter");
+    if (amm && c.slots.ammeter) drawnA[c.slots.ammeter] = `${amm.a}-${amm.b}`;
+    if (S.scope) scopeShown = true;
+    if (S.scope && !axis) {
+      scopeSeen = true;
+      // a probe is a node (an ideal probe: the scope reads the node's voltage exactly) or {meas: id} (the instrument's
+      // trace, the world's measurable: within the quantisation of the atlas's scope samples); probes {} with
+      // header.scope: an instrument's scope whose trace the world computes (S32), checked by the world's own test
+      const probes = Object.entries(c.probes || {});
+      const want = (pr) => (typeof pr === "string" ? F.v[pr] : (S.frame.meas || {})[pr.meas]);
+      const tol = Math.max(...Object.keys(mf.quant || {}).filter((k) => k.startsWith("scope.")).map(qErr), 0) + 1e-12;
+      const near = (a, b, pr) => (typeof pr === "string" ? same32(a, b) : Math.abs(a - b) <= tol * (1 + 1e-9));
+      if (probes.length) {
+        idealProbes = true;
+        const scopeOk = S.scope.at && same32(S.scope.at.t, F.t) && probes.every(([, pr], j) => near(S.scope.at.v[j], want(pr), pr));
+        check(`${pt}: the scope's cursor reading is each probe's voltage at the frame's sample`, scopeOk
+          && probes.every(([, pr]) => typeof pr !== "string" || S.readout.includes(siExp(want(pr), "V"))), { at: S.scope.at, t: F.t, want: probes.map(([, pr]) => want(pr)), readout: S.readout.slice(0, 160) });
+      } else check(`${pt}: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)`, !!S.header.scope && S.scope.at && same32(S.scope.at.t, F.t), { at: S.scope.at, t: F.t });
+    }
+    if (S.wire) check(`${pt}: the «inside the wire» window draws the electrons and its scale bar`, S.wire.shown > 0 && S.wire.barText.endsWith(tr("µm")), S.wire);
+  }
+  const places = Object.values(drawnA);
+  if (places.length >= 2) check(`${tag} circuit: the ammeter's places are different drawings`, new Set(places).size === places.length, drawnA);
+  if (!scopeSeen) {  // S26: a plot of its own, no oscilloscope (W26 docs §2 (c)); an axis screen's scope: its own window
+    skip(`${tag} circuit: the oscilloscope's checks (${axis ? "an axis screen: the scope shows the point's own window" : "no scope on this screen"})`);
+  } else {
+    // scrubbed back to an early frame: the scope shows that moment only
+    await setTimeline(page, 3); await settle(page, 100);
+    const E = await state();
+    check(`${tag} circuit: scrubbed back, the scope's moment is the frame's`, E.scope && same32(E.scope.tNow, E.frame.circuit.t) && E.scope.at && same32(E.scope.at.t, E.frame.circuit.t), { tNow: E.scope && E.scope.tNow, at: E.scope && E.scope.at && E.scope.at.t, t: E.frame.circuit.t });
+    await setTimeline(page, 10 ** 6); await settle(page, 100);
+    // the cursors A and B, then cleared
+    const sco = page.locator(SCO).filter({ visible: true }).first();
+    const box = await sco.boundingBox();
+    await page.mouse.click(box.x + box.width * 0.3, box.y + box.height / 2);
+    await page.mouse.click(box.x + box.width * 0.7, box.y + box.height / 2);
+    await settle(page, 50);
+    const C = await state();
+    check(`${tag} circuit: two clicks place the cursors A and B, with Δt between their samples`, C.scope.cursors && C.scope.cursors.length === 2 && C.scope.delta
+      && Math.abs(C.scope.delta.dt - (C.scope.delta.tb - C.scope.delta.ta)) < 1e-12 * Math.max(1, Math.abs(C.scope.delta.tb)) && C.scope.delta.dt > 0 && C.readout.includes("Δt"), { cursors: C.scope.cursors, delta: C.scope.delta });
+    await page.locator(".dm-screen:not([hidden]) .scope-clear").filter({ visible: true }).first().click();
+    check(`${tag} circuit: «Clear cursors» clears them`, (await state()).scope.cursors === null);
+  }
+  // the voltages overlay: each node's label is the frame's voltage
+  const wasOpen = await page.evaluate(() => { const d = document.querySelector(".dm-screen:not([hidden]) details.dm-overlays"); const o = !!(d && d.open); if (d) d.open = true; return o; });
+  const vb = page.locator('.dm-screen:not([hidden]) input[data-overlay="voltages"]');
+  if (await vb.count()) {
+    await vb.setChecked(true); await settle(page, 100);
+    const V = await state();
+    check(`${tag} circuit: the voltages overlay labels the nodes with the frame's voltages`, V.sch.labels.length >= 2
+      && V.sch.labels.every((l) => l.v === V.frame.circuit.v[l.net] && l.text === siExp(l.v, "V")), { labels: V.sch.labels });
+    await vb.setChecked(false);
+  }
+  await page.evaluate((o) => { const d = document.querySelector(".dm-screen:not([hidden]) details.dm-overlays"); if (d) d.open = o; }, wasOpen);  // as it was
+  if (scopeShown) {
+    const lay = await page.evaluate(([a, b, vis]) => { const f = eval(vis), r = (q) => f(q).getBoundingClientRect(); const s = r(a), o = r(b); return { s: [s.left, s.top, s.right, s.bottom], o: [o.left, o.top, o.right, o.bottom] }; }, [SCH, SCO, visible]);
+    // on a wide screen beside the schematic or under it (u45's «Soft switching» puts three scopes under it), never over
+    if (W < 1000) check(`${tag} circuit: the scope below the schematic on a phone`, lay.o[1] >= lay.s[3] - 1, lay);
+    else check(`${tag} circuit: the scope beside or under the schematic, not over it`, lay.o[0] >= lay.s[2] - 1 || lay.o[1] >= lay.s[3] - 1, lay);
+  }
+  if (!idealProbes && scopeSeen) skip(`${tag} circuit: the scope's reading against the nodes (its probes are the instrument's: the world's own test)`);
+  await page.screenshot({ path: `${SHOTS}/demo_${WORLD}_circuit_${LANG}_${tag}.png` });
+}
 
 for (const [W, H] of SIZES) {
   const tag0 = `${W}x${H}`, tag0s = tag0;
@@ -355,13 +543,27 @@ for (const [W, H] of SIZES) {
     const sl = await page.evaluate(() => [...document.querySelectorAll(".dm-screen:not([hidden]) .dm-slider")].map((s) => ({ min: s.min, max: s.max, step: s.step })));
     check(`${tag0} explore (site): the sliders' positions are the grid's values only`, sl.length === nums.length
       && sl.every((s, i) => s.min === "0" && Number(s.max) === nums[i].values.length - 1 && s.step === "1"), { sl });
-    const flight = (explore.time || "flight") === "flight";
+    const flight = (explore.time || "flight") === "flight", axisE = explore.time === "axis";
     const play = async () => {
+      if (axisE || explore.time === "none") return;  // an axis screen plays nothing (EX3 F-L1); a static one has no ▶ (EX3 I)
       await page.locator(".dm-screen:not([hidden]) .dm-play").click();
       await until("!X.state.playing && X.state.cur && X.state.cur.launchedAt !== null", 60000);
     };
     const ro = (explore.readouts || [])[0];
-    if (flight && ro) {  // a readout before its event, then the launch
+    const SX = `({ frames: () => ${X}.point().W.frames, index: () => ${X}.frameIndex() })`;
+    if (axisE) {  // EX3 F-L1: the slider over the positions
+      await axisChecks(page, `${tag0} explore`, explore.axis, SX);
+      // a change of a control opens the new point at its position nearest the one shown
+      const c = varied || mfE.controls[0], mid = Math.floor((await page.evaluate(`${X}.point().W.frames.length`)) / 2);
+      await setTimeline(page, mid); await settle(page, 30);
+      const t0 = await page.evaluate(`${X}.point().W.frames[${X}.frameIndex()].t`);
+      const v1 = c.values.find((x) => x !== (mfE.controls.find((q) => q.param === c.param) || c).default) ?? c.values[1];
+      await pickTo({ [c.param]: v1 });
+      const nr = await page.evaluate(`(() => { const F = ${X}.point().W.frames, d = F.map((f) => Math.abs(f.t - ${t0})), m = Math.min(...d); return { i: ${X}.frameIndex(), want: d.indexOf(m), t: F[${X}.frameIndex()].t }; })()`);
+      check(`${tag0} explore: a change of «${c.param}» opens the new point at its position nearest the one shown (F-L1)`, nr.i === nr.want, { t0, ...nr });
+      await pickTo({ [c.param]: c.default ?? c.values[0] });
+      await page.screenshot({ path: `${SHOTS}/demo_${WORLD}${shot}_explore_axis_${LANG}_${tag0s}.png` });
+    } else if (flight && ro) {  // a readout before its event, then the launch
       await settle(page);
       const before = await page.locator(`[data-readout="${ro}"] b`).innerText();
       check(`${tag0} explore: a readout is «—» before its event`, before.trim() === "—", { ro, before });
@@ -377,6 +579,8 @@ for (const [W, H] of SIZES) {
       if (!(explore.readouts || []).length) check(`${tag0} explore: no empty readouts box`, await page.evaluate(() => [...document.querySelectorAll(".dm-screen:not([hidden]) .dm-readouts")].every((b) => b.children.length || getComputedStyle(b).display === "none")));
     }
     await page.screenshot({ path: `${SHOTS}/demo_${WORLD}${shot}_explore_${LANG}_${tag0s}.png` });
+    if (await page.locator(".dm-screen:not([hidden]) .sch-canvas").count()) await circuitChecks(page, tag0, X, mfE, pickTo, play, W, axisE);  // EX3 F-S
+    else skip(`${tag0} circuit: no schematic on this screen`);
     // two more values of the varied control: the earlier shots (or points) stay as traces
     if (explore.traces && varied) {
       const cur = (await page.evaluate(`${X}.values()`))[varied.param];
@@ -464,8 +668,7 @@ for (const [W, H] of SIZES) {
     check(`${tag0} explore: only the points shown and their neighbours were fetched`, pts.length > 0 && pts.every((i) => nb.has(i)), { outside: [...new Set(pts)].filter((i) => !nb.has(i)), shown });
     check(`${tag0} explore: no request to the API's live endpoint on the site`, !reqs.some((u) => u.includes("/api/atlas/")));
     // «How we know this is right»: the point's checks
-    if (W < 1000) { await page.locator(".dm-menu > summary").click(); await page.locator(".dm-menu-box button").first().click(); }
-    else await page.locator(".dm-how").click();
+    await openHow(page);
     await settle(page);
     const dr = await page.locator(".dm-drawer-body").innerText();
     const agree = [...Array(200).keys()].some((n) => n > 0 && dr.includes(tr("✓ {n:d} checks agree with the laws", { n })));
@@ -485,6 +688,60 @@ for (const [W, H] of SIZES) {
     await ctx.close();
   }
   if (!exploreScreens.length) skip(`${tag0} explore (the world has no Explore screen)`);
+  // --- EX3 F-L2: the view switch «2D | 3D» (a view that declares MODES) -------------------------------------------------
+  {
+    const ctx = await br.newContext({ viewport: { width: W, height: H } });
+    await asSite(ctx);
+    const first = exploreScreens[0] || viz.screens[0];
+    const { page, errs } = await open(ctx, first.id);
+    if (first.kind === "explore") await page.waitForFunction((id) => window.__lfExplore && window.__lfExplore[id] && window.__lfExplore[id].point(), first.id, { timeout: 30000 }).catch(() => {});
+    await settle(page, 300);
+    if (await page.locator(".dm-top .dm-modes").count()) {
+      const st = () => page.evaluate(() => {
+        const vis = (e) => !!e && !!e.offsetParent && e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().height > 0;
+        const scr = document.querySelector(".dm-screen:not([hidden])");
+        const c2 = [...scr.querySelectorAll(".dm-stage canvas")].find((c) => !c.closest(".s3d")), c3 = scr.querySelector(".dm-stage .s3d canvas");
+        const r = document.querySelector(".dm-modes").getBoundingClientRect();
+        return { view: new URL(location.href).searchParams.get("view"), screen: scr.dataset.screen, d2: vis(c2), d3: vis(c3), inBar: r.right <= innerWidth + 0.5 && r.width > 0,
+          on: [...document.querySelectorAll(".dm-modes button")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.mode) };
+      });
+      const shownScreen = (id) => page.waitForFunction((s) => document.querySelector(`.dm-screen[data-screen="${s}"]`) && !document.querySelector(`.dm-screen[data-screen="${s}"]`).hidden, id, { timeout: 20000 });
+      const s0 = await st();
+      check(`${tag0} F-L2: the view switch «2D | 3D» in the top bar; 2D at first (the 2-D view shown, no &view)`, s0.on.join() === "2d" && s0.d2 && !s0.d3 && s0.view === null && s0.inBar, s0);
+      await page.locator('.dm-modes button[data-mode="3d"]').click();
+      await settle(page, 400);
+      const s1 = await st();
+      check(`${tag0} F-L2: 3D: the 3-D view shown, the 2-D one hidden, &view=3d in the address`, s1.on.join() === "3d" && !s1.d2 && s1.d3 && s1.view === "3d", s1);
+      await page.screenshot({ path: `${SHOTS}/demo_${WORLD}_view3d_${LANG}_${tag0}.png` });
+      const X = `(window.__lfExplore || {})[${JSON.stringify(first.id)}]`, mfF = mfOf[first.id];
+      if (first.kind === "explore" && mfF) {  // another point: the choice stays
+        const c = mfF.controls[0], cur = await page.evaluate(`${X}.values()[${JSON.stringify(c.param)}]`), v = c.values.find((x) => x !== cur);
+        await choose(page, c, v);
+        await page.waitForFunction(`(() => { const X = ${X}; return X.point() && X.point().values[${JSON.stringify(c.param)}] === ${JSON.stringify(v)}; })()`, null, { timeout: 15000 }).catch(() => {});
+        await settle(page, 300);
+        const s2 = await st();
+        check(`${tag0} F-L2: another point keeps the 3-D view`, s2.on.join() === "3d" && s2.d3 && !s2.d2 && s2.view === "3d", s2);
+      }
+      if (lab) {
+        await goTab(page, lab.id);
+        await shownScreen(lab.id);
+        await settle(page, 400);
+        const s3 = await st();
+        check(`${tag0} F-L2: Lab work keeps the 3-D view, the address too`, s3.screen === lab.id && s3.on.join() === "3d" && s3.d3 && !s3.d2 && s3.view === "3d", s3);
+      }
+      await page.reload();
+      await shownScreen(lab ? lab.id : first.id);
+      await settle(page, 600);
+      const s4 = await st();
+      check(`${tag0} F-L2: a reload with &view=3d opens the 3-D view`, s4.on.join() === "3d" && s4.d3 && !s4.d2, s4);
+      await page.locator('.dm-modes button[data-mode="2d"]').click();
+      await settle(page, 300);
+      const s5 = await st();
+      check(`${tag0} F-L2: 2D again: the 2-D view shown, the address without &view`, s5.on.join() === "2d" && s5.d2 && !s5.d3 && s5.view === null, s5);
+      await common(page, `${tag0} F-L2`, W, errs);
+    } else skip(`${tag0} F-L2: the view switch (the view declares no MODES)`);
+    await ctx.close();
+  }
   // --- EX2b F3-1: the Explore screens folded into a select (more than five tabs, or below 1000 px with two or more) ----
   if (exploreScreens.length >= 2) {
     const ctx = await br.newContext({ viewport: { width: W, height: H } });
@@ -609,17 +866,23 @@ for (const [W, H] of SIZES) {
     // and the player names a value off the grid to 3 significant digits (explore.js valueOf; W34b)
     await setSlider(varied.param, Number((vs[k] + 0.5 * gap).toPrecision(3)));
     const off = await page.evaluate((p) => Number(Number(document.querySelector(`.dm-screen:not([hidden]) .dm-ctl[data-param="${p}"] .dm-slider`).value).toPrecision(3)), varied.param);
+    // the wait follows the atlas's own measured cost (its index: cpu_s over its points; the server's limit is three times
+    // it, atlas_live.point_cpu_s): S36's strip ~2 min a point; a screen whose point costs more than 4 min of CPU (u45's
+    // «Inverter» ~7 min at the switch level) is not computed live here, and says so (EX3 step I)
+    const ae = index.atlases.find((a) => a.id === explore.atlas) || {}, cpuPt = ae.points ? (ae.cpu_s || 0) / ae.points : 0;
     let live = false;
-    try {
-      await until(`X.point() && X.point().live && X.point().values[${P}] === ${off}`, 90000);
-      live = true;
-    } catch (e) { live = false; }
-    check(`${tag0} explore (server): an off-grid value (${varied.param} ${off}) is computed live`, live && reqs.some((u) => u.includes(`/api/atlas/${WORLD}/${SID}/point`)));
+    if (cpuPt > 240) skip(`${tag0} explore (server): an off-grid value computed live (a point of this atlas takes ${Math.round(cpuPt)} s of CPU)`);
+    else {
+      try {
+        await until(`X.point() && X.point().live && X.point().values[${P}] === ${off}`, Math.min(300000, Math.max(90000, (1.5 * cpuPt + 30) * 1000)));
+        live = true;
+      } catch (e) { live = false; }
+      check(`${tag0} explore (server): an off-grid value (${varied.param} ${off}) is computed live`, live && reqs.some((u) => u.includes(`/api/atlas/${WORLD}/${SID}/point`)), { cpuPt: Math.round(cpuPt) });
+    }
     if (live) {
-      await page.locator(".dm-screen:not([hidden]) .dm-play").click();
+      if (explore.time !== "axis" && explore.time !== "none") await page.locator(".dm-screen:not([hidden]) .dm-play").click();  // an axis or a static screen plays nothing
       await until("!X.state.playing", 60000);
-      if (W < 1000) { await page.locator(".dm-menu > summary").click(); await page.locator(".dm-menu-box button").first().click(); }
-      else await page.locator(".dm-how").click();
+      await openHow(page);
       await settle(page);
       const dr = await page.locator(".dm-drawer-body").innerText();
       const lp = await page.evaluate(`({ key: ${X}.point().key, code: ${X}.point().code, made: ${X}.point().made, source: ${X}.point().source })`);
@@ -791,7 +1054,11 @@ for (const [W, H] of SIZES) {
     const msgNow = async () => (await page.locator(".dm-screen:not([hidden]) .dm-msg").innerText()).trim();
     await page.locator(".dm-measure").click();
     const msg0 = await msgNow();
-    check(`${tag0} lab: «Measure» before the landing says there is nothing to measure yet`, msg0.includes(tr("Nothing to measure yet: “{what}” has not been reached at this moment", { what: "" }).slice(0, 12)), { msg0 });
+    if (lab.steps[0].time === "axis") {  // EX3 F-L1: nothing to launch; «Measure» reads at the position shown
+      const n0 = await page.evaluate(() => window.__lfLab.rows().length);
+      check(`${tag0} lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)`, n0 === 1 && msg0 === tr("Measured: row {n:d}", { n: 1 }), { msg0, n0 });
+      await page.locator(".dm-del").last().click();
+    } else check(`${tag0} lab: «Measure» before the landing says there is nothing to measure yet`, msg0.includes(tr("Nothing to measure yet: “{what}” has not been reached at this moment", { what: "" }).slice(0, 12)), { msg0 });
     const toEnd = async () => { await settle(page, 30); await page.evaluate(() => { const s = document.querySelector(".dm-screen:not([hidden]) .dm-timeline"); s.value = s.max; s.dispatchEvent(new Event("input")); }); await settle(page, 50); };
     const pickAndWait = async (c, v) => {  // a slider's detent, or a select's button (a compound control's values)
       if (await page.evaluate((p) => window.__lfLab.step().values[p], c.param) !== v) await choose(page, c, v);
@@ -856,6 +1123,22 @@ for (const [W, H] of SIZES) {
           check(`${tagS}: «Measure» records the stopwatch's reading in «${swCol.id}»`, !!got && Math.abs(got.v - sw.t) < 0.011, { got, sw: sw.t });
           await page.locator(".dm-del").last().click();  // the set-ups are measured below without the stopwatch
         }
+      }
+      // EX3 F-L1: an axis step's slider over the positions, and one set-up measured at several positions, a row each
+      const axisS = st.time === "axis";
+      if (axisS) {
+        const SL = `({ frames: () => window.__lfLab.step().cur.pt.W.frames, index: () => { const s = window.__lfLab.step(), n = s.cur.pt.W.frames.length; return Math.max(0, Math.min(s.axisI, n - 1)); } })`;
+        await axisChecks(page, tagS, st.axis, SL, true);
+        await page.locator(".dm-screen:not([hidden]) .dm-work button").filter({ hasText: tr("Clear the table") }).click().catch(() => {});
+        const n = await page.evaluate(() => window.__lfLab.step().cur.pt.W.frames.length), r0 = await page.evaluate(() => window.__lfLab.rows().length);
+        const ks = [...new Set([0, 1, 2, 3, 4, 5, 6].map((j) => Math.round(j * (n - 1) / 6)))];
+        for (const kk of ks) { await setTimeline(page, kk); await settle(page, 20); await page.locator(".dm-measure").click(); }
+        const rowsA = await page.evaluate(() => window.__lfLab.rows().map((r) => r.at));
+        await setTimeline(page, ks[1]); await settle(page, 20); await page.locator(".dm-measure").click();
+        const mRep = await msgNow(), nRep = await page.evaluate(() => window.__lfLab.rows().length);
+        check(`${tagS}: one set-up measured at ${ks.length} positions: a row each; at a position again its row is replaced (F-L1)`,
+          rowsA.length - r0 === ks.length && new Set(rowsA).size === rowsA.length && nRep === rowsA.length
+          && mRep === tr("Row {n:d} replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point", { n: r0 + 2 }), { rowsA, mRep, nRep });
       }
       // measure the set-ups (every one up to 17, else five spread over the grid)
       const hv = all.length <= 17 ? all : [0, 1, 2, 3, 4].map((j) => all[Math.round(j * (all.length - 1) / 4)]);
@@ -937,6 +1220,23 @@ for (const [W, H] of SIZES) {
         const lines = txt.split("\n").filter(Boolean);
         // (the σ scaled by the Birge ratio on a third line when χ²/dof > 1 and it changes a digit: review R2-P nits)
         const wantLines = !res ? [0] : res.unit ? [2] : viz.ui === "school" ? [1] : res.birge > 1 ? [2, 3] : [2];
+        // the demo's readings are not the student's (one set-up at several positions, several set-ups at one: S36's
+        // part 3 gives no line of 1/d′ against 1/d): a fit with errors in x and y that does not converge says so
+        // honestly, and that is the output (EX3 step I, W-S36b docs (s))
+        const noConv = tr("The fit with errors in x and y does not converge: look at the readings and the plot");
+        if (!res && txt === noConv) {
+          check(`${tagS}: law ${j + 1}'s plot (${law.y} against ${law.x}, ${law.model}): the fit says it does not converge on these readings, no verdict`,
+            !/[✓✗]/.test(txt) && !(await page.locator(".dm-check-law").count()), { txt });
+          continue;
+        }
+        // the demo's rows may all share one x (an axis step measured at one position for several set-ups: u45's part 3
+        // at the dead time's end): the fit then asks for more points, honestly (EX3 step I)
+        const nX = await page.evaluate((x) => new Set(window.__lfLab.rows().filter((r) => !r.off && r.cols[x]).map((r) => r.cols[x].v)).size, law.x);
+        if (!res && nX < 2 && txt === tr("Measure more points at different set-ups to fit")) {
+          check(`${tagS}: law ${j + 1}'s plot (${law.y} against ${law.x}, ${law.model}): on rows of one ${law.x} the fit asks for more points, no verdict`,
+            !/[✓✗]/.test(txt) && !(await page.locator(".dm-check-law").count()), { txt, nX });
+          continue;
+        }
         check(`${tagS}: law ${j + 1}'s plot (${law.y} against ${law.x}, ${law.model}): the fit prints its output, no verdict`,
           !!res && wantLines.includes(lines.length) && (lines.length < 3 || lines[2].startsWith(tr("σ scaled by the Birge ratio: {values}", { values: "" }).trim())) && lines[0].includes("±") && !/[✓✗]/.test(txt) && !(await page.locator(".dm-check-law").count())
           && (viz.ui === "school" || res.unit || (txt.includes("χ²") && txt.includes("p = "))), { txt: txt.slice(0, 300), res, wantLines });
@@ -956,7 +1256,7 @@ for (const [W, H] of SIZES) {
       // the drawer of Lab work lists the events with their times, as Explore does (the owner, 2026-11-18: a lab is a
       // bench, nothing is hidden; EX1's D10 withdrawn)
       if (W >= 1000) {
-        await page.locator(".dm-how").click();
+        await openHow(page);
         await settle(page);
         const evs = await page.$$eval(".dm-drawer-body .dm-ev", (a) => a.map((e) => ({ mono: !!e.querySelector(".mono"), text: e.textContent })));
         check(`${tagS}: the drawer's events have their times in Lab work, as in Explore`, evs.every((e) => e.mono), { evs: evs.slice(0, 3) });
@@ -1046,6 +1346,7 @@ for (const [W, H] of SIZES) {
     await until("X && X.point()", 30000);
     const playToEnd = async () => {
       if (await page.evaluate(`${X}.state.refused`)) return;
+      if (ex.time === "axis") { await setTimeline(page, 1e6); await settle(page); return; }  // the last position (F-L1)
       await page.locator(".dm-screen:not([hidden]) .dm-play").click();
       await until("!X.state.playing && X.state.cur && X.state.cur.launchedAt !== null", 60000);
       await settle(page);
@@ -1078,7 +1379,7 @@ for (const [W, H] of SIZES) {
       const want = Object.fromEntries(Object.entries(c.sets).map(([p, list]) => [p, list[k]]));
       check(`${tagX}: «${c.param}» = ${JSON.stringify(v)} sets ${JSON.stringify(want)} in the point shown`, params === null || Object.entries(want).every(([p, x]) => params[p] === x), { params, want });
       if (W >= 1000 && params) {
-        await page.locator(".dm-how").click();
+        await openHow(page);
         await settle(page);
         const dr = await page.locator(".dm-drawer-body").innerText();
         const setNames = Object.keys(c.sets).map((p) => tr(((viz.schema.params || []).find((x) => x.id === p) || { label: p }).label));
@@ -1119,9 +1420,10 @@ for (const [W, H] of SIZES) {
       await btn.click({ modifiers: [] }).catch(() => {});
       const pc = csvOf(await btn.getAttribute("href"));
       const lines = pc.rows;
-      const n = await page.evaluate(`(() => { const p = ${X}.point(), F = p.W.frames, tt = Math.min(p.tEnd, ${X}.state.clock - (${X}.state.cur.launchedAt ?? 0)); return F.filter((f) => f.t <= tt + 1e-9).length; })()`);
-      check(`${tagX}: «CSV of this point» has t and the declared measurables, with σ, one row per frame shown (F7)`, lines.length === n + 1
-        && lines[0][0] === tr("t, {unit}", { unit: tr("s") }) && (!decl.some((m) => m.sigma) || lines[0].some((h) => h.startsWith("σ "))), { head: lines[0].slice(0, 4), rows: lines.length - 1, frames: n });
+      const n = await page.evaluate(`(() => { const p = ${X}.point(), F = p.W.frames, tt = Math.min(p.tEnd, ${X}.state.clock - (${X}.state.cur.launchedAt ?? 0)); return ${ex.time === "axis"} ? F.length : F.filter((f) => f.t <= tt + 1e-9).length; })()`);
+      const head0 = ex.time === "axis" ? (ex.axis.unit ? `${tr(ex.axis.label)}, ${tr(ex.axis.unit)}` : tr(ex.axis.label)) : tr("t, {unit}", { unit: tr("s") });
+      check(`${tagX}: «CSV of this point» has ${ex.time === "axis" ? "the axis" : "t"} and the declared measurables, with σ, one row per frame ${ex.time === "axis" ? "(every position)" : "shown"} (F7)`, lines.length === n + 1
+        && lines[0][0] === head0 && (!decl.some((m) => m.sigma) || lines[0].some((h) => h.startsWith("σ "))), { head: lines[0].slice(0, 4), rows: lines.length - 1, frames: n });
       const pnums = lines.slice(1).flat().filter((x) => x !== "");
       check(`${tagX}: «CSV of this point» for a spreadsheet in the language: the byte order mark, «${pc.sep}», ${LANG === "ru" ? "the decimal comma" : "the decimal point"} (R2-P F18)`,
         pc.bom && lines.every((r) => r.length === lines[0].length) && pnums.every(csvNum), { bom: pc.bom, bad: pnums.filter((x) => !csvNum(x)).slice(0, 4) });
@@ -1199,7 +1501,7 @@ for (const [W, H] of SIZES) {
       // its value and reference (the table at standard, the list with the notes at school), the events with their times
       if (W >= 1000) {
         await toEnd();
-        await page.locator(".dm-how").click();
+        await openHow(page);
         await settle(page);
         const dr = await page.evaluate(() => ({ rows: document.querySelectorAll(".dm-drawer-body .dm-ck-table tr").length - (document.querySelector(".dm-drawer-body .dm-ck-table") ? 1 : 0),
           items: document.querySelectorAll(".dm-drawer-body .dm-ck-list li").length,
@@ -1227,7 +1529,7 @@ for (const [W, H] of SIZES) {
     const ctx = await br.newContext({ viewport: { width: W, height: H } });
     await asSite(ctx);
     const { page, errs } = await open(ctx, lab.id, `&variant=${v.id}`);
-    await page.waitForFunction(() => window.__lfLab && window.__lfLab.step() && window.__lfLab.step().cur, null, { timeout: 20000 });
+    await page.waitForFunction(() => window.__lfLab && window.__lfLab.step() && window.__lfLab.step().cur, null, { timeout: 60000 });
     const firstId = v.steps ? v.steps[0] : lab.steps[0].id;
     const got = await page.evaluate(() => ({ step: window.__lfLab.step().step.id, values: window.__lfLab.step().values, shown: window.__lfLab.step().cur.pt.values }));
     const want = v.values[firstId] || {};

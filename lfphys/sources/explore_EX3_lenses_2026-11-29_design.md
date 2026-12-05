@@ -741,6 +741,118 @@ school only (`AGENTS.md` rule 14: one audience per world).
 
 ---
 
+## 10. Notes after the implementation (2026-12-05)
+
+Written after the steps E-L1, E-L2, E-L3, E-L4, F-L, W-S36a and W-S36b (2026-11-29 … 2026-12-05); the text above is kept
+as it was, except where a number is marked here. The open items are in `STATUS.md` V55 (S36's and the lens
+engine's), the remainder in `lfphys/PLAN.md` §4 («after EX3»).
+
+**The owner's answers.** On 2026-12-04 the owner answered §9 (b) («2. да, так подходит», `AGENTS.md` §1): the glass
+is chosen from a wide catalogue of real glasses, and a **model glass** of free n_d and ν_d is offered as a stated
+idealisation. A step E-L4, not in §8's plan, built it: ten more SCHOTT glasses (fourteen lens glasses with fused silica
+and the three of EX2) and `rays.ModelGlass`, whose dispersion is Buchdahl's quadratic formula through n_d and ν_d with
+P_g,F on SCHOTT's normal line (R. I. Mercado, US patent 4,765,727; SCHOTT TIE-29), always normal within its box
+(1.30 ≤ n_d ≤ 2.20, 10 ≤ ν_d ≤ 100) and `idealised = True`, so that S36 lists a model-glass lens among the header's
+approximations. The model glass with a real glass's own n_d, ν_d and ΔP_g,F lies within 2·10⁻⁵ (N-BK7) … 3·10⁻⁴
+(N-SF66) of SCHOTT's formula over 400–700 nm; as a normal glass (ΔP_g,F = 0) within 4.3·10⁻⁵ … 4.3·10⁻³; a delivered
+melt lies within ±1·10⁻⁴ … ±5·10⁻⁴ of the catalogue (TIE-29, Table 3). So §9 (b)'s «ideal material without dispersion»
+is superseded: dispersion is always there. §9 (a): PMMA and water were not added (no measured dispersion source was
+read in EX3). §9 (c): the university world of real lenses is recorded in `lfphys/PLAN.md` §4; its proposed id **U45 is now
+taken** by `u45_power_electronics` (the electricity design, the same day), so it needs another id when it is planned.
+
+**What was built against §8.**
+
+| step | built | deviation, with its reason |
+|---|---|---|
+| E-L1 | `core.optics.rays` (the tracer: quadrics, apertures, TIR, the Fresnel factors with the polarisation exact or as the s/p mean, the bulk, optical and group paths, two-reflection ghosts, aiming, meridional fans), `theories.approx.ray_optics` (cardinal points, thick and thin lens, the aperture stop, Seidel's five sums and their transverse aberrations); 31 + 12 tests; Optiland 0.6.3 (MIT) as the external tracer | the external test is `lfphys/tests/external/test_ext_rays_optiland.py` (the folder's `test_ext_*` convention; §8's `test_rays_external.py` would not be ignored by the main suite); rayoptics 0.9.10 does not install on Python 3.11, its 0.9.8 `parax/thirdorder.py` (BSD-3) only read to cross-check the Seidel forms; the ghost row of §4.4 is E-L1's (row 17, the Navarro eye, is E-L3's) |
+| E-L2 | `core.optics.imaging`, `core.optics.pupil_psf`, `theories.models.surface_scatter`; 39 tests | the free-space kernel by the exact view factor of each pixel (a linear convolution of a finite picture loses nothing: §6's «captured fraction» and its code `imaging.kernel_padding` were not needed); object pixels sampled over their area and the sampling error from two independent half-samples; the cost 2–5 times §3.4's (on a loaded host) |
+| E-L3 | `theories.models.eye`; 28 tests | Watson & Yellott 2012 and Navarro et al. 1985 were obtained: the pupil is Watson & Yellott's unified formula (the entrance pupil; §7's «pupil as a control until read» closed), the Navarro eye accommodates by the 1985 tables (three misprints of the printed paper fixed by its own consistency checks, stated in the module) |
+| E-L4 (added) | the glass catalogue and the model glass (above); 172 tests in `test_glasses.py` | — |
+| F-L | axis screens, the view switch «2D \| 3D», `rgb6` images; the toy `s97_axis_toy` | one 6-bit code per byte, not «packed» (§5.3): gzip compresses it better (packed is 15–56 % larger); §6's sizes were measured one code per byte and stand [error in earlier, wording]; `MODES` as an exported literal of the view, not `modes` in the header |
+| W-S36a | `s36_lenses`: Watch `flash`, Explore «Lens and screen» (108 points), the 2-D view, the glass catalogue and the model glass in the live mode | below |
+| W-S36b | Explore «The eye» (30 points), the 3-D view, Lab work «Lenses» (four parts, five steps), the task sheet with four variants | below |
+
+**Deviations of the world, each with its reason.**
+
+- **The strip** (§2.2): 1 mm within ±6 mm of the run's **smallest blur** plus the paraxial image ±1 mm when it lies
+  outside, not ±8 mm of the paraxial image: the two are 2–20 mm apart for the default and the plano-convex lenses, and
+  the detail is at the smallest blur [error in earlier, minor]; 6–9 positions before the lenses and 11–28 behind (2129
+  and 846 over the 108 points), not 8 and 23.
+- **Two exposures per strip** (§3.3, §6: one): the picture's light 2 mm before the lens is about 10³ times the image's
+  at an iris of 10 mm (768 mlm against 0.807 mlm), so one exposure left the images black [error in earlier].
+- **The pixel ladder** (§6): 128² below 0.5 mm RMS, 96² below 1.5 mm, 64² beyond, then 48² … 16² while the sampling error
+  exceeds 3 % (a lens without a real image spreads its light over and past the window at the far planes).
+- **The diffraction check** (§3.4) is made against the finest pixel shown and only for a real image: E-L2's refusal on
+  the 0.156 mm binning grid refused two-lens set-ups with no real image, whose «Airy radius» has no focus [error in
+  earlier].
+- **Explore «The eye»**: 30 points (scene 5 × pupil 3 × light 2), the accommodation an **axis** (0 … 10 D by 1 D and the
+  sharpest value the run finds), not a control of five values (150 points): the student slides the eye's focus on one
+  set-up and sees the retinal image sharpen and blur.
+- **Lab part 4 `glasses`**: 16 points (eye length 4 × pupil 2 × accommodation 2), the spectacle lens an **axis** of five
+  lenses (80 points in §2.5); the retina blur reads to 0.1 µm.
+- **The green filter** is a Lab part 2a control (a Gaussian band of 30 nm FWHM at 535 nm, an idealisation as §7 says),
+  with its own wavelength samples; not an Explore control (as §6 decided).
+- **`power_meter`** (§2.5) is the readout «Light on the screen» of Explore and Lab work, not an instrument of a step.
+- **The 3-D view** draws the lenses, the iris, the picture, the screen with its image and the meridional rays, and the
+  eye as its surfaces' profiles at eight azimuths; **no skew ray bundles** (§5.2's 24 skew rays from up to five points):
+  only the meridional fans are computed per point.
+- **Not built**: «More recordings» `magnifier` (§2.3: the eye in the flash's time machinery); other pictures (§2.1: the
+  chart only); the ghost's path in the 2-D view (its share is in the drawer). The ghost is in every screen's light but
+  below one level of a 6-bit image (1.8·10⁻³ of the image), so §0 item 5's «visible with the exposure raised» cannot
+  happen with `rgb6`.
+- **The retinal image** is isoplanatic (the PSF of the picture's centre for every point) and its **power per wavelength
+  is the quadrature of the point's cone** (`imaging.etendue_irradiance`); the wave PSF on the 64² pupil grid gives only
+  its shape: the grid's own power was 3–10 % off through a front lens [error in earlier] (the pupil's edge seen through
+  the magnifier sampled by few cells: 32² → 384² gives 9.7, 3.0, 1.4, 0.3, 0.04 %). A check `point_light` (2 %) compares
+  the wave PSF's power on a 384² grid with the quadrature: within 0.6 % on every scene and pupil, 0.21 % on the
+  spectacles' points.
+
+**The engine's numbers against §1–§7** (E-L1 … E-L3; each asserted in the tests).
+
+| design | design's value | engine | status |
+|---|---|---|---|
+| §1 EFL, BFL, FFL, H, H′ of six lenses; Gullstrand against the matrices | 98.086004 …; 1.4·10⁻¹⁶ | the same to the printed digits | [useful] |
+| §2 the «Fresnel × bulk» column (h 0.25, 12.5, 18.75, 25 mm) | 0.91591, 0.91613, 0.91617, 0.91551 | 0.91591, 0.91614, 0.91618, 0.91558 | [error in earlier] the prototype multiplied the per-surface unpolarised T; the path's value is larger by (T_s1 − T_p1)(T_s2 − T_p2)/4·τ, 6.3·10⁻⁵ at the rim |
+| the prototype's root choice | the root nearest the start | the vertex sheet's root | [error in earlier] latent: a concave surface met from outside its sphere hit its far sheet; no design number used such a ray |
+| §3.1 skew-ray polarisation (to be measured) | — | the exact path against the s/p mean ≤ 4.1·10⁻⁵ (4.5·10⁻⁵ relative), the mean never below the exact | [useful] |
+| Seidel's sums against exact rays | S_I only | all five to ≤ 5·10⁻¹⁰ | [useful] |
+| Optiland 0.6.3 (budget 10⁻⁹ mm) | — | 720 rows, the largest difference 2.3·10⁻¹³ mm | [useful] |
+| §9's «blur inside f» (the picture at 60 mm) | 49.59 / 21.15 mm at 6 mm from the middle | narrowest at the back vertex: 49.15 / 20.88 mm at 4 mm (the prototype's scan began 2 mm behind the vertex) | [error in earlier] minor |
+| §3.3 traced on-axis E′/L, d 300 mm | 0.083851 sr | 0.083476 sr (= the quadrature with each ray's weight to 4·10⁻⁶) | [error in earlier] the prototype's unjittered grid counted the partly vignetted ring at 24.9 mm whole (+0.45 %) |
+| §3.3 «traced 0.32 % above the closed form: oblique Fresnel and bulk» | +0.32 % | 0.13 % below the Fresnel-only closed form; +0.037 % above it with the axial ray's full weight | [error in earlier] sign and cause |
+| §3.3 off axis at 30 mm «0.9746, cos⁴ 0.9803, the rest vignetting» | 0.9746 | 0.98032 = cos⁴: no vignetting at 30 mm | [error in earlier] the same sampling artefact |
+| §3.4 Airy radius, full / a = 5 mm | 2.1 / 10.6 µm | 1.90 / 10.32 µm (exact marginal rays) | [neutral] |
+| §3.4 sampling error at 1152 rays (80 / 145 / 260 mm) | 0.69 / 0.06 / 2.0 % | 1.7 / 0.33 / 4.4 % at 128²: each pixel's area sampled and two independent halves | [weakens] the far planes need coarser pixels, as built |
+| §3.5 TIS in transmission, «derived, not quoted» | 1.4·10⁻⁴ | published: Simonsen et al., PRA 79, 063813 (2009), eqs. (7), (18a), (19c), (20): 1.4035·10⁻⁴ | [useful] |
+| §3.7 the spectacle lenses at 12 mm | −1.33, −2.57, −3.72 D | F/(1 + dF): −1.377, −2.737, −4.085 D | [error in earlier] |
+| §3.7, §0 item 7 «chromatic difference of focus 1.42 and 1.58 D» | 1.42 / 1.58 D | those are differences of power; of refraction 1.062 (Arizona) and 1.189 / 1.177 D (Navarro, table / Herzberger) | [error in earlier] label |
+| the iris of the Navarro eye | 0.5 mm before the lens | at the lens's anterior vertex (Escudero-Sanz & Navarro 1999, Table 1): entrance pupil 3.040, exit pupil −3.918 mm (the paper's 3.04, −3.92) | [error in earlier] |
+| the Arizona eye sees at A = 0 … 10 D; its power at A = 0 and 10 D | 0.007 … 10.080 D; 60.62 / 72.33 D | identical | [useful] |
+| §2.4 through the magnifier at 80 mm: A and the image | 2.41 D, 7.906 mm (the 40 mm picture) | 2.408 D paraxial at the d line; on the atlas the sharpest accommodation at 555 nm is 2.10 D and the «F» (24 mm) covers 4.70 mm (×3.04 against 1.55 mm at 250 mm) | [neutral] other quantities, consistent |
+
+**The ways of Lab work on the built atlases** (`visualizations/s36_lenses/tests/test_s36_lab.py`; the design's paraxial
+predictions in brackets): part 2a way 1, f = d′ at 1 m, +9.9 mm (+12.0, from the middle), ways 2 at 3 and 5 m +3.9 and
++1.9 mm (+4.6, +3.3); the lens formula within 1 mm of the EFL 98.09 mm; with the iris open the sharpest image 6–8 mm
+before the paraxial one (7.4) and f by the formula 5–6 mm short; with the iris at 10 mm within 2 mm of it (−1.10); the
+green filter's blur smaller than white light's at every distance. Part 2b: f within 2 % of the EFL (0.7–0.9 % long),
+slope −0.991. Part 3: the slope within 3 % of 1 (1.004); against d/d′ no line. Part 4: the sharpest lenses 0, −1, −3,
+−4 D for eyes longer by 0, 0.5, 1.0, 1.5 mm (the computed correcting lenses 0.03, −1.34, −2.71, −4.06 D at 555 nm and
+5 m), about −2.8 D/mm (§2.5: −2.59 D/mm, paraxial over 0–1.5 mm); with the accommodation free a lens one step stronger
+is as sharp; with a 5 mm pupil a lens one step off blurs more. Every way gives its stated outcome; the lab has no random
+draw, so seeds 2–4 give the same.
+
+**Sizes and cost** (§6 against the final private build of 2026-12-05): the world 8.05 MB (≈ 10.2): `flash` 0.19 MB
+(≈ 0.4), Explore «Lens and screen» 4.53 MB (≈ 5.9), «The eye» 1.75 MB (≈ 1.6; two points of 160 and 158 kB over the
+150 kB target, accepted: `visualizations/RULES.md` §10 «Budgets»), `lab.far` 0.16 MB (≈ 1.5), `lab.glasses`
+1.42 MB (≈ 0.7); 0 refused. CPU 116 s a point of the strip at 1152 rays on four threads (§6: 42–130 s on the
+prototype), the whole build about 1.5 h of wall time on six cores; a live point needed more than the live point's
+former CPU limit of 120 s, which is now the atlas's own (3 × the measured CPU per point: 356 s for the strip, 131 s for
+the eye; step I-F, `STATUS.md` V55 (p)).
+
+**Reviews.** None yet. §8 plans R-L-E (E-L1 … E-L4) and R-L-W (F-L and S36), each of what is new only (the diff from
+9f60408 to the EX3 commit), by agents who wrote none of it; then the processing by other agents (`STATUS.md`
+V55).
+
 ## Appendix A. Computations made for this design (2026-11-29)
 
 All in `explore_EX3_lenses_2026-11-29/` (SPDX lines; run as each script's docstring says; outputs beside them):

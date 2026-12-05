@@ -10,7 +10,8 @@ the committed fixture ``tests/site_worlds/recordings/`` serves only the player's
 the fit), which compare no keys; a browser test against a server builds what it needs first, with this script, and
 serves that folder (``LFVIZ_RECORDINGS=DIR``, with ``LFVIZ_EXTRA`` naming ``tests/site_worlds`` for the test worlds).
 
-Without ``--world`` it builds the toy worlds ``s98_atlas_toy`` and ``u96_lab_toy`` (their recordings and atlases). The test worlds of
+Without ``--world`` it builds the toy worlds ``s98_atlas_toy``, ``u96_lab_toy``, ``s97_axis_toy`` (EX3 F-L: axis screens,
+the view switch, images) and ``s96_circuit_toy`` (EX3 F-S: the schematic and the scope), their recordings and atlases. The test worlds of
 ``tests/site_worlds`` are found through ``LFVIZ_EXTRA``, which this script sets when it does not name that folder; a
 world of the repository is recorded as ``site/record.py`` records it (on the CPU, ``LFPHYS_NO_GPU=1``). Exit code 0
 when everything was built, 1 otherwise.
@@ -36,8 +37,8 @@ from pathlib import Path  # noqa: E402
 HERE = Path(__file__).resolve().parent
 TEST_WORLDS = HERE.parent / "tests" / "site_worlds"
 #: the toy worlds of the browser tests: the school toy and the university toy (EX2: a step on Explore's atlas, a law
-#: parameter, the world's own speed; review R2-F F6)
-DEFAULT = ("s98_atlas_toy", "u96_lab_toy")
+#: parameter, the world's own speed; review R2-F F6), the axis toy and the circuit toy (EX3 F-L, F-S; step I)
+DEFAULT = ("s98_atlas_toy", "u96_lab_toy", "s97_axis_toy", "s96_circuit_toy")
 
 
 def _extra():
@@ -69,7 +70,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Build the recordings and atlases a browser test needs into a folder.")
     ap.add_argument("--out", required=True, help="the folder to build into (served with LFVIZ_RECORDINGS)")
     ap.add_argument("--world", action="append", default=[],
-                    help="a world id (repeatable; default s98_atlas_toy and u96_lab_toy)")
+                    help="a world id (repeatable; default the toys " + ", ".join(DEFAULT) + ")")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

@@ -30,12 +30,17 @@
 //  - a manual stopwatch starts with the launch and runs on the wall clock until the student stops it: at real speed
 //    only («slow» is refused), and while it runs the flight cannot be paused, scrubbed or stepped (it times the real
 //    flight with the student's reaction, as a hand-held one does).
+//
+// A step whose frames are positions along an axis (EX3 F-L1: its own atlas with time "axis", or an axis Explore screen's)
+// launches nothing: the time bar is a slider over the positions («Screen 26.11 mm»), the instruments read at the
+// position shown, a new set-up opens at the position nearest the one shown, and the view holds the whole point
+// (view.setAxis, as Explore's).
 import { openAtlas } from "./atlas.js";
 import { ExprError, Undefined, evaluate as evalExpr, parse as parseExpr } from "./expr.js";
 import { MODELS as FIT_MODELS, fit, pValueText } from "./fit.js";
 import { t } from "./i18n.js";
-import { SLOW, controlLabel, controlRow, csvFormat, ended, expandValues, expText, localT, log10Head, measText, pmText, secs, speedOf, timeLabel, valueText, valuesText, when } from "./explore.js";
-import { frameAt, frameIndexAt, showAt } from "./record_core.js";
+import { SLOW, axisText, controlLabel, controlRow, csvFormat, ended, expandValues, expText, localT, log10Head, measText, nearestFrame, pmText, secs, speedOf, timeLabel, valueText, valuesText, when } from "./explore.js";
+import { frameIndexAt, showAt } from "./record_core.js";
 import { css, el, fill, fmt } from "./ui.js";
 
 // --- readings (pure: lab.test.mjs) ----------------------------------------------------------------------------------------
@@ -197,7 +202,9 @@ export function instrumentText(i) {
     return Number(i.error) > 0 ? t("counts; error ±{e}", { e: fmt(Number(i.error), ".6g") }) : t("counts; an exact count");
   }
   const d = withUnit(fmt(i.division, ".6g"), t(i.unit));
-  if (i.sigma) return t("division {d}; error: the run's own standard error", { d });
+  // a sigma that is not the run's spread but an instrument's accuracy per reading (a meter's ±(% + counts)) says so
+  // in its error_note (EX3 step I; S26, S32 named it in their labels before)
+  if (i.sigma) return i.error_note ? t("division {d}; error: {why}", { d, why: t(i.error_note) }) : t("division {d}; error: the run's own standard error", { d });
   const e = i.error ?? i.division / 2;
   if (e > 0) return t("division {d}, error ±{e}", { d, e: withUnit(fmt(e, ".6g"), t(i.unit)) });
   return i.error_note ? t("division {d}; exact: {why}", { d, why: t(i.error_note) }) : t("division {d}; exact", { d });
@@ -206,9 +213,11 @@ export function instrumentText(i) {
 export const withUnit = (text, unit) => (!unit ? text : unit === "°" ? text + unit : `${text}\u00a0${unit}`);
 // a set-up's identity: its control values (the grid values of the point; D5)
 export const setupKey = (values) => JSON.stringify(Object.keys(values || {}).sort().map((k) => [k, values[k]]));
-// a measured row into the table: a set-up already there is replaced (D5). Returns {rows, n (1-based), replaced}
+// a measured row into the table: a set-up already there is replaced (D5). Returns {rows, n (1-based), replaced}. On an
+// axis step (EX3 F-L1) a row is also at its position (row.at: the frame's t): the same set-up at another position is a
+// new row, at the same position it is replaced
 export function placeRow(rows, row) {
-  const j = rows.findIndex((r) => setupKey(r.values) === setupKey(row.values));
+  const j = rows.findIndex((r) => setupKey(r.values) === setupKey(row.values) && (r.at ?? null) === (row.at ?? null));
   if (j < 0) return { rows: [...rows, row], n: rows.length + 1, replaced: false };
   const out = rows.slice(); out[j] = row;
   return { rows: out, n: j + 1, replaced: true };
@@ -341,7 +350,7 @@ export async function create(host, kit, spec) {
     const step = steps[k];
     const src = kit.atlasSource ? kit.atlasSource(step.atlas) : { why: t("No atlas of this step yet: it is built with the site (site/atlas.py).") };
     const laws = step.laws || [];
-    const S = { step, laws, A: null, why: src.why || null, values: {}, cur: null, clock: 0, rows: [], sw: null, seq: 0, pending: false,
+    const S = { step, laws, A: null, why: src.why || null, values: {}, cur: null, clock: 0, axisI: 0, rows: [], sw: null, seq: 0, pending: false,
       refused: null, failed: null, x: step.plot.x, y: step.plot.y, model: step.plot.fit || (step.plot.fits || [])[0] || "line",
       res: null, msg: "", fromSite: !!src.fromSite };
     if (src.entry) {
@@ -368,6 +377,14 @@ export async function create(host, kit, spec) {
     return S;
   }
   const S = () => L.st[L.k];
+  // an axis step (EX3 F-L1): its frames are positions; the cursor is a frame's index
+  const isAxis = (step) => !!step && step.time === "axis";
+  function cursorI(s) {
+    const c = s && s.cur, F = c && c.pt.W ? c.pt.W.frames : [];
+    if (isAxis(s.step)) return Math.max(0, Math.min(s.axisI, F.length - 1));
+    return frameIndexAt(F, localT(c, s.clock));
+  }
+  const cursorFrame = (s) => { const c = s && s.cur; return c && c.pt.W ? c.pt.W.frames[cursorI(s)] || null : null; };
   // the measurables the shown point's header declares (a log10 flag is theirs: withLog10)
   const headMeas = (s) => (s && s.cur && s.cur.pt.W && s.cur.pt.W.header.measurables) || null;
 
@@ -378,6 +395,7 @@ export async function create(host, kit, spec) {
     // a manual stopwatch measures the student's reaction: real speed only
     const manual = S().step.instruments.some((id) => instruments[id] && instruments[id].manual);
     bar.setSlowAllowed(!manual, t("A manual stopwatch measures your own reaction: it works at real speed only"));
+    bar.setAxis(isAxis(S().step));  // EX3 F-L1: a slider over the positions, nothing to launch
     kit.dirty();
   }
 
@@ -398,7 +416,7 @@ export async function create(host, kit, spec) {
       if (!i) return null;
       // an exact instrument's reason is its error's place (instrumentText); another's note goes under it
       return el("li", {}, el("b", {}, t(i.label)), " — ", instrumentText(i),
-        i.error_note && (i.error ?? i.division / 2) > 0 ? el("div", { class: "muted" }, t(i.error_note)) : null);
+        i.error_note && !i.sigma && (i.error ?? i.division / 2) > 0 ? el("div", { class: "muted" }, t(i.error_note)) : null);
     }));
     const swBox = step.instruments.filter((id) => instruments[id] && instruments[id].manual).map((id) => stopwatchWidget(id, instruments[id]));
     const measure = el("button", { class: "primary dm-measure", onclick: () => measureNow() }, t("Measure"));
@@ -455,6 +473,10 @@ export async function create(host, kit, spec) {
     s.A.prefetch(s.values);
     if (pt.state === "refused") { s.refused = t(pt.refusal); say(s.refused, s); if (s === S()) renderMeasure(); return; }
     say("", s);
+    if (isAxis(s.step)) {  // the new set-up at the position nearest the one shown (EX3 F-L1)
+      const was = cursorFrame(s);
+      s.axisI = was && pt.W ? nearestFrame(pt.W.frames, was.t) : 0;
+    }
     s.cur = { pt, launchedAt: null }; s.sw = null;
     // the reply of a step that is no longer shown (the student opened another part meanwhile) changes only that step's
     // state: not the message, the playback or the buttons of the part shown (review R2-P, suspicion on pick())
@@ -506,7 +528,7 @@ export async function create(host, kit, spec) {
   }
   function readAll() {
     const s = S(), step = s.step, c = s.cur;
-    const f = c && c.pt.W ? frameAt(c.pt.W, localT(c, s.clock)) : null;
+    const f = cursorFrame(s);
     const meas = (f && f.meta.meas) || {};
     const readings = {};
     for (const id of step.instruments) {
@@ -522,6 +544,9 @@ export async function create(host, kit, spec) {
         const r = v === null || v === undefined || !eventReached(s, i, f) ? null : reading(withLog10(i, headMeas(s)), v, sv);
         if (!r) {
           const m = ((c && c.pt.W && c.pt.W.header.measurables) || []).find((x) => x.id === src);
+          // a value the bench gives as no number, with its reason (a meter's «OL»: the frame's meas_note; EX3 step I)
+          const note = (v === null || v === undefined) && f && f.meta.meas_note ? f.meta.meas_note[src] : null;
+          if (note && eventReached(s, i, f)) return { refused: t("“{what}” gives no number here: {why}", { what: t(i.label || (m && m.label) || src), why: t(note) }) };
           return { refused: t("Nothing to measure yet: “{what}” has not been reached at this moment", { what: m ? t(m.label) : src }) };
         }
         readings[id] = r;
@@ -537,11 +562,14 @@ export async function create(host, kit, spec) {
     if (r.refused) { say(r.refused); return; }
     const empties = {};  // a formula's cell left empty, with its reason (EX2 §5 F5)
     const row = { id: Date.now() + Math.random(), values: { ...s.cur.pt.values }, readings: r.readings, cols: rowOf(s.step.columns, r.readings, empties), why: empties };
+    if (isAxis(s.step) && r.f) row.at = r.f.t;  // the position measured at (EX3 F-L1)
     const placed = placeRow(s.rows, row);
     s.rows = placed.rows;
     saveRows(storeKey(s.step), s.A.manifest.key, s.rows);
     const noTime = s.step.columns.some((c) => c.from && instruments[c.from] && instruments[c.from].manual && !row.cols[c.id]);
-    const text = placed.replaced
+    const text = placed.replaced && row.at !== undefined
+      ? t("Row {n:d} replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point", { n: placed.n })
+      : placed.replaced
       ? t("Row {n:d} replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point", { n: placed.n })
       : t("Measured: row {n:d}", { n: placed.n });
     const empty = Object.entries(empties).map(([cid, reason]) => t("{column} is empty: {why}", { column: colLabel(colOf(s, cid) || { label: cid }), why: whyText(reason) }));
@@ -635,7 +663,7 @@ export async function create(host, kit, spec) {
       : e.why === "converge" ? t("The fit with errors in x and y does not converge: look at the readings and the plot") : e.message]; }
     fill(work,
       el("div", { class: "dm-work-head" }, el("b", {}, t("Table")), el("span", { class: "grow" }), clear, csvA),
-      el("div", { class: "dm-table-box" }, s.rows.length ? table : el("div", { class: "muted" }, t("No measurements yet: launch, then press «Measure»."))),
+      el("div", { class: "dm-table-box" }, s.rows.length ? table : el("div", { class: "muted" }, isAxis(s.step) ? t("No measurements yet: choose a position, then press «Measure».") : t("No measurements yet: launch, then press «Measure»."))),
       el("div", { class: "dm-work-head" }, el("b", {}, t("Plot")), el("label", {}, "x ", xs), el("label", {}, "y ", ys), el("label", {}, t("fit") + " ", fs)),
       filters.length ? el("div", { class: "dm-work-head dm-filters" }, el("span", {}, t("Rows in the plot and the fit:")), filters) : null,
       cv,
@@ -698,7 +726,7 @@ export async function create(host, kit, spec) {
   // --- time (one shot at a time; ▶ Launch starts it at t = 0) -----------------------------------------------------------------
   function playPressed() {
     const s = S(), c = s.cur;
-    if (!c || !c.pt.W) return;
+    if (!c || !c.pt.W || isAxis(s.step)) return;  // an axis step plays nothing
     if (swRunning()) { swRefuse(); return; }
     if (L.playing) { L.playing = false; kit.dirty(); return; }
     if (c.launchedAt === null || ended(c, s.clock)) {
@@ -708,11 +736,16 @@ export async function create(host, kit, spec) {
     }
     L.playing = true; L.wall = performance.now(); kit.dirty();
   }
-  function resetPressed() { const s = S(); L.playing = false; if (s.cur) s.cur.launchedAt = null; s.sw = null; kit.dirty(); }
+  function resetPressed() {
+    const s = S();
+    if (isAxis(s.step)) { scrub(0); return; }  // Home: the first position
+    L.playing = false; if (s.cur) s.cur.launchedAt = null; s.sw = null; kit.dirty();
+  }
   function scrub(i) {
     const s = S(), c = s.cur;
     if (!c || !c.pt.W) return;
     if (swRunning()) { swRefuse(); kit.dirty(); return; }  // the time bar goes back to the time shown at the next frame
+    if (isAxis(s.step)) { s.axisI = Math.max(0, Math.min(i, c.pt.W.frames.length - 1)); L.playing = false; kit.dirty(); return; }
     const F = c.pt.W.frames, f = F[Math.max(0, Math.min(i, F.length - 1))];
     if (c.launchedAt === null) c.launchedAt = s.clock;
     s.clock = c.launchedAt + f.t;
@@ -724,9 +757,13 @@ export async function create(host, kit, spec) {
   function render() {
     const s = S();
     if (!s || !s.cur || !s.cur.pt.W) return;
-    const c = s.cur, W = c.pt.W, F = W.frames;
-    const i = frameIndexAt(F, localT(c, s.clock)), f = F[i] || null, tt = f ? f.t : 0;
-    showAt(view, W, tt);
+    const c = s.cur, W = c.pt.W, F = W.frames, axis = isAxis(s.step);
+    const i = cursorI(s), f = F[i] || null, tt = f ? f.t : 0;
+    showAt(view, W, axis ? c.pt.tEnd : tt);  // an axis step's view holds the whole point (the strip)
+    if (axis && view.setAxis) {
+      const asig = `${L.k}|${c.pt.i}|${i}`;
+      if (asig !== L.axisSig) { L.axisSig = asig; view.setAxis({ frames: F, i, axis: s.step.axis, pick: (j) => scrub(j) }); }
+    }
     kit.self.frame = f;
     if (f) { try { view.render(f.meta, f.t, f.blobs); } catch (e) { console.error(e); } }
     drawInstruments(s, f);
@@ -752,6 +789,11 @@ export async function create(host, kit, spec) {
     const speed = speedOf(step(), c.pt);
     kit.self.rate = speed * L.rate;  // the view's ctx.speed(): world seconds per played second
     const declared = step().speed !== undefined && step().speed !== null;
+    if (axis) {
+      bar.update({ playing: false, i: Math.max(0, i), max: Math.max(0, F.length - 1), text: axisText(s.step.axis, f),
+        title: t("The position shown: every step is a computed position; nothing between them is drawn"), canPlay: false });
+      return;
+    }
     bar.update({ playing: L.playing, i: Math.max(0, i), max: Math.max(0, F.length - 1),
       text: declared ? timeLabel({ tt, tEnd: c.pt.tEnd, speed, rate: L.rate, header: W.header, school: !!kit.school }) : `${secs(tt)} / ${secs(c.pt.tEnd)}`,
       title: declared ? t("The world's own time, how much slower or faster than real time it plays, and the position in the point") : "",
@@ -823,7 +865,7 @@ export async function create(host, kit, spec) {
       const s = S();
       const dt = Math.min(0.25, (now - L.wall) / 1000);
       if (s && s.sw && s.sw.running) renderStopwatches();
-      if (L.playing && s && s.cur) {
+      if (L.playing && s && s.cur && !isAxis(s.step)) {
         L.wall = now;
         s.clock += dt * L.rate * speedOf(s.step, s.cur.pt);  // world seconds: the step's speed × normal or slow (EX2 §5 F1)
         if (s.cur.launchedAt === null || ended(s.cur, s.clock)) L.playing = false;
@@ -839,13 +881,13 @@ export async function create(host, kit, spec) {
       else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         const s = S(); if (!s.cur || !s.cur.pt.W) return;
-        scrub(frameIndexAt(s.cur.pt.W.frames, localT(s.cur, s.clock)) + (e.key === "ArrowRight" ? 1 : -1));
+        scrub(cursorI(s) + (e.key === "ArrowRight" ? 1 : -1));
       }
     },
     drawerKey() {
       const s = S(), c = s && s.cur, W = c && c.pt.W;
       if (!W) return "none";
-      const tt = (frameAt(W, localT(c, s.clock)) || {}).t ?? 0;
+      const tt = (cursorFrame(s) || {}).t ?? 0;
       let n = 0;
       for (const vs of W.checks.values()) for (const x of vs) if ((x.t ?? 0) <= tt) n++;
       // the events too, as Explore's (review R2-P, suspicion: an event without a new check left the drawer as it was)
@@ -853,7 +895,7 @@ export async function create(host, kit, spec) {
     },
     drawer() {
       const s = S(), c = s && s.cur, W = c && c.pt.W;
-      const tt = W ? (frameAt(W, localT(c, s.clock)) || {}).t ?? 0 : 0;
+      const tt = W ? (cursorFrame(s) || {}).t ?? 0 : 0;
       const m = s && s.A ? s.A.manifest : {};
       const passport = [[t("Point"), c ? valuesText(s.A.controls, c.pt.values, ((kit.viz && kit.viz.schema) || {}).params || []) : "—"], [t("Atlas"), `${m.atlas || ""} · ${t("key")} ${m.key || ""}`],
         [t("Code"), m.code_hash], [t("Random seed"), m.seed], [t("The atlas was built"), when(((s && s.A && s.A.entry) || {}).made ?? m.made)]];

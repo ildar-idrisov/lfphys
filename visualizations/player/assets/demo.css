@@ -77,6 +77,12 @@ select.dm-fold option { background: var(--panel); color: var(--ink); }
 .dm-detent::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 44px;
   width: min(calc(var(--gap, 100) * 1cqw), max(44px, 100%)); pointer-events: auto; }
 .dm-detent:disabled::after { pointer-events: none; }
+/* the first and the last label inward from their ticks, so that a long one stays within the row (EX3 step I: u45's
+   «100,000» widened a 390 px page): the button keeps its least width centred on its tick (its tick, its hit area and
+   its centre at the value), its label runs inward from its outer edge */
+.dm-detent.dm-edge-l, .dm-detent.dm-edge-r { width: 18px; min-width: 18px; }
+.dm-detent.dm-edge-l > .dm-dl { position: absolute; left: 3px; top: 2px; }
+.dm-detent.dm-edge-r > .dm-dl { position: absolute; right: 3px; top: 2px; }
 .dm-detent.on { color: var(--accent); font-weight: 700; }
 .dm-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .dm-seg > button { border: 0; border-radius: 0; background: var(--chip); padding: 6px 12px; min-height: 34px; }

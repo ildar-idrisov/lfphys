@@ -60,8 +60,9 @@ how it was derived). The tests assert them one by one, and `make_results.py` wri
 | `core.constants`, plus the constants of `quantum.particles`, `hydrogen`, `compton`, `optics.radiation` | Astropy 8.0.2 | `test_ext_constants_astropy.py` | 25 | every constant the engine takes from scipy.constants or IAU resolutions; the CODATA and IAU editions of both sides |
 | `core.cosmology.flrw`, `theories.models.dark_energy` (P8, B7) | Astropy 8.0.2 (`astropy.cosmology`) | `test_ext_flrw_astropy.py` | 661 | six universes (flat LCDM without radiation, where Astropy uses closed forms; flat, open and closed LCDM and flat w0-wa with photons and massless neutrinos; Planck 2018 with a 0.06 eV neutrino in Astropy's convention, the engine given m (N_eff/3)^(1/4)) at z = 0.001-1000: D_C, D_M, D_A, D_L, mu, lookback time, age, H, Omega_m, Omega_de, Omega_k, rho_crit; Omega_gamma0, Omega_nu0, T_nu0, rho_crit0, c/H0, 1/H0; D_A(z1, z2); the neutrino density through Komatsu et al. 2011's fit. One known library-side error kept as a strict xfail (Astropy's age at z = 1000 of the closed universe: QUADPACK 1.4 % off, beyond its own estimate) |
 | `core.optics.mie` (P1, B8) | miepython 3.3.0 (with numba 0.68.0, llvmlite 0.50.0) | `test_ext_mie_miepython.py` | 326 | 15 spheres (m = 1.333 from x = 0.1 to 10⁴, 1.333 + 1e-8i, 1.5 + 0.1i to x = 3000, 0.75, 2 + i, 10 + 10i): Q_ext, Q_sca, Q_back, g (60); S1, S2 at 0°, 30°, 90°, 137.9°, 170°, 180° (180); a_n, b_n at n = 1, N/2, N (86). Six known library-side disagreements kept as strict xfails: miepython's coefficients carry an error of about the same size at every order, 3.7e-13 – 4.2e-13 of the largest at x = 100 and 7e-10 – 1.2e-9 at x = 10⁴ (up to 3e-8 near n ≈ x), beyond the 16 N u allowance (the x = 100 rows were covered before review B8-mie by the engine's blanket 2e-11 budget, replaced by its bound u (4N + 8 x\|da_n/dx\|/max\|a\|) with the exact coefficients' sensitivity); miepython stops at Wiscombe's N without margin, and its omitted tail (up to 2e-6 of the largest coefficient at x = 10⁴) is part of its budget |
+| `core.optics.rays` (EX3 E-L1) | Optiland 0.6.3 | `test_ext_rays_optiland.py` | 720 | real rays through six lens set-ups of the EX3 lens design (biconvex, plano-convex both ways round, biconcave N-BK7, biconvex N-SF11, a doublet of two lenses 40 mm apart) at 486.1, 587.6, 656.3 nm, each glass given to both tracers as the same binary64 index (Optiland's `IdealMaterial`): five meridional and five skew rays per case, their x, y on a plane 100 mm behind the last vertex, the direction cosines L, M and the optical path; exact reference: the same rays in 40-digit mpmath; tolerance: 32 roundings per component and surface on each side carried by the ray's conditioning (1e-14 … 1e-12 mm) |
 
-Besides these 2961 rows in `RESULTS.md`, 25 tests support them (the one-off Meep comparison of 2026-11-04 is recorded in
+Besides these 3681 rows in `RESULTS.md`, 26 tests support them (the one-off Meep comparison of 2026-11-04 is recorded in
 `../../sources/comparison_2026-11-04_meep.md`):
 
 * a re-implementation of CRunDec's step-size control (it reproduces CRunDec bit for bit) and attribution tests;
@@ -184,7 +185,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/lf -w /lf/lfphys lfphys-vi
 Run only `tests/external` in `lfphys-ext`. The licence audit `../test_licences.py` belongs to the runtime image.
 In this image it would rightly report the comparison libraries as unpinned, unaudited packages.
 
-The pins are in `docker/requirements-external.lock`: every package that the six libraries add to the runtime image,
+The pins are in `docker/requirements-external.lock`: every package that the seven libraries add to the runtime image,
 as name==version. They were found by installing the libraries, constrained to the runtime image's versions, in a
 throwaway container, then running `pip freeze`. numpy, scipy, mpmath and pytest stay at the runtime image's versions.
 Changing a pin means:
@@ -196,7 +197,7 @@ Changing a pin means:
 ## 5. Licences
 
 The full audit is in `../../sources/dependencies.md`, §10 "Comparison-only libraries (plan P13)". It covers the
-installed metadata, each repository's LICENSE file, the 16 packages the libraries pull in (numba and llvmlite added with miepython in B8), and the libraries bundled
+installed metadata, each repository's LICENSE file, the 16 packages the libraries pull in (numba and llvmlite added with miepython in B8; Optiland's eight of 2026-12-05 below), and the libraries bundled
 inside the wheels.
 
 | library | version | licence (metadata) | licence (repository LICENSE file) |
@@ -207,6 +208,18 @@ inside the wheels.
 | qutip | 5.3.1 | BSD-3-Clause | BSD-3-Clause |
 | astropy | 8.0.2 | BSD-3-Clause | BSD-3-Clause |
 | miepython | 3.3.0 | MIT | MIT (LICENSE.txt, "Copyright 2017-2021 Scott Prahl"); it pulls in numba 0.68.0 (BSD-2-Clause) and llvmlite 0.50.0 (BSD-2-Clause AND Apache-2.0 WITH LLVM-exception) |
+| optiland | 0.6.3 | MIT License | MIT (LICENSE, "Copyright (c) 2024 Kramer Harrison"); it pulls in certifi 2026.11.20 (MPL-2.0: weak copyleft, per file), charset-normalizer 3.5.3 (MIT), pandas 3.1.1 (BSD-3-Clause, with the licences of its vendored parts in its LICENSES folder), requests 2.34.2 (Apache-2.0), seaborn 0.13.2 (BSD), tabulate 0.10.0 (MIT), urllib3 2.8.0 (MIT) and vtk 9.7.2 (below) |
+
+**vtk 9.7.2** (audit 2026-12-05, EX3 I): a hard requirement in Optiland's metadata, imported only by Optiland's
+visualisation modules, which the comparison never imports. The wheel's metadata declares BSD and carries one licence
+file, VTK's own BSD-3-Clause (Copyright (c) 1993-2015 Ken Martin, Will Schroeder, Bill Lorensen). It bundles, as
+shared libraries in `vtkmodules/`, VTK's third-party modules: DICOMParser, cgns, exodusII, expat, fmt, freetype, gl2ps,
+glad, h5hut, hdf5, ioss, jpeg, jsoncpp, kissfft, libharu, libproj, libxml2, loguru, lz4, lzma, metaio, netcdf, ogg,
+png, pugixml, sqlite, theora, tiff, token, verdict, vpic, xdmf2, zlib (the names of the wheel's `libvtk*.so`). Their
+licences are not in the wheel; they were read from VTK's source at the tag v9.7.2, library by library, in
+`../../sources/dependencies.md` §10.6: no strong copyleft. Copyleft appears only as an alternative licence (FreeType's
+GPL-2.0 option, gl2ps's LGPL option; the permissive option, FTL and the GL2PS Licence, is VTK's and applies here) and as
+the GL2PS Licence's condition on modifications (none made).
 
 The plan (`../../PLAN.md`, P13) listed rundec/CRunDec as "GPL-3". That was true of CRunDec up to version 3.0; the
 version in use is MIT (the plan was corrected on 2026-10-27).
@@ -216,7 +229,7 @@ version in use is MIT (the plan was corrected on 2026-10-27).
 | file | content |
 |---|---|
 | `_common.py` | the result row, the running error bound `Fe` and the bounded `math` |
-| `test_ext_*.py` | the eight comparisons and their derivations |
+| `test_ext_*.py` | the nine comparisons and their derivations |
 | `conftest.py` | collects the test modules only with `LFPHYS_EXTERNAL=1`; filters a packaging DeprecationWarning of the SWIG bindings |
 | `make_results.py` | writes `RESULTS.md` (`--help`) |
 | `RESULTS.md` | the generated table (kept in the repository) |

@@ -23,6 +23,9 @@ SMALL = {  # worlds that are heavy at their defaults: the geometries of their ow
                            "n_bohm": 100, "n_tracks": 10},
     "r13_arrival_times_2d": {"grid": "coarse", "n_bohm": 100, "n_tracks": 10, "L": 12.0, "sigma_z": 2.0, "sigma_x": 2.0},
     "u44_mie_scattering": {"radius_um": 1.0, "width": 0.05, "n_lam": 8},
+    # r14 (EX3): the history to 1 µs and a 5 ns field run (its defaults: 1 ns–10⁴ s, ~6.5 min and 1 GB; every preset
+    # in full ~40 min)
+    "r14_long_circuit": {"t_end": 1e-6, "field_ns": 5.0},
     # playgrounds start empty: a scene with something in it (a preset's)
     "p01_gravity": dict(registry.load("p01_gravity")["schema"].presets["hole_stars"]["params"]),
     "p02_quantum": {**registry.load("p02_quantum")["schema"].presets["tunnel"]["params"], "n2": "192"},

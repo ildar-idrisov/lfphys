@@ -74,6 +74,12 @@ treatment of material surfaces (``fdtd_geometry``), absorbing layers and sources
   the true intensity; ``"monitor"``: the incident wave as the monitor measures it, Meep's convention, exact for
   reflection and transmission along the incidence axis; review B8-fdtd F5). Cross-section and near-to-far boxes must
   lie wholly in the scattered- (or total-) field region, else refused.
+* **Thin wires and lumped elements** (``fdtd_lumped``, 3-D): ``add_wire(ThinWire(...))`` — a wire along grid edges
+  with a given radius below half a cell (modified permittivities of its radial E nodes and permeabilities of its
+  circulating H nodes, Railton et al. 2006, with the constant fixed by the square lattice's Green's function), PEC or
+  with a DC resistance per length; ``add_lumped(Resistor | VoltageSource | NonlinearElement)`` on one edge (the
+  element's current in Ampère's law, semi-implicit); ``add_current`` (Ampère's loop around an edge) and
+  ``add_voltage`` (the line integral of E along grid edges). A world without them computes exactly as before.
 * **Edits at any moment** (all or nothing; a refused edit leaves the world as it was): add, change or remove a body,
   change the background, add or remove a source or monitor. An edit keeps E and H at every node and changes the update
   coefficients from the next step on (the field energy then changes by (1/2) delta_eps |E|^2: the energy is reported
@@ -123,12 +129,14 @@ from ...codes import coded
 from ...i18n import T
 from .. import backend
 from . import fdtd_geometry as geo
+from . import fdtd_lumped as lum
 from . import fdtd_monitors as mon
 from . import fdtd_sources as src
 from .fdtd_geometry import Box, Cylinder, HalfSpace, Mask, Polygon, Sphere  # noqa: F401 (public API)
 from .fdtd_sources import (ContinuousWave, CurrentSource, Custom, GaussianPulse, ModulatedGaussian,  # noqa: F401
                            PlaneWave, Samples, yee_frequency, yee_normal_wavenumber, yee_wavenumber)
 from .fdtd_sources import as_text
+from .fdtd_lumped import NonlinearElement, Resistor, ThinWire, VoltageSource  # noqa: F401 (public API)
 
 ABOUT = {
     "layer": "core", "kind": "numerical solution",
@@ -228,6 +236,22 @@ class Units:
 
     def conductivity(self, sigma):
         return np.asarray(sigma) * self.eps0 * self.c / self.a
+
+    def voltage(self, v):
+        """Volts of a solver voltage (E times length): E0 a."""
+        return np.asarray(v) * self.E0 * self.a
+
+    def current(self, i):
+        """Amperes of a solver current (H times length): E0 a / eta0."""
+        return np.asarray(i) * self.E0 * self.a / self.eta0
+
+    def resistance(self, r):
+        """Ohms of a solver resistance (units of eta0)."""
+        return np.asarray(r) * self.eta0
+
+    def to_resistance(self, r_ohm):
+        """The solver's resistance (units of eta0) of r_ohm ohms."""
+        return np.asarray(r_ohm) / self.eta0
 
     def params(self):
         return {"a_m": self.a, "E0": self.E0}
@@ -754,6 +778,11 @@ class FDTD:
         self._next_source = 1
         self._monitors = {}
         self._next_monitor = 1
+        self._wires = {}
+        self._next_wire = 1
+        self._lumped = {}
+        self._next_lumped = 1
+        self._wire_check = None
         self._timing = {"steps": 0, "seconds": 0.0}
         self._reason = ""
         self._build_pml()
@@ -1110,6 +1139,7 @@ class FDTD:
         old_keys = np.array([_medium_key(m) for m in getattr(self, "_media", [])] or [""], dtype=object)
         new_keys = np.array([_medium_key(m) for m in media], dtype=object)
         host_F = {c: backend.to_numpy(self.F[c]) for c in self.comps} if not first else None
+        wi = lum.build_wires(self) if (getattr(self, "_wires", None) or getattr(self, "_lumped", None)) else None
         for c in self.comps:
             val, mid = self._assign(c, media_index)
             mats[c] = (val, mid)
@@ -1127,6 +1157,8 @@ class FDTD:
                 cb = dt / den
                 ca = np.where(p_n, 0.0, ca)
                 cb = np.where(p_n, 0.0, cb)
+                if wi is not None:
+                    self._wire_coefficients(c, wi, val, ca, cb)
                 coef[c] = {"cb": cb, "ca": None if np.all(ca == 1.0) else ca}
                 # dispersive nodes
                 dmed = [i for i, m in enumerate(media) if m.dispersive]
@@ -1167,8 +1199,9 @@ class FDTD:
                             d[key][ia, :w] = ov[ib, :w]
                     disp[c] = d
             else:
-                db = dt / val
-                coef[c] = {"db": dt if np.all(val == 1.0) else db}
+                fh = wi["fac"].get(c) if wi is not None else None
+                db = dt / val if fh is None else dt * fh / val
+                coef[c] = {"db": dt if (fh is None and np.all(val == 1.0)) else db}
         # the Courant limit of the node maps (all or nothing: nothing of the world is changed before this point)
         simple, gersh = self._node_courant_bounds(mats, coef)
         node_limit = max(simple, gersh or 0.0)
@@ -1181,6 +1214,14 @@ class FDTD:
                                    simple=_num(simple), gersh=_num(gersh if gersh is not None else math.inf),
                                    S=self.courant)), "fdtd.unstable_interface")
         self._node_limit = node_limit
+        if wi is not None:
+            self._check_wires(wi, coef)
+            for c in self.comps:
+                f = wi["fac"].get(c)
+                if f is not None:
+                    mats[c] = (mats[c][0] * f if c[0] == "e" else mats[c][0] / f, mats[c][1])
+        else:
+            self._wire_check = None
         self._media = media
         self._media_index = media_index
         # PEC nodes: E = 0
@@ -1198,6 +1239,165 @@ class FDTD:
             self.F = {c: (self.xp.asarray(host_F[c]) if self.device == "gpu" else host_F[c]) for c in self.comps}
         if self.device == "gpu":
             self._to_device(self.xp)
+
+    def _wire_coefficients(self, c, wi, val, ca, cb):
+        """The E coefficients of the thin wires and lumped elements (in place): curl H divided by m at the radial
+        nodes (the whole of eps(omega) and sigma scaled, Railton et al. eq. (5)), the wire's edges PEC or resistive,
+        and a lumped element's edge never PEC (in a PEC body it takes the background)."""
+        f = wi["fac"].get(c)
+        if f is not None:
+            np.divide(cb, f, out=cb)
+        dt = self.dt
+        for idx in wi["pec"].get(c, []):
+            ca[idx] = 0.0
+            cb[idx] = 0.0
+        for idx, rl in wi["resist"].get(c, []):
+            sig = 1.0 / (rl * self.dx * self.dx)
+            den = val[idx] + sig * dt / 2.0
+            ca[idx] = (val[idx] - sig * dt / 2.0) / den
+            cb[idx] = dt / den
+        for rec in self._lumped.values():
+            if rec["comp"] == c and cb[rec["idx"]] == 0.0:
+                ca[rec["idx"]] = 1.0
+                cb[rec["idx"]] = dt / self.background.eps
+
+    def _check_wires(self, wi, coef):
+        """The stability of every thin wire's neighbourhood (``fdtd_lumped.window_radius``): refused above the limit."""
+        cb = {c: coef[c]["cb"] for c in self.comps if c[0] == "e"}
+        db = {c: coef[c]["db"] for c in self.comps if c[0] == "h"}
+        worst = 0.0
+        for lo, hi in wi["windows"]:
+            worst = max(worst, lum.window_radius(self, cb, db, lo, hi))
+        self._wire_check = {"max_eigenvalue_dt2": worst, "limit": 4.0, "windows": len(wi["windows"])}
+        if worst * (1.0 + 1e-3) > 4.0:
+            raise coded(Unstable(T("the scheme is unstable next to a thin wire: the largest eigenvalue of a step's "
+                                   "operator times dt² is {lam:.6g}, above 4 (measured by the Lanczos method on the "
+                                   "wire's neighbourhood). Reduce courant, or use a larger radius or a smaller dx",
+                                   lam=float(worst))), "fdtd.unstable_wire")
+
+    # --- thin wires and lumped elements ------------------------------------------------------------------------------
+    def add_wire(self, wire: ThinWire) -> int:
+        """A thin wire (``fdtd_lumped.ThinWire``); returns its id (rebuilds the coefficients, all or nothing)."""
+        if not isinstance(wire, ThinWire):
+            raise ValueError(T("a wire: a ThinWire"))
+        lum.wire_geometry(self, wire)
+        wid = self._next_wire
+        old = self._wires
+        self._wires = {**old, wid: {"wire": wire}}
+        try:
+            self._build_materials()
+        except Exception:
+            self._wires = old
+            self._build_materials()
+            raise
+        self._next_wire += 1
+        return wid
+
+    def remove_wire(self, wid: int):
+        if wid not in self._wires:
+            raise KeyError(f"no wire {wid}")
+        old = self._wires
+        self._wires = {k: v for k, v in old.items() if k != wid}
+        try:
+            self._build_materials()
+        except Exception:
+            self._wires = old
+            self._build_materials()
+            raise
+
+    def wires(self) -> list[dict]:
+        out = []
+        for k, v in self._wires.items():
+            w = v["wire"]
+            m = lum.wire_factor(w.radius, self.dx, w.constant) if w.radius is not None else 1.0
+            out.append({"id": k, **w.params(), "m": m})
+        return out
+
+    def add_lumped(self, element) -> int:
+        """A lumped element (``Resistor``, ``VoltageSource``, ``NonlinearElement``) on the grid edge nearest to its
+        position; returns its id. Its record (``lumped``) starts with the next step."""
+        if not isinstance(element, (Resistor, VoltageSource, NonlinearElement)):
+            raise ValueError(T("a lumped element: Resistor, VoltageSource or NonlinearElement"))
+        if self.dim != 3:
+            raise ValueError(T("thin wires and lumped elements need a 3-D world"))
+        rec = lum.lumped_record(self, element)
+        for r in self._lumped.values():
+            if r["comp"] == rec["comp"] and r["idx"] == rec["idx"]:
+                raise ValueError(T("two lumped elements on one edge"))
+        lid = self._next_lumped
+        old = self._lumped
+        self._lumped = {**old, lid: rec}
+        try:
+            self._build_materials()
+        except Exception:
+            self._lumped = old
+            self._build_materials()
+            raise
+        self._next_lumped += 1
+        return lid
+
+    def remove_lumped(self, lid: int):
+        if lid not in self._lumped:
+            raise KeyError(f"no lumped element {lid}")
+        old = self._lumped
+        self._lumped = {k: v for k, v in old.items() if k != lid}
+        self._build_materials()
+
+    def lumped(self, lid: int) -> dict:
+        """{"t": t_{n+1/2}, "v": phi(+) - phi(-), "i": the current through the element from its + end to its - end,
+        "p": v i, the power it absorbs (negative where a source delivers)}."""
+        r = self._lumped[lid]
+        v, i = np.array(r["v"], float), np.array(r["i"], float)
+        return {"t": np.array(r["t"], float), "v": v, "i": i, "p": v * i}
+
+    def lumped_elements(self) -> list[dict]:
+        out = []
+        for k, r in self._lumped.items():
+            try:
+                p = r["el"].params()
+            except ValueError:
+                p = {"type": r["el"].kind, "unsaved": True}
+            out.append({"id": k, **p, "edge": [r["comp"], list(r["idx"])]})
+        return out
+
+    def add_current(self, position, axis: str) -> int:
+        """The current through the grid edge along ``axis`` nearest to ``position`` (Ampère's loop of its four H nodes,
+        positive along +axis), every step at t_{n+1/2}; read with ``current``."""
+        if self.dim != 3:
+            raise ValueError(T("thin wires and lumped elements need a 3-D world"))
+        comp, idx = lum.edge_of(self, position, axis)
+        loop = mon.CurrentLoop(self, comp, idx)
+        mid = self._next_monitor
+        self._monitors[mid] = {"kind": "current", "position": tuple(float(v) for v in position), "axis": axis,
+                               "loop": loop, "t": [], "v": [], "buf": None}
+        self._next_monitor += 1
+        return mid
+
+    def add_voltage(self, points) -> int:
+        """The line integral of E along grid edges through the nodes nearest to ``points`` (each consecutive pair along
+        one axis): V = phi(first) - phi(last), every step at t_n; read with ``voltage``."""
+        if self.dim != 3:
+            raise ValueError(T("thin wires and lumped elements need a 3-D world"))
+        pts = [tuple(float(v) for v in p) for p in points]
+        path = mon.VoltagePath(self, [lum.node_of(self, p) for p in pts])
+        mid = self._next_monitor
+        self._monitors[mid] = {"kind": "voltage", "points": pts, "path": path, "t": [], "v": [], "buf": None}
+        self._next_monitor += 1
+        return mid
+
+    def current(self, mid: int) -> dict:
+        m = self._monitors[mid]
+        if m["kind"] != "current":
+            raise ValueError(T("not a current monitor"))
+        self._flush(m)
+        return {"t": np.array(m["t"], float), "I": np.array(m["v"], float)}
+
+    def voltage(self, mid: int) -> dict:
+        m = self._monitors[mid]
+        if m["kind"] != "voltage":
+            raise ValueError(T("not a voltage monitor"))
+        self._flush(m)
+        return {"t": np.array(m["t"], float), "V": np.array(m["v"], float)}
 
     # --- sources ----------------------------------------------------------------------------------------------------
     def add_source(self, source) -> int:
@@ -1434,7 +1634,7 @@ class FDTD:
         out = []
         for k, m in self._monitors.items():
             d = {"id": k, "kind": m["kind"]}
-            for key in ("point", "region", "closed"):
+            for key in ("point", "region", "closed", "position", "axis", "points"):
                 if key in m:
                     d[key] = m[key]
             if m.get("freqs") is not None:
@@ -1483,6 +1683,12 @@ class FDTD:
                 m["t"].extend(b["t"])
                 b["v"] = {c: [] for c in m["v"]}
                 b["t"] = []
+            elif m["kind"] in ("current", "voltage"):
+                if b["v"]:
+                    m["v"].extend(float(x) for x in backend.to_numpy(self.xp.stack(
+                        [self.xp.asarray(x) for x in b["v"]])))
+                    m["t"].extend(b["t"])
+                b["v"], b["t"] = [], []
             else:
                 if b["p"]:
                     m["p"].extend(float(x) for x in backend.to_numpy(self.xp.stack(b["p"])))
@@ -1895,6 +2101,14 @@ class FDTD:
                 for c, acc in m["accs"].items():
                     if c[0] == "h":
                         acc.add(self, t_e)
+        for m in self._monitors.values():
+            if m["kind"] == "current":
+                b = m.get("buf") or {"v": [], "t": []}
+                m["buf"] = b
+                b["v"].append(m["loop"].value(self))
+                b["t"].append(t_h)
+        lum_old = ({lid: float(self.F[r["comp"]].reshape(-1)[r["flat"]]) for lid, r in self._lumped.items()}
+                   if self._lumped else None)
         # E
         pre = {c: self._disp_pre(c) for c in self.disp}
         for c in self.comps:
@@ -1903,6 +2117,8 @@ class FDTD:
         self._apply_sources("e", t_h)
         for c, d in self.disp.items():
             self._disp_post(c, d, pre[c])
+        if lum_old is not None:
+            lum.lumped_step(self, lum_old, t_h, t_e)
         self._walls("e")
         # hard E sources at t_{n+1}, before the Debye polarization takes E^{n+1}
         self._apply_hard("e", t_e)
@@ -1926,6 +2142,11 @@ class FDTD:
                     m["dev"] = (xp, [(xp.asarray(i), xp.asarray(w)) for _, i, w in m["items"]])
                 for (c, _, _), (i, w) in zip(m["items"], m["dev"][1]):
                     b["v"][c].append(xp.sum(self.F[c].ravel()[i] * w))
+                b["t"].append(self.t)
+            elif m["kind"] == "voltage":
+                b = m.get("buf") or {"v": [], "t": []}
+                m["buf"] = b
+                b["v"].append(m["path"].value(self))
                 b["t"].append(self.t)
         _ = xp
 
@@ -2268,7 +2489,8 @@ class FDTD:
                 "pml": self._pml_spec.params(), "bloch": self.bloch[:self.dim].tolist(), "complex": self.complex,
                 "averaging": self.averaging, "background": self.background.params(), "t": self.t,
                 "steps": self.steps, "device": self.device, "device_reason": self._reason,
-                "bodies": self.bodies(), "sources": self.sources(), "monitors": self.monitors()}
+                "bodies": self.bodies(), "sources": self.sources(), "monitors": self.monitors(),
+                "wires": self.wires(), "lumped": self.lumped_elements()}
 
     def checks(self) -> dict:
         """The run's checks: the Courant number against the vacuum limit and the node maps' sufficient limit, the
@@ -2285,6 +2507,8 @@ class FDTD:
                "finite": self._healthy(),
                "geometry": {"requested": [self.size_requested[u] for u in range(self.dim)],
                             "realised": [self.interior[u] for u in range(self.dim)], "ok": geo_ok}}
+        if self._wire_check is not None:
+            out["wires"] = {**self._wire_check, "ok": self._wire_check["max_eigenvalue_dt2"] <= 4.0}
         if not geo_ok:
             out["geometry"]["note"] = T("the domain differs from the request: an axis length is the nearest one "
                                         "realisable on the grid (a whole number of cells; between PEC and PMC walls an "
@@ -2371,6 +2595,10 @@ class FDTD:
                 d.update(region=[list(m["region"][0]), list(m["region"][1])], freqs=m["freqs"].copy(),
                          components=list(m["accs"]), start=m["start"],
                          acc={c: a.host().copy() for c, a in m["accs"].items()})
+            elif m["kind"] == "current":
+                d.update(position=list(m["position"]), axis=m["axis"], t=list(m["t"]), v=list(m["v"]))
+            elif m["kind"] == "voltage":
+                d.update(points=[list(p) for p in m["points"]], t=list(m["t"]), v=list(m["v"]))
             else:
                 d.update(region=[list(m["region"][0]), list(m["region"][1])],
                          freqs=None if m["freqs"] is None else np.array(m["freqs"]), start=m["start"],
@@ -2393,6 +2621,10 @@ class FDTD:
             "averaging": self.averaging, "device": self.device_mode, "shape": list(self.shape),
             "steps": self.steps, "t": self.t,
             "next": [self._next_body, self._next_source, self._next_monitor],
+            "next_circuit": [self._next_wire, self._next_lumped],
+            "wires": [{"id": k, **v["wire"].params()} for k, v in self._wires.items()],
+            "lumped": [{"id": k, "el": r["el"].params(), "t": list(r["t"]), "v": list(r["v"]), "i": list(r["i"])}
+                       for k, r in self._lumped.items()],
             "bodies": bodies, "sources": sources, "monitors": mons,
             "F": {c: h(a).copy() for c, a in self.F.items()},
             "psi": {f"{c}|{v}": h(a).copy() for (c, v), a in self.psi.items()},
@@ -2417,6 +2649,13 @@ class FDTD:
             o._bodies[int(b["id"])] = {"shape": geo.shape_from_params(b["shape"]), "medium": Medium.from_params(
                 b["medium"]), "label": as_text(b["label"]), "averaging": b["averaging"]}
         o._next_body, o._next_source, o._next_monitor = d["next"]
+        o._wires = {int(w["id"]): {"wire": ThinWire.from_params(w)} for w in d.get("wires", [])}
+        o._lumped = {}
+        for r in d.get("lumped", []):
+            rec = lum.lumped_record(o, lum.element_from_params(r["el"]))
+            rec["t"], rec["v"], rec["i"] = list(r["t"]), list(r["v"]), list(r["i"])
+            o._lumped[int(r["id"])] = rec
+        o._next_wire, o._next_lumped = d.get("next_circuit", [1, 1])
         o._build_materials(first=True)
         for s in d["sources"]:
             o._sources[int(s["id"])] = {"src": src.source_from_params(s["src"])}
@@ -2447,6 +2686,10 @@ class FDTD:
                 mm["start"] = m["start"]
                 for c, a in m["acc"].items():
                     mm["accs"][c].acc = np.array(a)
+            elif k in ("current", "voltage"):
+                mid = o.add_current(m["position"], m["axis"]) if k == "current" else o.add_voltage(m["points"])
+                mm = o._monitors.pop(mid)
+                mm["t"], mm["v"] = list(m["t"]), list(m["v"])
             else:
                 if k == "flux":
                     mid = o.add_flux(m["region"], m["freqs"], m["closed"], m.get("direction"))

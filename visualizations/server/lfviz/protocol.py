@@ -164,6 +164,9 @@ def quantize(arr, encoding: str) -> "Quantized | np.ndarray":
                          f"leave it unquantised, or send NaN for a missing value")
     percol = (suf == "col") or (suf == "" and x.ndim == 2 and 0 < x.shape[-1] <= COL_MAX)
     if suf == "col" and x.ndim < 2:
+        if x.size > 1:  # EX3 step I (W26 docs §2 (d)): a flat blob has no columns; one range would silently crush one
+            raise ValueError(f"':col' quantises each column of the last axis, but this blob is 1-D ({x.size} values): "
+                             f"send it with its columns, shape (n, k), or quantise it without ':col'")
         percol = False
     finite = np.isfinite(x)
     has_nan = not bool(finite.all())

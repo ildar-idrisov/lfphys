@@ -6,6 +6,10 @@
 // the keys, and the messages of the 3-D protocol (volume, vectors, target, planes, slice, path, triads, marks, arrow,
 // mesh).
 // A visualization adds its own panels, help and frame drawing; it never computes what a plane shows.
+// A view that offers 2-D and 3-D as two views of one computation (EX3 F-L2: the page's switch «2D | 3D», a view's MODES)
+// makes the environment when 3-D is first chosen and calls setShown(on) as the switch changes: hidden, the scene and its
+// slice windows are not displayed and draw nothing (the scene draws on demand only); shown again, the scene takes its
+// box's size (its ResizeObserver) and draws once. shown() says which.
 import { parseNum, t } from "./i18n.js";
 import { el, fill, numberInput } from "./ui.js";
 import { PLANE_COLORS, SCALES, anglesOfNormal, createScene3D, normalFromAngles } from "./scene3d.js";
@@ -179,10 +183,19 @@ export function createEnv3D(ctx, { logFloor = () => 1e-6, scale = "sqrt", plane2
     if (e.key === "Delete" && selected && !ro() && !windows.isFixed(selected)) ctx.send("view", { op: "remove", id: selected });
   });
 
+  let shown = true;
   return {
     scene, windows, center, addBtn, scaleSel,
     layersPanel: layersBox, planePanel: planeBoxEl,
     header: () => H,
+    // the view switch (EX3 F-L2): the scene, its slice windows and the panels hidden or shown; shown again, drawn once
+    setShown(on) {
+      shown = !!on;
+      // style.display, not the hidden attribute: .s3d's own display (chrome.css) would override the attribute
+      for (const x of [center, layersBox, planeBoxEl]) x.style.display = shown ? "" : "none";
+      if (shown) scene.requestRender();
+    },
+    shown: () => shown,
     reset() { H = null; planes = []; selected = null; volQuantity = null; last = new Map(); setSeq = 0; },
     // key frames (player.js): the objects set last (references to their messages) and the lengths of the appending
     // layers; restoring cuts the appending layers back, removes what was set since and sets again what changed

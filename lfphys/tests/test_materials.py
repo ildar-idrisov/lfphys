@@ -381,7 +381,10 @@ def test_the_catalogue_names_every_material():
     assert set(M.ids()) <= set(data.DATASETS)
     assert set(M.ids()) == {"schott_n_bk7", "schott_n_f2", "schott_n_sf11", "mgf2_dodge_o", "mgf2_film_rodriguez",
                             "sio2_malitson", "sio2_film_gao", "ta2o5_film_gao", "au_johnson_christy",
-                            "ag_johnson_christy", "al_rakic"}
+                            "ag_johnson_christy", "al_rakic",
+                            # the lens bench's glasses (EX3 E-L4; tests/test_glasses.py)
+                            "schott_n_fk51a", "schott_n_bak4", "schott_n_sk16", "schott_n_baf10", "schott_n_lak9",
+                            "schott_n_sf10", "schott_n_lasf44", "schott_n_lasf9", "schott_n_lasf31a", "schott_n_sf66"}
 
 
 # --- the numbers the EX2 design builds on (§3.1, §3.2, §3.3, §3.9, Appendix A.7) -----------------------------------

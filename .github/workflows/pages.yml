@@ -18,16 +18,21 @@
 #               world's recording specs and atlas specs + the recorder's version and hash (record.py, atlas.py,
 #               lfviz/headless.py, the image's requirements.lock and Dockerfile, the budgets) + the world's code hash)
 #               and records only on a miss, on the CPU, in Docker with a memory cap (site/record.py: the recordings,
-#               then the atlases of the world's screens, site/atlas.py, in the same matrix entry; a recording or an
-#               atlas fails when a check of the world ends failed); saves what it made under that key and uploads
-#               the world's recordings and atlases (rec/<world>/, atlas/ included) as an artifact;
+#               then the atlases of the world's screens, site/atlas.py, in the same matrix entry, their points in four
+#               processes, --jobs 4: the runner's four cores, the same bytes as one; a recording or an atlas fails
+#               when a check of the world ends failed); saves what it made under that key and uploads the world's
+#               recordings and atlases (rec/<world>/, atlas/ included) as an artifact. The longest worlds (EX3 step I,
+#               measured on the worlds' private builds of 2026-12-05 on an i9-9900K, one core a point): S36 4.4 h of
+#               CPU (its points use up to four threads), u45 2.5 h, r14 2.1 h (its slowest point ~15 min), S32 0.8 h:
+#               with --jobs 4 about 1.1, 0.8, 0.8 and 0.2 h, so even a runner 1.5 times slower ends within the
+#               job's 340 minutes (GitHub's limit 360);
 #   3. build:   assembles the static site from the registry and the recordings (site/build.py), fails when anything is
 #               missing, stale, failed or over budget (site/check.py), smoke-tests it in Chromium served under
 #               /lfphys/ by Python's http.server from a parent folder, EN and RU, playing every recording
 #               (tests/browser/site_smoke.mjs), checks the screens on a server (tests/browser/demo_screens.mjs, EN and
-#               RU, on the toy worlds' recordings and atlases built now by site/fixtures.py, s98_atlas_toy and
-#               u96_lab_toy: a server's player refuses a stale atlas, so no browser test uses the committed
-#               fixture), and uploads the Pages artifact;
+#               RU, on the toy worlds' recordings and atlases built now by site/fixtures.py, s98_atlas_toy,
+#               u96_lab_toy, s97_axis_toy and s96_circuit_toy: a server's player refuses a stale atlas, so no
+#               browser test uses the committed fixture), and uploads the Pages artifact;
 #   4. deploy:  publishes it to GitHub Pages ONLY when started by hand (workflow_dispatch) with the input
 #               deploy: true, which is the owner's go (integrator D2, owner: «деплой по моему go»). A push to main
 #               checks, records and builds; it never deploys.
@@ -113,12 +118,15 @@ jobs:
 
   viz-tests:   # the whole visualizations suite, in shards (integrator D5)
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # EX3 step I: tests/ now runs every preset of u45 and s32 (test_i18n: 17 and 15 min on the i9-9900K of 2026-12-05)
+    # and u45's restore and checkpoint sessions (9 and 15 min): about 70 min more than before
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
-        # every world folder with tests is in one shard: the school worlds (s0*: s03_projectile) go with tests/
-        shard: ["tests s0", "u3", "u4 r1 p0"]
+        # every world folder with tests is in one shard: s03_projectile goes with tests/; the EX3 school worlds
+        # (s26_lamp_circuit, s32_ac_filter, s36_lenses) have one of their own; u45, u46 are in "u4", r14 in "r1"
+        shard: ["tests s0", "s2 s3", "u3", "u4 r1 p0"]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f  # v3.12.0
@@ -164,7 +172,7 @@ jobs:
   record:
     needs: [check, viz-tests, engine-tests]
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340   # S36, u45, r14: hours of CPU, their atlases' points in four processes (the header)
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -197,7 +205,7 @@ jobs:
           mkdir -p rec
           docker run --rm --name "lf-rec-$WORLD" --memory=12g -e LFPHYS_NO_GPU=1 \
             -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/lf:ro" -v "$PWD/rec:/rec" -w /lf/visualizations "$IMAGE" \
-            python3 site/record.py --world "$WORLD" --out /rec --worker-mem-gb 10
+            python3 site/record.py --world "$WORLD" --out /rec --worker-mem-gb 10 --jobs 4
       - name: Keep the recordings under their key (also after a forced re-record)
         if: matrix.world != '' && steps.record.outcome == 'success'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4.3.0
@@ -215,7 +223,7 @@ jobs:
     needs: record
     if: ${{ !cancelled() && needs.record.result != 'skipped' }}   # a failed recording still lets the check say what is missing
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90   # four toy worlds' screens in two languages (EX3: s97, s96 added)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
@@ -257,15 +265,16 @@ jobs:
           mkdir -p fx runs-demo
           docker run --rm --memory=4g -e PYTHONDONTWRITEBYTECODE=1 --user "$(id -u):$(id -g)" -v "$PWD:/lf:ro" \
             -v "$PWD/fx:/fx" -w /lf/visualizations "$IMAGE" python3 site/fixtures.py --out /fx \
-            --world s98_atlas_toy --world u96_lab_toy
+            --world s98_atlas_toy --world u96_lab_toy --world s97_axis_toy --world s96_circuit_toy
           docker run -d --name lf-demo-srv --network host --memory=4g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 \
             -e LFVIZ_EXTRA=/lf/visualizations/tests/site_worlds -e LFVIZ_RECORDINGS=/fx --user "$(id -u):$(id -g)" \
             -v "$PWD:/lf:ro" -v "$PWD/fx:/fx:ro" -v "$PWD/runs-demo:/runs" -w /lf/visualizations "$IMAGE" \
             python3 server/serve.py --host 127.0.0.1 --port 8705 --runs-dir /runs --max-workers 1
           for _ in $(seq 1 60); do curl -sf http://127.0.0.1:8705/api/health >/dev/null && break; sleep 1; done
           # the school toy and the university toy (a lab step on Explore's atlas, a law parameter, the world's own
-          # speed: review R2-F F6)
-          for world in s98_atlas_toy u96_lab_toy; do
+          # speed: review R2-F F6), the axis toy and the circuit toy (EX3 F-L: axis screens, 2D | 3D, images; F-S:
+          # the schematic and the oscilloscope)
+          for world in s98_atlas_toy u96_lab_toy s97_axis_toy s96_circuit_toy; do
             for lang in en ru; do
               docker run --rm --init --network host --shm-size=2g --memory=4g -e LFVIZ_LANG="$lang" \
                 -v "$PWD/visualizations/tests/browser:/t:ro" -w /pw "$PLAYWRIGHT" \
