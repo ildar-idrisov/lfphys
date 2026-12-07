@@ -1,0 +1,134 @@
+148 quotations (127 distinct): 95 found, 0 missing, 32 the design's own names
+  found in AGENTS.md.txt: «а, б,
+потом ж»
+  found in PLAN.md.txt, planned.json.txt: «The oscillating circuit, free and forced oscillations, resonance, the transformer»
+  found in EX3_design.md.txt, PLAN.md.txt: «after EX3»
+  found in planned.json.txt: «Current,
+voltage, Ohm's law, the resistance of a conductor»
+  found in planned.json.txt: «Series, parallel and mixed connection»
+  found in planned.json.txt: «EMF and internal
+resistance; Ohm's law for a complete circuit»
+  found in AGENTS.md.txt, EX3_design.md.txt: «мы делаем достоверные и точные симуляции. это суть движка и всего
+проекта. это не анимация…»
+  found in AGENTS.md.txt, EX3_design.md.txt: «до реальных физических явлений»
+  found in EX3_design.md.txt, PLAN.md.txt: «after the implementation»
+  found in EX3_design.md.txt: «After the
+review EX3-circuits»
+  found in AGENTS.md.txt, EX3_design.md.txt: «…»
+  found in 3b_1009949.txt, AGENTS.md.txt: «source»
+  found in AGENTS.md.txt, EX3_design.md.txt: «planned»
+  found in EX3_design.md.txt, alk_handbook.layout.txt: «covers»
+  found in AGENTS.md.txt: «simpler for lower levels»
+  found in iop121b.txt: «Episode 121: EMF and internal resistance»
+  found in cck_model.md: «Batteries are ideal (very low resistance) unless given a custom internal resistance in the…»
+  found in EX3_design.md.txt, cck_model.md: «Ammeters have zero resistance, and will always have zero voltage across them»
+  found in riaw_model.md: «The model describes the resistance of a straight ohmic wire.»
+  found in fel_model.md: «normalized current»
+  found in fel_model.md: «Resistance of the coil is constant; it does not vary with the loop area and number of loop…»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Unless specifically stated in questions, ammeters
+  and voltmeters should be treated as id…»
+  found in ap2.layout.txt, ap2.raw.txt: «Unless otherwise stated, all batteries, wires, and meters are assumed to be ideal.»
+  found in ap2.layout.txt, ap2.raw.txt: «Nonideal ammeters and voltmeters will change the properties of the circuit being measured.»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Ohm’s law as a special case where I ∝ V under constant physical conditions.»
+  found in iop121b.txt: «It is helpful to remember that the internal
+  resistance of a cell is not likely to remain…»
+  found in iop121b.txt: «You could make 'cells' with artificially high internal
+  resistance by soldering a resisto…»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «constant physical conditions»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Колебания и волны»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Колебательный контур. Свободные электромагнитные колебания в
+  идеальном колебательном кон…»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Формула Томсона»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Представление о затухающих колебаниях»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Вынужденные
+  электромагнитные колебания»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Трансформатор. Производство, передача и потребление электрической энергии»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Свободные электромагнитные колебания»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Осциллограммы (зависимости силы тока и напряжения от времени)
+  для электромагнитных колеб…»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Резонанс при последовательном соединении резистора, катушки индуктивности и
+  конденсатора»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Модель линии электропередачи»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Исследование переменного тока в цепи из последовательно
+  соединенных конденсатора, катушк…»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Use of an oscilloscope as a dc and ac voltmeter, to
+  measure time intervals and frequenci…»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Causes of inefficiencies in a
+  transformer.»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Transmission of electrical power at high voltage including calculations of power loss in t…»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Only parallel resonance arrangements are required.»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Analogy between LC
+  circuit and mass–spring system.»
+  found in apcem.raw.txt: «Circuits with Capacitors and Inductors (LC
+  Circuits)»
+  found in frp79.layout.txt, frp79.raw.txt: «Электрическая цепь. Сила тока. Электрическое напряжение. Сопротивление проводника. Удельно…»
+  found in frp79.layout.txt, frp79.raw.txt: «Измерение силы тока амперметром»
+  found in frp79.layout.txt, frp79.raw.txt: «Измерение
+  электрического напряжения вольтметром»
+  found in frp79.layout.txt, frp79.raw.txt: «Реостат и магазин сопротивлений»
+  found in frp79.layout.txt, frp79.raw.txt: «Сборка и проверка работы
+  электрической цепи постоянного тока»
+  found in frp79.layout.txt, frp79.raw.txt: «Измерение и регулирование силы тока»
+  found in frp79.layout.txt, frp79.raw.txt: «Измерение и регулирование напряжения»
+  found in frp79.layout.txt, frp79.raw.txt: «Исследование зависимости силы тока, идущего через резистор, от сопротивления резистора и н…»
+  found in frp79.layout.txt, frp79.raw.txt: «Опыты, демонстрирующие зависимость электрического сопротивления проводника от его длины, п…»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Зависимость сопротивления цилиндрических проводников от длины, площади
+  поперечного сечен…»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «Required practical 5: Determination of resistivity of a wire using a
+  micrometer, ammeter…»
+  found in frp79.layout.txt, frp79.raw.txt: «Проверка правила сложения напряжений при последовательном соединении двух резисторов»
+  found in frp79.layout.txt, frp79.raw.txt: «Проверка правила для силы тока при параллельном соединении резисторов»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Последовательное, параллельное,
+  смешанное соединение проводников»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Смешанное соединение проводников»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Изучение смешанного
+  соединения резисторов»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Электродвижущая сила и внутреннее сопротивление источника тока. Закон Ома для полной
+  (за…»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Прямое измерение электродвижущей силы. Короткое
+  замыкание гальванического элемента и оце…»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Измерение электродвижущей силы
+  источника тока и его внутреннего сопротивления»
+  found in aqa7408.raw.txt: «Required practical 6: Investigation of the emf and internal
+  resistance of electric cells…»
+  found in ap2.layout.txt, ap2.raw.txt: «Have students connect a 1.5 V battery to five light bulbs in parallel.»
+  found in ld_56211e.layout.txt, ld_56211e.raw.txt: «U core with yoke (562 11)»
+  found in ld_56211e.layout.txt, ld_56211e.raw.txt: «Material: Iron, laminated»
+  found in ld_56211e.layout.txt, ld_56211e.raw.txt: «approx. 2200 at H
+= 120 A m»
+  found in ld_56211e.layout.txt, ld_56211e.raw.txt: «Hysteresis curve of the U core with
+yoke»
+  found in ld_56213.txt, ld_56214.txt: «Printed on each coil casing are the number of turns, DC resistance, inductance and max. co…»
+  found in ld_56215.txt: «DC resistance: 9.5 Ω approx.»
+  found in ld_56215.txt: «Inductance without iron core: 0.036 H»
+  found in ld_56216.txt: «Number of turns: 10,000»
+  found in ld_56213.txt, ld_56216.txt: «DC resistance: 0.6 Ω approx.»
+  found in ld_56211e.layout.txt, ld_56211e.raw.txt: «13 cm»
+  found in ld_56211e.layout.txt, ld_56211e.raw.txt: «approx. 2200 at H = 120 A m»
+  found in cck_model.md, ir_appnote.layout.txt: «Battery Internal Resistance»
+  found in alk_handbook.layout.txt, alk_handbook.raw.txt: «Alkaline Manganese
+Dioxide Handbook and Application Manual»
+  found in alk_handbook.raw.txt, ir_appnote.layout.txt: «within the
+first few milliseconds»
+  found in alk_handbook.raw.txt, ir_appnote.raw.txt: «typically starting a few milliseconds or more after a battery
+is placed under load»
+  found in alk_handbook.layout.txt, alk_handbook.raw.txt: «If the voltage changes from 1.485 to 1.378, the delta voltage would be
+0.107 Volts»
+  found in isotan.layout.txt, isotan.raw.txt: «tolerance
+±10 %»
+  found in isotan.layout.txt, isotan.raw.txt: «-80 to +40»
+  found in isotan.layout.txt, isotan.raw.txt: «DIN 17471 permits a TC = -80 to +40 ppm/K in the temperature
+range from +20 to +105°C»
+  found in matthey_cuzn37.layout.txt, matthey_cuzn37.raw.txt: «Electrical conductivity MS/m 15»
+  found in aqa7408.layout.txt, aqa7408.raw.txt: «under constant physical conditions»
+  found in isotan.layout.txt, isotan.raw.txt: «the maximum working temperature in air is +600
+°C»
+  found in vishay_pr010203.layout.txt, vishay_pr010203.raw.txt: «Temperature coefficient ± 250 ppm/K»
+  found in vishay_pr010203.layout.txt, vishay_pr010203.raw.txt: «Thermal resistance (Rth) 135 K/W 75 K/W»
+  found in 3b_1009949.txt, AGENTS.md.txt: «approx.»
+  found in ap2.layout.txt, ap2.raw.txt: «artificial»
+  found in AGENTS.md.txt, EX3_design.md.txt: «the source»
+  found in AGENTS.md.txt, frp1011.layout.txt: «а, б»
+  found in frp1011.layout.txt, frp1011.raw.txt: «Физика»
+own names: «OL», «The oscillating circuit, resonance and the transformer», «Ohm's law and the resistance of a wire», «Series, parallel and mixed connections», «EMF and internal resistance of a cell», «new», «the core's height per the shop page», «yoke removed», «no specified accuracy», «Free oscillations», «Resonance», «Transformer», «Power line», «Alternating current in a series RLC circuit», «The period of free oscillations», «A transformer's ratio», «Current and voltage», «Current against voltage and resistance», «The resistance of a wire», «Regulating the current», «Connections», «Voltages in series», «Currents in
+parallel», «A mixed connection», «the rule fails», «A complete circuit», «EMF and internal resistance from U(I)», «Short circuit», «снять ярмо», «новое», «батарейка 4,5 В», «искусственный элемент»

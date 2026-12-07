@@ -1,0 +1,46 @@
+EX4 design (2026-12-07): sources downloaded for the design, with the sha256 prefix of the file as received
+(fetched 2026-12-07 with a generic client name; no e-mail address or personal identifier in any request).
+HTML shop pages change with every request; their hash is that of the copy read.
+
+Curricula
+  FRP OOO «Физика» 7–9, базовый уровень (2025)   https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf   80047c7ae0fe2a3e
+  FRP SOO «Физика» 10–11, базовый уровень (2025) https://edsoo.ru/wp-content/uploads/2025/07/2025_soo_frp_fizika_10_11_baz.pdf  cf07842f1c6784a9
+  AQA AS and A-level Physics 7407/7408, v1.3     https://filestore.aqa.org.uk/resources/physics/specifications/AQA-7407-7408-SP-2015.PDF  32a556da85fa0928
+  AP Physics 2 CED                               https://apcentral.collegeboard.org/media/pdf/ap-physics-2-course-and-exam-description.pdf  81719f7fb35add12
+  AP Physics C: E&M CED                          https://apcentral.collegeboard.org/media/pdf/ap-physics-c-electricity-and-magnetism-course-and-exam-description.pdf  a1c8a7a89176b65d
+  IB DP Physics subject brief (2022)             https://ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_physics_subject-brief_jan_2022_e.pdf  NOT OBTAINED (an HTML page)
+
+Parts and kits
+  LD Didactic instruction sheet 562 11 (06/05-W97-Sel), a copy hosted by a university  https://www.famaf.unc.edu.ar/~pury/famaf.gui/modern1/leybold/56211e.pdf  600bc0739b6de815
+  LD shop 562 11 U-core with yoke   https://www.leybold-shop.com/en/56211   528ce3378f0634f4
+  LD shop 562 13 coil 250 turns     https://www.leybold-shop.com/en/56213   5b62991610913fc0
+  LD shop 562 14 coil 500 turns     https://www.leybold-shop.com/en/56214   672a74d4f633d69b
+  LD shop 562 15 coil 1000 turns    https://www.leybold-shop.com/en/56215   970ffa911e9cba49
+  LD shop 562 16 coil 10 000 turns  https://www.leybold-shop.com/en/56216   b6be3bbdc43e5120   (prints 562 13's values)
+  LD shop 562 18 coil 50 turns      https://www.leybold-shop.com/en/56218   df5be5b561499939
+  LD shop 562 21 mains coil         https://www.leybold-shop.com/en/56221   b196ba34983bda1a
+  LD shop 517 011 high-inductance coil  https://www.leybold-shop.com/en/517011  60d6c630c4072f3c
+  LD shop 517 021 capacitor 40 µF       https://www.leybold-shop.com/en/517021  54db107797a20ad5
+  LD P3.4.5.4 (CASSY Lab 2 text)        https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3454cle.pdf (with the page's token)  69755dfca153d549
+  LD shop 537 34 rheostat 100 Ω         https://www.leybold-shop.com/en/53734   NOT OBTAINED (a page without the product)
+  3B Scientific resistance apparatus 1009949  https://3bscientific.com/gb/resistance-apparatus-1009949-u8492030-3b-scientific,p_877_18723.html  d9e50d7517441a92
+  Isabellenhütte ISOTAN data sheet     https://www.isabellenhuette.com/hubfs/Files/Data-sheets/LE/Resistor/ISOTAN.pdf  cd514615eb9817b8
+  Matthey CuZn37 v22E                  https://www.matthey.ch/fileadmin/user_upload/downloads/fichetechnique/EN/CuZn37_v22E.pdf  5c201e50a110c75e
+  Aurubis CuZn37 PNA 243 (not used)    https://www.aurubis.com/dam/jcr:c81305d1-7d1b-4f12-9eaf-376cff4ada3c/PNA%20243_CuZn37_C27200-EN.pdf  4202404a79f8b583
+  Wieland CuZn37 sheets                https://www.wieland.com/cn/content/download/12531/file/M37_RP_EN.pdf  NOT OBTAINED (an HTML page)
+  Vishay PR01/PR02/PR03                https://www.vishay.com/docs/28729/pr010203.pdf  1b65216400497850
+  Energizer «Battery Internal Resistance» bulletin v1.1.0  https://data.energizer.com/pdfs/batteryir.pdf  19c8dc9430dd916c
+  Energizer Alkaline Handbook          https://data.energizer.com/pdfs/alkaline_appman.pdf  03dcd59e7cc2ebb9
+  Energizer E91 data sheet             https://data.energizer.com/pdfs/e91.pdf (and two spellings)  NOT OBTAINED (an HTML page)
+  PHYWE LEP 4.4.01 «Transformer» (not used: figures only)  https://www.nikhef.nl/~h73/kn1c/praktikum/phywe/LEP/Experim/4_4_01.pdf  ed3dfadb22ddaee9
+  TCU transformer lab (not used)       https://personal.tcu.edu/ystrzhemechn/Classes/2010/Summer/Labs/lab10.pdf  5c4b3a29f6f26c75
+
+Prior art
+  PhET CCK model notes                 https://raw.githubusercontent.com/phetsims/circuit-construction-kit-common/main/doc/model.md  73ff4c9f4d7cce0c
+  PhET Resistance in a Wire model      https://raw.githubusercontent.com/phetsims/resistance-in-a-wire/main/doc/model.md  3c69be5f59f90da3
+  PhET Faraday's Electromagnetic Lab model  https://raw.githubusercontent.com/phetsims/faradays-electromagnetic-lab/main/doc/model.md  ded7876804f4ef4e
+  IOP Episode 121 «EMF and internal resistance» (.doc)  https://spark.iop.org/sites/default/files/media/documents/Episode%20121%20-%20EMF%20and%20internal%20resistance_0.doc  a2baf379505df3ac
+
+Not read (named for the implementation steps): Jiles & Atherton, J. Magn. Magn. Mater. 61, 48 (1986); Churchill & Chu,
+Int. J. Heat Mass Transfer 18, 1049 (1975); Mungan, Eur. J. Phys. (2026); the AFG1022's and TDS2002B's manuals on their
+earthed returns; CircuitJS1's inductor and transformer (GPL).

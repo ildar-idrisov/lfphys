@@ -403,8 +403,9 @@ def _pool_point(vid: str, spec: dict, values: dict) -> tuple:
 class _Points:
     """The points of an atlas, computed in ``jobs`` processes (or here, one by one), taken in the grid's order by
     ``get(i, values)``, which returns (messages, outcome) or raises as ``run_point`` does. A pool that breaks (a worker
-    killed: the kernel's choice when memory runs out) is replaced by one of half as many processes for the points not
-    yet done, down to one process: then they are computed here (EX3 step I: R14's geometry points take ~8 GB each, and
+    killed: the kernel's choice when memory runs out) or a worker that runs out of memory itself (a ``MemoryError`` under
+    its hard limit) is replaced by one of half as many processes for the points not yet done, down to one process: then
+    they are computed here, after the pool has stopped (EX3 step I: R14's geometry points take ~8 GB each, and
     eight of them did not fit). The files are the same bytes in every case."""
 
     def __init__(self, vid: str, spec: dict, todo: list[tuple[int, dict]], jobs: int, log=_log):
@@ -424,13 +425,16 @@ class _Points:
         self.futs.update({i: self.ex.submit(_pool_point, self.vid, self.spec, self.todo[i]) for i in ids})
 
     def _shrink(self, i: int, e: Exception):
-        """The pool broke at point ``i``: the points it had not finished go to a pool of half as many processes."""
-        lost = sorted(j for j, f in self.futs.items() if not f.done() or f.cancelled() or f.exception() is not None)
-        for j in lost:
-            del self.futs[j]
+        """The pool broke at point ``i`` (or a worker ran out of memory there): the pool is shut down first (the points
+        running finish, those waiting are cancelled), then the points it did not finish go to a pool of half as many
+        processes. Shutting down first keeps this process from computing a point while the pool still runs (CI run of
+        f45b972: a worker's MemoryError sent its point here beside two workers of ~8 GB, and this process ran out)."""
         if self.ex is not None:
             self.ex.shutdown(wait=True, cancel_futures=True)
             self.ex = None
+        lost = sorted(j for j, f in self.futs.items() if not f.done() or f.cancelled() or f.exception() is not None)
+        for j in lost:
+            del self.futs[j]
         self.workers //= 2
         where = f"a pool of {self.workers} processes" if self.workers > 1 else "this process, one by one"
         self.log(f"  {self.vid}/{self.spec['id']}: the pool broke at point p{i} ({type(e).__name__}); "
@@ -444,7 +448,7 @@ class _Points:
         while (fut := self.futs.pop(i, None)) is not None:
             try:
                 res = fut.result()
-            except BrokenProcessPool as e:
+            except (BrokenProcessPool, MemoryError) as e:
                 if self.ex is not None:  # every unfinished future is of the current pool: a smaller one takes them
                     self.futs[i] = fut
                     self._shrink(i, e)

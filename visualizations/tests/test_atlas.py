@@ -773,3 +773,36 @@ def test_a_pool_that_breaks_gives_its_points_to_a_smaller_one(tmp_path):
     msgs, oc = pts.get(3, vals[3])
     assert sizes == [] and pts.ex is None and oc.frames == A.run_point(W, spec, vals[3])[1].frames
     assert any("go to this process, one by one" in x for x in log) and 1 not in pts.futs
+    # CI run of f45b972: a worker ran out of memory under its hard limit (a MemoryError, the pool intact); its point was
+    # computed here while two ~8 GB workers still ran. Now a MemoryError shrinks the pool like a broken one, and the
+    # pool is shut down before this process computes anything
+    order = []
+
+    class OutOfMemory(Broken):
+        def exception(self):
+            return MemoryError("Unable to allocate 800. MiB")
+
+        def result(self):
+            raise MemoryError("Unable to allocate 800. MiB")
+
+    class Running:
+        def shutdown(self, wait=True, cancel_futures=False):
+            order.append("shutdown")
+
+    real_run = A.run_point
+
+    def run_here(*a, **k):
+        order.append("here")
+        return real_run(*a, **k)
+
+    sizes.clear(), log.clear()
+    pts = broken_points(2)
+    pts.ex, pts.futs[3] = Running(), OutOfMemory()
+    A.run_point = run_here
+    try:
+        msgs, oc = pts.get(3, vals[3])
+    finally:
+        A.run_point = real_run
+    assert order == ["shutdown", "here"] and sizes == [] and pts.ex is None
+    assert oc.frames == A.run_point(W, spec, vals[3])[1].frames
+    assert any("the pool broke at point p3 (MemoryError)" in x and "go to this process, one by one" in x for x in log)

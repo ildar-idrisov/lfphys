@@ -183,6 +183,25 @@ integration pass, before EX3 is deployed:
 
 > ок, делаем оба варианта после текущего прохода
 
+On 2026-12-07, asked whether the EX2 screens of u34, u35 and u37 (public 2026-11-20, so still within the 30 days) are
+marked «new» too, and which demonstrations come next (offered: а S46 an oscillating circuit, resonance and a
+transformer; б S24, S25, S27; в p06 a free circuit editor; г S36's magnifier, isoplanatism and skew bundles; д a
+university world of real lenses; е S26's «field»; ж RB1: R01 the time-dependent AB effect, R02 the delayed mark and
+erasure, R03 higher-order interference), the owner answered:
+
+> 1. … да, действуй по оговоренным правилам.
+> 2. … а, б, потом ж
+
+On 2026-12-07 the design of EX4 (`lfphys/sources/explore_EX4_2026-12-07_design.md`: S46, then S24, S25, S27) put five
+questions with a recommendation each (1. the transformer's leakage field and the core without its yoke: build the 3-D
+nonlinear magnetostatics `core.em.magnetostatics` in EX4; 2. LD's unpublished core data: the loop taken as
+quasi-static and 0.5 mm laminations as a stated assumption with its sensitivity shown; 3. S24, S25, S27 as three
+separate worlds; 4. S27's cell: the Energizer E91 AA, fresh and half discharged, plus the «artificial cell» E91 +
+4.7 Ω; 5. the engine for а and б in parallel, the worlds S46 first, then S24, S25, S27, S46 shown first). The owner
+answered:
+
+> по всем вопросам - ок
+
 ## 2. Layout
 
 | path | content |

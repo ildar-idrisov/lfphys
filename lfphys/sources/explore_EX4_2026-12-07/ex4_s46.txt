@@ -1,0 +1,62 @@
+(A) free oscillations, air coil 562 15 + WIMA MKS 2 1 µF, 5 V, 10X probe
+  C = 1.000 µF (r_leak 1.25e+09 Ω); f0 = 1/(2π√LC) = 838.82 Hz; damped f_d = 838.55 Hz; Q = ω0 L/R = 19.97; envelope τ = 1/α = 7.576 ms
+  engine: period from the zero crossings 1.19253 ms (closed form 1.19253 ms); max |v − closed form| over 40 ms = 1.65e-04 V; steps 40000; Tellegen 1.1e-07
+  after  1 periods the peak envelope is 4.2717 V (engine v there +4.2717 V)
+  after  5 periods the peak envelope is 2.2759 V (engine v there +2.2758 V)
+  after 10 periods the peak envelope is 1.0360 V (engine v there +1.0358 V)
+  after 20 periods the peak envelope is 0.2147 V (engine v there +0.2146 V)
+  the probe's 10 MΩ shortens τ by 0.0382 %
+(B) forced: coil 562 15 + 1 µF in series, the current and U_C against f (engine AC analysis)
+  ideal source: current peak at 838.79 Hz (f0 838.82), I_max 105.263 mA per V (1/R_total 105.263); half-power band 818.1–860.1 Hz, Q = f0/Δf = 20.011 (closed form ω0L/R_total 19.972); U_C peaks at 838.33 Hz, 19.979 V per V
+  AFG1022 50 Ω: current peak at 838.79 Hz (f0 838.82), I_max 16.807 mA per V (1/R_total 16.807); half-power band 717.5–980.5 Hz, Q = f0/Δf = 3.190 (closed form ω0L/R_total 3.189); U_C peaks at 817.93 Hz, 3.229 V per V
+  AFG1022 + 10 Ω: current peak at 838.79 Hz (f0 838.82), I_max 14.388 mA per V (1/R_total 14.388); half-power band 699.2–1006.3 Hz, Q = f0/Δf = 2.731 (closed form ω0L/R_total 2.730); U_C peaks at 810.21 Hz, 2.777 V per V
+(C) the coil on the U-core with yoke: the amplitude permeability from the sheet's initial curve
+  mean path 0.48 m (sheet 13 cm); core volume 768 cm³; major loop 395 J/m³ per cycle → 0.303 J per cycle at B̂ ≈ 0.98 T
+    562 14 (500 turns): B̂ 0.05 T: Ĥ   26.1 A/m, μa  1526, L   1.598 H, Î    25.0 mA; with 1 µF T =    7.94 ms; with 10 µF T =   25.12 ms
+    562 14 (500 turns): B̂ 0.10 T: Ĥ   48.0 A/m, μa  1657, L   1.735 H, Î    46.1 mA; with 1 µF T =    8.28 ms; with 10 µF T =   26.17 ms
+    562 14 (500 turns): B̂ 0.20 T: Ĥ   73.4 A/m, μa  2167, L   2.270 H, Î    70.5 mA; with 1 µF T =    9.47 ms; with 10 µF T =   29.93 ms
+    562 14 (500 turns): B̂ 0.35 T: Ĥ  107.4 A/m, μa  2593, L   2.716 H, Î   103.1 mA; with 1 µF T =   10.35 ms; with 10 µF T =   32.74 ms
+    562 14 (500 turns): B̂ 0.50 T: Ĥ  181.0 A/m, μa  2198, L   2.302 H, Î   173.8 mA; with 1 µF T =    9.53 ms; with 10 µF T =   30.14 ms
+    562 14 (500 turns): B̂ 0.70 T: Ĥ  352.0 A/m, μa  1582, L   1.657 H, Î   337.9 mA; with 1 µF T =    8.09 ms; with 10 µF T =   25.58 ms
+    562 14 (500 turns): B̂ 0.90 T: Ĥ  668.1 A/m, μa  1072, L   1.123 H, Î   641.4 mA; with 1 µF T =    6.66 ms; with 10 µF T =   21.05 ms
+    562 15 (1000 turns): B̂ 0.05 T: Ĥ   26.1 A/m, μa  1526, L   6.393 H, Î    12.5 mA; with 1 µF T =   15.89 ms; with 10 µF T =   50.24 ms
+    562 15 (1000 turns): B̂ 0.10 T: Ĥ   48.0 A/m, μa  1657, L   6.940 H, Î    23.1 mA; with 1 µF T =   16.55 ms; with 10 µF T =   52.34 ms
+    562 15 (1000 turns): B̂ 0.20 T: Ĥ   73.4 A/m, μa  2167, L   9.078 H, Î    35.2 mA; with 1 µF T =   18.93 ms; with 10 µF T =   59.87 ms
+    562 15 (1000 turns): B̂ 0.35 T: Ĥ  107.4 A/m, μa  2593, L  10.863 H, Î    51.5 mA; with 1 µF T =   20.71 ms; with 10 µF T =   65.49 ms
+    562 15 (1000 turns): B̂ 0.50 T: Ĥ  181.0 A/m, μa  2198, L   9.207 H, Î    86.9 mA; with 1 µF T =   19.06 ms; with 10 µF T =   60.29 ms
+    562 15 (1000 turns): B̂ 0.70 T: Ĥ  352.0 A/m, μa  1582, L   6.629 H, Î   169.0 mA; with 1 µF T =   16.18 ms; with 10 µF T =   51.16 ms
+    562 15 (1000 turns): B̂ 0.90 T: Ĥ  668.1 A/m, μa  1072, L   4.490 H, Î   320.7 mA; with 1 µF T =   13.31 ms; with 10 µF T =   42.10 ms
+    at B̂ = 0.98 T: energy in the core ∫H dB = 0.194 J; loss per cycle 0.303 J; Q_core ≈ 2π W/ΔW = 4.02 (copper adds; minor loops need the model)
+  mean path 0.56 m (shop 17 cm); core volume 896 cm³; major loop 395 J/m³ per cycle → 0.354 J per cycle at B̂ ≈ 0.98 T
+    562 14 (500 turns): B̂ 0.05 T: Ĥ   26.1 A/m, μa  1526, L   1.370 H, Î    29.2 mA; with 1 µF T =    7.35 ms; with 10 µF T =   23.26 ms
+    562 14 (500 turns): B̂ 0.10 T: Ĥ   48.0 A/m, μa  1657, L   1.487 H, Î    53.8 mA; with 1 µF T =    7.66 ms; with 10 µF T =   24.23 ms
+    562 14 (500 turns): B̂ 0.20 T: Ĥ   73.4 A/m, μa  2167, L   1.945 H, Î    82.2 mA; with 1 µF T =    8.76 ms; with 10 µF T =   27.71 ms
+    562 14 (500 turns): B̂ 0.35 T: Ĥ  107.4 A/m, μa  2593, L   2.328 H, Î   120.3 mA; with 1 µF T =    9.59 ms; with 10 µF T =   30.32 ms
+    562 14 (500 turns): B̂ 0.50 T: Ĥ  181.0 A/m, μa  2198, L   1.973 H, Î   202.8 mA; with 1 µF T =    8.83 ms; with 10 µF T =   27.91 ms
+    562 14 (500 turns): B̂ 0.70 T: Ĥ  352.0 A/m, μa  1582, L   1.420 H, Î   394.2 mA; with 1 µF T =    7.49 ms; with 10 µF T =   23.68 ms
+    562 14 (500 turns): B̂ 0.90 T: Ĥ  668.1 A/m, μa  1072, L   0.962 H, Î   748.3 mA; with 1 µF T =    6.16 ms; with 10 µF T =   19.49 ms
+    562 15 (1000 turns): B̂ 0.05 T: Ĥ   26.1 A/m, μa  1526, L   5.480 H, Î    14.6 mA; with 1 µF T =   14.71 ms; with 10 µF T =   46.51 ms
+    562 15 (1000 turns): B̂ 0.10 T: Ĥ   48.0 A/m, μa  1657, L   5.948 H, Î    26.9 mA; with 1 µF T =   15.32 ms; with 10 µF T =   48.46 ms
+    562 15 (1000 turns): B̂ 0.20 T: Ĥ   73.4 A/m, μa  2167, L   7.782 H, Î    41.1 mA; with 1 µF T =   17.53 ms; with 10 µF T =   55.43 ms
+    562 15 (1000 turns): B̂ 0.35 T: Ĥ  107.4 A/m, μa  2593, L   9.311 H, Î    60.1 mA; with 1 µF T =   19.17 ms; with 10 µF T =   60.63 ms
+    562 15 (1000 turns): B̂ 0.50 T: Ĥ  181.0 A/m, μa  2198, L   7.891 H, Î   101.4 mA; with 1 µF T =   17.65 ms; with 10 µF T =   55.82 ms
+    562 15 (1000 turns): B̂ 0.70 T: Ĥ  352.0 A/m, μa  1582, L   5.682 H, Î   197.1 mA; with 1 µF T =   14.98 ms; with 10 µF T =   47.36 ms
+    562 15 (1000 turns): B̂ 0.90 T: Ĥ  668.1 A/m, μa  1072, L   3.849 H, Î   374.2 mA; with 1 µF T =   12.33 ms; with 10 µF T =   38.98 ms
+    at B̂ = 0.98 T: energy in the core ∫H dB = 0.226 J; loss per cycle 0.354 J; Q_core ≈ 2π W/ΔW = 4.02 (copper adds; minor loops need the model)
+(D) demountable transformer on the Block VC 10/1/9 (T-network), 50 Hz: flux, magnetising current, U2
+  primary 562 18 (50 turns): B̂ 0.487 T, Ĥ 172.6 A/m, L_m 0.024 H, I1 (no load) 1171.7 mA rms (106 % of the supply's rated 1.11 A), coil voltage 8.656 V rms
+  primary 562 13 (250 turns): B̂ 0.121 T, Ĥ 53.7 A/m, L_m 0.471 H, I1 (no load) 72.8 mA rms (7 % of the supply's rated 1.11 A), coil voltage 10.771 V rms
+  primary 562 14 (500 turns): B̂ 0.061 T, Ĥ 32.2 A/m, L_m 1.583 H, I1 (no load) 21.8 mA rms (2 % of the supply's rated 1.11 A), coil voltage 10.862 V rms
+  primary 562 15 (1000 turns): B̂ 0.031 T, Ĥ 18.7 A/m, L_m 5.467 H, I1 (no load) 6.3 mA rms (1 % of the supply's rated 1.11 A), coil voltage 10.890 V rms
+  250 : 250 (562 13), load inf Ω: U1 10.771 V, U2 10.7713 V, U2/U1 1.0000 against N2/N1 1.0000 (-0.0 %), I1 0.073 A, B̂ 0.121 T
+  250 : 250 (562 13), load 100 Ω: U1 10.610 V, U2 10.4841 V, U2/U1 0.9881 against N2/N1 1.0000 (-1.2 %), I1 0.128 A, B̂ 0.119 T
+  250 : 250 (562 13), load 10 Ω: U1 9.401 V, U2 8.3940 V, U2/U1 0.8928 against N2/N1 1.0000 (-10.7 %), I1 0.842 A, B̂ 0.100 T
+  250 : 250 (562 13), load 1 Ω: U1 5.769 V, U2 2.6223 V, U2/U1 0.4545 against N2/N1 1.0000 (-54.5 %), I1 2.623 A, B̂ 0.047 T
+  250 : 50 (562 18), load inf Ω: U1 10.771 V, U2 2.1543 V, U2/U1 0.2000 against N2/N1 0.2000 (-0.0 %), I1 0.073 A, B̂ 0.121 T
+  250 : 50 (562 18), load 100 Ω: U1 10.765 V, U2 2.1507 V, U2/U1 0.1998 against N2/N1 0.2000 (-0.1 %), I1 0.073 A, B̂ 0.121 T
+  250 : 50 (562 18), load 10 Ω: U1 10.707 V, U2 2.1193 V, U2/U1 0.1979 against N2/N1 0.2000 (-1.0 %), I1 0.084 A, B̂ 0.120 T
+  250 : 50 (562 18), load 1 Ω: U1 10.191 V, U2 1.8462 V, U2/U1 0.1812 against N2/N1 0.2000 (-9.4 %), I1 0.376 A, B̂ 0.112 T
+  250 : 1000 (562 15), load inf Ω: U1 10.771 V, U2 43.0853 V, U2/U1 4.0000 against N2/N1 4.0000 (-0.0 %), I1 0.073 A, B̂ 0.121 T
+  250 : 1000 (562 15), load 100 Ω: U1 8.786 V, U2 29.5085 V, U2/U1 3.3585 against N2/N1 4.0000 (-16.0 %), I1 1.182 A, B̂ 0.091 T
+  250 : 1000 (562 15), load 10 Ω: U1 5.200 V, U2 7.1478 V, U2/U1 1.3746 against N2/N1 4.0000 (-65.6 %), I1 2.859 A, B̂ 0.039 T
+  250 : 1000 (562 15), load 1 Ω: U1 4.123 V, U2 0.8205 V, U2/U1 0.1990 against N2/N1 4.0000 (-95.0 %), I1 3.282 A, B̂ 0.024 T

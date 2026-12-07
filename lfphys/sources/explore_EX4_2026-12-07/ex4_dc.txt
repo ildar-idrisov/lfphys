@@ -1,0 +1,54 @@
+S24: the 3B resistance apparatus, 1 m wires
+  constantan 0.35 mm: R = 5.0930 Ω (±10 %: ISOTAN's tolerance of the resistivity)
+    U/I, ammeter A input: voltmeter across the wire 5.0930 Ω (-0.0001 %); across wire + ammeter 5.1230 Ω (+0.6 %)
+    U/I, ammeter mA input: voltmeter across the wire 5.0930 Ω (-0.0001 %); across wire + ammeter 6.8930 Ω (+35.3 %)
+    ohmmeter (600 Ω range): reads 5.1 ± 0.2 Ω (without the leads' own resistance)
+  constantan 0.5 mm: R = 2.4955 Ω (±10 %: ISOTAN's tolerance of the resistivity)
+    U/I, ammeter A input: voltmeter across the wire 2.4955 Ω (-0.0000 %); across wire + ammeter 2.5255 Ω (+1.2 %)
+    U/I, ammeter mA input: voltmeter across the wire 2.4955 Ω (-0.0000 %); across wire + ammeter 4.2955 Ω (+72.1 %)
+    ohmmeter (600 Ω range): reads 2.5 ± 0.2 Ω (without the leads' own resistance)
+  constantan 0.7 mm: R = 1.2732 Ω (±10 %: ISOTAN's tolerance of the resistivity)
+    U/I, ammeter A input: voltmeter across the wire 1.2732 Ω (-0.0000 %); across wire + ammeter 1.3032 Ω (+2.4 %)
+    U/I, ammeter mA input: voltmeter across the wire 1.2732 Ω (-0.0000 %); across wire + ammeter 3.0732 Ω (+141.4 %)
+    ohmmeter (600 Ω range): reads 1.3 ± 0.2 Ω (without the leads' own resistance)
+  constantan 1.0 mm: R = 0.6239 Ω (±10 %: ISOTAN's tolerance of the resistivity)
+    U/I, ammeter A input: voltmeter across the wire 0.6239 Ω (-0.0000 %); across wire + ammeter 0.6539 Ω (+4.8 %)
+    U/I, ammeter mA input: voltmeter across the wire 0.6239 Ω (-0.0000 %); across wire + ammeter 2.4239 Ω (+288.5 %)
+    ohmmeter (600 Ω range): reads 0.6 ± 0.2 Ω (without the leads' own resistance)
+  brass 0.5 mm: R = 0.3397 Ω (CuZn37's typical resistivity; no tolerance printed)
+    U/I, ammeter A input: voltmeter across the wire 0.3397 Ω (-0.0000 %); across wire + ammeter 0.3697 Ω (+8.8 %)
+    U/I, ammeter mA input: voltmeter across the wire 0.3397 Ω (-0.0000 %); across wire + ammeter 2.1397 Ω (+529.9 %)
+    ohmmeter (600 Ω range): reads 0.3 ± 0.2 Ω (without the leads' own resistance)
+  the two 0.7 mm wires: in series (2 m) 2.5465 Ω, in parallel (twice the area) 0.6366 Ω
+  steady temperature in still air at 20 °C (estimate; ε a band since the surfaces' emissivity is not given):
+    brass 0.5 mm, 0.5 A: ε 0.1:   21.8 °C (R +0.30 %) ε 0.5:   21.6 °C (R +0.28 %)
+    brass 0.5 mm, 1.0 A: ε 0.1:   26.4 °C (R +1.08 %) ε 0.5:   26.0 °C (R +1.02 %)
+    brass 0.5 mm, 2.0 A: ε 0.1:   42.9 °C (R +3.90 %) ε 0.5:   41.6 °C (R +3.68 %)
+    brass 0.5 mm, 3.0 A: ε 0.1:   69.0 °C (R +8.34 %) ε 0.5:   66.1 °C (R +7.84 %)
+    constantan 0.35 mm, 0.5 A: ε 0.1:   43.0 °C (R within -0.18 … +0.09 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:   41.9 °C (R within -0.18 … +0.09 % by ISOTAN's TCR band, which holds only to +105 °C)
+    constantan 0.35 mm, 1.0 A: ε 0.1:   99.0 °C (R within -0.63 … +0.32 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:   95.3 °C (R within -0.60 … +0.30 % by ISOTAN's TCR band, which holds only to +105 °C)
+    constantan 0.35 mm, 2.0 A: ε 0.1:  275.2 °C (R within -2.04 … +1.02 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:  256.9 °C (R within -1.89 … +0.95 % by ISOTAN's TCR band, which holds only to +105 °C)
+    constantan 0.35 mm, 3.0 A: ε 0.1:  501.1 °C (R within -3.85 … +1.92 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:  448.1 °C (R within -3.42 … +1.71 % by ISOTAN's TCR band, which holds only to +105 °C)
+    constantan 1.0 mm, 0.5 A: ε 0.1:   22.6 °C (R within -0.02 … +0.01 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:   22.3 °C (R within -0.02 … +0.01 % by ISOTAN's TCR band, which holds only to +105 °C)
+    constantan 1.0 mm, 1.0 A: ε 0.1:   28.9 °C (R within -0.07 … +0.04 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:   28.2 °C (R within -0.07 … +0.03 % by ISOTAN's TCR band, which holds only to +105 °C)
+    constantan 1.0 mm, 2.0 A: ε 0.1:   50.6 °C (R within -0.24 … +0.12 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:   48.1 °C (R within -0.22 … +0.11 % by ISOTAN's TCR band, which holds only to +105 °C)
+    constantan 1.0 mm, 3.0 A: ε 0.1:   82.0 °C (R within -0.50 … +0.25 % by ISOTAN's TCR band, which holds only to +105 °C) ε 0.5:   76.8 °C (R within -0.45 … +0.23 % by ISOTAN's TCR band, which holds only to +105 °C)
+S25: series and parallel with real meters
+  series 2 × 10 Ω on 10.0 V: the voltmeter across one reads 5.0000 V (ideal 5), the two readings sum to 10.0000 V (-0.00 %); across both 10.0000 V
+  series 2 × 1000 Ω on 10.0 V: the voltmeter across one reads 4.9998 V (ideal 5), the two readings sum to 9.9995 V (-0.00 %); across both 10.0000 V
+  series 2 × 100000 Ω on 10.0 V: the voltmeter across one reads 4.9751 V (ideal 5), the two readings sum to 9.9502 V (-0.50 %); across both 10.0000 V
+  series 2 × 1e+06 Ω on 10.0 V: the voltmeter across one reads 4.7619 V (ideal 5), the two readings sum to 9.5238 V (-4.76 %); across both 10.0000 V
+  parallel 10 Ω ∥ 20 Ω on 3.0 V, one ammeter (mA input) moved: I1 0.2531 A, I2 0.1369 A, sum 0.3900 A; in the main line 0.3529 A (+10.51 %); without meters 0.4477 A
+  parallel 10 Ω ∥ 20 Ω on 3.0 V, one ammeter (A input) moved: I1 0.2976 A, I2 0.1490 A, sum 0.4466 A; in the main line 0.4457 A (+0.20 %); without meters 0.4477 A
+S27: an AA alkaline cell (Energizer bulletin fig. 1: 0.214 Ω after 100 ms) and the lab supply
+  E = 1.4861 V (from 1.485 V at 5 mA), r = 0.214 Ω
+  rheostat  20.0 Ω: I 0.0733 A, U at the cell 1.4704 V, U across cell + ammeter (A) 1.4682 V
+  rheostat  10.0 Ω: I 0.1446 A, U at the cell 1.4551 V, U across cell + ammeter (A) 1.4508 V
+  rheostat   5.0 Ω: I 0.2815 A, U at the cell 1.4258 V, U across cell + ammeter (A) 1.4174 V
+  rheostat   2.0 Ω: I 0.6522 A, U at the cell 1.3465 V, U across cell + ammeter (A) 1.3269 V
+  rheostat   1.0 Ω: I 1.1624 A, U at the cell 1.2373 V, U across cell + ammeter (A) 1.2025 V
+  rheostat   0.5 Ω: I 1.9089 A, U at the cell 1.0776 V, U across cell + ammeter (A) 1.0203 V
+  short circuit through the ammeter's A input and the two leads: I 5.336 A (E/r = 6.94 A); r taken as E/I 0.278 Ω (+30 %)
+  short circuit through the ammeter's mA input and the two leads: I 0.725 A (E/r = 6.94 A); r taken as E/I 2.048 Ω (+857 %)
+  r from the slope with the voltmeter across the cell and the A-input ammeter: r + 0.03 Ω = 0.244 Ω (+14 %); with the mA input: 2.014 Ω (+841 %)
+  E3610A set to 4.5 V (8 V/3 A range): output resistance ≤ (0.01 % + 2 mV)/3 A = 0.82 mΩ, then the 3 A limit: a 'short circuit' gives 3 A, not E/r = 5510 A
