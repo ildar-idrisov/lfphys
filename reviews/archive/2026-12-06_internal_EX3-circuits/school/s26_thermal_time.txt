@@ -1,0 +1,8 @@
+U 0.25 V, mA input: T(6 s) 794.1421 K, steady at its voltage 794.1881 K, rel -5.79e-05; tau(R_series=0) 0.4910 s (age/tau 12.2), tau(R_series=1.835 ohm) 0.5862 s (age/tau 10.2)
+U 0.25 V, A  input: T(6 s) 929.8437 K, steady at its voltage 929.8437 K, rel -3.41e-09; tau(R_series=0) 0.3067 s (age/tau 19.6), tau(R_series=0.065 ohm) 0.3089 s (age/tau 19.4)
+U 0.50 V, mA input: T(6 s) 1074.3560 K, steady at its voltage 1074.3560 K, rel -7.40e-12; tau(R_series=0) 0.1994 s (age/tau 30.1), tau(R_series=1.835 ohm) 0.2283 s (age/tau 26.3)
+U 0.50 V, A  input: T(6 s) 1206.6580 K, steady at its voltage 1206.6580 K, rel -2.07e-15; tau(R_series=0) 0.1411 s (age/tau 42.5), tau(R_series=0.065 ohm) 0.1419 s (age/tau 42.3)
+U 1.00 V, mA input: T(6 s) 1437.4253 K, steady at its voltage 1437.4253 K, rel -1.11e-15; tau(R_series=0) 0.0840 s (age/tau 71.4), tau(R_series=1.835 ohm) 0.0929 s (age/tau 64.6)
+U 1.00 V, A  input: T(6 s) 1564.7691 K, steady at its voltage 1564.7691 K, rel -1.60e-15; tau(R_series=0) 0.0654 s (age/tau 91.7), tau(R_series=0.065 ohm) 0.0657 s (age/tau 91.4)
+U 3.50 V, mA input: T(6 s) 2377.9962 K, steady at its voltage 2377.9962 K, rel -5.74e-16; tau(R_series=0) 0.0201 s (age/tau 298.8), tau(R_series=1.835 ohm) 0.0213 s (age/tau 282.0)
+U 3.50 V, A  input: T(6 s) 2495.5225 K, steady at its voltage 2495.5225 K, rel -5.47e-16; tau(R_series=0) 0.0177 s (age/tau 338.9), tau(R_series=0.065 ohm) 0.0177 s (age/tau 338.1)

@@ -1,0 +1,40 @@
+(a) Navarro eye, A = 0, 543 nm
+  EFL in air 16.4685 mm (paper 16.47); image-space f' 22.0305 mm (paper 22.03); power 60.722 D (paper 60.7)
+  entrance pupil 3.0401 mm from the cornea (paper 3.04); exit pupil -3.9175 mm from the lens's back (paper -3.92); focus error +6.44e-04 mm
+  with the 1999 table media: focus error at 543 nm +1.37e-05 mm (paper: retina at the paraxial focus for 543 nm)
+  Arizona eye A = 0: power 60.623 D; A = 10: 72.330 D
+  Arizona A = 0.0: focused vergence -0.0072 D; Navarro: +0.0018 D
+  Arizona A = 2.0: focused vergence -1.9938 D; Navarro: -2.1946 D
+  Arizona A = 5.0: focused vergence -5.0165 D; Navarro: -4.7852 D
+  Arizona A = 10.0: focused vergence -10.0798 D; Navarro: -9.5135 D
+(b) Herzberger a_i(lambda_j)
+  corrected:
+ [[ 1.00036  0.00005  0.00001 -0.     ]
+ [-0.00072  1.0002  -0.00008  0.     ]
+ [ 0.00043 -0.00028  1.00005  0.     ]
+ [-0.00007  0.00004  0.00002  1.     ]]
+  as printed:
+ [[ 1.04875  0.08586  0.15644  0.37341]
+ [-0.00072  1.0002  -0.00008  0.     ]
+ [ 0.00043 -0.00028  1.00005  0.     ]
+ [ 3.51663  3.51674  3.51672  4.5167 ]]
+  Herzberger (1985 Table 2) vs the 1999 Table 2: max |dn| = 1.52e-04
+(c) Watson & Yellott: unified vs eq. (27), y >= 20
+  max |eq.(27) with f = F^0.41 - unified| = 3.60e-05 mm
+(d) spectacle_lens over the live control -10 ... +10 D (t 2 mm, semi 20 mm, N-BK7)
+  -10.0 D: built, edge 6.03 mm
+   -4.0 D: built, edge 3.56 mm
+   +0.0 D: built, edge 2.00 mm
+   +2.0 D: built, edge 1.22 mm
+   +3.5 D: built, edge 0.64 mm
+   +4.0 D: refused: the lens at z = -14 mm has an edge 0.4426 mm thick, below 0.5 mm
+   +6.0 D: refused: the lens at z = -14 mm has an edge -0.3542 mm thick, below 0.5 mm
+  +10.0 D: refused: the lens at z = -14 mm has an edge -2.027 mm thick, below 0.5 mm
+  scene_of(far, +6 D) raises ValueError: the lens at z = -14 mm has an edge -0.3542 mm thick, below 0.5 mm
+(e) share of a point's light inside the retinal kernel's window before «K *= power / K.sum()»
+  far, eye +1.5 mm, no lens, A=0, pupil 3      : rays  window ±  81.4 µm, inside 0.781  -> the image's light raised by 1.28x
+  far, eye +1.5 mm, -4 D lens, A=0, pupil 3    : wave  window ±  76.9 µm, inside 0.875  -> the image's light raised by 1.14x
+  far, eye +1.0 mm, no lens, A=0, pupil 5      : rays  window ±  79.6 µm, inside 0.494  -> the image's light raised by 2.02x
+  far, eye 0, -4 D lens, A=0, pupil 5          : rays  window ±  71.6 µm, inside 0.300  -> the image's light raised by 3.33x
+  direct 250 mm, A=0, pupil 6                  : rays  window ±1488.8 µm, inside 1.000  -> the image's light raised by 1.00x
+  direct 250 mm, A=10, pupil 6                 : rays  window ±1454.5 µm, inside 1.000  -> the image's light raised by 1.00x

@@ -1,0 +1,10 @@
+diode_c     470 r1k  : second second value 5.883e-07 ok True (bench 61.9s, radau 5.6s) out_mean 13.9449 pp 0.5264 steps 16124 loose 4 tight 3
+diode_c      47 r1k  : second second value 2.376e-06 ok True (bench 52.2s, radau 4.3s) out_mean 13.1012 pp 4.9007 steps 13479 loose 5 tight 3
+diode_c    2200 r100 : second second value 3.149e-07 ok True (bench 89.1s, radau 5.4s) out_mean 12.0383 pp 0.8512 steps 24141 loose 5 tight 3
+diode         0 r1k  : second second value 9.650e-08 ok True (bench 14.4s, radau 120.2s) out_mean 4.5964 pp 14.7464 steps 4445 loose 0 tight 2
+bridge        0 r1k  : second second value 7.348e-08 ok True (bench 28.1s, radau 43.7s) out_mean 8.6051 pp 14.1035 steps 4733 loose 0 tight 2
+bridge_c    470 r1k  : second second value 4.070e-07 ok True (bench 203.1s, radau 61.7s) out_mean 13.4981 pp 0.2283 steps 33240 loose 4 tight 3
+bridge_c    100 lamp : second second value 1.948e-06 ok True (bench 622.5s, radau 133.0s) out_mean 8.5838 pp 11.2673 steps 42585 loose 5 tight 4
+none          0 lamp : second second value 2.996e-08 ok True (bench 78.5s, radau 0.6s) out_mean 0.0000 pp 29.1565 steps 8218 loose 3 tight 4
+diode         0 lamp : second second value 6.041e-06 ok True (bench 272.1s, radau 341.9s) out_mean 4.2133 pp 13.6485 steps 23638 loose 4 tight 3
+diode_c    1000 lamp : second second value 7.468e-07 ok True (bench 734.1s, radau 32.1s) out_mean 9.9902 pp 5.1782 steps 38612 loose 6 tight 4

@@ -4,8 +4,10 @@
 transformers driven by a real source, their winding currents, the core's flux and the losses.
 
 * The transformers: AN201709's module as measured (the engine's ``an201709_transformer``: L_m 2.1 mH, L_lk 4.3 µH on
-  the primary, 22 : 1 : 1, DCR 280 mΩ on 2–10, 0.6 mΩ on 11–15; its core is not published, so it has no saturation and
-  no core loss: the design's §8 item 4), and a transformer of the same ratio on a catalogued core, ETD 39/20/13 in N87
+  the primary, 22 : 1 : 1, DCR 280 mΩ and 0.6 mΩ on 11–15; the 280 mΩ is AN201709's «DCR 1–10 280 mΩ max.», the
+  resonant inductor and the primary in series, all of it put on the primary 2–10 because the split is not printed, so
+  an ohmmeter on 2–10 reads an upper bound [error in earlier: «280 mΩ on 2–10»; review 2026-12-06 U7]; its core is
+  not published, so it has no saturation and no core loss: the design's §8 item 4), and a transformer of the same ratio on a catalogued core, ETD 39/20/13 in N87
   with 44 : 2 turns (the engine's ``etd39_transformer``: the material's magnetisation curve, which saturates — the
   event ``saturation`` — and its core loss by the iGSE, computed after the run by ``Transformer.core_loss``).
 * The sources: a Tektronix AFG1022 function generator (50 Ω, its amplitude set for a high-impedance load: its EMF is

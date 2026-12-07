@@ -41,10 +41,34 @@ norm), abstol_k = ``vabstol`` for voltages, ``iabstol`` for currents, a device's
 h·min(5, max(0.2, 0.9 err^(−1/3))). Every stage is converged by Newton to the same tolerances. A step that does not
 converge is halved down to ``hmin``, then refused (``circuit.step_too_small``). ``error_norm="states"`` leaves out of
 the test the unknowns no charge or flux depends on (the algebraic ones: their values follow from the states at each
-step, as in IDA's suppressalg); in a rectifier with a diode's diffusion charge it takes 5–9 times fewer steps at the
-same accuracy of the states (EX3 E-C2). No step is shorter than 1e-13·|t| (and ``hmin``): a target or a stop closer
-than that is reached by moving the time without a step, since q̇ = Δq/h of a shorter step is rounding noise
-[error in earlier: a 2.7e-15 s step at t = 3 s gave a capacitor's current 0 and Tellegen's per-point residual 0.95].
+step, as in IDA's suppressalg); in a rectifier with a diode's diffusion charge it takes about ten times fewer steps at
+the same accuracy of the states (EX3 E-C2; 920 against 10 268 steps over 80 ms of a 1N4007 half-wave rectifier at
+reltol 10⁻⁶, v_out within 10⁻⁴ V of each other).
+
+**The sources' test.** The error test of the unknowns cannot see a source between a step's stages when every unknown
+it drives there is algebraic: an ideal source's node feeding a diode that blocks at both ends of the step. So each
+independent waveform (``Element.waveforms``: ``VSource``, ``ISource``) is also compared, on every step, with its
+quadratic through the step's three times at four more times inside the step, against reltol·(its largest |value| in
+the run) + abstol of its kind; the step's error is the larger of the two tests (``stats["rejected_source"]`` counts
+the steps rejected by the sources alone; ``resolve_sources=False`` turns it off). Between corners a waveform is then
+followed to third order, as the states are; piecewise-linear waveforms pass it exactly. [error in earlier] (review
+EX3-circuits E1) without it a 1N4007 on 9 V rms, 50 Hz into 470 µF ∥ 1 kΩ, reported only every 20 ms, took 12 ms
+steps across whole charging pulses with ``error_norm="states"`` (v_out 10.25 V after 80 ms instead of 11.645 V, while
+Tellegen's residual and the ledger passed), and so did ``"all"`` for a diode without junction charges (it had kept the
+sine resolved only through the junction capacitance's current).
+
+**Accuracy.** reltol and abstol bound the local error of each step, not the global error of a run: errors accumulate,
+the phase of a ringing mode most of all. Measured on an under-damped series RLC (1 mH, 1 µF, 2 Ω) over 20 periods
+against its closed form: 1.8·10⁻² at reltol 10⁻³ (18 × reltol), 2.9·10⁻⁴ at 10⁻⁶ (290 ×), 3.9·10⁻⁶ at 10⁻⁹ (review
+EX3-circuits E4; ``tests/test_circuits.py``). A stated accuracy of a run is therefore measured, by a second run at a
+tighter tolerance or against a second method, not read from reltol.
+
+**The time floor.** A target or a stop closer than 1e-13·|t| (and ``hmin``) is reached by moving the time without a step,
+since q̇ = Δq/h of a shorter step is rounding noise [error in earlier: a 2.7e-15 s step at t = 3 s gave a capacitor's
+current 0 and Tellegen's per-point residual 0.95]. Steps chosen by the error test or by Newton's failures may still be
+shorter, down to ``hmin`` (they occur at a stall, below): their q̇ carries the rounding of the charges, about ε|q|/h,
+which Tellegen's measure beyond rounding takes out (``Transient.tellegen_excess``) [error in earlier: «no step is
+shorter than 1e-13·|t|» was said of every step; it held only for the stops].
 
 **Linear algebra.** Below ``FACTORED_MIN_N`` unknowns every Newton step solves the full Jacobian (row-scaled dense
 LU). From there on (a transmission line's pole states: hundreds of unknowns) the transient keeps an LU factorisation
@@ -64,16 +88,23 @@ with no equation for some unknown (inductors in series without a node capacitanc
 (``circuit.singular_restart``). When no step from the present state converges or passes the error test down to
 ``hmin`` (a charge-control diode's recovery ending within a step: its stored charge gone while the step's q̇ still
 carries the current), the state is re-initialised once at that time, with the charges relaxing faster than the step
-floor quasi-static, and the run goes on (``stats["stall_restarts"]``, ``stall_times``); a second stall there is
-refused (``circuit.step_too_small``). Device events (a fuse melting, a filament reaching its melting point) are located by regula falsi on the
-step size to 10⁻⁹ of the step.
+floor quasi-static, and the run goes on (``stats["stall_restarts"]``, ``stall_times``), its error test leaving out the
+algebraic unknowns (as ``"states"``) until a step spans the time floor again (with ``"all"`` the jump of the recovery's
+currents had refused the run: review EX3-circuits E5); a second stall there is refused (``circuit.stall``). Device
+events (a fuse melting, a filament reaching its melting point) are located by regula falsi on the step size to 10⁻⁹ of
+the step (``circuit.event_location`` when a step inside does not converge).
 
-**Checks every step.** Tellegen's theorem: with the elements' terminal currents i_e = f_e + q̇_e (each element's own
-share of the rows), Σ_e Σ_terminals v·i_e = Σ_nodes v_k · (Kirchhoff's residual at k) = 0; its residual is reported
-per reported point against that point's largest |p_e| and for the run against the run's largest |p_e|
-(``Transient.tellegen``). The energy ledger: per element ∫p_e dt, ∫(dissipated) dt and ∫(generated) dt by the method's
-own quadrature h(w p_n + w p_γ + d p_{n+1}) and the stored energy at both ends; the run's balance generated =
-dissipated + Δstored and its residual. The step-size history.
+**Checks every step: the solver's consistency, not the physics.** Tellegen's theorem: with the elements' terminal
+currents i_e = f_e + q̇_e (each element's own share of the rows), Σ_e Σ_terminals v·i_e = Σ_nodes v_k · (Kirchhoff's
+residual at k), which is 0 for any element laws; its residual is therefore Newton's residual of the stages (and the
+rounding of q̇ on very short steps), a check of the solver's Kirchhoff consistency. It is reported per reported point
+against that point's largest |p_e| and for the run against the run's largest |p_e| (``Transient.tellegen``; beyond
+each step's rounding allowance ``tellegen_excess``). The energy ledger: per element ∫p_e dt, ∫(dissipated) dt and
+∫(generated) dt by the method's own quadrature h(w p_n + w p_γ + d p_{n+1}) and the stored energy at both ends; the
+run's balance generated = dissipated + Δstored and its residual: a check of the integration's energy (an ideal LC tank's
+numerical damping is its residual) against the elements' own energy functions (the devices' ∫ v dq and dissipation:
+``circuit_devices``). Neither can detect a wrong element law, nor an event no step samples (review EX3-circuits E2):
+the physics is checked against second methods and closed forms (the tests; a world's checks). The step-size history.
 
 **AC.** The complex MNA at the operating point: (jω ∂q/∂x + ∂f/∂x) X = −s_ac. **Periodic steady state**: the
 transient over whole periods until the state repeats (the residual from an adaptive run, so never below the
@@ -121,7 +152,9 @@ ABOUT = {
                    "at the operating point; the periodic steady state; Tellegen's power balance and the energy ledger "
                    "of every run."),
     "validity": T("lumped elements: the circuit's size far below c times its fastest time (30 cm: 1 ns); "
-                  "integration error controlled per step to reltol·|x| + abstol (stated per run); the elements' "
+                  "the local error of each step controlled to reltol·|x| + abstol, the sources resolved to the same "
+                  "tolerance; the global error of a run is larger (an under-damped RLC over 20 periods: 18 × reltol at "
+                  "10⁻³, 290 × at 10⁻⁶) and is measured by a second run or method where it is stated; the elements' "
                   "validity is their own (ideal R, L, C, sources and switches here; real devices in "
                   "lfphys.theories.models.circuit_devices)"),
     "basis": ["Ho, Ruehli & Brennan, IEEE Trans. Circuits Syst. 22, 504 (1975) (modified nodal analysis)",
@@ -152,8 +185,14 @@ B_HAT_TRBDF2 = np.array([(1.0 - W_TRBDF2) / 3.0, (3.0 * W_TRBDF2 + 1.0) / 3.0, D
 FACTORED_MIN_N = 150      # from this many unknowns the transient reuses a factorisation of its linear part
 T_FLOOR_REL = 1e-13       # a stop closer than this (relative to t) is reached without a step (no sliver steps)
 H_HOLD = 1.5              # factored solver: an accepted step proposing a growth below this keeps h (and the LU)
+ROUNDING_K = 8.0          # a step's Tellegen allowance in units of ε·Σ|v|(|q|/h + |f|) (q̇ = Δq/(d h): 2/d ≈ 6.8)
 _E = B_HAT_TRBDF2 - B_TRBDF2       # est = h Σ E_i q̇_i (Hosea & Shampine: Y*_{n+1} − Y_{n+1})
 _D, _W = D_TRBDF2, W_TRBDF2
+# the sources' test: a waveform against its quadratic through the step's three times (fractions 0, γ, 1) at these
+# fractions of the step (Lagrange weights of the three samples at each)
+_SRC_U = np.array([0.125, GAMMA / 2.0, (1.0 + GAMMA) / 2.0, 0.95])
+_SRC_L = np.stack([(_SRC_U - GAMMA) * (_SRC_U - 1.0) / GAMMA, _SRC_U * (_SRC_U - 1.0) / (GAMMA * (GAMMA - 1.0)),
+                   _SRC_U * (_SRC_U - GAMMA) / (1.0 - GAMMA)], axis=1)
 
 
 
@@ -299,6 +338,8 @@ class Circuit:
         for e in self.nonlinear:
             e._spos = np.array([pos.get(int(k), -1) for k in e.idx], int)
         self._lin_state_cols = np.any(Cl[:N, :N] != 0.0, axis=0)
+        # the independent waveforms the transient resolves between their corners (the sources' test)
+        self._waves = [(e.name, w, kind) for e in self.elements for w, kind in e.waveforms()]
 
     def _atol(self, vabstol, iabstol):
         return np.array([vabstol if k == "v" else iabstol if k == "i" else (a if a is not None else iabstol)
@@ -671,19 +712,22 @@ class Transient:
     every step h_fixed, for order tests); ``grid`` (steps landing on these times, no error control: the periodic
     state's shooting); ``breakpoints`` (extra times); ``events`` [(t, fn(circuit)), ...] (actions at t, then a
     re-initialisation); ``record`` (False: keep only the state and the ledger); ``solver`` "auto" | "dense" |
-    "factored" (the module's docstring). A requested time or stop within 1e-13·|t| of the present time is reached
-    without a step (``stats["snapped"]``).
+    "factored" (the module's docstring); ``resolve_sources`` (default True: the sources' test). A requested time or
+    stop within 1e-13·|t| of the present time is reached without a step (``stats["snapped"]``).
 
     ``advance(t_until)`` returns a chunk: dict(t, x (n × N), v (node → array), i (element → array of its
     current(s)), p (element → absorbed power), h (each reported step's size), tellegen (|Σp|/max|p| per reported
-    point), events [dict(t, element, kind, ...)]); ``run()`` the rest as one chunk. ``energy()`` the ledger;
-    ``stats`` the counts of steps, rejections and Newton iterations; ``act(fn)`` applies an action now."""
+    point), tellegen_excess (the same beyond the step's rounding allowance), events [dict(t, element, kind, ...)]);
+    ``run()`` the rest as one chunk. ``energy()`` the ledger; ``tellegen``, ``tellegen_excess``, ``tellegen_rounding``
+    the run's balances; ``stats`` the counts of steps, rejections (by the error test, by the sources alone, by Newton),
+    Newton iterations, stall re-initialisations and steps with a rounding allowance above 10⁻⁶; ``act(fn)`` applies an
+    action now."""
 
     def __init__(self, circuit: Circuit, t_end: float, *, t0: float = 0.0, start="dc", t_points=None,
                  reltol: float = 1e-6, vabstol: float = 1e-9, iabstol: float = 1e-12, hmax: float | None = None,
                  hmin: float | None = None, h0: float | None = None, h_fixed: float | None = None, grid=None,
                  breakpoints=(), events=(), record: bool = True, maxit: int = 30, error_norm: str = "all",
-                 solver: str = "auto"):
+                 solver: str = "auto", resolve_sources: bool = True):
         c = circuit
         c.compile()
         if error_norm not in ("all", "states"):
@@ -691,6 +735,8 @@ class Transient:
         if solver not in ("auto", "dense", "factored"):
             raise ValueError(f"solver must be 'auto', 'dense' or 'factored', not {solver!r}")
         self.error_norm = error_norm
+        self.resolve_sources = bool(resolve_sources)
+        self._wmax: dict = {}
         self._factored = solver == "factored" or (solver == "auto" and c.N >= FACTORED_MIN_N)
         self._fac: dict = {}
         self._rc = None
@@ -701,6 +747,7 @@ class Transient:
             raise _bad("transient", "t_end − t0", self.t_end - self.t0, "> 0")
         self.reltol = _positive("transient", "reltol", reltol)
         self.atol = c._atol(vabstol, iabstol)
+        self._src_atol = {"v": float(vabstol), "i": float(iabstol)}
         span = self.t_end - self.t0
         self.hmax = float(hmax) if hmax else span
         self.hmin = float(hmin) if hmin else max(1e-15 * max(abs(self.t_end), span), 1e-30)
@@ -708,6 +755,7 @@ class Transient:
         self.grid = None if grid is None else np.sort(np.asarray(grid, float))
         self._h_last = 0.0
         self._grid_i = 0
+        self._grid_h = None
         self.step_times: list[float] = []
         self.maxit = int(maxit)
         self.record = bool(record)
@@ -717,9 +765,13 @@ class Transient:
         self.user_events = sorted(((float(tk), fn) for tk, fn in events), key=lambda p: p[0])
         self.t = self.t0
         self.stats = {"steps": 0, "rejected_error": 0, "rejected_newton": 0, "newton": 0, "restarts": 0,
-                      "events": 0, "factorisations": 0, "snapped": 0, "stall_restarts": 0}
+                      "events": 0, "factorisations": 0, "snapped": 0, "stall_restarts": 0, "rejected_source": 0}
         self.stall_times: list[float] = []
         self._stall_t = None
+        self._recovering = False      # after a stall's re-initialisation, until a step spans the floor 1e-13·|t|
+        self._excess_max = 0.0        # Tellegen's largest |Σp| beyond a step's rounding allowance
+        self._round_max = 0.0         # the largest rounding allowance of a step
+        self.stats["rounding_steps"] = 0
         # the start
         for e in c.elements:
             if e.piecewise:
@@ -932,7 +984,7 @@ class Transient:
         self.last_est, self._last_x1 = Est, x1
         scale = self.reltol * np.maximum(np.abs(x), np.abs(x1)) + self.atol
         ratio = np.abs(Est) / scale
-        if self.error_norm == "states":   # algebraic unknowns (no charge or flux depends on them) left out
+        if self.error_norm == "states" or self._recovering:   # algebraic unknowns (no charge or flux depends on them) left out
             mask = c._lin_state_cols.copy()
             for e, Jql, _ in stamps1:
                 cols = np.any(Jql != 0.0, axis=0)
@@ -941,7 +993,35 @@ class Transient:
                         mask[k] = True
             ratio = ratio[mask]
         err = float(np.max(ratio)) if ratio.size else 0.0
-        return x_g, x1, q1, k2, k3, err, n1 + n2
+        self.last_source_err = self._source_err(t, t1, land_left) if self.resolve_sources else 0.0
+        self.last_state_err = err
+        return x_g, x1, q1, k2, k3, max(err, self.last_source_err), n1 + n2
+
+    def _source_err(self, t, t1, land_left) -> float:
+        """The sources' test: each independent waveform (``Element.waveforms``) against the quadratic through its
+        values at the step's three times t, t + γh, t + h, at four more times inside the step, max |w − p| over
+        reltol·(the largest |w| it has had in the run) + abstol of its kind. The error test of the unknowns cannot see
+        a source between the stages when every unknown it drives there is algebraic (the node of an ideal source
+        feeding a diode that blocks at the step's ends): [error in earlier] (review EX3-circuits E1) a 1N4007 on 9 V
+        rms, 50 Hz, into 470 µF ∥ 1 kΩ took 12 ms steps across whole charging pulses, v_out 10.25 V after 80 ms
+        instead of 11.645 V, with ``error_norm="states"``, and with ``"all"`` for a diode without junction charges.
+        Between corners a waveform resolved this way is followed to third order, as the states are."""
+        h = t1 - t
+        if not self.c._waves or h <= 0.0:
+            return 0.0
+        worst = 0.0
+        tu = t + _SRC_U * h
+        for name, w, kind in self.c._waves:
+            # the waveform's piece on [t, t1): its left limit at t1 when t1 is its corner (a stop at t_end is landed
+            # with the right limit, a jump there is not the piece's)
+            w0, wg, w1 = w.value(t), w.value(t + GAMMA * h), w.value(t1, land_left or w.next_break(t) <= t1)
+            wu = np.array([w.value(float(tk)) for tk in tu])
+            p = _SRC_L @ np.array([w0, wg, w1])
+            big = max(self._wmax.get(name, 0.0), abs(w0), abs(wg), abs(w1), float(np.max(np.abs(wu))))
+            self._wmax[name] = big
+            atol = self._src_atol[kind]
+            worst = max(worst, float(np.max(np.abs(wu - p))) / (self.reltol * big + atol))
+        return worst
 
     # ------------------------------------------------------------------------------------------------- linear algebra
     def _block(self, a, stamps):
@@ -1074,6 +1154,7 @@ class Transient:
         dh = _D * h
         xg_e, x1_e = np.append(x_g, 0.0), np.append(x1, 0.0)
         cur, pw = {}, {}
+        vq = vf = 0.0      # Σ|v|·|q| and Σ|v|·|f| over the elements' node rows: the step's rounding allowance
         for e in c.elements:
             nm = e.name
             qg, fg, _ = c._elem_qf(e, xg_e, tg, False)
@@ -1093,6 +1174,9 @@ class Transient:
             self._eq[nm], self._ek[nm], self._ep[nm], self._ed[nm], self._eg[nm] = q1e, k3e, p1, d1, g1
             cur[nm] = e.currents(f1e + k3e)
             pw[nm] = p1
+            av = np.abs(x1_e[e.idx][mask])
+            vq += float(av @ np.abs(q1e[mask]))
+            vf += float(av @ np.abs(f1e[mask]))
         self.t, self.x, self.q, self.k = t1, x1, q1, k3
         for e in c.nonlinear:
             self._g_ev[e.name] = np.asarray(e.events(x1_e[e.idx], t1), float)
@@ -1101,15 +1185,22 @@ class Transient:
         self.stats["steps"] += 1
         self.stats["newton"] += nit
         tell = Circuit._tellegen(pw)
+        allowance = ROUNDING_K * np.finfo(float).eps * (vq / h + vf)
+        pv = np.array(list(pw.values()), float)
+        pbig = float(np.max(np.abs(pv))) if pv.size else 0.0
+        tell_ex = max(abs(float(pv.sum())) - allowance, 0.0) / pbig if pbig > 0 else 0.0
+        if self._recovering and h >= T_FLOOR_REL * max(abs(t), abs(t1)):
+            self._recovering = False
         if self.record and (self.t_points is None or self._is_point(t1)):
             out["t"].append(t1)
             out["x"].append(x1.copy())
             out["h"].append(h)
             out["tellegen"].append(tell)
+            out["tellegen_excess"].append(tell_ex)
             for nm in cur:
                 out["i"].setdefault(nm, []).append(cur[nm])
                 out["p"].setdefault(nm, []).append(pw[nm])
-        self._tellegen_run(pw)
+        self._tellegen_run(pw, allowance)
 
     def _record_now(self, out):
         """Report the present state at the present time (the start, or a reported time reached within the floor)."""
@@ -1124,6 +1215,7 @@ class Transient:
         out["x"].append(self.x.copy())
         out["h"].append(0.0)
         out["tellegen"].append(Circuit._tellegen(pw))
+        out["tellegen_excess"].append(Circuit._tellegen(pw))
         self._tellegen_run(pw)
         for nm in cur:
             out["i"].setdefault(nm, []).append(cur[nm])
@@ -1133,16 +1225,39 @@ class Transient:
         """The shortest interval a step may span at time t: 1e-13 |t| (≈ 450 units in the last place), and hmin."""
         return max(T_FLOOR_REL * max(abs(t), abs(self.t)), self.hmin)
 
-    def _tellegen_run(self, pw):
+    def _tellegen_run(self, pw, allowance: float = 0.0):
         vals = np.array(list(pw.values()), float)
         if vals.size:
-            self._sum_max = max(self._sum_max, abs(float(vals.sum())))
+            r = abs(float(vals.sum()))
+            self._sum_max = max(self._sum_max, r)
+            self._excess_max = max(self._excess_max, r - allowance)
             self._p_max = max(self._p_max, float(np.max(np.abs(vals))))
+            if allowance > 1e-6 * self._p_max:
+                self.stats["rounding_steps"] += 1
+            self._round_max = max(self._round_max, allowance)
 
     @property
     def tellegen(self) -> float:
-        """Tellegen's residual of the run: max over the steps of |Σ_e p_e| over the largest |p_e| of the run."""
+        """Tellegen's residual of the run: max over the steps of |Σ_e p_e| over the largest |p_e| of the run (the raw
+        measure: it includes the rounding of a very short step's q̇, ``tellegen_excess``)."""
         return self._sum_max / self._p_max if self._p_max > 0 else 0.0
+
+    @property
+    def tellegen_excess(self) -> float:
+        """Tellegen's residual beyond each step's rounding allowance, max over the steps of (|Σ_e p_e| − a)⁺ over the
+        largest |p_e| of the run, a = ``ROUNDING_K``·ε·Σ_e Σ_node rows |v|·(|q_e|/h + |f_e|): a step's q̇_e = Δq_e/(d h)
+        carries the rounding of its charges, about ε|q|/h, which on a step of 10⁻²¹ s is the whole of the power.
+        [error in earlier] (review EX3-circuits E5) the run's measure read 0.50–0.91 on a CFD7 leg's body-diode
+        recovery: the steps of 2·10⁻²¹–8·10⁻²⁰ s at t ≈ 1 µs around the stall's re-initialisation (the bus capacitor's
+        9·10⁻⁴ C rounds to 2·10⁻¹⁹ C: 75 A over 3·10⁻²¹ s), each within 3.4 ε·Σ|v||q|/h, while every reported point
+        balanced to 10⁻⁶. ``tellegen_rounding`` is the largest allowance (same scale), ``stats["rounding_steps"]`` the
+        steps whose allowance exceeds 10⁻⁶ of the largest |p_e|."""
+        return max(self._excess_max, 0.0) / self._p_max if self._p_max > 0 else 0.0
+
+    @property
+    def tellegen_rounding(self) -> float:
+        """The largest rounding allowance of a step over the largest |p_e| of the run (``tellegen_excess``)."""
+        return self._round_max / self._p_max if self._p_max > 0 else 0.0
 
     def _is_point(self, t):
         tp = self.t_points
@@ -1182,7 +1297,7 @@ class Transient:
             self.t = t_until
             self.stats["snapped"] += 1
         self._chunk_end = t_until
-        out = {"t": [], "x": [], "h": [], "tellegen": [], "i": {}, "p": {}, "events": []}
+        out = {"t": [], "x": [], "h": [], "tellegen": [], "tellegen_excess": [], "i": {}, "p": {}, "events": []}
         if self._first_chunk and self.record and (self.t_points is None or self._is_point(self.t)):
             self._record_now(out)
         self._first_chunk = False
@@ -1205,7 +1320,11 @@ class Transient:
                             out["events"].append({"t": self.t, "element": None, "kind": "action"})
                     self._pending_restart = True
                 continue
-            h_prop = min(self.h_fixed or self.h, self.hmax) if self.grid is None else gap
+            # on a grid: the gap, or a half of the last failed attempt within it ([error in earlier] (found while
+            # processing review EX3-circuits) a step on a grid that did not converge was retried at the whole gap for
+            # ever: the halving was lost)
+            h_prop = (min(self.h_fixed or self.h, self.hmax) if self.grid is None
+                      else (gap if self._grid_h is None else min(self._grid_h, gap)))
             h = h_prop
             if h >= gap * (1.0 - 1e-12):
                 h, landing = gap, True
@@ -1221,10 +1340,15 @@ class Transient:
                 continue
             if res is None:
                 self.h = h_used
+                if self.grid is not None:
+                    self._grid_h = h_used
                 continue
+            self._grid_h = None
             err = res[5]
             if self.h_fixed is None and self.grid is None and err > 1.0:
                 self.stats["rejected_error"] += 1
+                if self.last_state_err <= 1.0:
+                    self.stats["rejected_source"] += 1
                 self.h = h_used * max(0.2, 0.9 * err ** (-1.0 / 3.0))
                 if self.h < self.hmin:
                     self._stalled(coded(RuntimeError(T("the time step fell below {hmin:.3g} s at t = {t:.9g} s "
@@ -1246,10 +1370,12 @@ class Transient:
             if hit is not None:
                 e, k = hit[0], hit[1]
                 rec = {"t": self.t, "element": e.name, **e.fire(k, self.t)}
+                needs_restart = rec.pop("restart", True)   # an element's event that changes no equation: recorded only
                 out["events"].append(rec)
                 self.stats["events"] += 1
-                self._pending_restart = True
-                self.h = max(0.1 * h_used, 10 * self.hmin) if self.h_fixed is None else self.h_fixed
+                if needs_restart:
+                    self._pending_restart = True
+                    self.h = max(0.1 * h_used, 10 * self.hmin) if self.h_fixed is None else self.h_fixed
             elif landed and restart:
                 for tk, fn in self.user_events:
                     if tk == self.t:
@@ -1275,10 +1401,15 @@ class Transient:
         junction node's algebraic current, the circuit's charges and fluxes continuous) is that re-initialisation, with
         every charge that relaxes faster than the shortest step (``_t_floor``: here the junction's 1e-46 F through
         RS, 3e-48 s) taken as quasi-static. Counted in ``stats["stall_restarts"]``, the times in ``stall_times``."""
-        if (code_of(exc) != "circuit.step_too_small" or self.h_fixed is not None or self.grid is not None
-                or self._stall_t == self.t):
+        if code_of(exc) != "circuit.step_too_small" or self.h_fixed is not None or self.grid is not None:
             raise exc
+        if self._stall_t == self.t:
+            raise coded(RuntimeError(T("no step converges at t = {t:.9g} s even after the consistent re-initialisation "
+                                       "there (a device's state changes faster than the shortest step, {hmin:.3g} s: "
+                                       "e.g. the end of a charge-control diode's recovery)", t=self.t, hmin=self.hmin)),
+                        "circuit.stall", t=self.t)
         self._stall_t = self.t
+        self._recovering = True
         self.stats["stall_restarts"] += 1
         self.stall_times.append(self.t)
         self._restart(tau_min=max(self._t_floor(self.t), self.hmin))
@@ -1297,7 +1428,15 @@ class Transient:
                 r = self._step(hm, False)
             except _NoConvergence:
                 hm = 0.5 * (lo + hi)
-                r = self._step(hm, False)
+                try:
+                    r = self._step(hm, False)
+                except _NoConvergence:
+                    # [error in earlier] (review EX3-circuits E11) this second failure left ``advance`` as the internal
+                    # _NoConvergence, not a coded refusal
+                    raise coded(RuntimeError(T("the event of {element} could not be located between t = {lo:.9g} s "
+                                               "and {hi:.9g} s (a step inside did not converge)", element=e.name,
+                                               lo=self.t + lo, hi=self.t + hi)),
+                                "circuit.event_location", element=e.name) from None
             gm = self._g_of(e, k, r[1], self.t + hm)
             if gm >= 0.0:
                 hi, g_hi, res = hm, gm, r
@@ -1325,18 +1464,29 @@ class Transient:
                                                                                  c.node_names},
                "i": {k: np.array(v) for k, v in out["i"].items()},
                "p": {k: np.array(v) for k, v in out["p"].items()},
-               "h": np.array(out["h"]), "tellegen": np.array(out["tellegen"]), "events": out["events"],
+               "h": np.array(out["h"]), "tellegen": np.array(out["tellegen"]),
+               "tellegen_excess": np.array(out["tellegen_excess"]), "events": out["events"],
                "names": list(c.names)}
         return res
 
     def energy(self) -> dict:
         """The ledger since t0: per element {absorbed, dissipated, generated, stored_start, stored_end, defect =
         absorbed − (dissipated + Δstored − generated), accounted} and the totals {generated, dissipated, delta_stored,
-        unaccounted (the energy absorbed by elements that do not describe their energy, ``energy_accounted = False``),
-        residual = generated − dissipated − Δstored − unaccounted, relative = |residual| / the largest of them}."""
+        stored_start, stored_end (the accounted elements' stored energies at both ends), unaccounted (the energy
+        absorbed by elements that do not describe their energy, ``energy_accounted = False``), residual = generated −
+        dissipated − Δstored − unaccounted, relative = |residual| / the largest of |generated|, |dissipated|, |Δstored|,
+        |unaccounted| and the stored energy at either end}.
+
+        What it checks: the method's quadrature of every element's power against the element's own energy functions
+        (Tellegen's theorem makes Σ absorbed vanish to Newton's tolerance, so the residual is the integration's energy
+        error: an ideal LC tank's numerical damping is its −Δstored). It cannot test an element law (each element's
+        dissipated and stored come from its own law) nor see what the steps do not sample. [error in earlier] (review
+        EX3-circuits E3) ``relative`` divided by the largest of |generated|, |dissipated|, |Δstored|, |unaccounted| only:
+        a lossless circuit read 1.000 whatever its accuracy (an LC tank keeping its energy to 7.5·10⁻⁵ over 200
+        periods); the stored energy is now in the scale."""
         xe = self._xe()
         per = {}
-        G = Dd = S = U = 0.0
+        G = Dd = S = U = S0 = S1 = 0.0
         for e in self.c.elements:
             led = dict(self.ledger[e.name])
             led["stored_end"] = e.stored(xe[e.idx])
@@ -1349,7 +1499,10 @@ class Transient:
             G += led["generated"]
             Dd += led["dissipated"]
             S += ds
+            S0 += led["stored_start"]
+            S1 += led["stored_end"]
         resid = G - Dd - S - U
-        big = max(abs(G), abs(Dd), abs(S), abs(U))
+        big = max(abs(G), abs(Dd), abs(S), abs(U), abs(S0), abs(S1))
         return {"elements": per, "generated": G, "dissipated": Dd, "delta_stored": S, "unaccounted": U,
-                "residual": resid, "relative": abs(resid) / big if big > 0 else 0.0, "t0": self.t0, "t": self.t}
+                "stored_start": S0, "stored_end": S1, "residual": resid,
+                "relative": abs(resid) / big if big > 0 else 0.0, "t0": self.t0, "t": self.t}

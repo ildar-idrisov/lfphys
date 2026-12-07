@@ -5,12 +5,14 @@
   --bg: #f6f7f9; --panel: #ffffff; --ink: #1d2127; --muted: #69707a; --line: #dfe3e8; --accent: #1c6dd0;
   --ok: #2b8a3e; --bad: #c92a2a; --warn: #e67700; --mod: #d9480f; --canvas: #ffffff; --grid: #e9ecef;
   --chip: #eef1f5; --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --new: #7a3fc0; --on-new: #ffffff;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --bg: #111418; --panel: #191d23; --ink: #e6e9ee; --muted: #9aa3ad; --line: #2b3139; --accent: #5aa2ff;
   --ok: #51cf66; --bad: #ff6b6b; --warn: #ffa94d; --mod: #ff8a50; --canvas: #0d1014; --grid: #1f252c;
   --chip: #232a32; --shadow: 0 1px 3px rgba(0,0,0,.5);
+  --new: #c7a4ff; --on-new: #15101c;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -297,3 +299,9 @@ a.button.disabled { background: transparent; color: var(--muted); border-style: 
 .st-tile .pic { margin-bottom: 2px; }
 div.pic { display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: 6px; }  /* the placeholder keeps a picture's room (F10) */
 .st-tile .pic.ph { background: linear-gradient(135deg, color-mix(in srgb, var(--aud) 26%, var(--panel)), color-mix(in srgb, var(--aud) 6%, var(--panel))); }
+/* the «new» badge (the owner, 2026-12-05; js/news.js, assets/news.json): drawn after an element's own text from its
+   data-new, so that the element's text (a tab's or a screen button's label, a card's title) stays its own; a colour of
+   its own, apart from the accent and the states (4.5:1 or more against its text in both themes) */
+[data-new]::after { content: attr(data-new); display: inline-block; margin-left: .45em; padding: 0 .4em; border-radius: 4px;
+  background: var(--new); color: var(--on-new); font-size: 11px; font-weight: 700; line-height: 1.55; letter-spacing: .04em;
+  text-transform: uppercase; vertical-align: 1px; white-space: nowrap; }

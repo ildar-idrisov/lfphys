@@ -25,7 +25,7 @@ def test_bessel_functions_against_scipy():
     x = np.linspace(0.0, 80.0, 2001)
     for n, f in ((0, special.j0), (1, special.j1)):
         assert np.max(np.abs(PP.bessel_j(n, x) - f(x))) < 5e-15
-    assert PP.J1_ZERO == pytest.approx(special.jn_zeros(1, 1)[0], rel=1e-15)
+    assert PP.J1_ZERO == pytest.approx(special.jn_zeros(1, 1)[0], rel=1e-15, abs=0.0)
     r = np.linspace(0, 0.02, 7)
     assert PP.airy_encircled(r, 550.0, 0.1) == pytest.approx(
         1 - special.j0(2 * np.pi * 0.1 * r / 550e-6) ** 2 - special.j1(2 * np.pi * 0.1 * r / 550e-6) ** 2, abs=1e-14)
@@ -112,6 +112,33 @@ def test_a_paraboloid_focuses_a_plane_wave_perfectly():
     assert pu.info["nodes_lost"] == 0
     off = PP.pupil_field(mirror, 550.0, field_angle=math.radians(0.5), n_grid=32)
     assert off.rms_wavefront() > 1e-6
+
+
+def test_a_first_surface_much_wider_than_the_beam():
+    """Found while processing the review EX3-optics (F2): a plane wave through a wide plate (semi 20 mm), a 2 mm stop
+    and the perfect paraboloid (NA 0.02): the light that passes fills a tenth of the first surface, and the entrance
+    grid over that surface left most of the aimed grid's nodes without a ray near them (a comb of a pupil, its PSF
+    a halo of replicas). Now the grid is redrawn over the light: every node inside the pupil is aimed (the node count
+    against the disc's), the wavefront flat, and the encircled energy at the Airy pattern's first zero the closed
+    form's 0.8378 within the 64-node pupil's pixelated edge (measured 4e-4)."""
+    lam, n = 550.0, 64
+    S = R.System([R.Lens(-60.0, math.inf, math.inf, 5.0, 20.0, BK7), R.Surface(-10.0, math.inf, 2.0, stop=True),
+                  R.Surface(0.0, -200.0, 20.0, mirror=True, K=-1.0)])
+    pu = PP.pupil_field(S, lam, field_angle=0.0, image_point=(0.0, 0.0, -100.0), n_grid=n)
+    al, be = np.meshgrid(pu.alpha, pu.beta)
+    hw = pu.d * (n // 2 - 1)
+    disc = np.hypot(al, be) <= hw * (1 - 1e-9)
+    assert np.all(pu.inside[disc])  # every node inside the pupil is aimed
+    assert np.nanmax(np.abs(pu.W)) < 1e-9
+    NA = 2.0 / 100.0
+    p = PP.psf(pu, 0.0, M=8 * n)
+    X, Y = np.meshgrid(p.x, p.y)
+    r0 = PP.airy_first_zero(lam, NA)
+    s_ = 8
+    off = ((np.arange(s_) + 0.5) / s_ - 0.5) * p.dx
+    frac = sum((np.hypot(X + ox, Y + oy) <= r0).astype(float) for ox in off for oy in off) / s_ ** 2
+    ee = float(np.sum(p.I[0] * frac) / np.sum(p.I[0]))
+    assert ee == pytest.approx(0.8378, abs=3e-3)
 
 
 def test_spherical_aberration_is_seidels():

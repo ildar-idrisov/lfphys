@@ -16,7 +16,9 @@ pairs: "dc" (a DC path), "short" (zero resistance at DC: an ideal source, an ind
 ideal voltage source: an algebraic voltage), "cap" (an ideal capacitance), "any" (any coupling at all), for the
 refusals ``circuit.floating_node`` and ``circuit.loop_of_sources``. ``next_break(t)`` (its next corner),
 ``update(t, left)`` (a piecewise-linear element's state for the interval after t), ``events(x, t)`` (functions whose
-crossing of zero from below is an event) and ``fire(k, t)``, ``stored(x)``, ``dissipated(x, t, left)``,
+crossing of zero from below is an event) and ``fire(k, t)`` (a dict for the run's record; ``"restart": False`` when the
+event changes no equation, so the run is not re-initialised there), ``waveforms()`` (the independent waveforms that drive it,
+which the transient resolves between their corners), ``stored(x)``, ``dissipated(x, t, left)``,
 ``generated(x, t, left)`` (the energy ledger) complete it (defaults: none).
 
 **Current convention.** An element's terminal current is the current flowing into it at that terminal; for a
@@ -285,6 +287,11 @@ class Element:
     def fire(self, k, t) -> dict:
         return {}
 
+    def waveforms(self) -> tuple:
+        """The independent waveforms that drive the element, ((waveform, kind "v" | "i"), ...): the transient resolves
+        each between its corners to its tolerance (``circuits.Transient``, the sources' test)."""
+        return ()
+
     # energy
     def stored(self, x):
         return 0.0
@@ -532,6 +539,9 @@ class VSource(Element):
     def next_break(self, t):
         return self.w.next_break(t)
 
+    def waveforms(self):
+        return ((self.w, "v"),)
+
     def generated(self, x, t, left=False):
         return (x[0] - x[1] + self.r_out * x[2]) * x[2]
 
@@ -564,6 +574,9 @@ class ISource(Element):
 
     def next_break(self, t):
         return self.w.next_break(t)
+
+    def waveforms(self):
+        return ((self.w, "i"),)
 
     def generated(self, x, t, left=False):
         return (x[1] - x[0]) * self.w.value(t, left)

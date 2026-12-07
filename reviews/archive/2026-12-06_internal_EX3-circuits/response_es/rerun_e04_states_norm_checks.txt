@@ -1,0 +1,4 @@
+transient all   : v_out(80 ms) 11.64528 V; tellegen 1.42e-10; ledger relative 4.16e-06 (generated 4.8406e-02 J, dissipated 1.6538e-02 J, unaccounted 0.0000e+00 J)
+transient states: v_out(80 ms) 11.64537 V; tellegen 3.04e-13; ledger relative 1.18e-04 (generated 4.8402e-02 J, dissipated 1.6538e-02 J, unaccounted 0.0000e+00 J)
+periodic all   : residual 5.87e-09, periods 9, mean of the samples 11.74088 V, min 11.54605, max 12.01175, samples 2345
+periodic states: residual 5.52e-12, periods 9, mean of the samples 11.75792 V, min 11.54620, max 12.01181, samples 181

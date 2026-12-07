@@ -1,0 +1,30 @@
+C=   47 uF: out_mean 13.1012 V, ripple pp 4.9007 V (scope Pk-Pk 4.8998), CH1 max over frames 16.2627 V at frame t=4.80 ms (mod T 4.80 ms), v_a max 16.4016 V at 5.050 ms, diode stops at 5.310 ms, fundamental's peak 15.3912 V, src_rms 10.8872, out_max 15.7020, diode drop at its peak current 0.770 V, d_peak 0.174 A, angle 47.3 deg
+     closed form (V_peak-0.7)/(RfC) with V_peak=CH1 frames max: 6.6224 V, ratio to Pk-Pk 1.352
+     closed form (V_peak-0.7)/(RfC) with V_peak=v_a max: 6.6815 V, ratio to Pk-Pk 1.364
+     closed form (V_peak-0.7)/(RfC) with V_peak=out_max+0.7: 6.6817 V, ratio to Pk-Pk 1.364
+     v_a max within 1.5 ms after the diode stops: 16.1479 V; v_a max while it conducts: 16.4016 V
+C=  100 uF: out_mean 13.9631 V, ripple pp 2.4659 V (scope Pk-Pk 2.4655), CH1 max over frames 15.8599 V at frame t=5.60 ms (mod T 5.60 ms), v_a max 15.9703 V at 5.880 ms, diode stops at 6.150 ms, fundamental's peak 15.3726 V, src_rms 10.8741, out_max 15.2538, diode drop at its peak current 0.770 V, d_peak 0.173 A, angle 49.9 deg
+     closed form (V_peak-0.7)/(RfC) with V_peak=CH1 frames max: 3.0320 V, ratio to Pk-Pk 1.230
+     closed form (V_peak-0.7)/(RfC) with V_peak=v_a max: 3.0541 V, ratio to Pk-Pk 1.239
+     closed form (V_peak-0.7)/(RfC) with V_peak=out_max+0.7: 3.0508 V, ratio to Pk-Pk 1.237
+     v_a max within 1.5 ms after the diode stops: 15.7385 V; v_a max while it conducts: 15.9703 V
+C=  220 uF: out_mean 14.0076 V, ripple pp 1.1244 V (scope Pk-Pk 1.1243), CH1 max over frames 15.2970 V at frame t=6.40 ms (mod T 6.40 ms), v_a max 15.3147 V at 6.270 ms, diode stops at 6.570 ms, fundamental's peak 15.3704 V, src_rms 10.8725, out_max 14.5918, diode drop at its peak current 0.768 V, d_peak 0.168 A, angle 51.8 deg
+     closed form (V_peak-0.7)/(RfC) with V_peak=CH1 frames max: 1.3270 V, ratio to Pk-Pk 1.180
+     closed form (V_peak-0.7)/(RfC) with V_peak=v_a max: 1.3286 V, ratio to Pk-Pk 1.182
+     closed form (V_peak-0.7)/(RfC) with V_peak=out_max+0.7: 1.3265 V, ratio to Pk-Pk 1.180
+     v_a max within 1.5 ms after the diode stops: 14.9954 V; v_a max while it conducts: 15.3147 V
+C=  470 uF: out_mean 13.9449 V, ripple pp 0.5264 V (scope Pk-Pk 0.5264), CH1 max over frames 14.9469 V at frame t=6.40 ms (mod T 6.40 ms), v_a max 14.9471 V at 6.380 ms, diode stops at 6.740 ms, fundamental's peak 15.3663 V, src_rms 10.8694, out_max 14.2175, diode drop at its peak current 0.767 V, d_peak 0.165 A, angle 52.9 deg
+     closed form (V_peak-0.7)/(RfC) with V_peak=CH1 frames max: 0.6063 V, ratio to Pk-Pk 1.152
+     closed form (V_peak-0.7)/(RfC) with V_peak=v_a max: 0.6063 V, ratio to Pk-Pk 1.152
+     closed form (V_peak-0.7)/(RfC) with V_peak=out_max+0.7: 0.6050 V, ratio to Pk-Pk 1.149
+     v_a max within 1.5 ms after the diode stops: 14.7731 V; v_a max while it conducts: 14.9471 V
+C= 1000 uF: out_mean 13.8959 V, ripple pp 0.2499 V (scope Pk-Pk 0.2499), CH1 max over frames 14.7626 V at frame t=6.40 ms (mod T 6.40 ms), v_a max 14.7629 V at 6.370 ms, diode stops at 6.830 ms, fundamental's peak 15.3629 V, src_rms 10.8670, out_max 14.0252, diode drop at its peak current 0.767 V, d_peak 0.165 A, angle 53.6 deg
+     closed form (V_peak-0.7)/(RfC) with V_peak=CH1 frames max: 0.2813 V, ratio to Pk-Pk 1.125
+     closed form (V_peak-0.7)/(RfC) with V_peak=v_a max: 0.2813 V, ratio to Pk-Pk 1.125
+     closed form (V_peak-0.7)/(RfC) with V_peak=out_max+0.7: 0.2805 V, ratio to Pk-Pk 1.122
+     v_a max within 1.5 ms after the diode stops: 14.5688 V; v_a max while it conducts: 14.7629 V
+C= 2200 uF: out_mean 13.8556 V, ripple pp 0.1176 V (scope Pk-Pk 0.1176), CH1 max over frames 14.6626 V at frame t=6.40 ms (mod T 6.40 ms), v_a max 14.6648 V at 6.270 ms, diode stops at 6.890 ms, fundamental's peak 15.3639 V, src_rms 10.8679, out_max 13.9165, diode drop at its peak current 0.768 V, d_peak 0.168 A, angle 54.4 deg
+     closed form (V_peak-0.7)/(RfC) with V_peak=CH1 frames max: 0.1269 V, ratio to Pk-Pk 1.079
+     closed form (V_peak-0.7)/(RfC) with V_peak=v_a max: 0.1270 V, ratio to Pk-Pk 1.079
+     closed form (V_peak-0.7)/(RfC) with V_peak=out_max+0.7: 0.1265 V, ratio to Pk-Pk 1.076
+     v_a max within 1.5 ms after the diode stops: 14.3226 V; v_a max while it conducts: 14.6648 V

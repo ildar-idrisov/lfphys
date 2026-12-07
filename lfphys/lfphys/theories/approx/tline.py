@@ -21,9 +21,9 @@ Z₀ = (η/π) acosh(D/2a) (exact for perfect conductors: the charges' crowding 
 line, inner radius a, shield's inner radius b: L′ = (µ/2π) ln(b/a), C′ = 2πε/ln(b/a).
 
 **Real conductors** (Schelkunoff, Bell Syst. Tech. J. 13, 532 (1934)). A solid round wire of radius a, resistivity ρ,
-permeability µ (his eq. (65)): Z_int = η I₀(ka)/(2πa I₁(ka)), k = √(sµ/ρ) (Re k ≥ 0), η = kρ the intrinsic
+permeability µ (the paper's eq. (65)): Z_int = η I₀(ka)/(2πa I₁(ka)), k = √(sµ/ρ) (Re k ≥ 0), η = kρ the intrinsic
 impedance of the metal: the DC resistance ρ/(πa²) and internal inductance µ/8π at low frequency, the skin effect at
-high. A tube (a coaxial shield) of inner radius b and outer radius c with the return current inside it (his eq. (75),
+high. A tube (a coaxial shield) of inner radius b and outer radius c with the return current inside it (the paper's eq. (75),
 Z_aa): Z_int = η [I₀(kb)K₁(kc) + K₀(kb)I₁(kc)] / (2πb D), D = I₁(kc)K₁(kb) − I₁(kb)K₁(kc). The modified Bessel
 functions are computed here, exponentially scaled, from their power series (DLMF 10.25.2, 10.31.1, 10.31.2), the
 integrals I_ν(z) = (1/π)∫₀^π e^(z cos θ) cos νθ dθ and K_ν(z) = ∫₀^∞ e^(−z cosh t) cosh νt dt (DLMF 10.32.3, 10.32.9,
@@ -37,7 +37,12 @@ Z₀ in series with the wave that left the other port one delay τ ago,
     v₁(t) − Z₀ i₁(t) = v₂(t − τ) + Z₀ i₂(t − τ),    v₂(t) − Z₀ i₂(t) = v₁(t − τ) + Z₀ i₁(t − τ),
 
 exact for any waveform; a corner of the circuit at t_b is a corner at the other port at t_b + τ, so every such time is
-a breakpoint of the solver (no step crosses it; the value just before and just after are both kept).
+a breakpoint of the solver (no step crosses it; the value just before and just after are both kept). Two corners are
+one only when they are closer than ``TOL_ULP`` units in the last place of the time (the rounding of t + τ − τ): the
+history keeps every feature of the circuit longer than the double's resolution of the time. [error in earlier] (review
+EX3-lines E1) The tolerance was 1e-9 τ, 0.5 ns on the light-second line: the 52 ps pieces of r14's 1.67 ns rise were
+merged and the current after every round trip ran ahead of the ramp, wrong by up to 1.96 V/(2Z₀ + R) inside those
+1.67 ns (outside them exact; r14's samples and its filament were not affected: 0.012 K).
 
 **Time domain, lossy lines** (the universal line model in its single-mode form): Y_c(s) is fitted by a rational
 function d + Σ r_n/(s − p_n), and H̃(s) = H(s) e^(sτ) (τ = l√(L′C′), the wave front's delay) by Σ r_n/(s − p_n), by
@@ -373,39 +378,46 @@ class Line:
 
     @classmethod
     def two_wire(cls, D: float, a: float, length: float, *, resistivity: float | None = None, eps_r: float = 1.0,
-                 mu_r: float = 1.0, G: float = 0.0) -> "Line":
-        """Two parallel round wires (radius a, centres D apart, in a medium ε_r) of the given length; with
-        ``resistivity`` (Ω m) both wires are solid metal (``wire_internal_impedance`` each), else perfect."""
-        L, C = two_wire_lc(D, a, eps_r)
+                 mu_r: float = 1.0, G: float = 0.0, mu_r_medium: float = 1.0) -> "Line":
+        """Two parallel round wires (radius a, centres D apart, in a medium of ε_r and ``mu_r_medium``) of the given
+        length; with ``resistivity`` (Ω m) both wires are solid metal of relative permeability ``mu_r`` (in their
+        internal impedance, ``wire_internal_impedance`` each), else perfect. [error in earlier] (review EX3-lines E2)
+        ``mu_r`` was the only permeability and did not say whose: the medium's was taken as 1 whatever was given."""
+        L, C = two_wire_lc(D, a, eps_r, _pos("mu_r_medium", mu_r_medium))
         zi, rdc = (), 0.0
         if resistivity is not None:
             rho = _pos("resistivity", resistivity)
-            zi = (lambda s: 2.0 * wire_internal_impedance(s, a, rho, mu_r),)
+            mu = _pos("mu_r", mu_r)
+            zi = (lambda s: 2.0 * wire_internal_impedance(s, a, rho, mu),)
             rdc = 2.0 * rho / (math.pi * a * a)
         return cls(length=length, L=L, C=C, G=G, z_internal=zi, r_dc=rdc, kind="two_wire",
-                   params={"D": D, "a": a, "resistivity": resistivity, "eps_r": eps_r, "mu_r": mu_r})
+                   params={"D": D, "a": a, "resistivity": resistivity, "eps_r": eps_r, "mu_r": mu_r,
+                           "mu_r_medium": mu_r_medium})
 
     @classmethod
     def coax(cls, a: float, b: float, length: float, *, c: float | None = None, eps_r: float = 1.0,
              resistivity_inner: float | None = None, resistivity_outer: float | None = None, mu_r: float = 1.0,
-             G: float = 0.0) -> "Line":
-        """A coaxial line: a solid inner conductor of radius a, a dielectric ε_r out to the shield's inner radius b,
-        the shield a tube out to c (needed with ``resistivity_outer``); metals perfect where no resistivity is given."""
-        L, C = coax_lc(a, b, eps_r)
+             G: float = 0.0, mu_r_medium: float = 1.0) -> "Line":
+        """A coaxial line: a solid inner conductor of radius a, a dielectric of ε_r and ``mu_r_medium`` out to the
+        shield's inner radius b, the shield a tube out to c (needed with ``resistivity_outer``); metals perfect where
+        no resistivity is given, else of relative permeability ``mu_r`` (both conductors, in their internal impedance).
+        [error in earlier] (review EX3-lines E2) ``mu_r`` was accepted and used nowhere."""
+        L, C = coax_lc(a, b, eps_r, _pos("mu_r_medium", mu_r_medium))
+        mu = _pos("mu_r", mu_r)
         zi, rdc = [], 0.0
         if resistivity_inner is not None:
             ri = _pos("resistivity_inner", resistivity_inner)
-            zi.append(lambda s: wire_internal_impedance(s, a, ri))
+            zi.append(lambda s: wire_internal_impedance(s, a, ri, mu))
             rdc += ri / (math.pi * a * a)
         if resistivity_outer is not None:
             if c is None:
                 raise _refuse(T("a coaxial line with a resistive shield needs the shield's outer radius c"))
             ro = _pos("resistivity_outer", resistivity_outer)
-            zi.append(lambda s: tube_internal_impedance(s, b, c, ro))
+            zi.append(lambda s: tube_internal_impedance(s, b, c, ro, mu))
             rdc += ro / (math.pi * (c * c - b * b))
         return cls(length=length, L=L, C=C, G=G, z_internal=tuple(zi), r_dc=rdc, kind="coax",
                    params={"a": a, "b": b, "c": c, "eps_r": eps_r, "resistivity_inner": resistivity_inner,
-                           "resistivity_outer": resistivity_outer})
+                           "resistivity_outer": resistivity_outer, "mu_r": mu_r, "mu_r_medium": mu_r_medium})
 
     # properties
     @property
@@ -520,6 +532,10 @@ def _loop_F(V, load, lines, r_source, far):
 #: monotone in the factor, so the limit is kept where every case measured is at Talbot's own 1e-10 (a method limit,
 #: refused with ``tline.reflections``; the circuit solver's lines or de Hoog's inversion take such lines).
 REFLECTION_LIMIT = 1e-8
+
+#: a line's time tolerance (its corners and its history's samples) in units in the last place of the time: the rounding
+#: of t + τ − τ is a few units; corners of the circuit closer than this are one (review EX3-lines E1: it was 1e-9 τ)
+TOL_ULP = 8
 
 
 def step_response(t, lines, load: float, *, V: float = 1.0, r_source: float = 0.0, far="short",
@@ -788,8 +804,10 @@ class _LineElement(Element):
     def tau(self) -> float:
         raise NotImplementedError
 
-    def _tol(self):
-        return 1e-9 * self.tau if self.tau > 0 else 1e-15
+    def _tol(self, t: float = 0.0) -> float:
+        """The time tolerance of the line's corners and history at time t: ``TOL_ULP`` units in the last place of
+        max(|t|, τ) (two times closer than that are one; every longer feature is kept)."""
+        return TOL_ULP * math.ulp(max(abs(float(t)), self.tau, 1e-300))
 
     def _kcl(self, G):
         """Terminal rows: +i1 at a1, −i1 (+icm) at b1, +i2 at a2, −i2 (−icm) at b2; the tie's row v_b1 − v_b2 = 0."""
@@ -848,7 +866,8 @@ class _LineElement(Element):
         self.hist.prune(t - self.tau * 1.5)
         if restart and self._propagates_corners():
             tb = t + self.tau
-            if not any(abs(b - tb) <= self._tol() for b in self._breaks):
+            tol = self._tol(tb)
+            if not any(abs(b - tb) <= tol for b in self._breaks):
                 bisect.insort(self._breaks, tb)
 
     def _propagates_corners(self) -> bool:
@@ -857,7 +876,7 @@ class _LineElement(Element):
     def next_break(self, t):
         if self._owner is None:
             raise self._no_history()
-        tol = self._tol() if self._breaks else 0.0
+        tol = self._tol(t) if self._breaks else 0.0
         while self._breaks and self._breaks[0] <= t + tol:
             self._breaks.pop(0)
         return self._breaks[0] if self._breaks else math.inf
@@ -865,7 +884,7 @@ class _LineElement(Element):
     def delayed(self, t, left):
         if self.hist is None:
             raise self._no_history()
-        return self.hist.at(t - self.tau, left, self._tol())
+        return self.hist.at(t - self.tau, left, self._tol(t))
 
 
 class LosslessLine(_LineElement):
@@ -1095,7 +1114,7 @@ class LineTransient(Transient):
             # with a 1.67 ns rise, t_points 8 per decade) lost it; the quadratic interpolation then ran through the
             # 1.67 ns ramp and returned −3e8 V a delay later, and the lamp «burnt» at 1.551 s at ~300 K.
             for e in self._lines:
-                tol = e._tol()
+                tol = e._tol(stop)
                 if any(stop < b <= stop + tol for b in e._breaks[:2]):
                     restart = True
                     break

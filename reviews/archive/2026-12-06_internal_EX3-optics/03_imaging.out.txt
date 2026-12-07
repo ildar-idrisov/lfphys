@@ -1,0 +1,16 @@
+(a) sampling discs: rays that hit the first surface inside its aperture but miss the disc
+  convex R 30, semi 20, O on axis 200 mm          : disc r  20.000 at z  +7.639; hits   1863, outside the disc 0
+  convex R 30, semi 20, O off axis 15 mm at 40 mm : disc r  20.000 at z  +7.639; hits  28453, outside the disc 0
+  convex R 21, semi 20, O at 5 mm (fallback)      : disc r  21.117 at z  +0.000; hits 164442, outside the disc 0
+  concave R -25, semi 20, O at 15 mm              : disc r  21.667 at z -10.000; hits 304235, outside the disc 0
+  cornea R 7.8 K -0.25 semi 6, O at 250 mm        : disc r   6.000 at z  +2.644; hits    123, outside the disc 0
+(b) central_light of a uniform irradiance (exact: pi r^2 = 19.635 mm^2 -> 19.635e-3 mlm per W/m^2/nm x 1)
+   64²: 0.021094 mlm, +7.43%
+   96²: 0.020313 mlm, +3.45%
+  192²: 0.020313 mlm, +3.45%
+  384²: 0.019824 mlm, +0.96%
+(c) free space in front of a uniform picture
+  dz   0.5 mm: engine (pixel centres 0.078 mm from the middle) 3.139987, view factor x pi 3.139987, quadrature 3.139987
+  dz   2.0 mm: engine (pixel centres 0.078 mm from the middle) 3.116099, view factor x pi 3.116101, quadrature 3.116101
+  dz   5.0 mm: engine (pixel centres 0.078 mm from the middle) 2.988980, view factor x pi 2.988987, quadrature 2.988987
+  dz  20.0 mm: engine (pixel centres 0.078 mm from the middle) 1.740819, view factor x pi 1.740840, quadrature 1.740840

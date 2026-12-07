@@ -1,0 +1,20 @@
+== soft
+  efficiency           largest |value| 98.79  tol None  ok None info True  at (58, 'p7_lr')
+  shift_an             largest |value| 3.697  tol None  ok None info True  at (100, 'cfd7_lr')
+  steady               largest |value| 0.9051  tol 1.0  ok True info None  at (10, 'cfd7_none')
+  tellegen             largest |value| 0.004888  tol 0.03  ok True info None  at (75, 'cfd7_none')
+  tellegen_lagging     largest |value| 0.01299  tol 0.03  ok True info None  at (58, 'cfd7_lr')
+  tellegen_leading     largest |value| 0.007483  tol 0.03  ok True info None  at (40, 'cfd7_none')
+  zvs_energy           largest |value| 4.305  tol None  ok None info True  at (10, 'cfd7_none')
+== inverter
+  deadtime_law         largest |value| 12.73  tol None  ok None info True  at ('unipolar', 1000.0)
+  tellegen             largest |value| 5.233e-13  tol 0.03  ok True info None  at ('unipolar', 100.0)
+  through              largest |value| 0.02272  tol None  ok None info True  at ('unipolar', 0.0)
+== transformer
+  core_loss            largest |value| 5.15  tol None  ok None info True  at ('etd39', '100khz', 'square', 'open')
+  faraday              largest |value| 8.709e-05  tol 0.0010205841571333698  ok None info None  at ('module', '100khz', 'square', 'r1')
+  periodic             largest |value| 9.53e-05  tol 0.001  ok True info None  at ('etd39', '100khz', 'sine10', 'open')
+  tellegen             largest |value| 4.074e-12  tol 1e-09  ok True info None  at ('etd39', '100khz', 'square', 'open')
+== lab.inductances
+  impedance            largest |value| 1318  tol 0.01  ok None info None  at ('primary', 'open')
+  tellegen             largest |value| 3.335e-14  tol 1e-09  ok True info None  at ('secondary', 'open')

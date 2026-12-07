@@ -22,8 +22,10 @@ button.link { background: none; border: 0; color: var(--accent); padding: 4px 6p
    the fold below): narrower tabs, so that the top bar keeps one line in Russian at 1280 px (u35: 1385 px with the usual
    tabs) */
 .dm-tabs.dm-many > .dm-tab { padding-left: 6px; padding-right: 6px; font-size: 13px; }
-/* the Explore screens folded into one select (EX2b §7 F3-1: more than five tabs, or below 1000 px with two Explore
-   screens or more): a tab of the bar that chooses among them, «◎ Explore: Boundary ▾»; accented while one is shown */
+/* the Explore screens folded into one select (EX2b §7 F3-1: below 1000 px with two Explore screens or more, or where the
+   bar measured with their tabs does not keep its one line — since 2026-12-05 no longer for more than five tabs alone:
+   the owner's tabs on a wide screen while they fit): a tab of the bar that chooses among them, «◎ Explore: Boundary ▾»;
+   accented while one is shown */
 select.dm-fold { appearance: auto; color: inherit; background: none; border: 0; border-radius: 0; margin: 0; cursor: pointer;
   font: inherit; font-size: 14px; padding: 6px 8px 6px 10px; min-height: 36px; max-width: 18em; text-overflow: ellipsis; }
 .dm-tabs.dm-many > select.dm-fold { font-size: 13px; }

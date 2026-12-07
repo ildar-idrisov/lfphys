@@ -1,0 +1,34 @@
+R_cold = 1.874539 Ohm, rise = 1.667820e-09 s, (D-2a)/c = 3.3290 ns, D/c = 3.3356 ns
+
+(1) causality: I_load [mA] by de Hoog M = 20 / 26 / 32 (the line theory's value at 10 ns ~7.23 mA)
+   t =  0.500 ns   +4.1185e-11   +4.1185e-11   +4.1186e-11
+   t =  1.000 ns   +7.3158e-11   +7.3158e-11   +7.3158e-11
+   t =  2.000 ns   +2.6587e-10   +2.6616e-10   +2.6576e-10
+   t =  3.000 ns   +2.6681e-08   +5.8580e-09   -6.6815e-11
+   t =  3.200 ns   -7.6809e-07   -2.5440e-07   -1.7385e-08
+   t =  3.300 ns   -1.3122e-06   +2.1020e-06   -1.0822e-06
+   t =  3.400 ns   +5.0662e-04   +4.9420e-04   +5.2041e-04
+   t =  3.500 ns   +4.5350e-03   +4.4460e-03   +4.4850e-03
+   t =  3.670 ns   +2.4218e-02   +2.4241e-02   +2.4247e-02
+   t =  4.000 ns   +1.2341e-01   +1.2341e-01   +1.2341e-01
+   t =  5.000 ns   +7.3158e-01   +7.3156e-01   +7.3156e-01
+   t = 10.000 ns   +1.8777e+00   +1.8777e+00   +1.8777e+00
+
+(2) ulp perturbation of the transform's samples (relative 1e-15, 5 draws): spread of I_load / I_load
+   t = 1e-08 s: I = 1.8777287 mA, max relative change 1.42e-09
+   t = 1e-07 s: I = 3.63423102 mA, max relative change 2.49e-14
+   t = 1e-05 s: I = 4.836681124 mA, max relative change 1.53e-13
+   t = 0.01 s: I = 0.3527930042 mA, max relative change 1.32e-12
+   t = 0.9 s: I = 0.03974754053 mA, max relative change 5.68e-13
+
+(3) the gap's width and the rise: ratio I_load / I_tem
+   gap 0.05, rise 1.67 ns (r14) 0.25977  0.50384  0.62410  0.53665  0.56792   I_load(10 ns) = 1.8777 mA
+   gap 0.02                     0.25977  0.50384  0.62410  0.53665  0.56792   I_load(10 ns) = 1.8777 mA
+   gap 0.10                     0.25976  0.50384  0.62410  0.53665  0.56792   I_load(10 ns) = 1.8777 mA
+   rise 0.5 ns                  0.26880  0.50425  0.62412  0.53665  0.56792   I_load(10 ns) = 1.9429 mA
+   gap 0.02, rise 0.5 ns        0.26880  0.50425  0.62412  0.53665  0.56792   I_load(10 ns) = 1.9429 mA
+   (times: 1e-08, 1e-07, 1e-06, 0.001, 0.1 s)
+
+(4) the zeta quadrature: I_load relative to per_decade 16
+   per_decade  4: -1.81e-07  +3.74e-10  +8.33e-10  -1.73e-09  +5.55e-11
+   per_decade  8: +3.78e-08  +2.33e-13  +3.47e-13  -3.99e-13  +9.84e-14

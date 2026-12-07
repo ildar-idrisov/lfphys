@@ -52,7 +52,11 @@ is the tests' second method; the paper's simplified form below 20, eq. 28, rests
 **Accommodation**: a control in 0-10 D (the models' range) or ``accommodate``: the A that minimises the power-weighted
 RMS radius of the exact rays on the retina (the curved retinal surface, transverse coordinates) from the given object
 points through any front optics, by a scan and a golden-section refinement; ``paraxial_accommodation`` is the A whose
-paraxial image lies on the retina (the second method: the two meet as the pupil closes). The model's A is a parameter
+paraxial image lies on the retina (the second method: the two meet as the pupil closes). Both search only the
+accommodations at which the model can be built with the given pupil (``accommodation_limit``): the Arizona lens's
+anterior surface grows more oblate with A, so a wide iris would reach beyond it from about 9.6 D at a 7.5 mm pupil and
+9.2 D at 8 mm (the model's own limit, said in the result; a real eye's pupil narrows as it accommodates, which the
+models do not include). The model's A is a parameter
 of its lens, not the object's vergence: the eye at A sees sharply at ``focused_vergence`` (the Arizona eye within 1 %
 of -A at 587.6 nm; the Navarro eye's 1985 functions were fitted to the eye's power — "a parabolic adjustment has been
 made to fit the refractive powers for 5 and 10 D" — and it focuses 9.51 D at A = 10 at 543 nm: tests).
@@ -70,7 +74,9 @@ cells tile the retina, so the light is conserved; the inner segment's real apert
 **Glasses and myopia**: ``extra_length`` lengthens the vitreous (axial myopia: the textbook model, not a published
 myopic eye); ``far_point`` the vergence at the cornea that the relaxed eye focuses (the ocular refraction);
 ``spectacle_power`` the thin lens at a vertex distance d that corrects it, F_sp = F_oc / (1 + d F_oc);
-``spectacle_lens`` a real plano lens of a given back-vertex power (flat front: BVP = (1 - n) / R_2 exactly);
+``spectacle_lens`` a real plano lens of a given back-vertex power (flat front: BVP = (1 - n) / R_2 exactly; a plus
+lens thickened at its centre so that its edge keeps a stated minimum, 1 mm by default: a rule of this model, not a lens
+maker's);
 ``correcting_power`` the back-vertex power that focuses infinity on the retina through such a lens, by paraxial
 matrices (the second method for ``spectacle_power``).
 """
@@ -82,7 +88,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from lfphys.codes import coded
+from lfphys.codes import code_of, coded
 from lfphys.core.optics import rays as R
 from lfphys.i18n import T
 from lfphys.theories.approx import ray_optics as RO
@@ -599,14 +605,49 @@ def _blur(factory, A, lam, obj_points, front, n_grid):
     return math.sqrt(sum(s["rms"] ** 2 for s in sp if s["n"]) / sum(1 for s in sp if s["n"]))
 
 
+def accommodation_limit(factory, A_max: float = A_MAX, step: float = 0.25, tol: float = 1e-6) -> float:
+    """The largest accommodation in [0, A_max] up to which ``factory(A)`` builds the eye: A_max, or, where the model
+    refuses a wide iris at a strong accommodation (``eye.pupil_size``: the iris beyond the lens's anterior surface),
+    the last A of the range from 0 on that builds (the first refused A on a scan by ``step`` D, refined by bisection
+    to ``tol`` D). Refused as the model refuses it when the eye cannot be built even at A = 0."""
+    _check_A(A_max)
+    factory(0.0)
+
+    def builds(A):
+        try:
+            factory(A)
+        except ValueError as e:
+            if code_of(e) != "eye.pupil_size":
+                raise
+            return False
+        return True
+
+    lo = 0.0
+    for A in np.unique(np.append(np.arange(step, A_max, step), A_max)):
+        if not builds(float(A)):
+            hi = float(A)
+            while hi - lo > tol:
+                mid = 0.5 * (lo + hi)
+                if builds(mid):
+                    lo = mid
+                else:
+                    hi = mid
+            return lo
+        lo = float(A)
+    return float(A_max)
+
+
 def accommodate(factory, obj_points, *, front=(), lam: float = 555.0, A_max: float = A_MAX, step: float = 0.25,
                 tol: float = 1e-3, n_grid: int = 15) -> dict:
     """The accommodation A in [0, A_max] that makes the retinal image of ``obj_points`` sharpest: the smallest RMS
     (over the points) of the exact rays' power-weighted RMS radius on the retina, through ``front`` (a scan by
     ``step`` D, then a golden-section search to ``tol`` D). ``factory(A)`` builds the eye (e.g.
-    ``lambda A: ArizonaEye(A, 4.0, z0=...)``). Returns dict(A, rms (mm), at_bound (the best A is 0 or A_max: the
-    object lies beyond the eye's range), scan (A values and RMS))."""
+    ``lambda A: ArizonaEye(A, 4.0, z0=...)``). The search stays within ``accommodation_limit``: an eye that the
+    model cannot build is never an answer. Returns dict(A, rms (mm), at_bound (the best A is 0 or the range's top:
+    the object lies beyond the eye's range), A_limit (the range's top: A_max, or less where the pupil limits the
+    model), scan (A values and RMS))."""
     _check_A(A_max)
+    A_max = accommodation_limit(factory, A_max)
     As = np.unique(np.append(np.arange(0.0, A_max, step), A_max))
     rms = np.array([_blur(factory, float(A), lam, obj_points, front, n_grid) for A in As])
     if not np.isfinite(rms).any():
@@ -630,21 +671,22 @@ def accommodate(factory, obj_points, *, front=(), lam: float = 555.0, A_max: flo
     if rms[i] < f_best:
         A_best, f_best = float(As[i]), float(rms[i])
     return dict(A=float(A_best), rms=float(f_best), at_bound=bool(A_best <= tol or A_best >= A_max - tol),
-                scan=(As, rms))
+                A_limit=float(A_max), scan=(As, rms))
 
 
 def paraxial_accommodation(factory, z_obj: float, *, front=(), lam: float = 555.0, A_max: float = A_MAX,
                            tol: float = 1e-10) -> dict:
     """The accommodation whose paraxial image of the object plane z_obj lies on the retina (bisection; the focus
-    error falls monotonically with A). Returns dict(A, error (mm, the focus error at A), in_range (a root in
-    [0, A_max]))."""
+    error falls monotonically with A), within ``accommodation_limit``. Returns dict(A, error (mm, the focus error at
+    A), in_range (a root in [0, A_limit]), A_limit)."""
     _check_A(A_max)
+    A_max = accommodation_limit(factory, A_max)
     f = lambda A: factory(A).focus_error(lam, z_obj, front)  # noqa: E731
     e0, e1 = f(0.0), f(A_max)
     if e0 <= 0.0:
-        return dict(A=0.0, error=e0, in_range=e0 == 0.0)
+        return dict(A=0.0, error=e0, in_range=e0 == 0.0, A_limit=A_max)
     if e1 >= 0.0:
-        return dict(A=A_max, error=e1, in_range=e1 == 0.0)
+        return dict(A=A_max, error=e1, in_range=e1 == 0.0, A_limit=A_max)
     lo, hi = 0.0, A_max
     while hi - lo > tol:
         mid = 0.5 * (lo + hi)
@@ -653,7 +695,7 @@ def paraxial_accommodation(factory, z_obj: float, *, front=(), lam: float = 555.
         else:
             hi = mid
     A = 0.5 * (lo + hi)
-    return dict(A=A, error=f(A), in_range=True)
+    return dict(A=A, error=f(A), in_range=True, A_limit=A_max)
 
 
 # --- the retina and the visual field ------------------------------------------------------------------------------
@@ -818,15 +860,23 @@ def spectacle_power(ocular_D: float, vertex_mm: float = 12.0) -> float:
     return ocular_D / (1.0 + d * ocular_D)
 
 
-def spectacle_lens(power_D: float, z_back: float, *, t: float = 2.0, glass: R.Medium | None = None,
-                   semi: float = 20.0, lam: float = LAM_D) -> R.Lens:
+def spectacle_lens(power_D: float, z_back: float, *, t: float = 2.0, edge: float = 1.0,
+                   glass: R.Medium | None = None, semi: float = 20.0, lam: float = LAM_D) -> R.Lens:
     """A plano spectacle lens of back-vertex power ``power_D`` at lam (flat front; the back surface's radius
-    R_2 = (1 - n) / BVP, exact for a flat front at any thickness) with its back vertex at z_back, centre thickness t,
-    in ``glass`` (default N-BK7)."""
+    R_2 = (1 - n) / BVP, exact for a flat front at any thickness) with its back vertex at z_back, of clear
+    semi-diameter ``semi``, in ``glass`` (default N-BK7). Its centre thickness is ``t``, or more for a plus lens whose
+    edge would be thinner than ``edge`` at t: then t = edge - sag_2(semi), the edge exactly ``edge`` thick (a minus
+    lens is thickest at its edge and keeps t). The lens is plano-concave for a minus power, plano-convex for a plus
+    power (``Lens.name`` says which). Refused by ``rays.Lens``: |R_2| not above the semi-diameter."""
     glass = R.Material("schott_n_bk7") if glass is None else glass
     n = glass.n(lam)
     R2 = math.inf if power_D == 0 else (1.0 - n) / (power_D / 1000.0)
-    return R.Lens(z_back - t, math.inf, R2, t, semi, glass, name=f"spectacle {power_D:+.2f} D")
+    if not (math.isfinite(t) and t > 0 and math.isfinite(edge) and edge > 0):
+        raise ValueError("a spectacle lens needs a positive centre thickness and edge")
+    if power_D > 0 and abs(R2) > semi:
+        t = max(t, edge - float(R.sag(R.Surface(0.0, R2, semi, R.AIR), semi)))
+    kind = "plano" if power_D == 0 else ("plano-convex" if power_D > 0 else "plano-concave")
+    return R.Lens(z_back - t, math.inf, R2, t, semi, glass, name=f"spectacle {power_D:+.2f} D, {kind}")
 
 
 def correcting_power(eye: ModelEye, vertex_mm: float = 12.0, *, lam: float = LAM_D, t: float = 2.0,

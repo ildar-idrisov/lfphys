@@ -1,0 +1,32 @@
+wall time 1479 s
+R (lamp cold) = 1.8745386090791551  dc = 3.6467682607500214e-06
+(a) E_lamp world (trapezoid in ln t): 0.294621 uJ
+    E_lamp piecewise power law     : 0.292916 uJ  (world/pl - 1 = +5.820e-03)
+    E_lamp trapezoid in t          : 0.293506 uJ
+    trapezoid-in-ln-t bias for a constant power at 8/decade: +6.8940e-03
+    DC tail 1e3..1e4 s exact: 0.224364 uJ
+    line theory: world rule 0.375214 uJ, power law 0.373512 uJ, ratio-1 +4.556e-03
+    warming bound: world 2.4757 mK, from the power-law energy 2.4614 mK
+(b) first samples: t [ns], I_load [mA], I_tem [mA], I_common [mA]
+       1.0000  +1.931686e-10  +4.730102e+00  +6.640023e+00
+       1.3335  +1.966748e-10  +6.539821e+00  +8.749578e+00
+       1.7783  +2.011316e-10  +7.232984e+00  +8.817043e+00
+       2.3714  +2.065133e-10  +7.232371e+00  +8.015727e+00
+       3.1623  -2.981863e-06  +7.231735e+00  +7.499804e+00
+       4.2170  +2.326062e-01  +7.231042e+00  +6.983992e+00
+       5.6234  +1.004718e+00  +7.230272e+00  +6.265827e+00
+       7.4989  +1.502934e+00  +7.229406e+00  +5.735330e+00
+(c) README table
+    t=1e-08 s  I=1.8777 mA  I_tem=7.2284 mA  ratio=0.2598  I_c=5.3591 mA  far_tw=nan uA  far_tem=0 uA
+    t=1e-07 s  I=3.6342 mA  I_tem=7.213 mA  ratio=0.5038  I_c=3.5828 mA  far_tw=nan uA  far_tem=0 uA
+    t=1.334e-05 s  I=4.8442 mA  I_tem=6.9322 mA  ratio=0.6988  I_c=2.0903 mA  far_tw=nan uA  far_tem=0 uA
+    t=5.623e-05 s  I=4.5769 mA  I_tem=6.399 mA  ratio=0.7153  I_c=1.8239 mA  far_tw=nan uA  far_tem=0 uA
+    t=0.002371 s  I=0.67921 mA  I_tem=1.3744 mA  ratio=0.4942  I_c=0.69521 mA  far_tw=nan uA  far_tem=0 uA
+    t=1 s  I=0.037746 mA  I_tem=0.064842 mA  ratio=0.5821  I_c=0.027097 mA  far_tw=nan uA  far_tem=2.058e-19 uA
+    t=100 s  I=0.0049329 mA  I_tem=0.0064845 mA  ratio=0.7607  I_c=0.0015515 mA  far_tw=1.083 uA  far_tem=1.083 uA
+    t=316.2 s  I=0.0039062 mA  I_tem=0.0039616 mA  ratio=0.9860  I_c=5.544e-05 mA  far_tw=3.332 uA  far_tem=3.332 uA
+    t=1e+04 s  I=0.003647 mA  I_tem=0.0036468 mA  ratio=1.0001  I_c=1.3107e-08 mA  far_tw=3.647 uA  far_tem=3.647 uA
+    largest lamp current 4.8442 mA at 1.334e-05 s; largest ratio 1.0001 at 1e+04 s
+overlap: {'t': [0.5, 1.0], 'spectral': [5.3023085220391444e-05, 3.774554913398347e-05], 'moments': [5.302337396889191e-05, 3.7745628602909666e-05], 'max_rel': 5.445712924156965e-06}
+euler: {'t': [1e-06, 1e-05, 0.1], 'euler': [0.004470392083117233, 0.0048366812720270266, 0.0001165197094287417], 'dehoog': [0.004470391914787633, 0.004836681123694512, 0.00011651971390248368]}
+talbot: {'t': [0.001, 1.0, 100.0], 'talbot': [0.002252268416763625, 6.484245343854055e-05, 6.484457229859686e-06], 'dehoog': [0.002252269555297341, 6.484245346686131e-05, 6.484457230191692e-06]}

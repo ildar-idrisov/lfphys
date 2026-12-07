@@ -240,6 +240,13 @@ for (const lang of LANGS) {
           await page.locator(".dm-screen:not([hidden]) .dm-chap").nth(1).click();
           const k = await page.evaluate(() => window.__lfWatch.step());
           check(`${out.screen}: ▶▶ goes to a caption on the site`, k > 0, { k });
+        } else if (sc.kind === "explore" && sc.time === "axis") {
+          // EX3 F-L1: an axis screen has no ▶ (its frames are positions, nothing is played); its slider moves the
+          // position shown (CI run of 7eaa6d6: the ▶ click timed out on every axis screen)
+          const n = await page.evaluate((id) => window.__lfExplore[id].point().W.frames.length, sc.id);
+          await page.evaluate(() => { const s = document.querySelector(".dm-screen:not([hidden]) .dm-timeline"); s.value = s.max; s.dispatchEvent(new Event("input")); });
+          const moved = await page.waitForFunction(([id, last]) => window.__lfExplore[id].state.axisI === last, [sc.id, n - 1], { timeout: 10000 }).then(() => true, () => false);
+          check(`${out.screen}: the slider moves the axis screen's position on the site`, n > 1 && moved, { n });
         } else if (sc.kind === "explore" && sc.time !== "none") {
           await page.locator(".dm-screen:not([hidden]) .dm-play").click();
           const launched = await page.waitForFunction((id) => window.__lfExplore[id].state.cur.launchedAt !== null, sc.id, { timeout: 10000 }).then(() => true, () => false);

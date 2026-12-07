@@ -1,0 +1,6 @@
+n_per_length 8, ratio 1.2, d0 0.05 (20 s)
+  t = 100000.0 s: I_load 3.6467694808 uA, line theory 3.6467682611 uA, difference +3.344e-07
+  t = 1000000.0 s: I_load 3.6467679410 uA, line theory 3.6467682611 uA, difference -8.778e-08
+n_per_length 8, ratio 1.2, d0 0.05, perturbed 1e-15 (23 s)
+  t = 100000.0 s: I_load 3.6468129386 uA, line theory 3.6467682611 uA, difference +1.225e-05
+  t = 1000000.0 s: I_load 3.6467708675 uA, line theory 3.6467682611 uA, difference +7.147e-07

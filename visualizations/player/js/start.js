@@ -17,8 +17,14 @@
 // /runs, not here. A demonstration with screens (design lfphys/sources/explore_2026-11-14_design.md §3.1, §3.10) shows
 // them first as its buttons, «▷ Watch m:ss», «◎ Explore», «✎ Lab work» (run.html?demo=<world>&screen=…), then on a
 // server «▶ Compute live»; a school card with screens has nothing else.
+//
+// The «new» badge (the owner, 2026-12-05; news.js, assets/news.json): a new world has «new» after its card's title; a
+// new screen of a world public before has it after its screen's button; an audience's tile says «New: n», n its
+// worlds with something new (their titles in the tile's tooltip). The badge is drawn by chrome.css from data-new, so
+// that a title's or a button's text stays its own.
 import { MODE, apiGet, getJSON, page, url } from "./api.js";
 import { lang, t, withLang } from "./i18n.js";
+import { hasNews, loadNews, screenIsNew, worldIsNew } from "./news.js";
 import { el, fill, initTheme, modal, paramForm, toast, toggleTheme } from "./ui.js";
 
 const GITHUB = "https://github.com/ildar-idrisov/lfphys";
@@ -38,7 +44,8 @@ const secLabel = (id) => (SECTIONS().find((s) => s[0] === id) || [id, id])[1];
 const secOrder = (id) => { const i = SECTIONS().findIndex((s) => s[0] === id); return i < 0 ? 99 : i; };
 
 // what the page shows: the catalogue, the planned items, the recordings (local or the site's), the runs (server)
-const D = { viz: [], planned: [], audiences: [], sections: [], rec: { worlds: {}, site: "", published: false }, siteRec: null, runs: null, health: null, loaded: false };
+const D = { viz: [], planned: [], audiences: [], sections: [], rec: { worlds: {}, site: "", published: false }, siteRec: null, runs: null, health: null, loaded: false,
+  news: null };
 const R = { aud: null, focus: null, section: "all", q: "", by: "section" };  // the route and the filters
 let kernelInfo = null;  // the engine's kernels (from /api/devices), for a run's own choice of devices
 
@@ -59,7 +66,8 @@ if (!SERVER) {  // the site: what it is, and the source
 
 // --- the data -------------------------------------------------------------------------------------------------------
 async function load() {
-  const [viz, planned, rec, auds] = await Promise.allSettled([apiGet("viz"), apiGet("planned"), apiGet("recordings"), apiGet("audiences")]);
+  const [viz, planned, rec, auds, news] = await Promise.allSettled([apiGet("viz"), apiGet("planned"), apiGet("recordings"), apiGet("audiences"), loadNews()]);
+  D.news = news.status === "fulfilled" ? news.value : null;
   if (viz.status !== "fulfilled") throw viz.reason;
   if (auds.status !== "fulfilled") throw auds.reason;
   D.viz = viz.value;
@@ -148,6 +156,7 @@ function tile(a) {
   const pic = W.find((v) => v.id === a.picture && v.picture) || W.find((v) => v.picture);
   const nRec = W.reduce((n, v) => n + recsOf(v).filter((r) => r.entry).length, 0);
   const off = a.id === "playground" && !SERVER;
+  const fresh = W.filter((v) => hasNews(D.news, v));  // its worlds with something new (news.js)
   let lines;
   if (a.id === "school") {
     const next = P.filter((p) => p.state === "next").length;
@@ -159,7 +168,8 @@ function tile(a) {
   return el("a", { class: `st-tile aud-${a.hash}` + (off ? " off" : ""), href: "#" + a.hash, id: "tile-" + a.hash },
     // a picture of one of its demonstrations, or the audience's colour (the tiles stay alike while pictures are missing)
     pic ? el("img", { class: "pic", src: url(`images/${pic.id}.jpg`), alt: "", loading: "lazy" }) : el("div", { class: "pic ph", "aria-hidden": "true" }),
-    el("div", { class: "name" }, a.label),
+    el("div", { class: "name", "data-new": fresh.length ? t("New: {n:d}", { n: fresh.length }) : null,
+      title: fresh.length ? fresh.map((v) => t(v.title)).join(" · ") : null }, a.label),
     el("div", { class: "text" }, a.text),
     el("div", { class: "count" }, lines.filter(Boolean).map((s) => el("div", {}, s))),
     off ? el("div", { class: "warn" }, t("Works only with a running server")) : null,
@@ -371,6 +381,7 @@ function screenButtons(v) {
     } else if (s.kind === "explore") { ready = atlasReady(s.atlas); label = t("◎ Explore"); }
     else { ready = (s.steps || []).length > 0 && (s.steps || []).every((st) => atlasReady(st.atlas)); label = t("✎ Lab work"); }
     const a = el("a", { class: "button st-screen" + (ready ? (s.kind === "explore" ? " primary" : "") : " disabled"), "data-screen": s.id,
+      "data-new": screenIsNew(D.news, v.id, s.id) ? t("new") : null,
       title: ready ? t(s.label) : t("Not built here: run site/record.py --world {world}", { world: v.id }) }, label);
     if (ready) a.href = withLang(page("run", { demo: v.id, screen: s.id }));
     else a.setAttribute("aria-disabled", "true");
@@ -386,7 +397,7 @@ function vizCard(v) {
   const errBox = el("div", { class: "start-err" });
   const parts = [];
   if (v.picture) parts.push(el("img", { class: "pic", src: url(`images/${v.id}.jpg`), alt: "", loading: "lazy" }));
-  parts.push(el("h3", {}, t(v.title)), el("div", { class: "st-teaser" }, t(v.teaser) || t(v.summary)));
+  parts.push(el("h3", { "data-new": worldIsNew(D.news, v.id) ? t("new") : null }, t(v.title)), el("div", { class: "st-teaser" }, t(v.teaser) || t(v.summary)));
   if (v.courses && v.courses.length) {
     parts.push(el("div", { class: "st-books" }, v.courses.map((c) => t(c.text) + (c.chapters ? " " + t("ch. {list}", { list: c.chapters }) : "")).join(" · ")));
   }

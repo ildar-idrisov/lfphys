@@ -1,0 +1,10 @@
+  arizona  pupil 6.0 mm: first refused accommodation None D
+  arizona  pupil 7.0 mm: first refused accommodation None D
+  arizona  pupil 7.5 mm: first refused accommodation 9.6 D
+  arizona  pupil 8.0 mm: first refused accommodation 9.2 D
+  navarro  pupil 6.0 mm: first refused accommodation None D
+  navarro  pupil 7.0 mm: first refused accommodation None D
+  navarro  pupil 7.5 mm: first refused accommodation None D
+  navarro  pupil 8.0 mm: first refused accommodation None D
+check_params(direct, pupil 8, auto): accepted
+auto accommodation raises ValueError: an iris of semi-diameter 3.59 mm reaches beyond the lens's anterior surface (3.56 mm at A = 9.25 D): a smaller pupil is 

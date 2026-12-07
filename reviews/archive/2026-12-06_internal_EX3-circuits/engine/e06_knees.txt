@@ -1,0 +1,12 @@
+ipp60r180p7: s1 = 1.0360 (below the knee), s2 = 0.9318 (above), knee 23.9790 V; C_oss just below 430.8 pF, 2 µV above 387.5 pF (jump x1.11 in 1 µV beyond the curve's own)
+    the curve's own: C(knee-) 415.8 pF, C(knee+2µV) 415.8 pF; Q(400) 122.41 nC vs Co(tr)*400 125.60 nC; E(400) 2.697 µJ vs E_oss 2.600 µJ
+    Q_oss share below 25 V: 0.916; Q_oss(400)·400 / (2 E_oss) = 9.66
+ipa60r280cfd7: s1 = 1.0599 (below the knee), s2 = 1.0073 (above), knee 21.6720 V; C_oss just below 368.3 pF, 2 µV above 350.0 pF (jump x1.05 in 1 µV beyond the curve's own)
+    the curve's own: C(knee-) 347.5 pF, C(knee+2µV) 347.5 pF; Q(400) 94.40 nC vs Co(tr)*400 99.60 nC; E(400) 1.952 µJ vs E_oss 2.000 µJ
+    Q_oss share below 25 V: 0.920; Q_oss(400)·400 / (2 E_oss) = 9.96
+N87 25 °C: drawn curve ends at B 491.6 mT, H 1161 A/m; dH/dB inside 5.727e+04 (µ_r,diff 13.9), beyond 7.958e+05 (µ_r,diff 1): slope jumps x14
+    µ_c from the curve's first segment 5425 (sheet µ_i 2200); residual gap 41.2 µm; small-signal A_L 2700 nH (sheet 2700)
+    at H = 2322 A/m: B with the µ0 continuation 493.1 mT; with the end slope held 511.9 mT; the sheet's B_S at 1200 A/m 490 mT
+N87 100 °C: drawn curve ends at B 385.1 mT, H 1161 A/m; dH/dB inside 8.847e+05 (µ_r,diff 0.9), beyond 7.958e+05 (µ_r,diff 1): slope jumps x1
+    µ_c from the curve's first segment 4341 (sheet µ_i 2200); residual gap 36.9 µm; small-signal A_L 2700 nH (sheet 2700)
+    at H = 2322 A/m: B with the µ0 continuation 386.6 mT; with the end slope held 386.4 mT; the sheet's B_S at 1200 A/m 390 mT

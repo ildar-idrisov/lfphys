@@ -52,6 +52,7 @@ BSC026_COSS = (
 BSC026_DIODE = {"IS": 1.1186e-11, "N": 1.0700, "RS": 0.865e-3}
 BSC026 = {"R_on": 2.2e-3, "R_on_max": 2.6e-3, "Qoss_40": 88e-9, "Coss_40": 840e-12, "Vsd_50A": 0.85,
           "trr": 56e-9, "Qrr": 92e-9, "Qrr_IF": 50.0, "Qrr_didt": 100e6, "Qg": 74e-9, "parallel": 4,
+          "V_DS": 80.0,     # its rating (AN201709 §3.1.3: «OptiMOS™ 5 80 V»; the part's name, …08…: 80 V)
           "basis": "Infineon BSC026N08NS5 Final Data Sheet Rev. 2.3, 2022-09-23 (sha256 7397c18eb9b07e0b…)"}
 
 
@@ -120,6 +121,43 @@ def sr_parts(name: str, d: str, s: str, gate, parallel: int = BSC026["parallel"]
 
 def sr_coss(parallel: int = BSC026["parallel"]):
     return CD.PiecewiseExpCapacitance([v for v, _ in BSC026_COSS], [c * 1e-12 * parallel for _, c in BSC026_COSS])
+
+
+# --- STTH3R06U: AN201709's clamp diodes D2, D3 ------------------------------------------------------------------------
+#: ST DS3697 Rev 4 (October 2021; st.com, sha256 4d96e1479e266342…) Figure 2 «Forward voltage drop versus forward
+#: current», the Tj = 25 °C curve (maximum values: the only 25 °C curve drawn), (V, A), digitised from the vector
+#: drawing (review 2026-12-06 U1); Table 3: «VF … IF = 3 A … Tj = 25 °C … 1.7» V max.
+STTH3R06_VF25 = (
+    (0.975, 0.116), (1.087, 0.244), (1.16, 0.358), (1.26, 0.472), (1.3, 0.602), (1.333, 0.716), (1.361, 0.83),
+    (1.411, 0.96), (1.507, 1.544), (1.585, 2.031), (1.647, 2.502), (1.754, 3.575), (1.793, 4.046), (1.838, 4.533),
+    (1.877, 5.005), (1.949, 6.077), (1.983, 6.547), (2.017, 7.019), (2.051, 7.62), (2.107, 8.578), (2.14, 9.05),
+    (2.162, 9.521), (2.196, 10.122), (2.442, 15.125), (2.65, 20.242), (2.846, 25.245), (3.025, 30.249),
+    (3.356, 40.369), (3.512, 45.355), (3.66, 50.026),)
+#: Figure 11 «Junction capacitance versus reverse voltage applied (typical values)», F = 1 MHz, Tj = 25 °C, (V, pF),
+#: digitised from the vector drawing
+STTH3R06_CJ = (
+    (1.0, 56.56), (4.62, 29.94), (8.29, 23.25), (11.94, 19.95), (15.44, 17.89), (19.19, 16.38), (26.33, 14.36),
+    (33.7, 13.01), (41.1, 11.92), (55.23, 10.45), (70.01, 9.57), (87.91, 8.67), (106.15, 8.03), (138.55, 7.12),
+    (172.24, 6.52), (203.71, 6.1), (240.97, 5.66), (274.15, 5.35), (308.46, 5.12), (347.51, 4.85), (394.84, 4.59),
+    (444.89, 4.39), (500.49, 4.16), (563.93, 3.98), (598.57, 3.85),)
+#: the SPICE fit (``reviews/2026-12-06_internal_EX3-circuits/response_u/stth3r06_fit.py``): IS, N, RS to Figure 2 over
+#: 0.1–10 A with IS at most Table 3's «IR … VR = VRRM … Tj = 25 °C … 3» µA (SPICE's reverse current is −IS): misfit at
+#: most 0.13 V (8 %; one exponential and RS do not follow a PiN diode's maximum curve closely; the drop is 1–2 V on
+#: the 400 V the clamp holds); CJO, VJ (≥ 0.3 V), M to Figure 11 within 6.1 % below 10 V and 1.5 % from 10 to 600 V; TT
+#: 87.8 ns from Figure 6's «Qrr» at IF = IF(AV) = 3 A, 10 A/µs, VR = 400 V, Tj = 125 °C (81.4 nC) × Figure 8's 25 °C
+#: ratio of Qrr (0.462), both digitised: 37.6 nC at 25 °C
+STTH3R06 = {"VRRM": 600.0, "IR_25": 3e-6, "IF_AV": 3.0, "Vf_3A_max": 1.7, "trr_max": 35e-9, "Qrr_125": 81.4e-9,
+            "Qrr_ratio_25": 0.462, "Qrr_IF": 3.0, "Qrr_didt": 10e6,
+            "IS": 3e-06, "N": 4.04092, "RS": 0.068513, "CJO": 99.67e-12, "VJ": 0.3, "M": 0.4290, "TT": 87.799e-9,
+            "basis": "ST STTH3R06 datasheet DS3697 Rev 4, October 2021 (sha256 4d96e1479e266342…)"}
+
+
+def clamp_diode():
+    """One STTH3R06U at 25 °C (the bench's temperature) by the fit above: its forward curve, its junction capacitance
+    and its recovery (charge control, TT)."""
+    s = STTH3R06
+    return CD.Diode(CD.DiodeModel(IS=s["IS"], N=s["N"], RS=s["RS"], CJO=s["CJO"], VJ=s["VJ"], M=s["M"], FC=0.5,
+                                  TT=s["TT"], BV=s["VRRM"], TNOM=298.15), 298.15)
 
 
 # --- the output choke ----------------------------------------------------------------------------------------------

@@ -73,9 +73,9 @@ Plot: the 63 % moment against R·C, a line through the origin.
 
 | # | what the student does | what follows | why |
 |---|---|---|---|
-| 1 | reads the transformer on multimeter 1 and its crest on CH1 (470 µF) | 10.87 V rms; the positive crest 14.95 V is 1.375 × rms; the lowest frame −15.39 V is 1.416 × rms (the crest −15.42 V, 1.418 × rms, falls between frames) | the capacitor's charging pulses flatten the positive crest through the winding's impedance; the other half is a sine's |
+| 1 | reads the transformer on multimeter 1 and its crest on CH1 (470 µF) | 10.87 V rms; the positive crest 14.95 V is 1.375 × rms; the lowest frame −15.39 V is 1.416 × rms (the crest −15.42 V, 1.418 × rms, falls between frames) | from 220 µF up the capacitor's charging pulses flatten the positive crest through the winding's impedance; the other half is a sine's. At 47 and 100 µF the crest rises instead, to 16.40 and 15.97 V, above the no-load 15.42 V: the leakage inductance's L·di/dt as each pulse ends [error in earlier: the text named only the flattening; review EX3-circuits S5] |
 | 2 | expects the nameplate's 9 V at the output | 13.94 V DC at 470 µF, 55 % more | the output follows the crest less the diode's drop and half the ripple, not the rms |
-| 3 | predicts the ripple by (V_peak − 0.7 V)/(R f C) | 3.03 V against the scope's 2.47 V at 100 µF (23 % high) | the capacitor recharges for part of each period, not at the crest alone |
+| 3 | predicts the ripple by (V_peak − 0.7 V)/(R f C) | 3.03 V against the scope's 2.47 V at 100 µF (23 % high) | two causes: the formula discharges the capacitor for the whole period, while it discharges only between the charging pulses, and at the crest's current, while its current falls with its voltage (about 14 % and 10 %) [error in earlier: one cause was named; review S5] |
 | 4 | reads the ripple on the DC range | the mean only: 13.10 V at 47 µF (ripple 4.90 V), 14.01 V at 220 µF (1.12 V) | the DC function averages (and rejects 50 Hz by > 60 dB) |
 | 5 | reads the ripple with the 83V | 0.1507 V against the 87V's 0.1562 V at 470 µF (3.5 % low); on the transformer both agree | an average-responding meter is calibrated for a sine; the ripple is a sawtooth |
 | 6 | plots the ripple against 1/C | a line through the origin within the scope's errors | the ripple is the charge the load takes in a period over C |
@@ -118,16 +118,26 @@ The bench (`engine/bench.py`):
   (part 1, Explore), 2500 points a period in part 2.
 - **The multimeters' readings** (`Multimeter.read_ac`, `read_dc`): over one whole period of the steady state.
 
-The checks of every point (the drawer): Tellegen's power balance; the energy balance over the shown period; the period
-closing on itself; the slow states steady; and a second method where the set-up has one — the DC bench against its own
-nodal equations (Newton with each diode's static law by Lambert's W), the AC bench without a filter against phasors,
-a lamp's energy (electric against radiated and stored), the RC bench against its Thevenin closed form. The rectifiers
-on AC are compared in `tests/test_s32_bench.py` with an independent Radau integration of the same circuit.
+The checks of every point (the drawer). The physics, by a second method on every set-up: the DC bench against its own
+nodal equations (Newton with each diode's static law by Lambert's W), the AC bench without a filter on a resistor
+against phasors, every other AC bench (the rectifiers, the lamp) against an independent Radau integration of its shown
+period — the bench written as an ODE of its own states, its parts' values taken from their sources and markings, not
+from the bench's circuit (`engine/bench.py` `radau_period`; within 2·10⁻⁵ of the output's peak) —, the RC bench
+against its Thevenin closed form; the period closing on itself; the slow states steady. The solver's consistency (it
+holds for any law of the parts): Kirchhoff's laws by Tellegen's theorem and the energy quadrature over the shown period
+(the diodes' energy now in it). [error in earlier] (review EX3-circuits E2, S4) the AC rectifiers had only the two
+consistency measures, shown as the power and energy balances: a capacitor built at half its value, the diode's IS ×100
+or a 2 kΩ load labelled 1 kΩ kept every check green; the lamp's «energy over the period» was the same kind of balance.
+Lab work part 2 showed the closed-form τ and final voltage among the bench's readouts [error in earlier] (review S3):
+they are only the check's now.
 
 ## 3. What stays an idealisation (stated in the drawer)
 
 Lumped elements (the bench is about 1 m: its field crosses it in nanoseconds); the transformer's winding capacitance a
-typical value, its magnetising inductance left out, the mains an ideal sine; the resistors exact (no resistor data
+typical value, its magnetising inductance left out, the mains an ideal sine; its leakage inductance (5.64 mH) the whole
+series reactance of the sheet's u_k 24 % (no split printed): the output depends on it, 13.94 V at 470 µF against
+14.13–14.17 V with a leakage of 0.13–1 mH (the review's computation, `../../reviews/archive/2026-12-06_internal_EX3-circuits/school/
+s32_leakage_sensitivity.txt`) [stated after review EX3-circuits S5]; the resistors exact (no resistor data
 sheet read); the lamp's operating temperature assumed (2700 K); the diode's SPICE model at 27 °C (its self-heating not
 modelled); the film capacitor's dielectric loss left out (tan δ ≤ 0.008 is not a series resistance); the generator's
 edges ideal (rise < 12 ns); the scope's 8-bit resolution and the probes' compensation not modelled; the multimeters'
@@ -136,7 +146,8 @@ displays steady (the bench is shown in its steady state).
 ## 4. Tests
 
 `tests/test_s32_bench.py` (the second methods: Radau, phasors, nodal equations, the Thevenin closed form, the AC
-coupling's closed form, the meters' conversions), `tests/test_s32_screens.py` (every grid point's checks, every way on
+coupling's closed form, the meters' conversions; the world's own Radau check holding on the bench and failing for the
+review's three mutations), `tests/test_s32_screens.py` (every grid point's checks, every way on
 the built atlas, the seed's independence, the captions), `tests/s32_screens.mjs` (the browser: the drawing against the
 circuit computed, the scope's settings and readings, no caption over the view, the phone layout).
 

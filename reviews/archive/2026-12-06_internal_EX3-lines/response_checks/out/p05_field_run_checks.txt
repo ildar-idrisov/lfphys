@@ -1,0 +1,22 @@
+check causal       value   2.7423474630029754e-09  tol    1e-09  ok False  the largest, relative to the line theory's current: nothing can reach the lamp earlier; zero to the rounding of the inversion
+check handover     value    0.0015524361519063667  tol    0.005  ok True  the lamp's current by Maxwell's equations on the grid against the thin-wire solution of the same bench (lossless, the grid's one-cell gap)
+check lamp_box     value   2.5642880273102243e-16  tol    1e-09  ok True  the energy in through the box's faces, 0.00215633 nJ, = the lamp's 0.000692905 nJ + the field's in the box 0.00146342 nJ: the lamp's energy came through the field round it
+check precursor    value    3.711284156742748e-05  tol    0.001  ok True  the largest, relative to the line theory's current: the Yee stencil lets an exponentially small signal run ahead of light (a numerical precursor, not physics)
+check wire_stability value       2.9154556892353045  tol     None  ok True  the largest eigenvalue of the update's operator near the wires times dt², by the Lanczos method: below 4 the scheme is stable there
+{'start_ns': 3.669205, 'top2_ns': 7.671974, 'end_ratio': 0.456083, 'end_mA': 3.299788, 'tem_mA': 7.235067, 't_end_ns': 53.370255, 'handover_pct': 0.155244, 'copper_pct': 0.340373}
+t   0.334 ns  i_lamp 0.0 mA  p_cross 0.0 mW  p_box 0.0 mW  p_lamp 0.0 mW
+t   7.005 ns  i_lamp 1.391244 mA  p_cross 13.12038 mW  p_box 0.07731265 mW  p_lamp 0.003628281 mW
+t  13.676 ns  i_lamp 2.220234 mA  p_cross 11.27263 mW  p_box 0.05135381 mW  p_lamp 0.009240422 mW
+t  20.347 ns  i_lamp 2.596948 mA  p_cross 11.07653 mW  p_box 0.04053761 mW  p_lamp 0.01264215 mW
+t  27.019 ns  i_lamp 2.829542 mA  p_cross 10.99995 mW  p_box 0.03543773 mW  p_lamp 0.01500813 mW
+t  33.690 ns  i_lamp 2.994694 mA  p_cross 10.9602 mW  p_box 0.03336837 mW  p_lamp 0.01681122 mW
+t  40.361 ns  i_lamp 3.120254 mA  p_cross 10.93639 mW  p_box 0.03086552 mW  p_lamp 0.01825048 mW
+t  47.033 ns  i_lamp 3.22029 mA  p_cross 10.92079 mW  p_box 0.03085824 mW  p_lamp 0.01943947 mW
+t  53.370 ns  i_lamp 3.299788 mA  p_cross 10.91031 mW  p_box 0.02945513 mW  p_lamp 0.0204111 mW
+Traceback (most recent call last):
+  File "/lf/reviews/2026-12-06_internal_EX3-lines/response_checks/p05_field_run_checks.py", line 27, in <module>
+    TR.assert_checks_pass(msgs)
+  File "/lf/visualizations/r14_long_circuit/tests/test_r14_long_circuit.py", line 84, in assert_checks_pass
+    assert ok, (cid, c["value"], c.get("ref"), str(c["label"]))
+           ^^
+AssertionError: ('causal', 2.7423474630029754e-09, None, "thin wires: the lamp's current before the light's time across the gap (3.329 ns)")

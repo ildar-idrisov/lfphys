@@ -1,0 +1,12 @@
+--- r_out = 0.0 ohm
+all    reltol 1e-09 hmax None: v_out at 20/40/60/70/75/80 ms = 11.64527 11.64528 11.64528 11.89571 11.76983 11.64528; steps 97329 (first 20 ms: 29707, largest step there 0.394 ms)
+states reltol 1e-06 hmax None: v_out at 20/40/60/70/75/80 ms = 11.64536 11.16020 10.69525 10.47010 10.35930 10.24968; steps 352 (first 20 ms: 341, largest step there 2.751 ms)
+states reltol 1e-06 hmax 0.0001: v_out at 20/40/60/70/75/80 ms = 11.64536 11.64537 11.64537 11.89580 11.76992 11.64537; steps 1167 (first 20 ms: 485, largest step there 0.100 ms)
+all    reltol 1e-06 hmax None: v_out at 20/40/60/70/75/80 ms = 11.64527 11.64528 11.64528 11.89571 11.76983 11.64528; steps 10276 (first 20 ms: 3258, largest step there 0.252 ms)
+states run, steps longer than 0.5 ms (t_end in ms, h in ms): [(np.float64(6.582), np.float64(0.55)), (np.float64(9.333), np.float64(2.751)), (np.float64(21.678), np.float64(12.345)), (np.float64(34.096), np.float64(12.417)), (np.float64(40.306), np.float64(6.21)), (np.float64(43.398), np.float64(3.093)), (np.float64(55.92), np.float64(12.522)), (np.float64(61.94), np.float64(6.02)), (np.float64(70.97), np.float64(9.03)), (np.float64(80.0), np.float64(9.03))]
+--- r_out = 1.0 ohm
+all    reltol 1e-09 hmax None: v_out at 20/40/60/70/75/80 ms = 11.44548 11.51054 11.51608 11.76424 11.63976 11.51659; steps 57080 (first 20 ms: 16182, largest step there 0.314 ms)
+states reltol 1e-06 hmax None: v_out at 20/40/60/70/75/80 ms = 11.44556 10.96873 10.51176 10.29047 10.18158 10.07384; steps 333 (first 20 ms: 322, largest step there 4.414 ms)
+states reltol 1e-06 hmax 0.0001: v_out at 20/40/60/70/75/80 ms = 11.44557 11.51058 11.51611 11.76427 11.63978 11.51661; steps 1131 (first 20 ms: 460, largest step there 0.100 ms)
+all    reltol 1e-06 hmax None: v_out at 20/40/60/70/75/80 ms = 11.44548 11.51054 11.51608 11.76424 11.63975 11.51658; steps 9462 (first 20 ms: 2805, largest step there 0.255 ms)
+states run, steps longer than 0.5 ms (t_end in ms, h in ms): [(np.float64(7.305), np.float64(0.883)), (np.float64(11.719), np.float64(4.414)), (np.float64(14.19), np.float64(2.471)), (np.float64(20.361), np.float64(6.171)), (np.float64(23.453), np.float64(3.092)), (np.float64(35.86), np.float64(12.407)), (np.float64(42.071), np.float64(6.211)), (np.float64(54.442), np.float64(12.371)), (np.float64(60.651), np.float64(6.21)), (np.float64(63.07), np.float64(2.419)), (np.float64(71.535), np.float64(8.465)), (np.float64(80.0), np.float64(8.465))]

@@ -1,0 +1,55 @@
+u45 / u46 part of the internal review of 7eaa6d6 (diff from 9f60408). Notes persisted as the work went; the
+reviewer's REVIEW.md holds the final text.
+
+Sources: AN201709 rev. 1.1 (2025-11-28), downloaded 2026-12-06 from
+https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-eval-800w-zvs-cfd7-applicationnotes-en.pdf,
+sha256 ede1029d2cf3bfd9662be5923ef85bad9b23c8449ec3475863b1aaad580bcc64 (the prefix the code cites); text by
+pdftotext -layout, Figure 22 read from the page image (p. 28). Not kept in the repository (copyright).
+Built atlases read: visualizations/recordings/u45_power_electronics (soft atlas code_hash a1a359bf2938, built 2026-12-05).
+
+Scripts (run in lfphys-viz, containers lf-ex3-rvc-b1..b10) and outputs:
+  u45_soft_table.py  -> u45_soft_table.txt   every soft point: i, V_DS at the gate command, valley, Q through B's body diode; thresholds by criterion
+  u45_period.py      -> u45_period.txt       steady-state period from the atlas header (24 % sampled every 0.25 µs)
+  u45_period_fine.py -> u45_period_fine.txt  24 %: every 50 ns; the primary current's ripple frequency
+  u45_ringing.py     -> u45_ringing.txt      all 21 points: SR drain peaks, primary-current ripple, currents at all four turn-offs, textbook value
+  u45_energy_text.py -> u45_energy_text.txt  the zvs_energy check's text; energy to swing 400 V -> v_end; choke ripple
+  u45_shoot_through.py -> u45_shoot_through.txt  one CFD7 leg at dead time 0: switch level (the world's) vs device level
+  u45_checks.py      -> u45_checks.txt       the largest value of every check over each atlas
+  tests_u45_u46.txt  the worlds' tests with U45/U46_RECORDINGS set: 41 passed (472 s)
+
+U1 error   no clamp diodes -> undamped 4.7-4.9 MHz ringing of L_lk+L_r with the SR C_oss in every steady state: the off SR's
+           drain at 127-141 V (CFD7+L_r), up to 179 V without L_r, on an 80 V part; primary-current ripple 1.8-2.1 A pp
+           during the transfer (3.5-6.1 A pp without L_r); the currents at the four turn-offs scatter around the
+           textbook i_choke,max/n + i_m (10 %: 1.35 A vs 0.72; 40 %: D-off +2.12, C-off -0.87, textbook 1.65); efficiency
+           non-monotonic (89 %: 97.03 %, 100 %: 98.11 %). Damping time 2L/R ~ 180 µs > the 9 periods of the steady-state
+           search, whose residuals cover only the slow states (psfb.py:208, 223), so the fast states carry the start's
+           phase. Only B's and D's turn-ons are measured (one of each leg's two transitions).
+U2 error   the 58 % is the 4 V cut (viz.py:60) read at the gate command (viz.py:697-698): at 200 ns the leading leg turns on
+           at 6.58 V (10 %), 8.67 V (24 %), 4.53 V (40 %), -0.73 V (58 %); with <= 10 V it is soft from 10 %. AN201709 judges
+           ZVS by «the absence of the Miller Plateau in the VGS waveform» (§5.1) and sets the leading leg's dead time at
+           the valley (§4.3). The 58 % equals the design's energy estimate (Q_oss·V, no i_m, no ripple) by coincidence.
+U3 should-fix  viz.py:793-800 prints «½·L·I² = 2·Q_oss(400 V)·400 V = 79.7 µJ … I = 1.77 A» (½·L·I² = 39.8 µJ) and
+           «2·E_oss … 8 µJ» (2·E_oss = 4.0 µJ).
+U4 error   dead time 0: switch level reproduces 0.0239 A; device level (the engine's Mosfet, same gate network, Tellegen 8.5e-7)
+           26.6 A through both channels, 196 nC per commutation at +6 A load current. STATUS V55 (d) / README Lab 3
+           «finding against the design» / «[error in earlier]» withdraws a correct design statement; inverter.py:9-10 says
+           the model makes it milder. The -6 A device-level runs end with Tellegen 0.84/0.91 (not used; an engine item).
+U5 should-fix  choke: 36 × 85.8 nH = 3.088 µH at 402 A·T verified; the single centre-tap choke does carry 67 A. AN Fig. 22
+           (p. 28): «Core Area: 0.661 sq cm», «Path Length: 6.54 cm» (the bench: 65.4 mm², 63.5 mm), «Magnetics 58930-A2
+           or CSC CH270125 or equivalent», «Temp. Rise: 63.0 degrees C» — a design tool's sheet; Magnetics' later DC-bias
+           curve fits (2017+/2024 catalogue) not read: not verified. 2.05 µH would raise the hard transition's current by
+           0.06 A (3.160 -> 3.219 A): it cannot move the threshold toward 89 %.
+U6 should-fix  transitions' Tellegen up to 1.30 % (lagging, 58 %) and 0.75 % (leading), tolerance 3 % at reltol 1e-3, beside
+           turn-on losses of 0.13-0.46 µJ in the soft region; no energy-ledger check on e_on.
+U7 nit     AN §3.3.1: «DCR 1–10 280 mΩ max.» (resonant inductor + primary); README.md:28, xfmr.py:7 and Lab part 1's
+           «primary, terminals 2–10» ohmmeter treat it as 2–10.
+U8 should-fix  efficiency note (viz.py:784) lists only gate drives, controller, fan; the module's printed «3 W core losses,
+           8 W copper losses» and the choke's 0.81 W core / 4.89 W copper (Fig. 22) are not in the bench or the note.
+U9 should-fix  u46 viz.py:203, :461, README.md:7: «each one moves at the Fermi speed in a random direction between
+           collisions»; in the Sommerfeld gas the speeds fill 0..v_F (mean 3/4 v_F) and only electrons within ~k_BT of E_F
+           scatter; D = v_F²τ/3 is the Fermi-surface electrons'. Not in the stated approximations.
+Checks that passed: PHYWE R_H 0.770e-6·18e-6/0.25 = 5.544e-11; n = 1/(e·0.554e-10) = 11.27e28, 1.337 per atom; v_d 74.1 µm/s
+at 1 A/mm²; σ of the mean √(2Dt/N) = 2.0 µm (1e10, 1 s); Lab formula columns' unit factors (n, n with π d², n from v_F,
+Hall n); AN quotations in the worksheet found verbatim; BOM gate resistors (22 R, 2.2 R, 2R7, 10 k) and C7–C12 2200 µF 16 V;
+inverter slope -9.1 V/µs vs (8/π)V f_sw|H| = 10.2 V/µs (two legs; within the 15 % test tolerance); ETD39 B̂ 180 mT vs
+400·5 µs/(2·44·125 mm²) = 182 mT. tests/test_i18n.py not re-run (repository-wide, > 10 min; stopped by name).

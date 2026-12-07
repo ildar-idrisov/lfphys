@@ -1,0 +1,4 @@
+a = 0.01985 m: share of the TEM power outside the window 1.7887e-02
+a = 0.00100 m: share of the TEM power outside the window 1.0164e-02
+a = 0.00500 m: share of the TEM power outside the window 1.3250e-02
+a = 0.03000 m: share of the TEM power outside the window 1.9957e-02

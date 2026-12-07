@@ -239,8 +239,10 @@ def test_way_4_the_ammeter_across_the_lamp():
     """[wrong] The ammeter across the lamp. A input: it takes the supply's limit (2.965 A of 3.000 A), the lamp gets
     0.089 V and 35 mA (637 K, dark). mA input: its display reads OL, and its 0.44 A fuse clears at 77 ms (3.5 V), 0.46 s
     (3 V), 1.88 s (2.75 V), after which it reads 0 and the lamp lights normally; between 1.25 and 2.5 V the current
-    through it (0.8–1.2 A) never clears the fuse within 6 s and the display reads OL to the end (the set-up refused with
-    that text); at 1 V it shows 0.5424 A, above its 400 mA range."""
+    through it (0.8–1.2 A) does not clear the fuse within 6 s (the sheet gives no clearing time below 1.235 A) and the
+    display reads OL to the end (the set-up refused with that text); at 1 V it shows 0.5424 A, above its 400 mA range.
+    [error in earlier] (review EX3-circuits S2) the refusal said the fuse «clears never … carries [1.235 A]
+    indefinitely»: the sheet's curve only ends there."""
     a = _p1(3.5, amm="across_A")
     assert a["I_A"] == pytest.approx(2.965, abs=1e-9) and a["I"] == pytest.approx(3.0, rel=1e-6)
     assert a["U_V"] == pytest.approx(0.0889, abs=1e-9) and a["T_L1"] == pytest.approx(637.0, abs=1.0)
@@ -251,7 +253,8 @@ def test_way_4_the_ammeter_across_the_lamp():
         assert m["I_A"] == 0.0 and m["U_V"] == pytest.approx(u, rel=0.01)
     assert _p1(1.0, amm="across_mA")["I_A"] == pytest.approx(0.5424, abs=1e-9)
     txt = _point(P1, {"U": 1.5, "elem": "lamp", "amm": "across_mA", "vm": "lamp"})
-    assert isinstance(txt, str) and "0.814 A flows through it" in txt and "clears never" in txt
+    assert isinstance(txt, str) and "0.814 A flows through it" in txt and "the sheet does not give" in txt
+    assert "1.235 A (293 s)" in txt and "indefinitely" not in txt
 
 
 def test_way_5_the_voltmeter_across_the_lamp_and_the_ammeter():

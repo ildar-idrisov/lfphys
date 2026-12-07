@@ -221,7 +221,7 @@ class Simulation(BaseSimulation):
         for z, pl in zip(self.before, fs["planes"]):
             img = B.to_rgb(pl["E"], b["lams"]).astype(np.float32)
             d = {"z": z, "kind": "free", "n": pl["n"], "img": img, "err": None,
-                 "light": float((pl["flux"] * wy).sum() * 1e-3), "blur": None, "image_h": 24.0,
+                 "light": float((pl["flux"] * wy).sum() * 1e-3), "blur": None, "image_h": pl["image_h"],
                  "light_c": B.central_light(pl["E"], wy)}
             if flash:
                 d["arr"] = B.free_arrival(b, z, pl["n"]).astype(np.float32)
@@ -246,6 +246,7 @@ class Simulation(BaseSimulation):
         if zb is not None:
             c2, _ = B.white_spots(b, B.F_MARKS, [zb], seed=self.seed + 1)
             self.m_img = float((c2[0, 0, 1] - c2[1, 0, 1]) / (B.F_MARKS[0][1] - B.F_MARKS[1][1]))
+        self.lam_ghost = float(b["lams"][4])  # the middle of the nine: 560 nm in white light, 535 nm in green
         self.ghost_share = float(st["flux_ghost"][4] / st["flux_out"][4]) if st["flux_out"][4] > 0 else 0.0
 
     def engine_modules(self):
@@ -283,6 +284,12 @@ class Simulation(BaseSimulation):
               "micro-roughness of the polish and dust not modelled"),
             T("geometric optics: the Airy radius stays below a quarter of a pixel of the screen (checked)"),
         ]
+        if self.before:
+            approx.append(T("the readout of the «F»'s height on a screen before the lens is the picture's own "
+                            "{h:g} mm, not an image's: there the light of every point spreads symmetrically about it, "
+                            "so the centres of the light of the F's two ends stay where they are; behind the lens it "
+                            "is the distance between the traced centres of that light",
+                            h=abs(B.F_MARKS[0][1] - B.F_MARKS[1][1])))
         for ln in self.bench["lenses"]:
             if getattr(ln["medium"], "idealised", False):  # the model glass: the engine's own words of what it is
                 info = ln["medium"].info()
@@ -365,9 +372,10 @@ class Simulation(BaseSimulation):
             finest = max(pl["n"] for pl in self.planes if pl["kind"] == "lens")
             q = self.airy / (B.WINDOW / finest)
             self._check("airy", T("Airy radius over the screen's pixel"), q, None, "",
-                        T("the Airy radius {r:.3g} µm at 680 nm over the finest pixel shown, {p:.3g} µm: diffraction "
-                          "is negligible below a quarter of a pixel, and the geometric image holds",
-                          r=self.airy * 1e3, p=B.WINDOW / finest * 1e3), ok=q < 0.25)
+                        T("the Airy radius {r:.3g} µm at {lam:g} nm (the longest wavelength of the light) over the "
+                          "finest pixel shown, {p:.3g} µm: diffraction is negligible below a quarter of a pixel, and "
+                          "the geometric image holds",
+                          r=self.airy * 1e3, lam=float(b["lams"][-1]), p=B.WINDOW / finest * 1e3), ok=q < 0.25)
         self._check("thin_lens", T("image: thin-lens formula and paraxial"), L["z_thin"], L["z_par"], T("mm"),
                     T("the school's thin-lens formula with the lensmaker's f, distances from each lens's middle, "
                       "against the paraxial image of the thick lenses: shown for information"), info=True)
@@ -377,12 +385,12 @@ class Simulation(BaseSimulation):
                                    "the paraxial image (spherical aberration and colour move it): for information"),
                         info=True)
         if len(b["lenses"]) == 1:
-            n = float(b["lenses"][0]["medium"].n(560.0))
+            n = float(b["lenses"][0]["medium"].n(self.lam_ghost))
             R0 = ((n - 1) / (n + 1)) ** 2
             self._check("ghost", T("ghost light (two reflections), of the light through the lens"), self.ghost_share,
                         R0 * R0, "",
-                        T("traced at 560 nm against R² at normal incidence; the ghost's rays are partly stopped by "
-                          "the rims: for information"), info=True)
+                        T("traced at {lam:g} nm against R² at normal incidence at the same wavelength; the ghost's "
+                          "rays are partly stopped by the rims: for information", lam=self.lam_ghost), info=True)
         if self.mode == "flash":
             dl, dref = B.glass_delay(b, 550.0)
             self._check("glass_delay", T("delay of the axial ray by the glass"), dl * 1e12, dref * 1e12, T("ps"),

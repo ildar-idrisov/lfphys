@@ -1,0 +1,31 @@
+School part (F-S schematic/scope/toy, s26_lamp_circuit, s32_ac_filter) — draft findings, commit 7eaa6d6.
+
+S1 should-fix  s26 viz.py:370-375 — "cold filament's resistance" check: R_cold vs R_hot/ratio, ratio := R_hot/R_cold
+   (circuit_devices.py:689). Identity, cannot fail (info). Replace by an independent value or show as a bench value.
+S2 should-fix  s26 viz.py:185-191 (+ test_s26_screens.py:254) — refusal says the 0.44 A fuse "clears never: the fuse's
+   curve ends at 1.235 A, which it carries indefinitely": the sheet's curve ends at 293 s / 1.235 A; below it the module
+   *assumes* no clearing (instruments_electric._Curve.time -> inf), its own text says the fuse "carries 100 % of its
+   rating indefinitely" (0.44 A). 1.235 A hard-coded in the world's msgid. Reword: no clearing time on the sheet below
+   1.235 A (293 s there), so none within the 6 s.
+S3 should-fix  s32 viz.py:152-153, 502, 649 — Lab part 2 readouts include tau_th / v_final, "closed form": the answer of
+   the measurement on the bench screen; AGENTS §3 rule 2 (closed forms only as references in checks).
+S4 should-fix  s32 viz.py:417-428, bench.py:659-692 — the rectifiers on AC (the subject) have only balance checks in the
+   world; mutations (C/2, diode IS x100, load 2 kOhm) keep every check green (s32_checks_mutation.txt).
+   Rectifier.charge_balance (bench.py:440) is dead code.
+S5 nit/should-fix s32 README.md:76,78, viz.py:526-531 — way 1's "flatten the crest" only for >=220 uF; at 47/100 uF the
+   crest rises above the no-load crest (16.40/15.97 V vs 15.41) and the output's peak exceeds it less the drop
+   (15.70/15.25 vs 14.64): L_k di/dt of the 5.64 mH leakage at the end of the charging pulse (s32_ripple_crest.txt,
+   s32_leakage_sensitivity.txt). Way 3: the 23 % has two causes (linear vs exponential discharge, shorter discharge
+   interval); the text names one. L_k derived from the sheet is consistent (2nd route via the 1.25 no-load factor:
+   ~4.8 mH) but is not stated in S32's approximations although it moves 13.94 V by ~1.4 % and ripple by ~7 %.
+S6 nit  s26 viz.py:353 — the steady check's clock uses the thermal time with R_series = 0: 0.491 s vs 0.586 s with the
+   circuit's 1.835 ohm at 0.25 V (mA input); at 6 s the check holds with -5.8e-5 vs tol 1e-4 (thin margin).
+S7 nit  s26 README.md §6 — "S32 (planned)… s32_ac_filter and r14_long_circuit once built": stale (same commit).
+S8 nit  schematic.js:383 — the accessible list says "from {a} to {b}" with internal point names (e1, bBot).
+S9 nit  scope.js:99, schematic.js:308,580 — ResizeObserver never disconnected; S32 builds a new scope per header.
+S4 addendum: tests/test_s32_bench.py's Radau covers only the half-wave 470 uF / 1 kOhm set-up; the bridge on the floating
+   winding and the lamp loads on AC have no second method anywhere. Sanity probes (s32_bridge_sanity.txt) pass: D1/D2
+   charges equal to 2e-5, no 50 Hz line (0.002 mV vs 88 mV at 100 Hz), ripple 0.228 V vs half-wave 0.526 V.
+Confirmations: 78 world tests pass (run_world_tests.txt); i18n tests for s26/s32/s96 pass (i18n_tests.txt); schematic
+   node tests 10/10 (node_schematic_test.txt); design §11 numbers 13.94 V, 0.526 V, 2.466 V, 3.032 V reproduced
+   (s32_ripple_crest.txt); RU catalogues have no Latin leaks beyond names/placeholders.

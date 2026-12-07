@@ -10,8 +10,9 @@ and the orchestration over the engine, no physics of its own.
   lightbox is set so that the picture's white has the luminance ``L_WHITE`` = 1000 cd/m² (a setting of the bench, not
   a measured lamp), so every irradiance is absolute (lux, lumens).
 * **The lenses**: one to three, each surface convex, flat or concave with its own radius, a centre thickness, a clear
-  diameter and one of the engine's real glasses (``core.optics.materials``: SCHOTT N-BK7, N-F2, N-SF11 and Malitson's
-  fused silica, each with its dispersion and absorption); the first lens's middle is the bench's zero, the others
+  diameter and a glass of ``GLASSES``: one of the engine's fourteen real glasses (``materials.lens_glasses``: thirteen
+  SCHOTT glasses and Malitson's fused silica, each with its dispersion and absorption) or the model glass of a chosen
+  n_d and V_d (``rays.ModelGlass``, an idealisation); the first lens's middle is the bench's zero, the others
   stand at their distances (middle to middle) behind it. An iris of clear radius a stands 0.5 mm before the first
   lens's front surface (before its rim when that surface is concave).
 * **The screens**: positions along the bench at whole millimetres of its scale (``screen_positions``): before the
@@ -33,6 +34,7 @@ units.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
@@ -644,11 +646,12 @@ def choose_resolution(Ey: np.ndarray, hy: np.ndarray, rms_blur: float) -> tuple[
 
 
 def free_space(bench: dict, zs) -> dict:
-    """The screens before the iris (they see the whole picture; without a lens the picture's light is spread
-    symmetrically about each of its points, so the «F»'s marks stay where they are: its height on such a screen is the
-    picture's 24 mm): ``imaging.free_space_planes`` on the picture's
+    """The screens before the iris (they see the whole picture): ``imaging.free_space_planes`` on the picture's
     lattice extended to the 60 mm window (192², 0.3125 mm), exact. Pixels: 192² within 5 mm of the picture, 96² within
-    20 mm, 64² beyond (the light of a point spreads over about the distance)."""
+    20 mm, 64² beyond (the light of a point spreads over about the distance). The «F»'s height on each
+    (``image_h``): the picture's own (``F_MARKS``), not a computed image — before a lens the light of every point
+    spreads symmetrically about it (the view factor is even), so the centroids of the marks' light stay on the marks;
+    the header says so."""
     rad = picture_radiance(bench["lams"], bench["light"], bench["picture"])
     pic = I.LambertianPicture(rad, bench["lams"], PICTURE_SIZE, bench["z_pic"])
     dz = np.asarray(zs, float) - bench["z_pic"]
@@ -658,19 +661,66 @@ def free_space(bench: dict, zs) -> dict:
     for iz, d in enumerate(dz):
         k = 1 if d <= 5 else (2 if d <= 20 else 3)
         E = fs.E[iz] if k == 1 else _block(fs.E[iz], k) / (k * k)
-        out.append({"E": E, "n": E.shape[-1], "flux": E.sum(axis=(1, 2)) * (px * k) ** 2, "k": k})
+        out.append({"E": E, "n": E.shape[-1], "flux": E.sum(axis=(1, 2)) * (px * k) ** 2, "k": k,
+                    "image_h": abs(F_MARKS[0][1] - F_MARKS[1][1])})
     return {"planes": out, "kernel_share": fs.kernel_share, "x": fs.x, "y": fs.y}
+
+
+def _rect_disc_area(x0: float, x1: float, y0: float, y1: float, r: float) -> float:
+    """The exact area of the rectangle [x0, x1] × [y0, y1] inside the disc of radius r about the origin: the integral
+    over u of the chord's part within [y0, y1], piecewise in closed form (∫ √(r² − u²) du = (u √(r² − u²) +
+    r² asin(u/r)) / 2) between the points where the circle crosses y = y0 and y = y1."""
+    a, b = max(x0, -r), min(x1, r)
+    if not a < b:
+        return 0.0
+    cuts = [a, b]
+    for y in (y0, y1):
+        if abs(y) < r:
+            u = math.sqrt(r * r - y * y)
+            cuts += [v for v in (-u, u) if a < v < b]
+    cuts = sorted(cuts)
+
+    def G(u):  # ∫ √(r² − u²) du
+        return 0.5 * (u * math.sqrt(max(r * r - u * u, 0.0)) + r * r * math.asin(max(-1.0, min(1.0, u / r))))
+
+    area = 0.0
+    for p, q in zip(cuts[:-1], cuts[1:]):
+        m = 0.5 * (p + q)
+        s = math.sqrt(max(r * r - m * m, 0.0))
+        top, bottom = min(y1, s), max(y0, -s)
+        if top <= bottom:
+            continue
+        area += (y1 * (q - p) if y1 < s else G(q) - G(p)) - (y0 * (q - p) if y0 > -s else -(G(q) - G(p)))
+    return area
+
+
+@functools.lru_cache(maxsize=16)
+def disc_weights(n: int, radius: float = 2.5) -> np.ndarray:
+    """(n, n): the area (mm²) of each pixel of the 60 mm window on an n² grid that lies inside the central disc of
+    ``radius`` mm — the exact overlap of the square pixel and the disc (``_rect_disc_area``); they sum to π r²."""
+    edges = np.arange(n + 1) / n * WINDOW - WINDOW / 2
+    w = np.zeros((n, n))
+    for i in range(n):
+        y0, y1 = edges[i], edges[i + 1]
+        for j in range(n):
+            x0, x1 = edges[j], edges[j + 1]
+            near = math.hypot(max(x0, 0.0, -x1), max(y0, 0.0, -y1))  # the pixel's point nearest the centre
+            if near >= radius:
+                continue
+            far = math.hypot(max(abs(x0), abs(x1)), max(abs(y0), abs(y1)))
+            w[i, j] = (x1 - x0) * (y1 - y0) if far <= radius else _rect_disc_area(x0, x1, y0, y1, radius)
+    w.setflags(write=False)
+    return w
 
 
 def central_light(E, wy, radius: float = 2.5) -> float:
     """The luminous flux (mlm) on the screen's central disc of ``radius`` mm (a photometer's 5 mm aperture): the
-    spectral image E (n_lam, n, n; W m⁻² nm⁻¹ over the 60 mm window, pixel averages or centre values) summed over the
-    pixels whose centres lie in the disc, times the pixel's area."""
+    spectral image E (n_lam, n, n; W m⁻² nm⁻¹ over the 60 mm window, pixel averages or centre values) times each
+    pixel's exact area inside the disc (``disc_weights``): a uniform irradiance gives E π r² at every resolution (an
+    earlier build counted the pixels whose centres lie in the disc with their whole area: +1.0 … +7.4 % by the
+    resolution)."""
     n = E.shape[-1]
-    c = (np.arange(n) + 0.5) / n * WINDOW - WINDOW / 2
-    X, Y = np.meshgrid(c, c)
-    m = X * X + Y * Y <= radius * radius
-    return float(np.einsum("lyx,l->", E * m[None], wy) * (WINDOW / n) ** 2 * 1e-3)
+    return float(np.einsum("lyx,yx,l->", E, disc_weights(int(n), float(radius)), wy) * 1e-3)
 
 
 def free_arrival(bench: dict, z: float, n: int) -> np.ndarray:

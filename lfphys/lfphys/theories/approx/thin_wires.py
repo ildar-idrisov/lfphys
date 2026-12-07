@@ -57,7 +57,11 @@ Z_int ∫ Λ_m Λ_n; the lumped elements at nodes (a delta gap between two segme
 parallel segments that are near is integrated exactly (the overlap density of the two linear weights, a cubic per piece,
 against the antiderivatives of vᵏ/√(v² + d²)); other pairs by Gauss–Legendre, the dynamic part (e^(−sR/c) − 1)/(4πR),
 smooth, by 2 × 2 points (3 × 3 where |s|Δ/c ≥ 0.1). The loop's mirror symmetry x → −x (the current along the
-path even) halves the system.
+path even) halves the system. A closed wire is solved by its loop current and its charges apart (a loop–tree split,
+``WireMoM._solve_loop_charge``): the constant current is in the null space of the scalar potential's term P/(s ε₀),
+which grows as 1/s, so that term's loop parts are taken as their exact value, zero, and the EFIE's low-frequency
+breakdown does not arise (review EX3-lines E3: solved whole, the matrix's condition grew as 1/s² and its rounding
+swamped the loop below |s| ~ 10⁻⁴ s⁻¹).
 
 **Measured** (``tests/test_thin_wires.py``, 2026-12-04). The ζ quadrature converges to 1e-10 (4 against 8 panels per
 decade); y_d Z_c − 1 = 1.4e-7 at low |s| (ln(D/a) against acosh(D/2a), (a/D)²/ln(D/a)), the gap's capacitance above;
@@ -69,8 +73,13 @@ at the lamp (D/c = 3.3 ns, a 1.7 ns rise) both inversions converge slowly: at 10
 wires, a hard source, a lumped lamp) within 0.5 % from 13 ns on (dx 5 and 10 cm; the currents 1 m along the wires
 too); a dipole (length 1, radius 0.001) within 0.6 % of Hallén's equation with the exact kernel; the dipole's
 far-field power against its input power to 2e-3; a long loop against the infinite wires at s = 10⁶ s⁻¹ to 2.4e-4 and,
-on the light-second circuit at 10 s, the lamp's current to 2e-5; at 1000 s the loop's lamp current is the line
-theory's and the DC limit to 1e-5.
+on the light-second circuit at 10 s, the lamp's current to 2e-5. The light-second loop in the Laplace domain (review
+EX3-lines, 2026-12-06): from s = 10⁻⁵ to 10⁻⁹ s⁻¹ its lamp current differs from the line theory's in proportion to s
+(the common mode's charging), and at 10⁻¹² it is the DC loop's (the far ends' 2 × 1 m of wire included) to 1e-9; a
+random 10⁻¹⁵ change of the matrices' entries moves it by 10⁻⁷–4·10⁻⁶ at |s| = 10⁻³ … 10 (the graded mesh's charges,
+spanning 5 cm to 10⁷ m) and by less below. In time, at 10³–10⁴ s, that rounding is multiplied by de Hoog's e^(γt) (up
+to 316 at a window's last time): the loop agrees with the line theory and the DC limit to its rounding floor, about
+1e-4 (measured 1e-5–6e-5 across meshes, 1.8e-4 with the 10⁻¹⁵ change); at 10⁵ and 10⁶ s to 3e-7 and 9e-8.
 """
 
 from __future__ import annotations
@@ -671,6 +680,22 @@ class WireMoM:
 
     def matrix(self, s: complex, z_int: complex = 0.0) -> np.ndarray:
         """Z(s) rows ``rows`` × columns ``nodes`` (folded by the mirror when given)."""
+        za, zq = self.matrix_parts(s, z_int)
+        return za + zq
+
+    def multiplicity(self) -> np.ndarray:
+        """Per row, the number of nodes it stands for: 2 for a node and its mirror image, 1 for a node on the mirror
+        (1 everywhere without a mirror). The folded system's rows times these are the Galerkin tests of the even
+        currents (the full system's rows of both nodes added)."""
+        if self.fold is None:
+            return np.ones(len(self.rows))
+        return np.array([1.0 if int(self.fold[n]) == int(n) else 2.0 for n in self.rows])
+
+    def matrix_parts(self, s: complex, z_int: complex = 0.0) -> tuple[np.ndarray, np.ndarray]:
+        """(Z_a, Z_q), Z(s) = Z_a + Z_q: Z_a = s µ₀ A + Z_int G (the vector potential and the wires' impedance), Z_q =
+        P/(s ε₀) (the scalar potential of the charges), rows ``rows`` × columns ``nodes`` (folded by the mirror when
+        given). On a closed wire a constant current carries no charge: Z_q's rows and columns sum to zero (exactly in
+        theory; ``solve`` uses that, not Z_q's rounded sums)."""
         s = complex(s)
         W = self.Wst + self._dynamic(s)
         N, nn = self.N, len(self.P)
@@ -697,7 +722,9 @@ class WireMoM:
                 G[r, n] += self.dl[k] / 3
                 other = k if a_ == 1 else (k + 1) % nn if self.closed else k + 1
                 G[r, other] += self.dl[k] / 6
-        Z = s * MU0 * A + Ps / (s * EPS0) + z_int * G
+        return self._fold(s * MU0 * A + z_int * G), self._fold(Ps / (s * EPS0))
+
+    def _fold(self, Z):
         Z = Z[:, self.nodes]
         if self.fold is not None:
             rid = {int(n): c for c, n in enumerate(self.rows)}
@@ -710,20 +737,42 @@ class WireMoM:
     def solve(self, s: complex, sources: dict, loads: dict, z_int: complex = 0.0) -> dict:
         """Node currents (along the path) for EMFs ``sources`` {node: V} (driving the path's direction) and lumped
         impedances ``loads`` {node: Z} (on nodes of the solved half); returns {node: I} for every node (under a mirror
-        the other half by the symmetry)."""
-        Z = self.matrix(s, z_int)
+        the other half by the symmetry). A closed wire is solved by its loop and its charges apart
+        (``_solve_loop_charge``); an open one directly."""
+        za, zq = self.matrix_parts(s, z_int)
         rid = {int(n): c for c, n in enumerate(self.rows)}
         rhs = np.zeros(len(self.rows), complex)
         for n, V in sources.items():
             rhs[rid[n]] += V
         for n, Zl in loads.items():
-            Z[rid[n], rid[n]] += Zl
-        I = np.linalg.solve(Z, rhs)
+            za[rid[n], rid[n]] += Zl
+        I = self._solve_loop_charge(za, zq, rhs) if self.closed else np.linalg.solve(za + zq, rhs)
         out = {int(n): I[c] for c, n in enumerate(self.rows)}
         if self.fold is not None:
             for n in self.nodes:
                 out.setdefault(int(n), out[int(min(n, self.fold[n]))])
         return out
+
+
+    def _solve_loop_charge(self, za, zq, rhs) -> np.ndarray:
+        """(Z_a + Z_q) I = rhs for a closed wire, with the loop current apart from the charges (a loop–tree split,
+        which removes the EFIE's low-frequency breakdown): I = c 1 + E y, 1 the constant current (the loop) and
+        E = (e₁ … e_{n−1}) the others, tested by 1ᵀD and EᵀD (D the rows' ``multiplicity``). Z_q (≈ 1/s) has the loop
+        in its null space on both sides, so its loop terms are set to their exact value, zero, not to Z_q's rounded
+        sums; the charges' block Z_ss = Eᵀ D (Z_a + Z_q) E is solved first and the loop current from its Schur
+        complement, c = (1ᵀD rhs − Z_ls Z_ss⁻¹ EᵀD rhs)/(Z_ll − Z_ls Z_ss⁻¹ Z_sl), in which no 1/s term appears.
+        [error in earlier] (review EX3-lines E3) The whole Z was solved at once: Z_q's rounding, of order 10⁻¹⁶/s
+        of its size, swamped the loop's s µ₀ A + Z_int G below |s| ~ 10⁻⁴ s⁻¹ (cond Z ≈ 1/s²; a 10⁻¹⁵ perturbation
+        of Z changed the lamp's current by 1.5·10⁻⁴ at s = 10⁻⁴ and 0.6 at 10⁻⁹)."""
+        d = self.multiplicity()
+        A = d[:, None] * za
+        Q = d[:, None] * zq
+        b = d * rhs
+        Zss = A[1:, 1:] + Q[1:, 1:]
+        X = np.linalg.solve(Zss, np.column_stack([b[1:], A[1:, :].sum(axis=1)]))
+        Zls = A[:, 1:].sum(axis=0)
+        c = (b.sum() - Zls @ X[:, 0]) / (A.sum() - Zls @ X[:, 1])
+        return np.concatenate([[c], c + (X[:, 0] - X[:, 1] * c)])
 
 
 def half_mesh(L: float, d0: float, d1: float, r: float, cap, growth: float = 0.05) -> np.ndarray:
@@ -854,14 +903,18 @@ class LongCircuit:
     spectral solution of infinite wires (``TwoWireBench``) up to ``t_switch``, the finite loop (``FiniteLoop``) after
     it, and the line theory's lamp current (``FiniteLoop.tem_laplace``: the same loop as two shorted lossy lines)
     throughout. ``overlap`` times are computed by both methods (the hand-over's check, shown in the drawer). Measured
-    on the light-second circuit (copper, 1 mm, 1 m): the hand-over at 1.5 and 3 s to 1.6e-5; the loop's mesh
-    converged to 1e-5 (n_per_length 8 → 16), the inversion to 7e-6 (M 20 → 26); at 10⁴ s the DC limit to 3e-5, at
-    10⁵ s to 2e-4, at 10⁶ s 5e-3 off (past 10⁴ s take the DC limit, which the loop has reached by 10³ s).
-    [error in earlier] That late loss was put on the inversion at small |s|; it is the mesh's (EX3 I, the 12 V
-    lamp's 28.8 Ω, 1 mm copper 1 m apart): the loop against the line theory (Talbot) 1.6e-6, 4.1e-5, 7.2e-5 at 10³,
-    3·10³, 10⁴ s with n_per_length 8, 8e-7, 2.1e-5, 2.3e-6 with 16, while de Hoog's inversion of the line theory
-    agrees with Talbot's to 1e-10 from 10² to 10⁵ s: pass ``mom={"n_per_length": 16}`` (about 1.8 × the late
-    windows' cost) for 1e-5 there. A point from 1 ns to 10⁴ s (105 times): about 450 s of one CPU core and 1 GB.
+    on the light-second circuit (copper, 1 mm, 1 m): the hand-over at 1.5 and 3 s to 1.6e-5; the inversion to 7e-6
+    (M 20 → 26); from 10³ to 10⁴ s the loop agrees with the line theory and the DC limit only to the rounding floor of
+    the inversion, about 1e-4 (the module's «Measured»: 1e-5–6e-5 across n_per_length 8, 16, 32, the mesh's ratio 1.1
+    and a gap's element of 2.5 cm, scattered in sign, not converging, and 1.8e-4 with the matrices' entries changed by
+    a random 10⁻¹⁵); at 10⁵ and 10⁶ s to 3e-7 and 9e-8 (the loop–charge split). ``n_per_length`` sets the elements
+    per diffusion length up to the mesh's cap; it does not refine the gaps' and the corners' mesh (``d0``, ``d1``,
+    ``ratio``), which alone sets the mesh at the latest windows (762 nodes for 8, 16 and 32 at |s| ≤ 10⁻³).
+    [error in earlier] (twice) The late loss was put first on the inversion at small |s|, then on the mesh («the loop
+    against the line theory 7.2e-5 at 10⁴ s with n_per_length 8, 2.3e-6 with 16»); it was neither: below |s| ~ 10⁻⁴
+    the whole matrix's rounding (the EFIE's low-frequency breakdown, now removed), and at 10³–10⁴ s the rounding
+    floor above, so the n_per_length 8 → 16 difference was noise (review EX3-lines E3, E4). A point from 1 ns to 10⁴ s
+    (105 times): about 450 s of one CPU core and 1 GB.
 
     ``t_switch`` (default None: 2L/c). Until 2L/c the far ends cannot act at the gaps (the thin-wire kernel
     e^(−sR/c)/R is causal): the infinite wires are then exact for any wire, thick or thin. [error in earlier] The

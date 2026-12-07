@@ -47,10 +47,13 @@
 //    neighbour (a labelled detent does not lie over the next), and no two detent labels overlap («4042»); every value
 //    of a select inside the select's box (none cut off at the side's edge);
 //  - EX2b F3-1 (design lfphys/sources/explore_EX2b_2026-11-27_design.md §7): a world with two Explore screens or more
-//    folds them into one select of the top bar when it has more than five tabs or the viewport is below 1000 px (the
-//    toy s98 at 390 px, not at 1280 px): no Explore tab then, the select in their place names each screen in the
+//    folds them into one select of the top bar when the viewport is below 1000 px (the toy s98 at 390 px, not at
+//    1280 px; the owner, 2026-12-05: tabs on a wide screen while they fit — before, more than five tabs folded at any
+//    width): no Explore tab then, the select in their place names each screen in the
 //    language («Explore: Throws»), shows the screen open (accented) or «◎ Explore» on another, opens the screen chosen
 //    (the address follows), is one stop of the tabs' ← / →, stays inside the bar, and follows a change of the width;
+//    a new screen (player/assets/news.json, the «new» badge) has « · new» after its option's name, and «◎ Explore»
+//    too while one of them is new;
 //  - EX2b step I-F: they fold too where the bar measured with their tabs does not keep its one line (at 1000 px or
 //    more only), and on every screen the top bar's items lie within the window, each of its right-hand actions on the
 //    bar or in its ☰ menu (u35 in Russian at 1280 px); an exact counter's whole number in the language's format
@@ -335,12 +338,20 @@ async function openHow(page) {
 const detent = (page, param, k) => page.locator(`.dm-screen:not([hidden]) .dm-ctl[data-param="${param}"] .dm-detent`).nth(k);
 // EX2b F3-1: whether the Explore screens fold into the select at this width (explore.js foldsExplore, computed here), an
 // option's text (explore.js foldText) and the way to a screen: its tab, or the select's option when folded
-const folds = (W) => exploreScreens.length >= 2 && ((viz.screens || []).length > 5 || W < 1000);
+const folds = (W) => exploreScreens.length >= 2 && W < 1000;
 // step I-F: they fold too where the bar, measured with their tabs, does not keep its one line (explore.js barPlan; the
 // bar says so, data-fold="measured", only at 1000 px or more where the rule keeps the tabs)
 const measuredFold = (page) => page.evaluate(() => (document.querySelector(".dm-top") || { dataset: {} }).dataset.fold === "measured");
 const foldsOn = async (page, W) => folds(W) || await measuredFold(page);
-const foldExp = (s, W) => { const l = s.label; return !l || l === "Explore" || (l.$t === "Explore" && !l.a) ? tr("Explore") : W < 1000 ? tr(l) : tr("Explore: {screen}", { screen: tr(l) }); };
+// the «new» badge (player/js/news.js isNewId, screenIsNew): a screen of a world not new itself, listed in the news file
+// with null or a date less than «days» days ago
+const NEWS = await fetch(`${base}/static/assets/news.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const newId = (id) => { const n = NEWS && NEWS.new && Object.prototype.hasOwnProperty.call(NEWS.new, id) ? NEWS.new[id] : undefined;
+  return n === null || (typeof n === "string" && Date.now() < Date.parse(`${n}T00:00:00Z`) + NEWS.days * 86400000); };
+const newScreen = (s) => !newId(WORLD) && newId(`${WORLD}/${s.id}`);
+const newMark = (on) => (on ? ` · ${tr("new")}` : "");
+const foldExp0 = (s, W) => { const l = s.label; return !l || l === "Explore" || (l.$t === "Explore" && !l.a) ? tr("Explore") : W < 1000 ? tr(l) : tr("Explore: {screen}", { screen: tr(l) }); };
+const foldExp = (s, W) => foldExp0(s, W) + newMark(newScreen(s));
 const tabLabel = (s) => tr(s.label || { watch: "Watch", explore: "Explore", lab: "Lab work" }[s.kind]);
 // EX3 F-L1: an axis screen's slider label, as the player writes it (explore.js axisText: 4 significant digits)
 const axisExp = (axis, v) => {
@@ -777,7 +788,8 @@ for (const [W, H] of SIZES) {
         await page.locator(`.dm-tab[data-screen="${non.id}"]`).click();
         await page.waitForFunction((s) => !document.querySelector(`.dm-screen[data-screen="${s}"]`)?.hidden, non.id, { timeout: 20000 }).catch(() => {});
         st = await state();
-        check(`${tag0} F3-1: on another screen the select reads «◎ Explore», not accented`, st.screen === non.id && st.value === "" && !st.on && st.text === `◎ ${tr("Explore")}`, st);
+        check(`${tag0} F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented`,
+          st.screen === non.id && st.value === "" && !st.on && st.text === `◎ ${tr("Explore")}${newMark(exploreScreens.some(newScreen))}`, st);
         // the tabs' arrows: from the tab before the fold, → reaches the select and opens the Explore screen last shown
         const ids = viz.screens.map((s) => s.id), before = ids.slice(0, ids.indexOf(e1.id)).reverse().map((id) => viz.screens.find((s) => s.id === id)).find((s) => s.kind !== "explore");
         if (before) {
@@ -792,8 +804,9 @@ for (const [W, H] of SIZES) {
       await page.screenshot({ path: `${SHOTS}/demo_${WORLD}_fold_${LANG}_${tag0}.png` });
       await page.locator(".dm-top select.dm-fold").screenshot({ path: `${SHOTS}/demo_${WORLD}_fold_select_${LANG}_${tag0}.png` });
     }
-    // the fold follows the viewport's width: across 1000 px it appears or goes (a world of five tabs or fewer)
-    if (viz.screens.length <= 5) {
+    // the fold follows the viewport's width: across 1000 px it appears or goes (since 2026-12-05 in every world: the
+    // number of tabs no longer folds at 1000 px or more; the measurement may still fold there)
+    {
       const W2 = W < 1000 ? 1280 : 390;
       await page.setViewportSize({ width: W2, height: H });
       await settle(page);

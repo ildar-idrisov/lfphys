@@ -58,6 +58,8 @@ Readouts:
 |---|---|
 | Screen from the lens, mm | the position shown |
 | Light on the screen, mlm | the light in the 60 mm window (luminous flux, from the picture's white of 1000 cd/m²) |
+| Light on the screen's central 5 mm, mlm | the light on the central disc of 5 mm (a photometer's aperture): every pixel counted with its exact area inside the disc (until 2026-12-06 the pixels whose centres lay in it, with their whole area: +1.0 % behind the lens, +3.5 % and +7.4 % on the screens before it for a uniform light [error in earlier]) |
+| Height of the «F» on the screen, mm | behind the lens the distance between the traced centres of the light of the F's two ends; before the lens the picture's own 24 mm (there the light of every point spreads symmetrically about it: no image), said in «How we know this is right» |
 | Blur of the picture's centre (RMS), mm | the RMS radius of the white light of the picture's centre at this position |
 | Sharpest image, mm (paraxial …) | where that blur is smallest (the run's scan, 0.02 mm), beside the paraxial image |
 | Magnification (paraxial …) | the F's image height over its 24 mm at the sharpest image, from the traced centroids, beside the paraxial m |
@@ -194,6 +196,21 @@ round, a dense flint lens, a converging and a diverging lens, grade 9 without th
   the Stiles–Crawford effect or neural processing; the retinal image uses the PSF of the picture's centre for all its
   points (isoplanatic over a few degrees); the visual field is shown at the image's resolution, coarser than the cone
   mosaic; axial myopia (part 4) is the vitreous lengthened, a stated model.
+* The retinal image is absolute (lux): the light of a point that blurs beyond the image's window leaves it, and the
+  light of the picture's points outside the window that blurs into it is counted. Corrected on 2026-12-06 (review
+  EX3-optics F2) [error in earlier]: the light outside the window had been put back into it, up to 3.3 times too bright
+  in Lab work's part 4 (an eye 1 mm too long at a 5 mm pupil: ×2.0); the wave image of a point through a front lens
+  (the magnifier, a spectacle lens) had been built on a pupil that was mostly empty nodes, its halo holding 86–88 % of
+  the light beyond 20 µm of the point (now 2–4 %, as without a front lens); the exact rays' spot of a strongly
+  defocused point had been a histogram of the rays of one grid that reached the retina, 60 through a −4 D spectacle
+  lens at a 5 mm pupil and 288–1114 without one (now at least 8000, launched over the light that passes, not over the
+  whole front lens: about 0.1 s a kernel, the cost of the earlier build).
+* The spectacle lens (part 4: −4 … 0 D; the live mode: −10 … +10 D) is a plano N-BK7 lens 12 mm before the cornea:
+  plano-concave and 2 mm thick for a minus power, plano-convex for a plus power, 2 mm thick at the centre or thicker so
+  that its edge stays 1 mm (a rule of the model, not a lens maker's; +10 D: 5.03 mm). The Arizona eye with a pupil above
+  7 mm cannot be built for the strongest accommodations (its iris would reach beyond the lens's anterior surface: from
+  9.6 D at 7.5 mm, 9.2 D at 8 mm): «auto» searches within that range and says so in «How we know this is right», and
+  the frames 0 … 10 D are refused for such a pupil.
 * The green filter is a smooth Gaussian band of 30 nm around 535 nm (no measured filter curve).
 * The screen is a perfect Lambertian diffuser viewed head-on: what it shows is its irradiance.
 * In the flash a pixel shows its whole light from the moment its earliest light arrives (the light of one pixel
@@ -204,11 +221,11 @@ round, a dense flint lens, a converging and a diverging lens, grade 9 without th
 | item | size (gzip) | cost (CPU) |
 |---|---|---|
 | recording `flash` (600 frames) | 0.19 MB (0.32 kB per frame) | 171 s |
-| atlas «Lens and screen» (108 points) | 4.53 MB, the largest point 140 kB | 12 820 s (119 s a point) |
-| atlas «The eye» (30 points × 12 accommodations) | 1.75 MB, the largest point 160 kB | 1 310 s |
-| Lab part 2a `lab.far` (12 points) | 0.16 MB | 1 350 s |
-| Lab part 4 `lab.glasses` (16 points × 5 lenses) | 1.42 MB, the largest point 108 kB | 260 s |
-| the world | 8.05 MB of the 12 MB target | about 1 h 31 min of wall time on 6 cores |
+| atlas «Lens and screen» (108 points) | 4.53 MB, the largest point 140 kB | 32 110 s (297 s a point; about 92 s alone) |
+| atlas «The eye» (30 points × 12 accommodations) | 1.60 MB, the largest point 127 kB | 2 080 s |
+| Lab part 2a `lab.far` (12 points) | 0.16 MB | 3 680 s |
+| Lab part 4 `lab.glasses` (16 points × 5 lenses) | 0.80 MB, the largest point 79 kB | 350 s |
+| the world | 7.28 MB of the 12 MB target | about 1 h 13 min of wall time in three processes on 12 cores (2026-12-06, after the reviews) |
 
 A point of the strip holds 11–48 screens; a live run of one set-up takes 20–70 s on four threads (with «Rays» at
 288, about a quarter of that) and 1–2 GB of memory (the threads are fitted to the worker's memory: the results do not

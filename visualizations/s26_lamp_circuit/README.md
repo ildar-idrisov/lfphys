@@ -105,12 +105,16 @@ draw, so seeds 2–4 give the same):
 
 ## 3. Checks («How we know this is right»)
 
-At 0.2 s, 6 s and 60 s after the closing: the power balance (Tellegen's theorem, the solver's own measure, ≤ 10⁻⁹ or
-four times the rounding of a node voltage when only a voltmeter's 0.35 µA flows); the energy balance; the current 1 µs
-after the closing against the bench's resistances solved on their own (numpy, each filament at its temperature then,
-the supply's limit applied; 10⁻⁵); each lamp's temperature against its steady state at its voltage once the run has
-lasted ten of its thermal times (otherwise for information: still warming); the resistor's current against U/15 Ω; the
-cold filament's resistance and its size (information).
+At 0.2 s, 6 s and 60 s after the closing, the physics: the current 1 µs after the closing against the bench's
+resistances solved on their own (numpy, each filament at its temperature then, the supply's limit applied; 10⁻⁵); each
+lamp's temperature against its steady state at its voltage once the run has lasted ten of its thermal times, taken with
+the resistance in series with the lamp (otherwise for information: still warming); the resistor's current against
+U/15 Ω; the cold filament's resistance and its size (a value, not a check). The solver's consistency (it holds for any
+law of the parts, so it does not test the physics): Kirchhoff's laws by Tellegen's theorem (≤ 10⁻⁹ or four times the
+rounding of a node voltage when only a voltmeter's 0.35 µA flows) and the energy quadrature. [error in earlier] (review
+EX3-circuits E2, S1, S6) the two consistency measures were shown as the power and energy balances of the physics; the
+cold resistance was «checked» against itself (R_hot over the ratio R_hot/R_cold); the thermal time ignored the series
+resistance (0.491 s instead of 0.586 s at 0.25 V through the mA input).
 
 The tests (`tests/test_s26_bench.py`) integrate the same physics a second way — the circuit reduced by hand to its
 resistances and the filament's heat equation (and a fuse's damage) by SciPy's Radau at rtol 10⁻¹⁰ — and agree within
@@ -122,7 +126,12 @@ time; the displays by quadrature of the one-pole response; the electrons by thei
 Lumped elements (the bench is about 1 m across: the field crosses it in nanoseconds; the design's FDTD recording `field`
 of the first 30 ns is not built yet); the lamp's operating temperature assumed (2500 K; 2700 K changes the cold
 resistance by 9 %), its filament straight, without heat to its leads, its emittance below 2300 K extrapolated,
-burn-out at the melting point (a real lamp fails sooner, at a hot spot); ideal contacts without bounce for the switch
+burn-out at the melting point; below about 2 V the lamp's steady current depends on that extrapolation and on the
+leads' heat left out (radiation is then the filament's only loss): the extrapolation is about three times
+electropolished tungsten's measured emittance at 1000 K (0.290 against 0.0992, Verret and Ramanathan 1978), and with
+the emittance halved or quartered below 2300 K, R = U/I at 0.25 V would read 4.77 or 5.59 Ω instead of 4.07 Ω, at
+1 V 8.98 or 10.49 Ω instead of 7.67 Ω (`../../STATUS.md` V55 (u)) [error in earlier: the engine said the extrapolation
+mattered only when the filament cools] (a real lamp fails sooner, at a hot spot); ideal contacts without bounce for the switch
 and the ohmmeter's lead (no data for a school switch); the voltmeter's input capacitance (< 100 pF) left out; a
 display's four updates a second not modelled; the supply's crossover to constant current instantaneous (its 50 µs
 recovery not modelled); the 15 Ω resistor exact and independent of its temperature (no resistor data sheet read); the
@@ -136,7 +145,7 @@ point (2.4 s of CPU each), part 2 5 kB, part 3 22 kB; `warmup` 0.03 MB, `drift` 
 ## 6. Curriculum
 
 FRP basic, grade 8 (`FRP-OOO-2025-base`), and grade 10 (`FRP-SOO-2025-base`); AP Physics 2 unit 11; IB B.5. Related:
-S24, S25, S27, S28, S32 (planned), `u46_electrons_in_wire`; `s32_ac_filter` and `r14_long_circuit` once built.
+S24, S25, S27, S28 (planned), `s32_ac_filter` (S32's AC part), `u46_electrons_in_wire`, `r14_long_circuit`.
 
 ## 7. Files
 

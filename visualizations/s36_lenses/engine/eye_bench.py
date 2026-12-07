@@ -10,7 +10,8 @@ picture 80 or 90 mm before the lens's middle and the eye 20 mm behind it; the re
 300 mm and the eye 400 mm behind the lens; the screen at the image (a translucent screen, a Lambertian diffuser
 whose radiance is its irradiance over π, seen from behind at 250 mm: the screen's image is the strip's, computed by
 ``bench.trace_strip``); and for Lab work's part 4 the picture 5 m before the eye, through a spectacle lens of the
-power chosen 12 mm before the cornea (``eye.spectacle_lens``, plano-concave N-BK7, 2 mm).
+power chosen 12 mm before the cornea (``eye.spectacle_lens``, a plano N-BK7 lens: plano-concave, 2 mm thick, for a
+minus power; plano-convex for a plus power, 2 mm thick or thicker so that its edge stays 1 mm).
 
 **The retinal image** of the picture: for every wavelength the irradiance on the retina (transverse coordinates, the
 model's spherical retina) is the sum over the picture's pixels of their radiance times their area times the point-
@@ -21,7 +22,10 @@ retina (``pupil_psf.pupil_field`` with the reference point at the retina's verte
 every aberration of the eye and the front optics; where the defocus is too large for the pupil's grid (``psf.sampling``)
 it is the exact rays' spot instead, geometric optics being then exact to far better than the image's pixel (said by
 the point's check). The PSF integrates to the power a unit area of unit radiance sends into the eye, so the image is
-absolute (lux on the retina, as the screens'). The chief rays' map is computed for the picture's points and
+absolute (lux on the retina, as the screens'): the convolution runs over the window and a margin as wide as the blur,
+so the light of the points outside the window that blurs into it is counted, and the light that blurs out of the
+window leaves it (an earlier build put that light back into the window: up to 3.3 times too bright in Lab work's
+part 4). The chief rays' map is computed for the picture's points and
 read at its pixels by interpolation (the system is centred: the map is radial, 33 heights, each
 chief ray found by a scan and the secant method).
 
@@ -66,6 +70,9 @@ SUB = 3  # each picture pixel splatted as SUB × SUB points
 PSF_GRID = 64
 PSF_CHECK_GRID = 384  # the pupil grid of the check of a point's light (the wave PSF's power against the quadrature)
 LAM_REF = 555.0  # the wavelength of the auto accommodation and the readouts' geometry (the eye's peak sensitivity)
+SPOT_GRID = (128, 256)  # the exact rays' spot of a point (where the wave PSF cannot sample the defocus): one grid of
+SPOT_LIVE = 8000  # rays over the light that passes (``_spot_rays``), repeated with new seeds until this many reach the
+SPOT_MAX = 2_000_000  # retina, or this many were launched
 
 
 def eye_lams(light: str) -> np.ndarray:
@@ -151,10 +158,71 @@ def map_points(rs, rho, x, y):
     return s * x, s * y
 
 
-def _psf_kernel(system, lam, obj, q, pix, n_out):
+def _launch_disc(O, zs, cx, cy, rad, ux, uy):
+    """Rays from the point O towards the unit-disc points (ux, uy) mapped onto the disc of centre (cx, cy) and radius
+    rad in the plane zs, and each ray's geometric factor cos(theta) dOmega times the number of cells, pi rad^2 dz^2 /
+    r^4 (as ``imaging``'s launch, per unit area of the point and unit radiance)."""
+    Q = np.empty((len(ux), 3))
+    Q[:, 0] = cx + rad * ux
+    Q[:, 1] = cy + rad * uy
+    Q[:, 2] = zs
+    d = Q - O[None]
+    r2 = np.einsum("ij,ij->i", d, d)
+    dz = zs - O[2]
+    return np.repeat(O[None], len(ux), axis=0), d / np.sqrt(r2)[:, None], math.pi * rad * rad * dz * dz / (r2 * r2)
+
+
+def _spot_rays(system, lam, obj):
+    """The exact rays' spot of the object point on the retina: (x, y, power per unit area and radiance) of at least
+    ``SPOT_LIVE`` rays that reach it where ``SPOT_MAX`` launched rays allow. Through a front lens most rays launched
+    over its aperture miss the eye's pupil (of 4608 rays over the lens 21 reach the retina through a −4 D spectacle
+    lens at a 3 mm pupil, 26 through the magnifier), so the launch is redrawn over the light that passes: one grid of
+    ``SPOT_GRID`` stratified rays over the first surface's sampling disc (``imaging.sampling_discs``, which holds every
+    ray that can reach that surface) finds the rays that reach the retina; a disc over their launch points and two of
+    the grid's cells round them (the passing region's edge lies within one cell of its outermost live ray) takes its
+    place when it is smaller; then grids over that disc, each with its own seed, are added until enough rays arrive.
+    The PSF's shape is a histogram of these rays; every ray's weight is its étendue over the disc it was launched on
+    and its Fresnel and bulk weights, so the spot's power is the quadrature's (the tests). An earlier build used one
+    grid's few dozen rays; the next launched about 1.4·10⁶ rays over the front lens per kernel (review EX3-optics:
+    F2-b and its cost)."""
+    O = np.asarray(obj, float)
+    zs, c, rad = I.sampling_discs(system, O[None])
+    cx, cy, rad = float(c[0, 0]), float(c[0, 1]), float(rad[0])
+    n = SPOT_GRID[0] * SPOT_GRID[1]
+    ux, uy = I.disc_cells(*SPOT_GRID, np.random.default_rng(1))
+    ux, uy = ux[0], uy[0]
+    P0, D0, _ = _launch_disc(O, zs, cx, cy, rad, ux, uy)
+    r = R.trace(system, lam, P0, D0, polarization="sp")
+    ok = r.alive & (r.D[:, 2] > 0.0)
+    if ok.sum() >= 16:
+        x, y = cx + rad * ux[ok], cy + rad * uy[ok]
+        mx, my = 0.5 * (x.min() + x.max()), 0.5 * (y.min() + y.max())
+        cell = rad * max(2.0 * math.pi / SPOT_GRID[1], 1.0 / SPOT_GRID[0])
+        sub = float(np.max(np.hypot(x - mx, y - my))) + 2.0 * cell
+        if sub < 0.7 * rad:
+            cx, cy, rad = mx, my, sub
+    xs, ys, ws, launched, k = [], [], [], 0, 0
+    while True:
+        ux, uy = I.disc_cells(*SPOT_GRID, np.random.default_rng(2 + k))
+        P0, D0, g = _launch_disc(O, zs, cx, cy, rad, ux[0], uy[0])
+        r = R.trace(system, lam, P0, D0, polarization="sp")
+        ok = r.alive & (r.D[:, 2] > 0.0)  # a ray leaving the last surface backwards reaches no retina
+        xs.append(r.P[ok, 0])
+        ys.append(r.P[ok, 1])
+        ws.append(g[ok] / n * r.w[ok])
+        launched += n
+        k += 1
+        if sum(len(v) for v in xs) >= SPOT_LIVE or launched >= SPOT_MAX:
+            break
+    return np.concatenate(xs), np.concatenate(ys), np.concatenate(ws) / k
+
+
+def _psf_kernel(system, lam, obj, q, pix, h_max):
     """The PSF of the object point ``obj`` on the retina's plane at ``q`` (its vertex), as power per kernel pixel of
-    side ``pix`` (n_out², centred): the wave PSF, or the exact rays' spot where the pupil's grid cannot sample the
-    defocus. Returns (kernel, how, power)."""
+    side ``pix`` ((2h + 1)², centred): the wave PSF, or the exact rays' spot where the pupil's grid cannot sample the
+    defocus. The kernel is as wide as the PSF (h pixels each side), but not wider than ``h_max``, beyond which no light
+    of the picture can reach the retina's window: the PSF's light there is lost to the image, not put back. Its
+    whole power is the cone's quadrature (the samples give the shape). Returns (kernel, how, power)."""
     try:
         pu = PSF.pupil_field(system, lam, obj, image_point=q, n_grid=PSF_GRID, polarization="sp")
         ps = PSF.psf(pu, 0.0)
@@ -168,19 +236,22 @@ def _psf_kernel(system, lam, obj, q, pix, n_out):
     except ValueError as e:
         if code_of(e) != "psf.sampling":
             raise
-        sp = I.spot(system, lam, obj, (), rays=(48, 96), seed=1, polarization="sp")
+        xs, ys, w = _spot_rays(system, lam, obj)
         # the spot gives the shape; the power is the cone's quadrature with every ray's weight (the rays launched over
         # a front lens's whole aperture reach the eye's small pupil too seldom to count its light to a per cent)
         how, power = "rays", float(I.etendue_irradiance(system, lam, obj[2], 1.0)["flux_per_area"])
-        xs, ys, w = sp.P[:, 0] - q[0], sp.P[:, 1] - q[1], sp.power
-    h = n_out // 2
+        xs, ys = xs - q[0], ys - q[1]
+    lit = w > 0
+    reach = float(np.max(np.abs(np.r_[xs[lit], ys[lit]]))) if lit.any() else 0.0
+    h = int(min(math.floor(reach / pix + 0.5) + 1, h_max))
+    n_out = 2 * h + 1
     ix = np.floor(xs / pix + 0.5).astype(int) + h
     iy = np.floor(ys / pix + 0.5).astype(int) + h
     ok = (ix >= 0) & (ix < n_out) & (iy >= 0) & (iy < n_out)
     K = np.zeros((n_out, n_out))
-    np.add.at(K, (iy[ok], ix[ok]), w[ok])
-    if K.sum() > 0:
-        K *= power / K.sum()  # the light outside the kernel's window (a blur wider than the image) is spread back
+    total = float(w.sum())
+    # the samples' whole power scaled to the quadrature's; the samples beyond h_max (none can land in the window) drop
+    np.add.at(K, (iy[ok], ix[ok]), w[ok] * (power / total if total > 0 else 0.0))
     return K, how, power
 
 
@@ -196,14 +267,15 @@ def _convolve(img, K):
 
 def accommodation(params: dict, scene: dict, picture_z: float, lam: float = LAM_REF) -> dict:
     """The accommodation used: the control's value, or «auto» — the A in 0–10 D whose exact rays from the picture's
-    centre give the smallest RMS blur on the retina (``eye.accommodate``)."""
+    centre give the smallest RMS blur on the retina (``eye.accommodate``), within the range in which the model can be
+    built with the pupil (``A_limit``: 10 D, or less for a wide pupil of the Arizona eye)."""
     acc = str(params.get("accommodation", "auto"))
     z_eye = scene["z_eye"]
     if acc != "auto":
-        return {"A": float(acc), "auto": False, "at_bound": False}
+        return {"A": float(acc), "auto": False, "at_bound": False, "A_limit": None}
     fac = lambda A: make_eye(params, A, z_eye)  # noqa: E731
     r = E.accommodate(fac, [(0.0, 0.0, picture_z)], front=scene["front"], lam=lam)
-    return {"A": r["A"], "auto": True, "at_bound": r["at_bound"]}
+    return {"A": r["A"], "auto": True, "at_bound": r["at_bound"], "A_limit": r["A_limit"]}
 
 
 def retinal_image(eye, front, radiance, lams, size, z_pic, *, seed=0) -> dict:
@@ -225,6 +297,10 @@ def retinal_image(eye, front, radiance, lams, size, z_pic, *, seed=0) -> dict:
     ext = max(ext, float(np.nanmax(np.abs(np.r_[mx, my]))) * 1.05) if np.isfinite(np.r_[mx, my]).any() else ext
     pix = 2.0 * ext / N_RETINA
     xs = -ext + (np.arange(N_RETINA) + 0.5) * pix
+    # the picture's farthest retinal point: a point's light reaches the window only from within ext + reach of the
+    # centre, so the PSF's kernel need not be wider than that (``_psf_kernel``'s h_max)
+    far = max((float(np.nanmax(np.abs(m[1]))) for m in maps if np.isfinite(m[1]).any()), default=0.0)
+    h_max = int(math.ceil((ext + far) / pix)) + 1
     Eout = np.zeros((nl, N_RETINA, N_RETINA))
     methods, powers = [], []
     dA = (size / nx) * (size / ny)
@@ -235,21 +311,24 @@ def retinal_image(eye, front, radiance, lams, size, z_pic, *, seed=0) -> dict:
     UX = (u[None, :, None] + ox.ravel()[None, None, :]) * np.ones((ny, 1, 1))
     VY = (v[:, None, None] + oy.ravel()[None, None, :]) * np.ones((1, nx, 1))
     for il, lam in enumerate(lams):
+        K, how, power = _psf_kernel(system, float(lam), (0.0, 0.0, z_pic), q, pix, h_max)
+        h = K.shape[0] // 2
+        M = N_RETINA + 2 * h  # the window and a margin as wide as the kernel: the points whose blur reaches the window
         rx, ry = map_points(*maps[il], UX, VY)
         L = np.repeat(radiance[il][:, :, None], SUB * SUB, axis=2) * (dA / (SUB * SUB))
         ok = np.isfinite(rx) & np.isfinite(ry) & (L > 0)
-        fx = (rx[ok] + ext) / pix - 0.5
-        fy = (ry[ok] + ext) / pix - 0.5
+        fx = (rx[ok] + ext) / pix - 0.5 + h
+        fy = (ry[ok] + ext) / pix - 0.5 + h
         w = L[ok]
         ix, iy = np.floor(fx).astype(int), np.floor(fy).astype(int)
         tx, ty = fx - ix, fy - iy
-        G = np.zeros((N_RETINA, N_RETINA))
+        G = np.zeros((M, M))
         for dx_, dy_, ww in ((0, 0, (1 - tx) * (1 - ty)), (1, 0, tx * (1 - ty)), (0, 1, (1 - tx) * ty), (1, 1, tx * ty)):
             jx, jy = ix + dx_, iy + dy_
-            inside = (jx >= 0) & (jx < N_RETINA) & (jy >= 0) & (jy < N_RETINA)
+            inside = (jx >= 0) & (jx < M) & (jy >= 0) & (jy < M)
             np.add.at(G, (jy[inside], jx[inside]), (w * ww)[inside])  # radiance × area: per unit PSF power
-        K, how, power = _psf_kernel(system, float(lam), (0.0, 0.0, z_pic), q, pix, 2 * (N_RETINA // 2) + 1)
-        Eout[il] = _convolve(G, K) / (pix * pix)
+        # the light that lands outside the window leaves the image (it is not put back)
+        Eout[il] = _convolve(G, K)[h:h + N_RETINA, h:h + N_RETINA] / (pix * pix)
         methods.append(how)
         powers.append(power)
     fm = np.array(B.F_MARKS)  # the F's marks, from the map nearest 555 nm

@@ -15,7 +15,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { setCatalogue } from "../i18n.js";
-import { arrowSign, compose, designator, displayText, groups, niceBar, nodesOf, placement, siText, widthOf, wireCurrents } from "../schematic.js";
+import { arrowSign, compose, designator, displayText, endName, groups, niceBar, nodesOf, placement, siText, widthOf, wireCurrents } from "../schematic.js";
 import { columns, divText, onGrid, sampleIndexAt, step125, sweepWindow, yOf } from "../scope.js";
 
 setCatalogue("en", {});
@@ -221,4 +221,18 @@ test("F-S: multi-terminal parts: a MOSFET's and a transformer's pin currents in 
   assert.deepEqual([n.nodeOf.vd, n.nodeOf.d, n.nodeOf.g, n.nodeOf.s, n.nodeOf.b1, n.nodeOf.q, n.nodeOf.r], ["dd", "dd", "gg", "0", "0", "o", "o2"]);
   const wrongPin = nodesOf(L, { ...NL, M: ["gg", "dd", "0"] });  // the gate and the drain swapped
   assert.ok(wrongPin.problems.some((p) => p.kind === "joined"), JSON.stringify(wrongPin.problems));
+});
+
+test("review EX3-circuits S8: the accessible list names a part's ends by the parts and the ground they meet", () => {
+  const L = { points: { p: [0, 0], a: [2, 0], b: [4, 0], g: [0, 2] },
+              parts: [{ id: "B", kind: "dc_source", from: "p", to: "g" }, { id: "R1", kind: "resistor", from: "a", to: "b", label: "R1" },
+                      { id: "D1", kind: "diode", from: "p", to: "a", label: "D1" }, { id: "C1", kind: "capacitor", from: "b", to: "g", label: "C1" },
+                      { id: "gnd", kind: "ground", at: "g" }],
+              wires: [] };
+  const nodeOf = { p: "in", a: "k", b: "out", g: "0" };
+  assert.equal(endName(L, nodeOf, "a", "R1"), "D1");
+  assert.equal(endName(L, nodeOf, "b", "R1"), "C1");
+  assert.equal(endName(L, nodeOf, "g", "C1"), "ground, B");
+  assert.equal(endName(L, nodeOf, "zz", "C1"), "—");
+  for (const pt of ["a", "b", "g"]) assert.ok(!/^[a-z]$/.test(endName(L, nodeOf, pt, "R1")), "no internal point id");
 });

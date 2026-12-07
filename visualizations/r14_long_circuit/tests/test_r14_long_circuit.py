@@ -9,11 +9,15 @@ written here independently); short histories (to 1 µs and to 0.5 s) against clo
 the lossless line's current V(t)/(R_s + R + 2Z₀) before the first reflection, Kirchhoff's RL loop
 (V/R)(1 − e^(−tR/L)), the line theory's DC limit and the thin wires' start at the gap's light time.
 
-Slow (``LFVIZ_R14_SLOW=1``): the light-second copper loop with the lamp, 1 ns to 10⁴ s, every check ✓ and the E-W
-step's numbers (``.../ex3/ew/numbers.md``) reproduced by the world; the field run (53 ns, the engine's FDTD), every
-check ✓ and the Watch captions' numbers against it. With ``LFVIZ_R14_ATLAS=<a recordings folder>`` (a private build of
-``site/record.py --world r14_long_circuit``) every built point of the circuit and geometry atlases is decoded and its
-checks and numbers asserted, and the captions against the built recording."""
+Also fast: the README's table from 10 ns to 1 s by the world's own run (every printed digit, the extremes), and the
+energy integral exact for power laws (review EX3-lines T1, W6).
+
+Slow (``LFVIZ_R14_SLOW=1``): the light-second copper loop with the lamp, 1 ns to 10⁴ s, every check ✓ and the README's
+table to 10⁴ s, the lamp's energy and warming; the field run (53 ns, the engine's FDTD), every check ✓ (Poynting's
+theorem on the box round the lamp, the causality and the grid's precursor among them) and the Watch captions' numbers
+against it. With ``LFVIZ_R14_ATLAS=<a recordings folder>`` (a private build of ``site/record.py --world
+r14_long_circuit``, or CI's record step) the circuit atlas's copper-and-lamp point is decoded and the same README
+numbers asserted, and the captions against the built recording."""
 
 from __future__ import annotations
 
@@ -166,25 +170,94 @@ def test_copper_lamp_first_microsecond():
     assert tl == pytest.approx(12.0 / (h["bench"]["R"] + 2 * z0), rel=5e-3)
 
 
+# --- the README's table (review EX3-lines T1: its numbers were asserted only by opt-in tests) ----------------------------
+#: README.md «What the runs give», copper 1 mm 1 m apart with the lamp: (time s, lamp mA, line theory mA, lamp ÷ line
+#: theory, common mA) as printed; each is asserted to half a unit of its last printed digit (with 10 % more)
+README_TABLE = [
+    (1e-8, "1.878", "7.228", "0.260", "5.359"),
+    (1e-7, "3.634", "7.213", "0.504", "3.583"),
+    (1.3335e-5, "4.844", "6.932", "0.699", "2.090"),
+    (5.6234e-5, "4.577", "6.399", "0.715", "1.824"),
+    (2.3714e-3, "0.6792", "1.374", "0.494", "0.6952"),
+    (1.0, "0.03775", "0.06484", "0.582", "0.02710"),
+    (100.0, "0.004933", "0.006484", "0.761", "0.001552"),
+    (316.23, "0.003906", "0.003962", "0.986", "0.000055"),
+    (1e4, "0.003647", "0.003647", "1.000", None),
+]
+#: the lamp's energy over 10⁴ s (µJ) and its warming bound (mK) as printed (README, STATUS V55 (a))
+README_ENERGY = ("0.2929", "2.461")
+
+
+def _half_unit(text: str) -> float:
+    """Half a unit of the last printed digit of ``text`` (with 10 % margin)."""
+    dec = len(text.split(".")[1]) if "." in text else 0
+    return 0.55 * 10.0 ** -dec
+
+
+def assert_readme_table(samples, t_last: float):
+    """Every row of ``README_TABLE`` up to ``t_last`` against the samples (the nearest computed time), and the extremes
+    the README names: the largest lamp current at 13.3 µs, the largest ratio at 56.2 µs, the least at 2.37 ms."""
+    t = np.array([m["t"] for m in samples])
+    v = {k: np.array([m["v"].get(k, np.nan) for m in samples], float) for k in ("i_lamp", "i_tl", "ratio", "i_comm")}
+    for row in README_TABLE:
+        if row[0] > t_last * (1 + 1e-9):
+            continue
+        k = int(np.argmin(np.abs(np.log(t / row[0]))))
+        assert abs(t[k] / row[0] - 1) < 1e-3
+        for key, text in zip(("i_lamp", "i_tl", "ratio", "i_comm"), row[1:]):
+            if text is not None:
+                assert v[key][k] == pytest.approx(float(text), abs=_half_unit(text)), (row[0], key, v[key][k])
+    sel = t <= 1.0
+    assert t[sel][np.argmax(v["i_lamp"][sel])] == pytest.approx(1.3335e-5, rel=1e-3)
+    sel = (t > 1e-6) & (t < 1e-3)
+    assert t[sel][np.argmax(v["ratio"][sel])] == pytest.approx(5.6234e-5, rel=1e-3)
+    sel = (t > 1e-4) & (t < 1e-1)
+    assert t[sel][np.argmin(v["ratio"][sel])] == pytest.approx(2.3714e-3, rel=1e-3)
+
+
+def test_copper_lamp_to_one_second_reproduces_the_readme_table():
+    """The README's table from 10 ns to 1 s (the infinite wires' spectral solution, the line theory, Kirchhoff; about
+    15 s of one CPU): every printed digit and the extremes (review EX3-lines T1)."""
+    h, frames, msgs = run_world("copper", {"t_end": 1.0})
+    assert_checks_pass(msgs)
+    assert_readme_table([m for m in msgs if m.get("type") == "sample"], 1.0)
+
+
+def test_the_energy_integral_is_exact_for_power_laws():
+    """[error in earlier] (review EX3-lines W6) The lamp's energy was the trapezoid in ln t of p·t on the history's grid
+    of 8 times per decade: (r + 1) ln r/(2(r − 1)) = 1.00689 of a constant's integral, and the copper loop's energy over
+    10⁴ s, three quarters of it the DC tail, came out 0.58 % high (0.2946 µJ for 0.2929). ``power_law_integral`` takes
+    p between two samples as the power law through them: exact for a constant and any power of t (the RC line's
+    i²R ∝ 1/t), and on that grid within 1e-3 for p = 1/(1 + t), which turns from a constant to 1/t (measured 3.7e-4)."""
+    t = 10.0 ** (np.arange(-72, 33) / 8.0)
+    pli = BENCH.power_law_integral
+    assert pli(np.full(t.size, 3.0), t)[-1] == pytest.approx(3.0 * (t[-1] - t[0]), rel=1e-13)
+    assert pli(2.0 / t, t)[-1] == pytest.approx(2.0 * math.log(t[-1] / t[0]), rel=1e-13)
+    assert pli(t ** -0.5, t)[-1] == pytest.approx(2.0 * (t[-1] ** 0.5 - t[0] ** 0.5), rel=1e-13)
+    assert pli(t ** 1.7, t)[5] == pytest.approx((t[5] ** 2.7 - t[0] ** 2.7) / 2.7, rel=1e-13)
+    p = 1.0 / (1.0 + t)                                # a corner at t = 1: ∫ = ln((1 + t)/(1 + t₀))
+    assert pli(p, t)[-1] == pytest.approx(math.log((1 + t[-1]) / (1 + t[0])), rel=1e-3)
+    lt = np.log(t)                                     # the old rule, for the record: 0.69 % high on a constant
+    trap = np.sum(0.5 * (3.0 * t[1:] + 3.0 * t[:-1]) * np.diff(lt))
+    assert trap / (3.0 * (t[-1] - t[0])) == pytest.approx(1.006894, abs=1e-6)
+
+
 # --- slow: the whole copper history and the field run ------------------------------------------------------------------
-@pytest.mark.skipif(not SLOW, reason="LFVIZ_R14_SLOW=1: about 10 min of one CPU and 1 GB")
-def test_copper_lamp_whole_history_reproduces_the_engine_step():
+@pytest.mark.skipif(not SLOW, reason="LFVIZ_R14_SLOW=1: about 25 min of one CPU and 1 GB")
+def test_copper_lamp_whole_history_reproduces_the_readme():
     h, frames, msgs = run_world("copper")
     assert_checks_pass(msgs)
     s = [m for m in msgs if m.get("type") == "sample"]
+    assert_history_readme(s)
+
+
+def assert_history_readme(s):
+    """The README's table to 10⁴ s, the energy, the warming bound and «within 1 % only from about 420 s»."""
+    assert_readme_table(s, 1e4)
     t = np.array([m["t"] for m in s])
-    il = np.array([m["v"]["i_lamp"] for m in s])
     ratio = np.array([m["v"]["ratio"] for m in s])
-    assert il[np.argmin(abs(t - 1e-8))] == pytest.approx(1.877, abs=0.005)       # E-W: 1.88 mA at 10 ns
-    assert il[np.argmin(abs(t - 1e-7))] == pytest.approx(3.634, abs=0.005)       # 3.63 mA at 100 ns
-    k = int(np.argmax(il))
-    assert il[k] == pytest.approx(4.84, abs=0.01) and 5e-6 < t[k] < 3e-5         # peak 4.84 mA near 13 µs
-    m = (t > 1e-6) & (t < 1e-3)
-    assert ratio[m].max() == pytest.approx(0.715, abs=0.005)
-    m = (t > 1e-4) & (t < 1e-1)
-    assert ratio[m].min() == pytest.approx(0.50, abs=0.01)
-    assert il[-1] * 1e3 == pytest.approx(3.647, abs=1e-3)                         # DC 3.647 µA
-    assert s[-1]["v"]["e_lamp"] == pytest.approx(0.2946, rel=0.01)                 # 2.95e-7 J
+    assert s[-1]["v"]["e_lamp"] == pytest.approx(float(README_ENERGY[0]), abs=_half_unit(README_ENERGY[0]))
+    assert s[-1]["v"]["dT_lamp"] == pytest.approx(float(README_ENERGY[1]), abs=_half_unit(README_ENERGY[1]))
     within = t[np.nonzero(np.abs(ratio - 1) > 0.01)[0][-1] + 1]
     assert 300 < within < 600                                                      # within 1 % only from ~420 s
 
@@ -242,6 +315,22 @@ def test_field_run_and_the_captions():
 def _read(path: Path):
     data = gzip.decompress(path.read_bytes())
     return [m for _off, m in protocol.iter_stream(data, len(protocol.MAGIC))]
+
+
+@pytest.mark.skipif(not ATLAS_DIR, reason="LFVIZ_R14_ATLAS=<recordings folder of a private build>")
+def test_built_history_atlas_reproduces_the_readme():
+    """The circuit atlas's first point (copper, the lamp) as built: every check and the README's table, energy and
+    warming (review EX3-lines T1: run it after the record step, e.g. CI's, with LFVIZ_R14_ATLAS=<its recordings>)."""
+    folder = Path(ATLAS_DIR) / V / "atlas" / "circuit"
+    man = json.loads(sorted(folder.glob("atlas.*.json"))[-1].read_text(encoding="utf-8"))
+    names = [c["param"] for c in man["controls"]]
+    first = [c["values"][0] for c in man["controls"]]
+    assert names == ["wire_kind", "load_kind"] and first == ["copper", "lamp"]
+    msgs = [protocol.decode(m)[0] for m in _read(folder / man["points"][0][0])]
+    assert_checks_pass(msgs)
+    samples = [m for m in msgs if m.get("type") == "sample"] or \
+        [{"t": m["ts"], "v": m["meas"]} for m in msgs if m.get("type") == "frame" and "ts" in m]   # samples dropped
+    assert_history_readme(samples)
 
 
 @pytest.mark.skipif(not ATLAS_DIR, reason="LFVIZ_R14_ATLAS=<recordings folder of a private build>")

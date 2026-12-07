@@ -589,7 +589,10 @@ def test_refusal_codes(ru):
     _raises("circuit.no_dc", c.dc)
     c = K.Circuit()
     c.add(K.VSource("V", "a", "0", 1.0), K.Resistor("R", "a", "b", 1.0), _BlowsUp("X", "b", "0"))
-    _raises("circuit.step_too_small", lambda: c.transient(1e-3).run())
+    # no step converges past 1e-4 s, even after the stall's re-initialisation there: ``circuit.stall`` (review
+    # EX3-circuits E5; it was the generic ``circuit.step_too_small``, which stays for a run that cannot stall-restart)
+    _raises("circuit.stall", lambda: c.transient(1e-3).run())
+    _raises("circuit.step_too_small", lambda: c.transient(1e-3, h_fixed=None, grid=[5e-5, 2e-4, 1e-3]).run())
     c = K.Circuit()
     c.add(K.VSource("V1", "in", "0", K.Sine(50.0, peak=1.0)), K.Resistor("R", "in", "o", 1e3),
           K.Capacitor("C", "o", "0", 1e-3))
@@ -695,3 +698,109 @@ def test_factored_solver_matches_the_dense_one_and_reuses_its_factorisation():
     assert tf.stats["factorisations"] < tf.stats["steps"] / 2
     assert td.stats["factorisations"] == 0
     assert tf.tellegen < TELLEGEN and tf.energy()["relative"] < 1e-5
+
+
+# --- review EX3-circuits (2026-12-06): E1, E3, E4, E11 -----------------------------------------------------------------
+@pytest.mark.parametrize("norm", ["all", "states"])
+def test_a_diode_without_charges_cannot_skip_a_conduction_interval(norm):
+    """[error in earlier] (review EX3-circuits E1) a diode without junction charges (this test's Shockley junction) on
+    an ideal 9 V rms, 50 Hz source into 470 µF ∥ 1 kΩ, reported only every 20 ms: the source's node and current are
+    algebraic and the diode blocks at both ends of a long step, so even the ``"all"`` norm took steps across whole
+    charging pulses (v_out 10.25 V at 80 ms instead of 11.65 V). The sources' test resolves the sine between the
+    stages: v_out at 20, 40, 60, 80 ms against Radau on dv/dt = (I(v_s − v) − v/R)/C within 1e-5 of its peak."""
+    nvt = N_D * KC.k * 300.15 / KC.e
+    C, RL = 470e-6, 1000.0
+
+    def rhs(t, y):
+        vs = 9.0 * math.sqrt(2.0) * math.sin(2.0 * math.pi * 50.0 * t)
+        return [(IS * math.expm1(min((vs - y[0]) / nvt, 300.0)) - y[0] / RL) / C]     # (Radau's trial points)
+
+    def jac(t, y):
+        vs = 9.0 * math.sqrt(2.0) * math.sin(2.0 * math.pi * 50.0 * t)
+        return [[(-IS * math.exp(min((vs - y[0]) / nvt, 300.0)) / nvt - 1.0 / RL) / C]]
+    ts = np.array([0.02, 0.04, 0.06, 0.08])
+    ref = solve_ivp(rhs, (0.0, 0.08), [0.0], method="Radau", jac=jac, rtol=1e-11, atol=1e-12, t_eval=ts).y[0]
+    c = K.Circuit()
+    c.add(K.VSource("V1", "in", "0", K.Sine(50.0, rms=9.0)), ShockleyDiode("D1", "in", "out", IS, N_D, 300.15),
+          K.Capacitor("C1", "out", "0", C), K.Resistor("RL", "out", "0", RL))
+    tr = c.transient(0.08, start="zero", t_points=ts, reltol=1e-6, error_norm=norm)
+    out = tr.run()
+    assert np.max(np.abs(out["v"]["out"] - ref)) < 1e-5 * np.max(ref)
+    assert tr.stats["rejected_source"] > 0
+    # the test is the sources': without it the same run skips the pulses
+    c2 = K.Circuit()
+    c2.add(K.VSource("V1", "in", "0", K.Sine(50.0, rms=9.0)), ShockleyDiode("D1", "in", "out", IS, N_D, 300.15),
+           K.Capacitor("C1", "out", "0", C), K.Resistor("RL", "out", "0", RL))
+    off = c2.transient(0.08, start="zero", t_points=ts, reltol=1e-6, error_norm=norm, resolve_sources=False).run()
+    assert off["v"]["out"][-1] < ref[-1] - 0.5
+
+
+def test_ledger_relative_measure_of_a_lossless_tank_is_its_energy_error():
+    """[error in earlier] (review EX3-circuits E3) the ledger's ``relative`` divided by the largest of |generated|,
+    |dissipated|, |Δstored| only, so an ideal LC tank read 1.000 at any accuracy. Now the stored energy is in the scale:
+    over 50 periods at reltol 1e-4 it equals the tank's true loss 1 − E_end/E_start (from its two states) to 1e-6 of
+    the energy, and is below 1."""
+    L, C = 1e-3, 1e-6
+    Tp = 2 * math.pi * math.sqrt(L * C)
+    c = K.Circuit()
+    c.add(K.Inductor("L1", "a", "0", L), K.Capacitor("C1", "a", "0", C))
+    c.compile()
+    x0 = np.zeros(c.N)
+    x0[c.node("a")] = 1.0
+    tr = c.transient(50 * Tp, start=x0, reltol=1e-4, t_points=np.array([50 * Tp]))
+    tr.run()
+    E1 = 0.5 * C * tr.x[c.node("a")] ** 2 + 0.5 * L * tr.x[c.node("L1.i")] ** 2
+    loss = 1.0 - E1 / (0.5 * C)
+    en = tr.energy()
+    assert 1e-4 < loss < 0.1
+    assert en["relative"] == pytest.approx(loss, abs=1e-6)
+    assert en["stored_start"] == pytest.approx(0.5 * C, rel=1e-12)
+
+
+def test_global_error_is_larger_than_reltol_as_the_docstring_states():
+    """(review EX3-circuits E4) reltol bounds the local error of a step, not the run's: an under-damped series RLC
+    (1 mH, 1 µF, 2 Ω) over 20 periods against its closed form is 18 × reltol off at 1e-3 and 290 × at 1e-6 (the
+    module's docstring and ABOUT quote these); a run tightened tenfold is closer, which is how a world measures it."""
+    L, C, R = 1e-3, 1e-6, 2.0
+    a, w0 = R / (2 * L), 1 / math.sqrt(L * C)
+    wd = math.sqrt(w0 * w0 - a * a)
+    Tp = 2 * math.pi * math.sqrt(L * C)
+    ts = np.linspace(0.05 * Tp, 20 * Tp, 400)
+    ref = 1 - np.exp(-a * ts) * (np.cos(wd * ts) + a / wd * np.sin(wd * ts))
+    errs = {}
+    for rt in (1e-3, 1e-4, 1e-6):
+        c = K.Circuit()
+        c.add(K.VSource("V1", "in", "0", K.Step(0.0, 0.0, 1.0)), K.Resistor("R1", "in", "a", R),
+              K.Inductor("L1", "a", "b", L), K.Capacitor("C1", "b", "0", C))
+        out = c.transient(ts[-1], t_points=ts, reltol=rt).run()
+        errs[rt] = float(np.max(np.abs(out["v"]["b"] - ref)))
+    assert 8 < errs[1e-3] / 1e-3 < 40
+    assert 120 < errs[1e-6] / 1e-6 < 600
+    assert errs[1e-4] < errs[1e-3]
+
+
+def test_an_event_that_cannot_be_located_is_a_coded_refusal(monkeypatch):
+    """[error in earlier] (review EX3-circuits E11) when a step inside the one that crossed an event did not converge
+    twice, ``_locate`` let the internal non-convergence out of ``advance``. Now it is ``circuit.event_location``
+    (forced here: every step inside the crossing step fails)."""
+    c = K.Circuit()
+    c.add(K.VSource("V1", "in", "0", 10.0), K.Fuse("F1", "in", "out", r=1.0, i2t=1e-3, r_open=1e9),
+          K.Resistor("RL", "out", "0", 1.0))
+    tr = c.transient(1e-3, start="dc")
+    orig_crossing, orig_step = tr._crossing, tr._step
+    state = {"locating": False}
+
+    def crossing(x1, t1):
+        hit = orig_crossing(x1, t1)
+        state["locating"] = hit is not None
+        return hit
+
+    def step(h, land_left, t1=None):
+        if state["locating"]:
+            raise K._NoConvergence
+        return orig_step(h, land_left, t1)
+    monkeypatch.setattr(tr, "_crossing", crossing)
+    monkeypatch.setattr(tr, "_step", step)
+    with pytest.raises(RuntimeError) as e:
+        tr.run()
+    assert code_of(e.value) == "circuit.event_location"

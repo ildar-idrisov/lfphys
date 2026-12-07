@@ -1,0 +1,25 @@
+(a) Snell in 3-D, random skew rays through conic surfaces
+  max |n1 D x N - n2 D' x N| = 3.38e-16;  max coplanarity residual = 4.16e-17
+(b) T + R = 1 per polarisation (the module's T from a trace of one surface, R from Born & Wolf)
+  max |T + R - 1| = 3.33e-16
+(c) TIR inside a glass block at the critical angle
+  theta - theta_c = -1e-09 rad: fate alive, T = 2.766e-04
+  theta - theta_c = +1e-09 rad: fate tir, T = 1.000e+00
+(d) thick lens in air: cardinal points vs Hecht's closed forms
+  R1   100.00 R2  -100.00: f 98.086003536 vs 98.086003536; BFL 95.412435559 vs 95.412435559; z_H 2.673567978 vs 2.673567978; z_H' 5.326432022 vs 5.326432022
+  R1    51.68 R2      inf: f 99.999993324 vs 99.999993324; BFL 96.044297212 vs 96.044297212; z_H 0.000000000 vs -0.000000000; z_H' 2.044303887 vs 2.044303887
+  R1      inf R2   -51.68: f 99.999993324 vs 99.999993324; BFL 99.999993324 vs 99.999993324; z_H 3.955696113 vs 3.955696113; z_H' 6.000000000 vs 6.000000000
+  R1  -100.00 R2   100.00: f -96.257271760 vs -96.257271760; BFL -97.241167335 vs -97.241167335; z_H 0.983895574 vs 0.983895574; z_H' 2.016104426 vs 2.016104426
+  R1    40.00 R2   120.00: f 74.415426022 vs 74.415426022; BFL 70.325479790 vs 70.325479790; z_H -1.363315410 vs -1.363315410; z_H' 0.910053769 vs 0.910053769
+(e) Seidel S_I (LSA) and S_V (distortion) vs exact rays, plano-convex N-BK7 f~100, object at infinity
+  rho 0.05: exact LSA -6.762624e-04 mm, Seidel 6.762577e-04 mm, ratio -1.000007
+  rho 0.1: exact LSA -2.705105e-03 mm, Seidel 2.705031e-03 mm, ratio -1.000027
+  rho 0.2: exact LSA -1.082131e-02 mm, Seidel 1.082012e-02 mm, ratio -1.000110
+  field 0.25 deg: exact - paraxial height -3.928128e-07 mm (the Petzval/astig. do not enter the chief ray); Seidel S_V term -3.929236e-07; ratio 0.99972
+  field 0.5 deg: exact - paraxial height -3.142714e-06 mm (the Petzval/astig. do not enter the chief ray); Seidel S_V term -3.143389e-06; ratio 0.99979
+  field 1.0 deg: exact - paraxial height -2.514851e-05 mm (the Petzval/astig. do not enter the chief ray); Seidel S_V term -2.514711e-05; ratio 1.00006
+(f) rays leaving the last surface backwards (D_z <= 0) inside the S36 live box
+  schott_n_sf66 R +-5.05 semi 5.0 t 9.18: alive 95723, D_z<=0 among them 0 (0.000% of the transmitted power); TIR 11772
+  schott_n_sf66 R +-6.0 semi 5.5 t 7.70: alive 71579, D_z<=0 among them 7 (0.002% of the transmitted power); TIR 42238
+    _carry puts them on the screen 30 mm behind at |y| up to 12844.8 mm (t = (z - P_z)/D_z < 0: a backward extension), while Rays.to_plane marks 7 of 7 as not reaching it
+  schott_n_bk7 R +-5.2 semi 5.0 t 8.04: alive 98757, D_z<=0 among them 0 (0.000% of the transmitted power); TIR 11442

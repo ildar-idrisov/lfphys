@@ -1,0 +1,39 @@
+== (a) ρ_room(T) = ρ_WM/λ against Cezairliyan & McClure (10^-8 Ω m)
+T  2000 K: WM/λ   56.885  C&M eq.(2)   56.220  C&M Table 2   56.220  WM/λ / Table2 - 1 = +0.0118
+T  2100 K: WM/λ   60.332  C&M eq.(2)   59.735  C&M Table 2   59.740  WM/λ / Table2 - 1 = +0.0099
+T  2200 K: WM/λ   63.807  C&M eq.(2)   63.250  C&M Table 2   63.250  WM/λ / Table2 - 1 = +0.0088
+T  2300 K: WM/λ   67.307  C&M eq.(2)   66.765  C&M Table 2   66.770  WM/λ / Table2 - 1 = +0.0080
+T  2400 K: WM/λ   70.834  C&M eq.(2)   70.280  C&M Table 2   70.280  WM/λ / Table2 - 1 = +0.0079
+T  2500 K: WM/λ   74.387  C&M eq.(2)   73.795  C&M Table 2   73.800  WM/λ / Table2 - 1 = +0.0080
+T  2600 K: WM/λ   77.967  C&M eq.(2)   77.310  C&M Table 2   77.310  WM/λ / Table2 - 1 = +0.0085
+T  2700 K: WM/λ   81.576  C&M eq.(2)   80.825  C&M Table 2   80.830  WM/λ / Table2 - 1 = +0.0092
+T  2800 K: WM/λ   85.213  C&M eq.(2)   84.340  C&M Table 2   84.340  WM/λ / Table2 - 1 = +0.0104
+T  2900 K: WM/λ   88.883  C&M eq.(2)   87.855  C&M Table 2   87.860  WM/λ / Table2 - 1 = +0.0116
+T  3000 K: WM/λ   92.587  C&M eq.(2)   91.370  C&M Table 2   91.370  WM/λ / Table2 - 1 = +0.0133
+T  3100 K: WM/λ   96.329  C&M eq.(2)   94.885  C&M Table 2   94.890  WM/λ / Table2 - 1 = +0.0152
+T  3200 K: WM/λ  100.111  C&M eq.(2)   98.400  C&M Table 2   98.400  WM/λ / Table2 - 1 = +0.0174
+T  3300 K: WM/λ  103.938  C&M eq.(2)  101.915  C&M Table 2  101.920  WM/λ / Table2 - 1 = +0.0198
+T  3400 K: WM/λ  107.815  C&M eq.(2)  105.430  C&M Table 2  105.430  WM/λ / Table2 - 1 = +0.0226
+T  3500 K: WM/λ  111.745  C&M eq.(2)  108.945  C&M Table 2  108.950  WM/λ / Table2 - 1 = +0.0257
+T  3600 K: WM/λ  115.734  C&M eq.(2)  112.460  C&M Table 2  112.460  WM/λ / Table2 - 1 = +0.0291
+T 293.15 K: WM/λ 5.3096 (C&M's rho_293 5.45)
+
+== (b) the school lamp МН 3,5-0,26 at T_op 2500 K
+d 30.266 µm, l 13.019 mm, R_cold 0.96085 Ω (by hand 0.96085), R_hot 13.4615, ratio 14.010, inrush 3.5 V/R_cold 3.6426 A
+R(2500 K) 13.46154 Ω, P_rad(2500 K) 0.91000 W (rating 0.910 W)
+
+== (c) steady state at low voltage, ε_h as used and scaled below 2300 K
+  U (V)   T(ε)    R(ε)    T(ε/2)   R(ε/2)   T(ε/4)   R(ε/4)   (K, Ω)
+  0.25   935.42     4.07  1064.71     4.77  1211.92     5.59
+  0.50  1211.92     5.59  1379.38     6.55  1569.73     7.67
+  1.00  1569.73     7.67  1786.01     8.98  2031.63    10.49
+  2.00  2031.63    10.49  2300.00    12.18  2300.00    12.18
+  3.50  2500.00    13.46  2500.00    13.46  2500.00    13.46
+
+== (d) radiated share of the electrical power during the warm-up at 3.5 V (ideal source)
+  t   1.0 ms: T   598.2 K, P_rad/P_in 0.0005
+  t   3.0 ms: T   902.7 K, P_rad/P_in 0.0042
+  t   5.0 ms: T  1106.9 K, P_rad/P_in 0.0126
+  t  10.0 ms: T  1461.8 K, P_rad/P_in 0.0557
+  t  20.0 ms: T  1895.2 K, P_rad/P_in 0.2247
+  t  40.0 ms: T  2296.1 K, P_rad/P_in 0.6316

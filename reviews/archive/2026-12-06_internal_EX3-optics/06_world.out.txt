@@ -1,0 +1,30 @@
+== default biconvex, white  (9 s; lams [np.float64(440.0), np.float64(470.0), np.float64(500.0), np.float64(530.0), np.float64(560.0), np.float64(590.0), np.float64(620.0), np.float64(650.0), np.float64(680.0)])
+  check paraxial     value        143.3758454422409 ref       143.37584802881034 tol 1e-05 ok None info False
+  check gullstrand   value        98.08600353628408 ref        98.08600353628407 tol 1e-12 ok None info False
+  check axial_light  value       0.9159003941526183 ref       0.9159003941526185 tol 1e-12 ok None info False
+  check airy         value      0.01271094896833089 ref                     None tol None ok True info False
+      note: the Airy radius 5.96 µm at 680 nm over the finest pixel shown, 469 µm: diffraction is negligible below a quarter of a pixel, and the geometric image holds
+  check thin_lens    value       142.80272774149432 ref       147.37584802881034 tol None ok None info True
+  check best_focus   value       145.24000000000063 ref       147.37584802881034 tol None ok None info True
+  check ghost        value      0.00179668485387073 ref    0.0017913532329698243 tol None ok None info True
+      note: traced at 560 nm against R² at normal incidence; the ghost's rays are partly stopped by the rims: for information
+  screen   -298.0 (free, 192²): light 767.761, light_c 19.5999, blur None, image_h 24.0, m_img -0.482857, trans 91.5831
+  screen     -6.0 (free, 64²): light 10.0558, light_c 0.0597274, blur None, image_h 24.0, m_img -0.482857, trans 91.5831
+  screen      5.0 (lens, 64²): light 0.80705, light_c 0.052953, blur 6.9616, image_h 0.5287, m_img -0.482857, trans 91.5831
+  screen    145.0 (lens, 128²): light 0.805852, light_c 0.0628227, blur 0.0487858, image_h 11.5697, m_img -0.482857, trans 91.5831
+  screen    201.0 (lens, 64²): light 0.805732, light_c 0.033498, blur 2.76766, image_h 15.9861, m_img -0.482857, trans 91.5831
+== default biconvex, green filter  (9 s; lams [np.float64(499.0), np.float64(508.0), np.float64(517.0), np.float64(526.0), np.float64(535.0), np.float64(544.0), np.float64(553.0), np.float64(562.0), np.float64(571.0)])
+  check paraxial     value        143.3758454422409 ref       143.37584802881034 tol 1e-05 ok None info False
+  check gullstrand   value        98.08600353628408 ref        98.08600353628407 tol 1e-12 ok None info False
+  check axial_light  value       0.9159003941526183 ref       0.9159003941526185 tol 1e-12 ok None info False
+  check airy         value     0.010555114477361027 ref                     None tol None ok True info False
+      note: the Airy radius 4.95 µm at 680 nm over the finest pixel shown, 469 µm: diffraction is negligible below a quarter of a pixel, and the geometric image holds
+  check thin_lens    value       142.80272774149432 ref       147.37584802881034 tol None ok None info True
+  check best_focus   value        144.6800000000006 ref       147.37584802881034 tol None ok None info True
+  check ghost        value    0.0018106934810345617 ref    0.0017913532329698243 tol None ok None info True
+      note: traced at 560 nm against R² at normal incidence; the ghost's rays are partly stopped by the rims: for information
+  screen   -298.0 (free, 192²): light 176.57, light_c 4.54109, blur None, image_h 24.0, m_img -0.480984, trans 91.5668
+  screen     -6.0 (free, 64²): light 2.31285, light_c 0.0137374, blur None, image_h 24.0, m_img -0.480984, trans 91.5668
+  screen      5.0 (lens, 64²): light 0.185593, light_c 0.0121562, blur 6.96084, image_h 0.528218, m_img -0.480984, trans 91.5668
+  screen    145.0 (lens, 128²): light 0.185315, light_c 0.0144474, blur 0.0367019, image_h 11.5689, m_img -0.480984, trans 91.5668
+  screen    201.0 (lens, 64²): light 0.185287, light_c 0.00794528, blur 2.80704, image_h 15.9851, m_img -0.480984, trans 91.5668

@@ -1,0 +1,29 @@
+F1 ------------------------------------------------------------------------------------------------------
+  alive 71653, going backwards 19; to_plane ok for 0 of them
+  _carry places the backward rays at |y| up to 65660.9 mm
+  image_planes: binned / flux_out = 0.999983; to_plane-ok share of an independent sample 0.999941
+  spot: 18 backward rays among 71638; finite positions of them 18; centroid y -25.5733 mm, rms 124.2577 mm
+F3 ------------------------------------------------------------------------------------------------------
+   64²: 0.021093750000 mlm, +7.430e-02 of pi r^2
+   96²: 0.020312500000 mlm, +3.451e-02 of pi r^2
+  128²: 0.019335937500 mlm, -1.523e-02 of pi r^2
+  192²: 0.020312500000 mlm, +3.451e-02 of pi r^2
+  384²: 0.019824218750 mlm, +9.639e-03 of pi r^2
+F4 ------------------------------------------------------------------------------------------------------
+  scene_of -10.0 D: built, t 2.0000 mm, edge 6.0269 mm, spectacle -10.00 D
+    check_params: accepted
+  scene_of +3.5 D: built, t 2.0000 mm, edge 0.6392 mm, spectacle +3.50 D
+    check_params: accepted
+  scene_of +4.0 D: ValueError: the lens at z = -14 mm has an edge 0.4426 mm thick, below 0.5 mm
+    check_params: accepted
+  scene_of +6.0 D: ValueError: the lens at z = -14 mm has an edge -0.3542 mm thick, below 0.5 mm
+    check_params: accepted
+  scene_of +10.0 D: ValueError: the lens at z = -14 mm has an edge -2.027 mm thick, below 0.5 mm
+    check_params: accepted
+F5 ------------------------------------------------------------------------------------------------------
+  pupil 8.0, auto, axis none: check_params accepted
+    auto: ValueError: an iris of semi-diameter 3.59 mm reaches beyond the lens's anterior surface (3.56 mm at A = 9.25 D): a smaller pupil is 
+  pupil 7.5, auto, axis none: check_params accepted
+    auto: ValueError: an iris of semi-diameter 3.37 mm reaches beyond the lens's anterior surface (3.29 mm at A = 9.75 D): a smaller pupil is 
+  pupil 8.0, 8, axis none: check_params accepted
+  pupil 8.0, auto, axis accommodation: check_params accepted

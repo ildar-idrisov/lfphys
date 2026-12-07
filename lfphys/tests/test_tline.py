@@ -129,6 +129,28 @@ def test_geometry_closed_forms_and_the_design_values():
     assert lc.L * 1e6 == pytest.approx(2.7631, abs=5e-5) and lc.C * 1e12 == pytest.approx(4.0268, abs=5e-5)
 
 
+def test_the_two_permeabilities_of_a_line():
+    """(review EX3-lines E2) ``mu_r`` is the metal's (the conductors' internal impedance), ``mu_r_medium`` the medium's
+    (L′ and Z₀): before, ``Line.two_wire`` dropped a medium's permeability and ``Line.coax`` used ``mu_r`` nowhere.
+    L′ scales with the medium's µ_r (Z₀ with its root); the metal's enters Z_int = η I₀/(2πa I₁), η = √(sµρ)."""
+    rho, s = 1.7241e-8, np.array([2j * math.pi * 1e6])
+    base = TL.Line.two_wire(1.0, 1e-3, 1.0, resistivity=rho)
+    med = TL.Line.two_wire(1.0, 1e-3, 1.0, resistivity=rho, mu_r_medium=4.0)
+    assert med.L == pytest.approx(4.0 * base.L, rel=1e-14) and med.z0 == pytest.approx(2.0 * base.z0, rel=1e-14)
+    met = TL.Line.two_wire(1.0, 1e-3, 1.0, resistivity=rho, mu_r=4.0)
+    assert met.L == base.L
+    zi = met.series_impedance(s) - s * met.L
+    assert zi == pytest.approx(2.0 * TL.wire_internal_impedance(s, 1e-3, rho, 4.0), rel=1e-13)
+    cx = TL.Line.coax(0.45e-3, 1.47e-3, 1.0, c=1.7e-3, resistivity_inner=rho, resistivity_outer=rho, mu_r=4.0,
+                      mu_r_medium=2.0)
+    assert cx.L == pytest.approx(2.0 * KC.mu_0 / (2 * math.pi) * math.log(1.47 / 0.45), rel=1e-14)
+    zc = cx.series_impedance(s) - s * cx.L
+    ref = (TL.wire_internal_impedance(s, 0.45e-3, rho, 4.0) + TL.tube_internal_impedance(s, 1.47e-3, 1.7e-3, rho, 4.0))
+    assert zc == pytest.approx(ref, rel=1e-13)
+    assert abs(zc[0] / (TL.wire_internal_impedance(s, 0.45e-3, rho) + TL.tube_internal_impedance(s, 1.47e-3, 1.7e-3,
+                                                                                                    rho))[0]) > 1.5
+
+
 # ------------------------------------------------------------------------------------------------ Talbot
 def test_talbot_against_closed_forms():
     for t in (0.01, 0.1, 1.0, 10.0):
@@ -307,6 +329,40 @@ def test_a_reported_time_just_before_a_line_corner(eps):
     i = ((out["v"]["L"] - out["v"]["Rt"]) / R)[keep]
     ref = np.array([_ramp_loop_current(t, src.value, R, Z, tau) for t in out["t"][keep]])
     assert np.max(np.abs(i - ref)) < 1e-9 * V / (R + 2 * Z)
+
+
+def test_a_long_line_keeps_corners_shorter_than_a_billionth_of_its_delay():
+    """[error in earlier] (review EX3-lines E1): a line's time tolerance was 1e-9 τ (0.5 ns on the light-second line),
+    so the corners of r14's source (a raised cosine rising in 1.67 ns, as a table of 32 linear pieces of 52 ps) were
+    merged and the history snapped to the first or last sample within 0.5 ns: inside the 1.67 ns after every round
+    trip the current was a staircase running ahead of the ramp, wrong by up to 1.96 × V/(2Z₀ + R) (93.47 mA against
+    79.31 mA at 6 s + 0.1 ns). The tolerance is now a few units in the last place of the time. Against the exact round
+    trip's recursion J(t)(Z₀ + R/2) = (V(t) + V(t − T))/2 + (Z₀ − R/2) J(t − T), T = 2τ, of the same network: the
+    piecewise-linear source makes the waves piecewise linear, which the history's interpolation carries exactly, up to
+    the rounding of the corners' times: a unit in the last place of 3 s (4.4e-16 s) on the ramp's 1.1e10 V/s is 4e-7
+    of the step (measured: at most 9e-8, against 1.96 before the fix)."""
+    V0, rise, R = 12.0, 0.5 / KC.c, 28.8
+    ts_tab = np.linspace(0.0, rise, 33)
+    vs_tab = 0.5 * V0 * (1.0 - np.cos(np.pi * ts_tab / rise))
+    src = K.Table(ts_tab, vs_tab)
+    ln = TL.Line.two_wire(1.0, 1e-3, HALF_LIGHT_SECOND)
+    Z0, T = ln.z0, 2 * ln.delay
+
+    def Vt(t):
+        return 0.0 if t <= 0 else (V0 if t >= rise else float(np.interp(t, ts_tab, vs_tab)))
+
+    def exact(t):
+        return 0.0 if t < 0 else ((Vt(t) + Vt(t - T)) / 2 + (Z0 - R / 2) * exact(t - T)) / (Z0 + R / 2)
+
+    dts = np.array([-0.2, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 1.1, 1.3, 1.5, 2.0]) * 1e-9
+    tp = np.sort(np.concatenate([[0.5e-9, 1e-9, 2e-9]] + [n * T + dts for n in (1, 2, 3)]))
+    c = TL.loop_circuit(src, R, ln, ln)
+    out = TL.transient(c, 3 * T + 5e-9, t_points=tp, reltol=1e-8).run()
+    keep = np.isin(out["t"], tp)
+    assert keep.sum() == tp.size
+    J = np.abs((out["v"]["L"] - out["v"]["Rt"]) / R)[keep]
+    ref = np.array([exact(x) for x in out["t"][keep]])
+    assert np.max(np.abs(J - ref)) < 1e-6 * V0 / (2 * Z0 + R)
 
 
 def test_history_interpolation_is_well_conditioned():

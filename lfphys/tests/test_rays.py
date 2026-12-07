@@ -223,11 +223,11 @@ def test_petzval_of_a_thin_lens():
     sd = RO.seidel(s, LD, -300.0, h_obj=10.0, stop=0)
     n = BK7.n(LD)
     phi = 1.0 / RO.lensmaker_f(n, 100.0, -100.0)
-    assert sd["S"][3] == pytest.approx(sd["H"] ** 2 * phi / n, rel=1e-13)
+    assert sd["S"][3] == pytest.approx(sd["H"] ** 2 * phi / n, rel=1e-13, abs=0.0)
     rows_m, _, _ = RO._par_trace(s, LD, 0.0, sd["u_m"], -300.0)
     rows_c, _, _ = RO._par_trace(s, LD, sd["ybar"], sd["ubar"], -300.0)
     for (y, u, u2, n1, n2, *_), (yb, ub, ub2, *_) in zip(rows_m, rows_c):
-        assert n2 * (ub2 * y - u2 * yb) == pytest.approx(sd["H"], rel=1e-13)
+        assert n2 * (ub2 * y - u2 * yb) == pytest.approx(sd["H"], rel=1e-13, abs=0.0)
 
 
 # --- conics -------------------------------------------------------------------------------------------------------

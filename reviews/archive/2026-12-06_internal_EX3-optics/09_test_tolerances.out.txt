@@ -1,0 +1,11 @@
+finite   S1: Seidel +4.219216e-03, from rays +4.219216e-03, |diff|/|S| 1.0e-11; tolerance written 1e-8, applied 1.0e-08
+finite   S2: Seidel -3.899924e-04, from rays -3.899924e-04, |diff|/|S| 5.1e-10; tolerance written 1e-8, applied 1.0e-08
+finite   S3: Seidel +3.736048e-03, from rays +3.736048e-03, |diff|/|S| 8.4e-11; tolerance written 1e-8, applied 1.0e-08
+finite   S4: Seidel +2.898351e-03, from rays +2.898351e-03, |diff|/|S| 1.1e-10; tolerance written 1e-8, applied 1.0e-08
+finite   S5: Seidel -5.449198e-03, from rays -5.449198e-03, |diff|/|S| 2.1e-11; tolerance written 1e-8, applied 1.0e-08
+infinite S1: Seidel +4.268501e-03, from rays +4.268501e-03, |diff|/|S| 3.7e-11; tolerance written 1e-8, applied 1.0e-08
+infinite S2: Seidel -1.008872e-03, from rays -1.008872e-03, |diff|/|S| 4.5e-11; tolerance written 1e-8, applied 1.0e-08
+infinite S3: Seidel +1.470881e-03, from rays +1.470881e-03, |diff|/|S| 5.2e-11; tolerance written 1e-8, applied 1.0e-08
+infinite S4: Seidel +1.877718e-03, from rays +1.877718e-03, |diff|/|S| 6.9e-11; tolerance written 1e-8, applied 1.0e-08
+infinite S5: Seidel +2.622783e-03, from rays +2.622783e-03, |diff|/|S| 1.9e-12; tolerance written 1e-8, applied 1.0e-08
+petzval S_IV 2.025668e-04: tolerance written 1e-13, applied 4.9e-09

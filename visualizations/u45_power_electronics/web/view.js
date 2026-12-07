@@ -91,13 +91,21 @@ const INVERTER = {
   scale: { I: 10 }, margin: 1.4,
 };
 
+// the converter as AN201709's Fig. 84 wires it: the primary from a to the clamp node r, the resonant inductor from r to
+// c, the clamp diodes D2, D3 from r to the rails; without the resonant inductor (the slot «bridge» cfd7_none) r is c
+const PSFB_R = {
+  points: { lr1: [11, 4.6], r1: [11, 6.6], rr: [12.2, 6.6], d2a: [12.8, 6.6], d2k: [12.8, 0], d3a: [12.2, 8] },
+  parts: [{ id: "D2", kind: "diode", from: "d2a", to: "d2k", label: "D2", side: 1 },
+          { id: "D3", kind: "diode", from: "d3a", to: "rr", label: "D3", side: -1 }],
+  wires: [{ path: ["r1", "rr"] }, { path: ["rr", "d2a"] }, { path: ["d2a", [13.5, 6.6], "tb1"] }, { path: ["qcd", "d2k"] }],
+};
 const PSFB = {
   points: { vt: [-1.8, 0], vb: [-1.8, 8], ct0: [1.6, 0], cb0: [1.6, 8], qad: [4, 0], a: [4, 4], qbs: [4, 8], gA: [2.8, 2],
             gB: [2.8, 6], qcd: [8.6, 0], c: [8.6, 4], qds: [8.6, 8], gC: [9.8, 2], gD: [9.8, 6],
             ga_s: [2.8, 4], gb_s: [2.8, 8], gc_s: [9.8, 4], gd_s: [9.8, 8],
-            ta1: [11.5, 2], tb1: [11.5, 6], s1: [13, 2], ct: [13, 4], s2: [13, 6],
-            sr1t: [15, 2.6], sr1b: [15, 8], sr2t: [16.4, 6.4], sr2b: [16.4, 8], ctr: [17.6, 4], o: [19.6, 4],
-            cot: [19.6, 4.8], cob: [19.6, 8], rlt: [23.6, 4.8], rlb: [23.6, 8], gnd: [6, 8] },
+            ta1: [13.5, 2], tb1: [13.5, 6], s1: [15, 2], ct: [15, 4], s2: [15, 6],
+            sr1t: [17, 2.6], sr1b: [17, 8], sr2t: [18.4, 6.4], sr2b: [18.4, 8], ctr: [19.6, 4], o: [21.6, 4],
+            cot: [21.6, 4.8], cob: [21.6, 8], rlt: [25.6, 4.8], rlb: [25.6, 8], gnd: [6, 8], ...PSFB_R.points },
   parts: [{ id: "VB", kind: "dc_source", from: "vt", to: "vb", value: "400 V", side: 1 },
           { id: "CB", kind: "capacitor", from: "ct0", to: "cb0", label: "Cb", side: 1 },
           { id: "QA", kind: "mosfet", pins: { d: "qad", g: "gA", s: "a" }, label: "QA" },
@@ -112,15 +120,21 @@ const PSFB = {
           { id: "LO", kind: "inductor", from: "ctr", to: "o", label: "Lo" },
           { id: "CO", kind: "capacitor_polar", from: "cot", to: "cob", label: "Co", value: "13.2 mF" },  // i18n-msgids: "13.2 mF"
           { id: "RL", kind: "resistor", from: "rlt", to: "rlb", label: "R", side: -1 },
-          { id: "gnd0", kind: "ground", at: "gnd" }],
+          { id: "gnd0", kind: "ground", at: "gnd" }, ...PSFB_R.parts],
   wires: [
     { path: ["vt", "ct0"] }, { path: ["ct0", "qad"] }, { path: ["qad", "qcd"] }, { path: ["vb", "cb0"] }, { path: ["cb0", "gb_s"] },
     { path: ["gb_s", "qbs"] }, { path: ["qbs", "gnd"] }, { path: ["gnd", "qds"] }, { path: ["qds", "gd_s"] },
     { path: ["ga_s", "a"] }, { path: ["gc_s", "c"] },
-    { path: ["a", [5.2, 4], [5.2, 1], [11.5, 1], "ta1"] }, { path: ["c", [10.4, 4], [10.4, 7], [11.5, 7], "tb1"] },
-    { path: ["s1", [15, 2], "sr1t"] }, { path: ["s2", [16.4, 6], "sr2t"] }, { path: ["ct", "ctr"] }, { path: ["o", "cot"] },
-    { path: ["o", [23.6, 4], "rlt"] }, { path: ["sr1b", "sr2b"] }, { path: ["sr2b", "cob"] }, { path: ["cob", "rlb"] },
-    { path: ["gd_s", [10.4, 8], "sr1b"] }],
+    { path: ["a", [5.2, 4], [5.2, 1], [13.5, 1], "ta1"] }, { path: ["c", [11, 4], "lr1"] },
+    { path: ["s1", [17, 2], "sr1t"] }, { path: ["s2", [18.4, 6], "sr2t"] }, { path: ["ct", "ctr"] }, { path: ["o", "cot"] },
+    { path: ["o", [25.6, 4], "rlt"] }, { path: ["sr1b", "sr2b"] }, { path: ["sr2b", "cob"] }, { path: ["cob", "rlb"] },
+    { path: ["gd_s", "d3a"] }, { path: ["d3a", "sr1b"] }, ...PSFB_R.wires],
+  slots: { bridge: { default: "cfd7_lr", choices: {
+    cfd7_lr: { parts: [{ id: "LR", kind: "inductor", from: "r1", to: "lr1", label: "Lr", value: "21 µH", side: -1 }],  // i18n-msgids: "21 µH"
+               netLabels: { r: "rr" } },
+    p7_lr: { parts: [{ id: "LR", kind: "inductor", from: "r1", to: "lr1", label: "Lr", value: "21 µH", side: -1 }],
+             netLabels: { r: "rr" } },
+    cfd7_none: { wires: [{ path: ["lr1", "r1"] }] } } } },
   netLabels: { bus: "ct0", a: "a", c: "c", ct: "ct", o: "o" },
   scale: { I: 70 }, margin: 1.4,
 };

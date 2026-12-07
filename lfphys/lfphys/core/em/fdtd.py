@@ -1286,6 +1286,9 @@ class FDTD:
         self._wires = {**old, wid: {"wire": wire}}
         try:
             self._build_materials()
+            for m in self._monitors.values():
+                if m["kind"] == "flux" and not m.get("exact"):
+                    self._refuse_flux_near_wires(m["faces"])
         except Exception:
             self._wires = old
             self._build_materials()
@@ -1567,7 +1570,7 @@ class FDTD:
         self._next_monitor += 1
         return mid
 
-    def _faces_of(self, region, freqs, closed: bool, direction=None):
+    def _faces_of(self, region, freqs, closed: bool, direction=None, exact: bool = False):
         lo, hi = region
         if len(lo) != self.dim or len(hi) != self.dim:
             raise ValueError(T("region: {n} coordinates", n=self.dim))
@@ -1582,7 +1585,7 @@ class FDTD:
                 cells = [(idx_lo[u], idx_hi[u]) if u < self.dim else (0, 1) for u in range(3)]
                 for p, sign in ((idx_lo[v], -1), (idx_hi[v], +1)):
                     self._check_plane(v, p)
-                    faces.append(mon.Face(self, v, p, cells, sign, freqs))
+                    faces.append(mon.Face(self, v, p, cells, sign, freqs, exact))
         else:
             flat = [u for u in range(self.dim) if idx_hi[u] == idx_lo[u]]
             if len(flat) != 1:
@@ -1594,26 +1597,60 @@ class FDTD:
                     raise ValueError(T("flux plane: hi > lo along the transverse axes"))
             sign = 1 if direction is None else (1 if direction > 0 else -1)
             self._check_plane(v, idx_lo[v])
-            faces.append(mon.Face(self, v, idx_lo[v], cells, sign, freqs))
+            faces.append(mon.Face(self, v, idx_lo[v], cells, sign, freqs, exact))
         return faces
 
     def _check_plane(self, v, p):
         if not self.periodic[v] and not (1 <= p <= self.shape[v] - 1):
             raise ValueError(T("the flux plane lies on the grid's boundary along axis {axis}", axis=AXES[v]))
 
-    def add_flux(self, region, freqs=None, closed: bool | None = None, direction=None) -> int:
+    def add_flux(self, region, freqs=None, closed: bool | None = None, direction=None, exact: bool = False) -> int:
         """Poynting flux through a plane (``region`` with one zero extent; ``direction`` +1/-1 along its normal) or a
-        closed box (outward), in time every step and, with ``freqs``, per frequency."""
+        closed box (outward), in time every step and, with ``freqs``, per frequency. ``exact``: the scheme's own sum
+        (``fdtd_monitors.Face.exact_flux``, at t_{n+1/2}; a closed box's flux then balances ``box_energy`` and the
+        lumped elements' power to the rounding), time domain and real fields only; the default is the face-centred
+        monitor (second order where the field is smooth on the scale of a cell; not next to a thin wire)."""
         lo, hi = region
         if closed is None:
             closed = all(h != l for l, h in zip(lo, hi))
-        faces = self._faces_of(region, freqs, closed, direction)
+        if exact and (freqs is not None or self.complex):
+            raise coded(ValueError(T("the exact flux is a sum in time of real fields: no frequencies, no Bloch "
+                                     "phase")), "fdtd.exact_flux")
+        faces = self._faces_of(region, freqs, closed, direction, exact)
+        if not exact:
+            self._refuse_flux_near_wires(faces)
         mid = self._next_monitor
         self._monitors[mid] = {"kind": "flux", "region": (tuple(lo), tuple(hi)), "closed": closed, "faces": faces,
                                "freqs": None if freqs is None else np.asarray(freqs, float), "t": [], "p": [],
-                               "start": self.steps, "buf": None}
+                               "start": self.steps, "buf": None, "exact": bool(exact)}
         self._next_monitor += 1
         return mid
+
+    def _refuse_flux_near_wires(self, faces):
+        """The face-centred flux monitor averages a thin wire's sub-cell field (its 1/r field inside a cell) as if it
+        were smooth: a plane crossing a two-wire line measured 11-24 % less than V I (review EX3-lines W1). Refused
+        where a face's nodes touch a thin wire's edges or its modified nodes (``fdtd.flux_near_wire``): use
+        ``exact=True``, the scheme's own sum, or move the face more than a cell from the wire."""
+        if not getattr(self, "_wires", None):
+            return
+        wi = lum.build_wires(self)
+        marks = {}
+        for c, f in wi["fac"].items():
+            marks[c] = f != 1.0
+        for c, lst in list(wi["pec"].items()) + [(c, [i for i, _ in v]) for c, v in wi["resist"].items()]:
+            m = marks.setdefault(c, np.zeros(self.shape, bool))
+            for idx in lst:
+                m[idx] = True
+        for f in faces:
+            for store in (f.E, f.H):
+                for st in store.values():
+                    g = st["g"]
+                    m = marks.get(g.comp)
+                    if m is not None and bool(np.any(m[np.ix_(*g.idx)])):
+                        raise coded(ValueError(T("the flux monitor's face touches a thin wire, whose field varies "
+                                                 "within a cell: the face-centred average does not hold there; use "
+                                                 "exact=True or move the face more than a cell from the wire")),
+                                    "fdtd.flux_near_wire")
 
     def add_near2far(self, region, freqs) -> int:
         """Near-to-far-field transform from a closed box (place it in the scattered-field region of a plane wave, or
@@ -1930,6 +1967,46 @@ class FDTD:
         _ = xp
         return {"electric": We, "magnetic": Wm, "total": We + Wm, "magnetic_half_step": Wm_half}
 
+    def box_energy(self, region) -> float:
+        """The discrete field energy in a closed box of node planes (``region`` as for ``add_flux``) at t_n:
+        sum w (1/2 eps E^n.E^n + 1/2 mu H^{n-1/2}.H^{n+1/2}) dV, eps = dt/cb and mu = dt/db the update's own
+        coefficients (a thin wire's modified eps and mu included), H^{n+1/2} = H^{n-1/2} - db curl E^n, the weights
+        ``fdtd_monitors.box_weights`` (1/2 on the faces, 1/4 on the edges, 1/8 at the corners). With an ``exact`` flux
+        box on the same region, box_energy(t_{n+1}) - box_energy(t_n) = -dt (flux + the lumped elements' power inside)
+        at t_{n+1/2} (Poynting's theorem of the grid; the box inside the absorbing layers' edge, its media neither
+        conducting nor dispersive, no sources of J or M inside: else the balance has their terms). PEC edges (cb = 0)
+        carry no energy. Real fields."""
+        if self.complex:
+            raise coded(ValueError(T("the box's energy is a sum of real fields: no Bloch phase")), "fdtd.exact_flux")
+        lo, hi = region
+        idx_lo = [int(round(self.index_of(lo[u], u))) if u < self.dim else 0 for u in range(3)]
+        idx_hi = [int(round(self.index_of(hi[u], u))) if u < self.dim else 1 for u in range(3)]
+        for u in range(self.dim):
+            if idx_hi[u] <= idx_lo[u] or idx_lo[u] < 1 or idx_hi[u] > self.shape[u] - 2:
+                raise ValueError(T("the box needs hi > lo along every axis, inside the grid"))
+        U = 0.0
+        for c in self.comps:
+            rng, ws = mon.box_weights(self, c, idx_lo, idx_hi)
+            sl = tuple(slice(a, b) for a, b in rng)
+            W = ws[0][:, None, None] * ws[1][None, :, None] * ws[2][None, None, :]
+            f = backend.to_numpy(self.F[c])
+            if c[0] == "e":
+                cb = np.broadcast_to(backend.to_numpy(self.coef[c]["cb"]), self.shape)[sl]
+                live = cb != 0.0
+                eps = np.where(live, self.dt / np.where(live, cb, 1.0), 0.0)
+                U += 0.5 * float(np.sum(W * eps * f[sl] ** 2)) * self.dV
+            else:
+                db = np.broadcast_to(backend.to_numpy(self.coef[c]["db"]), self.shape)[sl]
+                curl = np.zeros(f[sl].shape)
+                for (v, src, sign) in self._terms[c]:
+                    S = backend.to_numpy(self.F[src])
+                    sh = list(sl)
+                    sh[v] = slice(sl[v].start + 1, sl[v].stop + 1)
+                    curl += sign * (S[tuple(sh)] - S[sl]) * self.rd
+                h1 = f[sl] - db * curl
+                U += 0.5 * float(np.sum(W * (self.dt / db) * f[sl] * h1)) * self.dV
+        return U
+
     def set_field(self, comp: str, values):
         """Set a component on its nodes (initial conditions; ``values`` broadcastable to the grid's 2-D or 3-D shape,
         or a callable of the node coordinates). E at t, H at t - dt/2 (the solver's staggering)."""
@@ -2074,7 +2151,8 @@ class FDTD:
         n = self.steps
         t_h = (n + 0.5) * self.dt  # H^{n+1/2}
         t_e = (n + 1) * self.dt  # E^{n+1}
-        flux_mons = [m for m in self._monitors.values() if m["kind"] == "flux"]
+        flux_mons = [m for m in self._monitors.values() if m["kind"] == "flux" and not m.get("exact")]
+        exact_mons = [m for m in self._monitors.values() if m["kind"] == "flux" and m.get("exact")]
         for m in flux_mons:
             for f in m["faces"]:
                 f.h_before(self)
@@ -2093,6 +2171,9 @@ class FDTD:
             m["buf"] = b
             b["p"].append(p)
             b["t"].append(n * self.dt)
+        for m in exact_mons:
+            for f in m["faces"]:
+                f.e_before(self)
         for m in self._monitors.values():
             if m["kind"] in ("flux", "near2far"):
                 for f in m["faces"]:
@@ -2124,6 +2205,12 @@ class FDTD:
         self._apply_hard("e", t_e)
         for c, d in self.disp.items():
             self._disp_debye(c, d, pre[c])
+        for m in exact_mons:
+            p = sum(f.exact_flux(self) for f in m["faces"])
+            b = m.setdefault("buf", None) or {"p": [], "t": []}
+            m["buf"] = b
+            b["p"].append(p)
+            b["t"].append(t_h)
         self.steps += 1
         self.t = self.steps * self.dt
         self._record_reference()
@@ -2604,6 +2691,7 @@ class FDTD:
                          freqs=None if m["freqs"] is None else np.array(m["freqs"]), start=m["start"],
                          closed=m.get("closed", True),
                          direction=m["faces"][0].sign if (m["kind"] == "flux" and not m.get("closed", True)) else None,
+                         exact=bool(m.get("exact", False)),
                          faces=[{t: (s["acc"].host().copy() if s["acc"] is not None else None)
                                  for store in (f.E, f.H) for t, s in [(("e" if store is f.E else "h") + str(tt), ss)
                                                                       for tt, ss in store.items()]}
@@ -2692,7 +2780,7 @@ class FDTD:
                 mm["t"], mm["v"] = list(m["t"]), list(m["v"])
             else:
                 if k == "flux":
-                    mid = o.add_flux(m["region"], m["freqs"], m["closed"], m.get("direction"))
+                    mid = o.add_flux(m["region"], m["freqs"], m["closed"], m.get("direction"), m.get("exact", False))
                 else:
                     mid = o.add_near2far(m["region"], m["freqs"])
                 mm = o._monitors.pop(mid)

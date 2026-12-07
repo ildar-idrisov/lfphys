@@ -1,0 +1,29 @@
+F1 ------------------------------------------------------------------------------------------------------
+  alive 71653, going backwards 19; to_plane ok for 0 of them
+  _carry places the backward rays at |y| up to nan mm
+  image_planes: binned / flux_out = 0.999992; to_plane-ok share of an independent sample 0.999941
+  spot: 0 backward rays among 71620; finite positions of them 0; centroid y -25.9468 mm, rms 108.3947 mm
+F3 ------------------------------------------------------------------------------------------------------
+   64²: 0.019634954085 mlm, +2.220e-16 of pi r^2
+   96²: 0.019634954085 mlm, -2.220e-16 of pi r^2
+  128²: 0.019634954085 mlm, +0.000e+00 of pi r^2
+  192²: 0.019634954085 mlm, +4.441e-16 of pi r^2
+  384²: 0.019634954085 mlm, +2.220e-16 of pi r^2
+F4 ------------------------------------------------------------------------------------------------------
+  scene_of -10.0 D: built, t 2.0000 mm, edge 6.0269 mm, spectacle -10.00 D, plano-concave
+    check_params: accepted
+  scene_of +3.5 D: built, t 2.3608 mm, edge 1.0000 mm, spectacle +3.50 D, plano-convex
+    check_params: accepted
+  scene_of +4.0 D: built, t 2.5574 mm, edge 1.0000 mm, spectacle +4.00 D, plano-convex
+    check_params: accepted
+  scene_of +6.0 D: built, t 3.3542 mm, edge 1.0000 mm, spectacle +6.00 D, plano-convex
+    check_params: accepted
+  scene_of +10.0 D: built, t 5.0269 mm, edge 1.0000 mm, spectacle +10.00 D, plano-convex
+    check_params: accepted
+F5 ------------------------------------------------------------------------------------------------------
+  pupil 8.0, auto, axis none: check_params accepted
+    auto: A 4.1161 D, at_bound False, {'A_limit': 9.19846248626709}
+  pupil 7.5, auto, axis none: check_params accepted
+    auto: A 4.1550 D, at_bound False, {'A_limit': 9.588016510009766}
+  pupil 8.0, 8, axis none: check_params accepted
+  pupil 8.0, auto, axis accommodation: check_params Refusal: with a pupil of 8 mm the model eye can accommodate only up to 9.20 D (a stronger accommodation would put its iris beyond the lens), not 10 D. What to change: a smaller pupil, or a weaker accommodation

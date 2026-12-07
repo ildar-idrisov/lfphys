@@ -841,7 +841,7 @@ slope −0.991. Part 3: the slope within 3 % of 1 (1.004); against d/d′ no lin
 is as sharp; with a 5 mm pupil a lens one step off blurs more. Every way gives its stated outcome; the lab has no random
 draw, so seeds 2–4 give the same.
 
-**Sizes and cost** (§6 against the final private build of 2026-12-05): the world 8.05 MB (≈ 10.2): `flash` 0.19 MB
+**Sizes and cost** (§6 against the final private build of 2026-12-05; the rebuild of 2026-12-06 after the reviews: the world 7.28 MB, «The eye» 1.60 MB with its largest point 127 kB, now under the 150 kB target, `lab.glasses` 0.80 MB, the rest unchanged): the world 8.05 MB (≈ 10.2): `flash` 0.19 MB
 (≈ 0.4), Explore «Lens and screen» 4.53 MB (≈ 5.9), «The eye» 1.75 MB (≈ 1.6; two points of 160 and 158 kB over the
 150 kB target, accepted: `visualizations/RULES.md` §10 «Budgets»), `lab.far` 0.16 MB (≈ 1.5), `lab.glasses`
 1.42 MB (≈ 0.7); 0 refused. CPU 116 s a point of the strip at 1152 rays on four threads (§6: 42–130 s on the
@@ -849,9 +849,37 @@ prototype), the whole build about 1.5 h of wall time on six cores; a live point 
 former CPU limit of 120 s, which is now the atlas's own (3 × the measured CPU per point: 356 s for the strip, 131 s for
 the eye; step I-F, `STATUS.md` V55 (p)).
 
-**Reviews.** None yet. §8 plans R-L-E (E-L1 … E-L4) and R-L-W (F-L and S36), each of what is new only (the diff from
-9f60408 to the EX3 commit), by agents who wrote none of it; then the processing by other agents (`STATUS.md`
-V55).
+**After the review EX3-optics (2026-12-06).** R-L-E and R-L-W were made as one internal review of the optics part of
+the EX3 commit 7eaa6d6 (the lens engine E-L1 … E-L4, F-L and S36), processed by another agent
+(`reviews/archive/2026-12-06_internal_EX3-optics/RESPONSE.md`): nine findings, all fixed. What changes against the
+notes above and the built atlases (each S36 atlas is rebuilt by the integrator; the engine's change re-keys every
+world):
+
+| item | before | after | status |
+|---|---|---|---|
+| rays leaving the last surface backwards (D_z ≤ 0; a ball-like lens, a point far off the axis) | carried «forward» onto the screens behind (a centroid moved by metres; 7·10⁻³ of a point's light in the review's case) | reach no screen (`imaging`, as `Rays.to_plane`), not counted in `flux_out` | [error in earlier] |
+| the retinal image's light (Lab work part 4) | the PSF's light outside the image's window put back into it: ×1.14 … ×3.3 too bright | absolute: that light leaves the window, the light of points outside blurring into it is counted | [error in earlier] |
+| the wave PSF through a front lens (the magnifier, a spectacle lens) | the entrance grid over the front lens's whole aperture: about ten entrance rays across the eye's pupil, most nodes of the 64² pupil empty, 12–14 % of the light within 20 µm of the point | the grid redrawn over the light that passes: 96–98 % within 20 µm, as without a front lens (every scene with a front lens; measured on the magnifier at 80 mm and a −4 D spectacle lens) | [error in earlier], found while processing F2 |
+| the exact rays' PSF of a strongly defocused point | one grid of 4608 rays: 60 … 1114 reach the retina | grids added until 8000 reach it, launched over the light that passes (a disc redrawn round the rays of a first grid that reach the retina): its power the quadrature's to 6·10⁻⁴, its rms and window share those of 200 000 rays over the whole disc to 3·10⁻⁴ and 0.002 | [error in earlier], found while processing F2 |
+| «Light on the screen's central 5 mm» | the pixels whose centres lie in the disc, whole: +1.0 % (384²), +3.5 % (96², 192²), +7.4 % (64²) of π r² for a uniform light, a 4 % jump at 20 mm | each pixel by its exact area in the disc: π r² at every resolution | [error in earlier] |
+| the live spectacle lens −10 … +10 D | 2 mm thick, refused above +3.5 D by an unhinted error; called «plano-concave» at every power | a plus lens thickened to a 1 mm edge (+10 D: 5.03 mm; a stated rule), named by its sign, the scene built in `check_params` | [error in earlier] |
+| the Arizona eye at 7.5–8 mm with «auto» | the scan reached an accommodation the model refuses (from 9.6 / 9.2 D) and the run failed | `eye.accommodation_limit`: the scan and the paraxial reference stay within the range, said in the drawer; the frames 0 … 10 D refused for such a pupil | [error in earlier] |
+| the «airy» and «ghost» notes under the green filter | «at 680 nm»; the ghost at 535 nm against R² at 560 nm | the light's longest wavelength (571 nm); R² at the ghost's own wavelength | [error in earlier] text |
+| «Height of the «F» on the screen» before the lens | the constant 24.0 without a word | the same value, stated in the drawer as the picture's own height (the light of a point spreads symmetrically about it) | [neutral] |
+
+**The cost of these fixes** (measured 2026-12-06, one point at a time on an otherwise idle container, 4 CPUs). The
+strip is unchanged: one wavelength's trace 3.14 s before and after, Explore «Lens and screen» point 0 99.5 s of CPU
+before and 91.6 s after, `lab.far` point 2 182 s and 130 s. The 119 → 576 s a point of the integrator's re-record of
+2026-12-06 was the host's load, not the code: two identical points run at once took about 204 s of CPU each against
+about 95 s alone. The eye is dearer: the fuller pupil of `pupil_field` (about 3 000 aimed nodes instead of about 450)
+costs 5–13 s a point, needed for the accuracy; the rays' PSF first launched its rays over the whole front lens (about
+1.4·10⁶ a kernel through the magnifier), now over the light that passes. Points before → after the fixes, then with
+the launch over the passing light: «The eye» magnifier 48.4 → 146.5 → 57.4 s, direct 43.3 → 54.2 → 39.7 s; `lab.glasses`
+19.6 → 44.3 → 22.9 s and 18.5 → 44.4 → 22.0 s; the readouts and checks identical, the retinal images within their
+sampling noise (the redrawn launch's own images 0.1–0.5 % apart between samples, the earlier launch's 0.4–2 %).
+
+**Reviews.** The optics part of EX3 (R-L-E and R-L-W of §8) was reviewed on 2026-12-06 and processed the same day
+(above).
 
 ## Appendix A. Computations made for this design (2026-11-29)
 

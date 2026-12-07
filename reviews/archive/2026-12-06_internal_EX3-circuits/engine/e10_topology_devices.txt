@@ -1,0 +1,5 @@
+(a) device transformer, floating secondary, dc: RuntimeError code=circuit.no_dc: no DC operating point found at t = 0 s (Newton, gmin stepping and source stepping failed)
+(b) Coupled windings, floating secondary, dc: ValueError code=circuit.floating_node: nodes without a DC path to ground: s1, s2
+(a) device transformer, floating secondary, transient: RuntimeError code=circuit.no_dc: no DC operating point found at t = 0 s (Newton, gmin stepping and source stepping failed)
+(b) Coupled windings, floating secondary, transient: ValueError code=circuit.floating_node: nodes without a DC path to ground: s1, s2
+(c) MOSFET with its gate connected to nothing, dc: RuntimeError code=circuit.no_dc: no DC operating point found at t = 0 s (Newton, gmin stepping and source stepping failed)

@@ -1,0 +1,11 @@
+L = 25.300 uH, Q_oss(400) = 99.60 nC, E_oss(400) = 2.000 uJ
+displayed: '½·L·I² = 2·Q_oss(400 V)·400 V = 79.7 µJ ... I = 1.77 A' -> ½·L·I² actually = 39.8 µJ
+displayed: 'from 2·E_oss (a linear C_oss) 8 µJ: 0.562 A' -> 2·E_oss = 4 µJ, ½·L·I² = 4 µJ
+swing 400 V ->   0.0 V: energy   39.84 uJ, primary current 1.775 A, output 39.0 A (58 % of 67 A) [no i_m, no ripple]
+swing 400 V ->   4.0 V: energy   26.20 uJ, primary current 1.439 A, output 31.7 A (47 % of 67 A) [no i_m, no ripple]
+swing 400 V ->   8.7 V: energy   16.96 uJ, primary current 1.158 A, output 25.5 A (38 % of 67 A) [no i_m, no ripple]
+swing 400 V ->  15.0 V: energy    9.47 uJ, primary current 0.865 A, output 19.0 A (28 % of 67 A) [no i_m, no ripple]
+swing 400 V ->  25.0 V: energy    3.75 uJ, primary current 0.544 A, output 12.0 A (18 % of 67 A) [no i_m, no ripple]
+C_oss charge below 25 V: 91.7 nC of 99.6 nC (92 %)
+choke 3.09 uH: ripple >= 5.06 A pp; i_choke,max/n = 3.160 A
+choke 2.05 uH: ripple >= 7.63 A pp; i_choke,max/n = 3.219 A

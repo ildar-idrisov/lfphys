@@ -55,7 +55,7 @@ from lfphys.theories.approx import circuits as K
 
 __all__ = ["ABOUT", "INSTRUMENTS", "FUSE_CURVES", "TimeCurrentFuse", "Multimeter", "Reading", "Oscilloscope",
            "LabSupply", "FunctionGenerator", "school_ac_supply", "transformer_equivalent", "transformer_t_equivalent", "first_order",
-           "window_stats", "clearing_time", "AVG_TO_RMS"]
+           "window_stats", "clearing_time", "curve_end", "AVG_TO_RMS"]
 
 ABOUT = {
     "layer": "theories", "kind": "model",
@@ -72,8 +72,8 @@ ABOUT = {
                   "frequency dependence beyond them, the AC voltage input's coupling capacitor not modelled); the "
                   "display's response and the oscilloscope's bandwidth as single poles with the printed 80 % time "
                   "and −3 dB frequency; a fuse's clearing by a damage integral over its total-clearing curve "
-                  "(Miner's rule), adiabatic (constant I²t) above the curve's 10 ms point and not clearing below the "
-                  "curve's lowest current; the supply's output capacitor and control loop and the transformer's "
+                  "(Miner's rule), adiabatic (constant I²t) above the curve's 10 ms point, and below the curve's lowest "
+                  "current (where the sheet gives no clearing time) not clearing, an assumption; the supply's output capacitor and control loop and the transformer's "
                   "magnetising inductance and copper temperature not modelled, its core loss a constant resistance "
                   "(the no-load loss) and its winding capacitance a typical value of its class (Hagerman 1994); the "
                   "generator's 12 ns edges not modelled"),
@@ -127,8 +127,10 @@ FUSE_CURVES = {
 
 class _Curve:
     """t_c(I) of a total-clearing curve: log–log interpolation between the points; above the curve's largest current
-    (its 10 ms point) t_c = I²t₁₀/I² (adiabatic melting: a constant I²t); below the smallest current the fuse does
-    not clear (t_c = ∞: the sheet shows none, and the meter's fuse carries its rating indefinitely)."""
+    (its 10 ms point) t_c = I²t₁₀/I² (adiabatic melting: a constant I²t); below the smallest current (the curve's end,
+    1.235 A at 293 s for the 0.44 A fuse) the sheet gives no clearing time, and the model does not clear there
+    (t_c = ∞: an assumption, ``curve_end``). [error in earlier] (review EX3-circuits E10) this was said as a fact,
+    «the meter's fuse carries its rating indefinitely», and read as «never clears» for 100–280 % of the rating."""
 
     def __init__(self, key):
         d = FUSE_CURVES[key]
@@ -168,10 +170,20 @@ class _Curve:
 
 
 def clearing_time(key: str, current: float) -> float:
-    """The total-clearing time of a fuse of ``FUSE_CURVES`` at a constant current (s; ``math.inf`` below its curve)."""
+    """The total-clearing time of a fuse of ``FUSE_CURVES`` at a constant current (s; ``math.inf`` below its curve:
+    not given by the sheet, ``curve_end``)."""
     if key not in FUSE_CURVES:
         raise _bad(T("unknown fuse {key}", key=str(key)))
     return _Curve(key).time(current)
+
+
+def curve_end(key: str) -> tuple:
+    """(I, t) of a fuse curve's last point (its smallest current and longest time): below I the sheet gives no clearing
+    time, so a clearing time there is unknown, not infinite."""
+    if key not in FUSE_CURVES:
+        raise _bad(T("unknown fuse {key}", key=str(key)))
+    t, i = min(FUSE_CURVES[key]["points"], key=lambda p: p[1])
+    return float(i), float(t)
 
 
 class TimeCurrentFuse(K.Element):
@@ -373,14 +385,14 @@ INSTRUMENTS = {
         "kind": "fuse", "curve": "dmm_b_44_100",
         "title": T("Fuse Bussmann DMM-B-44/100 (0.44 A, 1000 V, fast-acting)"),
         "values": T("total clearing at 2.296 A in 10 ms, 1.851 A in 0.1 s, 1.547 A in 1 s, 1.387 A in 10 s, 1.266 A "
-                    "in 100 s; the curve ends at 293 s and 1.235 A; carries 100 % of its rating indefinitely"),
+                    "in 100 s; the curve ends at 293 s and 1.235 A (no clearing time given below 1.235 A)"),
         "basis": _FUSE_BASIS,
     },
     "fuse_dmm_b_11a": {
         "kind": "fuse", "curve": "dmm_b_11a",
         "title": T("Fuse Bussmann DMM-B-11A (11 A, 1000 V, fast-acting)"),
         "values": T("total clearing at 159.2 A in 10 ms, 103.3 A in 0.1 s, 70.43 A in 1 s, 43.54 A in 10 s, 25.71 A "
-                    "in 100 s; the curve ends at 243 s and 21.06 A"),
+                    "in 100 s; the curve ends at 243 s and 21.06 A (no clearing time given below 21.06 A)"),
         "basis": _FUSE_BASIS,
     },
     "tek_tds2002b": {

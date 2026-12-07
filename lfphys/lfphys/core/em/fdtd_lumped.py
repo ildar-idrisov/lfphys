@@ -52,7 +52,9 @@ mu0 = c = 1, so a resistance is in units of eta0 = 376.73 ohm, a current in unit
 ``fdtd`` converts.
 
 **Measured** (``tests/test_fdtd_lumped.py``, 2026-11-29): a two-wire line 10 cells apart has Z0 = (eta0/pi)
-acosh(D/2a) to -0.04...-0.05 % for a = 0.01...0.3 dx and for the one-cell wire (Railton's constant: +0.6...+1.3 %); its
+acosh(D/2a) to -0.006...-0.027 % for a = 0.01...0.3 dx and -0.019 % for the one-cell wire, -0.0017 % at 20 cells per D
+(a = 0.02 dx; Railton's constant: +0.66 % at a = 0.01 dx) [review EX3-lines E5: the -0.04...-0.05 % stated before were
+stale, the code is better]; its
 TEM wave keeps the grid's axial speed (the residual in an open line, +3e-3 in k at 10 cells per D, is the radiating
 current the source launches: the one-cell wire shows +5e-3); a centre-fed dipole (a = 0.004 L) has its resistance at
 resonance within 1 % of Hallen's equation with the exact kernel, while its resonance lies 4.2 % (25 cells per length)

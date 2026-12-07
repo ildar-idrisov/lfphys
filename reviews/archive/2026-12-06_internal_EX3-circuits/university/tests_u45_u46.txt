@@ -1,0 +1,8 @@
+platform linux -- Python 3.11.17, pytest-9.1.1, pluggy-1.7.0
+rootdir: /lf/visualizations
+collected 41 items
+
+u45_power_electronics/tests/test_u45_screens.py .....................    [ 51%]
+u46_electrons_in_wire/tests/test_u46_screens.py ....................     [100%]
+
+======================== 41 passed in 472.81s (0:07:52) ========================

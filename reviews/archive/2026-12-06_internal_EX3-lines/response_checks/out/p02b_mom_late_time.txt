@@ -1,0 +1,12 @@
+n_per_length 32, ratio 1.2, d0 0.05 (91 s)
+  t =   1000.0 s: I_load 3.6471820121 uA, line theory 3.6471205193 uA, difference +1.686e-05
+  t =   3162.3 s: I_load 3.6467389462 uA, line theory 3.6467682611 uA, difference -8.039e-06
+  t =  10000.0 s: I_load 3.6467714788 uA, line theory 3.6467682611 uA, difference +8.823e-07
+n_per_length 16, ratio 1.1, d0 0.05 (108 s)
+  t =   1000.0 s: I_load 3.6473454308 uA, line theory 3.6471205193 uA, difference +6.167e-05
+  t =   3162.3 s: I_load 3.6469192690 uA, line theory 3.6467682611 uA, difference +4.141e-05
+  t =  10000.0 s: I_load 3.6467668114 uA, line theory 3.6467682611 uA, difference -3.975e-07
+n_per_length 16, ratio 1.2, d0 0.025 (47 s)
+  t =   1000.0 s: I_load 3.6471491634 uA, line theory 3.6471205193 uA, difference +7.854e-06
+  t =   3162.3 s: I_load 3.6468366401 uA, line theory 3.6467682611 uA, difference +1.875e-05
+  t =  10000.0 s: I_load 3.6467856558 uA, line theory 3.6467682611 uA, difference +4.770e-06

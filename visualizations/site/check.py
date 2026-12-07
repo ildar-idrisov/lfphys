@@ -27,7 +27,12 @@
   with its files (the base's size and sha256, each point's size and hash8, the grid's size, a state naming no
   refusal), or it counts a check that ends failed (``check_atlases``).
 
-It warns on an index entry or a recording file the registry does not ask for (F13; ``build.py`` copies only the plan's).
+* the «new» badge's list ``static/assets/news.json`` (``site/news.py``; the owner, 2026-12-05) is missing or malformed,
+  has an entry without a date (``build.py`` dates them), names a world or a screen the site's catalogue has not, or
+  leaves out one of the catalogue's (the registry's own worlds; a new world's entry covers its screens).
+
+It warns on an index entry or a recording file the registry does not ask for (F13; ``build.py`` copies only the plan's),
+and on the entries of ``player/assets/news.json`` not public yet (``null``: their date is set at the deploy).
 
     python3 site/check.py SITE [--base /lfphys/] [--allow-missing]
 
@@ -43,6 +48,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import news as N  # noqa: E402
 import sitelib as L  # noqa: E402
 
 from lfviz import registry  # noqa: E402
@@ -176,6 +182,46 @@ def check_files(site: Path, man: dict, rep: Report):
                     rep.fail(f"api/recordings.json: expected[{vid}] differs from the registry's keys now")
             for vid in sorted(set(exp) - set(L.demo_worlds())):
                 rep.fail(f"api/recordings.json: expected names {vid}, not a world with recordings")
+
+
+def check_news(site: Path, rep: Report):
+    """The «new» badge's list (``site/news.py``): the site's copy there, well formed and dated, naming every world and
+    screen of the site's catalogue (the registry's own worlds, not the test worlds of ``LFVIZ_EXTRA``) and nothing
+    else; the source's entries not public yet are a warning (their date is set at the deploy)."""
+    rel = "static/assets/news.json"
+    try:
+        news = N.read(site / rel)
+    except (OSError, ValueError):
+        rep.fail(f"{rel} is missing or not JSON (player/assets/news.json; site/news.py)")
+        return
+    try:
+        cat = json.loads((site / "api" / "viz.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cat = []
+    own = {}
+    for d in cat if isinstance(cat, list) else []:
+        vid = d.get("id")
+        if not vid:
+            continue
+        try:
+            mine = registry.folder(vid).resolve().parent == registry.ROOT
+        except KeyError:
+            mine = True
+        if mine:
+            own[vid] = [s.get("id") for s in d.get("screens") or []]
+    for p in N.problems(news, own):
+        rep.fail(f"{rel}: {p}")
+    if isinstance(news, dict) and N.undated(news):
+        rep.fail(f"{rel}: entries without a date ({', '.join(N.undated(news))}): site/build.py dates them")
+    try:
+        src = N.read(N.NEWS)
+    except (OSError, ValueError):
+        src = {}
+    und = N.undated(src) if isinstance(src, dict) else []
+    if und:
+        day = ((news.get("new") or {}) if isinstance(news, dict) else {}).get(und[0])
+        rep.warn(f"player/assets/news.json: not public yet (null): {', '.join(und)}; this site's copy dates them "
+                 f"{day} (the build's day): at the deploy set the deploy's date in the file (site/README.md)")
 
 
 _PLANS: dict = {}
@@ -375,6 +421,7 @@ def check(site: Path, base: str = "/lfphys/", allow_missing: bool = False) -> Re
         rep.fail(f"the site was built for the base {man.get('base')!r}, not {base!r}")
     check_pages(site, base, rep, man)
     check_files(site, man, rep)
+    check_news(site, rep)
     check_recordings(site, man, rep, allow_missing)
     rep.total = check_budgets(site, rep)
     return rep

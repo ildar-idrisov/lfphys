@@ -49,6 +49,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
+from lfphys.core import data as D
 from lfphys.i18n import T
 from lfphys.theories.approx import circuits as K
 from lfphys.theories.models import circuit_devices as CD
@@ -67,6 +68,7 @@ CAPS = {47: "UPW1J470MPD", 100: "UPW1V101MPD", 220: "UPW1V221MPD", 470: "UPW1V47
         2200: "UPW1V222MHD"}
 C_TOL = 0.20               # Nichicon UPW: «Capacitance Tolerance ± 20% at 120Hz, 20˚C»
 LOADS = {"r1k": 1000.0, "r100": 100.0, "lamp": None}
+LOAD_MARKS = {"r1k": 1000.0, "r100": 100.0}    # the resistors' markings, as the bench's labels read (the second method)
 FILTERS = ("none", "diode", "diode_c", "bridge", "bridge_c")
 DC_V, DC_RANGE, DC_LIMIT = 9.0, "15V", 2.0
 NMRR = 1e-3                # Fluke 83V/87V DC volts: normal-mode rejection > 60 dB at 50 or 60 Hz
@@ -437,22 +439,6 @@ class Rectifier:
         k = int(round((t % PERIOD) / PERIOD * N_PER))
         return 0 if k >= N_PER else k
 
-    def charge_balance(self) -> tuple:
-        """Over the steady period: the charge the rectifier delivered to the output node (the diodes' currents into it,
-        or the supply's without a filter) against the charge that left it (the load, the capacitor's leakage through its
-        own current, the probe and the meter): (in, out) in coulombs per period."""
-        s = self.s
-        q = lambda a: float(np.trapezoid(a, self.t)) if hasattr(np, "trapezoid") else float(np.trapz(a, self.t))
-        if s.filter == "none":
-            q_in = -q(np.asarray([self.drawn_currents(k)[self.src] for k in range(self.t.size)]))
-            q_out = q(self.i[self.load]) + q(self.i["P1"] + self.i["P1.C"]) + q(self.i["P2"] + self.i["P2.C"]) + \
-                q(self.i["VM1"] + self.i["VM1.C"]) + q(self.i["VM2"] + self.i["VM2.C"])
-            return q_in, q_out
-        q_in = q(self.i["D1"]) + (q(self.i["D2"]) if s.bridge else 0.0)
-        q_out = q(self.i[self.load]) + q(self.i["P2"] + self.i["P2.C"]) + q(self.i["VM2"] + self.i["VM2.C"]) + \
-            (q(self.i["C1"]) if s.has_c else 0.0)
-        return q_in, q_out
-
 
 @dataclass(frozen=True)
 class RCSetup:
@@ -656,11 +642,125 @@ def _phasor(b: Rectifier) -> complex:
     return complex(va)
 
 
+def radau_period(b: Rectifier, rtol: float = 1e-9) -> dict:
+    """The AC bench's shown period integrated a second way (a second method beside the engine's MNA and TR-BDF2): the
+    circuit written here as an ODE in its own states — the transformer's two leakage currents, the terminal nodes (a; b
+    under a bridge) and the output node with the constant capacitance matrix of the winding, the probes and the meters,
+    each diode's junction voltage behind its RS (its static law, depletion and diffusion charges: ``Diode`` built here
+    from Vishay's model, ``D1N4007``), the capacitor's plate behind its ESR (its marked capacitance, its leakage), the
+    lamp's temperature — integrated by SciPy's Radau from the world's start state over the period. The parts' values are
+    taken from their sources and markings, not from the bench's circuit, so a part built wrong there shows here.
+    [review EX3-circuits S4: the rectifiers on AC had no physics check in the world; three mutations — C halved, the
+    diode's IS ×100, a 2 kΩ load labelled 1 kΩ — kept every check green.] Returns dict(t, v_out, v_a, success)."""
+    from scipy.integrate import solve_ivp
+    s = b.s
+    U = b.unknowns
+    x0 = b.x_start
+    tn = M.transformer_t_equivalent(SUPPLY, F_MAINS)
+    d = CD.Diode(CD.D1N4007, 300.15)
+    pr = M.INSTRUMENTS["tek_p2220"]["data"][10]
+    mm = M.INSTRUMENTS["fluke_87v"]["data"]
+    Rh, Lh, Rfe, Cw = tn["R_half"], tn["L_half"], tn["R_fe"], tn["C_w"]
+    Ep, ph, w = tn["E_rms"] * math.sqrt(2.0), math.radians(tn["E_phase_deg"]), 2.0 * math.pi * F_MAINS
+    nodes = ["a"] + (["b"] if s.bridge else []) + (["p"] if s.out != "a" else [])
+    n = len(nodes)
+    ix = {k: i for i, k in enumerate(nodes)}
+    Cn = np.zeros((n, n))
+    Gn = np.zeros((n, n))
+
+    def branch(a_, b_, g, c):          # a conductance g and a capacitance c between two nodes (or ground "0")
+        for (p_, q_, sg) in ((a_, a_, 1), (b_, b_, 1), (a_, b_, -1), (b_, a_, -1)):
+            if p_ in ix and q_ in ix:
+                Gn[ix[p_], ix[q_]] += sg * g
+                Cn[ix[p_], ix[q_]] += sg * c
+    bb = "b" if s.bridge else "0"
+    branch("a", bb, 1.0 / mm["R_in"], mm["C_in"] + Cw)        # meter 1 and the winding capacitance
+    branch("a", "0", 1.0 / pr["R"], pr["C"])                   # CH1
+    out = s.out
+    branch(out, "0", 1.0 / pr["R"], pr["C"])                   # CH2
+    branch(out, "0", 1.0 / mm["R_in"], mm["C_in"])             # meter 2
+    if s.load != "lamp":
+        branch(out, "0", 1.0 / LOAD_MARKS[s.load], 0.0)
+    Cinv = np.linalg.inv(Cn)
+    dio = {"D1": ("a", "p"), "D2": ("b", "p"), "D3": ("0", "a"), "D4": ("0", "b")}
+    dlist = [(k, *dio[k]) for k in s.diodes]
+    cap = None
+    if s.has_c:
+        part = CAPS[s.C_uF]
+        el = CD.electrolytic(part, 100.0)
+        cap = (s.C_uF * 1e-6, el["esr"], el["r_leak"])          # the marked capacitance
+    f = b.filament
+    # the state: i1, i2, node voltages, the diodes' junction voltages, the plate, the filament's temperature
+    k_n = 2
+    k_d = k_n + n
+    k_c = k_d + len(dlist)
+    k_T = k_c + (1 if cap else 0)
+    size = k_T + (1 if f is not None else 0)
+
+    def V(y, node):
+        return 0.0 if node == "0" else y[k_n + ix[node]]
+
+    def rhs(t, y):
+        dy = np.zeros(size)
+        i1, i2 = y[0], y[1]
+        vab = V(y, "a") - V(y, bb)
+        dy[0] = (Ep * math.sin(w * t + ph) - Rh * i1 - Rfe * (i1 - i2)) / Lh
+        dy[1] = (Rfe * (i1 - i2) - vab - Rh * i2) / Lh
+        inj = np.zeros(n)                       # currents into the nodes from the non-capacitive branches
+        inj[ix["a"]] += i2
+        if s.bridge:
+            inj[ix["b"]] -= i2
+        for m, (name, an, ca) in enumerate(dlist):
+            u = y[k_d + m]
+            i_d = (V(y, an) - V(y, ca) - u) / d.rs
+            ij, _g, _q, cq = d._scalar(float(u))
+            dy[k_d + m] = (i_d - ij) / cq
+            if an in ix:
+                inj[ix[an]] -= i_d
+            if ca in ix:
+                inj[ix[ca]] += i_d
+        if cap is not None:
+            C, esr, rl = cap
+            vc = y[k_c]
+            ic = (V(y, out) - vc) / esr
+            inj[ix[out]] -= ic
+            dy[k_c] = (ic - vc / rl) / C
+        if f is not None:
+            Tf = y[k_T]
+            u = V(y, out)
+            R = f.resistance(min(max(Tf, 293.15), 3695.0))
+            inj[ix[out]] -= u / R
+            dy[k_T] = (u * u / R - f.radiated_power(Tf)) / (f.mass * D.tungsten_cp(Tf))
+        vn = y[k_n:k_n + n]
+        dy[k_n:k_n + n] = Cinv @ (inj - Gn @ vn)
+        return dy
+
+    y0 = np.zeros(size)
+    y0[0], y0[1] = x0[U.index("AC.L1.i")], x0[U.index("AC.L2.i")]
+    for k in nodes:
+        y0[k_n + ix[k]] = x0[U.index(k)]
+    for m, (name, an, ca) in enumerate(dlist):
+        y0[k_d + m] = x0[U.index(f"{name}.j")] - (0.0 if ca == "0" else x0[U.index(ca)])
+    if cap is not None:
+        y0[k_c] = x0[U.index("C1.m")]
+    if f is not None:
+        y0[k_T] = x0[U.index("L1.T")]
+    atol = np.full(size, 1e-7)
+    atol[:2] = 1e-9
+    if f is not None:
+        atol[k_T] = 1e-6
+    sol = solve_ivp(rhs, (0.0, PERIOD), y0, method="Radau", t_eval=b.t, rtol=rtol, atol=atol)
+    return {"t": sol.t, "v_out": sol.y[k_n + ix[out]], "v_a": sol.y[k_n + ix["a"]], "success": bool(sol.success)}
+
+
+#: the AC rectifiers' second method: the largest |v_out − v_out(Radau)| over the period, relative to the output's peak
+RADAU_TOL = 2e-5
+
+
 def second_method(b: Rectifier) -> dict | None:
-    """The world's check against a second method for the set-ups that have one: the DC bench's output by its own nodal
-    equations; the AC bench without a filter on a resistor by phasors; a lamp's energy balance over the period. The
-    rectifiers on AC have none in the world (``tests/test_s32_bench.py`` compares them with an independent Radau
-    integration)."""
+    """The world's check against a second method: the DC bench's output by its own nodal equations; the AC bench
+    without a filter on a resistor by phasors; every other AC bench (the rectifiers, the lamp) by an independent Radau
+    integration of its shown period (``radau_period``)."""
     s = b.s
     if s.source == "dc":
         x = _dc_newton(b)
@@ -677,19 +777,17 @@ def second_method(b: Rectifier) -> dict | None:
                 "unit": "V", "tol": 1e-5,
                 "note": T("the T-network, the load, the probes and the meters solved by phasors at 50 Hz; the rms of the "
                           "computed samples is exact for their straight segments (10 µs apart)")}
-    if s.load == "lamp":
-        f = b.filament
-        u = b.v[s.out]
-        i = b.i["L1"]
-        trap = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
-        p_el = float(trap(u * i, b.t))
-        p_rad = float(trap(np.asarray(f.radiated_power(b.T_f), float), b.t))
-        dH = float(f.heat(b.T_f[-1]) - f.heat(b.T_f[0]))
-        return {"id": "second", "label": T("filament's energy over the period"), "value": p_el,
-                "ref": p_rad + dH, "unit": "J", "tol": 1e-5,
-                "note": T("the electric energy the filament took over the period against the energy it radiated and the "
-                          "change of its heat (its temperature at the period's ends)")}
-    return None
+    ref = radau_period(b)
+    v = b.v[s.out]
+    peak = float(np.max(np.abs(ref["v_out"])))
+    worst = float(np.max(np.abs(v - ref["v_out"]))) / peak if ref["success"] else math.inf
+    return {"id": "second", "label": T("output voltage against an independent integration"), "value": worst,
+            "ref": None, "unit": "", "tol": RADAU_TOL, "ok": worst <= RADAU_TOL,
+            "note": T("the largest difference over the shown period between the output and the same bench written as "
+                      "an ODE of its own states (the transformer's currents, the nodes with the winding's, the probes' "
+                      "and the meters' capacitances, each diode's junction with its static law and charges, the "
+                      "capacitor's plate at its marked capacitance, the lamp's temperature) and integrated by Radau "
+                      "from the shown period's start, relative to the output's peak; tolerance 2·10⁻⁵")}
 
 
 def rc_closed_form(th: dict, period: float, t: float) -> float:

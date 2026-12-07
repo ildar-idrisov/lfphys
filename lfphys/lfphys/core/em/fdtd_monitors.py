@@ -17,6 +17,14 @@ sample times (E at t_n = n dt, H at t_n - dt/2), so E and H spectra refer to the
   i.e. 2-D TM cos(k_v dx/2) cos^2(k_t dx/2), 2-D TE cos(k_v dx/2), cos(k dx/2) = 1 - (k dx)^2/8 + ... at normal
   incidence (``fdtd_tfsf.monitor_factor``; measured on the incident wave to 2e-9). The bias depends on the wave's
   direction and is second order, like the averaging's error for any field.
+* **The exact flux** (``exact=True``, time domain, real fields): the scheme's own Poynting sum through a face, the
+  tangential E edges on the plane (at t_{n+1/2}, (E^n + E^{n+1})/2) times the H nodes beside them averaged across the
+  plane only, the face's edge nodes weighted 1/2; over a closed box it equals the decrease of the box's discrete
+  energy (``box_energy``: 1/2 eps E^n.E^n + 1/2 mu H^{n-1/2}.H^{n+1/2}, the same weights) less the power taken inside
+  (lumped elements), to the rounding: Poynting's theorem of the grid, whatever the fields do within a cell. The
+  face-centred monitor is second order only where the field is smooth on the scale of the cell: next to a thin wire
+  of radius a < dx/2 (``fdtd_lumped``) its 1/r field is not, and a plane crossing a two-wire line measured 11-24 % less
+  than V I there (review EX3-lines W1); the exact sum gives V I (tests).
 * **Cross sections** (with a TF/SF plane wave): sigma_sca = P_sca / I_inc from a closed box in the scattered-field
   region; sigma_abs = -P_net / I_inc from a closed box in the total-field region; sigma_ext = sigma_sca + sigma_abs.
   I_inc is either (``normalisation="exact"``) (1/2) |G(omega)|^2 sqrt(eps / mu), the true intensity of the injected
@@ -153,10 +161,13 @@ def _cyc(v):
 
 class Face:
     """A face normal to axis ``v`` at the integer plane index ``p``, over cells [a_t, b_t) of the transverse axes;
-    ``sign`` +1 or -1: the outward direction (for a box) or the flux direction (for a plane)."""
+    ``sign`` +1 or -1: the outward direction (for a box) or the flux direction (for a plane). ``exact``: the scheme's
+    own Poynting sum (``exact_flux``) instead of the face-centred one (time domain only)."""
 
-    def __init__(self, sim, v: int, p: int, cells, sign: int, freqs):
+    def __init__(self, sim, v: int, p: int, cells, sign: int, freqs, exact: bool = False):
         self.v, self.p, self.sign = int(v), int(p), int(sign)
+        self.exact = bool(exact)
+        self._eprev = None
         self.cells = [tuple(int(c) for c in cc) for cc in cells]  # per axis (start, stop); the v entry ignored
         t1, t2 = _cyc(v)
         self.t1, self.t2 = t1, t2
@@ -194,6 +205,20 @@ class Face:
                 g = Gather(sim, comp, ranges)
                 store[t] = {"g": g, "avg": avg, "acc": None if freqs is None else Accumulator(sim, g, freqs,
                                                                                             kind == "h")}
+        # the exact sum's weights: 1/2 on the nodes of a transverse axis that lie on the face's edge (as the box's
+        # energy counts them, ``box_weights``), 1 elsewhere; and H averaged across the plane only
+        for store in (self.E, self.H):
+            for t, st in store.items():
+                w = np.ones(st["g"].shape)
+                for u in range(3):
+                    if u != v and u < sim.dim and st["avg"][u]:
+                        sh = [1, 1, 1]
+                        sh[u] = st["g"].shape[u]
+                        wu = np.ones(st["g"].shape[u])
+                        wu[0] = wu[-1] = 0.5
+                        w = w * wu.reshape(sh)
+                st["w"] = w
+                st["avg_v"] = [bool(st["avg"][u]) and u == v for u in range(3)]
         self.npts = tuple((self.cells[u][1] - self.cells[u][0]) if (u != v and u < sim.dim) else 1 for u in range(3))
         self.dA = sim.dx ** (sim.dim - 1)
         self._hprev = None
@@ -269,6 +294,34 @@ class Face:
             s = s - xp.sum(xp.real(f["e2"] * xp.conj(f["h1"])) if sim.complex else f["e2"] * f["h1"])
         return self.sign * s * self.dA
 
+    def e_before(self, sim):
+        """E^n on the face (call before the E update; ``exact_flux`` after it)."""
+        self._eprev = {t: s["g"].take(sim).copy() for t, s in self.E.items()}
+
+    def exact_flux(self, sim):
+        """The power through the face at t_{n+1/2} as the scheme itself counts it: sum over the tangential E edges on
+        the plane of w (E^n + E^{n+1})/2 times the H^{n+1/2} beside it (the two nodes across the plane averaged; in the
+        transverse directions E_t1 and H_t2 share their positions, so nothing else is averaged), w = 1/2 on the face's
+        edges. Summed over a closed box's faces it is exactly the decrease of the box's discrete energy
+        (``box_energy``) less the power taken by lumped elements and conductors inside (the discrete Poynting
+        theorem: summation by parts of the Yee curls), whatever the fields' variation within a cell — next to a thin
+        wire as well, where the face-centred average misses most of the flux (review EX3-lines W1). Real fields."""
+        xp = sim.xp
+        f = {}
+        for key, t in (("e1", self.t1), ("e2", self.t2)):
+            if t in self.E:
+                st = self.E[t]
+                f[key] = (0.5 * (self._eprev[t] + st["g"].take(sim)), st["w"])
+        for key, t in (("h1", self.t1), ("h2", self.t2)):
+            if t in self.H:
+                f[key] = self._average(self.H[t]["g"].take(sim), self.H[t]["avg_v"])
+        s = 0.0
+        if "e1" in f and "h2" in f:
+            s = s + xp.sum(xp.asarray(f["e1"][1]) * f["e1"][0] * f["h2"])
+        if "e2" in f and "h1" in f:
+            s = s - xp.sum(xp.asarray(f["e2"][1]) * f["e2"][0] * f["h1"])
+        return self.sign * s * self.dA
+
     def to(self, xp):
         for store in (self.E, self.H):
             for s in store.values():
@@ -276,6 +329,29 @@ class Face:
                 if s["acc"] is not None:
                     s["acc"].to(xp)
         self._hprev = None
+        self._eprev = None
+
+
+def box_weights(sim, comp: str, idx_lo, idx_hi):
+    """Per axis, the weights of a component's nodes in the closed box of node planes idx_lo … idx_hi (the discrete
+    Poynting theorem's): a node strictly inside 1, on a face 1/2 (along that axis), outside 0; a half-integer node
+    (offset 1/2) inside the box 1. Returns (ranges, weights per axis) over the nodes with a weight."""
+    ranges, ws = [], []
+    for u in range(3):
+        if u >= sim.dim:
+            ranges.append((0, 1))
+            ws.append(np.ones(1))
+            continue
+        a, b = int(idx_lo[u]), int(idx_hi[u])
+        if sim.offset(comp, u) == 0.0:
+            w = np.ones(b - a + 1)
+            w[0] = w[-1] = 0.5
+            ranges.append((a, b + 1))
+        else:
+            w = np.ones(b - a)
+            ranges.append((a, b))
+        ws.append(w)
+    return ranges, ws
 
 
 def far_field_2d(faces, sim, freq_index: int, phis, k: float, eta: float, pol: str):

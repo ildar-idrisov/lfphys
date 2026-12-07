@@ -1,0 +1,19 @@
+........................................................................ [ 92%]
+......                                                                   [100%]
+============================= slowest 15 durations =============================
+250.85s call     s32_ac_filter/tests/test_s32_screens.py::test_the_captions_are_the_recordings_numbers[smoothed]
+73.82s call     s32_ac_filter/tests/test_s32_screens.py::test_the_captions_are_the_recordings_numbers[half_wave]
+72.78s call     s32_ac_filter/tests/test_s32_screens.py::test_way_6_the_ripple_against_one_over_c
+46.13s call     s26_lamp_circuit/tests/test_s26_screens.py::test_every_grid_point_builds_with_every_check_ok_and_stops_by_its_rule[lab.iu]
+22.01s call     s32_ac_filter/tests/test_s32_screens.py::test_the_captions_are_the_recordings_numbers[lamp_ac]
+15.31s setup    s32_ac_filter/tests/test_s32_bench.py::test_half_wave_rectifier_against_an_independent_radau_integration
+10.06s call     s32_ac_filter/tests/test_s32_bench.py::test_rc_bench_against_the_thevenin_closed_form[1000000.0-1.0-x1-50]
+10.01s call     s32_ac_filter/tests/test_s32_screens.py::test_the_outcomes_do_not_depend_on_the_seed[2]
+9.49s call     s32_ac_filter/tests/test_s32_bench.py::test_rc_bench_against_the_thevenin_closed_form[100000.0-0.1-x10-50]
+9.00s call     s26_lamp_circuit/tests/test_s26_screens.py::test_the_outcomes_do_not_depend_on_the_seed[2]
+8.94s call     s32_ac_filter/tests/test_s32_bench.py::test_rc_bench_against_the_thevenin_closed_form[10000.0-0.1-x10-highz]
+8.89s call     s26_lamp_circuit/tests/test_s26_screens.py::test_the_outcomes_do_not_depend_on_the_seed[3]
+8.84s call     s26_lamp_circuit/tests/test_s26_screens.py::test_the_outcomes_do_not_depend_on_the_seed[4]
+7.29s call     s26_lamp_circuit/tests/test_s26_bench.py::test_two_lamps_in_series_and_in_parallel
+6.12s call     s26_lamp_circuit/tests/test_s26_bench.py::test_the_readings_as_the_manual_writes_them
+78 passed in 610.11s (0:10:10)

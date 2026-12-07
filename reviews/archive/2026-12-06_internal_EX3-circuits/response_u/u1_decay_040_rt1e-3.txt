@@ -1,0 +1,6 @@
+steady state: shift 3.5218 us, 2 periods, 132 s
+period 1: i_p(0) -0.7702 -> -0.7939 A; turn-offs A +0.783 B -0.794 D +2.066 C -2.146; v_s1(T) -0.010 v_s2(T) -0.004; largest relative change 4.07 in r; 205 s
+period 2: i_p(0) -0.7939 -> -0.8175 A; turn-offs A +0.796 B -0.818 D +2.059 C -1.867; v_s1(T) -0.010 v_s2(T) -0.004; largest relative change 48.6 in D2.j; 279 s
+period 3: i_p(0) -0.8175 -> -0.7899 A; turn-offs A +0.807 B -0.790 D +2.057 C -2.121; v_s1(T) -0.010 v_s2(T) -0.004; largest relative change 1.42 in VB.i; 369 s
+period 4: i_p(0) -0.7899 -> -0.7939 A; turn-offs A +0.789 B -0.794 D +2.103 C -1.818; v_s1(T) -0.010 v_s2(T) -0.004; largest relative change 1.34 in D2.j; 447 s
+period 5: i_p(0) -0.7939 -> -0.8076 A; turn-offs A +0.796 B -0.808 D +2.070 C -1.943; v_s1(T) -0.010 v_s2(T) -0.004; largest relative change 3.32 in r; 516 s

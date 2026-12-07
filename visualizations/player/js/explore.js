@@ -89,31 +89,36 @@ export function modesOf(mod) {
 // the mode the address asks for (&view=…), else the first (the default)
 export function modeFrom(modes, asked) { return modes.includes(asked) ? asked : modes[0] || null; }
 
-// --- the tabs (EX2b §7 F3-1) --------------------------------------------------------------------------------------------
+// --- the tabs (EX2b §7 F3-1; the owner, 2026-12-05: tabs on a wide screen while they fit) ----------------------------
 // Whether the Explore screens fold into one select in the top bar (demo.js): a world with two Explore screens or more,
-// when it has more than five tabs (u35's six: Watch, Boundary, Coatings, Polarisation, Beam shifts, Lab work; at 1280 px
-// in Russian they took more than the bar's one line) or the viewport is below 1000 px (one column: the tabs share a
-// phone's width). One Explore screen never folds: there is nothing to choose. width: the viewport's CSS width.
-// overflows: the bar measured too wide for its one line with the tabs unfolded (demo.js; I-F after W34b: u34's five
-// tabs at 1280 px in Russian with their full names took 1431 px).
-export const FOLD_TABS = 5, FOLD_WIDTH = 1000;
+// when the viewport is below 1000 px (one column: the tabs share a phone's width) or the bar measured with their tabs
+// does not keep its one line (overflows; I-F after W34b: u34's five tabs at 1280 px in Russian with their full names
+// took 1431 px). One Explore screen never folds: there is nothing to choose. width: the viewport's CSS width.
+// Before 2026-12-05 a world with more than five tabs (u35's six: Watch, Boundary, Coatings, Polarisation, Beam shifts,
+// Lab work) folded at any width; the owner chose to keep the tabs on a wide screen while they fit («ок, делаем оба
+// варианта», AGENTS.md §1: a screen in the select's list was hard to find), so the number of tabs no longer folds.
+export const FOLD_WIDTH = 1000;
 export function foldsExplore(screens, width, overflows = false) {
   const list = Array.isArray(screens) ? screens : [];
-  return list.filter((s) => s && s.kind === "explore").length >= 2 && (list.length > FOLD_TABS || width < FOLD_WIDTH || !!overflows);
+  return list.filter((s) => s && s.kind === "explore").length >= 2 && (width < FOLD_WIDTH || !!overflows);
 }
 // The top bar's arrangement at a width (EX2b step I-F; W35b: u35 in Russian at 1280 px, its tabs folded, was still 4 px
 // wider than the window): the first of these plans whose bar keeps its one line, from the fullest: the tabs as
-// foldsExplore's rule has them; the Explore screens folded (a world with two or more); then the bar's right-hand
-// buttons in its ☰ menu, the theme and the help first (compact 1), then also «▶ Compute live» and «How we know this is
-// right» (compact 2). fits(plan) lays the plan out and measures it (demo.js); when none fits the last is taken (below
-// 1000 px the bar wraps onto two lines and has these buttons in the menu already). A plan: { fold, compact, measured },
-// measured when the fold is the measurement's, not the rule's.
+// foldsExplore's rule has them (below 1000 px folded, else as tabs); the tabs kept with the theme and the help in the
+// bar's ☰ menu (compact 1; 2026-12-05: two icon buttons give way before a screen's tab does); the Explore screens
+// folded (a world with two or more), the buttons back; then folded with the theme and the help in ☰ (compact 1), then
+// also «▶ Compute live» and «How we know this is right» (compact 2: the tabs are never kept at the price of the
+// checks' drawer leaving the bar). fits(plan) lays the plan out and measures it (demo.js); when none fits the last is
+// taken (below 1000 px the bar wraps onto two lines and has these buttons in the menu already). A plan: { fold,
+// compact, measured }, measured when the fold is the measurement's, not the rule's.
 export function barPlan(screens, width, fits) {
   const rule = foldsExplore(screens, width), can = foldsExplore(screens, width, true);
   const plans = [{ fold: rule, compact: 0 }];
+  if (!rule) plans.push({ fold: false, compact: 1 });
   if (can && !rule) plans.push({ fold: true, compact: 0 });
   plans.push({ fold: can, compact: 1 }, { fold: can, compact: 2 });
-  const p = plans.find((x) => fits(x)) || plans[plans.length - 1];
+  const tried = plans.filter((x, i) => plans.findIndex((y) => y.fold === x.fold && y.compact === x.compact) === i);
+  const p = tried.find((x) => fits(x)) || tried[tried.length - 1];
   return { ...p, measured: p.fold && !rule };
 }
 // an option of that select: «Explore: Boundary» («Исследование: Граница»); a screen with the default label alone,

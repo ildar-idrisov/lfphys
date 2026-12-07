@@ -1,0 +1,7 @@
+load 1.0 subsample 8: 1295 s
+  leading    100 ns: e_on   0.2793 uJ  e_diss   0.3285  ledger  +0.0012 uJ (0.0038)  tellegen 5.11e-05 excess 5.1068566022207226e-05  v_th -0.85 V  reltol 0.001
+  lagging    100 ns: e_on   0.6417 uJ  e_diss   0.7686  ledger  -0.0004 uJ (0.000571)  tellegen 0.00331 excess 8.196386609308472e-05  v_th -0.93 V  reltol 0.001
+  lagging2   100 ns: e_on   0.6461 uJ  e_diss   0.7744  ledger  -0.0027 uJ (0.00346)  tellegen 0.00497 excess 0.0001598956454556284  v_th -0.94 V  reltol 0.001
+  leading    200 ns: e_on   0.4494 uJ  e_diss   0.5331  ledger  +0.0012 uJ (0.00234)  tellegen 4.59e-05 excess 4.58975372162402e-05  v_th -0.77 V  reltol 0.001
+  lagging    200 ns: e_on   0.6861 uJ  e_diss   1.0351  ledger  -0.0004 uJ (0.000424)  tellegen 0.0114 excess 0.0002817988510355412  v_th -0.96 V  reltol 0.001
+  lagging2   200 ns: e_on   0.6911 uJ  e_diss   1.0403  ledger  -0.0027 uJ (0.00257)  tellegen 0.0116 excess 0.0003738549131128795  v_th -0.96 V  reltol 0.001

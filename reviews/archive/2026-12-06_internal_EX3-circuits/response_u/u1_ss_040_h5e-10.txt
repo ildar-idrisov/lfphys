@@ -1,0 +1,8 @@
+   345 s  it 0 shift 3.65410 us i0 24.7753 phi0 -30.0000 uWb r [ 1.00691403 -0.4361402   2.65079099] full 0.43 steps 21948
+   856 s  it 1 shift 3.51990 us i0 25.6958 phi0 -30.1054 uWb r [0.12881371 0.19324309 0.38587306] full 0.0309 steps 21900
+  1403 s  it 2 shift 3.51990 us i0 25.6958 phi0 -30.1054 uWb r [0.09776109 0.16857017 0.28154932] full 0.0119 steps 21703
+  2040 s  it 3 shift 3.51990 us i0 25.6958 phi0 -30.1054 uWb r [0.10608145 0.17354701 0.29992795] full 0.0157 steps 21829
+  2713 s  it 4 shift 3.51990 us i0 25.6958 phi0 -30.1054 uWb r [0.10546284 0.17089904 0.28264361] full 0.00995 steps 22081
+load 0.4 reltol 0.001 hmax 5e-10: slow True fast True full residual 0.00995 after 5 periods, 2713 s; shift 3.5199 us
+turn-offs: A +0.8076 B -0.7834 D +1.6912 C -2.1415 A
+SR peaks 64.44 67.12 V; tellegen 0.000252

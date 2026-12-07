@@ -57,7 +57,13 @@ DRIVE_LABELS = {"sine": T("generator, 0.5 V RMS sine"), "sine10": T("generator a
                 "square": T("full bridge, ±400 V square")}
 SECONDARY_LABELS = {"open": T("open-circuit"), "r1": T("1 Ω"), "short": T("shorted")}
 MOD_LABELS = {"bipolar": T("bipolar"), "unipolar": T("unipolar")}
-VZVS = 0.01 * F.V_IN                                     # a turn-on at most 4 V above zero is counted soft (1 % of the bus)
+#: the zero-voltage criterion (review 2026-12-06 U2): AN201709 §5.1 «ZVS behavior is as usual clearly recognized by the
+#: absence of the Miller Plateau in the VGS waveform»; with no drain voltage left where the gate crosses V_GS(th) (the
+#: channel's start), C_gd takes no charge from the gate: V_DS ≤ ZVS_CUT there. [error in earlier: V_DS ≤ 4 V (1 % of the
+#: bus) read at the gate's command, which counted a drain still at 4–9 V as soft]
+ZVS_CUT = 0.0
+TELLEGEN_WINDOW = 2e-2                                   # the transitions' Tellegen tolerance (was 3 %; review 2026-12-06 U6)
+LEDGER_TOL, LEDGER_FLOOR = 0.1, 0.05e-6                  # the switching MOSFET's energy ledger: 10 % of max(E_diss, 0.05 µJ)
 
 SCHEMA = Schema([
     Param("experiment", T("Experiment"), "select", "psfb",
@@ -126,6 +132,7 @@ MEASURABLES = [
     {"id": "v5_amp", "label": T("Fifth harmonic, amplitude"), "unit": T("V")},
     {"id": "dead_set", "label": T("Dead time set"), "unit": T("µs")},
     {"id": "i_through", "label": T("Largest current through both switches of a leg at once"), "unit": T("A")},
+    {"id": "q_through", "label": T("Charge through both switches of a leg at once in one commutation"), "unit": T("nC")},
     # psfb
     {"id": "dead", "label": T("Dead time of the transition"), "unit": T("ns")},
     {"id": "load_pct", "label": T("Load"), "unit": "%"},
@@ -137,6 +144,24 @@ MEASURABLES = [
     {"id": "vds_lag", "label": T("Lagging leg (D): V_DS at its gate's turn-on"), "unit": T("V")},
     {"id": "vmin_lead", "label": T("Leading leg: lowest V_DS before the turn-on"), "unit": T("V")},
     {"id": "vmin_lag", "label": T("Lagging leg: lowest V_DS before the turn-on"), "unit": T("V")},
+    {"id": "vth_lead", "label": T("Leading leg (B): V_DS where its gate crosses V_GS(th)"), "unit": T("V")},
+    {"id": "vth_lag", "label": T("Lagging leg (D): V_DS where its gate crosses V_GS(th)"), "unit": T("V")},
+    {"id": "qm_lead", "label": T("Leading leg: Miller charge left at the threshold, Q_gd(V_DS) − Q_gd(0)"), "unit": T("nC")},
+    {"id": "qm_lag", "label": T("Lagging leg: Miller charge left at the threshold, Q_gd(V_DS) − Q_gd(0)"), "unit": T("nC")},
+    {"id": "i_lead2", "label": T("Primary current at the leading leg's other turn-off (B)"), "unit": T("A")},
+    {"id": "vds_lead2", "label": T("Leading leg's other transition (A): V_DS at its gate's turn-on"), "unit": T("V")},
+    {"id": "vth_lead2", "label": T("Leading leg's other transition (A): V_DS where its gate crosses V_GS(th)"), "unit": T("V")},
+    {"id": "qm_lead2", "label": T("Leading leg's other transition: Miller charge left at the threshold, Q_gd(V_DS) − Q_gd(0)"), "unit": T("nC")},
+    {"id": "e_lead2", "label": T("Leading leg's other transition: turn-on loss in A's channel"), "unit": T("µJ")},
+    {"id": "i_lag2", "label": T("Primary current at the lagging leg's other turn-off (D)"), "unit": T("A")},
+    {"id": "vds_lag2", "label": T("Lagging leg's other transition (C): V_DS at its gate's turn-on"), "unit": T("V")},
+    {"id": "vth_lag2", "label": T("Lagging leg's other transition (C): V_DS where its gate crosses V_GS(th)"), "unit": T("V")},
+    {"id": "qm_lag2", "label": T("Lagging leg's other transition: Miller charge left at the threshold, Q_gd(V_DS) − Q_gd(0)"), "unit": T("nC")},
+    {"id": "e_lag2", "label": T("Lagging leg's other transition: turn-on loss in C's channel"), "unit": T("µJ")},
+    {"id": "valley_lead", "label": T("Leading leg: V_DS at the valley of its free swing"), "unit": T("V")},
+    {"id": "tvalley_lead", "label": T("Leading leg: time from the turn-off to the valley"), "unit": T("ns")},
+    {"id": "valley_lag", "label": T("Lagging leg: V_DS at the valley of its free swing"), "unit": T("V")},
+    {"id": "tvalley_lag", "label": T("Lagging leg: time from the turn-off to the valley"), "unit": T("ns")},
     {"id": "e_lead", "label": T("Leading leg: turn-on loss in B's channel"), "unit": T("µJ")},
     {"id": "e_lag", "label": T("Lagging leg: turn-on loss in D's channel"), "unit": T("µJ")},
     {"id": "e_lead_1x", "label": T("Leading leg: turn-on loss read through a 1X probe (6 MHz)"), "unit": T("µJ")},
@@ -148,8 +173,11 @@ _IDS = {
     "transformer": ["phase", "v1", "i1", "v2", "i2", "i_m", "b_mt", "b_peak", "p_core", "p_cu", "i1_peak"],
     "lcr": ["phase", "f_khz", "v_w", "v_w_err", "v_s", "v_s_err", "delay", "delay_err", "r_ohm", "r_ohm_err"],
     "inverter": ["phase", "v_out", "v_bridge", "i_l", "v1_amp", "v1_ideal", "thd", "v3_amp", "v5_amp", "dead_set",
-                 "i_through"],
+                 "i_through", "q_through"],
     "psfb": ["dead", "load_pct", "i_out", "shift_us", "i_lead", "i_lag", "vds_lead", "vds_lag", "vmin_lead", "vmin_lag",
+             "vth_lead", "vth_lag", "qm_lead", "qm_lag", "valley_lead", "tvalley_lead", "valley_lag", "tvalley_lag",
+             "i_lag2", "vds_lag2", "vth_lag2", "qm_lag2", "e_lag2", "i_lead2", "vds_lead2", "vth_lead2", "qm_lead2",
+             "e_lead2",
              "e_lead", "e_lag", "e_lead_1x", "e_lead_10x", "qrr_lead", "efficiency"],
 }
 
@@ -166,8 +194,18 @@ def _r(x, digits: int = 7):
 
 PSFB_NETLIST = {"VB": ["bus", "0"], "CB": ["bus", "0"], "QA": ["bus", "gA", "a"], "QB": ["a", "gB", "0"],
                 "QC": ["bus", "gC", "c"], "QD": ["c", "gD", "0"], "GA": ["gA", "a"], "GB": ["gB", "0"],
-                "GC": ["gC", "c"], "GD": ["gD", "0"], "TX": ["a", "c", "s1", "ct"], "TX.s2": ["ct", "s2"],
+                "GC": ["gC", "c"], "GD": ["gD", "0"], "TX": ["a", "r", "s1", "ct"], "TX.s2": ["ct", "s2"],
+                "LR": ["r", "c"], "D2": ["r", "bus"], "D3": ["0", "r"],
                 "SR1": ["s1", "0"], "SR2": ["s2", "0"], "LO": ["ct", "o"], "CO": ["o", "0"], "RL": ["o", "0"]}
+
+
+def psfb_netlist(lr: bool) -> dict:
+    """The drawn netlist of the converter: with the resonant inductor the clamp node r (AN201709's terminal 2), without
+    it r is the lagging leg's midpoint c (terminals 1–2 shorted)."""
+    if lr:
+        return dict(PSFB_NETLIST)
+    nl = {k: [("c" if n == "r" else n) for n in v] for k, v in PSFB_NETLIST.items() if k != "LR"}
+    return nl
 
 
 def _measurables(kind):
@@ -401,7 +439,10 @@ class Simulation(BaseSimulation):
                   "resistor 10 Ω exact (no resistor data read); the scope's probes 10 MΩ ∥ 17 pF; its readings with its "
                   "±3 % gain, its 8 bits at the most sensitive volts/division that holds each trace, one sample of time "
                   "resolution (the record's 2500 points at 2.5 µs/div); its noise not modelled"),
-                T("the module as measured (AN201709 §3.3.1): its leakage on the primary, its DCR at the maxima printed")]
+                T("the module as measured (AN201709 §3.3.1): its leakage on the primary, its DCR at the maxima printed; "
+                  "the printed 280 mΩ is that of terminals 1–10 (the resonant inductor and the primary in series), all "
+                  "of it put on the primary 2–10 since the split is not printed: the ohmmeter's reading on 2–10 is an "
+                  "upper bound")]
         h = {"title": T("The module's inductance: the {side} driven, the other winding {other}",
                         side={"primary": T("primary"), "secondary": T("secondary")}[p["side"]],
                         other={"open": T("open-circuit"), "short": T("shorted")}[p["other"]]),
@@ -542,9 +583,19 @@ class Simulation(BaseSimulation):
         ia, ib = chan("A", "bus", "a"), chan("B", "a", "0")
         icc, idd = chan("C", "bus", "c"), chan("D", "c", "0")
         through = np.maximum(np.minimum(ia, ib), np.minimum(icc, idd))
-        self.i_through = float(max(through.max(), 0.0))
-        k_through = int(np.argmax(through))
-        self.t_through = float(t[k_through])
+        self.i_through_switch = float(max(through.max(), 0.0))     # the switch level's (no Miller plateau)
+        # the zoomed commutation (leg A's turn-off at e0) again at the device level (the engine's MOSFET with its gate
+        # charge and Miller plateau, behind AN201709's gate network), the load's current there held by the 5 mH filter:
+        # shoot-through at a dead time of 0 is computed here (review 2026-12-06 U4; the switch level's gate, an RC with
+        # no Miller plateau, turns off before the partner turns on and showed none)
+        self.i_comm = float(np.interp(e0, t, iL))
+        try:
+            self.comm = INV.device_commutation(self.dead, self.i_comm)
+        except RuntimeError as e:
+            raise Refusal(T("The engine's transient did not converge in the device-level commutation: {e}",
+                            e=str(e)[:300]), T("a solver limit, recorded for the engine"))
+        self.i_through = self.comm["i_through"]
+        self.t_through = e0 + self.comm["t_through"]
         # the output's spectrum over the period (the samples at 8 µs: 2500 points, harmonics of 50 Hz)
         y = self.vo[:-1]
         Y = np.fft.rfft(y) / y.size * 2.0
@@ -564,7 +615,10 @@ class Simulation(BaseSimulation):
             T("the switches at the switch level: the CFD7's channel law at a prescribed gate voltage (the gate charging "
               "through AN201709's gate network into C_iss, one RC each way: no Miller plateau, so the turn-off delay is "
               "shorter than a real one), its C_oss from the sheet and its body diode without its reverse recovery "
-              "(with it the engine's transient fails to start: recorded for the engine)"),
+              "(with it the engine's transient fails to start: recorded for the engine); so the period's waveforms "
+              "leave out the current through both switches of a leg at a dead time of 0, which leg A's zoomed "
+              "commutation computes again at the device level (the check «largest current through both switches of a "
+              "leg at once»)"),
             T("the filter and the load ideal: L 5 mH, C 10 µF, R 51.2 Ω (no parts' data read: values by the design "
               "rule, a corner at 712 Hz)"),
             T("the 400 V bus behind 0.01 Ω and 0.57 µF; the run from −5 ms in the filter's AC steady state for the "
@@ -607,10 +661,20 @@ class Simulation(BaseSimulation):
                       "sign the current's, a square wave in phase with the current; the commutation through the body "
                       "diode assumed complete within the dead time, the current's phase taken as the voltage's)"),
                     info=True)
+        cm = self.comm
         self._check("through", T("largest current through both switches of a leg at once"), self.i_through, None,
                     T("A"), None,
-                    T("min(i_high, i_low) of each leg's channels, both conducting from the bus to ground: shoot-"
-                      "through when it is not small (at {t:.4g} ms)", t=self.t_through * 1e3), info=True)
+                    T("leg A's commutation at {t:.4g} ms computed again at the device level (the engine's MOSFET with "
+                      "its gate charge, so its Miller plateau, behind AN201709's gate network; the load's {il:.3g} A as "
+                      "a current source): min(i_high, i_low) of the two channels, both conducting from the bus to "
+                      "ground, {q:.4g} nC through both and {e:.4g} µJ from the bus in this commutation; the period's "
+                      "switch-level run (its gate an RC with no Miller plateau) gives {sw:.3g} A and leaves this "
+                      "current out of the waveforms", t=self.t_through * 1e3, il=self.i_comm, q=cm["q_through"] * 1e9,
+                      e=cm["e_through"] * 1e6, sw=self.i_through_switch), info=True)
+        tg = cm["tellegen"] if cm.get("tellegen_excess") is None else cm["tellegen_excess"]
+        self._check("tellegen_comm", T("power balance (Tellegen) in the device-level commutation"), tg, None, "", 1e-4,
+                    T("the largest |Σp| over the run's largest |p| beyond each step's rounding allowance (the solver's "
+                      "own measure; raw {raw:.3g}) at the relative tolerance 10⁻⁵", raw=cm["tellegen"]), ok=tg <= 1e-4)
 
     def _inverter_frame(self, z):
         k = int(round(z / 360.0 * (len(self.ts) - 1)))
@@ -618,7 +682,7 @@ class Simulation(BaseSimulation):
         meas = {"phase": _r(z, 6), "v_out": _r(self.vo[k]), "v_bridge": _r(self.vab[k]), "i_l": _r(self.il[k]),
                 "v1_amp": _r(self.v1), "v1_ideal": _r(self.v1_ideal), "thd": _r(self.thd, 5),
                 "v3_amp": _r(self.spec[3]), "v5_amp": _r(self.spec[5]), "dead_set": _r(self.dead * 1e6, 6),
-                "i_through": _r(self.i_through)}
+                "i_through": _r(self.i_through), "q_through": _r(self.comm["q_through"] * 1e9)}
         i = {n: _r(self.cur[n][k], 9) for n in ("VB", "CB", "LF", "CF", "RL")}
         for q in "ABCD":
             idd = float(self.cur[f"Q{q}.d"][k])
@@ -636,7 +700,11 @@ class Simulation(BaseSimulation):
         self.setup = F.Setup(float(p["load"]), SS_DEAD, dev, lr)
         self.default_speed = 1e-6                           # 10 µs of the converter in 10 s when recorded in time
         def tps(shift):
-            return self._display_times() + F.window_starts("leading", shift) + F.window_starts("lagging", shift)
+            # the display's 1000 samples, the windows' starts, the four turn-offs, and every nanosecond of the 1.5 µs
+            # after each half period's start, where the off rectifier's drain rings up (its peak against its rating)
+            return (self._display_times() + [x for leg in F.LEGS for x in F.window_starts(leg, shift)]
+                    + [shift % F.PERIOD, (shift + F.HALF) % F.PERIOD] + self._ring_times()
+                    + self._lag_times(shift))
         try:
             ss = F.steady_state(self.setup, t_points=tps)
         except RuntimeError as e:
@@ -647,7 +715,7 @@ class Simulation(BaseSimulation):
         sh = ss["shift"]
         t = np.asarray(ss["chunk"]["t"])
         self.x_w = {}
-        for leg in ("leading", "lagging"):
+        for leg in F.LEGS:
             self.x_w[leg] = {}
             for back, tk in zip(F.WINDOW_STARTS, F.window_starts(leg, sh)):
                 k = int(np.argmin(np.abs(t - tk)))
@@ -655,11 +723,22 @@ class Simulation(BaseSimulation):
         self.windows = {}
         try:
             for dn in DEADS_NS:                           # every transition now: a failure refuses the set-up
-                for leg in ("leading", "lagging"):
+                for leg in F.LEGS:
                     self._window(leg, dn * 1e-9)
         except RuntimeError as e:
             raise Refusal(T("The engine's transient did not converge in a transition: {e}", e=str(e)[:300]),
                           T("a solver limit, recorded for the engine"))
+
+    @staticmethod
+    def _lag_times(shift):
+        """Every nanosecond of the 80 ns around each lagging turn-off (the secondary's ringing there: its swing)."""
+        g = np.round(np.arange(-40, 41) * 1e-9, 15)
+        return [round((t0 + x) % F.PERIOD, 15) for t0 in (shift, shift + F.HALF) for x in g if (t0 + x) % F.PERIOD > 0]
+
+    @staticmethod
+    def _ring_times():
+        g = list(np.round(np.arange(1, 1501) * 1e-9, 15))
+        return g + [round(F.HALF + x, 15) for x in g]
 
     @staticmethod
     def _display_times():
@@ -681,17 +760,21 @@ class Simulation(BaseSimulation):
             return self.windows[key]
         w = F.transition(self.setup, self.ss["shift"], self.x_w[leg], leg, dead)
         b, ch = w["bench"], w["chunk"]
-        q = "B" if leg == "leading" else "D"
-        dn, sn = ("a", "0") if leg == "leading" else ("c", "0")
+        q = F.LEGS[leg][1]                                    # the switch that turns on
+        dn, sn = {"B": ("a", "0"), "D": ("c", "0"), "A": ("bus", "a"), "C": ("bus", "c")}[q]
         t = np.asarray(ch["t"])
-        vds = np.asarray(ch["v"][dn])
-        vg = np.asarray(ch["v"][f"g{q}"])
+        node = lambda nm: np.zeros_like(t) if nm == "0" else np.asarray(ch["v"][nm])
+        vs_ = node(sn)
+        vds = node(dn) - vs_
+        vg = np.asarray(ch["v"][f"g{q}"]) - vs_
         xi = ch["x"]
         mos = [e for e in b.c.elements if e.name == f"Q{q}"][0].device
-        vgi = xi[:, b.c.node(f"Q{q}.gi")]
-        vbi = xi[:, b.c.node(f"Q{q}.bi")]
+        vgi_abs = xi[:, b.c.node(f"Q{q}.gi")]
+        vbi_abs = xi[:, b.c.node(f"Q{q}.bi")]
+        vgi = vgi_abs - vs_
+        vbi = vbi_abs - vs_
         ich = np.array([mos.channel(g, v)[0] for g, v in zip(vgi, vds)])
-        ibd = -vbi / mos.body.rs                              # the body diode's current from source (0) to its junction
+        ibd = -vbi / mos.body.rs                              # the body diode's current from source to its junction
         ipri = np.asarray(ch["i"]["TX"])[:, 0]
         on = w["t_on"]
         k_on = int(np.searchsorted(t, on - 1e-15))
@@ -707,9 +790,47 @@ class Simulation(BaseSimulation):
             return float(np.trapezoid(np.where(post, np.maximum(ich * np.asarray(vr), 0.0), 0.0), t))
         q_bd = float(np.trapezoid(np.where(pre, np.maximum(ibd, 0.0), 0.0), t))
         k_off = int(np.searchsorted(t, w["t_off"] - 1e-15))
-        out = {"start": w["start"], "t": t - w["t_off"], "vds": vds, "vg": vg - (0.0 if sn == "0" else 0.0), "ipri": ipri, "ich": ich,
+        # the physical criterion (review 2026-12-06 U2): AN201709 §5.1 recognises ZVS «by the absence of the Miller
+        # Plateau in the VGS waveform». The channel starts to conduct where v_GS (at the die, past R_G) crosses its
+        # threshold V_GS(th) (the sheet's typical); the drain voltage left there is what the channel must still
+        # discharge, and the charge C_gd must then take from the gate, Q_gd(V_DS) − Q_gd(0) by the sheet's C_rss
+        # curve, is the Miller plateau's charge. V_DS ≤ 0 at the crossing: C_oss fully discharged, the body diode
+        # conducting, no plateau.
+        vth = float(mos.data.printed["Vth"][1])
+        k_th = np.nonzero(post & (vgi >= vth))[0]
+        if k_th.size and k_th[0] > 0:
+            k1 = int(k_th[0])
+            f = (vth - vgi[k1 - 1]) / (vgi[k1] - vgi[k1 - 1])
+            v_th = float(vds[k1 - 1] + f * (vds[k1] - vds[k1 - 1]))
+            t_th = float(t[k1 - 1] + f * (t[k1] - t[k1 - 1]))
+        else:
+            v_th, t_th = float(vds[-1]), math.nan
+        q_m = float(mos.crss.charge(v_th - vth) - mos.crss.charge(-vth))
+        # the switching MOSFET's own energy ledger over the window (review 2026-12-06 U6): the energy into its pins
+        # ∫Σv·i against what its laws dissipate (channel, R_G, body diode) and the change of its stored energy (C_ds,
+        # C_gd, C_gs, the junction): their difference is the error of the window's quadrature on its samples, the same
+        # quadrature that gives e_on
+        X5 = np.column_stack([node(dn), np.asarray(ch["v"][f"g{q}"]), vs_, vgi_abs, vbi_abs])
+        pins = np.asarray(ch["i"][f"Q{q}"])
+        e_in = float(np.trapezoid(np.sum(X5[:, :3] * pins, axis=1), t))
+        e_diss = float(np.trapezoid(np.array([mos.dissipated_power(r) for r in X5]), t))
+        d_stored = mos.stored_energy(X5[-1]) - mos.stored_energy(X5[0])
+        ledger = e_in - e_diss - d_stored
+        kk = (t - (w["t_off"] - F.WINDOW_BEFORE)) / F.WINDOW_DT
+        show = np.abs(kk - np.round(kk)) < 1e-3              # the samples shown: every WINDOW_DT
+        out = {"start": w["start"], "t": (t - w["t_off"])[show], "vds": vds[show], "vg": vg[show], "ipri": ipri[show],
+               "ich": ich[show],
                "v_on": v_on, "v_min": v_min, "e_on": e_on, "e1": probe_e(1), "e10": probe_e(10), "q_bd": q_bd,
-               "i_off": float(ipri[min(k_off, t.size - 1)]), "tellegen": w["transient"].tellegen}
+               "v_th": v_th, "t_th": t_th - w["t_on"], "q_m": max(q_m, 0.0), "vth": vth,
+               "ledger": ledger, "e_diss": e_diss, "e_in": e_in,
+               "tellegen_excess": getattr(w["transient"], "tellegen_excess", None),
+               "i_off": float(ipri[min(k_off, t.size - 1)]), "tellegen": w["transient"].tellegen,
+               "reltol": w["reltol"]}
+        # the swing before any turn-on: its lowest point (the valley, where AN201709 §4.3 sets the leading leg's
+        # adaptive dead time) and when, over this window's dead time
+        if pre.any():
+            kv = int(np.argmin(np.where(pre, vds, np.inf)))
+            out["valley"], out["t_valley"] = float(vds[kv]), float(t[kv] - w["t_off"])
         self.windows[key] = out
         return out
 
@@ -719,8 +840,13 @@ class Simulation(BaseSimulation):
         ss = self.ss
         appr = [
             T("lumped circuit: no PCB or package inductance (none is printed); the transformer's interwinding "
-              "capacitance not printed, not modelled; AN201709's clamp diodes (STTH3R06U) and its current transformer "
-              "not modelled"),
+              "capacitance not printed, not modelled; AN201709's current transformer not modelled; its clamp diodes "
+              "D2, D3 (STTH3R06U, their forward curve, junction capacitance and recovery fitted to ST's sheet) from "
+              "the resonant inductor's transformer end to the rails, as its Fig. 84 wires them"),
+            T("the windings' DC resistances only (the module's 280 mΩ of terminals 1–10, which include the resonant "
+              "inductor, put on the primary: their split is not printed): no AC resistance and no core loss at the "
+              "secondary's ringing (the leakage with the rectifiers' C_oss, tens of MHz), which only those DC "
+              "resistances damp here"),
             T("the MOSFETs at 25 °C by their sheets' typical curves (no self-heating); the gate network of AN201709's "
               "schematic with the 2EDN7524's edges (5.3 ns rise, 4.5 ns fall as linear ramps), the BAT165 as an "
               "ideal diode; the pulse transformer's −12 V during the partner's on-time left out (an off gate held at "
@@ -745,7 +871,7 @@ class Simulation(BaseSimulation):
                        "inductances discharges one MOSFET's output capacitance and charges the other's: when it "
                        "finishes before the gate turns on, the MOSFET turns on at zero voltage."),
              "mode": "psfb",
-             "circuit": {"netlist": PSFB_NETLIST,
+             "circuit": {"netlist": psfb_netlist(self.setup.lr),
                          "slots": {"bridge": p["bridge"]}, "probes": {}},
              "psfb": {"load": s.load, "I_out": s.I_out, "shift": ss["shift"], "converged": bool(ss["converged"]),
                       "residual": [float(r) for r in ss["residual"]], "scale": [float(r) for r in ss["scale"]],
@@ -769,6 +895,72 @@ class Simulation(BaseSimulation):
                       "(scales {s:.3g} A each), the flux's half-wave asymmetry {f:.3g} µWb (scale {g:.3g}); after {n:d} "
                       "periods", a=r[0], c=r[1], s=sc[0], f=r[2], g=sc[2], n=ss["iterations"]),
                     ok=bool(ss["converged"]))
+        if ss.get("fast_residual") is not None:
+            # information, with the state that is least periodic: a point whose fast states do not settle within
+            # FAST_MAX periods (computed: the P7 and the bridge without L_r at 10 %) is stated, not refused; the tests list such points
+            self._check("periodic_full", T("periodic steady state of every state (the fast ones too)"),
+                        ss["fast_residual"], None, "", F.FAST_TOL,
+                        T("max over the circuit's {n:d} states of |x(T) − x(0)| over (the state's largest |x| in the "
+                          "period + its absolute tolerance/{tol:g}), the largest in {st}, after {k:d} periods (at most "
+                          "{m:d}): the secondary's ringing and the clamps' currents settled when it is within {tol:g}, "
+                          "not only the slow states", n=len(b.c.names), tol=F.FAST_TOL, st=ss.get("fast_state", ""),
+                          k=ss["iterations"], m=F.FAST_MAX), info=True)
+        # the four turn-offs of the period: a periodic steady state is half-wave symmetric (B's and A's, D's and C's
+        # turn-off currents opposite). The lagging leg turns off at the end of the power transfer, while the
+        # secondary's ringing (the leakage with the off rectifier's C_oss) still runs: its swing over the 80 ns around
+        # each lagging turn-off is the spread its phase allows, and the two lagging turn-offs may differ by that much
+        t = np.asarray(ch["t"])
+        ip = np.asarray(ch["i"]["TX"])[:, 0]
+        sh = ss["shift"]
+        at = lambda tt: float(ip[int(np.argmin(np.abs(t - tt)))])
+        i4 = {"A": at(F.HALF), "B": float(ip[-1]), "D": at(sh % F.PERIOD), "C": at((sh + F.HALF) % F.PERIOD)}
+        def swing(t0):
+            d = (t - t0 + F.HALF) % F.PERIOD - F.HALF
+            near = np.abs(d) <= 40e-9 + 1e-15
+            return float(np.ptp(ip[near])) if near.sum() > 1 else 0.0
+        self.ring_lag = max(swing(sh % F.PERIOD), swing((sh + F.HALF) % F.PERIOD))
+        asym_lag = abs(i4["D"] + i4["C"])
+        self.i4 = i4
+        self._check("halfwave", T("the leading leg's turn-off currents"), abs(i4["A"] + i4["B"]), None, T("A"),
+                    None,
+                    T("A's turn-off {a:+.4g} A, B's {b:+.4g} A: they differ by |i + i'| = {x:.3g} A (a half-wave "
+                      "symmetric state would have them opposite); the leading leg turns off after the freewheeling "
+                      "interval, whose current is what the lagging transition left, so it inherits the ringing's "
+                      "phase too: both leading transitions are computed and shown", a=i4["A"], b=i4["B"],
+                      x=abs(i4["A"] + i4["B"])), info=True)
+        self._check("halfwave_lag", T("the lagging leg's turn-off currents and the secondary's ringing"), asym_lag,
+                    None, T("A"), None,
+                    T("D's turn-off {d:+.4g} A, C's {c:+.4g} A: they differ by |i + i'| = {x:.3g} A; the primary "
+                      "current's swing within 40 ns of each lagging turn-off is {r:.3g} A (the secondary's ringing at "
+                      "the end of the power transfer, damped here only by the windings' DC resistances): its phase at "
+                      "the turn-off is not reproducible to better than that swing (it changes with the solver's "
+                      "tolerance and its sampling grid), so both lagging transitions are computed and shown", d=i4["D"], c=i4["C"], x=asym_lag, r=self.ring_lag), info=True)
+        # the off rectifier's drain against its rating, and the clamp diodes' currents (computed facts, not checks of
+        # the computation: a peak above the rating is stated, not hidden)
+        vs = max(float(np.max(np.asarray(ch["v"]["s1"]))), float(np.max(np.asarray(ch["v"]["s2"]))))
+        self.v_sr = vs
+        rating = P.BSC026["V_DS"]
+        self._check("sr_peak", T("the off synchronous rectifier's peak drain voltage"), vs, rating, T("V"), None,
+                    T("the largest of both rectifiers' drain voltages over the period (sampled every nanosecond of the "
+                      "1.5 µs after each half period's start) against their rating, BSC026N08NS5's 80 V; the clamp "
+                      "diodes D2, D3 (AN201709 Fig. 84) return the resonant inductor's surplus to the bus; the bench has "
+                      "no avalanche model, so a peak above the rating would be stated here, not limited"), info=True)
+        if vs > rating:
+            self.emit({"type": "event", "kind": "rating", "t": 0.0, "notify": True, "data": {"v": vs},
+                       "text": T("the off synchronous rectifier's drain reaches {v:.1f} V, above its 80 V rating",
+                                 v=vs)})
+        if F.CLAMPS:
+            def pin(nm):
+                a = np.asarray(ch["i"][nm])
+                return a[:, 0] if a.ndim == 2 else a
+            idc = {nm: pin(nm) for nm in ("D2", "D3")}
+            # the diodes' currents from anode to cathode (the element's first pin is its anode)
+            pk = max(float(np.max(v)) for v in idc.values())
+            mean = sum(float(np.trapezoid(v, t)) for v in idc.values()) / (t[-1] - t[0])
+            self._check("clamps", T("clamp diodes' current"), pk, None, T("A"), None,
+                        T("the largest forward current of D2 and D3 (STTH3R06U) over the period, their mean together "
+                          "{m:.4g} A (the resonant inductor's current above the transformer's, returned to the bus)",
+                          m=mean), info=True)
         if self.setup.load == 1.0 and self.setup.lr and self.setup.device == "cfd7":
             self._check("shift_an", T("phase shift at full load"), ss["shift"] * 1e6, F.AN_ZVS["shift_full"] * 1e6,
                         T("µs"), None,
@@ -780,41 +972,80 @@ class Simulation(BaseSimulation):
         vo = np.asarray(ch["v"]["o"])
         p_out = float(np.trapezoid(vo * vo / self.setup.R_load, t) / (t[-1] - t[0]))
         self.eff = p_out / p_in * 100.0 if p_in > 0 else None
+        # the magnetics' losses the bench has: their windings' DC resistances only (no core loss, no AC resistance)
+        X_ = np.asarray(ch["x"])
+        c = b.c
+        mean = lambda y: float(np.trapezoid(y, t) / (t[-1] - t[0]))
+        p_tx = sum(b.tx.R[k] * mean(X_[:, c.node(f"TX.i{k + 1}")] ** 2) for k in range(3))
+        p_lo = P.CHOKE["dcr"] * mean(np.asarray(ch["i"]["LO"]) ** 2)
+        mod = CD.AN201709_MODULE
         self._check("efficiency", T("efficiency over the period"), self.eff, None, "%", None,
                     T("the load's power over the bus's ({po:.1f} W of {pi:.1f} W); AN201709 measured ≥ 96 % at full "
-                      "load and ≥ 93 % at 20 % (its own losses include the gate drives, the controller and the fan, "
-                      "which the bench does not have)", po=p_out, pi=p_in), info=True)
+                      "load and ≥ 93 % at 20 %. Its losses include what the bench does not have: the gate drives, the "
+                      "controller and the fan; the module's printed {mc:g} W core and {mu:g} W copper losses at 800 W "
+                      "and the choke's 0.81 W core and 4.89 W copper losses (AN201709 Fig. 22), of which the bench "
+                      "has only the windings' DC resistances: {ptx:.2f} W in the module and {plo:.2f} W in the choke "
+                      "here (no core loss of either: the module's core is not published, the choke's powder core's "
+                      "loss not modelled; no AC resistance)", po=p_out, pi=p_in, mc=mod["core_loss"],
+                      mu=mod["copper_loss"], ptx=p_tx, plo=p_lo), info=True)
         dev = BRIDGES[self.params["bridge"]][0]
         m = CD.DEVICES[F.MOSFETS[dev]]["make"](25.0)
         L = CD.AN201709_MODULE["L_lk"] + (F.L_R if self.setup.lr else 0.0)
-        qv = 2 * m.qoss(400.0) * 400.0
-        ee = 2 * 2 * m.eoss(400.0)
+        # the energy to swing the leading leg (one MOSFET's C_oss charged to 400 V, the other's discharged): Q_oss·V
+        # (for a linear C_oss this is 2·E_oss) [error in earlier: the text printed 2·Q_oss·V and 2·2·E_oss, twice
+        # the energies it named; the currents were right; review 2026-12-06 U3]
+        qv = m.qoss(400.0) * 400.0
+        ee = 2 * m.eoss(400.0)
         n = CD.AN201709_MODULE["n"]
-        self._check("zvs_energy", T("current for the leading leg's transition by energy, Q_oss·V for both MOSFETs"),
-                    math.sqrt(qv / L), None, T("A"), None,
-                    T("½·L·I² = 2·Q_oss(400 V)·400 V = {q:.3g} µJ with L = {l:.3g} µH: I = {i:.3g} A in the primary, "
-                      "{o:.3g} A at the output ({p:.0f} % of 67 A); from 2·E_oss (a linear C_oss) {e:.3g} µJ: "
-                      "{i2:.3g} A, {o2:.3g} A ({p2:.0f} %) — estimates that leave out the magnetising current and the "
-                      "choke's ripple", q=qv * 1e6, l=L * 1e6, i=math.sqrt(qv / L), o=math.sqrt(qv / L) * n,
-                      p=math.sqrt(qv / L) * n / 67 * 100, e=ee * 1e6, i2=math.sqrt(ee / L), o2=math.sqrt(ee / L) * n,
-                      p2=math.sqrt(ee / L) * n / 67 * 100), info=True)
+        i1, i2 = math.sqrt(2 * qv / L), math.sqrt(2 * ee / L)
+        self._check("zvs_energy", T("current for the leading leg's transition by energy, Q_oss·V of the leg"),
+                    i1, None, T("A"), None,
+                    T("½·L·I² = Q_oss(400 V)·400 V = {q:.3g} µJ (one MOSFET's output charge moved through 400 V: one "
+                      "C_oss charged, the other discharged) with L = {l:.3g} µH: I = {i:.3g} A in the primary, "
+                      "{o:.3g} A at the output ({p:.0f} % of 67 A); with 2·E_oss = {e:.3g} µJ (what Q_oss·V would be "
+                      "for a linear C_oss): {i2:.3g} A, {o2:.3g} A ({p2:.0f} %) — estimates that leave out the "
+                      "magnetising current, the choke's ripple and the clamp diodes", q=qv * 1e6, l=L * 1e6, i=i1, o=i1 * n,
+                      p=i1 * n / 67 * 100, e=ee * 1e6, i2=i2, o2=i2 * n, p2=i2 * n / 67 * 100), info=True)
 
     def _psfb_frame(self, dead):
-        lead, lag = self._window("leading", dead), self._window("lagging", dead)
+        lead, lead2, lag, lag2 = (self._window(leg, dead) for leg in F.LEGS)
         s = self.setup
         meas = {"dead": _r(dead * 1e9, 6), "load_pct": _r(s.load * 100, 6), "i_out": _r(s.I_out),
                 "shift_us": _r(self.ss["shift"] * 1e6), "i_lead": _r(lead["i_off"]), "i_lag": _r(lag["i_off"]),
                 "vds_lead": _r(lead["v_on"]), "vds_lag": _r(lag["v_on"]), "vmin_lead": _r(lead["v_min"]),
                 "vmin_lag": _r(lag["v_min"]), "e_lead": _r(lead["e_on"] * 1e6), "e_lag": _r(lag["e_on"] * 1e6),
                 "e_lead_1x": _r(lead["e1"] * 1e6), "e_lead_10x": _r(lead["e10"] * 1e6),
-                "qrr_lead": _r(lead["q_bd"] * 1e9), "efficiency": _r(getattr(self, "eff", None), 5)}
-        for leg, w in (("leading", lead), ("lagging", lag)):
-            self._check(f"tellegen_{leg}", T("power balance (Tellegen) in the {leg} leg's transition",
-                                             leg={"leading": T("leading"), "lagging": T("lagging")}[leg]),
-                        w["tellegen"], None, "", 3e-2,
-                        T("the solver's own measure over the transition's window; tolerance 3 % at the run's relative "
-                          "tolerance 10⁻³ (the switching edges' steep currents)"),
-                        ok=w["tellegen"] <= 3e-2)
+                "qrr_lead": _r(lead["q_bd"] * 1e9), "efficiency": _r(getattr(self, "eff", None), 5),
+                "vth_lead": _r(lead["v_th"]), "vth_lag": _r(lag["v_th"]), "qm_lead": _r(lead["q_m"] * 1e9),
+                "qm_lag": _r(lag["q_m"] * 1e9), "i_lag2": _r(lag2["i_off"]), "vds_lag2": _r(lag2["v_on"]),
+                "vth_lag2": _r(lag2["v_th"]), "qm_lag2": _r(lag2["q_m"] * 1e9), "e_lag2": _r(lag2["e_on"] * 1e6),
+                "i_lead2": _r(lead2["i_off"]), "vds_lead2": _r(lead2["v_on"]), "vth_lead2": _r(lead2["v_th"]),
+                "qm_lead2": _r(lead2["q_m"] * 1e9), "e_lead2": _r(lead2["e_on"] * 1e6)}
+        # the valley of each leg's free swing: from the longest dead time's window (no turn-on before it)
+        for leg, key in (("leading", "lead"), ("lagging", "lag")):
+            wl = self._window(leg, DEADS_NS[-1] * 1e-9)
+            if "valley" in wl:
+                meas[f"valley_{key}"] = _r(wl["valley"])
+                meas[f"tvalley_{key}"] = _r(wl["t_valley"] * 1e9, 6)
+        names = {"leading": T("the leading leg's transition (A off, B on)"),
+                 "leading2": T("the leading leg's other transition (B off, A on)"),
+                 "lagging": T("the lagging leg's transition (C off, D on)"),
+                 "lagging2": T("the lagging leg's other transition (D off, C on)")}
+        for leg, w in zip(F.LEGS, (lead, lead2, lag, lag2)):
+            tg = w["tellegen"] if w.get("tellegen_excess") is None else w["tellegen_excess"]
+            self._check(f"tellegen_{leg}", T("power balance (Tellegen) in {leg}", leg=names[leg]), tg, None, "",
+                        TELLEGEN_WINDOW,
+                        T("the solver's own measure over the transition's window (beyond each step's rounding "
+                          "allowance where the engine gives it; raw {raw:.3g}) at the run's relative tolerance {rt:g}",
+                          raw=w["tellegen"], rt=w["reltol"]), ok=tg <= TELLEGEN_WINDOW)
+            e_ref = max(abs(w["e_diss"]), LEDGER_FLOOR)
+            self._check(f"ledger_{leg}", T("the switching MOSFET's energy ledger in {leg}", leg=names[leg]),
+                        abs(w["ledger"]) / e_ref, None, "", LEDGER_TOL,
+                        T("∫Σv·i into its pins {ei:.4g} µJ against what its laws dissipate {ed:.4g} µJ (the turn-on "
+                          "loss e_on {eo:.4g} µJ among them) and its stored energy's change: the difference {d:.3g} µJ "
+                          "over the larger of the dissipated energy and {fl:g} µJ, the error of the samples' quadrature "
+                          "that gives e_on", ei=w["e_in"] * 1e6, ed=w["e_diss"] * 1e6, eo=w["e_on"] * 1e6,
+                          d=w["ledger"] * 1e6, fl=LEDGER_FLOOR * 1e6), ok=abs(w["ledger"]) / e_ref <= LEDGER_TOL)
         ts = np.asarray(self.ss["chunk"]["t"])
         k0 = int(np.argmin(np.abs(ts - F.window_starts("leading", self.ss["shift"])[0])))
         meta = {"dead": dead, "circuit": self._psfb_state(k0),
@@ -892,7 +1123,12 @@ class Simulation(BaseSimulation):
         for sr in ("SR1", "SR2"):
             i[sr] = _r(float(val(ch["i"][f"{sr}.ch"])) + float(val(ch["i"][f"{sr}.oss"]))
                        - float(val(ch["i"][f"{sr}.bd"])), 9)
-        v = {n: _r(val(ch["v"][n]), 9) for n in ("bus", "a", "c", "s1", "ct", "s2", "o", "gA", "gB", "gC", "gD")}
+        for nm in ("LR", "D2", "D3"):
+            if nm in ch["i"]:
+                a_ = np.asarray(ch["i"][nm])[k]
+                i[nm] = _r(float(a_[0]) if np.ndim(a_) else float(a_), 9)
+        v = {n: _r(val(ch["v"][n]), 9) for n in ("bus", "a", "c", "s1", "ct", "s2", "o", "gA", "gB", "gC", "gD")
+             + (("r",) if "r" in ch["v"] else ())}
         v["0"] = 0.0
         return {"i": i, "v": v, "t": float(np.asarray(ch["t"])[k])}
 
@@ -966,6 +1202,14 @@ INSTRUMENTS = {
               "unit": "V", "division": 1, "reads": "vds_lead"},
     "vds_d": {"kind": "readout", "label": T("V_DS of D (lagging leg) when its gate turns on, read on the scope (half a division of 1 V)"),
               "unit": "V", "division": 1, "reads": "vds_lag"},
+    "vth_b": {"kind": "readout", "label": T("V_DS of B (leading leg) where its gate–source voltage crosses V_GS(th) (the sheet's typical: 4 V for the CFD7, 3.5 V for the P7), read on the scope (half a division of 1 V)"),
+              "unit": "V", "division": 1, "reads": "vth_lead"},
+    "vth_a": {"kind": "readout", "label": T("V_DS of A (the leading leg's other transition) where its gate–source voltage crosses V_GS(th), read on the scope (half a division of 1 V)"),
+              "unit": "V", "division": 1, "reads": "vth_lead2"},
+    "vth_d": {"kind": "readout", "label": T("V_DS of D (lagging leg) where its gate–source voltage crosses V_GS(th), read on the scope (half a division of 1 V)"),
+              "unit": "V", "division": 1, "reads": "vth_lag"},
+    "vth_c": {"kind": "readout", "label": T("V_DS of C (the lagging leg's other transition) where its gate–source voltage crosses V_GS(th), read on the scope (half a division of 1 V)"),
+              "unit": "V", "division": 1, "reads": "vth_lag2"},
     "e_b": {"kind": "readout", "label": T("B's turn-on loss: ∫v_DS·i_D dt with a 10X probe (60 MHz)"), "unit": "µJ",
             "division": 0.01, "reads": "e_lead_10x"},
     "e_b1": {"kind": "readout", "label": T("B's turn-on loss: ∫v_DS·i_D dt with a 1X probe (6 MHz)"), "unit": "µJ",
@@ -1001,19 +1245,26 @@ STEPS = [
      "plot": {"x": "Vs", "y": "V", "fit": "line0", "fits": ["line0", "line"]},
      "readouts": ["v_w", "v_s", "delay", "r_ohm"]},
     {"id": "zvs", "atlas": "soft", "title": T("When does a leg switch softly?"),
-     "goal": T("For each load, read each leg's drain voltage at the moment its gate turns on; find the load above which "
-               "each leg turns on at zero voltage, at the dead time you choose."),
-     "hint": T("the leading leg (B) has only the resonant inductor's energy, the lagging leg (D) the output choke's "
-               "current too; try the dead times on the axis, the P7, and the bridge without the resonant inductor"),
-     "instruments": ["load", "deadset", "vds_b", "vds_d", "e_b", "e_b1"],
+     "goal": T("For each load, read each leg's drain voltage where its gate–source voltage crosses its threshold "
+               "V_GS(th), when the channel starts to conduct; find the load above which each leg turns on at zero "
+               "voltage, at the dead time you choose."),
+     "hint": T("AN201709 recognises zero-voltage switching by the absence of the Miller plateau in v_GS: the drain must "
+               "be at zero before the channel conducts; the leading leg (A–B) switches after the freewheeling "
+               "interval, the lagging leg (C–D) at the end of the power transfer; a leg is soft when both its "
+               "transitions are; try the dead times on the axis, the P7, and the bridge without the resonant "
+               "inductor"),
+     "instruments": ["load", "deadset", "vth_b", "vth_a", "vth_d", "vth_c", "vds_b", "vds_d", "e_b", "e_b1"],
      "columns": [{"id": "load", "label": T("load, %"), "from": "load"},
                  {"id": "td", "label": T("t_d, ns"), "from": "deadset"},
-                 {"id": "VB", "label": T("V_DS B at turn-on, V"), "from": "vds_b"},
-                 {"id": "VD", "label": T("V_DS D at turn-on, V"), "from": "vds_d"},
+                 {"id": "VB", "label": T("V_DS B at V_GS(th), V"), "from": "vth_b"},
+                 {"id": "VA", "label": T("V_DS A at V_GS(th), V"), "from": "vth_a"},
+                 {"id": "VD", "label": T("V_DS D at V_GS(th), V"), "from": "vth_d"},
+                 {"id": "VC", "label": T("V_DS C at V_GS(th), V"), "from": "vth_c"},
                  {"id": "EB", "label": T("E_on B (10X), µJ"), "from": "e_b"},
                  {"id": "EB1", "label": T("E_on B (1X), µJ"), "from": "e_b1"}],
      "plot": {"x": "load", "y": "VB", "fit": "line", "fits": ["line", "quadratic"]},
-     "readouts": ["vds_lead", "vds_lag", "vmin_lead", "vmin_lag", "i_lead", "i_lag", "e_lead", "qrr_lead"]},
+     "readouts": ["vth_lead", "vth_lead2", "vth_lag", "vth_lag2", "qm_lead", "vds_lead", "vds_lag", "valley_lead",
+                  "tvalley_lead", "i_lead", "i_lead2", "i_lag", "i_lag2", "e_lead", "qrr_lead"]},
     {"id": "deadtime", "atlas": "inverter", "title": T("Dead time and distortion"),
      "goal": T("Measure the output's 50 Hz amplitude and its distortion at each dead time; find how much amplitude each "
                "microsecond of dead time costs."),
@@ -1026,7 +1277,7 @@ STEPS = [
      "plot": {"x": "td", "y": "V1", "fit": "line", "fits": ["line", "line0", "quadratic"]},
      "laws": [{"x": "td", "y": "V1", "model": "line", "quantity": "slope",
                "label": T("slope of the fundamental against the dead time"), "unit": T("V/µs"), "reference": "slope"}],
-     "readouts": ["v1_amp", "v1_ideal", "thd", "v3_amp", "v5_amp", "i_through"]},
+     "readouts": ["v1_amp", "v1_ideal", "thd", "v3_amp", "v5_amp", "i_through", "q_through"]},
 ]
 
 WORKSHEET = {
@@ -1063,8 +1314,9 @@ WORKSHEET = {
     "procedure": [
         T("Part 1: with the primary driven and the secondary open, read V, V_sense, Δt and the ohmmeter; compute Z, φ, "
           "L and R. Repeat with the secondary shorted, then drive the secondary."),
-        T("Part 2: at each load read V_DS of B and of D at the gate's turn-on at 200 ns; plot them against the load and "
-          "find each leg's threshold; repeat at other dead times, with the P7 and without the resonant inductor."),
+        T("Part 2: at each load read V_DS of B, A, D and C where each gate–source voltage crosses V_GS(th), at 200 ns; "
+          "plot them against the load and find each leg's threshold (a leg is soft when both its transitions are); "
+          "repeat at other dead times, with the P7 and without the resonant inductor."),
         T("Part 3: at each dead time read the fundamental's amplitude and the THD; plot V₁ against the dead time and "
           "fit a line."),
     ],
@@ -1079,8 +1331,8 @@ WORKSHEET = {
         {"id": "cfd7", "label": T("Part 2: the board as built (CFD7, 21 µH)"), "steps": ["zvs"],
          "values": {"zvs": {"bridge_c": "cfd7_lr"}},
          "text": {"goal": T("Find the load above which each leg of AN201709's converter switches at zero voltage."),
-                  "procedure": [T("Read V_DS of B and D at the gate's turn-on at every load at 200 ns; find each "
-                                  "leg's threshold and compare it with 24 % and 89 %.")]}},
+                  "procedure": [T("Read V_DS of B, A, D and C where each gate crosses V_GS(th) at every load at "
+                                  "200 ns; find each leg's threshold and compare it with 24 % and 89 %.")]}},
         {"id": "p7", "label": T("Part 2: the P7 in place of the CFD7"), "steps": ["zvs"],
          "values": {"zvs": {"bridge_c": "p7_lr"}}},
         {"id": "no_lr", "label": T("Part 2: without the resonant inductor"), "steps": ["zvs"],
@@ -1091,7 +1343,7 @@ WORKSHEET = {
 }
 
 #: the Watch captions' numbers, read off the recording (tests/test_u45_screens.py checks them against it)
-WATCH = {"shift": 3.70, "an": 3.66, "i_lead": 2.9, "i_lag": 2.8}
+WATCH = {"shift": 3.72, "an": 3.66, "i_lead": 2.7, "i_lag": 3.9}   # review 2026-12-06 U1: the clamped bench (was 3.70, 2.9, 2.8)
 
 VIZ = {
     "id": "u45_power_electronics",
@@ -1107,7 +1359,7 @@ VIZ = {
     "audience": "university",
     "section": "electromagnetism",
     "ui": "standard",
-    "teaser": T("The lagging leg switches softly from a quarter load; the leading leg needs more: 58 % here at 200 ns, about 90 % on the measured board."),
+    "teaser": T("By the board's own criterion, no Miller plateau, the leading leg switches softly from 89 % of full load, as AN201709 measured; the lagging leg from 40 % here, about a quarter on the board."),
     "courses": [{"text": T("R. W. Erickson, D. Maksimović, Fundamentals of Power Electronics, 2nd ed. (2001)"),
                  "chapters": T("magnetics, inverters, resonant conversion and soft switching")},
                 {"text": T("Infineon AN201709, 800 W ZVS phase shift full bridge evaluation board, rev. 1.1 (2025)"),

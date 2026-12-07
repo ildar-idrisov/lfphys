@@ -11,7 +11,8 @@ What the run computes (README.md of this folder has the model in full), by the e
   v_d t, variance → 2Dt), sampled from moment to moment so that the path is consistent (``engine/wire.py``); the
   histogram of up to 10⁶ of them, the exact law beside it, and the mean of all N (for N above 10⁶ the mean of the
   others drawn from its exact law). The drift v_d = I/(nqA) is 74 µm/s at 1 A in 1 mm², while each electron moves at
-  the Fermi speed, 1570 km/s, and wanders √(2Dt) = 0.20 m in a second: one electron shows nothing of the current, the
+  the Fermi speed, 1570 km/s (the model's simplification: every tagged electron a Fermi-surface electron; the
+  Sommerfeld gas's speeds fill 0 … v_F), and wanders √(2Dt) = 0.20 m in a second: one electron shows nothing of the current, the
   mean of many does. The electrons' density, Fermi speed, relaxation time, mean free path and diffusion constant are
   the engine's from copper's measured density and resistivity; the ammeter is a Fluke 87V by its manual.
 * ``experiment: hall``: PHYWE's copper foil (18 µm) in a field B across it, a current I along it; the Hall voltage
@@ -188,6 +189,10 @@ class Simulation(BaseSimulation):
               k=W.area_diameter(n["area"]) / n["mean_free_path"]),
             T("the engine's free-electron gas: a spherical Fermi surface, one isotropic relaxation time, one conduction "
               "electron per atom; the relaxation time from copper's measured resistivity"),
+            T("each tagged electron moves at the Fermi speed between collisions, with the Fermi surface's "
+              "relaxation time: a simplification of the Sommerfeld gas, whose electrons' speeds fill 0 … v_F (mean "
+              "¾ v_F) and of which only those within about k_BT of the Fermi energy can scatter; D = v_F²τ/3 is the "
+              "Fermi-surface electrons' diffusion constant, the one that enters the conductivity (σ = e²·g(E_F)·D)"),
             T("the wire held at {t:.4g} °C: its own heating by the current is not computed", t=tc),
             T("tagged electrons are a thought experiment: the electrons are indistinguishable"),
             T("each step of the electrons' paths, at least 1000 mean free times long, is drawn from the engine's normal "
@@ -201,7 +206,8 @@ class Simulation(BaseSimulation):
                        i=float(self.params["current"]), a=float(self.params["area_mm2"]), N=N),
             "text": T("A steady current flows in a long copper wire. At t = 0 the electrons at one cross-section are "
                       "tagged and followed by the engine's free-electron model: each one moves at the Fermi speed in a "
-                      "random direction between collisions and drifts against the current by v_d = I/(n e A). The "
+                      "random direction between collisions (the model's simplification: a Fermi-surface electron) and "
+                      "drifts against the current by v_d = I/(n e A). The "
                       "histogram is of the tagged electrons' displacements along the wire (up to 10⁶ of them), the "
                       "curve the law they are drawn from, and the mean is of all N."),
             "mode": "drift",
@@ -458,7 +464,7 @@ INSTRUMENTS = {
                    "division": 0.01, "error": 0.005, "reads": "d_mm"},
     "ammeter": {"kind": "readout", "label": T("Ammeter (Fluke 87V, current input)"), "unit": "A",
                 "division": 0.0001, "reads": "i_a", "sigma": "i_a_err"},
-    "fermi": {"kind": "readout", "label": T("Speed of an electron between collisions (the Fermi speed)"),
+    "fermi": {"kind": "readout", "label": T("Speed of an electron between collisions in the model (the Fermi speed: a Fermi-surface electron)"),
               "unit": "km/s", "division": 1.0, "error": 0.0,
               "error_note": T("the model's Fermi speed ħ(3π²n)^⅓/m, computed from copper's density"), "reads": "vf_kms"},
     "teslameter": {"kind": "readout", "label": T("Teslameter"), "unit": "T", "division": 0.001,

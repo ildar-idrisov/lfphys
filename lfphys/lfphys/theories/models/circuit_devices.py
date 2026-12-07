@@ -99,9 +99,13 @@ ABOUT = {
                     "propagation inside a part; the filament's light is grey-body radiation (the true spectral "
                     "emittance of tungsten falls towards the red: the visible share is underestimated by a few per "
                     "cent); a real filament is coiled (it shades itself and radiates from a smaller effective area) "
-                    "and fails at a hot spot before the whole wire reaches the melting point; below about 1500 K the "
-                    "extrapolated total emittance overstates the radiated power (it matters only when the filament "
-                    "cools after switch-off)"),
+                    "and fails at a hot spot before the whole wire reaches the melting point; below 2300 K the total "
+                    "emittance is Cezairliyan and McClure's law extrapolated, about three times electropolished "
+                    "tungsten's measured value at 1000 K (0.290 against 0.0992, Verret and Ramanathan 1978), and with "
+                    "no heat to the leads radiation is the only loss in a steady state: the steady temperature and "
+                    "resistance at low voltage follow from it (the school lamp at 0.25 V: 935 K and 4.07 Ω; with the "
+                    "emittance halved or quartered below 2300 K 4.77 or 5.59 Ω; at 1 V 7.67 Ω against 8.98 or 10.49 "
+                    "Ω), and radiation is 22 % of the input power 20 ms into a warm-up at 3.5 V"),
                   T("the MOSFET's capacitances are the data sheet's small-signal curves (250 kHz) adjusted to the "
                     "large-signal Co(tr) and E_oss: the curve's own integral differs from the printed values by "
                     "3–6 %; the channel in reverse conduction is the forward law mirrored; the Miller charge "
@@ -218,6 +222,28 @@ class Pchip:
                 v = np.where(hi, 0.0 if hold else d[-1], v)
         return float(v) if np.ndim(v) == 0 else v
 
+    def integral(self, xq: float) -> float:
+        """∫ from x[0] to xq of the interpolant (exact: the cubic Hermite pieces integrated in closed form; beyond the
+        ends the continuation of ``extrapolate``)."""
+        x, y, d = self.x, self.y, self.d
+        xq = float(xq)
+        hold = self.extrapolate == "hold"
+        if xq <= x[0]:
+            s = xq - x[0]
+            return y[0] * s + (0.0 if hold else d[0] * s * s / 2.0)
+        h = np.diff(x)
+        full = h * ((y[:-1] + y[1:]) / 2.0 + h * (d[:-1] - d[1:]) / 12.0)
+        if xq >= x[-1]:
+            s = xq - x[-1]
+            return float(np.sum(full)) + y[-1] * s + (0.0 if hold else d[-1] * s * s / 2.0)
+        i = int(np.searchsorted(x, xq, side="right") - 1)
+        hh = h[i]
+        t = (xq - x[i]) / hh
+        t2, t3, t4 = t * t, t ** 3, t ** 4
+        part = hh * (y[i] * (t - t3 + t4 / 2.0) + hh * d[i] * (t2 / 2.0 - 2.0 * t3 / 3.0 + t4 / 4.0)
+                     + y[i + 1] * (t3 - t4 / 2.0) + hh * d[i + 1] * (t4 / 4.0 - t3 / 3.0))
+        return float(np.sum(full[:i])) + part
+
 
 class Device:
     """The element interface (module docstring): terminals, internal unknowns, ``evaluate``."""
@@ -256,6 +282,24 @@ class Device:
         """Σ v·i over the terminals: the power the device takes from the circuit (W)."""
         n = len(self.terminals)
         return float(np.dot(np.asarray(x, float)[:n], self.terminal_currents(x, xdot)))
+
+    # energy (the circuit's ledger): a device that describes its energy returns the energy of its charges and fluxes
+    # E(x) = ∫ Σ_rows v dq (a state function: every charge and flux here is a function of x) and the power its
+    # conductive laws dissipate, Σ_rows v·f; with them Σ v·(f + q̇) = dissipated + dE/dt holds exactly
+    def describes_energy(self) -> bool:
+        return False
+
+    def links(self) -> dict | None:
+        """The terminal pairs for the solver's topology refusals (``circuits_elements.Element.links``: "dc", "short",
+        "vsrc", "cap", "any"; local terminal indices); None: every terminal DC-connected to the first (the element's
+        default)."""
+        return None
+
+    def stored_energy(self, x) -> float:
+        return 0.0
+
+    def dissipated_power(self, x, t: float = 0.0) -> float:
+        return 0.0
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -368,8 +412,10 @@ class Diode(Device):
 
     def _scalar(self, vd: float):
         """(I, dI/dv, Q, dQ/dv) of the junction at one voltage: ``junction_current`` and ``_charge`` in scalar
-        arithmetic, the same operations in the same order (math's exp and pow in place of numpy's: equal to within
-        an ulp). [EX3 s32] the arrays' overhead made a 1N4007's evaluation ~90 µs, most of a rectifier's run."""
+        arithmetic, the same operations in the same order (math's exp and pow in place of numpy's: equal to within a
+        few units in the last place of each term; numpy's SIMD kernels need not round as libm does, so the equality
+        is not bit-for-bit on every host: ``tests/test_circuit_devices.py`` bounds it). [EX3 s32] the arrays'
+        overhead made a 1N4007's evaluation ~90 µs, most of a rectifier's run."""
         m, nvt = self.model, self.nvt
         x = vd / nvt
         e = math.exp(min(x, _EXP_CAP))
@@ -440,6 +486,63 @@ class Diode(Device):
             if vl != vd:
                 x_new[2] = vk + vl
         return x_new
+
+    # energy -----------------------------------------------------------------------------------------------------------
+    def _f_exp_lin(self, x: float) -> float:
+        """∫ e_lin from 0 to x (e_lin the exponential continued linearly above ``_EXP_CAP``, as ``_scalar`` uses it)."""
+        if x <= _EXP_CAP:
+            return math.expm1(x)
+        u = x - _EXP_CAP
+        e = math.exp(_EXP_CAP)
+        return e - 1.0 + e * (u + u * u / 2.0)
+
+    def charge_energy(self, vd: float) -> float:
+        """E(v) = ∫₀^v u dq(u) of the junction's charge q = Q_j(v) + TT·I(v) (J): the depletion part in closed form below
+        FC·VJ and on its linear-capacitance continuation above, the diffusion part TT·(v·I(v) − ∫₀^v I), I with its
+        breakdown term (so dE/dv = v·dq/dv exactly)."""
+        m, nvt = self.model, self.nvt
+        vd = float(vd)
+        e = 0.0
+        if m.CJO > 0.0:
+            K = m.CJO * m.VJ / (1 - m.M)
+            vfc = m.FC * m.VJ
+
+            def low(v):
+                a = 1.0 - v / m.VJ
+                q = K * (1.0 - a ** (1 - m.M))
+                iq = K * (v + m.VJ / (2 - m.M) * (a ** (2 - m.M) - 1.0))
+                return v * q - iq
+            if vd < vfc:
+                e += low(vd)
+            else:
+                e += low(vfc) + m.CJO / self._f2 * (self._f3 * (vd * vd - vfc * vfc) / 2.0
+                                                    + m.M / (3.0 * m.VJ) * (vd ** 3 - vfc ** 3))
+        if m.TT > 0.0:
+            i = self._scalar(vd)[0]
+            integral = self.IS * (nvt * self._f_exp_lin(vd / nvt) - vd)
+            if math.isfinite(m.BV):
+                y, y0 = -(m.BV + vd) / nvt, -m.BV / nvt
+                integral += m.IBV * nvt * (self._f_exp_lin(y) - self._f_exp_lin(y0))
+            e += m.TT * (vd * i - integral)
+        return e
+
+    def describes_energy(self) -> bool:
+        return True
+
+    def stored_energy(self, x) -> float:
+        x = np.asarray(x, float)
+        return self.charge_energy(float(x[2] - x[1]) if self.rs > 0 else float(x[0] - x[1]))
+
+    def dissipated_power(self, x, t: float = 0.0) -> float:
+        """i²·RS + i_j·v_j: the series resistance and the junction's static current (≥ 0: Shockley's law and the
+        breakdown term have the sign of v)."""
+        x = np.asarray(x, float)
+        if self.rs > 0:
+            va, vk, vj = (float(v) for v in x)
+            vd = vj - vk
+            return (va - vj) ** 2 / self.rs + self._scalar(vd)[0] * vd
+        vd = float(x[0] - x[1])
+        return self._scalar(vd)[0] * vd
 
     # closed forms ------------------------------------------------------------------------------------------------
     def current(self, v: float) -> float:
@@ -663,6 +766,16 @@ class Filament(Device):
         jq = np.zeros((3, 3))
         jq[2, 2] = C
         return f, q, jf, jq
+
+    def describes_energy(self) -> bool:
+        return True
+
+    def dissipated_power(self, x, t: float = 0.0) -> float:
+        """The electric power the filament takes, v·i (it heats the filament, which radiates it: the circuit's view;
+        the heat is the internal row's, not a node charge)."""
+        x = np.asarray(x, float)
+        f = self.evaluate(x)[0]
+        return float((x[0] - x[1]) * f[0])
 
     def limit(self, x_new, x_old):
         x_new = np.array(x_new, float)
@@ -940,6 +1053,28 @@ class Mosfet(Device):
 
     def initial_internal(self) -> np.ndarray:
         return np.zeros(2)
+
+    def describes_energy(self) -> bool:
+        return True
+
+    def links(self) -> dict:
+        """d–s a DC path (the channel's leakage, the body diode); the gate only capacitive (to d and s): a gate driven
+        by nothing has no DC voltage."""
+        return {"dc": [(0, 2)], "short": [], "vsrc": [], "cap": [], "any": [(0, 2), (1, 2), (0, 1)]}
+
+    def stored_energy(self, x) -> float:
+        """The capacitances' energies ∫ v dq (C_ds and C_gd from their curves' closed forms, C_gs constant) and the body
+        diode's junction charge (``Diode.charge_energy``)."""
+        vd, vg, vs, vgi, vbi = (float(v) for v in x)
+        return (self.cds.energy(vd - vs) + self.crss.energy(vd - vgi) + 0.5 * self.C_gs * (vgi - vs) ** 2
+                + self.body.charge_energy(vbi - vd))
+
+    def dissipated_power(self, x, t: float = 0.0) -> float:
+        """The channel's I·v_DS, the gate resistance's and the body diode's RS's i²R, the body junction's static i·v."""
+        vd, vg, vs, vgi, vbi = (float(v) for v in x)
+        ich = self.channel(vgi - vs, vd - vs)[0]
+        ij = self.body._scalar(vbi - vd)[0]
+        return ich * (vd - vs) + (vg - vgi) ** 2 / self.R_G + (vs - vbi) ** 2 / self.body.rs + ij * (vbi - vd)
 
     def limit(self, x_new, x_old):
         x_new = np.array(x_new, float)
@@ -1342,6 +1477,19 @@ class FerriteCore:
         g = self.g_eff + self.g_res
         return h * sh.le + B * g / MU0, (dh * sh.le + g / MU0) / sh.Ae
 
+    def energy(self, phi: float) -> float:
+        """The magnetic energy ∫₀^Φ F dφ (J) on the single-valued curve: A_e l_e ∫₀^|B| H dB (the monotone cubic's
+        closed-form integral, the saturated tail's H_end + (B − B_end)/µ₀) + (g + g₀) A_e B²/(2µ₀)."""
+        sh = self.shape
+        B = abs(float(phi)) / sh.Ae
+        Bt = float(self.B_tab[-1])
+        if B <= Bt:
+            ih = self._H_of_B.integral(B) - self._H_of_B.integral(0.0)
+        else:
+            s = B - Bt
+            ih = (self._H_of_B.integral(Bt) - self._H_of_B.integral(0.0)) + float(self.H_tab[-1]) * s + s * s / (2 * MU0)
+        return sh.Ae * sh.le * ih + (self.g_eff + self.g_res) * sh.Ae * B * B / (2 * MU0)
+
     def AL(self) -> float:
         """The small-signal A_L of the set with its gap (H/turn²)."""
         sh = self.shape
@@ -1485,18 +1633,54 @@ class Transformer(Device):
             jf[3 * W, 2 * W + k] = -self.N[k]
         return f, q, jf, jq
 
+    def describes_energy(self) -> bool:
+        return self.core is None or hasattr(self.core, "energy")
+
+    def links(self) -> dict:
+        """One DC path per winding (a_k–b_k), a short at DC where the winding has no resistance; the windings are
+        coupled only magnetically, so a winding whose nodes reach ground only through another winding floats (as
+        ``Coupled`` declares)."""
+        dc = [(2 * k, 2 * k + 1) for k in range(len(self.N))]
+        return {"dc": dc, "short": [p for k, p in enumerate(dc) if self.R[k] == 0.0], "vsrc": [], "cap": [],
+                "any": dc}
+
+    def stored_energy(self, x) -> float:
+        """½ Σ L_σk i_k² + the core's ∫ F dΦ (Φ²N₁²/(2L_m) for a linear core, ``FerriteCore.energy`` otherwise)."""
+        x = np.asarray(x, float)
+        W = len(self.N)
+        cur = x[2 * W:3 * W]
+        phi = float(x[3 * W])
+        e = float(sum(0.5 * self.Ls[k] * cur[k] ** 2 for k in range(W)))
+        if self.core is None:
+            return e + 0.5 * phi * phi * self.N[0] ** 2 / self.L_m
+        return e + float(self.core.energy(phi))
+
+    def dissipated_power(self, x, t: float = 0.0) -> float:
+        x = np.asarray(x, float)
+        W = len(self.N)
+        return float(sum(self.R[k] * x[2 * W + k] ** 2 for k in range(W)))
+
+    #: events that change no equation (the solver records them without a re-initialisation)
+    events_without_restart = ("saturation", "desaturation")
+
     def event_values(self, x, t: float = 0.0) -> dict:
         if self.core is None:
             return {}
         B = float(x[3 * len(self.N)]) / self.core.shape.Ae
-        return {"saturation": abs(B) - self.core.B_end}
+        return {"saturation": abs(B) - self.core.B_end, "desaturation": self.core.B_end - abs(B)}
 
     def event_names(self) -> tuple:
-        return () if self.core is None else ("saturation",)
+        return () if self.core is None else ("saturation", "desaturation")
 
     def on_event(self, name: str, x=None, t: float = 0.0) -> None:
+        """[error in earlier] (review EX3-circuits E9) the flag was toggled at each «saturation» event, but events fire
+        only on entering, so it read False during a second saturation; now «saturation» (|B| rising through the curve's
+        end) sets it and «desaturation» (|B| falling back) clears it; neither re-initialises the run (the magnetisation
+        law is continuous there: each had restarted the run and cut the step tenfold)."""
         if name == "saturation":
-            self.saturated = not self.saturated
+            self.saturated = True
+        elif name == "desaturation":
+            self.saturated = False
 
     def core_loss(self, t, phi) -> float:
         """The core loss (W) over one period of the flux Φ(t) by the iGSE with N87's local Steinmetz parameters at the
@@ -1750,7 +1934,9 @@ class DeviceElement(Element):
     def __init__(self, device: Device, name: str, *nodes):
         super().__init__(name, *nodes)
         self.device = device
-        self.energy_accounted = isinstance(device, (Filament,)) or (isinstance(device, Transformer) and device.core is None)
+        # [error in earlier] (review EX3-circuits E2) the diode, the MOSFET and the ferrite transformer did not describe
+        # their energy, so the ledger put all of it in «unaccounted» and checked only the linear elements
+        self.energy_accounted = bool(device.describes_energy())
         self.internal = tuple(device.internal_kinds)
         self._x_prev = None
 
@@ -1771,6 +1957,13 @@ class DeviceElement(Element):
             f, q = f + jf @ dx, q + jq @ dx
         return q, f, jq, jf
 
+    def links(self):
+        """The device's own pairs (``Device.links``). [error in earlier] (review EX3-circuits E7) the element's default
+        declared a DC path from the first terminal to every other one, so a transformer's isolated secondary or a
+        MOSFET's undriven gate counted as connected and the refusal was the generic ``circuit.no_dc``."""
+        own = self.device.links()
+        return super().links() if own is None else own
+
     def events(self, x, t):
         return tuple(self.device.event_values(x, t).values())
 
@@ -1778,24 +1971,14 @@ class DeviceElement(Element):
         names = self.device.event_names()
         nm = names[k] if k < len(names) else "event"
         self.device.on_event(nm, None, t)
-        return {"kind": nm}
+        rec = {"kind": nm}
+        if nm in getattr(self.device, "events_without_restart", ()):
+            rec["restart"] = False
+        return rec
 
     def stored(self, x):
-        if isinstance(self.device, Transformer) and self.device.core is None:
-            W = len(self.device.N)
-            cur = np.asarray(x, float)[2 * W:3 * W]
-            phi = float(x[3 * W])
-            return float(sum(0.5 * self.device.Ls[k] * cur[k] ** 2 for k in range(W))
-                         + 0.5 * phi * phi * self.device.N[0] ** 2 / self.device.L_m)
-        return 0.0
+        return float(self.device.stored_energy(np.asarray(x, float))) if self.energy_accounted else 0.0
 
     def dissipated(self, x, t, left=False):
-        x = np.asarray(x, float)
-        if isinstance(self.device, Filament):
-            v = x[0] - x[1]
-            return v * v * (self.device.G_OPEN if self.device.burnt else 1.0 / self.device.resistance(self.device._clip(x[2])))
-        if isinstance(self.device, Transformer):
-            W = len(self.device.N)
-            return float(sum(self.device.R[k] * x[2 * W + k] ** 2 for k in range(W)))
-        return 0.0
+        return float(self.device.dissipated_power(np.asarray(x, float), t)) if self.energy_accounted else 0.0
 

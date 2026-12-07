@@ -1,0 +1,14 @@
+forward: IS 3e-06 A, N 4.04092, RS 0.068513 ohm; largest misfit 129.6 mV over 0.12..10.1 A
+  V_F(0.12 A) 1.1084 V; drawn 0.9785
+  V_F(1.0 A) 1.3888 V; drawn 1.4176
+  V_F(3.0 A) 1.6399 V; drawn 1.6967
+  V_F(10.0 A) 2.2445 V; drawn 2.1891
+  V_F(50.0 A) 5.1521 V; drawn 3.6592
+  V_F at 3 A 1.6399 V (printed max 1.7 V at 25 C)
+junction: CJO 99.67 pF, VJ 0.3 V, M 0.4290; largest misfit 6.1 % over 1..600 V
+  C_j(1 V) 53.13 pF; drawn 56.56
+  C_j(10 V) 21.86 pF; drawn 21.70
+  C_j(100 V) 8.23 pF; drawn 8.25
+  C_j(400 V) 4.55 pF; drawn 4.57
+  C_j(600 V) 3.82 pF; drawn 3.85
+recovery: Q_rr(25 C) 37.61 nC at 3 A, 10 A/us: TT 87.799 ns

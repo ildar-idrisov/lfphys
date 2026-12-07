@@ -1,0 +1,26 @@
+U5 (2026-12-06): the output choke's sources, read for the response (no file kept in the repository: copyright).
+
+AN201709 rev. 1.1 (sha256 ede1029d2cf3bfd9662be5923ef85bad9b23c8449ec3475863b1aaad580bcc64), p. 28, Figure 22, read from
+the page image («800W ZVS Phase Shift Full Bridge Output Choke Design_ F. Di Domenico»):
+  Core Part Number: Magnetics 58930-A2 or CSC CH270125 or equivalent; Permeability: 125; Inductance Factor:
+  157 mH/1000 Turns; Core Area: 0.661 sq cm; Path Length: 6.54 cm; Turns: 6; Wire Size: 3 strands of #12 AWG or 5
+  strands diam. 1.25mm; DC Resistance: 0.001 Ohms; Header P/N: TV-H4916-4A; Wound Core Dimensions: TDB; Inductance
+  (full load): 2.05 µH; Inductance (no load): 5.65 µH; Core Losses: 811.2 mW; Copper Losses: 4894.0 mW; Total Losses:
+  5705.2 mW; Temp. Rise: 63.0 degrees C.
+  -> the review's quotation verified verbatim. Its core area (66.1 mm²) and path length (65.4 mm) differ from the core
+     maker's sheets (Ae 65.4 mm², Le 63.5 mm); the bench's DC-bias curve is in A·T, so Le does not enter its inductance.
+
+Magnetics C058930A2, the current sheet (www.mag-inc.com/Media/Magnetics/Datasheets/C058930A2.pdf, «Revision
+1/25/2022», sha256 8306c3748e2ffa92b3786043ee30d1df95a0decce77c1fcd63b4f4ddcc757b9f; the bench's curve is from revision
+12/4/2014, sha256 e13b4214125d86fe…):
+  «AL (nH/T2) 157 ± 8%», «Ae 65.4», «Le 63.5», «DC Bias min (oersteds) 80% 46.0 50% 81.0» (a guaranteed minimum:
+  232 and 409 A·T), and its «Typical DC Bias Performance» curve, digitised from the vector drawing (pdftocairo -svg; 47
+  points, the axis by its tick marks at 0, 100, … 600 A·T and its frame 0–160 nH/T²):
+    A·T    0     63.5   127.0  190.5  254.0  317.5  381.1  444.6  508.1  571.6  635.1
+    A_L    157.0 155.9  151.0  141.7  128.7  113.7  98.4   83.9   71.0   59.9   50.7   nH/T²
+  at 6 × 67 A = 402 A·T: A_L 93.6 nH (59.6 % of 157), L = 36 × 93.6 nH = 3.37 µH
+  (the 2014 curve the bench uses: 85.9 nH, 3.09 µH; AN201709 Fig. 22: 2.05 µH = 36 × 56.9 nH, 36 % of 157, which the
+  2022 curve reaches near 600 A·T and the 2014 curve near 560 A·T, i.e. 93–100 A in six turns).
+Conclusion: both revisions of the core maker's typical curve give 3.1–3.4 µH at full load against the designer's
+2.05 µH; (c) stays a hypothesis (closing: the choke's measured inductance under bias, or the designer's basis). It is
+unrelated to (b): 2.05 µH would raise the hard transition's current by 0.06 A (the review's 3.160 -> 3.219 A).

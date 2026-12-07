@@ -1,0 +1,9 @@
+it 0 shift 3.65410 us i0 24.7753 phi0 -30.0000 uWb r [ 1.00116846 -0.43577957  2.63501158] steps 7328
+it 1 shift 3.52067 us i0 25.6926 phi0 -30.1045 uWb r [0.10547274 0.16578862 0.22188091] steps 5988
+load 0.4 converged True iterations 2 shift 3.5207 us  time 141 s
+SR drain peaks: s1 69.9 V, s2 65.8 V
+primary ripple in the transfer 1.735 A pp at 29.52 MHz
+i_p at A-off (T/2) +0.912  B-off (T) -0.767  D-off (sh) +0.926  C-off (sh+T/2) -2.144
+textbook i_choke,max/n + i_m: 1.654 A
+clamp node: -1.4 .. 401.4 V
+tellegen 0.00103

@@ -4,7 +4,8 @@
 
 A wrapper over the engine `lfphys` (EX3 electricity design `lfphys/sources/explore_EX3_electricity_2026-11-29_design.md`
 §2.6, §4.2). A steady current in a copper wire is carried by its conduction electrons: 8.425·10²⁸ of them in a cubic
-metre, each moving at the Fermi speed of 1570 km/s in a random direction between collisions 24 fs apart, all of them
+metre, each moving in the model at the Fermi speed of 1570 km/s in a random direction between collisions 24 fs apart
+(a simplification: the model's tagged electron is a Fermi-surface electron; see «Approximations»), all of them
 drifting against the current at a speed of micrometres per second. Tagged electrons show what that means: in a second
 one of them drifts 74 µm along a wire of 1 mm² at 1 A but wanders 0.2 m either way, so its path shows nothing of the
 current, while the mean of many shows it as soon as their number and the time are large enough. The same density is
@@ -117,6 +118,10 @@ same:
 * the engine's free-electron gas: a spherical Fermi surface, one isotropic relaxation time, one conduction electron
   per atom; the relaxation time from the measured resistivity; the wire held at its temperature (its heating not
   computed);
+* each tagged electron moves at the Fermi speed between collisions, with the Fermi surface's relaxation time: a
+  simplification of the Sommerfeld gas, whose electrons' speeds fill 0 … v_F (mean ¾ v_F) and of which only those
+  within about k_BT of the Fermi energy can scatter; D = v_F²τ/3 is the Fermi-surface electrons' diffusion constant,
+  the one that enters the conductivity (σ = e²·g(E_F)·D) (review 2026-12-06 U9);
 * tagged electrons are a thought experiment (electrons are indistinguishable); each step of a path is independent of
   the earlier ones (their correlation over one τ changes a variance by a relative τ/Δt < 2.4·10⁻⁸ here);
 * the current's noise is the Johnson–Nyquist noise of the whole wire, not a count of electrons crossing a plane;

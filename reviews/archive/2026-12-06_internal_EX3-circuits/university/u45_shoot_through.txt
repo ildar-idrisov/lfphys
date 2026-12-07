@@ -1,0 +1,8 @@
+switch I_L +6 A dead    0 ns: largest through-current   0.0239 A at   13.0 ns, its charge    0.332 nC; peak |i_A|  13.22 A, peak |i_B|   7.22 A; tellegen 2.51e-08; 5 s
+switch I_L +6 A dead  100 ns: largest through-current   0.0000 A at -399.5 ns, its charge    0.000 nC; peak |i_A|   6.00 A, peak |i_B|   6.10 A; tellegen 3.38e-08; 5 s
+switch I_L -6 A dead    0 ns: largest through-current   0.0089 A at   22.5 ns, its charge    0.066 nC; peak |i_A|  25.61 A, peak |i_B|  31.61 A; tellegen 4.31e-08; 5 s
+switch I_L -6 A dead  100 ns: largest through-current   0.0000 A at  143.0 ns, its charge    0.000 nC; peak |i_A|  25.61 A, peak |i_B|  31.61 A; tellegen 4.29e-08; 5 s
+device I_L +6 A dead    0 ns: largest through-current  26.6324 A at   30.0 ns, its charge  196.040 nC; peak |i_A|  32.48 A, peak |i_B|  26.48 A; tellegen 8.47e-07; 7 s
+device I_L +6 A dead  100 ns: largest through-current   0.0000 A at    8.5 ns, its charge    0.000 nC; peak |i_A|   6.00 A, peak |i_B|   6.00 A; tellegen 4.43e-08; 7 s
+device I_L -6 A dead    0 ns: largest through-current  40.7102 A at   38.5 ns, its charge  294.305 nC; peak |i_A|  34.56 A, peak |i_B|  40.56 A; tellegen 8.42e-01; 5 s
+device I_L -6 A dead  100 ns: largest through-current  40.9464 A at  144.5 ns, its charge  204.075 nC; peak |i_A|  35.34 A, peak |i_B|  41.34 A; tellegen 9.14e-01; 5 s

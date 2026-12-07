@@ -45,6 +45,8 @@ CODES: dict[str, str] = {
     "fdtd.wire_radius": "a thin wire's radius lies outside 1e-4 ... 0.5 of the cell",
     "fdtd.wire_overlap": "two thin wires of different radii share modified nodes (they meet or are closer than two cells)",
     "fdtd.lumped_newton": "Newton's method for a nonlinear lumped element did not converge within a step",
+    "fdtd.exact_flux": "the exact (the scheme's own) Poynting sum or a box's discrete energy asked with frequencies or complex (Bloch) fields",
+    "fdtd.flux_near_wire": "a face-centred flux monitor touches a thin wire's nodes (its sub-cell field is not smooth): use the exact sum",
     "slit.geometry": "the slits' widths, thickness or angle are not admissible",
     "slit.overlap": "the slits overlap",
     # optics (core.optics, theories.approx)
@@ -109,6 +111,10 @@ CODES: dict[str, str] = {
                                 "fixes there (inductors in series without a node capacitance, an ideal source across "
                                 "capacitances only: index 2)",
     "circuit.bad_element": "an element's value outside its range (R <= 0, a coupling matrix not positive definite, ...)",
+    "circuit.stall": "no step converges at a time even after the consistent re-initialisation there (a device's state "
+                     "changing faster than the shortest step, e.g. the end of a charge-control diode's recovery)",
+    "circuit.event_location": "a device's event (a fuse melting, a filament burning out) could not be located: a step "
+                              "inside the step that crossed it did not converge",
     # transmission lines (theories.approx.tline, EX3 E-T)
     "tline.bad_line": "a transmission line's parameter outside its range (a length, radius, delay or impedance "
                       "not positive, wires overlapping, an unknown termination)",

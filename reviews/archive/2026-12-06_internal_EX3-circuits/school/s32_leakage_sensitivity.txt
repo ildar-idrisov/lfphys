@@ -1,0 +1,19 @@
+derived: V20 10.9016 V (sheet: about 1.25 x 9 = 11.25), R_k 1.5499 ohm, X_k 1.7727 ohm, L_k 5.643 mH, Z_k 2.3547
+  eta=0.72: R_k 1.854, X_k 1.552 ohm, L_k 4.94 mH, V20 11.194
+  eta=0.76: R_k 1.262, X_k 1.915 ohm, L_k 6.10 mH, V20 10.617
+  uk=0.22: R_k 1.550, X_k 1.487 ohm, L_k 4.73 mH, V20 10.849
+  uk=0.26: R_k 1.550, X_k 2.043 ohm, L_k 6.50 mH, V20 10.960
+  P0=1.4: R_k 1.712, X_k 1.666 ohm, L_k 5.30 mH, V20 11.058
+  P0=1.8: R_k 1.388, X_k 1.860 ohm, L_k 5.92 mH, V20 10.743
+L_k=model 5.64e-3 H, C=  47 uF: out_mean 13.101 V, ripple 4.9007 V, out_max 15.702 V, crest v_a 16.402 V, src_rms 10.887 V, d_peak 0.174 A, angle 47.3 deg, closed form (crest-0.7)/RfC 6.682 V
+L_k=model 5.64e-3 H, C= 100 uF: out_mean 13.963 V, ripple 2.4659 V, out_max 15.254 V, crest v_a 15.970 V, src_rms 10.874 V, d_peak 0.173 A, angle 49.9 deg, closed form (crest-0.7)/RfC 3.054 V
+L_k=model 5.64e-3 H, C= 470 uF: out_mean 13.945 V, ripple 0.5264 V, out_max 14.217 V, crest v_a 14.947 V, src_rms 10.869 V, d_peak 0.165 A, angle 52.9 deg, closed form (crest-0.7)/RfC 0.606 V
+L_k=       0.001 H, C=  47 uF: out_mean 12.470 V, ripple 4.5220 V, out_max 14.764 V, crest v_a 15.439 V, src_rms 10.880 V, d_peak 0.171 A, angle 54.7 deg, closed form (crest-0.7)/RfC 6.272 V
+L_k=       0.001 H, C= 100 uF: out_mean 13.547 V, ripple 2.4404 V, out_max 14.792 V, crest v_a 15.499 V, src_rms 10.876 V, d_peak 0.216 A, angle 41.6 deg, closed form (crest-0.7)/RfC 2.960 V
+L_k=       0.001 H, C= 470 uF: out_mean 14.170 V, ripple 0.5628 V, out_max 14.460 V, crest v_a 15.206 V, src_rms 10.872 V, d_peak 0.232 A, angle 37.8 deg, closed form (crest-0.7)/RfC 0.617 V
+L_k=    0.000266 H, C=  47 uF: out_mean 12.440 V, ripple 4.4988 V, out_max 14.716 V, crest v_a 15.390 V, src_rms 10.879 V, d_peak 0.148 A, angle 56.2 deg, closed form (crest-0.7)/RfC 6.251 V
+L_k=    0.000266 H, C= 100 uF: out_mean 13.453 V, ripple 2.4031 V, out_max 14.664 V, crest v_a 15.364 V, src_rms 10.875 V, d_peak 0.197 A, angle 44.1 deg, closed form (crest-0.7)/RfC 2.933 V
+L_k=    0.000266 H, C= 470 uF: out_mean 14.143 V, ripple 0.5663 V, out_max 14.432 V, crest v_a 15.178 V, src_rms 10.872 V, d_peak 0.252 A, angle 34.6 deg, closed form (crest-0.7)/RfC 0.616 V
+L_k=    0.000133 H, C=  47 uF: out_mean 12.435 V, ripple 4.4944 V, out_max 14.707 V, crest v_a 15.381 V, src_rms 10.879 V, d_peak 0.144 A, angle 56.5 deg, closed form (crest-0.7)/RfC 6.247 V
+L_k=    0.000133 H, C= 100 uF: out_mean 13.441 V, ripple 2.3980 V, out_max 14.646 V, crest v_a 15.346 V, src_rms 10.875 V, d_peak 0.191 A, angle 44.5 deg, closed form (crest-0.7)/RfC 2.929 V
+L_k=    0.000133 H, C= 470 uF: out_mean 14.130 V, ripple 0.5652 V, out_max 14.417 V, crest v_a 15.161 V, src_rms 10.872 V, d_peak 0.251 A, angle 34.6 deg, closed form (crest-0.7)/RfC 0.615 V

@@ -1,0 +1,14 @@
+✔ F-L1: a new set-up opens at its position nearest the one shown (the earlier one at a tie) (0.857536ms)
+✔ F-L1: the slider's label is the axis's measurable at the frame, with its label and unit (13.873543ms)
+✔ F-L1: «CSV of this point» of an axis screen: every position, its first column the axis's measurable (0.538461ms)
+✔ F-L1: on an axis step a row is at its position: the same set-up elsewhere is a new row, at the same place replaced (0.759642ms)
+✔ F-L2: the view's modes and the one the address asks for (0.246799ms)
+✔ F-L3: an image's 6-bit codes decode bit for bit as in Python, to the 6-bit levels (2.777784ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.648857

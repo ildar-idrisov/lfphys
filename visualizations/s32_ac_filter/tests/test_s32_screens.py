@@ -30,6 +30,7 @@ import sitelib  # noqa: E402
 from lfphys.tools.stats import linear_fit  # noqa: E402
 from lfviz import headless, registry  # noqa: E402
 from s32_ac_filter import viz as VZ  # noqa: E402
+from s32_ac_filter.engine import bench as B  # noqa: E402
 
 V = "s32_ac_filter"
 REC = Path(os.environ.get("LFVIZ_RECORDINGS") or HERE.parents[2] / "recordings")
@@ -248,7 +249,9 @@ def test_way_8_tau_from_63_percent_of_the_final_value():
             q, _v0, vf, fr = _t63(R, C)
             want = 0.92 if R == 1e6 else 1.0
             assert q == pytest.approx(want, abs=1e-9), (R, C, q)
-            assert fr[-1]["meas"]["tau_th"] / (R * C * 1e-6) == pytest.approx(0.909 if R == 1e6 else 1.0, abs=0.012)
+            assert "tau_th" not in fr[-1]["meas"]           # review EX3-circuits S3: no closed form on the bench
+            tau = VZ.rc_bench(B.RCSetup(R, C, "x10", "highz", "dc")).thevenin()["tau"]
+            assert tau / (R * C * 1e-6) == pytest.approx(0.909 if R == 1e6 else 1.0, abs=0.012)
 
 
 def test_way_9_sixty_three_percent_of_the_set_voltage():
@@ -265,7 +268,7 @@ def test_way_10_a_1x_probe_on_1_megaohm():
     (Thevenin: 0.5 MΩ; closed form 0.5005); with the 10X probe 4.53 V and 0.92."""
     q, _v0, vf, fr = _t63(1e6, 0.1, prb="x1")
     assert vf == pytest.approx(2.4996, abs=0.001) and q == pytest.approx(0.52, abs=1e-9)
-    assert fr[-1]["meas"]["tau_th"] / 0.1 == pytest.approx(0.5005, abs=1e-3)
+    assert VZ.rc_bench(B.RCSetup(1e6, 0.1, "x1", "highz", "dc")).thevenin()["tau"] / 0.1 == pytest.approx(0.5005, abs=1e-3)
 
 
 def test_way_11_the_generators_50_ohm_setting():
@@ -297,8 +300,7 @@ def test_way_13_the_probe_setting_mismatch():
 def test_way_14_the_generators_50_ohm_output_is_below_the_benchs_resolution():
     """[neutral] The generator's own 50 Ω beside 10 kΩ lengthens τ by 0.42 % (closed form, with the probe's 10 MΩ):
     a tenth of the step between the frames."""
-    fr = _frames(P2, res="10k", C_rc=0.1, prb="x10", afg="highz", cpl="dc")
-    assert fr[-1]["meas"]["tau_th"] / 1e-3 == pytest.approx(1.0042, abs=2e-4)
+    assert VZ.rc_bench(B.RCSetup(10e3, 0.1, "x10", "highz", "dc")).thevenin()["tau"] / 1e-3 == pytest.approx(1.0042, abs=2e-4)
 
 
 @pytest.mark.parametrize("seed", [2, 3, 4])

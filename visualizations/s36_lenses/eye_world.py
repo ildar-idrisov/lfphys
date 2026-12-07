@@ -52,7 +52,9 @@ EYE_PARAMS = [
     Param("eye_extra", T("Eye longer by"), "float", 0.0, unit=T("mm"), min=0.0, max=3.0,
           help=T("The vitreous lengthened: axial myopia (a stated model, not a published myopic eye).")),
     Param("spectacles_D", T("Spectacle lens"), "float", 0.0, unit=T("D"), min=-10.0, max=10.0,
-          help=T("A plano lens of N-BK7, 2 mm thick, 12 mm before the cornea, of this back-vertex power; 0: none.")),
+          help=T("A plano lens of N-BK7 12 mm before the cornea, of this back-vertex power; 0: none. A minus lens is "
+                 "plano-concave, 2 mm thick at the centre; a plus lens plano-convex, 2 mm thick at the centre or "
+                 "thicker, so that its edge stays 1 mm.")),
     Param("eye_axis", T("Frames"), "select", "none",
           options=[("none", T("one view")), ("spectacles", T("the spectacle lenses −4 … 0 D")),
                    ("accommodation", T("the accommodation 0 … 10 D"))]),
@@ -111,6 +113,24 @@ class EyeSimulation(BaseSimulation):
         except ValueError as e:
             raise Refusal(e.args[0] if e.args else T("the eye cannot be built"),
                           T("choose the pupil within 1–8 mm")) from None
+        try:  # the front optics: the bench's lens (built above) and the spectacle lens
+            EB.scene_of(params)
+        except ValueError as e:
+            raise Refusal(e.args[0] if e.args else T("the spectacle lens cannot be built"),
+                          T("choose a spectacle lens within −10 … +10 D")) from None
+        # the accommodations the run builds: a fixed one, or the frames 0 … 10 D («auto» stays within the model's
+        # range by itself: ``eye.accommodate``)
+        acc = str(params.get("accommodation", "auto"))
+        top = E.A_MAX if params.get("eye_axis") == "accommodation" else (None if acc == "auto" else float(acc))
+        if top is not None:
+            try:
+                EB.make_eye(params, top, 0.0)
+            except ValueError:
+                lim = E.accommodation_limit(lambda A: EB.make_eye(params, A, 0.0))
+                raise Refusal(T("with a pupil of {d:g} mm the model eye can accommodate only up to {lim:.2f} D (a "
+                                "stronger accommodation would put its iris beyond the lens), not {A:g} D",
+                                d=float(params.get("pupil_mm", 4.0)), lim=lim, A=top),
+                              T("a smaller pupil, or a weaker accommodation")) from None
 
     @classmethod
     def estimate_bytes(cls, params):
@@ -187,9 +207,13 @@ class EyeSimulation(BaseSimulation):
 
     def engine_modules(self):
         mods = ["theories.models.eye", "core.optics.rays", "core.optics.pupil_psf", "core.optics.imaging",
-                "core.optics.interfaces", "core.optics.materials", "core.optics.radiation", "tools.colour",
-                "core.data:schott_n_bk7"]
-        return mods
+                "core.optics.interfaces", "core.optics.materials", "core.optics.radiation", "tools.colour"]
+        glasses = set()
+        if self.kind == "spectacles" or float(self.params.get("spectacles_D", 0.0)) != 0.0:
+            glasses.add("schott_n_bk7")  # the spectacle lens
+        if EB.SCENES[self.params.get("eye_scene", "direct")]["lens"]:  # the bench's lens (the screen's too)
+            glasses.add(B.lenses_of(dict(self.params, n_lenses=1))[0]["glass"])
+        return mods + [f"core.data:{g}" for g in sorted(glasses - {B.MODEL_GLASS})]  # the model glass: in rays
 
     # --- messages ---------------------------------------------------------------------------------------------------
     def header(self):
@@ -229,8 +253,19 @@ class EyeSimulation(BaseSimulation):
                     nq=E.ConeMosaic().nyquist_cpd(v["mpd"]))]
         if v["scene"]["id"] == "screen":
             approx.append(T("the screen: a translucent Lambertian diffuser, seen from behind at 250 mm"))
-        if self.kind == "spectacles" or float(self.params.get("spectacles_D", 0.0)) != 0.0:
+        powers = list(SPECTACLES) if self.kind == "spectacles" else [float(self.params.get("spectacles_D", 0.0))]
+        if any(P < 0 for P in powers):
             approx.append(T("the spectacle lens: plano-concave N-BK7, 2 mm thick, 12 mm before the cornea"))
+        for el in sc["front"]:
+            if isinstance(el, R.Lens) and el.name.endswith("plano-convex"):  # ``eye.spectacle_lens``'s name
+                approx.append(T("the spectacle lens: plano-convex N-BK7, {t:.2f} mm thick at the centre (its edge "
+                                "1 mm), 12 mm before the cornea", t=el.t))
+        lim = v["A"].get("A_limit")
+        if lim is not None and lim < E.A_MAX:
+            approx.append(T("the model eye with a pupil of {d:g} mm can accommodate only up to {lim:.2f} D (a "
+                            "stronger accommodation would put its iris beyond the lens): the sharpest accommodation "
+                            "is sought within that range (a real eye's pupil narrows as it accommodates)",
+                            d=eye.pupil_mm, lim=lim))
         h = {"title": T("Lenses: the image in the eye"),
              "text": T("A model eye on the bench's axis looks at the picture. The light of every point of the picture "
                        "is traced exactly through the front optics and the eye's cornea and lens to the retina; the "

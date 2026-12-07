@@ -81,25 +81,44 @@ Copper wires, 1 mm, 1 m apart, the 12 V 5 W lamp (Explore «Light-second circuit
 | 316 s | 3.906 µA | 3.962 µA | 0.986 | 0.055 µA |
 | 10⁴ s | 3.647 µA | 3.647 µA | 1.000 | |
 
-- The lamp's current starts after the field has crossed the gap (Watch: 3.67 ns at a thousandth of the line theory's
-  value, the gap's light time 3.34 ns plus the source's 1.67 ns rise). Nothing has gone round the loop then.
+- The lamp's current starts after the field has crossed the gap: the field reaches the upper wire at the light's time
+  across the gap, (D − 2a)/c = 3.33 ns, and with the source's 1.67 ns rise the current passes a thousandth of the line
+  theory's value at 3.67 ns (Watch). Nothing has gone round the loop then. [error in earlier] The texts said «the gap's
+  light time 3.34 ns plus the source's 1.67 ns rise», which is 5.01 ns, not 3.67 ns. The grid shows a small current
+  before 3.33 ns, at most 3.7·10⁻⁵ of the line theory's: the Yee stencil's numerical precursor (the scheme carries an
+  exponentially small signal ahead of light), not physics; the thin-wire solution is zero there to the accuracy of its
+  inversion (2.7·10⁻⁹). Both are checks of the Watch.
 - The common (antenna) current keeps the lamp between 49 % and 72 % of the line theory's current from about 100 ns to
   about a minute (the times on the grid of 8 per decade); the line theory holds within 1 % only from about 420 s on (the engine step's measurement; this world
-  shows 0.986 at 316 s and 0.99998 at 1000 s).
+  shows 0.986 at 316 s and 1.00001 at 1000 s, where the difference is at the method of moments' rounding floor; it showed
+  0.99998 before review EX3-lines).
 - The current at the far ends (half a light-second away): 1.08 µA at 100 s, 3.33 µA at 316 s, 3.647 µA (the DC value)
   from about 1000 s on — by the method of moments and by the line theory alike. The lamp had its largest current, 4.84
   mA, at 13 µs.
-- The lamp never glows: 0.2946 µJ in 10⁴ s, a warming of at most 2.48 mK; the loop's 3.291 MΩ allows 3.647 µA at DC.
-- Kirchhoff's lumped laws give 3.65 µA after 1 ms (the loop's L/R = 0.25 ms) and nothing earlier: a thousand times less
+- The lamp never glows: 0.2929 µJ in 10⁴ s, a warming of at most 2.461 mK; the loop's 3.291 MΩ allows 3.647 µA at DC.
+  [error in earlier] 0.2946 µJ and 2.48 mK were the trapezoid in ln t of the samples, 0.58 % high on the DC tail; the
+  energy is now integrated as a power law between the samples (exact for the tail).
+- Kirchhoff's lumped laws give 3.65 µA after 1 ms (the loop's L/R = 0.25 ms) and less before: a thousand times less
   than the lamp has in the first microseconds.
 - The hand-over between the infinite wires and the finite loop at 0.5 and 1 s: 5.4·10⁻⁶ (1 mm, 1 m apart), 1.4·10⁻⁵ (5 mm,
   0.5 m apart).
 
+**Why the common current lasts so long, and what it assumes.** From about a microsecond on the common (antenna)
+current is not radiation but the charging of each half of the loop against the rest of space. At DC each half of the
+loop sits at about ±V/4 on average (the potential falls along the wires, which hold almost all the loop's
+resistance); that charge flows in through the wires' resistance R′ = 5.49 mΩ/m into the capacitance of the pair to
+infinity, C′_c = 2πε₀/(2 ln(2L/√(aD))) = 1.21 pF/m per wire, with the time scale L²R′C′_c ≈ 149 s (an estimate; the
+engine's `common_far_end_exponent`), hence «within 1 % only from about 420 s». This is the circuit **isolated in
+vacuum, with no ground and no other conductor**: over the ground at a height h the pair would charge against the
+ground, with about ln(2L/√(aD))/ln(2h/√(aD)) ≈ 5 times the capacitance at h = 1.5 m (an estimate, not computed), and
+the common mode would become a line mode of the pair over the ground. A laboratory version near the ground therefore
+does not test this hypothesis as stated.
+
 Explore «Gap and wire» (copper, the lamp): the thinner the wires, the longer the antenna current lasts. The line
 theory holds within 1 % from 1334–1778 s for 0.5 mm wires, from 422 s for 1 mm and from 18 s for 5 mm; at 10 ns the
 lamp has 0.10–0.46 of the line theory's current (0.10 for 0.5 mm wires 2 m apart, 0.46 for 5 mm wires 0.5 m apart); the
-largest lamp current is 3.49–8.66 mA; even with 5 mm wires the lamp receives only 158 µJ in 10⁴ s (at most 1.3 K of
-warming). Every point of both history screens ends with all its checks passed.
+largest lamp current is 3.49–8.66 mA; even with 5 mm wires the lamp receives only 157 µJ in 10⁴ s (at most 1.3 K of
+warming; 158 µJ before the energy integral's correction above). Every point of both history screens ends with all its checks passed.
 
 Lossless wires (an idealisation): the thin-wire solution until the first reflection returns at 1 s (the lamp at 0.26
 of the line theory at 10 ns, 0.50 at 100 ns, 0.83 at 0.1 s); after it the line theory alone, whose staircase brings the
@@ -123,29 +142,44 @@ Lenz's miniature: the load's voltage 1.5000, 2.7000, 2.4600, 2.5080, … V for 1
   whose reflections are barely damped the line module refuses the contour, and the drawer says so);
 - the lamp's current against the DC loop V/(R + R_loop + R_source) at the first time the line theory is within 10⁻⁵ of
   it (≤ 10⁻⁴; 1334 s for the 1 mm copper loop), and the far end's current there by the two methods (≤ 10⁻⁴); after
-  that time the largest difference between the thin wires and the line theory is shown for information (the method of
-  moments' mesh at the smallest |s|, 16 elements per diffusion length: 2.9·10⁻⁵ for 1 mm, 5.4·10⁻⁴ for 5 mm wires);
-- the infinite wires are used while the far ends' effect on the common mode, about e^(−L²R′C′_c/t), is below e^(−25):
-  to 1 s for 0.5 and 1 mm wires, to 0.24 s for 5 mm wires 0.5 m apart;
+  that time the largest difference between the thin wires and the line theory is shown for information: the rounding
+  floor of the method of moments' inversion at these times, about 10⁻⁴ (5.0·10⁻⁶ for 1 mm and 1.5·10⁻⁵ for 5 mm wires 0.5 m apart on the processing host, where 5.4·10⁻⁴ was quoted
+  for 5 mm before the engine's low-frequency fix; the
+  value differs between computers). [error in earlier] It was put on «the method of moments' mesh at the smallest |s|»
+  with «2.9·10⁻⁵»: below that level the meshes 8, 16 and 32 elements per diffusion length scatter without converging,
+  and the matrices' rounding moves it as much (the engine's `thin_wires`);
+- the infinite wires are used up to the first round trip 2L/c = 1 s, for every wire: the far ends cannot act at the
+  gaps before it (causality); the hand-over is checked at 0.5 and 1 s (above). [error in earlier] This item said «while
+  the far ends' effect … is below e^(−25): to 0.24 s for 5 mm wires», a rule the world stopped using at step I-E;
 - the lamp's current changed by the filament's warming, at most (≤ 10⁻⁴: the lamp may be taken as a resistor);
 - the identity lamp = differential − common (information);
 - lossless wires: the line circuit's power balance (Tellegen, ≤ 10⁻⁹); the filaments intact (information);
 - Watch: the grid against the thin wires from 13.3 ns on (≤ 0.5 %); the grid's stability next to the thin wires
-  (the Lanczos estimate below 4);
+  (the Lanczos estimate below 4); Poynting's theorem on a closed box round the lamp (25 × 30 × 30 cm, its ends crossing
+  the upper wire) in the grid's own sums: the energy in through its faces equals the lamp's energy plus the box's field
+  energy (≤ 10⁻⁹; measured 3·10⁻¹⁶: the lamp's energy came through the field round it); the lamp's current before the
+  light's time across the gap, the thin wires' (≤ 10⁻⁷ of the line theory's: causal) and the grid's (≤ 10⁻³: the
+  stencil's precursor, measured 3.7·10⁻⁵);
 - Lenz: the circuit solver against the paper's recursion (≤ 10⁻⁹ V), the measured 1.5 V and ≈ 2.5 V (±0.02 V),
   Tellegen.
 
 ## What stays an idealisation
 
-- Thin wires: straight, in vacuum, the current uniform round each wire (the proximity effect inside the metal, of
-  order (a/D)², neglected); gaps of 5 cm with a Gaussian profile; the wires' heating not computed.
+- Thin wires: straight; the circuit isolated in vacuum, with no ground and no other conductor (see «Why the common
+  current lasts so long»); the current uniform round each wire (the proximity effect inside the metal, of order (a/D)²,
+  neglected); gaps of 5 cm with a Gaussian profile; the wires' heating not computed.
 - The source an ideal EMF rising in 1.67 ns (a raised cosine) behind its internal resistance (0 Ω by default), the same
   in the thin-wire solution, the line theory's circuit and Kirchhoff's lumped circuit (in the circuits a table of 32
   linear pieces, within 6·10⁻⁴ V of it). The lossless line's circuit runs at a relative tolerance of 10⁻⁸: its filament
   is within 0.03 K of an independent method-of-characteristics solution (EX3 step I-E; at the default 10⁻⁶, 0.70 K).
-- In the thin-wire solution the lamp is a fixed resistor (the run shows it warms by at most 2.48 mK).
+- In the thin-wire solution the lamp is a fixed resistor (the run shows it warms by at most 2.461 mK).
 - The grid's wires are perfect conductors (the engine's grid wire has no skin effect); copper's effect in the first
   53 ns is computed beside it by the thin-wire solution (0.34 %).
+- Watch's map: in the cells next to a wire the colour is the grid's sub-cell field of the thin wire (the potential
+  difference across the cell), not the field at that point, so the map is qualitative there; the powers shown are the
+  grid's own Poynting sums (exact for the grid), the power «between the wires» through a 3 × 3 m window of the
+  mid-plane, not the whole plane. [error in earlier] Before review EX3-lines the grid's flux monitor averaged the fields
+  to its cells' centres, which next to a thin wire misses most of the flux (11–24 % of V·I through a line's cross-section).
 - Lossless wires are an idealisation; after 1 s only the line theory is computed for them.
 - Lenz's supply: an ideal 2.5 V step (the paper's switch takes about 10 ns, and its supply's collapse under the 30 Ω
   load is not modelled).
@@ -153,27 +187,43 @@ Lenz's miniature: the load's voltage 1.5000, 2.7000, 2.4600, 2.5080, … V for 1
 ## Prior art
 
 - Veritasium, «The Big Misconception About Electricity» (video, 2021), and the analyses it links («bigcircuit»
-  slides: the common and differential modes, the transmission-line model with R = 2Z₀).
+  slides: Olsen's common and differential modes, the transmission-line model with R = 2Z₀). Olsen's ~400 Ω (after
+  Landt & Miller 1976) is the common mode's V/2 over the total current of one equivalent wire of radius √(aD), not a
+  computed time course; for these wires the thin-wire solution gives that quantity as 404 Ω at 3.3 ns, growing to 755 Ω
+  at 50 ns and 1.11 kΩ at 1 µs. Olsen also notes that the antenna current «decays slowly away from the source due to
+  radiation» (along the wires).
+- Veritasium, «How Electricity Actually Works» (video, 2022): an experiment and simulations with Ansys and Richard
+  Abbott's modelling; their numbers are in the video only, none taken here.
 - Lenz, «The Cable to the Moon», arXiv:2501.03896 (2025): the coaxial miniature reproduced here.
-- Pejović, «Transmission Lines and Light Bulbs: A Case Study» (slides, Zenodo, 2022): the same loop with copper wires
-  by the line theory, the lamp's voltage decaying to its DC value («not enough voltage to make the light»).
+- Pejović, «Transmission Lines and Light Bulbs: A Case Study» (slides, Zenodo, 2022): the same geometry (1 m apart,
+  1.5·10⁸ m each way) with copper wires of 1.382 mm diameter and a 12 V 21 W lamp (0.5 Ω cold), a constant DC resistance
+  per metre (no skin effect in it), by the line theory and an FFT: the lamp's voltage falls from 3.44 mV to its DC value
+  («not enough voltage to make the light bulb shine»).
 - Frei, «How Long Does It Take an Engineer to Turn on a Light Bulb?» (COMSOL blog, 2022): a 3-D time-domain model with
   perfectly conducting wires of 30 m, and the remark that finite conductivity could make the bulb turn on at 3.33 ns and
   off later.
 - Marin, Sensor and Simulation Note 173 (1973): two parallel wires by the Fourier transform, the two modes (the method
   of the thin-wire solver).
+- The mechanism of the long antenna current, on single infinite wires: Latham & Lee, Sensor and Simulation Note 83
+  (1969), an infinite cylindrical antenna with uniform resistive loading after a step («the late time behavior of the
+  radiation field is inversely proportional to the square of time»); Marin, Sensor and Simulation Note 101 (1970), a
+  resistive tubular antenna, the loading «uniform and independent of frequency»; Wu & King (1965) and Liu & Sengupta
+  (1974), antennas with nonreflecting resistive loading; Richmond (1979), the admittance of an infinite wire of finite
+  conductivity. They give radiated fields or admittances of one wire, not a lamp's current in a two-wire loop.
 
-The search for published analyses (2021–2026) is recorded with the integrator's notes of step R14; this world claims
-no novelty.
+The search for published analyses (2021–2026) is recorded with the integrator's notes of step R14 and the review
+EX3-lines; this world claims no novelty. What was not found published is only the time course of the common mode in
+the two-wire light-second loop with copper's frequency-dependent impedance (`STATUS.md` V55 (a)).
 
 ## Tests
 
 - `tests/test_r14_long_circuit.py`: the registry's checks; Lenz's two points as the atlas runs them, against the paper's
   recursion written out again in the test and its measured levels; short histories against closed forms the world
   does not use (the lossless line's V/(R + 2Z₀) before the first reflection, the lumped RL loop, the copper loop's
-  fractions at 10 and 100 ns). With `LFVIZ_R14_SLOW=1`: the whole copper history against the engine step's numbers,
-  and the field run against the Watch captions. With `LFVIZ_R14_ATLAS=<a recordings folder>`: the built recording's
-  captions.
+  fractions at 10 and 100 ns); the table above from 10 ns to 1 s to every printed digit (about 15 s); the energy
+  integral exact for power laws. With `LFVIZ_R14_SLOW=1`: the whole copper history against the whole table, the energy
+  and the warming, and the field run against the Watch captions with every check. With `LFVIZ_R14_ATLAS=<a recordings
+  folder>`: the built circuit atlas's copper point against the same numbers, and the built recording's captions.
 - `tests/r14_screens.mjs`: every screen in a browser (EN and RU, 1280×800 and 390×844): the captions clear of the
   panels, every label inside the canvas and apart, every Explore point at three times, the phone layout, no horizontal
   scroll, no page error.

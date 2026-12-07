@@ -182,8 +182,13 @@ class Simulation(BaseSimulation):
         if r.shown is not None:
             return
         i = abs(float(self.b.i["AM"][k]))
-        tc = M.clearing_time(M.INSTRUMENTS[B.METER]["data"]["fuse"]["mA"], i)
-        when = (T("never: the fuse's curve ends at 1.235 A, which it carries indefinitely") if not math.isfinite(tc)
+        fuse = M.INSTRUMENTS[B.METER]["data"]["fuse"]["mA"]
+        tc = M.clearing_time(fuse, i)
+        # [error in earlier] (review EX3-circuits S2) «never: … which it carries indefinitely» stated the model's
+        # assumption below the curve as the fuse's behaviour; the sheet only stops there
+        i_end, t_end = M.curve_end(fuse)
+        when = (T("at a time the sheet does not give: its curve ends at {i:.4g} A ({te:.3g} s), so none within the "
+                  "{t:g} s", i=i_end, te=t_end, t=LAB_END) if not math.isfinite(tc)
                 else T("after {s:.3g} s at this current", s=tc))
         raise Refusal(T("The ammeter on its mA input reads OL from the start to the end ({t:g} s): {i:.3g} A flows through "
                         "it, beyond the 600.0 mA its display holds, and its 0.44 A fuse clears {when}; the lamp has "
@@ -206,6 +211,11 @@ class Simulation(BaseSimulation):
               "temperature of 2500 K (no miniature lamp with published filament data was found); no heat to its "
               "leads; the emittance below 2300 K extrapolated; burn-out at tungsten's melting point (a real lamp "
               "fails sooner, at a hot spot)"),
+            T("below about 2 V the lamp's steady current depends on the extrapolated emittance and on the leads' heat "
+              "left out: radiation is then the filament's only loss, and the extrapolation is about three times "
+              "electropolished tungsten's measured emittance at 1000 K; with it halved or quartered the lamp's "
+              "R = U/I at 0.25 V would be 4.77 or 5.59 Ω instead of 4.07 Ω, at 1 V 8.98 or 10.49 Ω instead of "
+              "7.67 Ω"),
             T("the switch and the ohmmeter's leads: ideal contacts, no bounce (no data for a school switch were found); "
               "the switch's lead is one element with it"),
             T("the voltmeter's input capacitance (< 100 pF) left out: with the bench's resistances its time constant "
@@ -317,14 +327,19 @@ class Simulation(BaseSimulation):
         i_max = float(np.max(np.abs(b.i["PS"][: k + 1]))) or 1e-300
         floor = 2.3e-16 * max(s.U, 1e-3) / (b.r_lead * i_max)
         tol = max(1e-9, 4.0 * floor)
-        self._check("tellegen", T("power balance (Tellegen)"), b.tr.tellegen, None, "", tol,
-                    T("the largest |Σp| over the run's largest |p| (the solver's own measure); tolerance 10⁻⁹ or four "
+        # [error in earlier] (review EX3-circuits E2) both were shown as balances of the physics; they hold for any
+        # element law (the physics is checked by the inrush, the steady state and Ohm's law below)
+        self._check("tellegen", T("the solver's consistency: Kirchhoff's laws (Tellegen)"), b.tr.tellegen, None, "", tol,
+                    T("the largest |Σp| over the run's largest |p|: Σp is Kirchhoff's current law weighted by the node "
+                      "voltages, so it checks the solver's equations, whatever the parts' laws; tolerance 10⁻⁹ or four "
                       "times the rounding of a node voltage at this current, {f:.1e}", f=floor),
                     ok=b.tr.tellegen <= tol)
         en = b.tr.energy()
-        self._check("energy", T("energy balance"), en["relative"], None, "", max(1e-7, 4.0 * floor),
-                    T("the energy the supply gave against the heat in the parts and the filaments' stored heat: "
-                      "|residual| over the largest of them"), ok=en["relative"] <= max(1e-7, 4.0 * floor))
+        self._check("energy", T("the solver's consistency: energy quadrature"), en["relative"], None, "",
+                    max(1e-7, 4.0 * floor),
+                    T("the energy the supply gave, integrated step by step, against the heat the parts' own laws give "
+                      "and the change of their stored energy: |residual| over the largest of them; it checks the "
+                      "integration, whatever the parts' laws"), ok=en["relative"] <= max(1e-7, 4.0 * floor))
         # the inrush: the network solved as resistors on its own, each filament at the temperature the run computed for
         # that moment (at 3 A a cold filament warms by about 0.4 K in 1 µs, 0.14 % of its resistance)
         k0 = int(np.searchsorted(b.t, self.t_on + 1e-6 - 1e-12))
@@ -350,7 +365,13 @@ class Simulation(BaseSimulation):
             a, c = b.netlist[n]
             u = abs(b.volt(a, k) - b.volt(c, k))
             Tn = float(b.T[n][k])
-            tau = B.thermal_time(f, Tn, u, 0.0)
+            # the resistance in series with the lamp, from the run: (the supply's EMF − the lamp's voltage)/its
+            # current (exact for one loop; with a second lamp beside it, larger than the true one, so the thermal time
+            # is the longer). [error in earlier] (review EX3-circuits S6) it was taken as 0: 0.491 s instead of
+            # 0.586 s at 0.25 V through the mA input's 1.8 Ω
+            i_n = abs(float(b.i[n][k]))
+            r_s = max((s.U - u) / i_n, 0.0) if i_n > 0 else 0.0
+            tau = B.thermal_time(f, Tn, u + r_s * i_n, r_s)
             ref = f.steady_temperature(u)
             name = {"L1": T("lamp 1"), "L2": T("lamp 2")}[n]
             if age >= STEADY_TIMES * tau:
@@ -367,12 +388,14 @@ class Simulation(BaseSimulation):
             self._check("ohm", T("the resistor's current"), b.element_current(k), u / B.R_RESISTOR, "A", 1e-9,
                         T("Ohm's law at the resistor's own voltage, U / 15 Ω"))
         if s.lamps:
+            # [error in earlier] (review EX3-circuits S1) shown as a check against R_hot/ratio, which is R_cold by the
+            # ratio's definition: an identity; now a value with how it is derived (no reference)
             lamp = b.describe()["lamp"]
-            self._check("r_cold", T("cold filament's resistance"), lamp["R_cold"], lamp["R_hot"] / lamp["ratio"], "Ω",
-                        1e-12, T("the filament's size from the rating (3.5 V, 0.26 A at 2500 K) and tungsten's "
-                                 "resistivity at 293.15 K: d = {d:.2f} µm, l = {l:.2f} mm, {m:.0f} µg; hot "
-                                 "{rh:.3f} Ω, {x:.2f} times the cold", d=lamp["d"] * 1e6, l=lamp["l"] * 1e3,
-                                 m=lamp["mass"] * 1e9, rh=lamp["R_hot"], x=lamp["ratio"]), info=True)
+            self._check("r_cold", T("cold filament's resistance (a value, not a check)"), lamp["R_cold"], None, "Ω",
+                        None, T("the filament's size from the rating (3.5 V, 0.26 A at an assumed 2500 K) and tungsten's "
+                                "resistivity at 293.15 K: d = {d:.2f} µm, l = {l:.2f} mm, {m:.0f} µg; hot "
+                                "{rh:.3f} Ω, {x:.2f} times the cold", d=lamp["d"] * 1e6, l=lamp["l"] * 1e3,
+                                m=lamp["mass"] * 1e9, rh=lamp["R_hot"], x=lamp["ratio"]), info=True)
 
     # --- frames ------------------------------------------------------------------------------------------------------------
     def _lamp_look(self, n, Tf, burnt):

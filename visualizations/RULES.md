@@ -943,6 +943,33 @@ for; `build.py` copies only the entries the registry asks for. `site_smoke.mjs` 
 are the index's, the poster frame shows `poster_t`), an old id, an unknown id (said, with a link to the start page),
 and `run.html?id=…` (the site says it plays recordings only).
 
+**New worlds and screens: the «new» badge (the owner, 2026-12-05, `AGENTS.md` §1: «ок, делаем оба варианта»).** New
+worlds and new screens are marked «new» («новое») for a limited time after they go public, so that they are found:
+on the start page the audience's tile says «New: n» (n of its worlds with something new; their titles in its
+tooltip), a new world's card has the badge after its title, and a new screen of a world public before has it after its
+button; on the demonstration page a new screen's tab has it after its label, and in the folded select its option ends
+with « · new», as does «◎ Explore» while one of its screens is new. A new world's own screens are not marked one by
+one. The badge is drawn by `chrome.css` from the element's `data-new` (`[data-new]::after`), so a tab's, a button's or a
+title's text stays its own. The one source is `player/assets/news.json` (`player/js/news.js`, `site/news.py`):
+`"days"` (30: the period, one constant), `"new"` (`"<world>"` or `"<world>/<screen>"` → the date it went public on the
+site, `YYYY-MM-DD`, UTC, or `null` while it is not public yet) and `"known"` (every world and screen public before, no
+badge). A badge shows while now (the viewer's clock) is before the date's midnight UTC plus `days` days, and always for
+`null`; the file is a static asset of the player, `static/assets/news.json`, served by the server's `/static/` and
+copied by `site/build.py`, so the server and the site show the same badges; a file that does not load marks nothing.
+`site/build.py` writes the build's day into the site's copy for every `null` (so a badge on the site ends even if the
+deploy's date was not set), and `site/check.py` fails on a site copy that is missing, malformed, undated or not
+complete, and warns on the source's `null` entries. **At a deploy** the integrator sets every `null` of the entries
+going public to the deploy's date (UTC) in `player/assets/news.json`, in the commit the deploy builds. **Completeness**
+(rule 15: nothing is registered by hand without a check): every world of the registry (its own folders, not the test
+worlds of `LFVIZ_EXTRA`) and every one of its screens is in `known` or in `new` (a screen also through its world's
+entry), and every entry names one of them, with valid dates; `tests/test_site_registry.py` and `site/check.py`
+(`site/news.py problems`) fail otherwise, so a world or a screen added later cannot miss its badge silently: it is
+listed as new with `null` (or, if it is not to be marked, as known). A recorded baseline (`known`) was chosen over
+dates derived from git or the deployments: it needs no history at build time and says explicitly what was public. An
+entry whose period is over marks nothing; it may stay or move into `known` (a world's screens with it).
+`python3 site/news.py` lists what is new today and what has no date yet. The lab steps of a screen (a new part of
+Lab work) are not marked.
+
 **The README's links to the site** (integrator D3, review F6, F7). While `site/site.json` says `"published": false`
 the generated catalogue names each world's recordings without links, and one line says, in the README's language,
 that the public site is being prepared and the recordings play on a local server. When the owner publishes the site
@@ -965,7 +992,7 @@ kept out of `code_hash`), `tests/test_recorder.py`, `tests/test_site_build.py`, 
 `tests/browser/start_page.mjs` (with the cards' screen buttons), `record_mode.mjs`, `demo_screens.mjs <port> [sizes]
 [world]` (a world's screens: the toy `s98_atlas_toy`, `s03_projectile`, `u32_double_slit`; §10) (against a private server
 with the local recordings) and `site_smoke.mjs` (on a built site); `node --test player/js/tests/*.test.mjs` (`record.test.mjs`: a gzip fixture
-decoded through `openRecording`).
+decoded through `openRecording`; `news.test.mjs`: the «new» badge's rule).
 
 ## 10. Screens and atlases (owner, 2026-11-14, 2026-11-18 and 2026-11-29; plan P17.5, batches EX1, EX2, EX2b and EX3)
 
@@ -1031,9 +1058,11 @@ detent's hit area is 44 px high and no wider than the gap to its neighbours, so 
 of the top bar's tabs is under 14 px only with five tabs or more shown (13 px at 1280 px, 12.5 px on a phone, so that
 the bar keeps one line in Russian; `demo.css .dm-tabs.dm-many`, set by `demo.js` from the tabs left after the fold);
 **the Explore screens fold into one select** of the bar (EX2b §7 F3-1; `explore.js foldsExplore`, `demo.js
-applyFold`) in a world with two Explore screens or more when it has more than five tabs (u35's six: Watch, Boundary,
-Coatings, Polarisation, Beam shifts, Lab work) or the viewport is below 1000 px: their tabs give way to the select in
-the place of the first, «◎ Explore: Boundary ▾» (each option names its screen, `explore.js foldText`: a screen without
+applyFold`) in a world with two Explore screens or more when the viewport is below 1000 px, or at 1000 px or more when
+the bar measured with their tabs does not keep its one line even with the theme and the help in its ☰ menu (the owner,
+2026-12-05, «ок, делаем оба варианта», `AGENTS.md` §1: on a wide screen the tabs while they fit, since a screen in the
+select's list was hard to find; until then a world with more than five tabs, u35's six, folded at any width): their
+tabs give way to the select in the place of the first, «◎ Explore: Boundary ▾» (each option names its screen, `explore.js foldText`: a screen without
 a label of its own is «◎ Explore», never «Explore: Explore»; below 1000 px, where the select has a third of a phone's
 bar, the screen's own label alone, «◎ Boundary», since «◎ Исследование: …» cut off the name that tells the screens
 apart), accented while one of them is shown and reading «◎ Explore» on another screen; choosing an option opens that
@@ -1041,18 +1070,26 @@ screen (the address follows), the tabs' ← / → treat the select as one stop (
 shown, then the select's own keys choose among its options and Tab leaves it), and the fold follows the viewport's
 width as it changes; on a phone the select takes twice a tab's share, a name too long for it cut with an ellipsis
 rather than widen the bar (the open list shows every name; `demo_screens.mjs` checks the toy's name is whole). u34's
-five tabs (Watch, Explore, «Spinning hole», «Inspiral», Lab work) fold below 1000 px, and in Russian at 1280 px by the measurement; in Russian their labels are
+five tabs (Watch, Explore, «Spinning hole», «Inspiral», Lab work) fold below 1000 px; in Russian their labels are
 short («Вращение», «Спираль»), since the full ones overflowed the bar at 1280 px. `demo_screens.mjs` checks the fold on
 every world with two Explore screens or more, in every language and size (the toy s98: folded at 390 px, not at
-1280 px, and across a change of the width). The fold also happens where the bar measured with its tabs does not keep its one line (step I-F; `explore.js barPlan`,
-`demo.js applyFold`: u34's five tabs in Russian at 1280 px pushed the bar's last item 9 px into its right padding).
+1280 px, and across a change of the width). The fold at 1000 px or more is the measurement's (step I-F; `explore.js barPlan`,
+`demo.js applyFold`: u34's five tabs in Russian at 1280 px with their full names pushed the bar's last item 9 px into
+its right padding). Measured on 2026-12-06 (a private build, the bar's title shrinking to its 4 em first): in English
+u34, u35, u45 and S36 keep their tabs down to 1000 px (u35 with the theme and the help in ☰ below 1035 px); in Russian
+u35 keeps its six tabs from 1240 px (compact 1 below 1280 px), u34 from 1190 px, u45 from 1165 px and S36 from 1115 px,
+and folds below.
 **A bar that still does not keep its one line** puts its right-hand buttons into its ☰ menu (the one the phone has),
 the theme and the help first (`.dm-c1`), then «▶ Compute live» and «How we know this is right» (`.dm-c2`); the keys T
-and ? keep working. The plans are tried from the fullest (the tabs as the rule has them; the Explore screens folded;
-compact 1; compact 2) and the first that fits is kept, measured at load, after the fonts load and on every change of
+and ? keep working. The plans are tried from the fullest (the tabs as the rule has them; the tabs with compact 1,
+2026-12-05: two icon buttons give way before a screen's tab does; the Explore screens folded; folded with compact 1;
+folded with compact 2 — never the tabs at the price of «How we know this is right» leaving the bar) and the first that
+fits is kept, measured at load, after the fonts load and on every change of
 the width; the bar says which (`data-fold` "rule" | "measured" | "", `data-compact`). Measured at step I-F: u35 in
-Russian at 1280 px folds by the rule and takes compact 1 (it was 4 px wider than the window); between 1000 and
-~1150 px u34, u35 and u37 take compact 2 in Russian (before, their bars ran 73–277 px past the window there).
+Russian at 1280 px, folded by the rule of then, took compact 1 (it was 4 px wider than the window); between 1000 and
+~1125 px u34, u35, u37 and (2026-12-06) u45 and S36 take compact 2 in Russian, folded (before step I-F, their bars ran
+73–277 px past the window there). A new screen's tab and option carry the «new» badge (§9 «New worlds and screens»),
+which the measurement includes.
 `demo_screens.mjs` checks on every screen that the bar's items lie within the window and that each right-hand action
 is on the bar or in the menu. A select of the plot (x, y, fit) shrinks within its label (the head row, a grid item of
 `.dm-work`, has `min-width: 0`), a long column name cut with an ellipsis: it never widens the page (W37b: 407 px at
@@ -1359,7 +1396,15 @@ symbol; `../STATUS.md` V55 (an)).
   «100,000» widened a 390 px page by 5–6 px, since the player centred every detent label on its tick; the edge labels
   run inward since step I-F, and u45 keeps its buttons). Its «Inverter» starts from the DC state of the first later
   microsecond (the engine refuses DC at the start for unipolar modulation, both upper switches on: step I-E's `dc()`
-  check).
+  check). Since review 2026-12-06 (U1, U2, U4, U6): the converter has AN201709's clamp diodes D2, D3 and its resonant
+  inductor as its own element (its Fig. 84 wiring); its steady state runs on until every state is periodic
+  (`psfb.FAST_TOL`), and each «Soft switching» point computes three transitions per dead time (the leading leg's and
+  both of the lagging leg's, whose turn-off currents carry the secondary's ringing), each with its switching MOSFET's
+  energy ledger; a leg is counted soft by AN201709's criterion, no Miller plateau: V_DS ≤ 0 where the gate crosses
+  V_GS(th) (`viz.ZVS_CUT`), not V_DS ≤ 4 V at the gate's command [error in earlier]; «Inverter» computes leg A's zoomed
+  commutation again at the device level (`inverter.device_commutation`, some 10 s a point), so shoot-through at a dead
+  time of 0 is computed, not hidden by the switch-level gate [error in earlier]. These change every «Soft switching»
+  and «Inverter» point and the Watch recording: the integrator rebuilds them («Soft switching» some 30–45 min of one core a point, 10–15 h for its 21 points, against 7–10 min; measured 2026-12-06 on a host loaded twice over: 60–90 min of wall time a point).
 * **u46** (`u46_electrons_in_wire`; W46) is an axis screen over time (above) on 54 points, each holding 31 moments of
   one consistent set of paths, so a student moves the time on one set-up; its Lab part 2 an axis over the field.
 * **r14** (`r14_long_circuit`; R14) is the first research world with screens (above); its history screens are axis
@@ -1725,25 +1770,25 @@ of 5.8 kB with the pool, after its approximations moved into the header), u37 11
 `lab.loophole_free` 1.24 MB for 72 points; part 4 +0.33 MB from its new p-value measurables and heralding rows); all
 three under the 12 MB target, nothing accepted. Measured on 2026-12-04/05 by EX3's world steps (private builds,
 Docker, CPU, the host shared; the totals as step I's full rebuild of 2026-12-05 measured them; the designs' notes after the implementation have every atlas against the designs'
-estimates): **S36** 8.05 MB (design 10.2: Watch `flash` 0.19 MB, 600 frames, 0.32 kB a frame; Explore «Lens and
-screen» 108 points 4.53 MB, largest point 139.9 kB, 12 816 s of CPU; «The eye» 30 points × 12 accommodations 1.75 MB,
-two points over the 150 kB target, 160 and 158 kB: the eye at the aerial image in white light, whose colour fringes
-compress least, accepted in `sitelib.ACCEPTED` as `("s36_lenses", "atlas:eye")`; `lab.far` 12 points 0.16 MB;
-`lab.glasses` 16 points × 5 lenses 1.42 MB, largest 107.7 kB; 0 refused; about 1.5 h of wall time on six cores);
-**S26** 3.11 MB (design 3.0: `warmup` 0.05 MB, 240 frames; `drift` 0.02 MB, 60 frames; Explore 40 points 1.01 MB,
+estimates): **S36** 7.28 MB after the reviews' rebuild of 2026-12-06 (8.05 MB on 2026-12-05; design 10.2: Watch `flash` 0.19 MB, 600 frames, 0.32 kB a frame; Explore «Lens and
+screen» 108 points 4.53 MB, largest point 139.9 kB, 12 816 s of CPU (about 92 s a point alone); «The eye» 30 points × 12 accommodations 1.60 MB, largest 126.8 kB (on
+2026-12-05 1.75 MB with two points over the 150 kB target, 160 and 158 kB, accepted in `sitelib.ACCEPTED` as
+`("s36_lenses", "atlas:eye")`; the review's PSF fixes removed them); `lab.far` 12 points 0.16 MB;
+`lab.glasses` 16 points × 5 lenses 0.80 MB, largest 79.1 kB; 0 refused; about 1.5 h of wall time on six cores);
+**S26** 3.16 MB on 2026-12-06 (3.11 MB on 2026-12-05; design 3.0: `warmup` 0.05 MB, 240 frames; `drift` 0.02 MB, 60 frames; Explore 40 points 1.01 MB,
 largest 33.4 kB; part 1 `lab.iu` 576 points, 552 built and 24 refused (OL), 1.81 MB, largest 6.4 kB, 2.4 s of CPU a
-point; part 2 6 points 0.03 MB; part 3 5 points 0.18 MB; without the design's `field`, about 1.5 MB); **S32** 4.70 MB
-(design 2.1: three Watch recordings of 150 frames, 39–52 kB, 0.26–0.35 kB a frame; Explore «Filter» 90 points, 54
+point; part 2 6 points 0.03 MB; part 3 5 points 0.18 MB; without the design's `field`, about 1.5 MB); **S32** 4.73 MB on 2026-12-06 (4.70 MB on 2026-12-05;
+design 2.1: three Watch recordings of 150 frames, 39–52 kB, 0.26–0.35 kB a frame; Explore «Filter» 90 points, 54
 distinct circuits, 1.15 MB, largest 46.3 kB; Lab part 1 24 points 0.36 MB; part 2 72 points 3.06 MB, largest 44.8 kB:
 250 frames a point, every frame's currents to ten digits for the schematic's Kirchhoff check where nanoamperes meet
-microamperes; about 48 min of CPU, dominated by the 1N4007's evaluation); **u45** 2.63 MB (design 8.4: Watch
+microamperes; about 48 min of CPU, dominated by the 1N4007's evaluation); **u45** 2.65 MB on 2026-12-06 (2.63 MB on 2026-12-05; design 8.4: Watch
 «converter» 0.08 MB, 200 frames, 0.40 kB a frame; «Transformer» 52 points and 20 refused 0.72 MB, largest 15.7 kB;
-«Inverter» 8 points 0.44 MB, largest 55.1 kB; «Soft switching» 21 points 1.29 MB, largest 64.0 kB (its one refused point computed since step I-E); Lab
-part 1 4 points 0.10 MB; about 2.4 h of CPU, each atlas in its own process: «Inverter» ~10 min a point, «Soft
-switching» 7–10 min); **u46** 0.73 MB (design 0.6: Watch «story» 0.10 MB, 320 frames; Explore 54 points × 31 moments
+«Inverter» 8 points 0.44 MB, largest 55.6 kB, 3 124 s of CPU with leg A's commutation at device level (review EX3-circuits U4); «Soft switching» 20 points and 1 refused (the bridge without L_r at full load, review EX3-circuits U1) 1.30 MB, largest 67.2 kB, 35 846 s of CPU (about 30 min a point with the clamped bench and both transitions of each leg); Lab
+part 1 4 points 0.10 MB; about 2.4 h of CPU on 2026-12-05, about 11 h on 2026-12-06 after the review's clamped bench
+(«Soft switching» ~30 min a point), each atlas's points in processes of their own); **u46** 0.73 MB (design 0.6: Watch «story» 0.10 MB, 320 frames; Explore 54 points × 31 moments
 0.61 MB, largest 16.9 kB; Lab part 2 10 points 0.02 MB); **r14** 0.44 MB (design 3–5 MB as recordings only: Watch
 `field` 0.19 MB, 160 frames, 1.18 kB a frame; «Light-second circuit» 8 points × 105 times 96 kB; «Gap and wire» 9
-points 133 kB; «Lenz's cables» 2 points 23 kB; 0 refused; about 2.1 h of one core, the 0.5 mm wires ~15 min a point).
+points 133 kB; «Lenz's cables» 2 points 23 kB; 0 refused; about 2.1 h of one core on 2026-12-05, about 5.9 h of CPU on 2026-12-06 (the line's corners kept, review EX3-lines E1: «Light-second circuit» 7 906 s, «Gap and wire» 13 292 s), the 0.5 mm wires ~15 min a point).
 All six under the 12 MB target. The toys: s96 8 points 250 kB (scope samples as float64), s97 Explore 4 points 25 kB
 and `lab.fine` 2 points 13 kB. A live point of S36 takes 116 s of CPU on average at the atlas's 1152 rays (up to about
 250 s), at or above the former fixed limit of 120 s; the limit is now the atlas's own («Compute live», above).

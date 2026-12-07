@@ -1,0 +1,5 @@
+radius None, lattice: Z0 / (eta0/pi) acosh(D/2a) - 1 = -1.937e-04
+radius 0.001, lattice: Z0 / (eta0/pi) acosh(D/2a) - 1 = -6.322e-05
+radius 0.005, lattice: Z0 / (eta0/pi) acosh(D/2a) - 1 = -7.230e-05
+radius 0.03, lattice: Z0 / (eta0/pi) acosh(D/2a) - 1 = -2.661e-04
+radius 0.001, railton: Z0 / (eta0/pi) acosh(D/2a) - 1 = +6.615e-03

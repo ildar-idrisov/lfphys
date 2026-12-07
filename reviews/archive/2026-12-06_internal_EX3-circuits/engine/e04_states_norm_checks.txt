@@ -1,0 +1,4 @@
+transient all   : v_out(80 ms) 11.64528 V; tellegen 1.43e-10; ledger relative 4.16e-06 (generated 4.8406e-02 J, dissipated 1.0768e-02 J, unaccounted 5.7699e-03 J)
+transient states: v_out(80 ms) 10.24967 V; tellegen 7.64e-14; ledger relative 1.57e-04 (generated 3.9517e-02 J, dissipated 9.6203e-03 J, unaccounted 5.2144e-03 J)
+periodic all   : residual 3.80e-09, periods 9, mean of the samples 11.74091 V, min 11.54605, max 12.01175, samples 2342
+periodic states: RuntimeError: the periodic steady state did not converge in 203 periods (residual 0.0417)

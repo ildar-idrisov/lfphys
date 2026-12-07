@@ -253,3 +253,35 @@ def test_a_model_glass_lens_is_listed_as_an_idealisation():
     assert lines[0].args["what"] == info["idealisation"] and lines[0].args["law"] == info["law"]
     assert h["bench"]["lenses"][0]["model"] is True and h["bench"]["lenses"][0]["n_d"] == pytest.approx(1.7)
     assert all(not m.startswith("core.data:model") for m in sim.engine_modules())
+
+
+# --- the photometer's central 5 mm (review EX3-optics F3) -------------------------------------------------------------
+@pytest.mark.parametrize("n", [8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 384])
+def test_central_light_of_a_uniform_field_is_pi_r_squared(n):
+    """A uniform irradiance of 1 W m⁻² nm⁻¹ at one wavelength of luminous weight 1 gives π r² · 10⁻³ mlm on the
+    central disc at every resolution the screens use (the free screens' 192², 96², 64², the base 384² behind the
+    lens, the ladder's coarser grids): each pixel weighted by its exact area inside the disc. Counting the pixels whose
+    centres lie in the disc gave +7.4 % at 64², +3.5 % at 96² and 192², +1.0 % at 384²."""
+    exact = math.pi * 2.5 ** 2 * 1e-3
+    assert B.central_light(np.ones((1, n, n)), np.ones(1)) == pytest.approx(exact, rel=1e-12, abs=0.0)
+    assert B.central_light(np.full((2, n, n), 3.0), np.array([0.25, 0.5])) == pytest.approx(
+        2.25 * exact, rel=1e-12, abs=0.0)
+
+
+def test_disc_weights_against_a_fine_subsampling():
+    """Each pixel's area inside the disc (the closed form of ``_rect_disc_area``) against the share of a 600² grid of
+    sub-pixel centres inside it (the second method; its error at most the boundary's sub-cells, ~(perimeter in the
+    pixel) × the sub-cell side), on every pixel the circle crosses, for 64² and 96² and for discs of radius 2.5 and
+    7 mm."""
+    for n, r in ((64, 2.5), (96, 2.5), (64, 7.0)):
+        w = B.disc_weights(n, r)
+        pix = B.WINDOW / n
+        edges = np.arange(n + 1) / n * B.WINDOW - B.WINDOW / 2
+        s = (np.arange(600) + 0.5) / 600
+        crossed = np.argwhere((w > 0) & (w < pix * pix * (1 - 1e-12)))
+        assert len(crossed) > 8
+        for i, j in crossed:
+            X, Y = np.meshgrid(edges[j] + s * pix, edges[i] + s * pix)
+            share = float(np.mean(X * X + Y * Y <= r * r)) * pix * pix
+            assert w[i, j] == pytest.approx(share, abs=4 * pix * pix / 600)
+        assert w.sum() == pytest.approx(math.pi * r * r, rel=1e-12, abs=0.0)

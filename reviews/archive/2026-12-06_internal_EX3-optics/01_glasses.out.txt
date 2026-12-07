@@ -1,0 +1,44 @@
+glass      B,C max rel diff    nd eng   nd cat  Vd eng Vd cat    range eng    range cat
+N-FK51A             0.0e+00   1.48656  1.48656   84.47  84.47  (0.29, 2.5)  (0.29, 2.5)
+N-BK7               0.0e+00   1.51680  1.51680   64.17  64.17   (0.3, 2.5)   (0.3, 2.5)
+N-BAK4              0.0e+00   1.56883  1.56883   55.98  55.98 (0.334, 2.5) (0.334, 2.5)
+N-F2                0.0e+00   1.62005  1.62005   36.43  36.43 (0.365, 2.5) (0.365, 2.5)
+N-SK16              0.0e+00   1.62041  1.62041   60.32  60.32  (0.31, 2.5)  (0.31, 2.5)
+N-BAF10             0.0e+00   1.67003  1.67003   47.11  47.11  (0.35, 2.5)  (0.35, 2.5)
+N-LAK9              0.0e+00   1.69100  1.69100   54.71  54.71  (0.32, 2.5)   (0.3, 2.5)
+N-SF10              0.0e+00   1.72828  1.72828   28.53  28.53  (0.38, 2.5)  (0.38, 2.5)
+N-SF11              0.0e+00   1.78472  1.78472   25.68  25.68  (0.37, 2.5)  (0.37, 2.5)
+N-LASF44            0.0e+00   1.80420  1.80420   46.50  46.50 (0.334, 2.5) (0.334, 2.5)
+N-LASF9             0.0e+00   1.85025  1.85025   32.17  32.17  (0.37, 2.5) (0.365, 2.5)
+N-LASF31A           0.0e+00   1.88300  1.88300   40.76  40.76 (0.334, 2.5)  (0.25, 2.5)
+N-SF66              0.0e+00   1.92286  1.92286   20.88  20.88  (0.39, 2.5)  (0.39, 2.5)
+largest relative difference of a Sellmeier constant: 0.0e+00
+
+model glass (own n_d, nu_d, dPgF) vs SCHOTT formula over 400-700 nm, max |dn|:
+  N-FK51A    own dPgF 2.31e-05   normal (dPgF=0) 5.60e-04   dPgF=+0.0342
+  N-BK7      own dPgF 2.05e-05   normal (dPgF=0) 4.30e-05   dPgF=-0.0009
+  N-BAK4     own dPgF 4.64e-05   normal (dPgF=0) 7.58e-05   dPgF=-0.0010
+  N-F2       own dPgF 3.68e-05   normal (dPgF=0) 2.44e-04   dPgF=+0.0056
+  N-SK16     own dPgF 4.09e-05   normal (dPgF=0) 7.55e-05   dPgF=-0.0011
+  N-BAF10    own dPgF 7.07e-05   normal (dPgF=0) 1.39e-04   dPgF=-0.0016
+  N-LAK9     own dPgF 5.21e-05   normal (dPgF=0) 3.18e-04   dPgF=-0.0071
+  N-SF10     own dPgF 4.81e-05   normal (dPgF=0) 7.94e-04   dPgF=+0.0108
+  N-SF11     own dPgF 4.45e-05   normal (dPgF=0) 1.38e-03   dPgF=+0.0150
+  N-LASF44   own dPgF 9.83e-05   normal (dPgF=0) 5.27e-04   dPgF=-0.0084
+  N-LASF9    own dPgF 1.04e-04   normal (dPgF=0) 1.94e-04   dPgF=+0.0037
+  N-LASF31A  own dPgF 1.44e-04   normal (dPgF=0) 6.90e-04   dPgF=-0.0085
+  N-SF66     own dPgF 2.99e-04   normal (dPgF=0) 4.32e-03   dPgF=+0.0307
+model glass dn/dlam at 401.0: analytic -4.7585357323e-04  central diff -4.7585357332e-04
+model glass dn/dlam at 550.0: analytic -1.4627392880e-04  central diff -1.4627392875e-04
+model glass dn/dlam at 699.0: analytic -6.9529651222e-05  central diff -6.9529651259e-05
+
+S36 live box corners (n_d, V_d) -> ModelGlass accepted?
+  1.40  20.0 yes
+  1.40  55.0 yes
+  1.40  90.0 yes
+  1.70  20.0 yes
+  1.70  55.0 yes
+  1.70  90.0 yes
+  2.00  20.0 yes
+  2.00  55.0 yes
+  2.00  90.0 yes

@@ -80,6 +80,46 @@ def test_the_output_choke_by_its_cores_dc_bias_curve():
     assert all(math.isnan(x) for x in core.mmf(math.nan)) and all(math.isnan(x) for x in core._F(math.inf))
 
 
+def test_the_clamp_diodes_meet_their_data_sheet():
+    """STTH3R06U (AN201709's D2, D3; ST DS3697 Rev 4): the fit against the digitised Figure 2 (25 °C maximum) within
+    0.13 V over 0.1–10 A and Table 3's «1.7» V at 3 A within 0.07 V; Figure 11's junction capacitance within 7 % below
+    10 V and 1.5 % from 10 to 600 V; the reverse current at most the printed 3 µA; the recovery charge at Figure 6's test point
+    × Figure 8's 25 °C ratio (review 2026-12-06 U1)."""
+    d = P.clamp_diode()
+    s = P.STTH3R06
+    for v, i in P.STTH3R06_VF25:
+        if i <= 10.5:
+            assert d.forward_voltage(i) == pytest.approx(v, abs=0.13)
+    assert d.forward_voltage(3.0) == pytest.approx(s["Vf_3A_max"], abs=0.07)
+    m = d.model
+    for v, c in P.STTH3R06_CJ:
+        cj = m.CJO / (1 + v / m.VJ) ** m.M
+        assert cj == pytest.approx(c * 1e-12, rel=0.07 if v < 10 else 0.015), v
+    assert m.IS <= s["IR_25"]
+    q = d.recovery(s["Qrr_IF"], s["Qrr_didt"])["Qrr"]
+    assert q == pytest.approx(s["Qrr_125"] * s["Qrr_ratio_25"], rel=0.01)
+
+
+def test_the_converter_is_wired_as_an201709_fig84():
+    """The primary from the leading leg's midpoint a to the clamp node r, the resonant inductor from r to the lagging
+    leg's midpoint c, D2 from r to the bus and D3 from ground to r; without the resonant inductor r is c (review
+    2026-12-06 U1: the bench of 7eaa6d6 had no clamps and the inductor merged into the leakage)."""
+    b = F.Bench(F.Setup(0.4, 200e-9), 3.5e-6)
+    el = {e.name: e for e in b.c.elements}
+    assert {"LR", "D2", "D3"} <= set(el)
+    assert el["TX"].nodes[:2] == ("a", "r") and el["LR"].nodes == ("r", "c")
+    assert el["D2"].nodes == ("r", "bus") and el["D3"].nodes == ("0", "r")
+    assert el["LR"].L == pytest.approx(21e-6)
+    assert b.tx.Ls[0] == pytest.approx(4.3e-6)          # the leakage alone: L_r is its own element, with its own node
+    assert b.clamp_node == "r"
+    b0 = F.Bench(F.Setup(0.4, 200e-9, "cfd7", False), 3.5e-6)
+    assert "LR" not in {e.name for e in b0.c.elements} and b0.clamp_node == "c"
+    nl = MOD.psfb_netlist(True)
+    assert nl["TX"][:2] == ["a", "r"] and nl["LR"] == ["r", "c"] and nl["D2"] == ["r", "bus"] and nl["D3"] == ["0", "r"]
+    nl0 = MOD.psfb_netlist(False)
+    assert "LR" not in nl0 and nl0["TX"][:2] == ["a", "c"] and nl0["D2"] == ["c", "bus"]
+
+
 def test_the_waveforms_jumps_and_ramps_land_where_they_are_declared():
     lv = P.Levels(1e-5, [(0.0, 400.0), (5e-6, -400.0)])
     t = 0.0
@@ -110,6 +150,66 @@ def test_the_inverters_gate_time_constants_from_the_sheet_and_the_schematic():
     ton, toff = INV.gate_taus(m)
     assert ton == pytest.approx((2.7 + 22.0 + 11.0) * 807e-12)
     assert toff == pytest.approx((2.7 + 1.0 / (1 / 22.0 + 1 / 2.2) + 11.0) * 807e-12)
+
+
+def test_a_dead_time_of_0_shoots_through_at_the_device_level():
+    """Lab part 3's commutation at the device level (the engine's MOSFET with its gate charge and Miller plateau behind
+    AN201709's gate network; review 2026-12-06 U4): at a dead time of 0 both channels of the leg conduct at once (the
+    reviewer's leg at +6 A: 17.3 A and 133 nC here), at 100 ns none; the switch level, whose gate is an RC with no Miller
+    plateau, showed 0.024 A [error in earlier]. Some 10 s each."""
+    INV = __import__("u45_power_electronics.engine.inverter", fromlist=["device_commutation"])
+    r0 = INV.device_commutation(0.0, 6.0)
+    assert r0["i_through"] > 10.0 and r0["q_through"] > 50e-9
+    assert r0["e_through"] == pytest.approx(400.0 * r0["q_through"], rel=0.05)
+    assert r0["tellegen"] < 1e-4
+    r1 = INV.device_commutation(100e-9, 6.0)
+    assert r1["i_through"] < 1e-3
+
+
+SLOW = os.environ.get("LFVIZ_U45_SLOW") == "1"
+
+
+def _ss_40(clamps: bool):
+    """The bench's steady state at 40 % load, 200 ns, sampled every nanosecond of each half period's first 1.5 µs."""
+    old = F.CLAMPS
+    F.CLAMPS = clamps
+    try:
+        T_ = F.PERIOD
+        g = list(np.round(np.arange(1, 1501) * 1e-9, 15))
+        tp = lambda sh: g + [round(T_ / 2 + x, 15) for x in g] + [sh % T_, (sh + T_ / 2) % T_]
+        return F.steady_state(F.Setup(0.40, 200e-9, "cfd7", True), t_points=tp)
+    finally:
+        F.CLAMPS = old
+
+
+@pytest.mark.skipif(not SLOW, reason="LFVIZ_U45_SLOW=1: two steady states of the converter, about 10 min of one CPU")
+def test_the_clamps_hold_the_rectifiers_within_their_rating_and_the_leading_turn_off_is_symmetric():
+    """Review 2026-12-06 U1, on the transition's own quantities: without the clamp diodes (the bench of 7eaa6d6) the off
+    rectifier's drain rings to 127–141 V (80 V part); with them it stays below 80 V, the clamps conduct, and the leading
+    leg's two turn-off currents (A's at T/2, B's at T: after the freewheeling interval, the secondary shorted by both
+    rectifiers) are opposite within 5 % and near 0.8 A (0.77–0.91 A over reltol 10⁻³…10⁻⁵, step limits and sampling
+    grids: the response's scripts u1_*). The lagging leg's turn-off carries the secondary's ringing and is not asserted here (V55)."""
+    T_ = F.PERIOD
+    def facts(ss):
+        ch = ss["chunk"]
+        t = np.asarray(ch["t"])
+        ip = np.asarray(ch["i"]["TX"])[:, 0]
+        vs = max(float(np.max(ch["v"]["s1"])), float(np.max(ch["v"]["s2"])))
+        return t, ip, vs
+    old = _ss_40(False)
+    assert facts(old)[2] > 100.0
+    new = _ss_40(True)
+    assert new["converged"]
+    t, ip, vs = facts(new)
+    assert vs < P.BSC026["V_DS"]
+    def anode(a):                                  # a diode's current into its anode (its first pin)
+        a = np.asarray(a)
+        return a[:, 0] if a.ndim == 2 else a
+    assert max(float(np.max(anode(new["chunk"]["i"][d]))) for d in ("D2", "D3")) > 0.1
+    iA = float(ip[int(np.argmin(np.abs(t - T_ / 2)))])
+    iB = float(ip[-1])
+    assert abs(iA + iB) <= 0.05 * max(abs(iA), abs(iB))
+    assert 0.70 < iA < 0.95
 
 
 # --- Lab part 1, computed here ----------------------------------------------------------------------------------------
@@ -228,17 +328,28 @@ def transformer():
     return _atlas("transformer")[1] if REC else None
 
 
-SOFT = (0.01 * 400.0)     # V: a turn-on at most 1 % of the bus above zero is soft (the world's own VZVS)
+ZVS = MOD.ZVS_CUT          # V: soft when V_DS ≤ this where the gate crosses V_GS(th) (AN201709: no Miller plateau)
+LEGS = {"lead": ("vth_lead", "vth_lead2"), "lag": ("vth_lag", "vth_lag2")}
 
 
-def _vds(soft, load, bridge, leg, dead):
-    return _meas_at(soft[(load, bridge)], "vds_lead" if leg == "lead" else "vds_lag", dead)
+def _vth(soft, load, bridge, key, dead):
+    return _meas_at(soft[(load, bridge)], key, dead)
 
 
-def _threshold(soft, bridge, leg, dead):
-    """The lowest load of the grid from which every larger load turns on softly (None: none)."""
+def _soft(soft, load, bridge, leg, dead, cut=None):
+    """A leg turns on softly when both its transitions do: V_DS ≤ cut where each gate crosses V_GS(th)."""
+    cut = ZVS if cut is None else cut
+    return all(_vth(soft, load, bridge, k, dead) <= cut for k in LEGS[leg])
+
+
+def _threshold(soft, bridge, leg, dead, cut=None, key=None):
+    """The lowest load of the grid from which every larger load turns on softly (None: none); ``key``: one reading
+    instead of the leg's two (the old criterion, V_DS at the gate's command, reads «vds_lead»/«vds_lag»)."""
     loads = [10, 24, 40, 58, 75, 89, 100]
-    ok = [abs(_vds(soft, L, bridge, leg, dead)) <= SOFT for L in loads]
+    if key is None:
+        ok = [_soft(soft, L, bridge, leg, dead, cut) for L in loads]
+    else:
+        ok = [abs(_vth(soft, L, bridge, key, dead)) <= cut for L in loads]
     for k in range(len(loads)):
         if all(ok[k:]):
             return loads[k]
@@ -247,52 +358,74 @@ def _threshold(soft, bridge, leg, dead):
 
 @needs_build
 def test_way_2_1_the_board_as_built_at_200_ns_against_an201709(soft):
-    """Right way: CFD7 with 21 µH at 200 ns. The lagging leg turns on softly from WAYS['lag_200'] % (AN201709:
-    «around 24% of full load»); the leading leg from WAYS['lead_200'] % ([finding]: AN201709 measured «around 89%»)."""
-    assert _threshold(soft, "cfd7_lr", "lag", 200.0) == WAYS["lag_200"]
+    """Right way: CFD7 with 21 µH at 200 ns, by AN201709's criterion (no Miller plateau: V_DS ≤ 0 where each gate
+    crosses V_GS(th), both transitions of the leg). The leading leg turns on softly from WAYS['lead_200'] % (AN201709:
+    «around 89%»), the lagging leg from WAYS['lag_200'] % (AN201709: «around 24%»; its turn-off carries the
+    secondary's ringing: STATUS V55 (y))."""
     assert _threshold(soft, "cfd7_lr", "lead", 200.0) == WAYS["lead_200"]
+    assert _threshold(soft, "cfd7_lr", "lag", 200.0) == WAYS["lag_200"]
+
+
+@needs_build
+def test_way_2_1a_the_threshold_depends_on_the_criterion(soft):
+    """The leading leg's threshold at 200 ns when a drain voltage left at the threshold crossing is allowed (4 V, 10 V),
+    and by the criterion of 7eaa6d6 (V_DS ≤ 4 V at the gate's command [error in earlier], one transition): README's
+    table «the criterion»."""
+    for cut, want in WAYS["lead_200_by_cut"].items():
+        assert _threshold(soft, "cfd7_lr", "lead", 200.0, cut=cut) == want, cut
+    assert _threshold(soft, "cfd7_lr", "lead", 200.0, cut=4.0, key="vds_lead") == WAYS["lead_200_old"]
 
 
 @needs_build
 def test_way_2_1b_other_dead_times_and_the_p7(soft):
-    """The rows of README's table read off the axis: CFD7 at 300 ns (the leading leg only from WAYS['lead_300'] %),
-    the P7 at 200 ns (WAYS['p7_200'])."""
+    """The rows of README's table read off the axis: CFD7 at 100 and 300 ns, the P7 at 200 ns."""
+    assert _threshold(soft, "cfd7_lr", "lead", 100.0) == WAYS["lead_100"]
     assert _threshold(soft, "cfd7_lr", "lead", 300.0) == WAYS["lead_300"]
     assert (_threshold(soft, "p7_lr", "lead", 200.0), _threshold(soft, "p7_lr", "lag", 200.0)) == WAYS["p7_200"]
 
 
 @needs_build
-def test_way_2_2_a_dead_time_too_short_switches_hard_at_every_load(soft):
+def test_way_2_2_a_dead_time_too_short_leaves_the_leading_leg_hard(soft):
+    """At 50 ns the leading leg's drain is still above WAYS['lead_50_min'] V where its gate crosses V_GS(th), at every
+    load (the lagging leg, whose current is larger, may finish its swing within the gate's own delay)."""
     for L in (10, 24, 40, 58, 75, 89, 100):
-        assert _vds(soft, L, "cfd7_lr", "lead", 50.0) > 300.0
-        assert _vds(soft, L, "cfd7_lr", "lag", 50.0) > WAYS["lag_50_min"]
+        assert _vth(soft, L, "cfd7_lr", "vth_lead", 50.0) > WAYS["lead_50_min"]
 
 
 @needs_build
 def test_way_2_3_a_dead_time_too_long_lets_the_leading_leg_swing_back(soft):
-    """At 400 ns the leading leg's resonance has passed its valley: B turns on near the bus again at the loads where
-    200 ns was soft, after its body diode conducted (a charge it must then recover)."""
+    """At 400 ns the leading leg's resonance has passed its valley: B turns on near the bus again where 200 ns was
+    soft."""
     for L in WAYS["swing_back_loads"]:
-        assert _vds(soft, L, "cfd7_lr", "lead", 400.0) > 300.0
-        assert abs(_vds(soft, L, "cfd7_lr", "lead", 200.0)) <= SOFT
-    assert _meas_at(soft[(89, "cfd7_lr")], "qrr_lead", 400.0) > 10.0
+        assert _vth(soft, L, "cfd7_lr", "vth_lead", 400.0) > 300.0
+        assert _soft(soft, L, "cfd7_lr", "lead", 200.0)
 
 
 @needs_build
 def test_way_2_4_without_the_resonant_inductor_the_leading_leg_never_switches_softly(soft):
-    """The leakage alone (4.3 µH): the leading leg turns on above WAYS['none_lead_min'] V at every load and dead time
-    (below full load it stays above 377 V; the full-load point gives 14.7 V at 100 ns, the valley of its swing: W45's
-    build 4 and the engine after step I-E; W45's final build refused it when the transient failed in a transition
-    window, fixed in the engine by step I-E, so a refusal is no longer expected)."""
+    """The leakage alone (4.3 µH; the clamps across the lagging leg): the leading leg is never soft at any load and
+    dead time below full load (WAYS['none_lead_soft']: the (load, dead time) pairs where it is)."""
     refused = [L for L in (10, 24, 40, 58, 75, 89, 100) if soft[(L, "cfd7_none")] is None]
-    assert refused == WAYS["none_refused"], refused   # none since step I-E's engine fix (W45's final build: [100])
-    for L in (10, 24, 40, 58, 75, 89, 100):
-        if L in refused:
+    assert refused == WAYS["none_refused"], refused
+    pairs = [(L, d) for L in (10, 24, 40, 58, 75, 89, 100) if L not in refused
+             for d in (50.0, 100.0, 200.0, 300.0, 400.0) if _soft(soft, L, "cfd7_none", "lead", d)]
+    assert pairs == WAYS["none_lead_soft"], pairs
+
+
+@needs_build
+def test_every_soft_point_is_periodic_and_states_its_rectifiers_peak(soft):
+    """Every state's periodicity within psfb.FAST_TOL (review 2026-12-06 U1) at every built «Soft switching» point but
+    those WAYS['fast_not_periodic'] lists (stated by their check «periodic_full»); every point states the off
+    rectifier's peak against its 80 V rating, with an event where it is above."""
+    for (L, bridge), msgs in soft.items():
+        if msgs is None:
             continue
-        for d in (50.0, 100.0, 200.0, 300.0, 400.0):
-            assert _vds(soft, L, "cfd7_none", "lead", d) > WAYS["none_lead_min"]
-            if L < 100:
-                assert _vds(soft, L, "cfd7_none", "lead", d) > 300.0
+        c = {m["id"]: m for m in _checks(msgs)}
+        if (L, bridge) not in WAYS["fast_not_periodic"]:
+            assert c["periodic_full"]["value"] <= F.FAST_TOL, (L, bridge, c["periodic_full"]["value"])
+        over = c["sr_peak"]["value"] > P.BSC026["V_DS"]
+        events = [m for m, _b in msgs if m["type"] == "event" and m.get("kind") == "rating"]
+        assert bool(events) == over, (L, bridge)
 
 
 @needs_build
@@ -311,21 +444,24 @@ def test_way_2_6_a_1x_probe_misreads_the_turn_on_loss(soft):
     for L in (10, 40, 100):
         e1 = _meas_at(soft[(L, "cfd7_lr")], "e_lead_1x", 50.0)
         e10 = _meas_at(soft[(L, "cfd7_lr")], "e_lead_10x", 50.0)
-        assert e1 / e10 > WAYS["probe_ratio"]
+        assert e1 / e10 > WAYS["probe_ratio"], (L, e1 / e10)
 
 
 @needs_build
 def test_way_3_dead_time_and_the_fundamental(inverter):
     """The fundamental against the dead time: the line's slope against −(8/π)·V·f_sw·|H| (closed form) within
-    WAYS['slope_rel'], for both modulations; at zero dead time no current through both switches of a leg above
-    WAYS['through_max'] A (this gate network turns off faster than it turns on: no shoot-through)."""
+    WAYS['slope_rel'], for both modulations; at zero dead time the device-level commutation shoots through, more than
+    WAYS['through_min'] A through both switches of a leg, and at 0.1 µs and more below 0.05 A (review 2026-12-06 U4; the
+    switch level's «no shoot-through» was its gate model's [error in earlier])."""
     ref = MOD.Simulation.lab_reference("deadtime", {}, {}, "slope")["value"]
     for mod in ("bipolar", "unipolar"):
         xs = np.array([0.0, 0.1, 0.3, 1.0])
         ys = np.array([_meas_at(inverter[(mod, d * 1000.0)], "v1_amp", 0.0) for d in xs])
         k = np.polyfit(xs, ys, 1)[0]
         assert k == pytest.approx(ref, rel=WAYS["slope_rel"]), (mod, k, ref)
-        assert _meas_at(inverter[(mod, 0.0)], "i_through", 0.0) < WAYS["through_max"]
+        assert _meas_at(inverter[(mod, 0.0)], "i_through", 0.0) > WAYS["through_min"]
+        for d in (100.0, 300.0, 1000.0):
+            assert _meas_at(inverter[(mod, d)], "i_through", 0.0) < 0.05   # 11 mA at −6 A and 0.1 µs: no shoot-through
 
 
 @needs_build
@@ -346,6 +482,7 @@ def test_transformer_ways(transformer):
 
 
 #: the ways' outcomes on the built atlas (W45's build; README «The ways of the bench»)
-WAYS = {"lag_200": 24, "lead_200": 58, "lag_50_min": 50.0, "swing_back_loads": (58, 89), "probe_ratio": 1.5,
-        "none_lead_min": 10.0, "none_refused": [], "lead_300": 89, "p7_200": (58, 40),
-        "slope_rel": 0.15, "through_max": 1.0}
+WAYS = {"lead_200": 89, "lag_200": 40, "lead_200_by_cut": {4.0: 75, 10.0: 58, 40.0: 40}, "lead_200_old": 75,
+        "lead_100": 89, "lead_300": None, "p7_200": (89, 58), "lead_50_min": 10.0, "swing_back_loads": (89, 100),
+        "probe_ratio": 1.4, "none_refused": [100], "none_lead_soft": [], "fast_not_periodic": [(10, "p7_lr"), (10, "cfd7_none")],
+        "slope_rel": 0.15, "through_min": 10.0}

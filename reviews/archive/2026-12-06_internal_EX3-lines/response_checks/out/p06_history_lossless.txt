@@ -1,0 +1,122 @@
+check burnt        value                      1.0  ref                   None  tol    None  ok None  info True
+      the line theory's filament: intact at 10000 s | 1: the filament never reached its melting point; 0: it burnt out
+check burnt_lumped value                      1.0  ref                   None  tol    None  ok None  info True
+      the lumped circuit's filament: intact at 10000 s | 1: the filament never reached its melting point; 0: it burnt out
+check lamp_linear  value   2.1742476233560502e-06  ref                   None  tol  0.0001  ok True  info None
+      lamp's current changed by the filament's warming, at most | 51.98 µJ to 749.9 ms, all kept by the filament (none radiated): it warms by at most 436.8 mK and its resistance changes by 0.00192; the current, set by the lamp's 1.875 Ω in series with the wires' 2Z₀ = 1657 Ω, by at most that × R/(R + 2Z₀): the lamp may be taken as a resistor
+check modes        value         6.02737137572302  ref       6.02737137572302  tol   1e-09  ok None  info True
+      lamp's current = differential − common | the lamp's wire carries the line current less the antenna current (an identity of the decomposition)
+check tellegen     value    8.553015003659564e-16  ref                   None  tol    None  ok True  info None
+      power balance of the line theory's circuit (Tellegen) | the circuit solver's own check over the run
+check z0           value        828.3570537123845  ref                   None  tol    None  ok None  info True
+      characteristic impedance of the two wires | (η₀/π)·acosh(D/2a) for D = 1 m and a = 1 mm (exact for perfect conductors)
+
+lossless: 105 samples (3510 s)
+t 1.000000e-09  i_lamp 1.934859e-10  i_tl 4.730926  ratio 4.08981e-11  i_comm 6.641751  i_lumped 3.495974e-09  e_lamp 0.0  dT_lamp 0.0  T_fil 293.15  lumens 6.235e-28
+t 1.333521e-09  i_lamp 1.970028e-10  i_tl 6.541231  ratio 3.011708e-11  i_comm 8.752079  i_lumped 7.30288e-09  e_lamp 2.385273e-29  dT_lamp 0.0  T_fil 293.15  lumens 6.235e-28
+t 1.778279e-09  i_lamp 2.01485e-10  i_tl 7.235066  ratio 2.78484e-11  i_comm 8.820033  i_lumped 1.358718e-08  e_lamp 5.698398e-29  dT_lamp 0.0  T_fil 293.15  lumens 6.235e-28
+t 2.371374e-09  i_lamp 2.071028e-10  i_tl 7.235067  ratio 2.862486e-11  i_comm 8.019015  i_lumped 2.217904e-08  e_lamp 1.034434e-28  dT_lamp 0.0  T_fil 293.15  lumens 6.235e-28
+t 3.162278e-09  i_lamp -2.537992e-06  i_tl 7.235067  ratio -3.507904e-07  i_comm 7.503392  i_lumped 3.363648e-08  e_lamp 5.749404e-22  dT_lamp 0.0  T_fil 293.15  lumens 6.235e-28
+t 4.216965e-09  i_lamp 0.232809  i_tl 7.235067  ratio 0.03217787  i_comm 6.987789  i_lumped 4.891522e-08  e_lamp 5.328895e-12  dT_lamp 0.0  T_fil 293.15  lumens 6.235e-28
+t 5.623413e-09  i_lamp 1.005874  i_tl 7.235067  ratio 0.1390276  i_comm 6.269479  i_lumped 6.928974e-08  e_lamp 9.219141e-10  dT_lamp 7.731e-09  T_fil 293.15  lumens 6.235e-28
+t 7.498942e-09  i_lamp 1.505034  i_tl 7.235067  ratio 0.2080193  i_comm 5.738867  i_lumped 9.64596e-08  e_lamp 6.494353e-09  dT_lamp 5.457e-08  T_fil 293.15  lumens 6.235e-28
+t 1.000000e-08  i_lamp 1.880753  i_tl 7.235067  ratio 0.2599496  i_comm 5.362757  i_lumped 1.326912e-07  e_lamp 2.001793e-08  dT_lamp 1.681e-07  T_fil 293.15  lumens 6.235e-28
+t 1.333521e-08  i_lamp 2.197412  i_tl 7.235067  ratio 0.3037168  i_comm 5.043839  i_lumped 1.810068e-07  e_lamp 4.615383e-08  dT_lamp 3.879e-07  T_fil 293.15  lumens 6.235e-28
+t 1.778279e-08  i_lamp 2.478631  i_tl 7.235067  ratio 0.3425858  i_comm 4.76192  i_lumped 2.454367e-07  e_lamp 9.193526e-08  dT_lamp 7.726e-07  T_fil 293.15  lumens 6.235e-28
+t 2.371374e-08  i_lamp 2.727338  i_tl 7.235067  ratio 0.376961  i_comm 4.512846  i_lumped 3.313553e-07  e_lamp 1.675517e-07  dT_lamp 1.408e-06  T_fil 293.15  lumens 6.235e-28
+t 3.162278e-08  i_lamp 2.949761  i_tl 7.235067  ratio 0.4077034  i_comm 4.290151  i_lumped 4.459297e-07  e_lamp 2.873959e-07  dT_lamp 2.415e-06  T_fil 293.15  lumens 6.235e-28
+t 4.216965e-08  i_lamp 3.150293  i_tl 7.235067  ratio 0.43542  i_comm 4.08939  i_lumped 5.98717e-07  e_lamp 4.718277e-07  dT_lamp 3.965e-06  T_fil 293.15  lumens 6.235e-28
+t 5.623413e-08  i_lamp 3.332306  i_tl 7.235067  ratio 0.4605771  i_comm 3.907171  i_lumped 8.024623e-07  e_lamp 7.494853e-07  dT_lamp 6.298e-06  T_fil 293.15  lumens 6.235e-28
+t 7.498942e-08  i_lamp 3.498444  i_tl 7.235067  ratio 0.4835399  i_comm 3.740846  i_lumped 1.074161e-06  e_lamp 1.160465e-06  dT_lamp 9.752e-06  T_fil 293.15  lumens 6.235e-28
+t 1.000000e-07  i_lamp 3.65082  i_tl 7.235067  ratio 0.5046007  i_comm 3.588299  i_lumped 1.436477e-06  e_lamp 1.760673e-06  dT_lamp 1.48e-05  T_fil 293.15  lumens 6.235e-28
+t 1.333521e-07  i_lamp 3.791157  i_tl 7.235067  ratio 0.5239975  i_comm 3.447804  i_lumped 1.919633e-06  e_lamp 2.627769e-06  dT_lamp 2.208e-05  T_fil 293.15  lumens 6.235e-28
+t 1.778279e-07  i_lamp 3.920881  i_tl 7.235067  ratio 0.5419273  i_comm 3.317934  i_lumped 2.563932e-06  e_lamp 3.869293e-06  dT_lamp 3.251e-05  T_fil 293.15  lumens 6.235e-28
+t 2.371374e-07  i_lamp 4.041184  i_tl 7.235067  ratio 0.5585551  i_comm 3.197495  i_lumped 3.423118e-06  e_lamp 5.633725e-06  dT_lamp 4.734e-05  T_fil 293.15  lumens 6.235e-28
+t 3.162278e-07  i_lamp 4.153079  i_tl 7.235067  ratio 0.5740208  i_comm 3.085474  i_lumped 4.568862e-06  e_lamp 8.125558e-06  dT_lamp 6.828e-05  T_fil 293.15  lumens 6.235e-28
+t 4.216965e-07  i_lamp 4.25743  i_tl 7.235067  ratio 0.5884437  i_comm 2.981005  i_lumped 6.096735e-06  e_lamp 1.162579e-05  dT_lamp 9.769e-05  T_fil 293.15  lumens 6.235e-28
+t 5.623413e-07  i_lamp 4.354983  i_tl 7.235067  ratio 0.6019272  i_comm 2.883341  i_lumped 8.134187e-06  e_lamp 1.651975e-05  dT_lamp 0.0001388  T_fil 293.15  lumens 6.235e-28
+t 7.498942e-07  i_lamp 4.446387  i_tl 7.235067  ratio 0.6145605  i_comm 2.791834  i_lumped 1.085117e-05  e_lamp 2.333489e-05  dT_lamp 0.0001961  T_fil 293.15  lumens 6.235e-28
+t 1.000000e-06  i_lamp 4.532206  i_tl 7.235067  ratio 0.6264221  i_comm 2.705918  i_lumped 1.447433e-05  e_lamp 3.279201e-05  dT_lamp 0.0002756  T_fil 293.15  lumens 6.235e-28
+t 1.333521e-06  i_lamp 4.612937  i_tl 7.235067  ratio 0.6375805  i_comm 2.625095  i_lumped 1.930589e-05  e_lamp 4.587464e-05  dT_lamp 0.0003855  T_fil 293.15  lumens 6.235e-28
+t 1.778279e-06  i_lamp 4.689021  i_tl 7.235067  ratio 0.6480964  i_comm 2.548926  i_lumped 2.574888e-05  e_lamp 6.392299e-05  dT_lamp 0.0005372  T_fil 293.15  lumens 6.235e-28
+t 2.371374e-06  i_lamp 4.760846  i_tl 7.235067  ratio 0.6580237  i_comm 2.47702  i_lumped 3.434075e-05  e_lamp 8.876103e-05  dT_lamp 0.0007459  T_fil 293.15  lumens 6.235e-28
+t 3.162278e-06  i_lamp 4.828759  i_tl 7.235067  ratio 0.6674103  i_comm 2.40903  i_lumped 4.579818e-05  e_lamp 0.0001228683  dT_lamp 0.001032  T_fil 293.15  lumens 6.235e-28
+t 4.216965e-06  i_lamp 4.893069  i_tl 7.235067  ratio 0.6762991  i_comm 2.344647  i_lumped 6.107692e-05  e_lamp 0.000169612  dT_lamp 0.001425  T_fil 293.15  lumens 6.235e-28
+t 5.623413e-06  i_lamp 4.954056  i_tl 7.235067  ratio 0.6847284  i_comm 2.283591  i_lumped 8.145144e-05  e_lamp 0.0002335603  dT_lamp 0.001963  T_fil 293.15  lumens 6.235e-28
+t 7.498942e-06  i_lamp 5.011968  i_tl 7.235067  ratio 0.6927327  i_comm 2.225614  i_lumped 0.0001086213  e_lamp 0.0003209054  dT_lamp 0.002697  T_fil 293.15  lumens 6.235e-28
+t 1.000000e-05  i_lamp 5.067031  i_tl 7.235067  ratio 0.7003434  i_comm 2.170488  i_lumped 0.0001448529  e_lamp 0.000440034  dT_lamp 0.003698  T_fil 293.15  lumens 6.235e-28
+t 1.333521e-05  i_lamp 5.11945  i_tl 7.235067  ratio 0.7075885  i_comm 2.118009  i_lumped 0.0001931685  e_lamp 0.000602296  dT_lamp 0.005061  T_fil 293.15  lumens 6.235e-28
+t 1.778279e-05  i_lamp 5.16941  i_tl 7.235067  ratio 0.7144937  i_comm 2.067994  i_lumped 0.0002575984  e_lamp 0.0008230412  dT_lamp 0.006916  T_fil 293.15  lumens 6.235e-28
+t 2.371374e-05  i_lamp 5.217078  i_tl 7.235067  ratio 0.7210822  i_comm 2.020271  i_lumped 0.000343517  e_lamp 0.001123015  dT_lamp 0.009437  T_fil 293.15  lumens 6.235e-28
+t 3.162278e-05  i_lamp 5.262608  i_tl 7.235067  ratio 0.7273751  i_comm 1.97469  i_lumped 0.0004580914  e_lamp 0.001530238  dT_lamp 0.01286  T_fil 293.15  lumens 6.235e-28
+t 4.216965e-05  i_lamp 5.30614  i_tl 7.235067  ratio 0.7333919  i_comm 1.931109  i_lumped 0.0006108787  e_lamp 0.002082537  dT_lamp 0.0175  T_fil 293.15  lumens 6.235e-28
+t 5.623413e-05  i_lamp 5.347802  i_tl 7.235067  ratio 0.7391503  i_comm 1.8894  i_lumped 0.0008146239  e_lamp 0.002830947  dT_lamp 0.02379  T_fil 293.15  lumens 6.235e-28
+t 7.498942e-05  i_lamp 5.387711  i_tl 7.235067  ratio 0.7446664  i_comm 1.849445  i_lumped 0.001086322  e_lamp 0.00384429  dT_lamp 0.0323  T_fil 293.15  lumens 6.235e-28
+t 1.000000e-04  i_lamp 5.425976  i_tl 7.235067  ratio 0.7499551  i_comm 1.811137  i_lumped 0.001448638  e_lamp 0.005215333  dT_lamp 0.04383  T_fil 293.15  lumens 6.235e-28
+t 1.333521e-04  i_lamp 5.462694  i_tl 7.235067  ratio 0.7550302  i_comm 1.774377  i_lumped 0.001931794  e_lamp 0.007069063  dT_lamp 0.0594  T_fil 293.15  lumens 6.235e-28
+t 1.778279e-04  i_lamp 5.497959  i_tl 7.235067  ratio 0.7599043  i_comm 1.739073  i_lumped 0.002576093  e_lamp 0.009573807  dT_lamp 0.08045  T_fil 293.15  lumens 6.235e-28
+t 2.371374e-04  i_lamp 5.531853  i_tl 7.235067  ratio 0.7645891  i_comm 1.70514  i_lumped 0.003435279  e_lamp 0.01295617  dT_lamp 0.1089  T_fil 293.15  lumens 6.235e-28
+t 3.162278e-04  i_lamp 5.564456  i_tl 7.235067  ratio 0.7690953  i_comm 1.6725  i_lumped 0.004581022  e_lamp 0.01752113  dT_lamp 0.1472  T_fil 293.15  lumens 6.235e-28
+t 4.216965e-04  i_lamp 5.595839  i_tl 7.235067  ratio 0.7734329  i_comm 1.641082  i_lumped 0.006108894  e_lamp 0.02367892  dT_lamp 0.199  T_fil 293.15  lumens 6.235e-28
+t 5.623413e-04  i_lamp 5.626068  i_tl 7.235067  ratio 0.7776111  i_comm 1.610818  i_lumped 0.008146344  e_lamp 0.0319813  dT_lamp 0.2687  T_fil 293.15  lumens 6.236e-28
+t 7.498942e-04  i_lamp 5.655208  i_tl 7.235067  ratio 0.7816386  i_comm 1.581646  i_lumped 0.01086333  e_lamp 0.04317004  dT_lamp 0.3628  T_fil 293.151  lumens 6.236e-28
+t 1.000000e-03  i_lamp 5.683314  i_tl 7.235067  ratio 0.7855233  i_comm 1.553508  i_lumped 0.01448648  e_lamp 0.05824212  dT_lamp 0.4894  T_fil 293.151  lumens 6.236e-28
+t 1.333521e-03  i_lamp 5.710441  i_tl 7.235067  ratio 0.7892727  i_comm 1.52635  i_lumped 0.01931803  e_lamp 0.07853717  dT_lamp 0.66  T_fil 293.151  lumens 6.237e-28
+t 1.778279e-03  i_lamp 5.736639  i_tl 7.235067  ratio 0.7928937  i_comm 1.500122  i_lumped 0.02576099  e_lamp 0.1058547  dT_lamp 0.8895  T_fil 293.151  lumens 6.237e-28
+t 2.371374e-03  i_lamp 5.761955  i_tl 7.235067  ratio 0.7963927  i_comm 1.474778  i_lumped 0.03435282  e_lamp 0.1426116  dT_lamp 1.198  T_fil 293.152  lumens 6.238e-28
+t 3.162278e-03  i_lamp 5.786432  i_tl 7.235067  ratio 0.7997758  i_comm 1.450273  i_lumped 0.04581018  e_lamp 0.1920527  dT_lamp 1.614  T_fil 293.153  lumens 6.239e-28
+t 4.216965e-03  i_lamp 5.810111  i_tl 7.235067  ratio 0.8030487  i_comm 1.426567  i_lumped 0.06108879  e_lamp 0.258534  dT_lamp 2.173  T_fil 293.153  lumens 6.24e-28
+t 5.623413e-03  i_lamp 5.833031  i_tl 7.235067  ratio 0.8062166  i_comm 1.403621  i_lumped 0.08146308  e_lamp 0.3479016  dT_lamp 2.923  T_fil 293.155  lumens 6.242e-28
+t 7.498942e-03  i_lamp 5.855227  i_tl 7.235067  ratio 0.8092845  i_comm 1.3814  i_lumped 0.1086325  e_lamp 0.4679997  dT_lamp 3.933  T_fil 293.156  lumens 6.244e-28
+t 1.000000e-02  i_lamp 5.876734  i_tl 7.235067  ratio 0.812257  i_comm 1.359869  i_lumped 0.1448634  e_lamp 0.629352  dT_lamp 5.289  T_fil 293.158  lumens 6.247e-28
+t 1.333521e-02  i_lamp 5.897582  i_tl 7.235067  ratio 0.8151385  i_comm 1.338998  i_lumped 0.1931777  e_lamp 0.8460739  dT_lamp 7.11  T_fil 293.161  lumens 6.251e-28
+t 1.778279e-02  i_lamp 5.917801  i_tl 7.235067  ratio 0.8179331  i_comm 1.318755  i_lumped 0.2576054  e_lamp 1.137095  dT_lamp 9.555  T_fil 293.165  lumens 6.256e-28
+t 2.371374e-02  i_lamp 5.937419  i_tl 7.235067  ratio 0.8206447  i_comm 1.299115  i_lumped 0.34352  e_lamp 1.527797  dT_lamp 12.84  T_fil 293.17  lumens 6.263e-28
+t 3.162278e-02  i_lamp 5.956464  i_tl 7.235067  ratio 0.8232769  i_comm 1.280049  i_lumped 0.4580872  e_lamp 2.052208  dT_lamp 17.24  T_fil 293.176  lumens 6.273e-28
+t 4.216965e-02  i_lamp 5.974958  i_tl 7.235067  ratio 0.8258331  i_comm 1.261534  i_lumped 0.6108618  e_lamp 2.755939  dT_lamp 23.16  T_fil 293.185  lumens 6.285e-28
+t 5.623413e-02  i_lamp 5.992926  i_tl 7.235067  ratio 0.8283166  i_comm 1.243545  i_lumped 0.8145843  e_lamp 3.70012  dT_lamp 31.09  T_fil 293.196  lumens 6.302e-28
+t 7.498942e-02  i_lamp 6.01039  i_tl 7.235067  ratio 0.8307304  i_comm 1.226061  i_lumped 1.086243  e_lamp 4.966666  dT_lamp 41.74  T_fil 293.212  lumens 6.325e-28
+t 1.000000e-01  i_lamp 6.027371  i_tl 7.235067  ratio 0.8330775  i_comm 1.209061  i_lumped 1.448487  e_lamp 6.665332  dT_lamp 56.01  T_fil 293.232  lumens 6.355e-28
+t 1.333521e-01  i_lamp 6.043889  i_tl 7.235067  ratio 0.8353604  i_comm 1.192525  i_lumped 1.931515  e_lamp 8.943155  dT_lamp 75.15  T_fil 293.26  lumens 6.395e-28
+t 1.778279e-01  i_lamp 6.059961  i_tl 7.235067  ratio 0.8375819  i_comm 1.176434  i_lumped 2.575587  e_lamp 11.99709  dT_lamp 100.8  T_fil 293.296  lumens 6.449e-28
+t 2.371374e-01  i_lamp 6.075607  i_tl 7.235067  ratio 0.8397444  i_comm 1.160771  i_lumped 3.43437  e_lamp 16.09094  dT_lamp 135.2  T_fil 293.344  lumens 6.521e-28
+t 3.162278e-01  i_lamp 6.090842  i_tl 7.235067  ratio 0.8418501  i_comm 1.145519  i_lumped 4.579397  e_lamp 21.57798  dT_lamp 181.3  T_fil 293.408  lumens 6.618e-28
+t 4.216965e-01  i_lamp 6.105682  i_tl 7.235067  ratio 0.8439013  i_comm 1.130661  i_lumped 6.105995  e_lamp 28.93125  dT_lamp 243.1  T_fil 293.493  lumens 6.749e-28
+t 5.623413e-01  i_lamp 6.120144  i_tl 7.235067  ratio 0.8459001  i_comm 1.116184  i_lumped 8.141178  e_lamp 38.78414  dT_lamp 325.9  T_fil 293.606  lumens 6.927e-28
+t 7.498942e-01  i_lamp 6.13424  i_tl 7.235067  ratio 0.8478484  i_comm 1.102072  i_lumped 10.85413  e_lamp 51.98459  dT_lamp 436.8  T_fil 293.754  lumens 7.168e-28
+t 1.000000e+00  i_tl 7.235038  i_lumped 14.4701  T_fil 293.95  lumens 7.498e-28
+t 1.333521e+00  i_tl 21.68848  i_lumped 19.28882  T_fil 296.399  lumens 1.311e-27
+t 1.778279e+00  i_tl 21.6881  i_lumped 25.70874  T_fil 299.619  lumens 2.699e-27
+t 2.371374e+00  i_tl 36.10633  i_lumped 34.25856  T_fil 308.913  lumens 2.002e-26
+t 3.162278e+00  i_tl 50.48482  i_lumped 45.63679  T_fil 329.031  lumens 1.067e-24
+t 4.216965e+00  i_tl 64.79999  i_lumped 60.75418  T_fil 384.11  lumens 7.784e-21
+t 5.623413e+00  i_tl 78.95239  i_lumped 80.73647  T_fil 544.626  lumens 9.379e-14
+t 7.498942e+00  i_tl 106.5917  i_lumped 106.6335  T_fil 951.575  lumens 4.781e-06
+t 1.000000e+01  i_tl 132.356  i_lumped 139.1251  T_fil 1240.18  lumens 0.001559
+t 1.333521e+01  i_tl 181.0301  i_lumped 179.0786  T_fil 1533.11  lumens 0.06444
+t 1.778279e+01  i_tl 222.7811  i_lumped 225.9796  T_fil 1775.55  lumens 0.5704
+t 2.371374e+01  i_tl 275.045  i_lumped 277.0496  T_fil 2047.01  lumens 3.614
+t 3.162278e+01  i_tl 325.8731  i_lumped 326.7825  T_fil 2293.26  lumens 13.35
+t 4.216965e+01  i_tl 369.1543  i_lumped 368.1356  T_fil 2492.34  lumens 31.94
+t 5.623413e+01  i_tl 396.2399  i_lumped 395.9374  T_fil 2611.71  lumens 50.63
+t 7.498942e+01  i_tl 409.9006  i_lumped 410.1493  T_fil 2670.91  lumens 62.69
+t 1.000000e+02  i_tl 415.2364  i_lumped 415.2925  T_fil 2693.87  lumens 67.93
+t 1.333521e+02  i_tl 416.4953  i_lumped 416.4956  T_fil 2699.27  lumens 69.22
+t 1.778279e+02  i_tl 416.6556  i_lumped 416.6562  T_fil 2699.95  lumens 69.38
+t 2.371374e+02  i_tl 416.6664  i_lumped 416.6664  T_fil 2700.0  lumens 69.39
+t 3.162278e+02  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 4.216965e+02  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 5.623413e+02  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 7.498942e+02  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 1.000000e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 1.333521e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 1.778279e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 2.371374e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 3.162278e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 4.216965e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 5.623413e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 7.498942e+03  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+t 1.000000e+04  i_tl 416.6667  i_lumped 416.6667  T_fil 2700.0  lumens 69.39
+lamp energy to 0.749894 s: power law 51.984590 uJ, old trapezoid in ln t 52.355620 uJ
+line theory's lamp energy (power law, same samples): 3244451909.255834 uJ
+all checks pass (3510 s)

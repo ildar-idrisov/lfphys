@@ -1,0 +1,5 @@
+   125 s  it 0 shift 3.65410 us i0 24.7753 phi0 -30.0000 uWb r [ 1.00657841 -0.43543792  2.63536435] full 0.406 steps 8760
+   241 s  it 1 shift 3.51994 us i0 25.6949 phi0 -30.0980 uWb r [0.11433155 0.17626044 0.2965677 ] full 0.0071 steps 7811
+load 0.4 reltol 0.001: slow True fast True full residual 0.0071 after 2 periods, 241 s; shift 3.5199 us
+turn-offs: A +0.8081 B -0.7842 D +1.5343 C -2.1802 A
+SR peaks 68.08 65.83 V; tellegen 0.000412

@@ -8,9 +8,14 @@ The circuit (AN201709 §2.1.1, Fig. 2–4, Fig. 84): the 400 V bus («Nominal in
 MOSFETs A, B (the leading leg) and C, D (the lagging leg), IPA60R280CFD7 (or IPP60R180P7 for comparison: the engine's
 ``circuit_devices``), each driven through AN201709's gate network (a pulse transformer's secondary at +12 V for its own
 on-time, −12 V for its partner's, 0 V in the dead time; R7 2.7 Ω, the turn-on path R14 22 Ω, the turn-off path
-BAT165 + R13 2.2 Ω in parallel with it, R41 10 kΩ gate–source); the resonant inductor (21 µH, «Inductor inductance 1–2
-21 μH») from the leading leg's midpoint to the transformer module (the engine's ``an201709_transformer``: L_m 2.1 mH,
-L_lk 4.3 µH, 22 : 1 : 1, DCR on the primary), its other end at the lagging leg's midpoint; the centre-tapped secondary
+BAT165 + R13 2.2 Ω in parallel with it, R41 10 kΩ gate–source); the transformer module's primary (the engine's
+``an201709_transformer``: L_m 2.1 mH, L_lk 4.3 µH, 22 : 1 : 1, DCR on the primary) from the leading leg's midpoint
+(terminal 10) to the clamp node (terminal 2), the resonant inductor (21 µH, «Inductor inductance 1–2 21 μH») from
+the clamp node to the lagging leg's midpoint, and the clamp diodes D2, D3 (STTH3R06U, ``parts.clamp_diode``) from the
+clamp node to the bus and from ground to it, as Fig. 84 wires them [error in earlier: the bench of 7eaa6d6 had no
+clamps and the resonant inductor merged into the primary's leakage, so the secondary's ringing rang undamped with
+both inductances and the off rectifier's drain reached 127–179 V on an 80 V part; review 2026-12-06 U1]; the
+centre-tapped secondary
 with a synchronous rectifier on each half (``parts.sr_parts``: 4 × BSC026N08NS5); the output choke (``parts.choke``:
 6 turns on the High Flux 58930A2 with its DC-bias curve) from the centre tap to the output; the output capacitors
 (AN201709 Table 1: «C7, C8, C9, C10, C11, C12 … 2200 uF … 16 V … Electrolytic», 13.2 mF; their part is not named, so
@@ -58,6 +63,7 @@ UPW_2200 = CD.UPW_PARTS["UPW1V222MHD"]
 ESR_OUT = UPW_2200[5] / 6    # the substitute's impedance at 100 kHz (its ESR's bound), six in parallel
 R_BUS = 0.01                 # Ω: the bus source's resistance (a stated choice: 0.01 Ω × the bridge's 2–4 A is 0.01 % of 400 V)
 C_BUS = 470e-9 + 100e-9      # AN201709 Table 1: C14 470 nF 630 V (film), C15 100 nF 630 V (ceramic)
+CLAMPS = True                # AN201709's clamp diodes D2, D3 (Fig. 84; review 2026-12-06 U1); False: the bench of 7eaa6d6
 T_J = 25.0                   # °C: the sheets' typical curves (no self-heating; AN201709 states no junction temperature)
 MOSFETS = {"cfd7": "ipa60r280cfd7", "p7": "ipp60r180p7"}
 #: the published measurements this bench is checked against (AN201709 §5.1, Fig. 66 and 67; §4.1 note)
@@ -112,14 +118,27 @@ class Bench:
                     K.VSource(f"G{q}", f"x{q}", s_, _drive(on, off, pon, poff), r_out=GATE["R7"]),
                     P.GatePath(f"RG{q}", f"x{q}", g, GATE["R_on"], GATE["R_off"]),
                     K.Resistor(f"Rgs{q}", g, s_, GATE["R_gs"])]
-        # the module (the engine's an201709_transformer: its leakage and DCR on the primary) with the resonant inductor
-        # in series with the primary's leakage: two inductors in series with no node of their own between them (the
-        # module's terminal 2 has no capacitance in the bench), so the bench adds L_r to the primary's leakage
+        # the module (the engine's an201709_transformer: its leakage and DCR on the primary) and the resonant inductor
+        # as AN201709's Fig. 84 wires them: the primary from the leading leg's midpoint a (terminal 10) to the clamp
+        # node r (terminal 2), the resonant inductor (terminals 2–1) from r to the lagging leg's midpoint c, and the
+        # clamp diodes D2, D3 (STTH3R06U: ``parts.clamp_diode``) from r to the bus and from ground to r. The printed
+        # DCR of 1–10 (280 mΩ max., both windings in series) stays on the primary (its split is not printed; the
+        # inductor's own share would damp the clamp's current). Without the resonant inductor (terminals 1–2
+        # shorted) r is c and the clamps sit across the lagging leg's switches.
+        # (CLAMPS False: the bench of 7eaa6d6, no clamps, the resonant inductor added to the primary's leakage, as two
+        # inductors in series with no node between them must be)
         m = CD.AN201709_MODULE
+        split = CLAMPS and setup.lr
         self.tx = CD.Transformer((m["n"], 1.0, 1.0), (m["DCR_1_10"], m["DCR_11_15"] / 2, m["DCR_11_15"] / 2),
-                                 (m["L_lk"] + (L_R if setup.lr else 0.0), 0.0, 0.0), L_m=m["L_m"] - m["L_lk"],
-                                 title=T("AN201709 transformer module (measured values)"))
-        els.append(CD.as_element(self.tx, "TX", "a", "c", "s1", "ct", "ct", "s2"))
+                                 (m["L_lk"] + (L_R if setup.lr and not split else 0.0), 0.0, 0.0),
+                                 L_m=m["L_m"] - m["L_lk"], title=T("AN201709 transformer module (measured values)"))
+        r = "r" if split else "c"
+        els.append(CD.as_element(self.tx, "TX", "a", r, "s1", "ct", "ct", "s2"))
+        if split:
+            els.append(K.Inductor("LR", "r", "c", L_R))
+        if CLAMPS:
+            els += [CD.as_element(P.clamp_diode(), "D2", r, "bus"), CD.as_element(P.clamp_diode(), "D3", "0", r)]
+        self.clamp_node = r
         # the synchronous rectifiers (mode 2): SR1 (on s1) conducts in B–C's transfer, off in A–D's: off from B's
         # turn-off (t = 0) to D's turn-off + the dead time; SR2 the same half a period later
         a_on = 0.0
@@ -154,8 +173,24 @@ class Bench:
 
 
 # --- the operating point -------------------------------------------------------------------------------------------
-RELTOL = 1e-3                # the transient's relative tolerance (the bench's waveforms to about 0.1 %)
-SS_MAX = 9                   # periods tried at most (the first one lets the fast states settle)
+RELTOL = 1e-3                # the transient's relative tolerance (a per-step tolerance: review 2026-12-06 E4)
+SS_MAX = 9                   # periods tried at most for the slow states (the first one lets the fast states settle)
+HMAX = None                  # s: the largest step of a period's run (None: the error control alone)
+FAST_TOL = 1e-2              # every state's periodicity, the fast ones too (review 2026-12-06 U1)
+FAST_MAX = 24                # periods at most in all, the fast states' settling included
+
+
+def full_residual(tr, ch, x0, x1) -> float:
+    """Every state's periodicity over one period: max_k |x_k(T) − x_k(0)| / (the largest |x_k| over the period + its
+    absolute tolerance / FAST_TOL), the engine's ``Circuit.periodic`` measure."""
+    return full_residuals(tr, ch, x0, x1).max()
+
+
+def full_residuals(tr, ch, x0, x1) -> np.ndarray:
+    """``full_residual`` per state (the circuit's ``names`` order)."""
+    X = np.asarray(ch["x"])
+    amp = np.maximum(np.max(np.abs(X), axis=0) if X.size else 0.0, np.maximum(np.abs(x0), np.abs(x1)))
+    return np.abs(x1 - x0) / (amp + tr.atol / FAST_TOL)
 
 
 def guess(setup: Setup) -> tuple[float, float, float]:
@@ -179,7 +214,8 @@ def _period(setup, shift, x0, t_points=()):
     """One period from x0 at t = 0 with the given shift: (bench, transient, chunk)."""
     b = Bench(setup, shift)
     tp = P.merge_times(b.corners(0.0, PERIOD), [HALF], [float(t) for t in t_points if 0.0 < t < PERIOD], [PERIOD])
-    tr = b.c.transient(PERIOD, start=x0, reltol=RELTOL, error_norm="states", t_points=tp)
+    kw = {"hmax": HMAX} if HMAX else {}
+    tr = b.c.transient(PERIOD, start=x0, reltol=RELTOL, error_norm="states", t_points=tp, **kw)
     ch = tr.run()
     return b, tr, ch
 
@@ -209,7 +245,7 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
     u = np.array([s * 1e6, i0, phi0 * 1e6])
     r_prev = u_prev = None
     out = None
-    for it in range(SS_MAX):
+    for it in range(FAST_MAX):
         b = Bench(setup, u[0] * 1e-6)
         x = x.copy()
         x[b.idx["LO.phi"]] = b.choke.core.flux_of_current(u[1])
@@ -221,13 +257,23 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
         vo0, vo1 = float(tr.x_start[b.c.node("CO.m")]), float(x_end[b.c.node("CO.m")])
         phi_half = float(ch["x"][k_half, b.idx["TX.phi"]])
         r = np.array([i_end - u[1], C_OUT * (vo1 - vo0) / PERIOD, (phi_half + u[2] * 1e-6) * 1e6])
+        frs = full_residuals(tr, ch, tr.x_start, x_end)
+        fr = float(frs.max())
         out = {"bench": b, "transient": tr, "chunk": ch, "shift": u[0] * 1e-6, "x0": x, "residual": r,
-               "scale": scale, "iterations": it + 1}
+               "scale": scale, "iterations": it + 1, "fast_residual": fr,
+               "fast_state": b.c.names[int(np.argmax(frs))]}
         if log:
-            log(f"it {it} shift {u[0]:.5f} us i0 {u[1]:.4f} phi0 {u[2]:.4f} uWb r {r} steps {tr.stats['steps']}")
-        if it > 0 and np.all(np.abs(r) <= scale):
-            out["converged"] = True
+            log(f"it {it} shift {u[0]:.5f} us i0 {u[1]:.4f} phi0 {u[2]:.4f} uWb r {r} full {fr:.3g} "
+                f"steps {tr.stats['steps']}")
+        slow = it > 0 and bool(np.all(np.abs(r) <= scale))
+        out["converged"], out["fast_converged"] = slow, fr <= FAST_TOL
+        if slow and fr <= FAST_TOL:
             return out
+        if slow:                                   # the slow states hold: run on from the period's end at the same
+            x = x_end                              # shift until the fast states settle too
+            continue
+        if it + 1 >= SS_MAX:                       # the slow states' Broyden is spent
+            break
         if r_prev is not None and it > 1:          # Broyden's update from the last two periods (both settled)
             du, dr = u - u_prev, r - r_prev
             if np.dot(du, du) > 0:
@@ -239,36 +285,51 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
             r_prev = u_prev = None                 # its end, the slow states set again by u
         u = u + step
         x = x_end
-    out["converged"] = False
     return out
 
 
 # --- one transition at another dead time ------------------------------------------------------------------------------
+#: the transitions measured, both of each leg (review 2026-12-06 U1): the switch that turns off, the one that turns on.
+#: The two of a leg are mirror images only in a half-wave symmetric steady state; the secondary's ringing at the end of
+#: the power transfer (damped only by the windings' DC resistances) leaves its phase in the lagging leg's turn-off
+#: current and, through the freewheeling interval, in the leading leg's
+LEGS = {"leading": ("A", "B"), "leading2": ("B", "A"), "lagging": ("C", "D"), "lagging2": ("D", "C")}
+
+
+def turn_off(leg: str, shift: float) -> float:
+    """The time at which the transition's switch turns off: A at T/2, B at T, C at shift + T/2, D at shift (mod T)."""
+    return {"leading": HALF, "leading2": PERIOD, "lagging": (shift + HALF) % PERIOD, "lagging2": shift % PERIOD}[leg]
+
 WINDOW_BEFORE = 30e-9        # s before the turn-off that starts the transition: the window shown
 WINDOW_STARTS = (30e-9, 120e-9, 330e-9, 700e-9)   # s before the turn-off: where a window's run may start (below)
 WINDOW_AFTER = 350e-9        # s after the next turn-on
-WINDOW_DT = 2e-9             # the window's samples
+WINDOW_DT = 2e-9             # the window's samples shown (every SUBSAMPLE-th of the computed ones)
+SUBSAMPLE = 8                # the computed samples: every WINDOW_DT/SUBSAMPLE = 0.25 ns, for the energies' quadrature
+                             # (on 2 ns samples the switching MOSFET's ledger missed by up to 21 %: review 2026-12-06 U6)
 
 
 def transition(setup: Setup, shift: float, x_starts: dict, leg: str, dead: float) -> dict:
     """One leg's transition from the steady state at another dead time: the bench with ``dead`` on both legs (the
     edges before this transition are the steady state's: the state at its start is taken from it), run to
     WINDOW_AFTER after the turn-on (the leading leg: A off at T/2, B on at T/2 + dead; the lagging: C off at
-    shift + T/2, D on at that + dead) and reported every WINDOW_DT from WINDOW_BEFORE before the turn-off.
+    shift + T/2, D on at that + dead; «leading2» and «lagging2», each leg's other: B off at T, A on at T + dead; D off at
+    shift, C on at that + dead; LEGS)
+    and reported every WINDOW_DT/SUBSAMPLE from WINDOW_BEFORE before the turn-off (the world shows every SUBSAMPLE-th).
     ``x_starts`` maps each offset of WINDOW_STARTS to the steady state at that time before the turn-off; the run starts
     at the latest one at which the engine's transient succeeds (its consistent re-initialisation fails at some moments
     of the secondary's ringing, its Newton at some hard turn-ons; an engine item for STATUS), the others tried in turn, then
     the same at the relative tolerances 10⁻⁴ and 10⁻⁵. Returns the bench, the chunk,
     the times and the start used."""
     st = Setup(setup.load, dead, setup.device, setup.lr)
-    t_off = HALF if leg == "leading" else (shift + HALF) % PERIOD
+    t_off = turn_off(leg, shift)
     t1 = t_off + dead + WINDOW_AFTER
     errors = []
     for back, rt in [(b_, r_) for r_ in (RELTOL, 1e-4, 1e-5) for b_ in WINDOW_STARTS]:
         b = Bench(st, shift)
         t0 = t_off - back
         show = t_off - WINDOW_BEFORE
-        grid = list(np.round(show + WINDOW_DT * np.arange(0, int(round((t1 - show) / WINDOW_DT)) + 1), 15))
+        dt = WINDOW_DT / SUBSAMPLE
+        grid = list(np.round(show + dt * np.arange(0, int(round((t1 - show) / dt)) + 1), 15))
         tp = [t for t in P.merge_times(b.corners(t0, t1), [t for t in grid if t > t0]) if t0 < t <= t1 + 1e-15]
         try:
             tr = b.c.transient(tp[-1], t0=t0, start=x_starts[back], reltol=rt, error_norm="states", t_points=tp)
@@ -288,5 +349,5 @@ def transition(setup: Setup, shift: float, x_starts: dict, leg: str, dead: float
 
 def window_starts(leg: str, shift: float) -> list[float]:
     """The times within the period at which the steady state is sampled for a leg's windows (WINDOW_STARTS)."""
-    t_off = HALF if leg == "leading" else (shift + HALF) % PERIOD
+    t_off = turn_off(leg, shift)
     return [(t_off - b) % PERIOD for b in WINDOW_STARTS]

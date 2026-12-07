@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/lf/reviews/2026-12-06_internal_EX3-circuits/response_u/u2_point.py", line 18, in <module>
+    out = headless.run_spec(V, spec["preset"], params, spec["seed"], {"axis": True}, spec["stop"], None,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lf/visualizations/server/lfviz/headless.py", line 239, in run_spec
+    raise PointRefused(e.text, e.hint) from None
+lfviz.headless.PointRefused: The engine's transient did not converge: no step converges at t = 2.2891325e-07 s even after the consistent re-initialisation there (a device's state changes faster than the shortest step, 1e-20 s: e.g. the end of a charge-control diode's recovery)

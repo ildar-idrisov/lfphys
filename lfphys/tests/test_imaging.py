@@ -312,3 +312,42 @@ def test_arrival_map_through_a_plate():
         slack = (0.05 * math.sqrt(2) + 0.5 / 11 * math.sqrt(2)) ** 2 / (2 * (z + 300.0))
         assert ref - 1e-9 <= out.arrival[k, 5, 5] <= ref + slack + 1e-9
         assert np.all(np.isnan(out.arrival[k]) | (out.arrival[k] >= out.arrival[k, 5, 5] - 1e-9))
+
+
+def test_rays_going_backwards_reach_no_screen_behind_the_lens():
+    """Review EX3-optics F1: a near-hemispherical N-SF66 lens (R ±6 mm, clear semi-diameter 5.5 mm) seen from a point
+    15 mm off the axis 20 mm before it sends some rays out of its back surface going backwards (D_z < 0); they reach
+    no screen behind the lens. The spot's rays, positions, centroid and rms against ``Rays.to_plane`` on the same
+    rays (the second method: a carry that refuses t < 0); ``_carry`` gives NaN for them; the direct trace bins only
+    the forward light (the window catches all of it: its light is ``flux_out``) and books the rest apart. Before the
+    fix the backward rays were carried to |y| of tens of metres and moved the centroid by 25 mm."""
+    sf66 = R.Material("schott_n_sf66")
+    S = R.System([R.Surface(-0.5, math.inf, 5.5, stop=True), R.Lens(0.0, 6.0, -6.0, 7.71, 5.5, sf66)])
+    obj = np.array([0.0, 15.0, -20.0])
+    z = 7.71 + 30.0
+    # the spot's own rays, launched as ``spot`` launches them, carried by Rays.to_plane
+    rng = np.random.default_rng(5)
+    ux, uy = IM.disc_cells(400, 500, rng)
+    P0, D0, g = IM._launch(S, np.repeat(obj[None], ux.shape[1], axis=0), ux[0], uy[0])
+    r = R.trace(S, 550.0, P0, D0, polarization="sp")
+    back = r.alive & (r.D[:, 2] < 0)
+    assert back.sum() >= 5  # the case exists (18 of 71 656 live rays)
+    tp = r.to_plane(z)
+    assert not tp["ok"][back].any()
+    pw = g[tp["ok"]] / ux.shape[1] * r.w[tp["ok"]]
+    cen = (tp["P"][tp["ok"], :2] * pw[:, None]).sum(0) / pw.sum()
+    rms = math.sqrt((((tp["P"][tp["ok"], :2] - cen) ** 2).sum(1) * pw).sum() / pw.sum())
+    sp = IM.spot(S, 550.0, obj, [z], rays=(400, 500), seed=5, polarization="sp")
+    assert np.all(sp.D[:, 2] > 0) and np.all(np.isfinite(sp.H))
+    assert sp.flux == pytest.approx(pw.sum(), rel=1e-12)
+    assert sp.centroid[0] == pytest.approx(cen, rel=1e-9, abs=1e-9)
+    assert sp.rms[0] == pytest.approx(rms, rel=1e-9)
+    H = IM._carry(r.P[back], r.D[back], [z])
+    assert np.all(np.isnan(H))
+    # the direct trace: one tiny pixel at the point, a window that catches every forward ray
+    pic = IM.LambertianPicture(np.ones((1, 1, 1)), [550.0], 1e-3, -20.0, centre=(0.0, 15.0))
+    out = IM.image_planes(S, pic, [z], window=1e7, pixels=8, rays=(200, 250), seed=3, polarization="sp",
+                          object_sampling="centre", check_diffraction=False)
+    back_share = out.info["flux_backward"][0] / (out.info["flux_backward"][0] + out.flux_out[0])
+    assert 0 < back_share < 1e-3
+    assert out.flux_window[0, 0] == pytest.approx(out.flux_out[0], rel=1e-12)

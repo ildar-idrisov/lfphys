@@ -165,6 +165,7 @@ export function createView(ctx) {
   apply();
 
   function makeScope(S) {
+    if (scope && scope.destroy) scope.destroy();   // the previous header's scope (review EX3-circuits S9)
     scopeBox.replaceChildren();
     scope = createScope({
       channels: S.channels.map((c) => ({ id: c.id, label: c.id, perDiv: c.perDiv, offsetDiv: c.offsetDiv,

@@ -225,6 +225,24 @@ export function wireCurrents(L, I, { tol = 1e-6 } = {}) {
   return { current: cur, problems, missing };
 }
 
+// An end of a part for the accessible list of currents: what it meets there — «ground» and the other drawn parts on the
+// same node (their designators, up to three), so a screen reader hears «from D1 to C1, RL», not the layout's internal
+// point ids («from e1 to bBot»: review EX3-circuits S8). nodeOf: point → the circuit's node (``nodesOf``).
+export function endName(L, nodeOf, pt, selfId) {
+  if (!pt || !L) return "—";
+  const node = nodeOf ? nodeOf[pt] : undefined;
+  const same = (q) => (node !== undefined ? nodeOf[q] === node : q === pt);
+  const names = [];
+  let gnd = false;
+  for (const p of L.parts) {
+    if (p.id === selfId) continue;
+    if (p.kind === "ground") { if (same(p.at)) gnd = true; continue; }
+    if (pinsOf(p).some(([, q]) => same(q))) names.push(p.label ? designator(p.label) : p.id);
+  }
+  if (gnd) names.unshift(t("ground"));
+  return names.length ? names.slice(0, 3).join(", ") : "—";
+}
+
 // --- names and numbers on the drawing ------------------------------------------------------------------------------------
 // A part's or a probe's designator («R1», «C», «T1», «CH1») is drawn as the world wrote it, never looked up as a msgid:
 // the catalogue that every world's locales join made u45's MOSFET «C» a coulomb («Кл»), «D» a dioptre («дптр») and the
@@ -305,7 +323,8 @@ export function createSchematic({ layout = null, title = null } = {}) {
   if (title) cv.setAttribute("aria-label", t(title));
   let L = layout && !layout.chosen ? compose(layout) : layout, netlist = null, state = {}, showV = false, info = null;
   let nodes = { nodeOf: {}, problems: [] };
-  new ResizeObserver(() => draw()).observe(cv);
+  const ro = new ResizeObserver(() => draw());
+  ro.observe(cv);
 
   function setLayout(next, nl = null) {
     L = next; netlist = nl;
@@ -380,9 +399,14 @@ export function createSchematic({ layout = null, title = null } = {}) {
     }
     fill(warn, problems.length ? t("The drawing does not match the circuit computed: {what}", { what: problems.map((p) => p.text).join("; ") }) : "");
     warn.hidden = !problems.length;
-    fill(list, info.parts.filter((q) => q.text).map((q) => el("li", {}, `${q.label}: ${q.text}${q.dir ? " " + (q.dir > 0 ? t("from {a} to {b}", { a: q.a, b: q.b }) : t("from {a} to {b}", { a: q.b, b: q.a })) : ""}`)));
+    // the accessible list names each end of a part by what it meets there (the other parts on that node, or ground),
+    // not by the layout's internal point ids ([error in earlier] (review EX3-circuits S8) it read «from e1 to bBot»)
+    const side = (q, pt) => sideOf(pt, q.id);
+    fill(list, info.parts.filter((q) => q.text).map((q) => el("li", {}, `${q.label}: ${q.text}${q.dir ? " " + (q.dir > 0 ? t("from {a} to {b}", { a: side(q, q.a), b: side(q, q.b) }) : t("from {a} to {b}", { a: side(q, q.b), b: side(q, q.a) })) : ""}`)));
     cv.__schematic = info;
   }
+
+  const sideOf = (pt, selfId) => endName(L, nodes.nodeOf, pt, selfId);
 
   // the arrow and the value of a current along a polyline (px points): at the middle of its longest piece
   function arrowAt(g, pts, i, id, side = 1) {
@@ -562,6 +586,7 @@ export function createSchematic({ layout = null, title = null } = {}) {
     setVoltages(on) { showV = !!on; draw(); },
     info: () => info,
     problems: () => (info ? info.problems : nodes.problems.map((p) => p.text)),
+    destroy() { ro.disconnect(); },   // releases the canvas's ResizeObserver (review EX3-circuits S9)
   };
   if (L) setLayout(L);
   return api;
@@ -577,7 +602,8 @@ export function createWireWindow({ title = "Inside the wire" } = {}) {
   const root = el("div", { class: "sch-wirewin", style: { display: "flex", flexDirection: "column", minHeight: "0" } }, head,
     el("div", { class: "canvas-wrap", style: { height: "90px" } }, cv));
   let cur = null;
-  new ResizeObserver(() => draw()).observe(cv);
+  const ro = new ResizeObserver(() => draw());
+  ro.observe(cv);
   function draw() {
     const dpr = Math.min(globalThis.devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
     if (!W || !H) return;
@@ -606,5 +632,6 @@ export function createWireWindow({ title = "Inside the wire" } = {}) {
     g.textAlign = "right"; g.fillText(tTxt, W - pad, by + 15); g.textAlign = "start";
     cv.__wire = { shown, bar_um: bar, barText: barTxt, timeText: tTxt };
   }
-  return { el: root, set(s) { cur = s; draw(); }, redraw: draw, info: () => cv.__wire || null };
+  // destroy(): releases the canvas's ResizeObserver (review EX3-circuits S9: never disconnected)
+  return { el: root, set(s) { cur = s; draw(); }, redraw: draw, info: () => cv.__wire || null, destroy() { ro.disconnect(); } };
 }

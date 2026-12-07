@@ -1,0 +1,29 @@
+........................................................................ [ 98%]
+.                                                                        [100%]
+============================= slowest 15 durations =============================
+66.49s call     tests/test_thin_wires.py::test_hand_over_is_causal_for_thick_wires
+54.30s call     tests/test_thin_wires.py::test_light_second_hand_over_from_infinite_wires
+46.35s call     tests/test_thin_wires.py::test_light_second_late_time_is_the_line_and_the_dc_limit
+39.74s call     tests/test_tline.py::test_light_second_loop_with_the_filament_against_the_method_of_characteristics
+15.12s call     tests/test_fdtd_lumped.py::test_z0_converges_in_dx
+13.30s call     tests/test_fdtd_lumped.py::test_dipole_against_hallen
+10.85s call     tests/test_fdtd_lumped.py::test_nonlinear_element
+6.18s call     tests/test_fdtd_lumped.py::test_tem_speed_and_line_constants
+6.07s call     tests/test_thin_wires.py::test_long_loop_against_infinite_wires
+6.05s call     tests/test_fdtd_lumped.py::test_resistor_and_source_on_a_line[1.0]
+5.61s call     tests/test_fdtd_lumped.py::test_resistor_and_source_on_a_line[3.0]
+5.17s call     tests/test_thin_wires.py::test_inversions_agree_on_the_circuit
+4.87s call     tests/test_tline.py::test_light_second_lamp_energy
+3.75s call     tests/test_thin_wires.py::test_against_the_fdtd_run_here
+3.06s call     tests/test_tline.py::test_a_200_km_copper_line_with_reflections_against_de_hoog
+73 passed in 320.00s (0:05:19)
+.....sss                                                                 [100%]
+============================= slowest 10 durations =============================
+5.49s call     r14_long_circuit/tests/test_r14_long_circuit.py::test_lossless_matched_load_before_the_round_trip
+3.28s call     r14_long_circuit/tests/test_r14_long_circuit.py::test_copper_lamp_first_microsecond
+0.61s call     r14_long_circuit/tests/test_r14_long_circuit.py::test_lenz_points[150]
+0.41s call     r14_long_circuit/tests/test_r14_long_circuit.py::test_lenz_points[30]
+0.01s call     r14_long_circuit/tests/test_r14_long_circuit.py::test_the_world_passes_the_registry
+
+(5 durations < 0.005s hidden.  Use -vv to show these durations.)
+5 passed, 3 skipped in 10.18s

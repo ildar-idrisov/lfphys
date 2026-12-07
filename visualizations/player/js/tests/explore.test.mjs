@@ -1,8 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Ildar Idrisov <idrisov.sci@gmail.com>
 // SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 // The framework's additions of batch EX2b (design lfphys/sources/explore_EX2b_2026-11-27_design.md §7), step F3:
-//  - F3-1: the Explore screens fold into one select when a world has more than five tabs, or below 1000 px when it has
-//    two Explore screens or more (explore.js foldsExplore, foldText);
+//  - F3-1: the Explore screens fold into one select below 1000 px when a world has two Explore screens or more, and at
+//    1000 px or more only when the bar measured with their tabs does not keep its one line (the owner, 2026-12-05:
+//    tabs on a wide screen while they fit; before, more than five tabs folded at any width) (explore.js foldsExplore,
+//    barPlan, foldText);
 //  - F3-2: a measurable declared with "log10": true holds the base-10 logarithm of its quantity and is written «10^−149.9»
 //    (explore.js log10Text, measText, pointCsv): u37's p-values reach below the double's 10⁻³⁰⁸.
 // The cases are computed by hand. Run from visualizations/: node --test player/js/tests/*.test.mjs
@@ -14,21 +16,24 @@ import { barPlan, foldsExplore, foldText, log10Text, measText, pointCsv } from "
 const W = (k) => ({ id: `w${k}`, kind: "watch" }), E = (k, label) => ({ id: `e${k}`, kind: "explore", label: label || { $t: "Explore" } });
 const L = (k) => ({ id: `l${k}`, kind: "lab" });
 
-test("F3-1: the Explore screens fold into a select at more than five tabs, or below 1000 px with two or more", () => {
-  // u35 after EX2b: Watch, Boundary, Coatings, Polarisation, Beam shifts, Lab work: six tabs fold at any width
+test("F3-1: the Explore screens fold into a select below 1000 px with two or more; the number of tabs does not fold", () => {
+  // u35 after EX2b: Watch, Boundary, Coatings, Polarisation, Beam shifts, Lab work: six tabs (folded at any width
+  // before 2026-12-05; now tabs on a wide screen while they fit, the owner's choice)
   const u35 = [W(1), E(1), E(2), E(3), E(4), L(1)];
-  assert.equal(foldsExplore(u35, 1280), true);
-  assert.equal(foldsExplore(u35, 2560), true);
+  assert.equal(foldsExplore(u35, 1280), false);
+  assert.equal(foldsExplore(u35, 2560), false);
+  assert.equal(foldsExplore(u35, 1000), false, "1000 px is not below 1000 px");
+  assert.equal(foldsExplore(u35, 999), true);
   assert.equal(foldsExplore(u35, 390), true);
-  // u34 after EX2b: Watch, Explore, «Spinning hole», «Inspiral», Lab work: five tabs fold only below 1000 px
+  // u34 after EX2b: Watch, Explore, «Spinning hole», «Inspiral», Lab work
   const u34 = [W(1), E(1), E(2), E(3), L(1)];
   assert.equal(foldsExplore(u34, 1280), false);
-  assert.equal(foldsExplore(u34, 1000), false, "1000 px is not below 1000 px");
   assert.equal(foldsExplore(u34, 999), true);
-  assert.equal(foldsExplore(u34, 390), true);
   // the toy s98: Watch, Explore, «Throws», Lab work
   assert.equal(foldsExplore([W(1), E(1), E(2), L(1)], 1280), false);
   assert.equal(foldsExplore([W(1), E(1), E(2), L(1)], 390), true);
+  // a world of many tabs: still tabs at 1000 px or more by the rule (the measurement decides)
+  assert.equal(foldsExplore([W(1), E(1), E(2), E(3), E(4), E(5), E(6), L(1), L(2)], 1920), false);
   // one Explore screen never folds (nothing to choose), whatever the number of tabs or the width
   assert.equal(foldsExplore([W(1), E(1), L(1)], 390), false);
   assert.equal(foldsExplore([W(1), W(2), W(3), E(1), L(1), L(2)], 1280), false);
@@ -37,31 +42,45 @@ test("F3-1: the Explore screens fold into a select at more than five tabs, or be
 });
 
 test("I-F: the Explore screens fold also when the bar measured with their tabs does not keep its one line", () => {
-  const u34 = [W(1), E(1), E(2), E(3), L(1)];
+  const u34 = [W(1), E(1), E(2), E(3), L(1)], u35 = [W(1), E(1), E(2), E(3), E(4), L(1)];
   assert.equal(foldsExplore(u34, 1280, true), true, "u34's five tabs in Russian at 1280 px with their full names");
   assert.equal(foldsExplore(u34, 1280, false), false);
+  assert.equal(foldsExplore(u35, 1280, true), true);
   assert.equal(foldsExplore([W(1), E(1), L(1)], 1280, true), false, "one Explore screen: nothing to fold");
 });
 
-test("I-F: the top bar's plan is the fullest that keeps its one line: tabs, the fold, then the buttons in the menu", () => {
+test("I-F, 2026-12-05: the top bar's plan is the fullest that keeps its one line: tabs, tabs with the theme and the help in the menu, the fold, then the buttons in the menu", () => {
   const u34 = [W(1), E(1), E(2), E(3), L(1)], u35 = [W(1), E(1), E(2), E(3), E(4), L(1)], one = [W(1), E(1), L(1)];
   const tried = [];
   const fitsWhen = (ok) => (p) => { tried.push({ fold: p.fold, compact: p.compact }); return ok(p); };
-  // everything fits: the rule's plan, nothing measured
+  // everything fits: the tabs, nothing measured (u35's six tabs too since 2026-12-05)
   assert.deepEqual(barPlan(u34, 1280, () => true), { fold: false, compact: 0, measured: false });
-  assert.deepEqual(barPlan(u35, 1280, () => true), { fold: true, compact: 0, measured: false });
-  // u34 at 1280 px whose tabs do not fit: folded by the measurement, the buttons stay
+  assert.deepEqual(barPlan(u35, 1280, () => true), { fold: false, compact: 0, measured: false });
+  // the tabs fit once the theme and the help are in the menu: they stay tabs
+  tried.length = 0;
+  assert.deepEqual(barPlan(u35, 1280, fitsWhen((p) => p.compact >= 1)), { fold: false, compact: 1, measured: false });
+  assert.deepEqual(tried, [{ fold: false, compact: 0 }, { fold: false, compact: 1 }]);
+  // u34 at 1280 px whose tabs do not fit even so: folded by the measurement, the buttons back on the bar
   tried.length = 0;
   assert.deepEqual(barPlan(u34, 1280, fitsWhen((p) => p.fold)), { fold: true, compact: 0, measured: true });
-  assert.deepEqual(tried, [{ fold: false, compact: 0 }, { fold: true, compact: 0 }]);
-  // u35 in Russian at 1280 px (W35b: folded by the rule, 4 px too wide): the theme and the help into the menu
+  assert.deepEqual(tried, [{ fold: false, compact: 0 }, { fold: false, compact: 1 }, { fold: true, compact: 0 }]);
+  // folded and still too wide (W35b: u35 in Russian at 1280 px, 4 px): the theme and the help into the menu
   tried.length = 0;
-  assert.deepEqual(barPlan(u35, 1280, fitsWhen((p) => p.compact >= 1)), { fold: true, compact: 1, measured: false });
-  assert.deepEqual(tried, [{ fold: true, compact: 0 }, { fold: true, compact: 1 }], "the rule's fold is not tried twice");
-  // one Explore screen: no fold to try, straight to the menu; nothing fits: the last plan
-  assert.deepEqual(barPlan(one, 1280, (p) => p.compact === 2), { fold: false, compact: 2, measured: false });
+  assert.deepEqual(barPlan(u35, 1280, fitsWhen((p) => p.fold && p.compact >= 1)), { fold: true, compact: 1, measured: true });
+  assert.deepEqual(tried, [{ fold: false, compact: 0 }, { fold: false, compact: 1 }, { fold: true, compact: 0 }, { fold: true, compact: 1 }]);
+  // the tabs are never kept at the price of «How we know this is right» leaving the bar: no plan { fold: false, compact: 2 }
+  tried.length = 0;
+  assert.deepEqual(barPlan(u35, 1280, fitsWhen(() => false)), { fold: true, compact: 2, measured: true });
+  assert.ok(!tried.some((p) => !p.fold && p.compact === 2), JSON.stringify(tried));
+  // one Explore screen: no fold to try, straight to the menu; nothing fits: the last plan; no plan tried twice
+  tried.length = 0;
+  assert.deepEqual(barPlan(one, 1280, fitsWhen((p) => p.compact === 2)), { fold: false, compact: 2, measured: false });
+  assert.deepEqual(tried, [{ fold: false, compact: 0 }, { fold: false, compact: 1 }, { fold: false, compact: 2 }]);
   assert.deepEqual(barPlan(one, 1280, () => false), { fold: false, compact: 2, measured: false });
-  assert.deepEqual(barPlan(u34, 390, () => false), { fold: true, compact: 2, measured: false }, "below 1000 px the rule folds");
+  // below 1000 px the rule folds: the fold is tried first, never the tabs
+  tried.length = 0;
+  assert.deepEqual(barPlan(u34, 390, fitsWhen(() => false)), { fold: true, compact: 2, measured: false }, "below 1000 px the rule folds");
+  assert.deepEqual(tried, [{ fold: true, compact: 0 }, { fold: true, compact: 1 }, { fold: true, compact: 2 }]);
 });
 
 test("F3-1: an option of the select names its screen: «Explore: Boundary», the default label «Explore» alone", () => {

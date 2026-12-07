@@ -714,3 +714,62 @@ def test_points_in_several_processes_are_the_same_bytes(tmp_path):
     ref, _oc = A.run_point(W, spec, vals)
     assert [m["type"] for m, _b in msgs] == [m["type"] for m, _b in ref] and oc.frames == _oc.frames
 
+
+def test_a_pool_that_breaks_gives_its_points_to_a_smaller_one(tmp_path):
+    """EX3 step I (R14's geometry: eight ~8 GB points in a 22 GB container, the kernel killed one, and every point of
+    the broken pool was then computed one by one): a broken pool hands its unfinished points to a pool of half as many
+    processes, down to one (then here); a point already finished keeps its result. A thread pool stands in for the
+    processes (``_pool``), a future that raises ``BrokenProcessPool`` for the killed worker."""
+    import importlib  # noqa: PLC0415
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+    from concurrent.futures.process import BrokenProcessPool  # noqa: PLC0415
+    if str(VIZ / "site") not in sys.path:
+        sys.path.append(str(VIZ / "site"))
+    A = importlib.import_module("atlas")
+    spec = _spec()
+    params = [c["param"] for c in spec["controls"]]
+    vals = {i: dict(zip(params, A.grid(spec["controls"])[i])) for i in (1, 2, 3)}
+
+    class Broken:
+        def done(self):
+            return True
+
+        def cancelled(self):
+            return False
+
+        def exception(self):
+            return BrokenProcessPool("terminated abruptly")
+
+        def result(self):
+            raise BrokenProcessPool("terminated abruptly")
+
+    class Old:
+        def shutdown(self, wait=True, cancel_futures=False):
+            pass
+
+    sizes, log = [], []
+
+    def pool(n):
+        sizes.append(n)
+        return ThreadPoolExecutor(max_workers=n)
+
+    def broken_points(workers):
+        pts = A._Points(W, spec, [], 1, log=log.append)
+        pts._pool, pts.todo, pts.workers, pts.ex = pool, dict(vals), workers, Old()
+        done = ThreadPoolExecutor(1).submit(lambda: ("ok", "kept", None))  # finished before the pool broke
+        pts.futs = {1: Broken(), 2: done, 3: Broken()}
+        return pts
+
+    pts = broken_points(8)
+    for i in (1, 3):
+        msgs, oc = pts.get(i, vals[i])
+        ref, roc = A.run_point(W, spec, vals[i])
+        assert [m["type"] for m, _b in msgs] == [m["type"] for m, _b in ref] and oc.frames == roc.frames
+    assert pts.get(2, vals[2]) == ("kept", None) and sizes == [4]
+    assert any("the pool broke at point p1" in x and "its 2 unfinished points go to a pool of 4 processes" in x for x in log)
+    pts.close()
+    sizes.clear(), log.clear()
+    pts = broken_points(2)  # half of two is one: the points are computed here
+    msgs, oc = pts.get(3, vals[3])
+    assert sizes == [] and pts.ex is None and oc.frames == A.run_point(W, spec, vals[3])[1].frames
+    assert any("go to this process, one by one" in x for x in log) and 1 not in pts.futs

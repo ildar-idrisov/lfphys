@@ -15,7 +15,10 @@ The model (SI units throughout):
   D = v_F²τ/3 (Einstein's relation σ = e² g D holds with it);
 * a current I in a cross-section A: the current density J = I/A, the drift velocity v = I/(n q A) (q = −e: the
   electrons drift against the current), the field in the wire E = ρJ;
-* **a tagged electron** (a classical thought experiment: the electrons are indistinguishable): collisions form a
+* **a tagged electron** (a classical thought experiment: the electrons are indistinguishable; a simplification of the
+  Sommerfeld gas, whose electrons' speeds fill 0 … v_F (mean ¾ v_F) and of which only those within about k_BT of the
+  Fermi energy can scatter: the tagged electron is a Fermi-surface electron, the one whose diffusion constant
+  v_F²τ/3 enters the conductivity, σ = e²g(E_F)D; review 2026-12-06 U9): collisions form a
   Poisson process of rate 1/τ; after each, the electron leaves at v_F in an isotropic random direction and is
   accelerated by a = qE/m (so v_d = aτ). Started in the stationary state (its velocity at t = 0 is v_F û + a·A₀, the
   age A₀ since the last collision exponential with mean τ), its displacement along the field has exactly the mean

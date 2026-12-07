@@ -888,3 +888,186 @@ def test_a_circuit_with_devices_pickles_and_runs_the_same():
     o2 = c2.transient(3e-6, start="dc", reltol=1e-6, t_points=ts).run()
     np.testing.assert_array_equal(np.asarray(o1["t"]), np.asarray(o2["t"]))
     np.testing.assert_array_equal(np.asarray(o1["x"]), np.asarray(o2["x"]))
+
+
+# --- review EX3-circuits (2026-12-06): E1, E2, E5, E7, E8, E9 ---------------------------------------------------------
+_GX, _GW = np.polynomial.legendre.leggauss(32)
+
+
+def _v_dq(dev, x0, x1, nseg=200):
+    """∫ Σ_node rows v dq along the straight path x0 → x1 (Gauss–Legendre on nseg pieces): a second route to a device's
+    stored energy, from its charges alone."""
+    x0, x1 = np.asarray(x0, float), np.asarray(x1, float)
+    rows = np.array([True] * len(dev.terminals) + [k == "v" for _, k, _ in dev.internal_kinds])
+    tot = 0.0
+    for a in np.linspace(0.0, 1.0, nseg + 1)[:-1]:
+        b = a + 1.0 / nseg
+        for xi, wi in zip(_GX, _GW):
+            x = x0 + (a + (b - a) * (xi + 1) / 2) * (x1 - x0)
+            dq = dev.evaluate(x)[3] @ (x1 - x0)
+            tot += (b - a) / 2 * wi * float(np.sum(x[rows] * dq[rows]))
+    return tot
+
+
+@pytest.mark.parametrize("x1", [[0.8, 0.0, 0.79], [-400.0, 0.0, -400.0], [-3.0, 0.5, -2.0], [0.4, 0.0, 0.45]])
+def test_diode_charge_energy_is_the_integral_of_v_dq(x1):
+    """[error in earlier] (review EX3-circuits E2) the diode did not describe its energy (the ledger put it all in
+    «unaccounted»). Its stored energy ∫ v dq of the depletion and diffusion charges (closed forms) against the
+    quadrature of v·dq from the model's own charges, forward, in reverse and across FC·VJ, to 1e-9."""
+    d = CD.Diode(CD.D1N4007, 300.15)
+    x0 = [0.0, 0.0, 0.0]
+    E = d.stored_energy(x1) - d.stored_energy(x0)
+    assert E == pytest.approx(_v_dq(d, x0, x1), rel=1e-9, abs=1e-24)
+    assert d.describes_energy() and CD.as_element(d, "D", "a", "k").energy_accounted
+
+
+@pytest.mark.parametrize("x1", [[400.0, 0.0, 0.0, 0.0, 0.0], [5.0, 12.0, 0.0, 11.0, -0.2], [30.0, 3.0, 1.0, 4.0, 0.5]])
+def test_mosfet_capacitance_energy_is_the_integral_of_v_dq(x1):
+    """The MOSFET's stored energy (C_ds and C_gd from their curves' closed forms, C_gs, the body diode's diffusion
+    charge) against the quadrature of v·dq from its charges, to 1e-5 (the C_oss knee's 1 µV step limits the
+    quadrature, not the closed forms); its dissipation is Σ v·f of its conductive rows."""
+    m = CD.Mosfet(CD.MOSFETS["ipa60r280cfd7"])
+    x0 = np.zeros(5)
+    E = m.stored_energy(x1) - m.stored_energy(x0)
+    assert E == pytest.approx(_v_dq(m, x0, x1, 400), rel=1e-5)
+    x = np.array([20.0, 9.0, 0.5, 8.0, 0.2])
+    f = m.evaluate(x)[0]
+    assert m.dissipated_power(x) == pytest.approx(float(x @ f), rel=1e-12)
+
+
+@pytest.mark.parametrize("B", [0.08, 0.48, 0.64])
+def test_ferrite_core_energy_is_the_integral_of_its_mmf(B):
+    """The ETD 39's magnetic energy ∫ F dΦ (the monotone cubic integrated in closed form; beyond the drawn curve the
+    saturated tail) against the trapezoid of F(Φ) on 20 001 points, to 1e-7, below, near and beyond the curve's end."""
+    tf = CD.etd39_transformer()
+    phi = B * tf.core.shape.Ae
+    ph = np.linspace(0.0, phi, 20001)
+    F = np.array([tf.mmf(p)[0] for p in ph])
+    trap = getattr(np, "trapezoid", None) or np.trapz
+    assert tf.core.energy(phi) == pytest.approx(trap(F, ph), rel=1e-7)
+    assert tf.core.energy(-phi) == tf.core.energy(phi)
+    assert CD.as_element(tf, "T", "a", "b", "c", "d").energy_accounted
+
+
+def _rect_1n4007(norm, ts, r_out=1.0):
+    from lfphys.theories.approx import circuits as K
+    c = K.Circuit()
+    c.add(K.VSource("V1", "in", "0", K.Sine(50.0, rms=9.0), r_out=r_out),
+          CD.as_element(CD.Diode(CD.D1N4007, 300.15), "D1", "in", "out"),
+          K.Capacitor("C1", "out", "0", 470e-6), K.Resistor("RL", "out", "0", 1000.0))
+    tr = c.transient(ts[-1], start="zero", t_points=ts, reltol=1e-6, error_norm=norm)
+    return tr, tr.run()
+
+
+@pytest.mark.parametrize("norm", ["states", "all"])
+def test_rectifier_reported_rarely_keeps_every_charging_pulse(norm):
+    """[error in earlier] (review EX3-circuits E1) reported only every 20 ms, the 1N4007 rectifier's ``states`` run took
+    12 ms steps across whole charging pulses (the source's node and current are algebraic, the diode blocks at both
+    ends of such a step): v_out fell 11.65 → 10.25 V in 80 ms while Tellegen and the ledger passed. With the sources'
+    test the output at 20, 40, 60, 80 ms follows the Radau integration of the same diode within 1e-5 of its peak, and the
+    ledger now holds the diode (nothing unaccounted)."""
+    ts = np.array([0.02, 0.04, 0.06, 0.08])
+    tr, out = _rect_1n4007(norm, ts)
+    ref = _rectifier_reference(ts)
+    assert np.max(np.abs(np.asarray(out["v"]["out"]) - ref)) < 1e-5 * np.max(ref)
+    en = tr.energy()
+    assert en["unaccounted"] == 0.0 and en["elements"]["D1"]["accounted"]
+    assert en["relative"] < 1e-4
+    d1 = en["elements"]["D1"]
+    assert abs(d1["defect"]) < 1e-4 * d1["dissipated"]          # the diode's own balance: the quadrature's
+    if norm == "states":
+        assert tr.stats["rejected_source"] > 0
+
+
+def test_tellegen_beyond_rounding_at_a_stall():
+    """[error in earlier] (review EX3-circuits E5) the run's Tellegen residual read 0.50–0.91 at a body-diode recovery's
+    stall: the steps of ~1e-20 s around the re-initialisation carry the rounding of the charges in q̇ = Δq/(d h), about
+    ε|q|/h (here a 100 µF bus capacitor on 5 V). The raw measure still shows it; ``tellegen_excess`` takes out each
+    step's rounding allowance and is at the solver's tolerance, and every reported point balances."""
+    from lfphys.theories.approx import circuits as K
+    TT, R, V, t0 = 1e-6, 100.0, 5.0, 2e-6
+    d = CD.Diode(CD.DiodeModel(IS=1e-12, N=1.0, RS=0.5, CJO=0.0, TT=TT), 300.15)
+    c = K.Circuit()
+    c.add(K.VSource("V", "s", "0", K.Step(t0, V, -V), r_out=0.01), K.Capacitor("CB", "s", "0", 1e-4),
+          K.Resistor("R", "s", "a", R), CD.as_element(d, "D", "a", "0"))
+    tr = c.transient(4e-6, start="dc", reltol=1e-6, t_points=np.linspace(0, 4e-6, 401), error_norm="all")
+    out = tr.run()
+    assert tr.stats["stall_restarts"] == 1 and tr.stats["rounding_steps"] > 0
+    assert tr.tellegen > 1e-3                                  # the rounding, reported
+    assert tr.tellegen_excess < 1e-9
+    assert np.max(out["tellegen_excess"]) < 1e-9
+    assert tr.energy()["relative"] < 1e-4
+
+
+def test_device_links_name_floating_windings_and_gates():
+    """[error in earlier] (review EX3-circuits E7) a device element declared a DC path from its first terminal to every
+    other one: a transformer device's isolated secondary and a MOSFET's undriven gate were refused as ``circuit.no_dc``
+    after Newton, gmin and source stepping had failed. Now ``circuit.floating_node`` names them, as for ``Coupled``."""
+    from lfphys.codes import code_of
+    from lfphys.theories.approx import circuits as K
+    for run in ("dc", "transient"):
+        c = K.Circuit()
+        c.add(K.VSource("V1", "p", "0", K.Sine(1e3, peak=1.0)),
+              CD.as_element(CD.Transformer((10.0, 1.0), (0.1, 0.01), (1e-6, 0.0), L_m=1e-3), "T1", "p", "0", "s1", "s2"),
+              K.Resistor("RL", "s1", "s2", 10.0))
+        with pytest.raises(ValueError) as e:
+            c.dc() if run == "dc" else c.transient(1e-3).run()
+        assert code_of(e.value) == "circuit.floating_node" and e.value.args and "s1" in str(e.value)
+    c = K.Circuit()
+    c.add(K.VSource("V1", "d", "0", K.DC(10.0)), K.Resistor("R1", "d", "dd", 10.0),
+          CD.as_element(CD.Mosfet(CD.MOSFETS["ipa60r280cfd7"]), "Q1", "dd", "g", "0"))
+    with pytest.raises(ValueError) as e:
+        c.dc()
+    assert code_of(e.value) == "circuit.floating_node" and "g" in str(e.value)
+    # a grounded secondary still runs
+    c = K.Circuit()
+    c.add(K.VSource("V1", "p", "0", K.Sine(1e3, peak=1.0)),
+          CD.as_element(CD.Transformer((10.0, 1.0), (0.1, 0.01), (1e-6, 0.0), L_m=1e-3), "T1", "p", "0", "s1", "0"),
+          K.Resistor("RL", "s1", "0", 10.0))
+    assert c.transient(1e-4).run()["t"].size > 1
+
+
+def test_diode_scalar_path_within_a_few_ulps_of_the_array_path():
+    """[error in earlier] (review EX3-circuits E8) STATUS cited a test of the scalar path «bit-identical (a 20 000-point
+    sweep to 0 ulp)» that did not exist, and bit-equality is not host-independent (numpy's SIMD exp and pow need not
+    round as libm). The scalar path (I, dI/dv, Q, dQ/dv) against the array path on 20 000 voltages from −1200 V to
+    +4 V, each within 8 units in the last place of the sum of its terms' magnitudes."""
+    d = CD.Diode(CD.D1N4007, 300.15)
+    v = np.linspace(-1200.0, 4.0, 20000)
+    i_a, g_a = d.junction_current(v)
+    q_a, c_a = d._charge(v)
+    eps = np.finfo(float).eps
+    m = d.model
+    for k in range(v.size):
+        i, g, q, c = d._scalar(float(v[k]))
+        ef, e = (float(a) for a in CD._exp_lin(v[k] / d.nvt))
+        ebl, eb = (float(a) for a in CD._exp_lin(-(m.BV + v[k]) / d.nvt))
+        si = d.IS * (ef + 1.0) + m.IBV * ebl
+        sg = (d.IS * e + m.IBV * eb) / d.nvt
+        qj, cj = (float(a) for a in d.depletion_charge(v[k]))
+        assert abs(i - i_a[k]) <= 8 * eps * si
+        assert abs(g - g_a[k]) <= 8 * eps * sg
+        assert abs(q - q_a[k]) <= 8 * eps * (abs(qj) + m.TT * si)
+        assert abs(c - c_a[k]) <= 8 * eps * (abs(cj) + m.TT * sg)
+
+
+def test_saturation_flag_follows_the_flux_and_does_not_restart():
+    """[error in earlier] (review EX3-circuits E9) the transformer's ``saturated`` flag toggled at each «saturation»
+    event, which fires only on entering, so it read False during the second saturation; and every entry restarted the
+    run. An ETD 39 (44 turns) on 120 V peak at 5 kHz behind 20 Ω saturates in both half periods: the events alternate
+    «saturation», «desaturation», the flag follows |B| against the curve's end, and no event re-initialises the run
+    (one restart: the start)."""
+    from lfphys.theories.approx import circuits as K
+    tf = CD.etd39_transformer()
+    c = K.Circuit()
+    c.add(K.VSource("V1", "p", "0", K.Sine(5e3, peak=120.0), r_out=20.0),
+          CD.as_element(tf, "T1", "p", "0", "s", "0"), K.Resistor("RL", "s", "0", 1e6))
+    tr = c.transient(4e-4, start="zero", reltol=1e-5, t_points=np.linspace(0, 4e-4, 81))
+    out = tr.run()
+    kinds = [e["kind"] for e in out["events"] if e["element"] == "T1"]
+    assert kinds.count("saturation") >= 2
+    assert all(a != b for a, b in zip(kinds, kinds[1:]))          # alternating
+    assert kinds[0] == "saturation"
+    B = tr.x[c.node("T1.phi")] / tf.core.shape.Ae
+    assert tf.saturated == (abs(B) > tf.core.B_end)
+    assert tr.stats["restarts"] == 1

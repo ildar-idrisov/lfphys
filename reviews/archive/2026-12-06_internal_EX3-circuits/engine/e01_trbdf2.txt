@@ -1,0 +1,31 @@
+== (a) tableau
+c = [0.         0.58578644 1.        ]  (expect 0, gamma, 1)
+b:  sum 1.0  b.c 0.49999999999999994  (1, 1/2)  b.c^2 0.414213562373095  b.A.c 0.20710678118654746 (3rd order would be 1/3, 1/6)
+bh: sum 1.0  bh.c 0.49999999999999994  bh.c^2 0.33333333333333326  bh.A.c 0.16666666666666663  (1, 1/2, 1/3, 1/6)
+stiffly accurate (last row of A == b): True
+R(-1e+02) = -4.406e-02
+R(-1e+04) = -4.824e-04
+R(-1e+08) = -5.140e-08
+|R(i*0.1)| = 0.999999632665  (1 - |R|: per-step amplitude loss of an undamped mode)
+|R(i*1.0)| = 0.996873936516  (1 - |R|: per-step amplitude loss of an undamped mode)
+|R(i*3.0)| = 0.900096430328  (1 - |R|: per-step amplitude loss of an undamped mode)
+
+== (b) tolerance proportionality, under-damped series RLC, step 1 V, 20 periods
+reltol 1e-03: max |v_C error| 1.797e-02 V  (amplitude ~1 V)  steps    738  rejected    73  err/reltol    17.97  tellegen 2.6e-14  ledger rel 9.6e-04
+reltol 1e-04: max |v_C error| 4.895e-03 V  (amplitude ~1 V)  steps   1392  rejected   201  err/reltol    48.95  tellegen 3.7e-14  ledger rel 3.7e-04
+reltol 1e-05: max |v_C error| 1.277e-03 V  (amplitude ~1 V)  steps   2796  rejected   180  err/reltol   127.74  tellegen 1.3e-13  ledger rel 1.0e-04
+reltol 1e-06: max |v_C error| 2.931e-04 V  (amplitude ~1 V)  steps   5790  rejected   181  err/reltol   293.14  tellegen 2.8e-13  ledger rel 2.4e-05
+reltol 1e-07: max |v_C error| 6.463e-05 V  (amplitude ~1 V)  steps  12169  rejected    94  err/reltol   646.32  tellegen 1.1e-12  ledger rel 5.4e-06
+reltol 1e-08: max |v_C error| 1.462e-05 V  (amplitude ~1 V)  steps  24654  rejected    10  err/reltol  1462.27  tellegen 1.7e-12  ledger rel 1.2e-06
+reltol 1e-09: max |v_C error| 3.899e-06 V  (amplitude ~1 V)  steps  43749  rejected    10  err/reltol  3899.50  tellegen 2.3e-12  ledger rel 3.0e-07
+
+== (c) ideal LC tank (no resistance), 200 periods, default tolerances
+reltol 1e-06: energy after 200 periods / start = 0.999924747  steps 74663  ledger: generated 0.000e+00 dissipated 0.000e+00 dstored -3.763e-11 residual 3.763e-11 relative 1.000e+00  tellegen 7.5e-13
+reltol 1e-04: energy after 200 periods / start = 0.992078146  steps 15595  ledger: generated 0.000e+00 dissipated 0.000e+00 dstored -3.961e-09 residual 3.961e-09 relative 1.000e+00  tellegen 6.6e-14
+reltol 1e-03: energy after 200 periods / start = 0.932850474  steps 7190  ledger: generated 0.000e+00 dissipated 0.000e+00 dstored -3.357e-08 residual 3.357e-08 relative 1.000e+00  tellegen 2.8e-14
+
+== (d) error_norm='states': half-wave rectifier, 1N4007, 470 uF || 1 kOhm, ideal 12.73 V peak 50 Hz
+all    reltol 1e-06: steps 13858  max|dV_out| 1.07e-06 V  peak i_D 0.369608 A (ref 0.369607)  max|di_D| 2.76e-06 A  charge per cycle 2.356283e-04 (ref 2.356284e-04)
+states reltol 1e-06: steps  4347  max|dV_out| 9.50e-01 V  peak i_D 0.740959 A (ref 0.369607)  max|di_D| 7.41e-01 A  charge per cycle 6.784620e-04 (ref 2.356284e-04)
+states reltol 1e-04: steps  4112  max|dV_out| 9.49e-01 V  peak i_D 0.740534 A (ref 0.369607)  max|di_D| 7.41e-01 A  charge per cycle 6.777820e-04 (ref 2.356284e-04)
+all    reltol 1e-04: steps  5502  max|dV_out| 4.36e-05 V  peak i_D 0.369591 A (ref 0.369607)  max|di_D| 9.68e-05 A  charge per cycle 2.356090e-04 (ref 2.356284e-04)

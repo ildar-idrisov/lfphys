@@ -48,8 +48,10 @@ TIMES = 10.0 ** (np.arange(-72, 33) / 8.0)
 OVERLAP = (0.5, 1.0)
 #: the spectral solution's end and the finite loop's start (s): 2L/c, the engine's default (``LongCircuit.t_return``)
 T_SWITCH = 1.0
-#: the finite loop's mesh: 16 elements per diffusion length (the engine's ``thin_wires.LongCircuit``: against the line
-#: theory at 10⁴ s 2.3·10⁻⁶ with 16, 7.2·10⁻⁵ with the default 8; about 1.8 × the late windows' cost)
+#: the finite loop's mesh: 16 elements per diffusion length (about 1.8 × the late windows' cost of the default 8).
+#: [error in earlier] (review EX3-lines E4) It was chosen for «2.3·10⁻⁶ with 16, 7.2·10⁻⁵ with 8» at 10⁴ s: both are
+#: below the inversion's rounding floor there (about 10⁻⁴; 8, 16 and 32 scatter within it, ``thin_wires.LongCircuit``),
+#: so the choice is not a measured convergence; it is kept so that the earlier times keep their mesh
 MOM = {"n_per_length": 16}
 #: the circuit solver's relative tolerance for the lossless loop with the filament (EX3 step I: the default 1e-6 leaves
 #: the filament 0.70 K off near 42 s, 1e-8 0.03 K, against an independent method-of-characteristics solution)
@@ -104,12 +106,25 @@ def load_resistance(load: str, D: float, a: float) -> float:
     raise ValueError(load)
 
 
-def _trapz_log(p, t):
-    """∫ p dt over the logarithmic grid t (the trapezoid in ln t of p·t)."""
+def power_law_integral(p, t):
+    """∫ p dt from t[0] to every t[k] (an array, 0 at t[0]), p taken between two samples as the power law through them,
+    p = p_k (t/t_k)^q, q = ln(p_{k+1}/p_k)/ln(t_{k+1}/t_k): exact for a constant (the DC tail), for t^(−1) (the RC line's
+    i² R) and for any power of t; linear in t where a sample is not positive. [error in earlier] (review EX3-lines W6)
+    The trapezoid in ln t of p·t was used: for a constant it gives (r + 1) ln r/(2(r − 1)) of the integral (r the ratio
+    of neighbouring times), 0.69 % high at 8 samples per decade, and the copper loop's lamp energy over 10⁴ s, three
+    quarters of it the DC tail, came out 0.58 % high."""
     p, t = np.asarray(p, float), np.asarray(t, float)
-    lt = np.log(t)
-    y = p * t
-    return np.concatenate([[0.0], np.cumsum(0.5 * (y[1:] + y[:-1]) * np.diff(lt))])
+    out = np.zeros(t.size)
+    for k in range(t.size - 1):
+        p0, p1, t0, t1 = p[k], p[k + 1], t[k], t[k + 1]
+        if p0 > 0 and p1 > 0 and t0 > 0:
+            lr = math.log(t1 / t0)
+            a = (math.log(p1 / p0) / lr + 1.0) * lr          # (q + 1) ln r
+            seg = p0 * t0 * lr * (math.expm1(a) / a if abs(a) > 1e-12 else 1.0 + 0.5 * a)
+        else:
+            seg = 0.5 * (p0 + p1) * (t1 - t0)
+        out[k + 1] = out[k] + seg
+    return out
 
 
 def filament_temperature_from_heat(fil, E: float) -> float:
@@ -240,7 +255,7 @@ class History:
         il = out["I_load"]
         ok = np.isfinite(il)
         E = np.full(n, np.nan)
-        E[ok] = _trapz_log(il[ok] ** 2 * self.R, t[ok])
+        E[ok] = power_law_integral(il[ok] ** 2 * self.R, t[ok])
         out["E_lamp"] = E
         if self.load == "lamp":
             fil = lamp_device()
@@ -335,6 +350,8 @@ FIELD = {"dx": 0.05, "lx": 8.0, "ly": 3.0, "lz": 4.0, "margin": 1.5, "pml": 16, 
 CROP = {"x": (1.0, 7.0), "z": (0.5, 3.5)}
 #: the wires' currents are read every 0.25 m along each wire, 3 m either way from the gaps
 ALONG = np.round(np.arange(-3.0, 3.0001, 0.25), 6)
+#: the box round the lamp: this many cells on either side of the lamp's edge (15 cm), its faces on node planes
+BOX_CELLS = 3
 
 
 class FieldRun:
@@ -362,9 +379,18 @@ class FieldRun:
         for wire, z in (("bottom", self.ZB), ("top", self.ZT)):
             self.along[wire] = [self.sim.add_current((xg + x, self.Y0, z), "x") for x in ALONG]
         self.i_src = self.sim.add_current((xg, self.Y0, self.ZB), "x")
-        # the power crossing the plane half-way between the wires (upwards), 1.5 m either side of the gaps
+        # the power crossing the plane half-way between the wires (upwards), 1.5 m either side of the gaps: the grid's
+        # own Poynting sum (review EX3-lines W1: the face-centred monitor is not valid next to a thin wire; this plane
+        # is 10 cells from both, where the two agree to second order, but the exact sum is the one that balances)
         self.cross = self.sim.add_flux(((self.XC - 1.5, 0.0, self.ZB + 0.5), (self.XC + 1.5, p["ly"], self.ZB + 0.5)),
-                                       direction=+1)
+                                       direction=+1, exact=True)
+        # a closed box round the lamp (BOX_CELLS cells either side of its edge, faces on node planes; its x faces cross
+        # the upper wire): the energy that enters it (the exact Poynting sum, outward positive) against the lamp's
+        # energy and the box's discrete field energy — Poynting's theorem of the grid (the design's §2.5 check)
+        h = BOX_CELLS * self.dx
+        self.box = ((self.XC - (BOX_CELLS - 1) * self.dx, self.Y0 - h, self.ZT - h),
+                    (self.XC + BOX_CELLS * self.dx, self.Y0 + h, self.ZT + h))
+        self.box_flux = self.sim.add_flux(self.box, exact=True)
         self.R = R_ohm / ETA0
         ix = (np.arange(int(round(p["lx"] / self.dx))) + 0.5) * self.dx
         iz = (np.arange(int(round(p["lz"] / self.dx))) + 0.5) * self.dx
@@ -409,6 +435,14 @@ class FieldRun:
                "top": [self.last(m) for m in self.along["top"]]}
         tl, pl = np.asarray(lp["t"]), np.asarray(lp["p"])
         out["e_lamp"] = float(np.trapezoid(pl, tl)) if tl.size > 1 else 0.0
+        # Poynting's theorem on the box round the lamp, in the grid's own sums (every step at t_{n+1/2}, the energy at
+        # t_n): the energy in through the faces = the lamp's + the box's field energy (0 at the start), to the rounding
+        fb = np.asarray(self.sim.flux(self.box_flux)["power"])
+        dt = float(self.sim.dt)
+        out["box_in"] = float(-dt * np.sum(fb))
+        out["box_lamp"] = float(dt * np.sum(pl))
+        out["box_field"] = float(self.sim.box_energy(self.box))
+        out["p_box"] = float(-fb[-1]) if fb.size else 0.0
         return out
 
     def checks(self) -> dict:

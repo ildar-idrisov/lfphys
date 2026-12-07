@@ -22,7 +22,12 @@ wave of unit irradiance (power per du dv |D_z|).
 **Two methods.** (1) ``psf``: the field on a uniform grid of (alpha, beta) — every node's ray aimed there by Newton's
 method on exact traces (the inverse of the map from the entrance grid; converged to 1e-10 of the spacing), its |a|^2
 from the exact map's Jacobian by finite differences — and the integral as a zero-padded FFT; a plane at the distance
-dz behind Q multiplies A by exp(i k n' gamma dz) (exact in Debye's integral). (2) ``psf_direct``: the same integral
+dz behind Q multiplies A by exp(i k n' gamma dz) (exact in Debye's integral). The entrance grid lies over the first
+surface's sampling disc; where the light that passes fills less than half of its diameter (a spectacle lens before
+an eye's pupil), it is redrawn over that light (its live nodes and two spacings round them), else the aimed grid's
+nodes far from every entrance ray would be left empty (a comb of a pupil: through a −4 D spectacle lens before a
+3 mm pupil about 10 entrance rays fell across the pupil, a halo held 88 % of the PSF's light). (2) ``psf_direct``: the
+same integral
 as a direct sum over the rays of the entrance grid (no aiming, no FFT), each term sqrt(dP dOmega) exp(i k (W + n' s .
 (x - Q))) with its own dOmega from the entrance grid's Jacobian. A third check: the field at Q's plane propagated by
 ``core.optics.angular_spectrum.propagate_field`` equals ``psf`` at dz (the same plane-wave phases). The tests compare
@@ -242,7 +247,24 @@ def _entrance(system, lam, obj_point, field_angle, n0):
     iu, iv = np.meshgrid(np.arange(n0), np.arange(n0))
     return {"cx": cx, "cy": cy, "zs": zs, "du": du, "n0": n0, "keep": keep, "iu": iu[keep], "iv": iv[keep],
             "u": U[keep], "v": V[keep], "point": None if obj_point is None else O[0],
-            "dir": None if obj_point is not None else Dw}
+            "dir": None if obj_point is not None else Dw, "rad": rad}
+
+
+def _zoom(ent, alive):
+    """The entrance grid redrawn over the light that passes: a disc centred on the live nodes' bounding box, of the
+    radius that holds every live node plus two of the old spacings (the passing region's edge lies within one
+    spacing, a diagonal sqrt(2), of its outermost live node), with as many nodes across as before."""
+    u, v = ent["u"][alive], ent["v"][alive]
+    mu, mv = 0.5 * (u.min() + u.max()), 0.5 * (v.min() + v.max())
+    rad = float(np.max(np.hypot(u - mu, v - mv))) + 2.0 * ent["du"]
+    n0 = ent["n0"]
+    du = 2.0 * rad / (n0 - 1)
+    g1 = (np.arange(n0) - (n0 - 1) / 2) * du
+    U, V = np.meshgrid(g1, g1)
+    keep = U ** 2 + V ** 2 <= (rad + du) ** 2
+    iu, iv = np.meshgrid(np.arange(n0), np.arange(n0))
+    return dict(ent, cx=ent["cx"] + mu, cy=ent["cy"] + mv, du=du, keep=keep, iu=iu[keep], iv=iv[keep], u=U[keep],
+                v=V[keep], rad=rad)
 
 
 def _rays_at(system, lam, ent, u, v, polarization):
@@ -323,10 +345,17 @@ def pupil_field(system: R.System, lam_nm: float, obj_point=None, *, field_angle=
     k = 2.0 * math.pi / (lam * 1e-6)
     n0 = entrance_factor * n + 1
     ent = _entrance(system, lam, obj_point, field_angle, n0)
-    r, dens = _rays_at(system, lam, ent, ent["u"], ent["v"], polarization)
-    al = r.alive
-    if not al.any():
-        raise coded(ValueError(T("no ray of the point passes the system")), "rays.no_light")
+    for _ in range(4):
+        r, dens = _rays_at(system, lam, ent, ent["u"], ent["v"], polarization)
+        al = r.alive
+        if not al.any():
+            raise coded(ValueError(T("no ray of the point passes the system")), "rays.no_light")
+        # a first surface much wider than the light that passes (a spectacle lens before an eye's pupil): the grid is
+        # redrawn over that light, so that every node of the aimed grid has entrance rays near it
+        span = max(np.ptp(ent["u"][al]), np.ptp(ent["v"][al])) + 4.0 * ent["du"]
+        if span >= ent["rad"]:
+            break
+        ent = _zoom(ent, al)
     n_out = r.n_out
     pw = dens * r.w * ent["du"] ** 2  # power of each entrance cell
     S, P = r.D, r.P

@@ -1,0 +1,140 @@
+check burnt_lumped value                      1.0  ref                   None  tol    None  ok None  info True
+      the lumped circuit's filament: intact at 10000 s | 1: the filament never reached its melting point; 0: it burnt out
+check dc           value        91.16884522282389  ref      91.16796006895945  tol  0.0001  ok None  info None
+      lamp's current at 74.99 s against the DC loop | V/(R + R_loop + R_source) at the first time the line theory is within 10⁻⁵ of it (the loop at rest)
+check euler0       value        7.975462561196278  ref      7.975460768177022  tol   5e-05  ok None  info None
+      lamp's current at 1 µs by a second inversion (Abate–Whitt) | the same Laplace-domain solution inverted by Euler's algorithm against de Hoog's (the shown curve); Euler's algorithm holds about five digits in double precision
+check euler1       value        8.493386246902315  ref      8.493384621083687  tol   5e-05  ok None  info None
+      lamp's current at 10 µs by a second inversion (Abate–Whitt) | the same Laplace-domain solution inverted by Euler's algorithm against de Hoog's (the shown curve); Euler's algorithm holds about five digits in double precision
+check euler2       value       0.7888072630789136  ref     0.7888108494473538  tol   5e-05  ok None  info None
+      lamp's current at 100 ms by a second inversion (Abate–Whitt) | the same Laplace-domain solution inverted by Euler's algorithm against de Hoog's (the shown curve); Euler's algorithm holds about five digits in double precision
+check far_dc       value         91.1670747364935  ref      91.16722979422488  tol  0.0001  ok None  info None
+      far end's current at 74.99 s: thin wires against the line theory | the method of moments' current 1.49896e+08 m from the gaps against the line theory's at the same place
+check handover     value    3.563392316774383e-06  ref                   None  tol  0.0001  ok True  info None
+      hand-over at 0.5 s and 1 s: the finite loop against the infinite wires | the largest relative difference of the lamp's current computed both ways (0.371121 and 0.371119 mA at 0.5 s)
+check lamp_linear  value    9.868875797652718e-06  ref                   None  tol  0.0001  ok True  info None
+      lamp's current changed by the filament's warming, at most | 157.4 µJ to 10000 s, all kept by the filament (none radiated): it warms by at most 1322 mK and its resistance changes by 0.00582; the current, set by the lamp's 1.875 Ω in series with the wires' 2Z₀ = 1104 Ω, by at most that × R/(R + 2Z₀): the lamp may be taken as a resistor
+check late         value   1.5174622371549873e-05  ref                   None  tol    None  ok None  info True
+      thin wires against the line theory from 74.99 s to 10000 s | the largest relative difference after the loop is at rest: the rounding floor of the method of moments' inversion at these times, about 10⁻⁴ (the engine's thin_wires: 10⁻⁵–6·10⁻⁵ measured; the value differs between computers); shown, not a pass or a failure
+check modes        value      0.09116795996907402  ref    0.09116795996907404  tol   1e-09  ok None  info True
+      lamp's current = differential − common | the lamp's wire carries the line current less the antenna current (an identity of the decomposition)
+check r_loop       value       131623.31473757082  ref                   None  tol    None  ok None  info True
+      loop's DC resistance | four wires of half a light-second, 0.2195 mΩ/m each: no lamp can match it, so the DC current is 91.17 µA
+check talbot0      value        9.461576021863037  ref      9.461576861947727  tol  0.0001  ok None  info None
+      line theory at 1 ms by the line module's own inversion (Talbot) | tline.step_response (an ideal step, Talbot's contour) against the curve shown (de Hoog's inversion of the same loop with the 1.67 ns rise)
+check talbot1      value       0.3974969710725418  ref    0.39749697125014694  tol  0.0001  ok None  info None
+      line theory at 1 s by the line module's own inversion (Talbot) | tline.step_response (an ideal step, Talbot's contour) against the curve shown (de Hoog's inversion of the same loop with the 1.67 ns rise)
+check talbot2      value      0.09116797163414958  ref    0.09116797164287092  tol  0.0001  ok None  info None
+      line theory at 100 s by the line module's own inversion (Talbot) | tline.step_response (an ideal step, Talbot's contour) against the curve shown (de Hoog's inversion of the same loop with the 1.67 ns rise)
+check z0           value        552.2261222555588  ref                   None  tol    None  ok None  info True
+      characteristic impedance of the two wires | (η₀/π)·acosh(D/2a) for D = 0.5 m and a = 5 mm (exact for perfect conductors)
+
+copper: 105 samples (1397 s)
+t 1.000000e-09  i_lamp 5.0014e-10  i_tl 7.092164  ratio 7.052009e-11  i_comm 10.26802  i_lumped 5.244074e-09  e_lamp 0.0  dT_lamp 0.0  i_far_tl 0.0
+t 1.333521e-09  i_lamp 3.051747e-10  i_tl 9.805883  ratio 3.11216e-11  i_comm 12.89957  i_lumped 1.095456e-08  e_lamp 9.705006e-29  dT_lamp 0.0  i_far_tl 0.0
+t 1.778279e-09  i_lamp 0.01669193  i_tl 10.84577  ratio 0.001539027  i_comm 12.13954  i_lumped 2.038121e-08  e_lamp 7.441621e-15  dT_lamp 0.0  i_far_tl 0.0
+t 2.371374e-09  i_lamp 0.6463151  i_tl 10.84549  ratio 0.05959296  i_comm 10.36301  i_lumped 3.326928e-08  e_lamp 7.028985e-11  dT_lamp 5.684e-10  i_far_tl 0.0
+t 3.162278e-09  i_lamp 2.304607  i_tl 10.84521  ratio 0.2125  i_comm 8.648854  i_lumped 5.045579e-08  e_lamp 3.082866e-09  dT_lamp 2.592e-08  i_far_tl 0.0
+t 4.216965e-09  i_lamp 3.327306  i_tl 10.8449  ratio 0.3068084  i_comm 7.53943  i_lumped 7.337438e-08  e_lamp 1.885754e-08  dT_lamp 1.585e-07  i_far_tl 0.0
+t 5.623413e-09  i_lamp 3.946644  i_tl 10.84455  ratio 0.3639286  i_comm 6.91428  i_lumped 1.039368e-07  e_lamp 5.393126e-08  dT_lamp 4.532e-07  i_far_tl 0.0
+t 7.498942e-09  i_lamp 4.485306  i_tl 10.84417  ratio 0.4136146  i_comm 6.370481  i_lumped 1.446924e-07  e_lamp 1.167192e-07  dT_lamp 9.808e-07  i_far_tl 0.0
+t 1.000000e-08  i_lamp 4.9359  i_tl 10.84373  ratio 0.4551848  i_comm 5.917866  i_lumped 1.990409e-07  e_lamp 2.211497e-07  dT_lamp 1.858e-06  i_far_tl 0.0
+t 1.333521e-08  i_lamp 5.319865  i_tl 10.84323  ratio 0.4906164  i_comm 5.532534  i_lumped 2.715156e-07  e_lamp 3.860599e-07  dT_lamp 3.244e-06  i_far_tl 0.0
+t 1.778279e-08  i_lamp 5.652605  i_tl 10.84266  ratio 0.5213303  i_comm 5.198611  i_lumped 3.681622e-07  e_lamp 6.376506e-07  dT_lamp 5.358e-06  i_far_tl 0.0
+t 2.371374e-08  i_lamp 5.944805  i_tl 10.842  ratio 0.5483127  i_comm 4.905251  i_lumped 4.970424e-07  e_lamp 1.012309e-06  dT_lamp 8.507e-06  i_far_tl 0.0
+t 3.162278e-08  i_lamp 6.204105  i_tl 10.84124  ratio 0.5722687  i_comm 4.644758  i_lumped 6.689065e-07  e_lamp 1.560403e-06  dT_lamp 1.311e-05  i_far_tl 0.0
+t 4.216965e-08  i_lamp 6.436166  i_tl 10.84038  ratio 0.5937216  i_comm 4.411437  i_lumped 8.980905e-07  e_lamp 2.351419e-06  dT_lamp 1.976e-05  i_far_tl 0.0
+t 5.623413e-08  i_lamp 6.645302  i_tl 10.83938  ratio 0.6130704  i_comm 4.200947  i_lumped 1.203711e-06  e_lamp 3.480952e-06  dT_lamp 2.925e-05  i_far_tl 0.0
+t 7.498942e-08  i_lamp 6.834875  i_tl 10.83823  ratio 0.6306268  i_comm 4.009899  i_lumped 1.611262e-06  e_lamp 5.080163e-06  dT_lamp 4.269e-05  i_far_tl 0.0
+t 1.000000e-07  i_lamp 7.007559  i_tl 10.8369  ratio 0.6466389  i_comm 3.835592  i_lumped 2.154736e-06  e_lamp 7.328593e-06  dT_lamp 6.158e-05  i_far_tl 0.0
+t 1.333521e-07  i_lamp 7.165512  i_tl 10.83536  ratio 0.661308  i_comm 3.675834  i_lumped 2.879466e-06  e_lamp 1.04715e-05  dT_lamp 8.799e-05  i_far_tl 0.0
+t 1.778279e-07  i_lamp 7.310502  i_tl 10.83359  ratio 0.6747995  i_comm 3.528824  i_lumped 3.8459e-06  e_lamp 1.484328e-05  dT_lamp 0.0001247  i_far_tl 0.0
+t 2.371374e-07  i_lamp 7.443991  i_tl 10.83155  ratio 0.6872511  i_comm 3.393059  i_lumped 5.134644e-06  e_lamp 2.089908e-05  dT_lamp 0.0001756  i_far_tl 0.0
+t 3.162278e-07  i_lamp 7.5672  i_tl 10.82918  ratio 0.6987785  i_comm 3.267273  i_lumped 6.853183e-06  e_lamp 2.925742e-05  dT_lamp 0.0002459  i_far_tl 0.0
+t 4.216965e-07  i_lamp 7.681153  i_tl 10.82645  ratio 0.7094803  i_comm 3.15039  i_lumped 9.144842e-06  e_lamp 4.075766e-05  dT_lamp 0.0003425  i_far_tl 0.0
+t 5.623413e-07  i_lamp 7.786714  i_tl 10.82329  ratio 0.7194404  i_comm 3.041486  i_lumped 1.220073e-05  e_lamp 5.653726e-05  dT_lamp 0.0004751  i_far_tl 0.0
+t 7.498942e-07  i_lamp 7.884612  i_tl 10.81964  ratio 0.7287313  i_comm 2.939763  i_lumped 1.627566e-05  e_lamp 7.813578e-05  dT_lamp 0.0006566  i_far_tl 0.0
+t 1.000000e-06  i_lamp 7.975461  i_tl 10.81542  ratio 0.7374158  i_comm 2.844529  i_lumped 2.170938e-05  e_lamp 0.0001076344  dT_lamp 0.0009045  i_far_tl 0.0
+t 1.333521e-06  i_lamp 8.059775  i_tl 10.81053  ratio 0.7455484  i_comm 2.755175  i_lumped 2.895487e-05  e_lamp 0.0001478435  dT_lamp 0.001242  i_far_tl 0.0
+t 1.778279e-06  i_lamp 8.137981  i_tl 10.80488  ratio 0.7531767  i_comm 2.671169  i_lumped 3.861598e-05  e_lamp 0.0002025533  dT_lamp 0.001702  i_far_tl 0.0
+t 2.371374e-06  i_lamp 8.210427  i_tl 10.79833  ratio 0.7603424  i_comm 2.592039  i_lumped 5.149768e-05  e_lamp 0.0002768707  dT_lamp 0.002327  i_far_tl 0.0
+t 3.162278e-06  i_lamp 8.277384  i_tl 10.79074  ratio 0.7670821  i_comm 2.517366  i_lumped 6.867288e-05  e_lamp 0.0003776684  dT_lamp 0.003174  i_far_tl 0.0
+t 4.216965e-06  i_lamp 8.339058  i_tl 10.78195  ratio 0.7734278  i_comm 2.446777  i_lumped 9.157133e-05  e_lamp 0.0005141854  dT_lamp 0.004321  i_far_tl 0.0
+t 5.623413e-06  i_lamp 8.395583  i_tl 10.77175  ratio 0.7794076  i_comm 2.379937  i_lumped 0.000122098  e_lamp 0.0006988271  dT_lamp 0.005872  i_far_tl 0.0
+t 7.498942e-06  i_lamp 8.447027  i_tl 10.75991  ratio 0.7850461  i_comm 2.316545  i_lumped 0.00016279  e_lamp 0.0009482307  dT_lamp 0.007968  i_far_tl 0.0
+t 1.000000e-05  i_lamp 8.493385  i_tl 10.74616  ratio 0.7903645  i_comm 2.256331  i_lumped 0.0002170253  e_lamp 0.001284679  dT_lamp 0.0108  i_far_tl 0.0
+t 1.333521e-05  i_lamp 8.534577  i_tl 10.73017  ratio 0.7953812  i_comm 2.199049  i_lumped 0.000289299  e_lamp 0.001737977  dT_lamp 0.0146  i_far_tl 0.0
+t 1.778279e-05  i_lamp 8.570442  i_tl 10.71156  ratio 0.8001116  i_comm 2.144473  i_lumped 0.0003855882  e_lamp 0.002347924  dT_lamp 0.01973  i_far_tl 0.0
+t 2.371374e-05  i_lamp 8.600723  i_tl 10.68986  ratio 0.8045684  i_comm 2.092398  i_lumped 0.0005138332  e_lamp 0.003167578  dT_lamp 0.02662  i_far_tl 0.0
+t 3.162278e-05  i_lamp 8.625054  i_tl 10.66452  ratio 0.8087618  i_comm 2.042635  i_lumped 0.0006845688  e_lamp 0.004267531  dT_lamp 0.03586  i_far_tl 0.0
+t 4.216965e-05  i_lamp 8.642942  i_tl 10.63487  ratio 0.8126987  i_comm 1.995009  i_lumped 0.0009117483  e_lamp 0.005741489  dT_lamp 0.04825  i_far_tl 0.0
+t 5.623413e-05  i_lamp 8.653731  i_tl 10.60009  ratio 0.8163831  i_comm 1.949354  i_lumped 0.00121381  e_lamp 0.007713499  dT_lamp 0.06482  i_far_tl 0.0
+t 7.498942e-05  i_lamp 8.656568  i_tl 10.55917  ratio 0.8198155  i_comm 1.905513  i_lumped 0.001615043  e_lamp 0.01034725  dT_lamp 0.08695  i_far_tl 0.0
+t 1.000000e-04  i_lamp 8.65034  i_tl 10.51084  ratio 0.8229919  i_comm 1.863337  i_lumped 0.002147313  e_lamp 0.01385785  dT_lamp 0.1164  i_far_tl 0.0
+t 1.333521e-04  i_lamp 8.633586  i_tl 10.45351  ratio 0.8259031  i_comm 1.822675  i_lumped 0.002852188  e_lamp 0.01852662  dT_lamp 0.1557  i_far_tl 0.0
+t 1.778279e-04  i_lamp 8.604354  i_tl 10.38506  ratio 0.828532  i_comm 1.783376  i_lumped 0.003783477  e_lamp 0.02471901  dT_lamp 0.2077  i_far_tl 0.0
+t 2.371374e-04  i_lamp 8.559942  i_tl 10.30263  ratio 0.8308504  i_comm 1.745274  i_lumped 0.005010111  e_lamp 0.03290557  dT_lamp 0.2765  i_far_tl 0.0
+t 3.162278e-04  i_lamp 8.496431  i_tl 10.2021  ratio 0.8328116  i_comm 1.708178  i_lumped 0.006619107  e_lamp 0.04368447  dT_lamp 0.3671  i_far_tl 0.0
+t 4.216965e-04  i_lamp 8.407992  i_tl 10.07743  ratio 0.8343391  i_comm 1.671853  i_lumped 0.008718084  e_lamp 0.0578013  dT_lamp 0.4857  i_far_tl 0.0
+t 5.623413e-04  i_lamp 8.286338  i_tl 9.920015  ratio 0.8353151  i_comm 1.636001  i_lumped 0.01143627  e_lamp 0.0761576  dT_lamp 0.64  i_far_tl 0.0
+t 7.498942e-04  i_lamp 8.120857  i_tl 9.718905  ratio 0.8355733  i_comm 1.60027  i_lumped 0.01492211  e_lamp 0.0997946  dT_lamp 0.8386  i_far_tl 0.0
+t 1.000000e-03  i_lamp 7.899424  i_tl 9.461577  ratio 0.8348951  i_comm 1.564264  i_lumped 0.01933462  e_lamp 0.1298343  dT_lamp 1.091  i_far_tl 0.0
+t 1.333521e-03  i_lamp 7.609395  i_tl 9.13494  ratio 0.8329989  i_comm 1.52753  i_lumped 0.02482406  e_lamp 0.1673563  dT_lamp 1.406  i_far_tl 0.0
+t 1.778279e-03  i_lamp 7.238707  i_tl 8.726405  ratio 0.8295176  i_comm 1.489542  i_lumped 0.03149729  e_lamp 0.2131885  dT_lamp 1.791  i_far_tl 0.0
+t 2.371374e-03  i_lamp 6.777757  i_tl 8.225744  ratio 0.8239689  i_comm 1.449672  i_lumped 0.03936373  e_lamp 0.2676022  dT_lamp 2.249  i_far_tl 0.0
+t 3.162278e-03  i_lamp 6.22262  i_tl 7.628284  ratio 0.81573  i_comm 1.407171  i_lumped 0.0482645  e_lamp 0.3299508  dT_lamp 2.773  i_far_tl 5.333951e-194
+t 4.216965e-03  i_lamp 5.57941  i_tl 6.939265  ratio 0.8040347  i_comm 1.361168  i_lumped 0.05780135  e_lamp 0.3983687  dT_lamp 3.348  i_far_tl 1.786295e-193
+t 5.623413e-03  i_lamp 4.868658  i_tl 6.178227  ratio 0.7880349  i_comm 1.310676  i_lumped 0.06730546  e_lamp 0.4697397  dT_lamp 3.947  i_far_tl 6.471829e-193
+t 7.498942e-03  i_lamp 4.127369  i_tl 5.381096  ratio 0.7670127  i_comm 1.254626  i_lumped 0.07590786  e_lamp 0.5401499  dT_lamp 4.539  i_far_tl 2.549291e-192
+t 1.000000e-02  i_lamp 3.405461  i_tl 4.596703  ratio 0.7408486  i_comm 1.191941  i_lumped 0.08276109  e_lamp 0.6058458  dT_lamp 5.091  i_far_tl 8.249504e-76
+t 1.333521e-02  i_lamp 2.754496  i_tl 3.875653  ratio 0.7107179  i_comm 1.121676  i_lumped 0.08737189  e_lamp 0.6643349  dT_lamp 5.583  i_far_tl 1.249751e-75
+t 1.778279e-02  i_lamp 2.211478  i_tl 3.254341  ratio 0.6795471  i_comm 1.04323  i_lumped 0.08985332  e_lamp 0.7149942  dT_lamp 6.008  i_far_tl 2.124042e-75
+t 2.371374e-02  i_lamp 1.787038  i_tl 2.743443  ratio 0.6513851  i_comm 0.9566519  i_lumped 0.09084849  e_lamp 0.7588153  dT_lamp 6.376  i_far_tl 4.148331e-75
+t 3.162278e-02  i_lamp 1.467364  i_tl 2.330197  ratio 0.6297166  i_comm 0.8629893  i_lumped 0.09111964  e_lamp 0.7975764  dT_lamp 6.702  i_far_tl 1.483265e-33
+t 4.216965e-02  i_lamp 1.227884  i_tl 1.992377  ratio 0.6162908  i_comm 0.7645839  i_lumped 0.09116413  e_lamp 0.8330822  dT_lamp 7.001  i_far_tl 3.297624e-33
+t 5.623413e-02  i_lamp 1.045799  i_tl 1.710876  ratio 0.6112653  i_comm 0.6651213  i_lumped 0.09116784  e_lamp 0.8668223  dT_lamp 7.284  i_far_tl 8.780587e-33
+t 7.498942e-02  i_lamp 0.9037641  i_tl 1.472964  ratio 0.6135683  i_comm 0.5692155  i_lumped 0.09116796  e_lamp 0.8999372  dT_lamp 7.562  i_far_tl 2.849997e-32
+t 1.000000e-01  i_lamp 0.7888109  i_tl 1.270251  ratio 0.6209881  i_comm 0.4814396  i_lumped 0.09116796  e_lamp 0.9332455  dT_lamp 7.842  i_far_tl 2.125711e-17
+t 1.333521e-01  i_lamp 0.6916096  i_tl 1.096684  ratio 0.6306368  i_comm 0.4050669  i_lumped 0.09116796  e_lamp 0.9672366  dT_lamp 8.128  i_far_tl 3.5487e-17
+t 1.778279e-01  i_lamp 0.6064069  i_tl 0.9475958  ratio 0.6399425  i_comm 0.341179  i_lumped 0.09116796  e_lamp 1.002083  dT_lamp 8.421  i_far_tl 6.635466e-17
+t 2.371374e-01  i_lamp 0.5304722  i_tl 0.8192492  ratio 0.6475102  i_comm 0.2887674  i_lumped 0.09116796  e_lamp 1.037724  dT_lamp 8.72  i_far_tl 1.400639e-16
+t 3.162278e-01  i_lamp 0.4628343  i_tl 0.7085851  ratio 0.6531809  i_comm 0.2457423  i_lumped 0.09116796  e_lamp 1.074  dT_lamp 9.025  i_far_tl 4.778852e-13
+t 4.216965e-01  i_lamp 0.4030335  i_tl 0.6130593  ratio 0.6574135  i_comm 0.2100185  i_lumped 0.09116796  e_lamp 1.110752  dT_lamp 9.334  i_far_tl 5.414739e-13
+t 5.623413e-01  i_lamp 0.3505214  i_tl 0.5305329  ratio 0.6606969  i_comm 0.1800051  i_lumped 0.09116796  e_lamp 1.14787  dT_lamp 9.646  i_far_tl 6.318108e-13
+t 7.498942e-01  i_lamp 0.3046098  i_tl 0.4591934  ratio 0.6633584  i_comm 0.1545782  i_lumped 0.09116796  e_lamp 1.185279  dT_lamp 9.96  i_far_tl 1.133927e-10
+t 1.000000e+00  i_lamp 0.2645723  i_tl 0.397497  ratio 0.6655958  i_comm 0.13292  i_lumped 0.09116796  e_lamp 1.222933  dT_lamp 10.28  i_far_tl 9.332643e-08
+t 1.333521e+00  i_lamp 0.2304641  i_tl 0.3441223  ratio 0.6697159  i_comm 0.1136525  i_lumped 0.09116796  e_lamp 1.260923  dT_lamp 10.6  i_far_tw 6.427729e-06  i_far_tl 6.442192e-06
+t 1.778279e+00  i_lamp 0.203098  i_tl 0.2979354  ratio 0.6816847  i_comm 0.09483249  i_lumped 0.09116796  e_lamp 1.299814  dT_lamp 10.92  i_far_tw 0.0001167661  i_far_tl 0.0001167397
+t 2.371374e+00  i_lamp 0.1825825  i_tl 0.2579612  ratio 0.7077905  i_comm 0.07537376  i_lumped 0.09116796  e_lamp 1.340909  dT_lamp 11.27  i_far_tw 0.0009049394  i_far_tl 0.0009052268
+t 3.162278e+00  i_lamp 0.1676895  i_tl 0.223359  ratio 0.7507624  i_comm 0.05566435  i_lumped 0.09116796  e_lamp 1.386171  dT_lamp 11.65  i_far_tw 0.003920861  i_far_tl 0.003920443
+t 4.216965e+00  i_lamp 0.156227  i_tl 0.1934042  ratio 0.8077743  i_comm 0.03717302  i_lumped 0.09116796  e_lamp 1.437833  dT_lamp 12.08  i_far_tw 0.01120159  i_far_tl 0.01119831
+t 5.623413e+00  i_lamp 0.1457763  i_tl 0.1674777  ratio 0.8704222  i_comm 0.02169765  i_lumped 0.09116796  e_lamp 1.497724  dT_lamp 12.59  i_far_tw 0.02360316  i_far_tl 0.02360222
+t 7.498942e+00  i_lamp 0.134529  i_tl 0.1451152  ratio 0.9270497  i_comm 0.01058308  i_lumped 0.09116796  e_lamp 1.566481  dT_lamp 13.16  i_far_tw 0.03973713  i_far_tl 0.03973538
+t 1.000000e+01  i_lamp 0.1221486  i_tl 0.1262141  ratio 0.9677886  i_comm 0.004062652  i_lumped 0.09116796  e_lamp 1.643286  dT_lamp 13.81  i_far_tw 0.05660147  i_far_tl 0.05659907
+t 1.333521e+01  i_lamp 0.1100826  i_tl 0.1112198  ratio 0.9897749  i_comm 0.001134291  i_lumped 0.09116796  e_lamp 1.727085  dT_lamp 14.51  i_far_tw 0.07117091  i_far_tl 0.07116812
+t 1.778279e+01  i_lamp 0.100543  i_tl 0.1007509  ratio 0.9979369  i_comm 0.0002063092  i_lumped 0.09116796  e_lamp 1.819087  dT_lamp 15.29  i_far_tw 0.08158925  i_far_tl 0.08158772
+t 2.371374e+01  i_lamp 0.09473108  i_tl 0.09475313  ratio 0.9997673  i_comm 2.12825e-05  i_lumped 0.09116796  e_lamp 1.92474  dT_lamp 16.17  i_far_tw 0.08758361  i_far_tl 0.08758284
+t 3.162278e+01  i_lamp 0.0921338  i_tl 0.09213442  ratio 0.9999932  i_comm 1.060889e-06  i_lumped 0.09116796  e_lamp 2.053983  dT_lamp 17.26  i_far_tw 0.09020104  i_far_tl 0.0902015
+t 4.216965e+01  i_lamp 0.09133548  i_tl 0.09133622  ratio 0.9999919  i_comm 3.926392e-08  i_lumped 0.09116796  e_lamp 2.220286  dT_lamp 18.66  i_far_tw 0.09099934  i_far_tl 0.0909997
+t 5.623413e+01  i_lamp 0.09118437  i_tl 0.09118431  ratio 1.000001  i_comm -2.416416e-08  i_lumped 0.09116796  e_lamp 2.439841  dT_lamp 20.5  i_far_tw 0.09115155  i_far_tl 0.09115161
+t 7.498942e+01  i_lamp 0.09116885  i_tl 0.09116869  ratio 1.000002  i_comm -2.924376e-08  i_lumped 0.09116796  e_lamp 2.732109  dT_lamp 22.96  i_far_tw 0.09116707  i_far_tl 0.09116723
+t 1.000000e+02  i_lamp 0.09116738  i_tl 0.09116797  ratio 0.9999935  i_comm -1.551748e-07  i_lumped 0.09116796  e_lamp 3.121785  dT_lamp 26.23  i_far_tw 0.09116845  i_far_tl 0.09116795
+t 1.333521e+02  i_lamp 0.09116684  i_tl 0.09116796  ratio 0.9999877  i_comm 1.113382e-07  i_lumped 0.09116796  e_lamp 3.641416  dT_lamp 30.6  i_far_tw 0.09116898  i_far_tl 0.09116796
+t 1.778279e+02  i_lamp 0.09116791  i_tl 0.09116796  ratio 0.9999995  i_comm 2.805653e-10  i_lumped 0.09116796  e_lamp 4.334358  dT_lamp 36.42  i_far_tw 0.091168  i_far_tl 0.09116796
+t 2.371374e+02  i_lamp 0.09116795  i_tl 0.09116796  ratio 0.9999999  i_comm 1.79796e-08  i_lumped 0.09116796  e_lamp 5.258423  dT_lamp 44.19  i_far_tw 0.09116795  i_far_tl 0.09116796
+t 3.162278e+02  i_lamp 0.09116816  i_tl 0.09116796  ratio 1.000002  i_comm -2.237257e-07  i_lumped 0.09116796  e_lamp 6.490686  dT_lamp 54.54  i_far_tw 0.0911676  i_far_tl 0.09116796
+t 4.216965e+02  i_lamp 0.09116934  i_tl 0.09116796  ratio 1.000015  i_comm -8.54193e-07  i_lumped 0.09116796  e_lamp 8.133962  dT_lamp 68.35  i_far_tw 0.09116796  i_far_tl 0.09116796
+t 5.623413e+02  i_lamp 0.09116795  i_tl 0.09116796  ratio 0.9999999  i_comm 1.327841e-09  i_lumped 0.09116796  e_lamp 10.3253  dT_lamp 86.76  i_far_tw 0.09116796  i_far_tl 0.09116796
+t 7.498942e+02  i_lamp 0.09116798  i_tl 0.09116796  ratio 1.0  i_comm 2.400672e-09  i_lumped 0.09116796  e_lamp 13.24745  dT_lamp 111.3  i_far_tw 0.09116793  i_far_tl 0.09116796
+t 1.000000e+03  i_lamp 0.09116801  i_tl 0.09116796  ratio 1.000001  i_comm 1.048061e-08  i_lumped 0.09116796  e_lamp 17.1442  dT_lamp 144.1  i_far_tw 0.0911679  i_far_tl 0.09116796
+t 1.333521e+03  i_lamp 0.09116806  i_tl 0.09116796  ratio 1.000001  i_comm 1.260433e-07  i_lumped 0.09116796  e_lamp 22.34061  dT_lamp 187.7  i_far_tw 0.09116774  i_far_tl 0.09116796
+t 1.778279e+03  i_lamp 0.09116796  i_tl 0.09116796  ratio 1.0  i_comm -1.260284e-09  i_lumped 0.09116796  e_lamp 29.27013  dT_lamp 246.0  i_far_tw 0.09116796  i_far_tl 0.09116796
+t 2.371374e+03  i_lamp 0.09116796  i_tl 0.09116796  ratio 1.0  i_comm 1.14696e-10  i_lumped 0.09116796  e_lamp 38.51078  dT_lamp 323.6  i_far_tw 0.09116796  i_far_tl 0.09116796
+t 3.162278e+03  i_lamp 0.09116796  i_tl 0.09116796  ratio 1.0  i_comm 7.660996e-10  i_lumped 0.09116796  e_lamp 50.83339  dT_lamp 427.1  i_far_tw 0.09116799  i_far_tl 0.09116796
+t 4.216965e+03  i_lamp 0.09116817  i_tl 0.09116796  ratio 1.000002  i_comm 4.220651e-08  i_lumped 0.09116796  e_lamp 67.26589  dT_lamp 565.2  i_far_tw 0.0911681  i_far_tl 0.09116796
+t 5.623413e+03  i_lamp 0.09116796  i_tl 0.09116796  ratio 1.0  i_comm -1.17981e-09  i_lumped 0.09116796  e_lamp 89.17897  dT_lamp 749.3  i_far_tw 0.09116796  i_far_tl 0.09116796
+t 7.498942e+03  i_lamp 0.09116793  i_tl 0.09116796  ratio 0.9999997  i_comm -7.933948e-10  i_lumped 0.09116796  e_lamp 118.4005  dT_lamp 994.8  i_far_tw 0.09116799  i_far_tl 0.09116796
+t 1.000000e+04  i_lamp 0.09116796  i_tl 0.09116796  ratio 1.0  i_comm -7.586784e-09  i_lumped 0.09116796  e_lamp 157.368  dT_lamp 1322.0  i_far_tw 0.09116797  i_far_tl 0.09116796
+lamp energy to 10000 s: power law 157.367969 uJ, old trapezoid in ln t 158.441517 uJ
+line theory's lamp energy (power law, same samples): 158.793677 uJ
+all checks pass (1397 s)

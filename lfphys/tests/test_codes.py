@@ -54,7 +54,8 @@ FROZEN = {
     "slit.overlap", "tline.bad_line", "tline.fit_failed", "tline.no_ac", "tline.no_history",
     "tline.reflections", "water.out_of_range", "worldline.boost_order",
     "thin_wires.bad_geometry", "thin_wires.segment_short", "thin_wires.bad_time",
-    "thin_wires.inversion_failed", "circuit.singular_restart",
+    "thin_wires.inversion_failed", "circuit.singular_restart", "circuit.stall", "circuit.event_location",
+    "fdtd.exact_flux", "fdtd.flux_near_wire",
 }
 
 

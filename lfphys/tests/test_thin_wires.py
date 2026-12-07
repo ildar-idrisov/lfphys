@@ -301,22 +301,61 @@ def test_hand_over_is_causal_for_thick_wires():
         TW.LongCircuit(resistivity=None, source=TW.RampStep(1.0), t_switch=1.01)   # perfect wires: the echo returns
 
 
+def test_the_loop_has_no_low_frequency_breakdown():
+    """[error in earlier] (review EX3-lines E3) The method of moments' Z = s µ₀ A + P/(s ε₀) + Z_int G was solved whole:
+    a constant loop current lies in the null space of P/(s ε₀), whose rounding (cond Z ≈ 1/s²) swamped the loop's
+    own terms below |s| ~ 10⁻⁴ s⁻¹ (the lamp's current 0.62 off at s = 10⁻⁹, the sign of the difference from the line
+    theory alternating from 10⁻⁶ down). Solved by the loop and the charges apart (``WireMoM._solve_loop_charge``), the
+    finite light-second loop's lamp current approaches the line theory's (two shorted lossy lines) with a difference
+    proportional to s (the common mode's charging: −1.62·10⁻⁴ at s = 10⁻⁶, −1.65·10⁻⁷ at 10⁻⁹), and at s = 10⁻¹² the
+    DC loop V/(R + R′ × the path, the far ends' 2 × 1 m included) to 1e-9; a random 10⁻¹⁵ change of the matrices'
+    entries moves the result by 2·10⁻⁹ at 10⁻⁶ and 3·10⁻¹⁵ at 10⁻¹² (it was 5·10⁻³ and 1)."""
+    lc = _light_second()
+    loop, src = lc.loop, lc.loop.source
+    rng = np.random.default_rng(5)
+    d = {}
+    for s in (1e-6, 1e-9, 1e-12):
+        w, ib, it = loop.mesh(loop.cap_for(s, s))
+        zi = complex(loop.z_int(np.array([s]))[0])
+        rid = {int(n): c for c, n in enumerate(w.rows)}
+        za, zq = w.matrix_parts(s, zi)
+        za[rid[it], rid[it]] += R_COLD
+        rhs = np.zeros(len(w.rows), complex)
+        rhs[rid[ib]] = complex(src.laplace(s))
+        i_lamp = w._solve_loop_charge(za, zq, rhs)[rid[it]]
+        assert i_lamp == pytest.approx(w.solve(s, {ib: rhs[rid[ib]]}, {ib: 0.0, it: R_COLD}, zi)[it], rel=1e-14)
+        d[s] = (i_lamp / loop.tem_laplace(s) - 1).real
+        pert = [w._solve_loop_charge(*(z * (1 + 1e-15 * rng.standard_normal(z.shape)) for z in (za, zq)), rhs)[rid[it]]
+                for _ in range(2)]
+        assert max(abs(p / i_lamp - 1) for p in pert) < 1e-5 * s ** 0.5 + 1e-12
+        if s == 1e-12:
+            path = 4 * HALF_LIGHT_SECOND + 2 * 1.0
+            dc = 1.0 / (R_COLD + RHO / (math.pi * A * A) * path)
+            assert (s * i_lamp).real == pytest.approx(dc, rel=1e-9)
+    assert -2e-4 < d[1e-6] < -1.4e-4
+    assert d[1e-9] / d[1e-6] == pytest.approx(1e-3, rel=0.05)
+
+
 def test_light_second_late_time_is_the_line_and_the_dc_limit():
     """At 1000 s and 10⁴ s the common mode has gone (the far ends have charged the wires' dipole): the finite loop's lamp current
-    equals the line theory's (``tline``: two shorted lossy lines) and the DC limit V/(R + 4R′L) to 1e-4; at 100 s the
-    antenna mode still takes a quarter (lamp/line 0.761, convergence measured: n_per_length 8 → 16 and M 20 → 26)."""
+    equals the line theory's (``tline``: two shorted lossy lines) and the DC limit V/(R + 4R′L) to the rounding floor
+    of the inversion there, 3e-4 (review EX3-lines E4: the Laplace samples at |s| ~ 10⁻³ carry 10⁻⁷–10⁻⁶ of rounding,
+    which de Hoog's e^(γt) multiplies by up to 316 at a window's last time; measured 1e-5–6e-5 across meshes and up to
+    1.8e-4 with the matrices' entries changed by a random 10⁻¹⁵, about ten times the rounding); at 100 s the antenna
+    mode still takes a quarter (lamp/line 0.761). At 10⁶ s, where the old solve was 5e-3 off (E3), the DC limit to
+    1e-5 (measured 9e-8; 7e-7 with the 10⁻¹⁵ change)."""
     lc = _light_second()
-    t = np.array([100.0, 1000.0, 1e4])
+    t = np.array([100.0, 1000.0, 1e4, 1e6])
     r = lc.loop.response(t)
     tem = TW.invert(lc.loop.tem_laplace, t)
     dc = 1.0 / (R_COLD + 4 * RHO / (math.pi * A * A) * HALF_LIGHT_SECOND)
-    assert r["I_load"][1] == pytest.approx(tem[1], rel=1e-4)
-    assert r["I_load"][1] == pytest.approx(dc, rel=1e-4)
-    assert abs(r["I_common"][1]) < 1e-4 * r["I_load"][1]
+    assert r["I_load"][1] == pytest.approx(tem[1], rel=3e-4)
+    assert r["I_load"][1] == pytest.approx(dc, rel=3e-4)
+    assert abs(r["I_common"][1]) < 3e-4 * r["I_load"][1]
     assert r["I_load"][0] / tem[0] == pytest.approx(0.7607, abs=2e-3)
-    # no marching, no late-time growth: at 10⁴ s still the DC limit (the inversion's error grows only as |s| → 0:
-    # measured 3e-5 at 10⁴ s, 2e-4 at 10⁵ s, 5e-3 at 10⁶ s)
-    assert r["I_load"][2] == pytest.approx(dc, rel=1e-4)
+    # no marching, no late-time growth
+    assert r["I_load"][2] == pytest.approx(dc, rel=3e-4)
+    assert r["I_load"][3] == pytest.approx(dc, rel=1e-5)
 
 
 # ------------------------------------------------------------------------------------------------ refusals

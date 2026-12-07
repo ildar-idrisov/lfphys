@@ -1,0 +1,6 @@
+I_L +6.0 A dead    0 ns: through 17.3400 A at 28.0 ns, 132.88 nC, 53.13 uJ; tellegen 8.47e-07; 9 s
+I_L +6.0 A dead  100 ns: through 0.0000 A at 8.5 ns, 0.00 nC, 0.00 uJ; tellegen 4.11e-08; 9 s
+I_L +6.0 A dead  300 ns: through 0.0000 A at 8.5 ns, 0.00 nC, 0.00 uJ; tellegen 4.11e-08; 9 s
+I_L +2.0 A dead    0 ns: through 19.1155 A at 29.5 ns, 145.98 nC, 58.37 uJ; tellegen 5.21e-08; 7 s
+I_L +2.0 A dead  100 ns: through 0.0000 A at 105.0 ns, 0.00 nC, 0.00 uJ; tellegen 3.34e-08; 9 s
+I_L +2.0 A dead  300 ns: through 0.0000 A at 9.5 ns, 0.00 nC, 0.00 uJ; tellegen 2.84e-08; 10 s

@@ -71,15 +71,16 @@ def z0_theory(radius, D=1.0):
                                               (0.03, "lattice"), (0.001, "railton")])
 def test_two_wire_z0_with_the_given_radius(radius, constant):
     """D = 10 cells. The one-cell wire (radius None) has the lattice's radius 0.198506 dx; the lattice constant gives
-    a line's Z0 to 0.1 % for radii from 0.01 to 0.3 of the cell (m < 1 and m > 1); Railton et al.'s constant 0.6 %
-    and more above it (measured 2026-11-29: lattice −0.040…−0.048 %, Railton +0.63 % at a = 1 mm)."""
+    a line's Z0 to 0.05 % for radii from 0.01 to 0.3 of the cell (m < 1 and m > 1); Railton et al.'s constant 0.6 %
+    and more above it (measured 2026-12-06, review EX3-lines E5: lattice −0.0063 % (1 mm), −0.0072 % (5 mm), −0.027 %
+    (3 cm), the one-cell wire −0.019 %; Railton +0.66 % at a = 1 mm; the −0.040…−0.048 % quoted before were stale)."""
     dx = 0.1
     sim, v, i1, _ = line(dx, radius, constant=constant, length=2.5)
     sim.advance_to(6.5)
     a = radius if radius is not None else L.lattice_wire_radius(dx)
     err = plateau_z0(sim, v, i1, 4.0, 6.4) / z0_theory(a) - 1
     if constant == "lattice":
-        assert abs(err) < 1e-3, err
+        assert abs(err) < 5e-4, err
     else:
         assert 4e-3 < err < 1e-2, err
 
@@ -115,7 +116,7 @@ def test_tem_speed_and_line_constants():
 
 def test_z0_converges_in_dx():
     """1 mm wires 1 m apart at 10 and 20 cells per D: within the design's 1 % at 20 cells, and closer there
-    (measured −0.040 % at 10 cells, see the notes for 20)."""
+    (measured −0.0063 % at 10 cells and −0.0017 % at 20; review EX3-lines E5: «−0.040 %» was stale)."""
     errs = []
     for dx in (0.1, 0.05):
         sim, v, i1, _ = line(dx, 0.001, length=2.5)
@@ -312,6 +313,70 @@ def test_state_round_trip_with_wires_and_lumped_elements():
     assert np.array_equal(a.current(1)["I"], b.current(1)["I"])
     assert np.array_equal(a.voltage(2)["V"], b.voltage(2)["V"])
     assert len(a.describe()["wires"]) == 1 and len(a.describe()["lumped"]) == 2
+
+
+def test_poynting_theorem_on_a_box_round_a_lumped_resistor():
+    """(review EX3-lines W1) Poynting's theorem of the grid on a closed box round a lumped resistor in a thin wire (r14's
+    bench in small: two 1 mm wires 1 m apart, a hard source in the lower one, the resistor in the upper one; the box's
+    x faces cross the wire, where the field varies within a cell): box_energy(t_{n+1}) − box_energy(t_n) = −dt (the
+    exact flux out + the resistor's v·i) at every step, to the rounding (measured 6e-15 of the largest dt·flux). The
+    face-centred monitor broke this by up to 64 % of the inflow on r14's lamp; it is now refused there."""
+    dx = 0.1
+    sim = F.FDTD((4.0, 3.0, 4.0), dx, courant=0.5, boundary="pml", pml=F.PML(cells=12))
+    y0, zb, zt = 1.5, 1.5, 2.5
+    for z in (zb, zt):
+        sim.add_wire(F.ThinWire([(-1.0, y0, z), (5.0, y0, z)], radius=0.001))
+    xg = 2.0 + dx / 2
+    sim.add_lumped(F.VoltageSource((xg, y0, zb), "x", ramp(0.5), 1.0, R=0.0))
+    lamp = sim.add_lumped(F.Resistor((xg, y0, zt), "x", 28.8 / ETA0))
+    box = ((1.7, 1.2, 2.2), (2.4, 1.8, 2.8))
+    fb = sim.add_flux(box, exact=True)
+    with pytest.raises(ValueError) as e:
+        sim.add_flux(box)
+    assert code_of(e.value) == "fdtd.flux_near_wire"
+    U = [sim.box_energy(box)]
+    for _ in range(300):
+        sim.advance(1)
+        U.append(sim.box_energy(box))
+    fl, lp = sim.flux(fb), sim.lumped(lamp)
+    assert np.array_equal(fl["t"], lp["t"])                     # both at t_{n+1/2}
+    dtF = sim.dt * np.asarray(fl["power"])
+    res = np.diff(U) + dtF + sim.dt * np.asarray(lp["p"])
+    assert np.max(np.abs(res)) < 1e-12 * np.max(np.abs(dtF))
+    assert np.max(lp["p"]) > 1e-3 * np.max(np.abs(fl["power"]))  # the resistor takes a visible share
+
+
+@pytest.mark.parametrize("radius", [0.001, 0.03])
+def test_exact_flux_through_a_line_is_v_times_i(radius):
+    """(review EX3-lines W1) The power through a plane across a two-wire line: the scheme's own Poynting sum equals V·I
+    (V by the path of E, I by Ampère's loop), less the TEM power outside the plane's window, which the field of two
+    line charges gives in closed form (by Green's identity on the window's edge: 0.29 % for D = 1 m, the window 6 × 7
+    m; 0.56 % for 3 cm wires). Measured on the plateau: within 0.20 % (1 mm) and 0.45 % (3 cm) of that (the plateau's
+    V and I are measured half a cell and half a step apart), while the face-centred monitor (refused there now)
+    measured 23 % and 10 % less."""
+    dx, M = 0.1, 3.0
+    sim, v, i1, _ = line(dx, radius, length=2.5, M=M)
+    reg = ((1.5, 0.0, 0.0), (1.5, 2 * M, 2 * M + 1.0))
+    fe = sim.add_flux(reg, direction=+1, exact=True)
+    sim.advance_to(6.5)
+    V, I, P = sim.voltage(v), sim.current(i1), sim.flux(fe)
+    sv, si, sp = [(x["t"] > 4.0) & (x["t"] < 6.4) for x in (V, I, P)]
+    VI = abs(V["V"][sv].mean() * I["I"][si].mean())
+    # the two line charges at ±d about the line's centre, d² = (D/2)² − a² (exact for round wires); ∫ over the outside
+    # of the window of |∇φ|² = ∮ φ (−∂φ/∂n) along its edge (n out of the window), against the whole q V/ε
+    a, D, yc, zc = radius, 1.0, M, M + 0.5
+    d = math.sqrt((D / 2) ** 2 - a * a)
+    out = 0.0
+    for (y0_, z0_, y1_, z1_, ny, nz) in ((0, 0, 2 * M, 0, 0, -1), (2 * M, 0, 2 * M, 2 * M + D, 1, 0),
+                                         (2 * M, 2 * M + D, 0, 2 * M + D, 0, 1), (0, 2 * M + D, 0, 0, -1, 0)):
+        s = np.linspace(0.0, 1.0, 200001)
+        y, z = y0_ + (y1_ - y0_) * s, z0_ + (z1_ - z0_) * s
+        r1, r2 = (y - yc) ** 2 + (z - zc - d) ** 2, (y - yc) ** 2 + (z - zc + d) ** 2
+        phi = 0.5 * np.log(r2 / r1)
+        gn = ((y - yc) / r2 - (y - yc) / r1) * ny + ((z - zc + d) / r2 - (z - zc - d) / r1) * nz
+        out += -np.trapezoid(phi * gn, s) * math.hypot(y1_ - y0_, z1_ - z0_)
+    window = 1.0 - out / (2 * math.acosh(D / (2 * a)) * 2 * math.pi)
+    assert abs(P["power"][sp].mean() / VI / window - 1) < 1e-2
 
 
 def test_refusals():

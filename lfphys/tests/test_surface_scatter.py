@@ -16,7 +16,8 @@ def test_reflection_is_harveys_formula():
     """TIS = 1 - exp[-(4 pi cos(theta) sigma / lam)^2] (eq. (5)) and its smooth limit (eq. (6))."""
     for s, lam, th in ((2.0, 550.0, 0.0), (10.0, 633.0, 0.5), (60.0, 500.0, 0.2)):
         x = 4 * math.pi * math.cos(th) * s / lam
-        assert SS.tis_reflect(s, lam, th) == pytest.approx(1 - math.exp(-x * x), rel=1e-14)
+        # the reference by expm1: 1 - exp(-x^2) loses digits for small x (1.5e-14 at sigma = 2 nm, 550 nm)
+        assert SS.tis_reflect(s, lam, th) == pytest.approx(-math.expm1(-x * x), rel=1e-14, abs=0.0)
     assert SS.tis_reflect(1.0, 550.0) == pytest.approx((4 * math.pi / 550.0) ** 2, rel=1e-3)
 
 
@@ -30,7 +31,7 @@ def test_transmission_limits():
     th = 0.4
     ct = math.sqrt(1 - (math.sin(th) / n) ** 2)
     x = 2 * math.pi * 3.0 * (n * ct - math.cos(th)) / 600.0
-    assert SS.tis_transmit(3.0, n, 600.0, th) == pytest.approx(1 - math.exp(-x * x), rel=1e-14)
+    assert SS.tis_transmit(3.0, n, 600.0, th) == pytest.approx(-math.expm1(-x * x), rel=1e-14, abs=0.0)
     with pytest.raises(ValueError):
         SS.tis_transmit(3.0, 1.0, 600.0, 0.9, n0=1.5)
 

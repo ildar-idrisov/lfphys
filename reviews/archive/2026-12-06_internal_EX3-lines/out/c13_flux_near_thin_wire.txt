@@ -1,0 +1,11 @@
+(a) power through the cross-section against V*I, TEM plateau
+   radius None: flux +6.880678e-01, |V*I| 8.006882e-01, flux / VI - 1 = -1.407e-01
+   radius 0.001: flux +3.463124e-01, |V*I| 4.544339e-01, flux / VI - 1 = -2.379e-01
+   radius 0.005: flux +4.743304e-01, |V*I| 5.924129e-01, flux / VI - 1 = -1.993e-01
+   radius 0.03: flux +7.930443e-01, |V*I| 8.950501e-01, flux / VI - 1 = -1.140e-01
+
+(b) a closed box in free space between r14's wires
+   t =  2.000 m/c: E_in +6.669823e-04, U_box +6.518425e-04, (E_in - U)/U = +2.323e-02
+   t =  4.000 m/c: E_in +6.542565e-04, U_box +6.265209e-04, (E_in - U)/U = +4.427e-02
+   t =  8.000 m/c: E_in +6.755738e-04, U_box +6.194966e-04, (E_in - U)/U = +9.052e-02
+   t = 16.000 m/c: E_in +7.291586e-04, U_box +6.164880e-04, (E_in - U)/U = +1.828e-01

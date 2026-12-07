@@ -388,12 +388,77 @@ def test_axial_myopia_far_points_and_spectacles():
 
 
 def test_spectacle_lens_back_vertex_power():
-    for P in (-4.0, -1.0, 0.0, 2.0):
+    """The back-vertex power by the paraxial matrices (the second method) equals the requested one at any
+    thickness; a plus lens is thickened so that its edge keeps 1 mm (review EX3-optics F4: +4 … +10 D were refused
+    as edges thinner than 0.5 mm, even negative), the edge by ``rays.edge_thickness`` (the sags, independently)."""
+    for P in (-10.0, -4.0, -1.0, 0.0, 2.0, 3.5, 4.0, 6.0, 10.0):
         lens = E.spectacle_lens(P, 0.0, t=2.0)
         cp = RO.cardinal_points(R.System([lens]), LD)
         bvp = 1000.0 / cp["bfl"] if P else 1000.0 * cp["P"]
         assert bvp == pytest.approx(P, abs=1e-12)
         assert lens.surfaces()[1].z == 0.0
+        edge = R.edge_thickness(lens)
+        if P <= 2.0:  # minus lenses and weak plus lenses keep t = 2 mm (+2 D: edge 1.22 mm)
+            assert lens.t == 2.0 and edge >= 1.0
+        else:
+            assert lens.t > 2.0 and edge == pytest.approx(1.0, abs=1e-12)
+        kind = "plano" if P == 0 else ("plano-convex" if P > 0 else "plano-concave")
+        assert lens.name.endswith(kind)
+    R2 = (1.0 - R.Material("schott_n_bk7").n(LD)) / 0.01  # +10 D: the sphere's sag at 20 mm, plus the 1 mm edge
+    assert E.spectacle_lens(10.0, 0.0).t == pytest.approx(1.0 + abs(R2) - math.sqrt(R2 * R2 - 400.0), abs=1e-12)
+
+
+def test_the_accommodation_stays_where_the_model_eye_can_be_built():
+    """Review EX3-optics F5: the Arizona lens's anterior surface grows more oblate with A, so an 8 mm pupil's iris
+    reaches beyond it from about 9.2 D (``_build`` refuses). ``accommodation_limit`` against the closed form of that
+    condition, the iris's semi-diameter = 0.995 × the reach of the conic |R_3| / √(1 + K_3) (the iris's semi-diameter
+    by the paraxial ray from infinity at the pupil's edge through the cornea and the aqueous, whose depth shrinks with
+    A; root-found here by bisection on the geometry alone); ``accommodate`` and ``paraxial_accommodation`` with the
+    8 mm pupil no longer leave the range (they raised the eye's refusal), give the object at 250 mm its accommodation
+    (the paraxial one within 0.4 D of the smallest blur's) and say the range's top; at 6 mm the range is the models'
+    0–10 D."""
+    fac = lambda A: E.ArizonaEye(A, 8.0)  # noqa: E731
+    lim = E.accommodation_limit(fac)
+
+    def y_iris(A):
+        geo, med = E.arizona_geometry(A), E.arizona_media(A)
+        nc, na = med["cornea"].n(LD), med["aqueous"].n(LD)
+        h = 4.0
+        p1, p2 = (nc - 1.0) / geo["R1"], (na - nc) / geo["R2"]
+        y2 = h * (1.0 - geo["t1"] * p1 / nc)
+        return y2 + geo["t_aq"] * (-h * p1 - y2 * p2) / na
+
+    def g(A):
+        geo = E.arizona_geometry(A)
+        return (0.995 * geo["R3"] / math.sqrt(1.0 + geo["K3"]) if geo["K3"] > -1 else math.inf) - y_iris(A)
+
+    for A in (0.0, 5.0, 9.0):
+        assert y_iris(A) == pytest.approx(fac(A).iris_semi, rel=1e-12)
+    lo, hi = 0.0, E.A_MAX
+    assert g(lo) > 0 > g(hi)
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if g(mid) > 0 else (lo, mid)
+    assert lim == pytest.approx(lo, abs=2e-6)
+    assert 9.1 < lim < 9.3
+    fac(lim)
+    with pytest.raises(ValueError) as e:
+        fac(lim + 1e-5)
+    assert code_of(e.value) == "eye.pupil_size"
+    ac = E.accommodate(fac, [[0.0, 0.0, -250.0]], lam=555.0)
+    pa = E.paraxial_accommodation(fac, -250.0, lam=555.0)
+    assert ac["A_limit"] == lim and pa["A_limit"] == lim and not ac["at_bound"]
+    assert 3.0 < ac["A"] < 5.0 and abs(ac["A"] - pa["A"]) < 0.4 and pa["in_range"]
+    assert ac["scan"][0][-1] == lim
+    # an object nearer than the model can focus (60 mm; paraxially beyond reach): the range's top, said
+    near = E.accommodate(fac, [[0.0, 0.0, -60.0]], lam=555.0)
+    assert near["at_bound"] and near["A"] == pytest.approx(lim, abs=2e-3)
+    assert not E.paraxial_accommodation(fac, -60.0, lam=555.0)["in_range"]
+    assert E.accommodation_limit(lambda A: E.ArizonaEye(A, 6.0)) == E.A_MAX
+    assert E.accommodation_limit(lambda A: E.NavarroEye(A, 8.0)) == E.A_MAX
+    with pytest.raises(ValueError) as e:  # an eye the model cannot build at all: the model's refusal
+        E.accommodation_limit(lambda A: E.ArizonaEye(A, 9.0))
+    assert code_of(e.value) == "eye.pupil_size"
 
 
 # --- refusals ----------------------------------------------------------------------------------------------------

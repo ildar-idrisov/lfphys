@@ -1,0 +1,3 @@
+new (8 ulp): CPU 480 s, steps 42095, restarts 6600, T(100 s) 2693.8650 K, T(31.6 s) 2293.2583 K
+old (1e-9 tau): CPU 227 s, steps 23887, restarts 630, T(100 s) 2693.8650 K, T(31.6 s) 2293.2583 K
+largest |T_new - T_old| 0.0001 K; largest |i_new/i_old - 1| 4.13e-04

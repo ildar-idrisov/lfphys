@@ -1,0 +1,5 @@
+  /usr/local/lib/python3.11/site-packages/scipy/_lib/_util.py:1181: LinAlgWarning: Diagonal number 2 is exactly zero. Singular matrix.
+    return f(*arrays, *other_args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+224 passed, 3 warnings in 128.77s (0:02:08)

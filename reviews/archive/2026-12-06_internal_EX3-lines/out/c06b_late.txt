@@ -1,0 +1,13 @@
+first time the line theory is within 1e-5 of DC: 1333.52 s
+largest |thin wires / line theory - 1| from then on: 5.843e-05 at t = 1e+04 s
+   t =      562.3 s  I/I_tem - 1 = -3.425e-04  far_tw/far_tem - 1 = +1.503e-06
+   t =      749.9 s  I/I_tem - 1 = -1.725e-05  far_tw/far_tem - 1 = -2.141e-07
+   t =       1000 s  I/I_tem - 1 = +8.505e-06  far_tw/far_tem - 1 = -7.949e-07
+   t =       1334 s  I/I_tem - 1 = +8.066e-06  far_tw/far_tem - 1 = +3.267e-06
+   t =       1778 s  I/I_tem - 1 = -2.036e-06  far_tw/far_tem - 1 = -2.573e-06
+   t =       2371 s  I/I_tem - 1 = +5.412e-07  far_tw/far_tem - 1 = -2.611e-06
+   t =       3162 s  I/I_tem - 1 = +2.306e-06  far_tw/far_tem - 1 = +1.730e-06
+   t =       4217 s  I/I_tem - 1 = +2.620e-05  far_tw/far_tem - 1 = +2.564e-05
+   t =       5623 s  I/I_tem - 1 = +3.201e-06  far_tw/far_tem - 1 = +3.203e-06
+   t =       7499 s  I/I_tem - 1 = +1.808e-05  far_tw/far_tem - 1 = +1.206e-05
+   t =      1e+04 s  I/I_tem - 1 = +5.843e-05  far_tw/far_tem - 1 = +2.727e-05

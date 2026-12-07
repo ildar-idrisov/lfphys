@@ -162,3 +162,33 @@ def test_the_multimeters_conversions(half_wave):
     assert r83.value / r87.value == pytest.approx(math.pi / (2.0 * math.sqrt(2.0)) * mabs / ac_rms, rel=1e-6)
     assert r83.value < r87.value and "non_sinusoidal" in r87.flags
     assert b.stats()["out_mean"] == pytest.approx(mean, rel=1e-9)
+
+
+def test_the_ac_rectifiers_second_method_passes_and_catches_the_reviews_mutations(half_wave, monkeypatch):
+    """(review EX3-circuits S4) the AC rectifiers' check against an independent integration (``bench.radau_period``,
+    the world's «second» check) holds on the bench, and fails for each of the review's three mutations, which had kept
+    every check green: the capacitor built at half its value, the diode's IS ×100, a 2 kΩ load labelled 1 kΩ."""
+    r = B.second_method(half_wave)
+    assert r["id"] == "second" and r["ok"] and r["value"] <= B.RADAU_TOL
+    s = B.Setup("ac", "diode_c", 470, "r1k")
+
+    def mutated():
+        VZ._RECT_CACHE.clear()
+        return B.second_method(B.Rectifier(s))
+    orig_el = CD.electrolytic
+    with monkeypatch.context() as m:
+        m.setattr(CD, "electrolytic", lambda part, f=100.0: dict(orig_el(part, f), C=orig_el(part, f)["C"] * 0.5))
+        assert not mutated()["ok"]
+    orig_make = CD.DEVICES[B.DIODE]["make"]
+
+    def make100(*a, **k):
+        d = orig_make(*a, **k)
+        d.IS *= 100.0
+        return d
+    with monkeypatch.context() as m:
+        m.setitem(CD.DEVICES[B.DIODE], "make", make100)
+        assert not mutated()["ok"]
+    with monkeypatch.context() as m:
+        m.setitem(B.LOADS, "r1k", 2000.0)
+        assert not mutated()["ok"]
+    VZ._RECT_CACHE.clear()

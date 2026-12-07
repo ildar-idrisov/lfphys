@@ -402,26 +402,59 @@ def _pool_point(vid: str, spec: dict, values: dict) -> tuple:
 
 class _Points:
     """The points of an atlas, computed in ``jobs`` processes (or here, one by one), taken in the grid's order by
-    ``get(i, values)``, which returns (messages, outcome) or raises as ``run_point`` does."""
+    ``get(i, values)``, which returns (messages, outcome) or raises as ``run_point`` does. A pool that breaks (a worker
+    killed: the kernel's choice when memory runs out) is replaced by one of half as many processes for the points not
+    yet done, down to one process: then they are computed here (EX3 step I: R14's geometry points take ~8 GB each, and
+    eight of them did not fit). The files are the same bytes in every case."""
 
     def __init__(self, vid: str, spec: dict, todo: list[tuple[int, dict]], jobs: int, log=_log):
         self.vid, self.spec, self.log, self.futs, self.ex = vid, spec, log, {}, None
-        if jobs > 1 and len(todo) > 1:
-            import multiprocessing as mp  # noqa: PLC0415
-            from concurrent.futures import ProcessPoolExecutor  # noqa: PLC0415
-            self.ex = ProcessPoolExecutor(max_workers=min(jobs, len(todo)), mp_context=mp.get_context("spawn"),
-                                          initializer=_pool_init)
-            self.futs = {i: self.ex.submit(_pool_point, vid, spec, values) for i, values in todo}
+        self.todo = dict(todo)
+        self.workers = min(jobs, len(todo)) if jobs > 1 and len(todo) > 1 else 1
+        if self.workers > 1:
+            self._start(sorted(self.todo))
+
+    def _pool(self, n: int):
+        import multiprocessing as mp  # noqa: PLC0415
+        from concurrent.futures import ProcessPoolExecutor  # noqa: PLC0415
+        return ProcessPoolExecutor(max_workers=n, mp_context=mp.get_context("spawn"), initializer=_pool_init)
+
+    def _start(self, ids: list[int]):
+        self.ex = self._pool(self.workers)
+        self.futs.update({i: self.ex.submit(_pool_point, self.vid, self.spec, self.todo[i]) for i in ids})
+
+    def _shrink(self, i: int, e: Exception):
+        """The pool broke at point ``i``: the points it had not finished go to a pool of half as many processes."""
+        lost = sorted(j for j, f in self.futs.items() if not f.done() or f.cancelled() or f.exception() is not None)
+        for j in lost:
+            del self.futs[j]
+        if self.ex is not None:
+            self.ex.shutdown(wait=True, cancel_futures=True)
+            self.ex = None
+        self.workers //= 2
+        where = f"a pool of {self.workers} processes" if self.workers > 1 else "this process, one by one"
+        self.log(f"  {self.vid}/{self.spec['id']}: the pool broke at point p{i} ({type(e).__name__}); "
+                 f"its {len(lost)} unfinished points go to {where}")
+        if self.workers > 1 and lost:
+            self._start(lost)
 
     def get(self, i: int, values: dict):
-        fut = self.futs.pop(i, None)
+        from concurrent.futures.process import BrokenProcessPool  # noqa: PLC0415
         res = None
-        if fut is not None:
+        while (fut := self.futs.pop(i, None)) is not None:
             try:
                 res = fut.result()
-            except Exception as e:  # noqa: BLE001 - a worker ended (out of memory: the kernel's choice) or the pool broke
+            except BrokenProcessPool as e:
+                if self.ex is not None:  # every unfinished future is of the current pool: a smaller one takes them
+                    self.futs[i] = fut
+                    self._shrink(i, e)
+                    continue
                 self.log(f"  {self.vid}/{self.spec['id']}: point p{i} in a worker failed ({type(e).__name__}: {e}); "
                          f"computed here")
+            except Exception as e:  # noqa: BLE001 - a worker ended otherwise: its point is computed here
+                self.log(f"  {self.vid}/{self.spec['id']}: point p{i} in a worker failed ({type(e).__name__}: {e}); "
+                         f"computed here")
+            break
         if res is None:
             return run_point(self.vid, self.spec, values, log=self.log)
         if res[0] == "ok":

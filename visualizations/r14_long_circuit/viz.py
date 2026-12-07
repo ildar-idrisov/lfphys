@@ -41,6 +41,13 @@ FIELD_SAMPLE = 0.1
 #: the field run's hand-over check: the grid's lamp current against the thin wires' from 4 m/c (13.3 ns) on
 HANDOVER_FROM = 4.0
 HANDOVER_TOL = 5e-3
+#: Poynting's theorem on the box round the lamp: |energy in − lamp's − field's| ÷ energy in (the grid's exact sums)
+BOX_TOL = 1e-9
+#: the lamp's current before the light's time across the gap, ÷ the line theory's: the thin wires (causal: the
+#: inversion's error near the front only, measured 2.7e-9) and the grid (the Yee stencil's precursor, measured 3.7e-5;
+#: review EX3-lines W2)
+CAUSAL_TOL = 1e-7
+PRECURSOR_TOL = 1e-3
 #: Lenz's samples: every nanosecond, half-way between whole nanoseconds (no sample on a reflection's corner)
 LENZ_DT = 1e-9
 LENZ_END = 880e-9
@@ -111,7 +118,8 @@ MEASURABLES_FIELD = [
      "ref_label": T("thin wires")},
     {"id": "i_tw", "label": T("Lamp's current by the thin wires"), "unit": T("mA")},
     {"id": "ratio", "label": T("Lamp's current ÷ the line theory's"), "unit": ""},
-    {"id": "p_cross", "label": T("Power crossing between the wires"), "unit": T("mW")},
+    {"id": "p_cross", "label": T("Power crossing between the wires (3 × 3 m of the mid-plane)"), "unit": T("mW")},
+    {"id": "p_box", "label": T("Power into the box round the lamp"), "unit": T("mW")},
     {"id": "i_top2", "label": T("Upper wire's current 2 m from the lamp"), "unit": T("mA")},
 ]
 MEASURABLES_LENZ = [
@@ -228,9 +236,11 @@ class Simulation(BaseSimulation):
         r, h = self.res, self.h
         wires, load = self.params.get("wires", "copper"), self.params.get("load", "lamp")
         appr = [
-            T("thin wires: radius {a:g} mm, {d:g} m apart, straight in vacuum; the current uniform round each wire (the "
-              "proximity effect inside the metal, of order (a/D)², neglected); each gap {g:g} cm wide (a Gaussian of "
-              "the same rms width)", a=self.a * 1e3, d=self.D, g=B.GAP * 100),
+            T("thin wires: radius {a:g} mm, {d:g} m apart, straight; the circuit isolated in vacuum: no ground and no "
+              "other conductors (the common mode charges the wires against the rest of space; near the ground it "
+              "would charge against the ground, with several times the capacitance: not computed); the current "
+              "uniform round each wire (the proximity effect inside the metal, of order (a/D)², neglected); each gap "
+              "{g:g} cm wide (a Gaussian of the same rms width)", a=self.a * 1e3, d=self.D, g=B.GAP * 100),
             T("the source an EMF of {v:g} V rising in 1.67 ns (a raised cosine) behind {r:g} Ω", v=self.V, r=self.rs),
             T("the load linear: a resistor of {r:.4g} Ω for the whole run", r=h.R),
         ]
@@ -280,7 +290,16 @@ class Simulation(BaseSimulation):
             T("the source and the lamp each one cell (5 cm) of their wire: a hard source and a lumped resistor of "
               "{r:.4g} Ω (the lamp's cold filament)", r=self.R),
             T("the map is the slice of the 3-D computation through the cells' centres half a cell (2.5 cm) beside the "
-              "plane of the wires; the arrows are the direction of the Poynting vector in that slice"),
+              "plane of the wires; the arrows are the direction of the Poynting vector in that slice; in the cells "
+              "next to a wire the colour is the grid's sub-cell field of the thin wire (the potential difference "
+              "across the cell), not the field at that point: there the map is qualitative"),
+            T("the powers shown are the grid's own Poynting sums, exact for the grid: through a closed box round the "
+              "lamp (25 × 30 × 30 cm) they balance the lamp's energy and the box's field energy to the rounding (a "
+              "check); the power crossing between the wires is that through a window of 3 × 3 m of the mid-plane, "
+              "not through the whole plane"),
+            T("the grid's stencil lets an exponentially small signal run ahead of light: before the light's time "
+              "across the gap the grid's lamp current is a numerical precursor, not physics (a check bounds it); "
+              "causality is shown by the thin-wire solution, zero there to the accuracy of its inversion"),
         ]
         hd = {
             "title": T("The first 53 ns: the field crosses the gap"),
@@ -472,9 +491,10 @@ class Simulation(BaseSimulation):
                     late = np.abs(r["I_load"][j:] / r["I_tem"][j:] - 1.0)
                     self._check("late", T("thin wires against the line theory from {t} to {t2}", t=_ttext(tj),
                                           t2=_ttext(tk)), float(np.max(late)), None, "", None,
-                                T("the largest relative difference after the loop is at rest: the method of moments' "
-                                  "mesh at the smallest |s| (the engine's thin_wires: 2.3·10⁻⁶ at 10⁴ s for 1 mm wires with "
-                                  "16 elements per diffusion length); shown, not a pass or a failure"), info=True)
+                                T("the largest relative difference after the loop is at rest: the rounding floor of the "
+                                  "method of moments' inversion at these times, about 10⁻⁴ (the engine's thin_wires: "
+                                  "10⁻⁵–6·10⁻⁵ measured; the value differs between computers); shown, not a pass or a "
+                                  "failure"), info=True)
             if "R_change" in r:
                 E = r["E_lamp"]
                 kk = int(np.nonzero(np.isfinite(E))[0][-1])
@@ -510,7 +530,17 @@ class Simulation(BaseSimulation):
                          "i_comm_tw": _r(self.tw["I_common"][k] * u), "i_diff_tw": _r(self.tw["I_differential"][k] * u),
                          "p_cross": _r(st["p_cross"] * self.V ** 2 / ETA0 * 1e3),
                          "p_lamp": _r(st["p_lamp"] * self.V ** 2 / ETA0 * 1e3),
+                         "p_box": _r(st["p_box"] * self.V ** 2 / ETA0 * 1e3),
                          "i_top2": _r(st["top"][j2] * u), "i_bot2": _r(st["bottom"][j2] * u)}})
+        self._field_causality(k, st["i_lamp"] * u, i_tw, i_tem)
+        if k % 10 == 9 or k == self.times.size - 1:
+            ein, el, eu = st["box_in"], st["box_lamp"], st["box_field"]
+            res = abs(ein - el - eu) / abs(ein) if ein else 0.0
+            nj = self.V ** 2 / ETA0 / C0 * 1e9           # nJ per grid unit of energy (power × m/c)
+            self._check("lamp_box", T("Poynting's theorem on a box round the lamp (the grid's own sums)"), res, None, "",
+                        BOX_TOL, T("the energy in through the box's faces, {e:.6g} nJ, = the lamp's {l:.6g} nJ + the "
+                                   "field's in the box {u:.6g} nJ: the lamp's energy came through the field round it",
+                                   e=ein * nj, l=el * nj, u=eu * nj), ok=res <= BOX_TOL)
         tmc = self.times[k] * C0
         if tmc >= HANDOVER_FROM - 1e-9 and abs(i_tw) > 0:
             rel = st["i_lamp"] * u / i_tw - 1.0
@@ -522,6 +552,27 @@ class Simulation(BaseSimulation):
                         "", HANDOVER_TOL, T("the lamp's current by Maxwell's equations on the grid against the "
                                             "thin-wire solution of the same bench (lossless, the grid's one-cell gap)"),
                         ok=worst <= HANDOVER_TOL)
+
+    def _field_causality(self, k, i_grid, i_tw, i_tem):
+        """The lamp's current before the light's time across the gap, (D − 2a)/c, on the grid (its precursor) and in the
+        thin-wire solution (causal), relative to the line theory's current: checked at the first sample after it."""
+        t_light = (1.0 - 2.0 * self.a) / C0
+        if self.times[k] < t_light:
+            self.pre = (max(abs(i_grid), getattr(self, "pre", (0.0, 0.0))[0]),
+                        max(abs(i_tw), getattr(self, "pre", (0.0, 0.0))[1]))
+            return
+        if "causal" in self.done_checks or not hasattr(self, "pre") or not i_tem:
+            return
+        self.done_checks.add("causal")
+        g, w = self.pre[0] / abs(i_tem), self.pre[1] / abs(i_tem)
+        self._check("causal", T("thin wires: the lamp's current before the light's time across the gap ({t:.4g} ns)",
+                                t=t_light * 1e9), w, None, "", CAUSAL_TOL,
+                    T("the largest, relative to the line theory's current: nothing can reach the lamp earlier; zero to "
+                      "the accuracy of the inversion near the front"), ok=w <= CAUSAL_TOL)
+        self._check("precursor", T("grid: the lamp's current before the light's time across the gap ({t:.4g} ns)",
+                                   t=t_light * 1e9), g, None, "", PRECURSOR_TOL,
+                    T("the largest, relative to the line theory's current: the Yee stencil lets an exponentially small "
+                      "signal run ahead of light (a numerical precursor, not physics)"), ok=g <= PRECURSOR_TOL)
 
     # lenz ----------------------------------------------------------------------------------------------------------
     def _lenz_sample(self, k):
@@ -584,7 +635,7 @@ class Simulation(BaseSimulation):
             i_tem = self.tw["I_tem"][k] * u
             meas.update({"i_lamp": _r(st["i_lamp"] * u), "i_tw": _r(i_tw),
                          "ratio": _r(st["i_lamp"] * u / i_tem) if i_tem else None,
-                         "p_cross": _r(st["p_cross"] * scale * 1e3),
+                         "p_cross": _r(st["p_cross"] * scale * 1e3), "p_box": _r(st["p_box"] * scale * 1e3),
                          "i_top2": _r(st["top"][int(np.argmin(np.abs(B.ALONG - 2.0)))] * u)})
         meta = {"stage": "field", "k": k, "ny": int(lg.shape[0]), "nx": int(lg.shape[1]), "y_at": y_at,
                 "bottom": [_r(x * u, 5) for x in st["bottom"]], "top": [_r(x * u, 5) for x in st["top"]],
@@ -636,8 +687,9 @@ FIELD_CAPTIONS = [
     {"at": 1.4, "text": T("The field leaves the source at the speed of light; bright colour marks where energy flows. "
                           "Nothing has reached the upper wire yet.")},
     {"at": 2.2, "hold": 3,
-     "text": T("At {start:g} ns the lamp's current starts: the light's time across the 1 m gap (3.34 ns) plus the "
-               "source's 1.67 ns rise. The energy came across the gap; nothing has gone round the loop.", start=3.67)},
+     "text": T("At {start:g} ns the lamp's current passes a thousandth of the line theory's: the field reaches the upper "
+               "wire at the light's time across the 1 m gap, 3.33 ns, and the source takes 1.67 ns to rise. The energy "
+               "came across the gap; nothing has gone round the loop.", start=3.67)},
     {"at": 4.6, "hold": 3,
      "text": T("At {top2:g} ns the upper wire carries current 2 m from the lamp: the field came straight from the "
                "source, √5 = 2.24 m away, not along the wire through the lamp.", top2=7.67)},
@@ -680,14 +732,17 @@ VIZ = {
     "audience": "research",
     "section": "electromagnetism",
     "ui": "full",
-    "teaser": T("The lamp gets its first current 3.7 ns after the switch, across the gap, while the current along the "
-                "copper wires takes minutes to reach their far ends."),
+    "teaser": T("The lamp's current starts 3.3 ns after the switch, when the field has crossed the gap, while the "
+                "current along the copper wires takes minutes to reach their far ends."),
     "question": T("In the light-second circuit with real wires and a real lamp, when does the lamp get energy, how much, "
                   "and through where — and how long does the field-coupled (antenna) current, which flows in the wires "
                   "besides the line current, keep the lamp below the line theory's prediction?"),
     "prior_art": [
         {"ref": "Veritasium, «The Big Misconception About Electricity» (video, 2021)",
          "url": "https://www.veritasium.com/videos/2021/11/19/the-big-misconception-about-electricity"},
+        {"ref": "Veritasium, «How Electricity Actually Works» (video, 2022: simulations with Ansys and Richard Abbott's "
+                "modelling; its numbers are in the video only, none taken)",
+         "url": "https://www.veritasium.com/videos/2022/5/5/how-electricity-actually-works"},
         {"ref": "Lenz, «The Cable to the Moon», arXiv:2501.03896 (2025)", "url": "https://arxiv.org/abs/2501.03896"},
         {"ref": "Pejović, «Transmission Lines and Light Bulbs: A Case Study» (slides, 2022)",
          "url": "https://doi.org/10.5281/zenodo.6087979"},
@@ -695,6 +750,17 @@ VIZ = {
          "url": "https://www.comsol.com/blogs/how-long-does-it-take-an-engineer-to-turn-on-a-light-bulb"},
         {"ref": "Marin, Sensor and Simulation Note 173 (1973): two parallel wires, the modes",
          "url": "https://summa.unm.edu/notes/SSN/note173.pdf"},
+        {"ref": "Latham & Lee, Sensor and Simulation Note 83 (1969): an infinite antenna with uniform resistive "
+                "loading, its radiated field after a step (the mechanism of the long antenna current, one wire)",
+         "url": "https://summa.unm.edu/notes/SSN/note83.pdf"},
+        {"ref": "Marin, Sensor and Simulation Note 101 (1970): a resistive tubular antenna excited by a step voltage",
+         "url": "https://summa.unm.edu/notes/SSN/note101.pdf"},
+        {"ref": "Wu & King, IEEE Trans. Antennas Propag. 13, 369 (1965): the cylindrical antenna with nonreflecting "
+                "resistive loading", "url": "https://doi.org/10.1109/TAP.1965.1138429"},
+        {"ref": "Liu & Sengupta, IEEE Trans. Antennas Propag. 22, 212 (1974): transient radiation from a linear antenna "
+                "with nonreflecting resistive loading", "url": "https://doi.org/10.1109/TAP.1974.1140747"},
+        {"ref": "Richmond, IEEE Trans. Antennas Propag. 27, 264 (1979): the admittance of an infinitely long wire of "
+                "finite conductivity", "url": "https://doi.org/10.1109/TAP.1979.1142075"},
     ],
     "status": "hypothesis",
     "related": ["S24", "S25", "S27", "S28", "U12", "p06", "s26_lamp_circuit", "u46_electrons_in_wire"],

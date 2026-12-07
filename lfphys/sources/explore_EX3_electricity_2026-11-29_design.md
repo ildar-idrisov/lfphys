@@ -61,7 +61,8 @@ parts and say how. Status tags: [useful], [neutral], [weakens], [error in earlie
    *computed*), the dead time, one tagged electron instead of 10¹⁰ (a 0.2 m random walk against a 74 µm drift,
    *computed*).
 6. **The research bench** (§5): Lenz's measured miniature (1.5 V then ~2.5 V) and Abbott's two claims reproduced
-   exactly by two methods; Olsen's ~400 Ω antenna impedance reproduced by the engine's FDTD (384 Ω at 0.5 m/c);
+   exactly by two methods; Olsen's ~400 Ω antenna impedance reproduced by the engine's FDTD (384 Ω at 0.5 m/c)
+   [error in earlier: a different quantity, §11 «After the review EX3-lines»];
    **new**: the engine's Maxwell solver shows the lamp's voltage starting at the gap's light time (0.975 m/c) and,
    at 50 ns, only 55 % (R = 28.8 Ω) and 44 % (R = 2Z₀) of the transmission-line value, because a common («antenna»)
    current half the size of the line current persists in the wires (*computed*); with **real copper wires** of 1 mm the
@@ -626,7 +627,9 @@ same network agree to 9·10⁻¹⁶ V: 1.5000, 2.7000, 2.4600, 2.5080, … V for
 1.4645, 1.9424, 2.1998, 2.3383 … V for 30 Ω. Abbott's two claims: 0.5000 then 1.0000 for R = 2Z₀; 0.0909, 0.2562,
 0.3914, … for R = 0.2Z₀, 95 % after 15 round trips (the slides' «~20 years»). Olsen's 400 Ω: the engine's FDTD gives the
 source's current at t = 0.5 m/c, before the top wire can respond, as 0.981 V/η₀, an impedance of 384 Ω for the grid's
-wire (a = 9.9 mm), rising to 522 Ω at 0.9 m/c as the antenna's current spreads (§5.4).
+wire (a = 9.9 mm), rising to 522 Ω at 0.9 m/c as the antenna's current spreads (§5.4). [error in earlier] (review
+EX3-lines L5) Olsen's 400 Ω is not the source's V/I: it is the common mode's (V/2)/(I₁ + I₂) of an equivalent wire of
+radius √(aD); computed in §11 «After the review EX3-lines».
 
 ### 5.2 What a real lamp and real copper change (*computed*, the TEM theory with the exact wire impedance)
 
@@ -938,8 +941,8 @@ override: (1) fixed benches with slots; the free circuit editor stays the labora
   volt-seconds, the ETD 39 by its computed saturation, which the solver does not pass in reasonable time; the ETD 39's
   shorted secondary on the square, its leakage not given; the module's open secondary on the square, the probe's
   ringing); no `saturation` event is run. **«Inverter» 8 points** (modulation × dead time {0, 0.1, 0.3, 1 µs} at m_a 0.9
-  and 10 kHz; §4.1: 72, which at ~10 min of CPU a point would take about 12 h); no `shoot_through` event (there is none:
-  below). **«Soft switching» 21 points** (load {10, 24, 40, 58, 75, 89, 100 %} × bridge {CFD7 + 21 µH, P7 + 21 µH, CFD7
+  and 10 kHz; §4.1: 72, which at ~10 min of CPU a point would take about 12 h); no `shoot_through` event (there is none
+  at the switch level, below; the device level shoots through: «After the review EX3-circuits» [error in earlier]). **«Soft switching» 21 points** (load {10, 24, 40, 58, 75, 89, 100 %} × bridge {CFD7 + 21 µH, P7 + 21 µH, CFD7
   without L_r}, the dead time {50 … 400 ns} as the axis; §4.1: 180), **one refused** (the CFD7 without L_r at full
   load: «the time step fell below 5.55·10⁻²¹ s», the engine's; computed since step I-E, every check ✓, η 96.11 %:
   `STATUS.md` V55 (z); «Soft switching» 21 of 21 and «Inverter» 8 of 8 on the final code, «Inverter» starting from the DC
@@ -972,7 +975,8 @@ override: (1) fixed benches with slots; the free circuit editor stays the labora
   2700 K, 0.41667 A and 69.39 lm unchanged; the line theory's current at 1 ns 4.726 mA (7.235 mA with an ideal step;
   from 2 ns on unchanged); the hand-over at the engine's 2L/c (step I-E), checked at 0.5 and 1 × 2L/c to 5.4·10⁻⁶ (1 mm)
   and 1.39·10⁻⁵ (5 mm); the method of moments with 16 elements per diffusion length (the late-time difference
-  2.9·10⁻⁵ for 1 mm, 5.4·10⁻⁴ for 5 mm).
+  2.9·10⁻⁵ for 1 mm, 5.4·10⁻⁴ for 5 mm: at the inversion's rounding floor, not a mesh's convergence; review EX3-lines
+  E4, below).
 
 **The numbers against §2–§5** (each asserted in the engine's or the world's tests).
 
@@ -991,16 +995,16 @@ override: (1) fixed benches with slots; the free circuit editor stays the labora
 | §5.2 copper loop: the lamp energy over 10⁴ s by the line theory | 3.694·10⁻⁷ J | 3.6831·10⁻⁷ J (Simpson in ln t; the design's trapezoid in t was 0.30 % high); with E-D's lamp 3.735·10⁻⁷ J | [error in earlier] minor |
 | §5.2 «attenuation e^(−993)» | 993 Np | R′l/(2Z₀) with the DC R′; the exact Re(γ)l is 937 Np at 1 kHz, 7 750 at 1 MHz, 2.38·10⁵ at 1 GHz: the front is attenuated far more, the slow part passes (the DC 3.647 µA) | [neutral] precision |
 | Appendix A, mpmath's Talbot at 1 ms | 2.252261 mA | 2.2522708 mA (de Hoog and a 50-digit Talbot); the 30-digit Talbot is off by 4.3·10⁻⁶ | [error in earlier] minor |
-| §5.4 the first 50 ns with the grid's wire (9.9 mm) | 55 % (28.8 Ω), 44 % (2Z₀) of the TEM value; Olsen's ~400 Ω | reproduced to every printed digit at dx 5 cm, and at 2.5 cm (51.3 %); with **real 1 mm copper wires** (E-F's thin wire): **44.6 %** (28.8 Ω) and **34.6 %** (2Z₀) at 50 ns, the source seeing about 650 Ω at 0.5 m/c (Olsen's ~400 Ω was the 9.9 mm wire) | [useful]; the design's 55 % is the thick wire's |
+| §5.4 the first 50 ns with the grid's wire (9.9 mm) | 55 % (28.8 Ω), 44 % (2Z₀) of the TEM value; Olsen's ~400 Ω | reproduced to every printed digit at dx 5 cm, and at 2.5 cm (51.3 %); with **real 1 mm copper wires** (E-F's thin wire): **44.6 %** (28.8 Ω) and **34.6 %** (2Z₀) at 50 ns, the source seeing about 650 Ω at 0.5 m/c (not Olsen's quantity: his ~400 Ω is the common mode's (V/2)/(I₁ + I₂), computed below in «After the review EX3-lines»; «Olsen's ~400 Ω was the 9.9 mm wire» [error in earlier]) | [useful]; the design's 55 % is the thick wire's |
 | §0 item 6, §5.2 «with real copper wires of 1 mm the lamp's current is largest at the start (7.23 mA)» | 7.23 mA at the start | the thin-wire solution: 1.878 mA at 10 ns, 3.634 mA at 100 ns, the largest 4.844 mA at 13.3 µs; 7.23 mA is the line theory's, which has no antenna mode | [error in earlier] |
-| §0 item 6, §5.2 the lamp's energy and warming over 10⁴ s | 3.7·10⁻⁷ J, ≤ 3 mK | **0.2946 µJ**, ≤ 2.48 mK (the line theory alone 3.75·10⁻⁷ J) | [error in earlier] |
+| §0 item 6, §5.2 the lamp's energy and warming over 10⁴ s | 3.7·10⁻⁷ J, ≤ 3 mK | **0.2929 µJ**, ≤ 2.461 mK (the line theory alone 3.735·10⁻⁷ J); [error in earlier] 0.2946 µJ, 2.48 mK and 3.75·10⁻⁷ J were the trapezoid in ln t, 0.58 % high (review EX3-lines W6) | [error in earlier] |
 | §5.3, §5.5 «the common mode's further decay … an uncertainty band» | a band after ~100 ns | computed: the lamp at 26 % of the line theory at 10 ns, 50 % at 100 ns, 62 % at 1 µs, the largest 0.715 at 56 µs, the least 0.50 at about 2 ms, 0.58–0.61 from 1 s to 30 s, 0.986 at 316 s, within 1 % only from about 420 s; the far ends' current 1.08 µA at 100 s, 3.33 µA at 316 s, the DC 3.647 µA from about 10³ s | [useful]; the long-lived antenna mode on lossy wires is a **hypothesis** (below) |
 | §5.4 the grid against the thin wires | — | within 0.16 % from 13 ns on; copper's effect in the first 53 ns −0.34 % | [useful] |
-| §4.1 u45: the phase shift at full load (AN201709 «approximately 3.66 µs») | — | 3.697 µs (+1.0 %) for 12.000 V at 67 A; efficiency 98.1 % (AN201709 ≥ 96 %; no gate-drive, controller or fan losses) | [useful] |
-| §4.1 u45: the lagging leg's ZVS (AN201709 «around 24% of full load») | ~24 % | from 24 % at a 200 ns dead time | [useful] |
-| §4.1 u45: the leading leg's ZVS (AN201709 «around 89% of full load»; the design's energy estimate 58 %) | ~89 % | from **58 %** at 200 ns (75 % at 100 ns; at 300 ns from 89 %) | **[finding, hypothesis]**: the superjunction C_oss holds most of its charge below ~25 V; the board's strays (PCB and heatsink capacitance at the node, the transformer's interwinding capacitance, the gate's −12 V, the clamp diodes, the adaptive dead times, the junction temperature) are not in the bench; not tuned |
-| §4.1 u45 «dead time 0: shoot-through» | shoot-through | none: with AN201709's gate network the turn-off τ is 12.7 ns against the turn-on τ 28.8 ns; the largest current through both switches of a leg 0.023 A | [error in earlier] |
-| §2.2 u45's output choke (AN201709 Figure 22: «Inductance (full load): 2.05 µH») | 2.05 µH | the core maker's typical DC-bias curve (Magnetics C058930A2, digitised) at 6 × 67 A = 402 A·T: A_L 85.9 nH, **3.09 µH** (the no-load 5.65 µH = 36 × 157 nH agrees) | **[finding, hypothesis]**: the designer's sheet and the core maker's typical curve differ by a third at full load; not tuned |
+| §4.1 u45: the phase shift at full load (AN201709 «approximately 3.66 µs») | — | 3.697 µs (+1.0 %) for 12.000 V at 67 A; efficiency 98.1 % (AN201709 ≥ 96 %; no gate-drive, controller or fan losses); [error in earlier, review EX3-circuits U1: without the clamp diodes] with them **3.721 µs (+1.7 %)**, **97.0 %** | [useful] |
+| §4.1 u45: the lagging leg's ZVS (AN201709 «around 24% of full load») | ~24 % | from 24 % at a 200 ns dead time [error in earlier, review EX3-circuits U1, U2: without the clamps, V_DS ≤ 4 V at the gate's command]; with the clamps and AN201709's criterion **from 40 %** at 200 ns (24 % at 400 ns, or with 10 V left), its turn-off currents carrying the secondary's ringing | [neutral] |
+| §4.1 u45: the leading leg's ZVS (AN201709 «around 89% of full load»; the design's energy estimate 58 %) | ~89 % | from **58 %** at 200 ns (75 % at 100 ns; at 300 ns from 89 %) [error in earlier, review EX3-circuits U1, U2]: with the clamp diodes and AN201709's criterion (no Miller plateau: V_DS ≤ 0 where the gate crosses V_GS(th), both transitions) **from 89 %** at 200 ns and at 100 ns; 75 % with 4 V left, 58 % with 10 V | **[useful]**: matches AN201709 on the bench's stated idealisations; not tuned (the «finding» withdrawn) |
+| §4.1 u45 «dead time 0: shoot-through» | shoot-through | none: with AN201709's gate network the turn-off τ is 12.7 ns against the turn-on τ 28.8 ns; the largest current through both switches of a leg 0.023 A [error in earlier, review EX3-circuits U4: the switch-level gate's artefact]; at the device level 17.3 A, 133 nC per commutation at 6 A: the design was right | [useful] the design's statement |
+| §2.2 u45's output choke (AN201709 Figure 22: «Inductance (full load): 2.05 µH») | 2.05 µH | the core maker's typical DC-bias curve (Magnetics C058930A2, digitised) at 6 × 67 A = 402 A·T: A_L 85.9 nH, **3.09 µH** (the no-load 5.65 µH = 36 × 157 nH agrees) | **[finding, hypothesis]**: the designer's sheet and the core maker's typical curve differ by a third at full load (the core maker's 2022 curve: 3.37 µH; review EX3-circuits U5); not tuned; unrelated to the ZVS thresholds |
 | §7 u45's CPU (Inverter ~1 h, Soft switching ~0.5 h) | ~1.5 h | ~2 h (16 points at the switch level), ~3 h (21 points at the device level) before the grids were reduced; the built world 2.4 h | [error in earlier] |
 | §4.2 u46: n from 10¹⁰ electrons for 1 s; from 10⁸ for 60 s; 10⁶ for 1 s; one electron | within a few %; σ 155 µm against 4.45 mm; below the noise; ±0.2 m | confirmed on seeds 1–4 (8.37–8.74 ± 0.25; 8.20–8.55 ± 0.31; any n; ±0.2 m of either sign) | [useful] |
 | §4.2 u46 part 2: n from the Hall voltage with copper's measured coefficient | «a value to be read with its source» | PHYWE's −0.554·10⁻¹⁰ m³/C: n = 11.27·10²⁸ m⁻³, 1.337 electrons per atom (0.748 of the free-electron coefficient) | [useful] |
@@ -1009,8 +1013,9 @@ override: (1) fixed benches with slots; the free circuit editor stays the labora
 **The literature check of r14** (published analyses after 2021; every quotation grepped in the downloaded text; no
 e-mail or identifier in any request). Verdict: **partly published**. The real copper's decay and «the lamp never
 lights» are published by the line theory alone: P. Pejović, «Transmission Lines and Light Bulbs: A Case Study»
-(slides, Zenodo, 15 Feb 2022, doi 10.5281/zenodo.6087979: «actually never! not 0.5 s, not 1 s, not 2 s, not 1cm . . .
-never!»), so §5.6's novelty items (1) and (2) are [weakens]; W. Frei's COMSOL blog (5 Jan 2022) models perfectly
+(slides, Zenodo, 15 Feb 2022, doi 10.5281/zenodo.6087979: «actually never! not 0.5 s, not 1 s, not 2 s, not 1 m/c . . .
+never!»; the slide's stacked fraction 1m/c, which pdftotext renders «1cm», quoted so before [error in earlier], review
+EX3-lines L4), so §5.6's novelty items (1) and (2) are [weakens]; W. Frei's COMSOL blog (5 Jan 2022) models perfectly
 conducting wires and on finite conductivity says only «the bulb could turn on at 3.33 ns and then turn off some time
 later». **The long-lived common (antenna) mode on lossy wires** (the lamp at 50–72 % of the line theory from about
 100 ns to a minute) **was not found** in any text read; not read in full: MacIsaac, Phys. Teach. 60, 80 (2022); Liu &
@@ -1018,7 +1023,7 @@ Chen, Springer LNEE (2024); Lu & Litchfield, IEEE JMMCT (2025) and Microwave 1(1
 the HFSS curves of Veritasium's follow-up video. It stays a **hypothesis** (`AGENTS.md` rule 11; `STATUS.md` V55); the
 world's texts claim no novelty and cite Pejović 2022 and the COMSOL blog in its `prior_art`.
 
-**Sizes and cost** (§7 against step I's full rebuild of 2026-12-05): s26 3.11 MB (≈ 3.0, without the 1.5 MB `field`),
+**Sizes and cost** (§7 against step I's full rebuild of 2026-12-05; the rebuild of 2026-12-06 after the reviews: s26 3.16 MB, s32 4.73 MB, u45 2.65 MB with «Soft switching» 20 points and 1 refused, about 11 h of CPU (~30 min a point), r14 about 5.9 h of CPU, the rest unchanged): s26 3.11 MB (≈ 3.0, without the 1.5 MB `field`),
 s32 4.70 MB (≈ 2.1: Lab part 2's 72 points of 250 frames with every current to ten digits are 3.06 MB), u45 2.63 MB
 (≈ 8.4: 8 and 21 points in place of 72 and 180), u46 0.73 MB (≈ 0.6: 31 moments per point and the Watch), r14 0.44 MB
 (≈ 3–5 MB: slices as u8 and atlases of 105 times); every atlas and world under its target, nothing accepted. CPU: s26
@@ -1029,6 +1034,107 @@ about half an hour of wall time, s32 about 48 min (the 1N4007's evaluation, ~90 
 R-S (s26, s32), R-U (u45, u46), R-R (r14), each of what is new only (the diff from 9f60408 to the EX3 commit), by
 agents who wrote none of it, with r14's hypothesis among R-R's and R-E2's questions; then the processing by other
 agents (`STATUS.md` V55).
+
+**After the review EX3-lines (2026-12-06).** The internal review of the lines part of R-E2 and of R-R
+(`reviews/archive/2026-12-06_internal_EX3-lines/`, processed in its `RESPONSE.md`, the checks in its
+`response_checks/`) changed these notes as follows; each is in `STATUS.md` V55.
+
+- **The lamp's energy** (W6) [error in earlier]: the history's energy was the trapezoid in ln t of the samples, 0.69 %
+  high on a constant at 8 samples per decade; integrated as a power law between the samples, the copper loop's lamp
+  receives **0.2929 µJ** over 10⁴ s (not 0.2946), its warming at most **2.461 mK** (not 2.48), the line theory's lamp
+  0.3735 µJ (not 0.375; with E-D's lamp the design's Simpson value 3.735·10⁻⁷ J).
+- **The thin wires' late time** (E3, E4) [error in earlier]: the method of moments' low-frequency breakdown (the
+  loop current in the null space of P/(sε₀)) is removed by a loop–charge split; the late-time differences quoted above
+  («2.9·10⁻⁵ for 1 mm», the engine's «2.3·10⁻⁶ with 16») were at the inversion's rounding floor, about 10⁻⁴ at 10³–10⁴ s
+  (meshes of 8, 16 and 32 elements per diffusion length scatter within it), not a mesh's convergence; the 5 mm loop's
+  5.4·10⁻⁴ (0.5 m apart) is now 1.5·10⁻⁵, and its lamp energy 157.4 µJ (was 158.4 with the old integral). r14 now shows 5.0·10⁻⁶ for 1 mm on the build host (the floor's value differs between computers).
+- **The line's corners** (E1) [error in earlier]: `tline`'s time tolerance was 1e-9 τ (0.5 ns on the light-second
+  line), which merged the 52 ps pieces of the 1.67 ns rise; it is now 8 units in the last place of the time. r14's
+  samples were not affected; the lossless filament is unchanged to its printed digits (2293.26 K at 31.6 s, 2699 K at 133 s, 2700 K; within
+  10⁻⁴ K of the old tolerance's to 100 s), at about 2.1 times the lossless stage's CPU.
+- **The Poynting picture** (W1): the box round the lamp that §2.5 planned is built, with the grid's own Poynting sum
+  (`add_flux(exact=True)`) and its discrete energy (`box_energy`): the energy in through the box's faces equals the
+  lamp's plus the box's field energy to the rounding (2.6·10⁻¹⁶), a check of the Watch. The face-centred flux monitor
+  measured 11–24 % less than V·I through a line's cross-section (its averages miss the thin wire's sub-cell field) and is
+  now refused next to a thin wire [error in earlier]. The map's cells next to a wire stay qualitative (stated).
+- **The 3.67 ns** (W2) [error in earlier]: the field reaches the upper wire at (D − 2a)/c = 3.33 ns; with the 1.67 ns
+  rise the lamp's current passes a thousandth of the line theory's at 3.67 ns (not «3.34 ns plus 1.67 ns»). The grid's
+  current before 3.33 ns (≤ 3.7·10⁻⁵ of the line theory's) is the Yee stencil's precursor; a check bounds it, and the
+  thin-wire solution is zero there to its inversion's accuracy (2.7·10⁻⁹).
+- **Isolated in vacuum** (W4): the hypothesis's long common current is the charging of each half of the loop (about
+  ±V/4) against the rest of space through the wires' resistance, on the time scale L²R′C′_c = 149 s
+  (C′_c = 1.21 pF/m per wire). It holds for a circuit isolated in vacuum, with no ground and no other conductor: the
+  §5.5/§5.6 «1 km bench» near the ground would charge against the ground, with about five times the capacitance at
+  1.5 m (an estimate), and would not test the hypothesis as stated.
+- **The literature** (L1–L6): the mechanism's prior art is antenna theory's resistively loaded or finitely conducting
+  infinite wire — Latham & Lee, SSN 83 (1969); Marin, SSN 101 (1970); Wu & King, IEEE TAP 13, 369 (1965); Liu &
+  Sengupta, IEEE TAP 22, 212 (1974); Richmond, IEEE TAP 27, 264 (1979) — single wires with frequency-independent loading
+  or in the frequency domain, radiated fields or admittances, no lamp in a two-wire loop; the novelty statement is
+  narrowed to the time course of the common mode in the two-wire light-second loop with copper's frequency-dependent
+  impedance (not found). Veritasium's 2022 follow-up is in the world's prior art (numbers in the video only, none
+  taken). Pejović's set-up is 1.382 mm copper, a 12 V 21 W lamp (0.5 Ω cold), a constant R′ and an FFT, not «the same
+  loop». Olsen's ~400 Ω (L5) is the common mode's (V/2)/(I₁ + I₂) of one equivalent wire of radius √(aD), not the
+  source's V/I: computed for 1 mm wires 1 m apart it is 404 Ω at 1 m/c and grows to 755 Ω at 15 m/c and 1.11 kΩ at
+  300 m/c; the 384 ≈ 400 of §5.1 was a coincidence of different quantities [error in earlier]. Not read in full, added:
+  Lu & Litchfield, «Evidencing Electromagnetic Waves in Practical DC Circuits», IEEE JMMCT (2026), doi
+  10.1109/jmmct.2026.3751247; Liu & Chen (LNEE 2024) could not be identified; MacIsaac 2022 is a one-page column.
+
+
+**After the review EX3-circuits, its E and S findings (2026-12-06).** The internal review of R-E1 and R-S
+(`reviews/archive/2026-12-06_internal_EX3-circuits/`, «E and S findings» in its `RESPONSE.md`; the U findings are its
+other part) changed these notes as follows; each is in `STATUS.md` V55 (au), (u), (w), (ai).
+
+- **E-C2's `error_norm="states"`** [error in earlier]: «5139 → 559 steps» at the same accuracy held only while reported
+  times bounded the steps; without them the 1N4007 rectifier took 12 ms steps across whole charging pulses (v_out 10.25 V
+  at 80 ms instead of 11.645 V), and so did `"all"` for a diode without junction charges. The engine now resolves every
+  independent waveform on each step (the sources' test); the 80 ms rectifier takes 920 steps with `"states"` against
+  10 268 with `"all"`, within 10⁻⁴ V. S32's shown numbers are unchanged (13.9449 V, 0.5264 V at 470 µF; 13.1012 V,
+  4.9007 V at 47 µF).
+- **E-C's checks**: Tellegen's residual and the energy ledger are the solver's consistency (they hold for any element
+  law), not physics checks; the devices now describe their energy (the ledger had left the diode, the MOSFET and the
+  ferrite transformer «unaccounted»); the ledger's relative measure includes the stored energy (a lossless tank read
+  1.000). reltol is local: an RLC over 20 periods is 18 × reltol off at 10⁻³, 290 × at 10⁻⁶.
+- **«Small circuits bit-identical»** (E-C2's row) and «bit-identical (a 20 000-point sweep to 0 ulp)» (STATUS) for the
+  diode's scalar path [error in earlier]: not a test, and host-dependent; now within 8 units in the last place of each
+  term, tested.
+- **§2.2's «a few per cent of the heat balance during warm-up»** for the extrapolated emittance: 22 % of the input at
+  20 ms of a 3.5 V warm-up, and in the steady state at low voltage the whole loss: the school lamp's R = U/I at 0.25 V is
+  4.07 Ω with the extrapolation, 4.77 or 5.59 Ω with it halved or quartered; electropolished tungsten measures 0.0992 at
+  1000 K (Verret & Ramanathan 1978), 2.9 times below it (stated; the law not replaced: (u)).
+- **S32's AC rectifiers** now carry an in-world second method (an independent Radau integration of the shown period,
+  within 3·10⁻⁸ … 6·10⁻⁶ of the output's peak); Lab part 2 no longer shows the closed-form τ and final voltage among
+  its readouts.
+
+**After the review EX3-circuits, its U findings (2026-12-06).** The internal review's university part
+(`reviews/2026-12-06_internal_EX3-circuits/`, U1–U9, processed in its `RESPONSE.md` «U findings», the checks in its
+`response_u/`) changed these notes as follows; each is in `STATUS.md` V55.
+
+- **u45's converter had no clamp diodes** (U1) [error in earlier]: AN201709's Fig. 84 wires the primary (2–10) from the
+  leading leg's midpoint to the clamp node (2), the resonant inductor (1–2) from there to the lagging leg's midpoint,
+  and D2, D3 (STTH3R06U) from the clamp node to the rails; the bench had merged the inductor into the primary's
+  leakage, with no clamps. Without them the secondary's ringing (both inductances with the rectifiers' C_oss, 4.7–4.9
+  MHz) drove the off rectifier's drain to 127–179 V on its 80 V rating; with them (the diodes fitted to ST's sheet) the
+  peak is 63.7–85.8 (above the rating at 24 %; 53–82 V with the P7; 116–176 V without the resonant inductor, where the clamps sit across the lagging leg) V over the loads (computed, a check beside the rating), and the ringing is that of the leakage alone
+  (~30 MHz), damped only by the windings' DC resistances (no AC resistance or core loss is published): it runs through
+  the power transfer, and the turn-off currents carry its phase, not reproducible to better than its swing (at 40 %
+  the lagging leg's D 1.38–2.21 A over tolerances, step limits and grids; the leading leg's 0.77–0.91 A). Each leg's two
+  transitions are now computed.
+- **The ZVS criterion** (U2) [error in earlier]: «V_DS ≤ 4 V at the gate's command» counted a drain still at 4–9 V as
+  soft and read it before the gate had reached its threshold. AN201709 §5.1 recognises ZVS «by the absence of the
+  Miller Plateau in the VGS waveform»: the bench now reads V_DS where the gate (at the die) crosses V_GS(th) and the
+  Miller charge left there, and counts a leg soft when V_DS ≤ 0 there in both its transitions. With the clamps and this criterion, at 200 ns: the leading leg from 89 %, the lagging leg from 40 % (AN201709: 89 % and 24 %); the leading leg's threshold by the voltage allowed at the threshold: ≤ 4 V 75 %, ≤ 10 V 58 %, ≤ 40 V 40 %, the old criterion 75 %; its valley (AN201709's adaptive dead time) at 0 V from 89 %.
+- **The 58 % and the 89 %** ((b), §4.1 row above) [error in earlier: 58 % was the criterion's and the missing clamps'];
+  with the clamps and the criterion the leading leg is soft from 89 %, as measured: not a property of the bench's capacitances; (b) is no longer a finding. Full load: shift 3.721 µs (+1.7 %), efficiency 97.0 %; the full-load point without the resonant inductor is refused (the engine's transient fails in its steady state, STATUS V55).
+- **Dead time 0 in the inverter** (U4) [error in earlier, twice]: the design's «shoot-through» was right; the
+  switch-level gate (no Miller plateau) showed 0.023 A; the device-level leg gives 17.3 A, 133 nC and 53 µJ per
+  commutation at +6 A (none at 100 ns), and u45 now computes the zoomed commutation at that level.
+- **The output choke** (U5): Fig. 22's own core data (0.661 cm², 6.54 cm) differ from the core maker's; the core maker's
+  current sheet (rev. 1/25/2022) gives 3.37 µH at full load (2014: 3.09 µH): (c) stays a hypothesis, unrelated to (b).
+- **Smaller corrections**: the `zvs_energy` text's energies were doubled (U3: 79.7 → 39.8 µJ, 8 → 4.0 µJ; the currents
+  were right); the transitions' energies are computed on 0.25 ns samples with the switching MOSFET's own ledger (U6:
+  on 2 ns samples the ledger missed by up to 21 %, e_on itself agreed to 0.1 %); the DCR «1–10» put on 2–10 is stated
+  as an upper bound (U7); the efficiency note names the magnetics' printed losses the bench lacks (U8); u46's tagged
+  electron is stated as a Fermi-surface electron (U9). «Soft switching» now costs 60–90 min of wall time a point on a host loaded about twice over (some 30–45 min of one core; four transitions on 0.25 ns samples, the fast states' periodicity), against 7–10 min: some 10–15 h of CPU for its 21 points.
 
 ## Appendix A. Computations made for this design (2026-11-29)
 

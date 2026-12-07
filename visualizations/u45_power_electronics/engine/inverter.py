@@ -7,9 +7,13 @@ the output switching between 0 and ±V), a dead time before every turn-on, an LC
 The switches at the switch level (``parts.switch_level_mosfet``): the engine's channel law at a prescribed gate voltage,
 the body diode and C_oss from the data sheet; the gate charging through AN201709's gate network into C_iss (one RC each
 way: τ_on = (R7 + R14 + R_G)·C_iss, τ_off = (R7 + R13 ∥ R14 + R_G)·C_iss; the Miller plateau is not modelled, so the
-turn-off delay is shorter than a real one, which makes shoot-through at a zero dead time milder than on a bench). A
-full device-level 50 Hz period (some 10³ hard transitions with the Miller dynamics) costs hours of CPU per point in
-this engine (measured: ~15 s per transition), so the inverter is computed at this level (stated).
+turn-off delay is shorter than a real one). At a dead time of 0 this level shows no shoot-through (0.024 A through both
+channels at 6 A), which is wrong [error in earlier: STATUS V55 (d) and README Lab 3 took it for a finding against
+the design; review 2026-12-06 U4]: the device level (``device_commutation``, the engine's MOSFET with its gate charge
+and Miller plateau behind the same gate network) gives 17.3 A through both channels and 133 nC per commutation at
++6 A. A full device-level 50 Hz period (some 10³ hard transitions with the Miller dynamics) costs hours of CPU per point
+in this engine (measured: ~15 s per transition), so the period is computed at the switch level and leg A's zoomed
+commutation again at the device level (both stated in the world's header).
 
 The filter and the load are ideal parts of values chosen by the design rule (no parts' data read): L 5 mH, C 10 µF
 (corner 712 Hz, f_sw/14 at 10 kHz), R 51.2 Ω (1 kW at 226 V RMS, m_a = 0.8). The run starts at t = −5 ms in the
@@ -160,3 +164,55 @@ class Bench:
 
     def corners(self, t0, t1):
         return sorted(set(cc for g in self.gates.values() for cc in g.corners(t0, t1)))
+
+
+# --- one commutation at the device level (review 2026-12-06 U4) ---------------------------------------------------------
+COMM_T = 1e-6                # s: the high side's turn-off in the commutation's own run (its gate on from 0)
+COMM_SPAN = (0.6e-6, 1.6e-6)  # s: the run's window (from the DC state with the high side on, to 0.6 µs after)
+COMM_DT = 0.5e-9             # s: its samples
+
+
+def device_commutation(dead: float, i_load: float, reltol: float = 1e-5) -> dict:
+    """One leg's commutation at the device level: the engine's IPA60R280CFD7 (``circuit_devices.Mosfet``: its gate
+    charge through C_gs and the C_rss curve, so the Miller plateau, its channel's knee, its body diode with recovery),
+    each gate behind AN201709's gate network (the 2EDN7524's edges, R7, R14 ∥ BAT165 + R13, R41: the converter's
+    ``psfb.Bench``), on the 400 V bus; the load's current ``i_load`` (A, leaving the midpoint; the filter's 5 mH holds
+    it within 10⁻⁴ over the window) as a current source. The high side turns off at COMM_T, the low side on at
+    COMM_T + ``dead``. Returns the samples and the largest current through both channels at once (shoot-through: both
+    conducting from the bus to ground), the charge it carries, the energy the bus loses to it (∫ v_bus·i dt over the
+    overlap), and the run's Tellegen residual."""
+    mk = CD.DEVICES[DEVICE]["make"]
+    per = 2.0 * COMM_SPAN[1]
+    wins = {"A": (0.0, COMM_T), "B": (COMM_T + dead, per)}
+    els = [K.VSource("VB", "bus", "0", K.DC(V_IN), r_out=R_BUS), K.Capacitor("CB", "bus", "0", C_BUS),
+           K.ISource("IL", "a", "0", K.DC(float(i_load)))]
+    for q, (d, s) in {"A": ("bus", "a"), "B": ("a", "0")}.items():
+        on, off = wins[q]
+        drv = P.Ramps(per, [(on, GATE["V"]), (off, 0.0)])
+        els += [CD.as_element(mk(25.0), f"Q{q}", d, f"g{q}", s),
+                K.VSource(f"G{q}", f"x{q}", s, drv, r_out=GATE["R7"]),
+                P.GatePath(f"RG{q}", f"x{q}", f"g{q}", GATE["R_on"], GATE["R_off"]),
+                K.Resistor(f"Rgs{q}", f"g{q}", s, GATE["R_gs"])]
+    c = K.Circuit()
+    c.add(*els)
+    c.compile()
+    t0, t1 = COMM_SPAN
+    corners = sorted(set(cc for e in els if isinstance(e, K.VSource) and isinstance(e.w, P.Ramps)
+                         for cc in e.w.corners(t0, t1)))
+    grid = list(np.round(t0 + np.arange(1, int(round((t1 - t0) / COMM_DT)) + 1) * COMM_DT, 15))
+    tr = c.transient(t1, t0=t0, start="dc", reltol=reltol, error_norm="states",
+                     t_points=P.merge_times(corners, grid))
+    ch = tr.run()
+    t = np.asarray(ch["t"])
+    x = np.asarray(ch["x"])
+    va, vb = np.asarray(ch["v"]["a"]), np.asarray(ch["v"]["bus"])
+    mA = [e for e in c.elements if e.name == "QA"][0].device
+    mB = [e for e in c.elements if e.name == "QB"][0].device
+    iA = np.array([mA.channel(g - s, v)[0] for g, s, v in zip(x[:, c.node("QA.gi")], va, vb - va)])
+    iB = np.array([mB.channel(g, v)[0] for g, v in zip(x[:, c.node("QB.gi")], va)])
+    through = np.where((iA > 0) & (iB > 0), np.minimum(iA, iB), 0.0)
+    k = int(np.argmax(through))
+    return {"t": t - COMM_T, "va": va, "iA": iA, "iB": iB, "through": through, "i_through": float(through.max()),
+            "t_through": float(t[k] - COMM_T), "q_through": float(np.trapezoid(through, t)),
+            "e_through": float(np.trapezoid(through * vb, t)), "tellegen": tr.tellegen,
+            "tellegen_excess": getattr(tr, "tellegen_excess", None)}

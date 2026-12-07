@@ -21,7 +21,10 @@ design of the start page §3, §5.4): the completeness check that fails. It need
   is, with ``&lang=<code>`` in a language other than the default (integrator D3; review P17-site F6, F7);
 * the audiences' tiles name worlds of their own audience (``registry.check_audiences``; start-page F10);
 * every world has its picture ``docs/images/<id>.jpg`` (``site/posters.mjs``): a JPEG 1200 px wide within the poster
-  budget's hard limit, listed in ``docs/images/posters.json`` (step S).
+  budget's hard limit, listed in ``docs/images/posters.json`` (step S);
+* the «new» badge's list ``player/assets/news.json`` (the owner, 2026-12-05; ``site/news.py``) names every world and
+  screen of the registry as new or known and nothing else, with valid dates: a world or a screen added later fails here
+  until it is listed.
 """
 
 from __future__ import annotations
@@ -803,3 +806,44 @@ def test_the_current_code_hash_is_code_hashs_and_lists_the_engine_once(monkeypat
     # the shared listing is kept while the engine's and lfviz's folders are unchanged (and had settled before it)
     settled = registry._SHARED_LIST.get((str(registry.SERVER), str(registry.ENGINE))) is not None
     assert (not calls) if settled else len(calls) <= len(IDS), (n, len(calls))
+
+
+# --- the «new» badge (the owner, 2026-12-05; site/news.py, player/assets/news.json) -----------------------------------
+def test_the_news_list_names_every_world_and_screen_of_the_registry():
+    """Every world and screen of the registry is new or known, every entry names one, the dates are valid: a world or a
+    screen added later fails here until it is listed (AGENTS.md §3 rule 15)."""
+    news = _site_module("news")
+    assert news.problems(news.read(), news.catalogue_of_registry()) == []
+
+
+def test_the_news_check_refuses_what_it_should_and_the_build_dates_what_is_not_public():
+    import datetime as dt  # noqa: PLC0415
+    N = _site_module("news")
+    cat = {"u34_orbits": ["watch", "kerr"], "s36_lenses": ["watch", "eye"], "u31_light_travel": []}
+    good = {"days": 30, "new": {"u34_orbits/kerr": "2026-11-28", "s36_lenses": None},
+            "known": ["u34_orbits", "u34_orbits/watch", "u31_light_travel"]}
+    assert N.problems(good, cat) == [], "a new world's entry covers its screens"
+    def fails(**change):
+        bad = json.loads(json.dumps(good))
+        for k, v in change.items():
+            bad[k] = v
+        return N.problems(bad, cat)
+    assert any("u31_light_travel: a world neither" in p for p in fails(known=["u34_orbits", "u34_orbits/watch"]))
+    assert any("u34_orbits/watch: a screen neither" in p for p in fails(known=["u34_orbits", "u31_light_travel"]))
+    assert any("u35_x: no such world" in p for p in fails(known=good["known"] + ["u35_x"]))
+    assert any("s36_lenses/nope: no such" in p for p in fails(new={**good["new"], "s36_lenses/nope": None}))
+    assert any("in «new» and in «known»" in p for p in fails(known=good["known"] + ["s36_lenses"]))
+    assert any("known lists twice" in p for p in fails(known=good["known"] + ["u31_light_travel"]))
+    for d in ("2026-02-30", "28.11.2026", "", 20261128):
+        assert any("is not a date" in p for p in fails(new={**good["new"], "u34_orbits/kerr": d})), d
+    for days in (0, -1, "30", 2.5, True, None):
+        assert any(p.startswith("days") for p in fails(days=days)), days
+    # a screen of a world that is only known must be listed itself (the world's «known» does not cover a new screen)
+    assert any("u34_orbits/kerr: a screen neither" in p for p in fails(new={"s36_lenses": None}))
+    # the build's copy: null dated with the build's day, the rest as it was; the player's rule on whole days
+    st = N.stamp(good, dt.date(2026, 12, 9))
+    assert st["new"] == {"u34_orbits/kerr": "2026-11-28", "s36_lenses": "2026-12-09"} and good["new"]["s36_lenses"] is None
+    assert N.undated(good) == ["s36_lenses"] and N.undated(st) == []
+    assert N.is_new(st, "s36_lenses", dt.date(2027, 1, 7)) and not N.is_new(st, "s36_lenses", dt.date(2027, 1, 8))
+    assert N.is_new(good, "s36_lenses", dt.date(2099, 1, 1)), "not public yet: new"
+    assert not N.is_new(good, "u34_orbits", dt.date(2026, 12, 1))

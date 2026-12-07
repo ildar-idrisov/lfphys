@@ -26,7 +26,10 @@ N) dz^2 / r^4 w, with w the ray's Fresnel and bulk weight from ``core.optics.ray
 mean). This is the radiance theorem ray by ray: the brightness follows from the étendue, and the cos^4 fall-off, the
 vignetting, the oblique Fresnel losses and the absorption are not added — they happen. Behind any surface the rays
 are straight, so one trace serves every screen in a gap between two surfaces (or behind the last): a screen's
-irradiance is the power that lands in each of its pixels divided by the pixel's area (a pixel average). A screen
+irradiance is the power that lands in each of its pixels divided by the pixel's area (a pixel average). A ray that
+leaves a surface going backwards (D_z <= 0: a steep ray out of a strongly curved surface near its rim) never reaches a
+screen behind that surface, as in ``Rays.to_plane``; behind the last surface it leaves the bench beside the lens (the
+mounts are opaque) and is not counted in ``flux_out`` (its power per wavelength: ``info["flux_backward"]``). A screen
 before the first surface sees the whole half-space and is ``free_space_planes``'s.
 
 **The sampling error.** Every pixel's rays are two independent jittered samples (halves) of N / 2 cells each, the
@@ -246,7 +249,8 @@ class ImagePlanes:
     sampling error of ``E``), ``z`` the screens, ``lams``, ``x`` (px,) and ``y`` (py,) the pixel centres (mm; y
     from the top row down), ``pixel`` (dx, dy); the flux balance per wavelength: ``flux_launched`` (the power of
     every launched ray before its weights), ``flux_out`` (the power of the rays alive behind the last surface, the
-    ghosts' excluded), ``flux_ghost`` (the ghosts' light behind the last surface), ``flux_window`` (n_z, n_lam: the
+    ghosts' excluded; the rays that leave it going backwards excluded too), ``flux_ghost`` (the ghosts' light behind
+    the last surface), ``flux_window`` (n_z, n_lam: the
     power landing in each screen's window); ``fates`` (counts of the forward rays by fate, all wavelengths);
     ``E_ghost`` (n_z, n_lam, py, px; with ghosts only, included in ``E``); ``airy_ratio`` (the Airy radius at the
     longest wavelength over the smaller pixel side; None if not computed); ``rays`` (per pixel and wavelength);
@@ -311,7 +315,13 @@ def _bin_rays(acc, P, D, pw, zs, plane_offset, wx, wy, px, py, x0, y1, arrival=N
     """Add the power ``pw`` of straight rays (P, D) to ``acc`` ((planes x lam) * py * px) on the planes zs (k,), each
     plane at its index ``plane_offset`` in the stack: the pixel coordinate is linear in z, u = A + B z (one plane at
     a time, so that the arrays stay in the cache). ``arrival``: (arr (planes * py * px), plane indices (k,), group
-    paths at P, n_g of the last medium): the earliest group path per pixel is kept in arr."""
+    paths at P, n_g of the last medium): the earliest group path per pixel is kept in arr. The planes lie ahead of P
+    (behind the surface the rays left): a ray going backwards (D_z <= 0) reaches none of them and is not binned."""
+    fwd = D[:, 2] > 0.0
+    if not fwd.all():
+        P, D, pw = P[fwd], D[fwd], pw[fwd]
+        if arrival is not None:
+            arrival = (arrival[0], arrival[1], arrival[2][fwd], arrival[3])
     tz = 1.0 / D[:, 2]
     sx, sy = px / wx, py / wy
     Bx = D[:, 0] * tz * sx
@@ -337,8 +347,11 @@ def _bin_rays(acc, P, D, pw, zs, plane_offset, wx, wy, px, py, x0, y1, arrival=N
 
 
 def _carry(P, D, zs):
-    """Positions (k, n, 2) of straight rays (P, D) on the planes zs (k,)."""
-    t = (np.asarray(zs, float)[:, None] - P[None, :, 2]) / D[None, :, 2]
+    """Positions (k, n, 2) of straight rays (P, D) on the planes zs (k,); NaN where a ray would have to go back to
+    reach the plane (t < -1e-9 mm, as ``Rays.to_plane``) or runs parallel to it."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = (np.asarray(zs, float)[:, None] - P[None, :, 2]) / D[None, :, 2]
+    t = np.where(np.isfinite(t) & (t >= -R._T_TOL), t, np.nan)
     return np.stack([P[None, :, 0] + t * D[None, :, 0], P[None, :, 1] + t * D[None, :, 1]], axis=-1)
 
 
@@ -387,7 +400,7 @@ def image_planes(system: R.System, picture: LambertianPicture, z_screens, *, win
     acc = np.zeros((2, nz * nl * py * px))
     accg = np.zeros((nz * nl * py * px)) if ghosts else None
     arr = np.full(nz * py * px, np.inf) if arrival else None
-    f_launch, f_out, f_ghost = np.zeros(nl), np.zeros(nl), np.zeros(nl)
+    f_launch, f_out, f_ghost, f_back = np.zeros(nl), np.zeros(nl), np.zeros(nl), np.zeros(nl)
     fates = {name: 0 for name in R.FATES}
     L = picture.radiance
     lit = np.argwhere(L.max(axis=0) > 0)
@@ -425,7 +438,9 @@ def image_planes(system: R.System, picture: LambertianPicture, z_screens, *, win
                     sel = r.alive
                     pw = p0[sel] * r.w[sel]
                     if k == last:
-                        f_out[il] += 0.5 * pw.sum()
+                        fwd = r.D[sel, 2] > 0.0  # a ray going backwards leaves beside the lens (module docstring)
+                        f_out[il] += 0.5 * pw[fwd].sum()
+                        f_back[il] += 0.5 * pw[~fwd].sum()
                         for code, name in enumerate(R.FATES):
                             fates[name] += int(np.count_nonzero(r.fate == code)) if il == 0 else 0
                     iz = np.nonzero(gaps == k)[0]
@@ -435,7 +450,7 @@ def image_planes(system: R.System, picture: LambertianPicture, z_screens, *, win
                     r = R.trace(system, lam, P0, D0, path=gp, polarization=polarization)
                     sel = r.alive
                     pw = p0[sel] * r.w[sel]
-                    f_ghost[il] += 0.5 * pw.sum()
+                    f_ghost[il] += 0.5 * pw[r.D[sel, 2] > 0.0].sum()
                     iz = np.nonzero(gaps == last)[0]
                     add = np.zeros(acc.shape[1])
                     _bin_rays(add, r.P[sel], r.D[sel], pw, zsc[iz], iz * nl + il, wx, wy, px, py, x0, y1)
@@ -456,13 +471,15 @@ def image_planes(system: R.System, picture: LambertianPicture, z_screens, *, win
     return ImagePlanes(E=E, half_diff=half, z=zsc, lams=lams.copy(), x=xs, y=ys, pixel=(wx / px, wy / py),
                        flux_launched=f_launch, flux_out=f_out, flux_ghost=f_ghost, flux_window=flux_window,
                        fates=fates, rays=n_r * n_a, E_ghost=Eg, airy_ratio=airy_ratio, arrival=arr, method="direct",
-                       info={"gaps": gaps, "object_sampling": object_sampling, "polarization": polarization})
+                       info={"gaps": gaps, "object_sampling": object_sampling, "polarization": polarization,
+                             "flux_backward": f_back})
 
 
 # --- points: spots and the PSF sum --------------------------------------------------------------------------------
 @dataclass
 class Spot:
-    """The rays of one object point behind the last surface: ``P``, ``D`` (n, 3) of the live rays, ``power`` (n,)
+    """The rays of one object point behind the last surface: ``P``, ``D`` (n, 3) of the live rays that go on forwards
+    (a ray leaving the last surface backwards reaches no plane behind it: not among them), ``power`` (n,)
     per unit area of the object and unit radiance (cos(theta) dOmega w), ``flux`` (their sum), ``launched`` (the sum
     before the weights), ``z`` (the planes), ``H`` (n_z, n, 2) the positions on them, ``centroid`` (n_z, 2) and
     ``rms`` (n_z,): the power-weighted centroid and rms radius about it."""
@@ -489,7 +506,7 @@ def spot(system: R.System, lam_nm: float, obj_point, z_screens=(), *, rays=(64, 
     P0, D0, g = _launch(system, O, ux[0], uy[0])
     g = g / (n_r * n_a)
     r = R.trace(system, lam_nm, P0, D0, polarization=polarization)
-    a = r.alive
+    a = r.alive & (r.D[:, 2] > 0.0)  # a ray going backwards reaches no plane behind the last surface (Rays.to_plane)
     pw = g[a] * r.w[a]
     zs = np.atleast_1d(np.asarray(z_screens, float))
     for z in zs:

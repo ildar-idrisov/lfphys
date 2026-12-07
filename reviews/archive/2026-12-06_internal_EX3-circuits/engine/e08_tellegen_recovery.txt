@@ -1,0 +1,4 @@
+dead 0 ns, norm states: run tellegen 8.416e-01; points with residual > 1e-6: 0 of 1602; stall restarts 1 at [35.445] ns after T_SW; snapped 0
+dead 0 ns, norm all: run tellegen 5.023e-01; points with residual > 1e-6: 0 of 1602; stall restarts 1 at [35.446] ns after T_SW; snapped 0
+dead 100 ns, norm states: run tellegen 9.142e-01; points with residual > 1e-6: 0 of 1602; stall restarts 1 at [141.916] ns after T_SW; snapped 0
+dead 100 ns, norm all: RuntimeError: the time step fell below 1.4e-21 s at t = 1.14191576e-06 s without convergence

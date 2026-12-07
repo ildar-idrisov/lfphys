@@ -96,7 +96,8 @@ export function createScope({ channels = [], timeDiv = 1e-3, t0 = 0, mode = "swe
   // the moment, and the cursor showed the one before; EX3 step I)
   let f32 = false;
   const atPrec = (tt) => (f32 && typeof tt === "number" ? Math.fround(tt) : tt);
-  new ResizeObserver(() => render(tNow)).observe(cv);
+  const ro = new ResizeObserver(() => render(tNow));   // released by destroy() (review EX3-circuits S9)
+  ro.observe(cv);
 
   function push(rows, ncols = chs.length + 1) {
     if (rows instanceof Float32Array) f32 = true;
@@ -214,5 +215,6 @@ export function createScope({ channels = [], timeDiv = 1e-3, t0 = 0, mode = "swe
     setCursors(c) { cur = c ? [...c] : null; clear.hidden = !cur; render(tNow); },
     samples: () => ({ t: T.subarray(0, n), y: Y.map((y) => y.subarray(0, n)) }),
     info: () => info,
+    destroy() { ro.disconnect(); },
   };
 }

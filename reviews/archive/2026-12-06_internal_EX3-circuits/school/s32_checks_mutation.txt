@@ -1,0 +1,5 @@
+true bench: out_mean 13.9449 V, ripple 0.5264 V; checks [('tellegen', True), ('energy', True), ('periodic', True), ('steady', True)]
+charge balance over the period (unused by the world): in 2.828882e-04 C, out 2.828882e-04 C, rel -4.49e-13
+mutation 1: C/2: out_mean 14.0312 V, ripple 1.0502 V; checks [('tellegen', True), ('energy', True), ('periodic', True), ('steady', True)]
+mutation 2: diode IS x100 (attribute names tried: is_, Is, IS, i_s, isat): out_mean 14.1542 V, ripple 0.5340 V; checks [('tellegen', True), ('energy', True), ('periodic', True), ('steady', True)]
+mutation 3: load 2 kOhm labelled 1 kOhm: out_mean 14.1789 V, ripple 0.2788 V; checks [('tellegen', True), ('energy', True), ('periodic', True), ('steady', True)]

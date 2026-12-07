@@ -1,0 +1,18 @@
+(1) long runs in a closed PEC box
+   a = 0.020 dx (m = 0.406), S = 0.5, resistor False: lambda dt^2 = 2.90402; E/E0 after 1k..20k steps: min 1.000000000000 max 1.000000000000 last 1.000000000000; max|F| 5.88 (7 s)
+   a = 0.020 dx (m = 0.406), S = 0.57, resistor False: lambda dt^2 = 3.77407; E/E0 after 1k..20k steps: min 1.000000000000 max 1.000000000000 last 1.000000000000; max|F| 6.81 (5 s)
+   a = 0.450 dx (m = 2.088), S = 0.5, resistor False: lambda dt^2 = 2.90208; E/E0 after 1k..20k steps: min 1.000000000000 max 1.000000000000 last 1.000000000000; max|F| 4.64 (5 s)
+   a = 0.450 dx (m = 2.088), S = 0.57, resistor False: lambda dt^2 = 3.77154; E/E0 after 1k..20k steps: min 1.000000000000 max 1.000000000000 last 1.000000000000; max|F| 5.53 (4 s)
+   a = 0.020 dx (m = 0.406), S = 0.5, resistor True: lambda dt^2 = 2.90415; E/E0 after 1k..20k steps: min 0.904005951032 max 0.985383439569 last 0.904005951032; max|F| 4.75 (5 s)
+   a = 0.001 dx (m = 0.229), S = 0.5, resistor False: lambda dt^2 = 2.90173; E/E0 after 1k..20k steps: min 1.000000000000 max 1.000000000000 last 1.000000000000; max|F| 9.17 (4 s)
+
+(2) the Lanczos estimate on the box (a = 0.02 dx, S = 0.5)
+   iterations   90, seed 1: 2.9421975502
+   iterations   90, seed 2: 2.9421975502
+   iterations   90, seed 3: 2.9421975502
+   iterations  400, seed 1: 2.9421975503
+   iterations 1000, seed 1: 2.9421975503
+
+(3) Z0 at r14's discretisation (dx = 0.05 m, a = 1 mm, D = 1 m)
+   dx = 0.1: Z0 = 828.3047 Ohm against 828.3571: -6.322e-05 (3 s)
+   dx = 0.05: Z0 = 828.3430 Ohm against 828.3571: -1.691e-05 (25 s)

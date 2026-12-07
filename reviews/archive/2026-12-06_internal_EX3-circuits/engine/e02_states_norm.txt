@@ -1,0 +1,3 @@
+r_out 0 ohm: max |v_out(states) - v_out(all)| = 1.075e-04 V; steps all 52684 states 1092; first sample off by > 1 mV: none
+r_out 1 ohm: max |v_out(states) - v_out(all)| = 7.575e-05 V; steps all 30294 states 1076; first sample off by > 1 mV: none
+r_out 0.001 ohm: max |v_out(states) - v_out(all)| = 1.075e-04 V; steps all 52519 states 1092; first sample off by > 1 mV: none

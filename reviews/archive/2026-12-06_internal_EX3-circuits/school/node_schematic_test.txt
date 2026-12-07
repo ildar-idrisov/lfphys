@@ -1,0 +1,18 @@
+✔ F-S: a point's bench is its slots' choices; the first by default; an unknown choice or point refused (2.572107ms)
+✔ F-S: the wires join drawn points into nodes, named by the circuit computed; the drawing checked against it (1.185906ms)
+✔ F-S: every wire's current by Kirchhoff's current law: a series loop, along each wire's direction (1.078271ms)
+✔ F-S: a junction splits the current; a lead that is a computed element; a loop of wires refused; a wrong sum listed (0.702737ms)
+✔ EX3 step I: a designator is drawn as written, a display's numbers and units in the viewer's language (0.692668ms)
+✔ F-S: values with SI prefixes in the viewer's language; the width's fixed scale; the arrow's direction (17.987929ms)
+✔ EX3 step I scope: a quantised time column put back on the world's sample grid (0.279656ms)
+✔ F-S scope: the knobs, «/div», the sweep's window (0.883228ms)
+✔ F-S scope: the sample at or before a moment; the peak detector keeps a spike and draws sparse samples exactly (11.206928ms)
+✔ F-S: multi-terminal parts: a MOSFET's and a transformer's pin currents in Kirchhoff's law; their nodes by pin (0.780092ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.670195

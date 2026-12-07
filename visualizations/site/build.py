@@ -13,7 +13,9 @@ What it writes into ``--out`` (served at ``--base``, e.g. https://ildar-idrisov.
   rewritten (CONTRACT, Additions). A page that still lacks a meta or the import map gets one, with a warning.
   ``404.html``: a small page of its own (GitHub Pages serves it at any missing address, so its links carry the base);
 * ``static/``: ``player/`` without its tests and ``legacy/``, and ``static/locales/<lang>.json`` (``lfviz.i18n
-  --export``); ``viz/<id>/``: each world's ``web/``;
+  --export``); in its copy of the «new» badge's list, ``static/assets/news.json`` (``site/news.py``), an entry not
+  public yet (``null``) carries the build's date (UTC), so that its badge on the site ends 30 days after; ``viz/<id>/``:
+  each world's ``web/``;
 * ``api/viz.json``, ``api/viz/<id>.json`` (also under each old id), ``api/planned.json``, ``api/audiences.json``,
   ``api/recordings.json``, ``api/health.json`` (``{version, visualizations, cite}``): what the server's ``GET /api/…`` returns;
   ``aliases.json`` (``registry.ALIASES``);
@@ -43,6 +45,7 @@ from html import escape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import news as N  # noqa: E402
 import sitelib as L  # noqa: E402
 
 from lfviz import __version__, i18n, registry  # noqa: E402
@@ -240,6 +243,9 @@ def build(recordings: Path | None, out: Path, base: str) -> dict:
 
     # the player and the worlds' browser modules
     _copy_tree(A.PLAYER, out / "static", pages=False)
+    news = out / "static" / "assets" / "news.json"  # the «new» badge: what is not public yet is dated by this build
+    if news.is_file():
+        N.write(N.stamp(N.read(news), _dt.datetime.now(_dt.timezone.utc).date()), news)
     i18n.export(out / "static" / "locales")
     ids = registry.viz_ids()
     catalogue = []

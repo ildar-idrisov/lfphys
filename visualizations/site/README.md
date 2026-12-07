@@ -19,6 +19,7 @@ This folder is not a Python package (`site` is a standard module's name): each s
 | `build.py` | `--recordings DIR --out DIR --base /lfphys/`: the static site |
 | `check.py` | `SITE [--base /lfphys/] [--allow-missing]`: completeness and budgets of a built site; exit 1 on a failure |
 | `readme.py` | the catalogue sections of `README.md`, `README.ru.md` (every language of `LANGUAGES.md`); `--check`, `--print LANG` |
+| `news.py` | the «new» badge's list `player/assets/news.json`: its completeness against the registry (used by `check.py` and `tests/test_site_registry.py`), the build's dating of what is not public yet; run alone, the problems and what is new today ([The «new» badge](#the-new-badge)) |
 | `posters.mjs` | Playwright: `docs/images/<id>.jpg` (1200 px wide, JPEG, ≤ 150 kB) and `docs/images/posters.json` |
 | `../../.github/workflows/pages.yml` | the GitHub Actions workflow of the site (active since 2026-11-14) |
 | `site.json` | `{"published": true \| false, "url": "https://ildar-idrisov.github.io/lfphys/"}`: whether the public site is live, and where (the owner sets `published` on his go; `true` since the site's publication) |
@@ -172,7 +173,8 @@ full header for a player whose base is another.
 `build.py` writes `index.html`, `run.html`, `legal.html`, `worksheet.html` (the player's pages with `<meta name="lf-mode"
 content="static">`, `<meta name="lf-base" content="<base>">` and the import map's `/static/`, `/viz/` and `three` made
 relative; nothing else in a page is rewritten), `404.html` (its own, links with the base), `static/` (the player without
-its tests and `legacy/`, and `static/locales/<lang>.json`), `viz/<id>/` (each world's `web/`), `api/viz.json`,
+its tests and `legacy/`, and `static/locales/<lang>.json`; in `static/assets/news.json` every `null` date replaced by the
+build's day, [The «new» badge](#the-new-badge)), `viz/<id>/` (each world's `web/`), `api/viz.json`,
 `api/viz/<id>.json` (also under each old id), `api/audiences.json` (`GET /api/audiences`: the audiences and the sections
 with their labels), `api/planned.json`, `api/recordings.json`, `api/health.json` (the citation),
 `aliases.json`, `recordings/` (with the atlases, `recordings/<world>/atlas/<atlas>/`), `images/<id>.jpg`,
@@ -188,9 +190,26 @@ or import map, or with an absolute `/static`, `/api`, `/viz` outside the import 
 `viz/**/*.js`) with an absolute server address (`"/api…"`, `"/run…"`, `"/runs…"`, `"/settings…"`, `"/legal…"`,
 `"/recordings…"`, `"/images…"`, `"/ws…"`) in a string literal; a catalogue world without `viz/<id>/view.js`, or a named
 picture without `images/<id>.jpg`; a missing catalogue, audiences or i18n file; `api/recordings.json` that disagrees with
-`site.json`; a hard limit exceeded (file 10 MB, world 25 MB with its atlases, atlas point 400 kB, atlas 12 MB, poster
+`site.json`; `static/assets/news.json` missing, malformed, with an undated entry, or not naming every world and screen
+of the catalogue (the registry's own) as new or known, or naming another; a hard limit exceeded (file 10 MB, world 25 MB
+with its atlases, atlas point 400 kB, atlas 12 MB, poster
 400 kB, site 900 MB). Over a target it warns, and on
-an index entry or a file the registry does not ask for (`build.py` copies only the entries it asks for).
+an index entry or a file the registry does not ask for (`build.py` copies only the entries it asks for), and on the
+entries of `player/assets/news.json` not public yet (`null`).
+
+### The «new» badge
+
+The owner's choice of 2026-12-05 (`AGENTS.md` §1; `visualizations/RULES.md` §9 «New worlds and screens»): new worlds
+and screens are marked «new» on the start page and on the demonstration page for 30 days after they go public. The list
+is `player/assets/news.json`: `"days": 30`; `"new"`, `"<world>"` or `"<world>/<screen>"` → the date it went public
+(`YYYY-MM-DD`, UTC) or `null` (not public yet: shown as new); `"known"`, every world and screen public before. Every
+world and screen of the registry must be in one of the two (a new world's entry covers its screens): a new one fails
+`tests/test_site_registry.py` and `check.py` until it is listed, as new with `null`.
+
+**At a deploy**: in `player/assets/news.json` set every `null` of what goes public to the deploy's date (UTC), and
+commit it before starting the deploy (the workflow builds from that commit). If it is left `null`, the site's copy
+carries the build's day (`build.py`), so the badge still ends 30 days after that build, but the next build would date it
+again: set the date. `python3 site/news.py` shows what is new today and what has no date yet.
 
 Locally:
 

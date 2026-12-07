@@ -1,0 +1,14 @@
+far, eye +1.5 mm, no lens, pupil 3 A  0.000  rays  window ±   81.4 µm  light/LdAP 0.9733  rays' share in the window 0.7391  rays of the rays PSF 288
+    wave PSF refused (the pupil grid is too coarse for the wav…): rays
+far, eye +1.5 mm, -4 D, pupil 3    A  0.000  wave  window ±   76.9 µm  light/LdAP 0.9985  rays' share in the window 1.0000  rays of the rays PSF 21
+    wave PSF: within 20 µm 0.1216, in the window 0.8743, nodes 443
+far, eye +1.0 mm, no lens, pupil 5 A  0.000  rays  window ±   79.6 µm  light/LdAP 0.9833  rays' share in the window 0.4944  rays of the rays PSF 789
+    wave PSF refused (the pupil grid is too coarse for the wav…): rays
+far, eye 0, -4 D, pupil 5          A  0.000  rays  window ±   71.6 µm  light/LdAP 0.9722  rays' share in the window 0.3224  rays of the rays PSF 60
+    wave PSF refused (the pupil grid is too coarse for the wav…): rays
+direct 250 mm, pupil 6, A 0        A  0.000  rays  window ± 1488.8 µm  light/LdAP 1.0000  rays' share in the window 1.0000  rays of the rays PSF 1114
+    wave PSF refused (the pupil grid is too coarse for the wav…): rays
+direct 250 mm, pupil 4, auto       A  4.003  wave  window ± 1474.4 µm  light/LdAP 1.0000  rays' share in the window 1.0000  rays of the rays PSF 505
+    wave PSF: within 20 µm 0.9765, in the window 1.0000, nodes 3077
+magnifier 80 mm, pupil 4, auto     A  2.097  wave  window ± 4399.2 µm  light/LdAP 1.0000  rays' share in the window 1.0000  rays of the rays PSF 26
+    wave PSF: within 20 µm 0.1408, in the window 1.0000, nodes 467

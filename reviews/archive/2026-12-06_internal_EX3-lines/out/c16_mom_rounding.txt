@@ -1,0 +1,6 @@
+s =            0.1: cond 4.05e+10, lamp current's largest relative change 1.31e-06
+s =           0.01: cond 1.42e+11, lamp current's largest relative change 3.23e-06
+s =          0.001: cond 8.90e+11, lamp current's largest relative change 1.25e-05
+s = (0.0006+0.003j): cond 3.03e+11, lamp current's largest relative change 7.23e-06
+s =         0.0001: cond 8.31e+12, lamp current's largest relative change 1.48e-04
+s =          1e-05: cond 8.26e+13, lamp current's largest relative change 6.11e-04

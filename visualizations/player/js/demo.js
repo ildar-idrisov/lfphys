@@ -20,13 +20,19 @@
 // (inert while closed; on open the focus goes to its heading, on close back to the opener), symbol buttons are named.
 //
 // The Explore screens fold into one select (EX2b §7 F3-1; explore.js foldsExplore): in a world with two Explore screens
-// or more, when it has more than five tabs, the viewport is below 1000 px or the bar measured with their tabs does not
-// keep its one line (step I-F; explore.js barPlan; a bar still too wide puts its right-hand buttons into the ☰ menu,
-// demo.css .dm-c1, .dm-c2), their tabs give way to a select in their
+// or more, when the viewport is below 1000 px or the bar measured with their tabs does not keep its one line even with
+// the theme and the help in the ☰ menu (step I-F; the owner, 2026-12-05: tabs on a wide screen while they fit — before,
+// more than five tabs folded at any width; explore.js barPlan; a bar still too wide puts its right-hand buttons into
+// the ☰ menu, demo.css .dm-c1, .dm-c2), their tabs give way to a select in their
 // place, «◎ Explore: Boundary ▾» (each option names its screen, below 1000 px by its own label alone, «◎ Boundary»;
 // «◎ Explore» while another screen is shown). Choosing an
 // option opens that screen; the tabs' ← / → reach the select (the select's own keys then choose among its options; Tab
 // leaves it). The fold follows the viewport's width as it changes.
+//
+// The «new» badge (the owner, 2026-12-05; news.js, assets/news.json): a new screen of a world public before has «new»
+// after its tab's label (data-new, drawn by chrome.css [data-new]::after, so that the tab's text stays its label)
+// and « · new» after its option's name in the folded select, whose «◎ Explore» says « · new» too while one of its
+// screens is new. A new world's tabs are not marked (the start page marks the world).
 //
 // The view switch (EX3 F-L2): a world whose view module declares MODES (two or more of "2d", "3d") gets «2D | 3D» in the
 // top bar, after the tabs. The choice is a view state of the page, not a control: it is not in an atlas's key, every
@@ -40,6 +46,7 @@
 import { MODE, apiGet, getJSON, page, postJSON, url } from "./api.js";
 import { lang, t, withLang } from "./i18n.js";
 import { FOLD_WIDTH, barPlan, foldText, modeFrom, modesOf } from "./explore.js";
+import { loadNews, screenIsNew } from "./news.js";
 import { asOf } from "./record_core.js";
 import { el, fill, fmt, initTheme, modal, num, time, toast, toggleTheme } from "./ui.js";
 
@@ -51,7 +58,7 @@ const quickStart = () => (lang() === "ru" ? `${GITHUB}/blob/main/README.ru.md#%D
 const ICON = { watch: "▷", explore: "◎", lab: "✎" };
 
 const D = { viz: null, index: null, screens: [], mods: {}, built: new Map(), active: null, drawerOpen: false, expected: null,
-  site: "", published: false, siteIndex: null, modes: [], viewMode: null, views: [] };
+  site: "", published: false, siteIndex: null, modes: [], viewMode: null, views: [], news: null };
 // the names of the views on the switch (EX3 F-L2)
 const MODE_LABEL = { "2d": "2D", "3d": "3D" };
 
@@ -75,7 +82,8 @@ async function main() {
   try { D.viz = await apiGet(`viz/${encodeURIComponent(world)}`); } catch (e) { fail(e.body && e.body.detail ? e.message : t("No such demonstration")); return; }
   world = D.viz.id;
   D.screens = D.viz.screens || [];
-  const [rec, auds] = await Promise.allSettled([apiGet("recordings"), apiGet("audiences")]);
+  const [rec, auds, news] = await Promise.allSettled([apiGet("recordings"), apiGet("audiences"), loadNews()]);
+  D.news = news.status === "fulfilled" ? news.value : null;
   const all = rec.status === "fulfilled" ? rec.value : null;
   D.index = all && all.worlds ? all.worlds[world] || null : null;
   D.expected = all && all.expected ? all.expected[world] || null : null;
@@ -113,6 +121,7 @@ function layout(box) {
     title: t("To the start page: the demonstrations by audience and the laboratories") }, (aud ? "← " + t(aud.label) : t("← Start page")));
   D.tabs = el("div", { class: "dm-tabs", role: "tablist" }, D.screens.map((s) => el("button", {
     role: "tab", id: `dm-tab-${s.id}`, "aria-controls": `dm-panel-${s.id}`, "data-screen": s.id, class: "dm-tab",
+    "data-new": isNew(s) ? t("new") : null,
     onclick: () => show(s.id), onkeydown: (e) => tabKey(e, s.id) }, el("span", { class: "dm-ic", "aria-hidden": "true" }, ICON[s.kind] || ""), " ", t(s.label))));
   // the Explore screens folded into a select (F3-1): built once, in the place of the first Explore tab, shown only
   // while foldsExplore holds; its first option, hidden from the list, is what it shows while another screen is open
@@ -120,8 +129,8 @@ function layout(box) {
   if (explores.length >= 2) {
     D.fold = el("select", { class: "dm-tab dm-fold", "aria-label": t("Explore screens"), title: t("Explore screens"), hidden: true,
       onchange: (e) => { if (e.target.value) show(e.target.value); } },
-    el("option", { value: "", hidden: true }, `${ICON.explore} ${t("Explore")}`),
-    explores.map((s) => el("option", { value: s.id, "data-screen": s.id }, `${ICON.explore} ${foldText(s)}`)));
+    el("option", { value: "", hidden: true }, `${ICON.explore} ${t("Explore")}${explores.some(isNew) ? newMark() : ""}`),
+    explores.map((s) => el("option", { value: s.id, "data-screen": s.id }, optionText(s))));
     D.tabs.insertBefore(D.fold, document.getElementById(`dm-tab-${explores[0].id}`) || D.tabs.querySelector(`[data-screen="${explores[0].id}"]`));
   }
   const how = el("button", { class: "dm-how link", onclick: (e) => toggleDrawer(true, e.currentTarget) }, t("How we know this is right"));
@@ -193,9 +202,9 @@ function tabStops() {
   }
   return out;
 }
-// the top bar as the viewport's width now asks (F3-1; step I-F): the first plan of explore.js barPlan whose bar keeps its
-// one line, measured — the tabs, the Explore screens folded into the select, then the right-hand buttons in the ☰ menu
-// (demo.css .dm-c1, .dm-c2). The bar says which (data-fold "rule" | "measured" | "", data-compact 0 | 1 | 2: tests).
+// the top bar as the viewport's width now asks (F3-1; step I-F; 2026-12-05): the first plan of explore.js barPlan whose
+// bar keeps its one line, measured — the tabs, the tabs with the theme and the help in the ☰ menu, the Explore screens
+// folded into the select, then the right-hand buttons in the menu (demo.css .dm-c1, .dm-c2). The bar says which (data-fold "rule" | "measured" | "", data-compact 0 | 1 | 2: tests).
 function applyFold() {
   const plan = barPlan(D.screens, window.innerWidth, (p) => { setBar(p); return !barOverflows(); });
   setBar(plan);
@@ -230,10 +239,16 @@ function setBar({ fold: want, compact }) {
     const short = window.innerWidth < FOLD_WIDTH;
     for (const o of D.fold.options) {
       const s = o.value && D.screens.find((x) => x.id === o.value);
-      if (s) { const text = `${ICON.explore} ${foldText(s, short)}`; if (o.text !== text) o.text = text; }
+      if (s) { const text = optionText(s, short); if (o.text !== text) o.text = text; }
     }
   }
 }
+
+// a screen marked «new» (news.js: new itself, in a world public before); an option's name in the folded select, with
+// « · new» after a new screen's (an option cannot hold the tab's badge)
+function isNew(s) { return !!s && screenIsNew(D.news, D.viz.id, s.id); }
+function newMark() { return ` · ${t("new")}`; }
+function optionText(s, short = false) { return `${ICON.explore} ${foldText(s, short)}${isNew(s) ? newMark() : ""}`; }
 
 // the page's view (EX3 F-L2): every view made so far told, the address and the switch updated, every screen redrawn
 function setViewMode(m) {

@@ -149,8 +149,8 @@ MEASURABLES_RC = [
     {"id": "V1_err", "label": T("Scope CH1's accuracy"), "unit": "V"},
     {"id": "V2", "label": T("Scope CH2"), "unit": "V", "sigma": "V2_err"},
     {"id": "V2_err", "label": T("Scope CH2's accuracy"), "unit": "V"},
-    {"id": "tau_th", "label": T("Time constant of the bench (closed form)"), "unit": "s"},
-    {"id": "v_final", "label": T("Capacitor's final voltage (closed form)"), "unit": "V"},
+    # [error in earlier] (review EX3-circuits S3) the closed-form τ and final voltage were listed among the bench's
+    # readouts: the answers of the measurement on the bench (AGENTS.md §3 rule 2); they are only the check rc_closed's
 ]
 
 _RECT_CACHE: dict = {}
@@ -300,6 +300,10 @@ class Simulation(BaseSimulation):
             T("the transformer Block VC 10/1/9 as a T-network from its data sheet: its winding capacitance a typical "
               "value of its class (550 pF; none published for it), its core loss a resistance (the 50 Hz no-load loss), "
               "its magnetising inductance left out (no no-load current printed), the mains an ideal 230 V 50 Hz sine"),
+            T("the transformer's leakage inductance, 5.64 mH, is the whole series reactance that its sheet's u_k of 24 % "
+              "gives (no split is printed); the output depends on it: at 470 µF it reads 13.94 V, with a leakage of 1 mH "
+              "it would read 14.17 V; at 47 and 100 µF its L·di/dt as each charging pulse ends lifts the terminal's "
+              "crest above the no-load 15.42 V"),
             T("the 1N4007: Vishay's SPICE model (level 1) at 27 °C; the capacitor's ESR from its sheet's tan δ at "
               "120 Hz, its leakage the sheet's maximum; the resistors exact (no resistor data sheet was read)"),
             T("the lamp 12 V 5 W: a straight tungsten filament in vacuum sized from its rating at an assumed operating "
@@ -353,7 +357,7 @@ class Simulation(BaseSimulation):
                                    {"id": "CH2", "probe": "10:1" if s.attenuation == 10 else "1:1", "coupling": s.coupling,
                                     "setting": f"{s.setting}X", **SCOPE_RC["CH2"]}]},
             "bench": {"R": s.R, "C_uF": s.C_uF, "f": b.f, "period": b.period, "emf_factor": b.emf_factor,
-                      "tau_nominal": s.tau_nominal, "tau_th": th["tau"], "v_final": th["v_final"], "E": th["E"]},
+                      "tau_nominal": s.tau_nominal},
             "measurables": MEASURABLES_RC, "units": {"t": T("s")}, "actions": [],
             "approximations": self._approximations(),
         }
@@ -397,15 +401,21 @@ class Simulation(BaseSimulation):
     def _checks(self):
         b = self.b
         info = b.info
-        self._check("tellegen", T("power balance (Tellegen)"), info["tellegen"], None, "", 1e-7,
-                    T("the largest |Σp| over the run's largest |p| at the shown period's steps (the solver's own "
-                      "measure, held to Newton's tolerance: the probes' microamperes beside the circuit's milliamperes "
-                      "and amperes leave it between 10⁻¹⁰ and 3·10⁻⁸)"),
+        # [error in earlier] (review EX3-circuits E2) both were shown as balances of the physics: they hold for any law
+        # of the parts (the physics is the second method's, below)
+        self._check("tellegen", T("the solver's consistency: Kirchhoff's laws (Tellegen)"), info["tellegen"], None, "",
+                    1e-7,
+                    T("the largest |Σp| over the run's largest |p| at the shown period's steps: Σp is Kirchhoff's current "
+                      "law weighted by the node voltages, so it checks the solver's equations (held to Newton's "
+                      "tolerance: the probes' microamperes beside the circuit's milliamperes and amperes leave it "
+                      "between 10⁻¹⁰ and 3·10⁻⁸), whatever the parts' laws"),
                     ok=info["tellegen"] <= 1e-7)
         en = info["energy"]
-        self._check("energy", T("energy balance over the shown period"), en["relative"], None, "", 1e-6,
-                    T("the energy the source gave against the heat in the parts and the change of the stored energy: "
-                      "|residual| over the largest of them"), ok=en["relative"] <= 1e-6)
+        self._check("energy", T("the solver's consistency: energy quadrature over the shown period"), en["relative"],
+                    None, "", 1e-6,
+                    T("the energy the source gave, integrated step by step, against the heat the parts' own laws give "
+                      "(the diodes' included) and the change of their stored energy: |residual| over the largest of "
+                      "them; it checks the integration, whatever the parts' laws"), ok=en["relative"] <= 1e-6)
         self._check("periodic", T("the period closes"), info["residual"], None, "", 1e-6,
                     T("max over the unknowns of |x(T) − x(0)| over (its largest magnitude + its tolerance/10⁻⁶): the "
                       "shown period ends in the state it began with"), ok=info["residual"] <= 1e-6)
@@ -425,7 +435,8 @@ class Simulation(BaseSimulation):
                         ok=b.info["slow_change"] <= B.TOL_STEADY)
         ref = B.second_method(b)
         if ref is not None:
-            self._check(ref["id"], ref["label"], ref["value"], ref["ref"], ref["unit"], ref["tol"], ref["note"])
+            self._check(ref["id"], ref["label"], ref["value"], ref["ref"], ref["unit"], ref["tol"], ref["note"],
+                        ok=ref.get("ok"))
 
     def _checks_rc(self):
         b, th = self.b, self.th
@@ -498,8 +509,7 @@ class Simulation(BaseSimulation):
         m = {"t_s": tk, "t_err": _r(self.dz / 2.0, 4), "v_g": _r(b.v["g"][k]), "v_c": _r(b.v["c"][k]),
              "i_c": _r(b.i["R1"][k]),
              "V1": _r(v1, 7), "V1_err": _r(B.scope_error(v1, SCOPE_RC["CH1"]["perDiv"]), 3),
-             "V2": _r(v2, 7), "V2_err": _r(B.scope_error(v2, SCOPE_RC["CH2"]["perDiv"]), 3),
-             "tau_th": _r(th["tau"]), "v_final": _r(th["v_final"])}
+             "V2": _r(v2, 7), "V2_err": _r(B.scope_error(v2, SCOPE_RC["CH2"]["perDiv"]), 3)}
         meta = {"circuit": {"i": i, "v": v, "t": tk}, "meas": m}
         return meta, {}
 
@@ -526,9 +536,10 @@ class Simulation(BaseSimulation):
             return {"value": g, "unit": T("V·mF"), "label": T("slope of the ripple against 1/C"),
                     "how": T("computed by the engine: the line through the origin over the output's ripple (peak to "
                              "peak, the steady state) at the step's capacitors has the slope {g:.4g} V·mF; the closed "
-                             "form V_peak/(R f C) with the output's peak {vp:.4g} V gives {cf:.4g} V·mF, larger: the "
-                             "capacitor recharges for part of each period, not at its peak alone", g=g,
-                             vp=b470["out_max"], cf=cf),
+                             "form V_peak/(R f C) with the output's peak {vp:.4g} V gives {cf:.4g} V·mF, larger for two "
+                             "reasons: it lets the capacitor discharge for the whole period, while it discharges only "
+                             "between the charging pulses, and at the peak's current, while its current falls with its "
+                             "voltage", g=g, vp=b470["out_max"], cf=cf),
                     "kind": "engine"}
         if step_id == "tau" and reference == "tau_slope":
             b = rc_bench(B.RCSetup(10e3, 0.1, "x10", "highz", "dc"))
@@ -646,7 +657,7 @@ STEPS = [
      "plot": {"x": "RC", "y": "t", "fit": "line0", "fits": ["line0", "line"]},
      "laws": [{"x": "RC", "y": "t", "model": "line0", "quantity": "slope", "label": T("time to 63 % over R·C"),
                "unit": "", "reference": "tau_slope"}],
-     "readouts": ["t_s", "v_c", "V2", "tau_th", "v_final"]},
+     "readouts": ["t_s", "v_c", "V2"]},
 ]
 
 WORKSHEET = {

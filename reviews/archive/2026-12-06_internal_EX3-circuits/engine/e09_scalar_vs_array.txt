@@ -1,0 +1,2 @@
+numpy 2.4.6 AVX512F False AVX512_SKX False AVX2 True
+all equal to the bit
