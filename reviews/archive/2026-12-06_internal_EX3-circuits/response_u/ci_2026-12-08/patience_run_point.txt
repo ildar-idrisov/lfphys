@@ -1,0 +1,38 @@
+== 10-p7_lr
+{'load_c': 10, 'bridge_c': 'p7_lr'}: 2040 s; failed []; errors []
+  periodic_full        value 0.38607 tol 0.01 ok None info True margin 
+  steady               value 0.64097 tol 1.0 ok True info None margin 0.359
+  tellegen             value 1.70757e-05 tol 0.03 ok True info None margin 0.999
+  tellegen_lagging     value 0.000342728 tol 0.03 ok True info None margin 0.989
+  tellegen_lagging2    value 0.000187641 tol 0.03 ok True info None margin 0.994
+  tellegen_leading     value 0.000163427 tol 0.03 ok True info None margin 0.995
+  tellegen_leading2    value 0.000532098 tol 0.03 ok True info None margin 0.982
+== 10-cfd7_none
+{'load_c': 10, 'bridge_c': 'cfd7_none'}: 2364 s; failed []; errors []
+  periodic_full        value 0.117542 tol 0.01 ok None info True margin 
+  steady               value 0.369863 tol 1.0 ok True info None margin 0.630
+  tellegen             value 0.000660812 tol 0.03 ok True info None margin 0.978
+  tellegen_lagging     value 0.000198026 tol 0.03 ok True info None margin 0.993
+  tellegen_lagging2    value 7.11774e-05 tol 0.03 ok True info None margin 0.998
+  tellegen_leading     value 0.000368424 tol 0.03 ok True info None margin 0.988
+  tellegen_leading2    value 0.00261247 tol 0.03 ok True info None margin 0.913
+== 10-cfd7_lr
+{'load_c': 10, 'bridge_c': 'cfd7_lr'}: 1877 s; failed []; errors []
+  periodic_full        value 0.00627142 tol 0.01 ok None info True margin 
+  steady               value 0.638319 tol 1.0 ok True info None margin 0.362
+  tellegen             value 1.66821e-05 tol 0.03 ok True info None margin 0.999
+  tellegen_lagging     value 0.000288007 tol 0.03 ok True info None margin 0.990
+  tellegen_lagging2    value 0.00200555 tol 0.03 ok True info None margin 0.933
+  tellegen_leading     value 0.0144305 tol 0.03 ok True info None margin 0.519
+  tellegen_leading2    value 1.0034e-05 tol 0.03 ok True info None margin 1.000
+== 100-p7_lr
+{'load_c': 100, 'bridge_c': 'p7_lr'}: 1555 s; failed []; errors []
+  periodic_full        value 0.00333547 tol 0.01 ok None info True margin 
+  steady               value 0.287812 tol 1.0 ok True info None margin 0.712
+  tellegen             value 5.17446e-05 tol 0.03 ok True info None margin 0.998
+  tellegen_lagging     value 4.55624e-05 tol 0.03 ok True info None margin 0.998
+  tellegen_lagging2    value 0.000219868 tol 0.03 ok True info None margin 0.993
+  tellegen_leading     value 4.56444e-05 tol 0.03 ok True info None margin 0.998
+  tellegen_leading2    value 6.11662e-05 tol 0.03 ok True info None margin 0.998
+
+[exited with code 0]

@@ -178,6 +178,8 @@ SS_MAX = 9                   # periods tried at most for the slow states (the fi
 HMAX = None                  # s: the largest step of a period's run (None: the error control alone)
 FAST_TOL = 1e-2              # every state's periodicity, the fast ones too (review 2026-12-06 U1)
 FAST_MAX = 24                # periods at most in all, the fast states' settling included
+FAST_PATIENCE = 10           # periods after the slow states first held in which the fast states must settle, or the
+                             # run ends (the light-load ringing that never settles: CI's record of 1b8083c, 2026-12-08)
 
 
 def full_residual(tr, ch, x0, x1) -> float:
@@ -246,7 +248,7 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
     scale = np.array([0.01 * setup.I_out + 0.05, 0.01 * setup.I_out + 0.05, 0.05 * abs(phi0) * 1e6])
     u = np.array([s * 1e6, i0, phi0 * 1e6])
     r_prev = u_prev = None
-    out = best = None
+    out = best = held = None
     for it in range(FAST_MAX):
         b = Bench(setup, u[0] * 1e-6)
         x = x.copy()
@@ -276,6 +278,9 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
         if slow:                                   # the slow states hold: run on from the period's end at the same
             if best is None or ratio < best["slow_ratio"]:     # shift until the fast states settle too, keeping the
                 best = out                         # period at which the slow states held best
+            held = it if held is None else held
+            if it + 1 - held >= FAST_PATIENCE:     # the fast states did not settle in FAST_PATIENCE periods after the
+                break                              # slow ones held: the ringing that never settles (stated, not refused)
             x = x_end
             continue
         if it + 1 >= SS_MAX:                       # the slow states' Broyden is spent
@@ -296,8 +301,9 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
 
 def _shown(out: dict, best, periods: int) -> dict:
     """The period the world shows. When the fast states settle, the last period (its slow states held too). When they do
-    not (the secondary's ringing at light load: the P7 and the bridge without L_r at 10 %), the loop ends at FAST_MAX
-    periods, or earlier when the slow states, having held, fall out of their scales again after SS_MAX periods (the
+    not (the secondary's ringing at light load: the P7 and the bridge without L_r at 10 %), the loop ends FAST_PATIENCE
+    periods after the slow states first held (FAST_MAX at most; CI's record of 1b8083c on a slow runner ran out of its
+    340 min with these points run to FAST_MAX: about 1.5 h each there, the settling points take 3–7 periods), or earlier when the slow states, having held, fall out of their scales again after SS_MAX periods (the
     unsettled ringing moves the choke's current, the output's charge and the flux from period to period, by up to 3 ×
     their scales at 10 %); the period shown is then the one at which the slow states held best, not the last one,
     whose flag decided «steady» before and flipped between computers (CI's record of 4f0a988, the P7 at 10 %: ✗; the
