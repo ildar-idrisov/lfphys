@@ -301,6 +301,39 @@ def test_hand_over_is_causal_for_thick_wires():
         TW.LongCircuit(resistivity=None, source=TW.RampStep(1.0), t_switch=1.01)   # perfect wires: the echo returns
 
 
+def test_the_assembly_in_chunks_is_the_whole_to_the_bit():
+    """(CI 2026-12-08: r14's «Gap and wire» point of 0.5 mm wires peaked at 10 GiB, the whole dynamic kernel of
+    2 × 2 × N/2 × N complex at once) ``matrix_parts`` assembles ``ROW_CHUNK`` rows at a time, each element by the same
+    operations in the same order: the matrices, and the solution of ``solve`` (whose loop–charge split now works in
+    place), are the same to the bit for any chunk, here the whole and 7 rows (splitting rows and segments anywhere);
+    the finite loop keeps one mesh."""
+    loop = TW.FiniteLoop(HALF_LIGHT_SECOND, 1.0, 1e-3, resistivity=RHO, source=TW.RampStep(1.0, 0.5 / C),
+                         r_load=R_COLD)
+    s = 1e-3 + 2e-3j
+    w, ib, it = loop.mesh(loop.cap_for(abs(s), abs(s)))
+    zi = complex(loop.z_int(np.array([s]))[0])
+    old = TW.WireMoM.ROW_CHUNK
+    try:
+        out = []
+        for chunk in (len(w.rows), 7):
+            TW.WireMoM.ROW_CHUNK = chunk
+            za, zq = w.matrix_parts(s, zi)
+            rid = {int(n): c for c, n in enumerate(w.rows)}
+            za[rid[it], rid[it]] += R_COLD
+            rhs = np.zeros(len(w.rows), complex)
+            rhs[rid[ib]] = 1.0
+            ref = w._solve_loop_charge(za, zq, rhs)                      # a copy: za and zq kept
+            out.append((za.copy(), zq.copy(), ref, w.solve(s, {ib: 1.0}, {ib: 0.0, it: R_COLD}, zi)))
+            assert np.array_equal(w._solve_loop_charge(za, zq, rhs, overwrite=True), ref)
+        (a1, q1, r1, s1), (a2, q2, r2, s2) = out
+        assert np.array_equal(a1, a2) and np.array_equal(q1, q2) and np.array_equal(r1, r2)
+        assert all(s1[k] == s2[k] for k in s1)
+    finally:
+        TW.WireMoM.ROW_CHUNK = old
+    loop.mesh(loop.cap_for(10 * abs(s), 10 * abs(s)))
+    assert len(loop._cache) == 1
+
+
 def test_the_loop_has_no_low_frequency_breakdown():
     """[error in earlier] (review EX3-lines E3) The method of moments' Z = s µ₀ A + P/(s ε₀) + Z_int G was solved whole:
     a constant loop current lies in the null space of P/(s ε₀), whose rounding (cond Z ≈ 1/s²) swamped the loop's

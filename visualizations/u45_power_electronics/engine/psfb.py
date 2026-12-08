@@ -224,8 +224,10 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
     """The periodic steady state with 12 V at the output: Broyden's method on u = (shift µs, the choke's current A, the
     module's flux µWb) at t = 0 with the residuals r = (i_choke(T) − i_choke(0), C_out·ΔV_out/T: the output
     capacitor's mean current, (Φ(T/2) + Φ(0)): the flux's half-wave symmetry), each period the bench's own transient
-    (the first from the operating point at t = 0⁻ with the guessed slow states). Returns the last period's bench,
-    transient and chunk (sampled at ``t_points`` too: a list, or a function of the shift giving one), the shift, the residuals, their scales, the iterations, and
+    (the first from the operating point at t = 0⁻ with the guessed slow states); once the slow states hold, periods
+    run on from each end at that shift until every state is periodic (FAST_TOL) or FAST_MAX periods are spent
+    (``_shown``: then the period at which the slow states held best). Returns the shown period's bench, transient and
+    chunk (sampled at ``t_points`` too: a list, or a function of the shift giving one), the shift, the residuals, their scales, the iterations, and
     ``converged``."""
     s, i0, phi0 = guess(setup)
     b0 = Bench(setup, s)
@@ -244,7 +246,7 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
     scale = np.array([0.01 * setup.I_out + 0.05, 0.01 * setup.I_out + 0.05, 0.05 * abs(phi0) * 1e6])
     u = np.array([s * 1e6, i0, phi0 * 1e6])
     r_prev = u_prev = None
-    out = None
+    out = best = None
     for it in range(FAST_MAX):
         b = Bench(setup, u[0] * 1e-6)
         x = x.copy()
@@ -265,12 +267,16 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
         if log:
             log(f"it {it} shift {u[0]:.5f} us i0 {u[1]:.4f} phi0 {u[2]:.4f} uWb r {r} full {fr:.3g} "
                 f"steps {tr.stats['steps']}")
-        slow = it > 0 and bool(np.all(np.abs(r) <= scale))
+        ratio = float(np.max(np.abs(r) / scale))
+        slow = it > 0 and ratio <= 1.0
         out["converged"], out["fast_converged"] = slow, fr <= FAST_TOL
+        out["slow_ratio"] = ratio
         if slow and fr <= FAST_TOL:
-            return out
+            return _shown(out, best, it + 1)
         if slow:                                   # the slow states hold: run on from the period's end at the same
-            x = x_end                              # shift until the fast states settle too
+            if best is None or ratio < best["slow_ratio"]:     # shift until the fast states settle too, keeping the
+                best = out                         # period at which the slow states held best
+            x = x_end
             continue
         if it + 1 >= SS_MAX:                       # the slow states' Broyden is spent
             break
@@ -285,6 +291,22 @@ def steady_state(setup: Setup, t_points=(), log=None) -> dict:
             r_prev = u_prev = None                 # its end, the slow states set again by u
         u = u + step
         x = x_end
+    return _shown(best if best is not None else out, best, it + 1)
+
+
+def _shown(out: dict, best, periods: int) -> dict:
+    """The period the world shows. When the fast states settle, the last period (its slow states held too). When they do
+    not (the secondary's ringing at light load: the P7 and the bridge without L_r at 10 %), the loop ends at FAST_MAX
+    periods, or earlier when the slow states, having held, fall out of their scales again after SS_MAX periods (the
+    unsettled ringing moves the choke's current, the output's charge and the flux from period to period, by up to 3 ×
+    their scales at 10 %); the period shown is then the one at which the slow states held best, not the last one,
+    whose flag decided «steady» before and flipped between computers (CI's record of 4f0a988, the P7 at 10 %: ✗; the
+    same point rerun here on 2026-12-08 ended with its slow residual at 3.1 × its scale): the best one's margin is the
+    smallest residual over every held period (review EX3-circuits U1 follow-up, 2026-12-08). ``iterations`` is the
+    shown period's number, ``periods_run`` every period run."""
+    out = dict(out)
+    out["period_shown"] = out["iterations"]
+    out["periods_run"] = periods
     return out
 
 

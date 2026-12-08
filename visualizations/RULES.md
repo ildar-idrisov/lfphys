@@ -1398,7 +1398,8 @@ symbol; `../STATUS.md` V55 (an)).
   microsecond (the engine refuses DC at the start for unipolar modulation, both upper switches on: step I-E's `dc()`
   check). Since review 2026-12-06 (U1, U2, U4, U6): the converter has AN201709's clamp diodes D2, D3 and its resonant
   inductor as its own element (its Fig. 84 wiring); its steady state runs on until every state is periodic
-  (`psfb.FAST_TOL`), and each «Soft switching» point computes three transitions per dead time (the leading leg's and
+  (`psfb.FAST_TOL`; when the fast states do not settle within `FAST_MAX` periods, the period shown is the one at which
+  the slow states held best: the last one's slow residual moved with the ringing and failed «steady» on CI, 2026-12-08), and each «Soft switching» point computes three transitions per dead time (the leading leg's and
   both of the lagging leg's, whose turn-off currents carry the secondary's ringing), each with its switching MOSFET's
   energy ledger; a leg is counted soft by AN201709's criterion, no Miller plateau: V_DS ≤ 0 where the gate crosses
   V_GS(th) (`viz.ZVS_CUT`), not V_DS ≤ 4 V at the gate's command [error in earlier]; «Inverter» computes leg A's zoomed

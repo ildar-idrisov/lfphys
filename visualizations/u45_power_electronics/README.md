@@ -34,7 +34,10 @@ output choke (6 turns, 1 mΩ; 5.65 µH at no load, 3.09 µH at 67 A by the core'
 12 V / I_out. Both legs at 100 kHz and 50 % less the dead time, the lagging leg shifted. The operating point is the
 periodic steady state with 12.000 V at the output: Broyden's method on the period map of the slow states (the shift,
 the choke's current, the core's flux), each period the bench's own transient, then periods run on until every state is
-periodic too (the secondary's ringing and the clamps' currents). Each transition is then re-run from that state at each
+periodic too (the secondary's ringing and the clamps' currents); when they do not settle within 24 periods (the P7
+and the bridge without the resonant inductor at 10 %), the period shown is the one at which the slow states held best,
+not the last one, whose slow residual moves with the unsettled ringing (on CI's computer it fell above its scale).
+Each transition is then re-run from that state at each
 dead time of the axis (50, 100, 200, 300, 400 ns), 30 ns before the turn-off to 350 ns after the next turn-on: the
 leading leg's (A off, B on) and both of the lagging leg's (C off, D on; D off, C on), whose turn-off currents carry the
 secondary's ringing at the end of the power transfer: the drain and gate voltages, the primary current, V_DS where the

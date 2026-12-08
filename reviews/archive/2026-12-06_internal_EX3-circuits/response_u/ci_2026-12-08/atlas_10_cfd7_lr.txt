@@ -1,0 +1,18 @@
+{'load_c': 10, 'bridge_c': 'cfd7_lr'}: 4282 s; failed []; errors []
+  clamps               value 1.85721 tol None ok None info True margin 
+  efficiency           value 92.0743 tol None ok None info True margin 
+  halfwave             value 0.28132 tol None ok None info True margin 
+  halfwave_lag         value 0.935501 tol None ok None info True margin 
+  ledger_lagging       value 0.00120247 tol 0.1 ok True info None margin 0.988
+  ledger_lagging2      value 0.000826867 tol 0.1 ok True info None margin 0.992
+  ledger_leading       value 0.0015696 tol 0.1 ok True info None margin 0.984
+  ledger_leading2      value 0.00163114 tol 0.1 ok True info None margin 0.984
+  periodic_full        value 0.00627142 tol 0.01 ok None info True margin 
+  sr_peak              value 78.8473 tol None ok None info True margin 
+  steady               value 0.638319 tol 1.0 ok True info None margin 0.362
+  tellegen             value 1.66821e-05 tol 0.03 ok True info None margin 0.999
+  tellegen_lagging     value 0.000288007 tol 0.02 ok True info None margin 0.986
+  tellegen_lagging2    value 0.00200555 tol 0.02 ok True info None margin 0.900
+  tellegen_leading     value 0.0144305 tol 0.02 ok True info None margin 0.278
+  tellegen_leading2    value 1.0034e-05 tol 0.02 ok True info None margin 0.999
+  zvs_energy           value 1.77466 tol None ok None info True margin 

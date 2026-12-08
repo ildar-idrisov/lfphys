@@ -627,18 +627,20 @@ class WireMoM:
         pts = self.S[:, None, :] + u[None, :, None] * (self.E - self.S)[:, None, :]
         return pts, u, 0.5 * W[None, :] * self.dl[:, None]
 
-    def _pairs(self, X, W, kern):
-        """W[α, β, k, j] for k in seg_rows, all j, by Gauss product with ``kern(R)``."""
+    def _pairs(self, X, W, kern, segs=None):
+        """W[α, β, k, j] for k in ``segs`` (default ``seg_rows``), all j, by Gauss product with ``kern(R)`` (each k's
+        block computed alone: a subset gives the same numbers as the whole)."""
+        segs = self.seg_rows if segs is None else segs
         pts, u, w = self._gauss(X, W)
         fa = np.stack([1 - u, u])
         out = None
-        for i, k in enumerate(self.seg_rows):
+        for i, k in enumerate(segs):
             R = np.sqrt(((pts[k][:, None, None, :] - pts[None, :, :, :]) ** 2).sum(-1) + self.a ** 2)
             g = kern(R)
             t1 = np.einsum("g,ag,gjh->ajh", w[k], fa, g)
             blk = np.einsum("ajh,jh,bh->abj", t1, w, fa)
             if out is None:
-                out = np.zeros((2, 2, len(self.seg_rows), self.N), blk.dtype)
+                out = np.zeros((2, 2, len(segs), self.N), blk.dtype)
             out[:, :, i, :] = blk
         return out
 
@@ -669,14 +671,14 @@ class WireMoM:
         fa = np.stack([1 - u, u])
         return np.einsum("ag,g,gh,h,bh->ab", fa, 0.5 * Wt * self.dl[k], g, 0.5 * Wt * self.dl[j], fa)
 
-    def _dynamic(self, s: complex):
+    def _dynamic(self, s: complex, segs=None):
         X, W = (_GL2X, _GL2W) if abs(s) * float(np.max(self.dl)) / C0 < 0.1 else (_GL3X, _GL3W)
 
         def kern(R):
             x = s * R / C0
             return np.where(np.abs(x) < 1e-4, -s / C0 * (1 - x / 2 + x * x / 6),
                             np.expm1(-x) / np.where(R > 0, R, 1.0)) / (4 * math.pi)
-        return self._pairs(X, W, kern)
+        return self._pairs(X, W, kern, segs)
 
     def matrix(self, s: complex, z_int: complex = 0.0) -> np.ndarray:
         """Z(s) rows ``rows`` × columns ``nodes`` (folded by the mirror when given)."""
@@ -695,40 +697,71 @@ class WireMoM:
         """(Z_a, Z_q), Z(s) = Z_a + Z_q: Z_a = s µ₀ A + Z_int G (the vector potential and the wires' impedance), Z_q =
         P/(s ε₀) (the scalar potential of the charges), rows ``rows`` × columns ``nodes`` (folded by the mirror when
         given). On a closed wire a constant current carries no charge: Z_q's rows and columns sum to zero (exactly in
-        theory; ``solve`` uses that, not Z_q's rounded sums)."""
+        theory; ``solve`` uses that, not Z_q's rounded sums).
+
+        Assembled ``ROW_CHUNK`` rows at a time: the kernel of only those rows' segments (2 × 2 × their number × N
+        complex) and their unfolded rows (× the node count) are held at once, each element computed by the same
+        operations in the same order as for the whole matrix, so the result is the same to the bit (r14's «Gap and
+        wire», 0.5 mm wires: the whole kernel was 3.4 GB and the point's peak 10 GiB; review EX3-lines, CI 2026-12-08)."""
         s = complex(s)
-        W = self.Wst + self._dynamic(s)
         N, nn = self.N, len(self.P)
-        TT = self.t[self.seg_rows] @ self.t.T
-        P = W.sum(axis=(0, 1)) / np.outer(self.dl[self.seg_rows], self.dl)
         pos = {int(k): i for i, k in enumerate(self.seg_rows)}
         rows = self.rows
-        A = np.zeros((len(rows), nn), complex)
-        Ps = np.zeros((len(rows), nn), complex)
-        G = np.zeros((len(rows), nn))
-        for r, n in enumerate(rows):
-            for k, a_ in (((n - 1) % N if self.closed else n - 1, 1), ((n % N) if self.closed else n, 0)):
-                if not (0 <= k < N) or (not self.closed and (k == n - 1 and n == 0)):
-                    continue
-                i = pos[k]
-                for b_, shift in ((0, 0), (1, 1)):      # basis node m = j (falling on seg j) or j + 1 (rising)
-                    cols = (np.arange(N) + shift) % nn if self.closed else np.arange(N) + shift
-                    np.add.at(A[r], cols, TT[i] * W[a_, b_, i])
-                # scalar: (B^T P~ B)[n, m] = sum_k B_kn sum_j P~_kj B_jm, B_kn = +1 (n = k+1), -1 (n = k)
-                Bkn = 1.0 if a_ == 1 else -1.0
-                np.add.at(Ps[r], (np.arange(N) + 1) % nn if self.closed else np.arange(N) + 1, Bkn * P[i])
-                np.add.at(Ps[r], np.arange(N), -Bkn * P[i])
-                # Gram of the rooftops (only shared segments)
-                G[r, n] += self.dl[k] / 3
-                other = k if a_ == 1 else (k + 1) % nn if self.closed else k + 1
-                G[r, other] += self.dl[k] / 6
-        return self._fold(s * MU0 * A + z_int * G), self._fold(Ps / (s * EPS0))
+        za = zq = None
+        for r0 in range(0, len(rows), self.ROW_CHUNK):
+            chunk = rows[r0:r0 + self.ROW_CHUNK]
+            segs = sorted({k for n in chunk for k, _ in self._row_segments(n)})
+            loc = {k: j for j, k in enumerate(segs)}
+            W = self.Wst[:, :, [pos[k] for k in segs]] + self._dynamic(s, segs)
+            TT = self.t[segs] @ self.t.T
+            P = W.sum(axis=(0, 1)) / np.outer(self.dl[segs], self.dl)
+            A = np.zeros((len(chunk), nn), complex)
+            Ps = np.zeros((len(chunk), nn), complex)
+            G = np.zeros((len(chunk), nn))
+            for r, n in enumerate(chunk):
+                for k, a_ in self._row_segments(n):
+                    i = loc[k]
+                    for b_, shift in ((0, 0), (1, 1)):      # basis node m = j (falling on seg j) or j + 1 (rising)
+                        cols = (np.arange(N) + shift) % nn if self.closed else np.arange(N) + shift
+                        np.add.at(A[r], cols, TT[i] * W[a_, b_, i])
+                    # scalar: (B^T P~ B)[n, m] = sum_k B_kn sum_j P~_kj B_jm, B_kn = +1 (n = k+1), -1 (n = k)
+                    Bkn = 1.0 if a_ == 1 else -1.0
+                    np.add.at(Ps[r], (np.arange(N) + 1) % nn if self.closed else np.arange(N) + 1, Bkn * P[i])
+                    np.add.at(Ps[r], np.arange(N), -Bkn * P[i])
+                    # Gram of the rooftops (only shared segments)
+                    G[r, n] += self.dl[k] / 3
+                    other = k if a_ == 1 else (k + 1) % nn if self.closed else k + 1
+                    G[r, other] += self.dl[k] / 6
+            del W, P, TT
+            ca = self._fold(s * MU0 * A + z_int * G)
+            del A, G
+            cq = self._fold(Ps / (s * EPS0))
+            del Ps
+            if za is None:
+                za = np.empty((len(rows), ca.shape[1]), complex)
+                zq = np.empty((len(rows), cq.shape[1]), complex)
+            za[r0:r0 + len(chunk)] = ca
+            zq[r0:r0 + len(chunk)] = cq
+        return za, zq
+
+    #: rows assembled at a time by ``matrix_parts`` (the memory of a chunk: about 70·ROW_CHUNK·N bytes)
+    ROW_CHUNK = 256
+
+    def _row_segments(self, n):
+        """The (segment, α) pairs of row node n's rooftop: the rising segment (α = 1) and the falling one (α = 0)."""
+        N = self.N
+        out = []
+        for k, a_ in (((n - 1) % N if self.closed else n - 1, 1), ((n % N) if self.closed else n, 0)):
+            if not (0 <= k < N) or (not self.closed and (k == n - 1 and n == 0)):
+                continue
+            out.append((k, a_))
+        return out
 
     def _fold(self, Z):
         Z = Z[:, self.nodes]
         if self.fold is not None:
             rid = {int(n): c for c, n in enumerate(self.rows)}
-            Zf = np.zeros((len(self.rows), len(self.rows)), complex)
+            Zf = np.zeros((Z.shape[0], len(self.rows)), complex)
             for c, n in enumerate(self.nodes):
                 Zf[:, rid[int(min(n, self.fold[n]))]] += Z[:, c]
             Z = Zf
@@ -746,7 +779,7 @@ class WireMoM:
             rhs[rid[n]] += V
         for n, Zl in loads.items():
             za[rid[n], rid[n]] += Zl
-        I = self._solve_loop_charge(za, zq, rhs) if self.closed else np.linalg.solve(za + zq, rhs)
+        I = self._solve_loop_charge(za, zq, rhs, overwrite=True) if self.closed else np.linalg.solve(za + zq, rhs)
         out = {int(n): I[c] for c, n in enumerate(self.rows)}
         if self.fold is not None:
             for n in self.nodes:
@@ -754,7 +787,7 @@ class WireMoM:
         return out
 
 
-    def _solve_loop_charge(self, za, zq, rhs) -> np.ndarray:
+    def _solve_loop_charge(self, za, zq, rhs, overwrite: bool = False) -> np.ndarray:
         """(Z_a + Z_q) I = rhs for a closed wire, with the loop current apart from the charges (a loop–tree split,
         which removes the EFIE's low-frequency breakdown): I = c 1 + E y, 1 the constant current (the loop) and
         E = (e₁ … e_{n−1}) the others, tested by 1ᵀD and EᵀD (D the rows' ``multiplicity``). Z_q (≈ 1/s) has the loop
@@ -765,10 +798,15 @@ class WireMoM:
         of its size, swamped the loop's s µ₀ A + Z_int G below |s| ~ 10⁻⁴ s⁻¹ (cond Z ≈ 1/s²; a 10⁻¹⁵ perturbation
         of Z changed the lamp's current by 1.5·10⁻⁴ at s = 10⁻⁴ and 0.6 at 10⁻⁹)."""
         d = self.multiplicity()
-        A = d[:, None] * za
-        Q = d[:, None] * zq
+        if overwrite:                       # (``solve``) the same operations into za and zq: two matrices fewer
+            A = np.multiply(d[:, None], za, out=za)
+            Q = np.multiply(d[:, None], zq, out=zq)
+            Zss = np.add(A[1:, 1:], Q[1:, 1:], out=Q[1:, 1:])
+        else:
+            A = d[:, None] * za
+            Q = d[:, None] * zq
+            Zss = A[1:, 1:] + Q[1:, 1:]
         b = d * rhs
-        Zss = A[1:, 1:] + Q[1:, 1:]
         X = np.linalg.solve(Zss, np.column_stack([b[1:], A[1:, :].sum(axis=1)]))
         Zls = A[:, 1:].sum(axis=0)
         c = (b.sum() - Zls @ X[:, 0]) / (A.sum() - Zls @ X[:, 1])
@@ -838,6 +876,9 @@ class FiniteLoop:
         key = tuple(round(math.log(c), 6) if math.isfinite(c) and c > 0 else c for c in np.atleast_1d(cap))
         if key in self._cache:
             return self._cache[key]
+        # one mesh kept: a window's mesh is not used by the next (each has its own cap), and the finest holds its
+        # static kernel (2 × 2 × N/2 × N doubles, 1.7 GB for 0.5 mm wires); a rebuilt mesh is the same to the bit
+        self._cache.clear()
         h = half_mesh(self.L, self.d0, self.d1, self.ratio, cap)
         xb = np.concatenate([-h[::-1], h[1:]])
         nc = max(2, int(round(self.D / self.d1)))

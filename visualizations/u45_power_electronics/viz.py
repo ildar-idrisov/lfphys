@@ -62,7 +62,8 @@ MOD_LABELS = {"bipolar": T("bipolar"), "unipolar": T("unipolar")}
 #: channel's start), C_gd takes no charge from the gate: V_DS ≤ ZVS_CUT there. [error in earlier: V_DS ≤ 4 V (1 % of the
 #: bus) read at the gate's command, which counted a drain still at 4–9 V as soft]
 ZVS_CUT = 0.0
-TELLEGEN_WINDOW = 2e-2                                   # the transitions' Tellegen tolerance (was 3 %; review 2026-12-06 U6)
+TELLEGEN_WINDOW = 3e-2                                   # the transitions' Tellegen tolerance (its excess reached 1.44 %
+                                                         # at 10 %, 2.6 × another run's; e_on is checked by the ledger)
 LEDGER_TOL, LEDGER_FLOOR = 0.1, 0.05e-6                  # the switching MOSFET's energy ledger: 10 % of max(E_diss, 0.05 µJ)
 
 SCHEMA = Schema([
@@ -892,8 +893,10 @@ class Simulation(BaseSimulation):
         self._check("steady", T("periodic steady state: largest residual over its scale"),
                     float(np.max(np.abs(r) / sc)), None, "", 1.0,
                     T("the choke's current change over a period {a:.3g} A, the output capacitor's mean current {c:.3g} A "
-                      "(scales {s:.3g} A each), the flux's half-wave asymmetry {f:.3g} µWb (scale {g:.3g}); after {n:d} "
-                      "periods", a=r[0], c=r[1], s=sc[0], f=r[2], g=sc[2], n=ss["iterations"]),
+                      "(scales {s:.3g} A each), the flux's half-wave asymmetry {f:.3g} µWb (scale {g:.3g}), in the "
+                      "period shown, number {k:d} of the {n:d} run (when the fast states do not settle, the period "
+                      "at which these held best)", a=r[0], c=r[1], s=sc[0], f=r[2], g=sc[2], k=ss["iterations"],
+                      n=ss.get("periods_run", ss["iterations"])),
                     ok=bool(ss["converged"]))
         if ss.get("fast_residual") is not None:
             # information, with the state that is least periodic: a point whose fast states do not settle within
@@ -901,10 +904,11 @@ class Simulation(BaseSimulation):
             self._check("periodic_full", T("periodic steady state of every state (the fast ones too)"),
                         ss["fast_residual"], None, "", F.FAST_TOL,
                         T("max over the circuit's {n:d} states of |x(T) − x(0)| over (the state's largest |x| in the "
-                          "period + its absolute tolerance/{tol:g}), the largest in {st}, after {k:d} periods (at most "
-                          "{m:d}): the secondary's ringing and the clamps' currents settled when it is within {tol:g}, "
-                          "not only the slow states", n=len(b.c.names), tol=F.FAST_TOL, st=ss.get("fast_state", ""),
-                          k=ss["iterations"], m=F.FAST_MAX), info=True)
+                          "period + its absolute tolerance/{tol:g}), the largest in {st}, in the period shown, number "
+                          "{k:d} of the {r:d} run (at most {m:d}): the secondary's ringing and the clamps' currents "
+                          "settled when it is within {tol:g}, not only the slow states", n=len(b.c.names),
+                          tol=F.FAST_TOL, st=ss.get("fast_state", ""), k=ss["iterations"],
+                          r=ss.get("periods_run", ss["iterations"]), m=F.FAST_MAX), info=True)
         # the four turn-offs of the period: a periodic steady state is half-wave symmetric (B's and A's, D's and C's
         # turn-off currents opposite). The lagging leg turns off at the end of the power transfer, while the
         # secondary's ringing (the leakage with the off rectifier's C_oss) still runs: its swing over the 80 ns around

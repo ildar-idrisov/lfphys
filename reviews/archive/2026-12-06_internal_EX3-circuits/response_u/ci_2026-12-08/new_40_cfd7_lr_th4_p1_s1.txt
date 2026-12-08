@@ -1,0 +1,4 @@
+   239 s it 0 shift 3.65410 us i0 24.7753 phi0 -30.0000 uWb r [ 1.00930589 -0.43535122  2.63995256] full 0.429 steps 8167
+   523 s it 1 shift 3.51957 us i0 25.6962 phi0 -30.0969 uWb r [0.12500963 0.19187968 0.39405423] full 0.0276 steps 8231
+   828 s it 2 shift 3.51957 us i0 25.6962 phi0 -30.0969 uWb r [0.09960368 0.16997022 0.31402156] full 0.00772 steps 8598
+RESULT load 0.4 cfd7_lr pert True: converged True slow ratio 0.5345 fast 0.00772 periods 3 shown 3 of 3 shift 3.519566 us

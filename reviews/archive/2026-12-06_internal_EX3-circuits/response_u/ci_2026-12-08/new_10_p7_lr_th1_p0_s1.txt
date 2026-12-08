@@ -1,0 +1,10 @@
+   302 s it 0 shift 3.53853 us i0 4.8819 phi0 -30.0000 uWb r [ 0.95839031 -0.21447846  2.82647827] full 0.768 steps 9496
+   739 s it 1 shift 3.39457 us i0 5.5629 phi0 -30.1046 uWb r [-0.02839478  0.0754926  -0.01404897] full 0.425 steps 11853
+   984 s it 2 shift 3.39457 us i0 5.5629 phi0 -30.1046 uWb r [-0.10961069 -0.03767565 -0.6006499 ] full 0.439 steps 7351
+  1515 s it 3 shift 3.39457 us i0 5.5629 phi0 -30.1046 uWb r [ 0.01429757  0.07499344 -0.24850044] full 0.386 steps 14224
+  1795 s it 4 shift 3.39457 us i0 5.5629 phi0 -30.1046 uWb r [ 0.01936363  0.09286924 -0.05180706] full 0.782 steps 8444
+  2074 s it 5 shift 3.39457 us i0 5.5629 phi0 -30.1046 uWb r [-0.19403245 -0.0666594  -0.65896494] full 0.111 steps 8950
+  2440 s it 6 shift 3.42434 us i0 5.5331 phi0 -30.0457 uWb r [0.09896173 0.0549025  0.14778732] full 0.449 steps 11482
+  2896 s it 7 shift 3.42434 us i0 5.5331 phi0 -30.0457 uWb r [0.16673543 0.12674415 0.37851042] full 0.425 steps 13733
+  3142 s it 8 shift 3.35586 us i0 5.4208 phi0 -29.9222 uWb r [-0.36476726 -0.27914858 -1.0090221 ] full 0.476 steps 8852
+RESULT load 0.1 p7_lr pert False: converged True slow ratio 0.6410 fast 0.3861 periods 4 shown 4 of 9 shift 3.394574 us
