@@ -197,7 +197,7 @@ class Simulation(BaseSimulation):
 
     def engine_modules(self):
         return ["theories.approx.circuits", "theories.models.circuit_devices", "theories.models.instruments_electric",
-                "theories.models.free_electrons", "core.data:copper", "tools.colour"]
+                "theories.models.free_electrons", "core.data:copper_iacs", "tools.colour"]
 
     # --- the header ------------------------------------------------------------------------------------------------------
     def header(self):

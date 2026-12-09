@@ -286,7 +286,7 @@ class Simulation(BaseSimulation):
 
     def engine_modules(self):
         return ["theories.approx.circuits", "theories.models.circuit_devices", "theories.models.instruments_electric",
-                "core.data:n87"]
+                "core.data:ferrite_n87"]
 
     # ======================================================================================== the transformer
     def _init_transformer(self):

@@ -16,12 +16,12 @@
     "u34_orbits/kerr": "2026-11-28",
     "u34_orbits/inspiral": "2026-11-28",
     "u35_optics_bench/beams": "2026-11-28",
-    "s26_lamp_circuit": null,
-    "s32_ac_filter": null,
-    "s36_lenses": null,
-    "u45_power_electronics": null,
-    "u46_electrons_in_wire": null,
-    "r14_long_circuit": null
+    "s26_lamp_circuit": "2026-12-09",
+    "s32_ac_filter": "2026-12-09",
+    "s36_lenses": "2026-12-09",
+    "u45_power_electronics": "2026-12-09",
+    "u46_electrons_in_wire": "2026-12-09",
+    "r14_long_circuit": "2026-12-09"
   },
   "known": [
     "p01_gravity",

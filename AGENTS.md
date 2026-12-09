@@ -202,6 +202,15 @@ answered:
 
 > по всем вопросам - ок
 
+On 2026-12-09, asked (1) whether to deploy EX3, first fixing s26's header (its engine panel showed «the engine's
+catalogue is not available», a wrong dataset name; the fix re-records s26), and (2) whether the core of EX4 keeps the
+energy-based dry-friction hysteresis model (domain-wall pinning as dry friction, Bergqvist 1997, François-Lavet et al.
+2013; Rayleigh's law at small amplitudes) instead of the design's Jiles–Atherton model, whose classical equations do
+not close minor loops and have no energy as a function of state (recommended by step E-K and by review R-E4a; the
+iron numbers of S46 rest on it and are hypotheses until LD's core is measured), the owner answered:
+
+> 1. поправь заголовок, потом выкладывай. 2. да
+
 ## 2. Layout
 
 | path | content |
