@@ -13,6 +13,7 @@ import math
 import queue
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -323,14 +324,18 @@ def test_a_session_around_a_checkpoint_continues_as_the_original(viz_id, tmp_pat
     file = _checkpoint(run, tmp_path)
     n0 = len(msgs)
     after = _session(viz_id, sim, False)
+    t0 = time.perf_counter()
     _apply(run, after)
+    took = time.perf_counter() - t0
     original = _bytes(msgs[n0:])
     assert any(m.get("type") == "header" and m.get("world") == 3 for m, _ in msgs[n0:])
     out = tmp_path / "session.bin"
     code = SESSION_CHILD.format(paths=repr(list(sys.path)), file=str(file), viz=viz_id, ops=json.dumps(after),
                                 out=str(out))
-    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=900,
-                       cwd=str(Path(__file__).parent))
+    # the child repeats the same operations, so its limit follows the parent's time: it guards against a hang, not a
+    # slow runner (a fixed 900 s failed u45 on a slow CI runner on 2026-12-09, and locally under load at 34fb854 too)
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                       timeout=max(900.0, 4.0 * took + 120.0), cwd=str(Path(__file__).parent))
     assert r.returncode == 0, r.stderr[-4000:]
     data, cont, i = out.read_bytes(), [], 0
     while i < len(data):
