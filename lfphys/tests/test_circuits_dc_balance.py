@@ -41,7 +41,10 @@ def _spy(monkeypatch, log):
 def test_the_floating_bridge_is_still_refused_then_found(monkeypatch):
     """EX3's bridge on a floating E3610A (``test_circuit_devices.test_dc_of_a_bridge_on_a_floating_supply``, its first
     parametrisation): Newton's first state lies near 10¹¹ V with its nodes unbalanced at the order of their currents,
-    and it is refused with the floor too; the homotopy's point is accepted and is a few volts."""
+    and it is refused with the floor too; the homotopy's point is accepted and is a few volts. Which states Newton
+    visits depends on the machine's floating point: on GitHub's runner (2026-12-10, run 48486120352) its first state
+    was already the operating point, so the far state is asserted refused only where it occurs, and the guard against
+    accepting a far state is the last state's size [error in earlier: the test assumed the path]."""
     log = []
     _spy(monkeypatch, log)
     sup = M.LabSupply("agilent_e3610a", "15V")
@@ -56,7 +59,8 @@ def test_the_floating_bridge_is_still_refused_then_found(monkeypatch):
     ckt = K.Circuit()
     ckt.add(*parts)
     op = ckt.dc()
-    assert any(big > 1e10 and not ok and floor == IABSTOL for big, ok, floor in log), log
+    assert log and all(floor == IABSTOL for _, _, floor in log), log
+    assert all(not ok for big, ok, _ in log if big > 1e10), log
     assert log[-1][1] and max(abs(op["v"][n]) for n in ("a", "b", "p")) < 20.0
 
 

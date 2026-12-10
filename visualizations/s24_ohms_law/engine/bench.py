@@ -294,7 +294,9 @@ class Bench:
         n = self.t.size
         self.v = {k: np.asarray(v, float) for k, v in out["v"].items()}
         self.i_full = {k: np.asarray(v, float).reshape(n, -1) for k, v in out["i"].items()}
-        self.i = {k: v[:, 0] for k, v in self.i_full.items()}
+        # copies, not views of ``i_full``: a restored session would otherwise hold two separate arrays where the run
+        # held one buffer (tests/test_checkpoint.py, RULES §3)
+        self.i = {k: v[:, 0].copy() for k, v in self.i_full.items()}
         x = np.asarray(out["x"], float)
         self.T = {nm: x[:, col] for nm, col in self.iT.items()}
         self.events = list(out["events"])
