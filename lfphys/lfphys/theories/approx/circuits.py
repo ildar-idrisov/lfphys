@@ -92,7 +92,12 @@ floor quasi-static, and the run goes on (``stats["stall_restarts"]``, ``stall_ti
 algebraic unknowns (as ``"states"``) until a step spans the time floor again (with ``"all"`` the jump of the recovery's
 currents had refused the run: review EX3-circuits E5); a second stall there is refused (``circuit.stall``). Device
 events (a fuse melting, a filament reaching its melting point) are located by regula falsi on the step size to 10⁻⁹ of
-the step (``circuit.event_location`` when a step inside does not converge).
+the step (``circuit.event_location`` when a step inside does not converge); an event function that a
+re-initialisation's jump carries across zero (a cell's current past its data when a switch closes a short circuit)
+fires at that time, and an event that changes the equations re-initialises again (``circuit.event_cascade`` after
+``MAX_JUMP_RESTARTS`` in a row; EX4). Elements whose state advances once per accepted step (a hysteretic core,
+``theories.models.iron_core``) are committed at the start and after every accepted step (``commit(x, t)``, its
+dissipated energy into the ledger; rejected steps, event location and re-initialisations leave the state alone).
 
 **Checks every step: the solver's consistency, not the physics.** Tellegen's theorem: with the elements' terminal
 currents i_e = f_e + q̇_e (each element's own share of the rows), Σ_e Σ_terminals v·i_e = Σ_nodes v_k · (Kirchhoff's
@@ -110,7 +115,10 @@ the physics is checked against second methods and closed forms (the tests; a wor
 transient over whole periods until the state repeats (the residual from an adaptive run, so never below the
 integration error); by default shooting between adaptive periods: Newton on Φ_G(x) − x, Φ_G the period on the time
 grid G of the last adaptive run (frozen, so that Φ_G is smooth: the adaptive map's step choices make it only piecewise
-smooth at the level of the integration error), its Jacobian by finite differences.
+smooth at the level of the integration error), its Jacobian by finite differences. A circuit with an element whose
+state advances per step (a hysteretic core) has its periodic state only by ``method="run"`` (each period continuing
+the element's state); shooting is refused for it (``circuit.periodic_held_state``): the core's history is not among the
+unknowns x, and Newton on x alone does not remove the flux's drift from period to period (EX4).
 
 **Elements** (``lfphys.theories.approx.circuits_elements``, re-exported here; each with its own validity):
 ``Resistor``, ``Capacitor`` (with ESR, ESL and a leakage resistance), ``Inductor`` (with its winding resistance),
@@ -197,6 +205,12 @@ _SRC_L = np.stack([(_SRC_U - GAMMA) * (_SRC_U - 1.0) / GAMMA, _SRC_U * (_SRC_U -
 
 
 # ------------------------------------------------------------------------------------------------ the circuit
+def _crossing_fraction(hit) -> float:
+    """Where in its step an event function (g0 < 0 ≤ g1) crosses, linearly: −g0/(g1 − g0)."""
+    g0, g1 = hit[2], hit[3]
+    return -g0 / (g1 - g0)
+
+
 def _solve(J, r):
     """J x = r with rows scaled to unit maximum (the rows mix charges, currents and volts)."""
     s = np.max(np.abs(J), axis=1)
@@ -508,11 +522,11 @@ class Circuit:
         try:
             x, n = self._newton(x, t, left, None, None, tol_fn, maxit, mode="dc")
             total += n
-            if not self._dc_balanced(x, t, left):
+            if not self._dc_balanced(x, t, left, iabstol):
                 raise _NoConvergence
         except _NoConvergence:
             x, total, method = self._dc_homotopy(t, left, tol_fn, maxit)
-            if not self._dc_balanced(x, t, left):
+            if not self._dc_balanced(x, t, left, iabstol):
                 raise coded(RuntimeError(T("no DC operating point found at t = {t:.6g} s (Newton, gmin stepping and "
                                            "source stepping failed)", t=float(t))), "circuit.no_dc")
         cur, pw = self._element_report(x, t, left)
@@ -522,13 +536,19 @@ class Circuit:
     #: a DC solution's equations must balance to this fraction of the magnitudes of their own terms
     DC_BALANCE = 1e-6
 
-    def _dc_balanced(self, x, t, left) -> bool:
+    def _dc_balanced(self, x, t, left, iabstol: float = 0.0) -> bool:
         """Kirchhoff's current law at every node of the DC solution that two or more elements meet, against the sum of
-        the magnitudes of their currents there: |f_k| ≤ DC_BALANCE Σ_e |f_e,k| (+ 1e-300). (An element's own rows, a
-        branch equation or a device's internal node, are one term each: their balance is Newton's step test.)
+        the magnitudes of their currents there and the solver's absolute current tolerance: |f_k| ≤ DC_BALANCE Σ_e
+        |f_e,k| + ``iabstol`` (+ 1e-300; ``dc`` passes its own ``iabstol``, 10⁻¹⁵ A by default). (An element's own rows,
+        a branch equation or a device's internal node, are one term each: their balance is Newton's step test.)
         [error in earlier] (EX3 s32) Newton's step test alone accepted a bridge on a floating supply at ~1e11 V, where
         the Jacobian's enormous entries made the steps small while the nodes were unbalanced at the order of their
-        currents."""
+        currents. [error in earlier] (review R-S4a D4) without the absolute floor a node where one element carries only
+        its rounding current (|f| ~ 10⁻¹⁷ A) and no other element any (the test then reads |f| ≤ 10⁻⁶ |f|) refused every
+        state: S27's artificial cell with the switch open and the voltmeter across the source and the ammeter, S24's
+        voltmeter in series beside an ohmmeter. The floor is per node and in amperes, the unit of a node row (a floor
+        scaled by the circuit's largest term of any row, the review found, would let a node held only by 1 TΩ paths
+        beside a 3 A load sit volts off its solution)."""
         xe = np.append(np.asarray(x, float), 0.0)
         if not np.all(np.isfinite(xe)):
             return False
@@ -543,7 +563,7 @@ class Circuit:
             np.add.at(S, e.idx, np.abs(f))
             np.add.at(n, np.unique(e.idx), 1)
         test = np.asarray(self.node_row, bool) & (n[:self.N] >= 2)
-        return bool(np.all((np.abs(R[:self.N]) <= self.DC_BALANCE * S[:self.N] + 1e-300) | ~test))
+        return bool(np.all((np.abs(R[:self.N]) <= self.DC_BALANCE * S[:self.N] + float(iabstol) + 1e-300) | ~test))
 
     def _dc_homotopy(self, t, left, tol_fn, maxit):
         total = 0
@@ -641,20 +661,43 @@ class Circuit:
         method on Φ_G(x) − x, Φ_G the transient over one period on the time grid G of the last adaptive period
         (fixed, so that Φ_G is smooth), its Jacobian by finite differences (N + 1 runs per iteration). Returns
         dict(x0, t0, residual, periods (transient periods run, all kinds), iterations, last (the final adaptive
-        period, ``t_points`` samples if given, else every step), method)."""
+        period, ``t_points`` samples if given, else every step), method). Elements with a per-step state (``snapshot``,
+        ``restore``: a hysteretic core) continue it from period to period with ``method="run"``; shooting is refused
+        for them (``circuit.periodic_held_state``, the module's docstring)."""
         self.compile()
         T_ = _positive("periodic", "period", period)
+        # elements with a per-step state (a hysteretic core, EX4 E-K): every trial period starts from the state at the
+        # start of the period being iterated, not from where the last trial left it
+        held = [e for e in self.elements if hasattr(e, "snapshot")]
+        if held and method == "shooting":
+            # [neutral] (EX4 E-H) measured on a 500-turn coil on LD's core fed through 100 Ω at 50 Hz: with the state
+            # renewed at each adaptive period's end, Newton on x converged in every unknown but the flux, whose
+            # change over the period stayed at 3.9e-3 of its scale (the map's slope in the flux, 0.62 by finite
+            # differences, does not hold for a finite step: the start's commit moves the cells, the drift follows the
+            # history); E-K's shooting with the state fixed after the warm-up: 6.4e-5 (2.5 Ω coil alone) and 0.0097
+            # (through 100 Ω) after 200 periods, while "run" converged in 13 periods
+            raise coded(ValueError(T("the periodic steady state by shooting is not available with {names}: an element "
+                                     "whose state advances per step (a hysteretic core) keeps a history that the "
+                                     "shooting's unknowns do not hold; use method=\"run\"",
+                                     names=", ".join(e.name for e in held))),
+                        "circuit.periodic_held_state", elements=[e.name for e in held])
         start = kw.pop("start", "dc")
         kw.pop("t0", None)
         tr = Transient(self, warmup * T_, start=start, **kw)
         tr.run()
         t_w = warmup * T_
+        state0 = {e.name: e.snapshot() for e in held}
+
+        def restore():
+            for e in held:
+                e.restore(state0[e.name])
         x = tr.x.copy()
         atol = tr.atol
         runs = warmup
         tp = None if not t_points else np.linspace(t_w, t_w + T_, int(t_points))
 
         def adaptive(x0):
+            restore()
             r = Transient(self, t_w + T_, t0=t_w, start=x0, t_points=tp, **kw)
             return r, r.run()
 
@@ -678,6 +721,7 @@ class Circuit:
                         "method": method, "run": r}
             if method == "run":
                 x = r.x.copy()
+                state0 = {e.name: e.snapshot() for e in held}     # the next period starts where this one ended
                 continue
             if method != "shooting":
                 raise ValueError(f"unknown method {method!r}")
@@ -722,6 +766,11 @@ class Transient:
     the run's balances; ``stats`` the counts of steps, rejections (by the error test, by the sources alone, by Newton),
     Newton iterations, stall re-initialisations and steps with a rounding allowance above 10⁻⁶; ``act(fn)`` applies an
     action now."""
+
+    #: elements with a state that advances once per accepted step (a hysteretic core, EX4 E-K): their ``commit(x, t)``
+    #: is called at the start and after every accepted step and returns the energy dissipated in the step (J), which
+    #: enters the element's ledger as dissipated; ``snapshot()``/``restore(s)`` let the periodic state restart a period
+    commits_states = True
 
     def __init__(self, circuit: Circuit, t_end: float, *, t0: float = 0.0, start="dc", t_points=None,
                  reltol: float = 1e-6, vabstol: float = 1e-9, iabstol: float = 1e-12, hmax: float | None = None,
@@ -788,7 +837,10 @@ class Transient:
         self.x = x
         self.h = float(h0) if h0 else (self.h_fixed or min(self.hmax, 1e-5 * span))
         self._pending_restart = True
+        self._jump_events: list = []
+        self._g_ev = self._rest_events()      # the start's left limit: an event already true at t0 fires there
         self._restart()
+        self._commit_states(self.t0)          # a hysteretic state follows the start (EX4 E-K)
         self.x_start = self.x.copy()
         self.ledger = {e.name: {"absorbed": 0.0, "dissipated": 0.0, "generated": 0.0,
                                 "stored_start": e.stored(self._xe()[e.idx]), "accounted": e.energy_accounted}
@@ -797,13 +849,87 @@ class Transient:
         self._sum_max, self._p_max = 0.0, 0.0
 
     # ------------------------------------------------------------------------------------------------- helpers
+    def _commit_states(self, t) -> dict:
+        """Commit the states of the elements that keep one per accepted step (``commits_states``); {name: energy
+        dissipated in the step (J)}."""
+        xe = self._xe()
+        out = {}
+        for e in self.c.nonlinear:
+            commit = getattr(e, "commit", None)
+            if commit is not None:
+                out[e.name] = float(commit(xe[e.idx], t))
+        return out
+
     def _xe(self, x=None):
         return np.append(self.x if x is None else x, 0.0)
+
+    def _rest_events(self) -> dict:
+        """The device events' functions at the de-energised state (every unknown 0: no charge, flux, current or
+        temperature rise) at t0 — the left limit of the jump to the first consistent state, so that ``_restart`` fires
+        at t0 every event whose function is negative at rest and ≥ 0 at the start (a cell shorted from t = 0 is beyond
+        its data from the start; an event that is ≥ 0 at rest too, such as a «within the data» return, does not fire).
+        [error in earlier] (review R-E4a S1(b)) the first re-initialisation had no left limit, so such events never
+        fired. An element whose events are not defined at the de-energised state gets none at the start."""
+        xe = np.zeros(self.c.N + 1)
+        out = {}
+        for e in self.c.nonlinear:
+            try:
+                with np.errstate(all="ignore"):
+                    g = np.asarray(e.events(xe[e.idx], self.t0), float)
+            except (ArithmeticError, ValueError):
+                continue
+            if g.size and np.all(np.isfinite(g)):
+                out[e.name] = g
+        return out
 
     def _tol(self, x):
         return self.reltol * np.abs(x) + self.atol
 
+    #: re-initialisations in a row at one time that device events fired by the jumps may ask for (``_restart``)
+    MAX_JUMP_RESTARTS = 20
+
     def _restart(self, tau_min: float | None = None):
+        """The consistent re-initialisation (``_reinit``) with the device events its jump fires: an event function
+        that is negative before the re-initialisation (at the last accepted state, the left limit) and ≥ 0 after it
+        fires at that time; an event that changes the equations asks for another re-initialisation at the same time,
+        whose own jump is examined the same way (at most ``MAX_JUMP_RESTARTS``; then ``circuit.event_cascade``). The
+        records wait in ``_jump_events`` for the chunk's ``events``. Every event function of an element that crosses
+        in one jump fires (in the element's order), the crossings taken before any of them fires. [error in earlier]
+        (EX4 E-Cell) a crossing was recorded only inside a step (``_crossing``): a jump across zero at a breakpoint —
+        the cell's current from 0 to 10.9 A when a switch closes a short circuit, past its data's 2 A — was lost,
+        because the re-initialisation recomputed the functions at the new state. Charges and fluxes are held by the
+        re-initialisation, so an event of a state (a filament's temperature, a fuse's I²t, a core's flux) never
+        crosses here; only events of algebraic quantities (currents, voltages) can."""
+        g_left = getattr(self, "_g_ev", None)
+        self._reinit(tau_min)
+        if g_left is None:
+            return
+        for _ in range(self.MAX_JUMP_RESTARTS):
+            hits = []
+            for e in self.c.nonlinear:
+                g0, g1 = g_left.get(e.name), self._g_ev.get(e.name)
+                if g0 is not None and g1 is not None and g0.size == g1.size and g0.size:
+                    hits += [(e, int(k)) for k in np.nonzero((g0 < 0.0) & (g1 >= 0.0))[0]]
+            again = False
+            for e, k in hits:
+                rec = {"t": self.t, "element": e.name, **e.fire(k, self.t)}
+                again = rec.pop("restart", True) or again
+                self.__dict__.setdefault("_jump_events", []).append(rec)   # (a transient pickled before EX4 lacks it)
+                self.stats["events"] += 1
+            if not again:
+                return
+            g_left = self._g_ev
+            self._reinit(tau_min)
+        raise coded(RuntimeError(T("device events at t = {t:.9g} s keep changing the circuit: {n:d} consistent "
+                                   "re-initialisations in a row", t=self.t, n=self.MAX_JUMP_RESTARTS)),
+                    "circuit.event_cascade", t=self.t)
+
+    def _drain_jump_events(self, out):
+        if getattr(self, "_jump_events", None):
+            out["events"].extend(self._jump_events)
+            self._jump_events.clear()
+
+    def _reinit(self, tau_min: float | None = None):
         """At a breakpoint or event: piecewise elements to their new state, consistent x⁺ and q̇⁺. A row whose charge
         relaxes through its own conductance faster than ``tau_min`` (default ``hmin``, the shortest step the transient
         may take; a stall, ``_stalled``, passes the step floor), max|∂q_k/∂x| < tau_min max|∂f_k/∂x|, is taken as
@@ -1178,6 +1304,8 @@ class Transient:
             vq += float(av @ np.abs(q1e[mask]))
             vf += float(av @ np.abs(f1e[mask]))
         self.t, self.x, self.q, self.k = t1, x1, q1, k3
+        for nm, de in self._commit_states(t1).items():     # hysteresis: the step's energy into the ledger (EX4 E-K)
+            self.ledger[nm]["dissipated"] += de
         for e in c.nonlinear:
             self._g_ev[e.name] = np.asarray(e.events(x1_e[e.idx], t1), float)
         self.step_times.append(t1)
@@ -1264,16 +1392,48 @@ class Transient:
         i = int(np.searchsorted(tp, t))
         return (i < tp.size and tp[i] == t) or (i > 0 and tp[i - 1] == t)
 
-    def _crossing(self, x1, t1):
+    def _crossings(self, x1, t1) -> list:
+        """Every device event function that crosses from < 0 (at the step's start) to ≥ 0 at (x1, t1): [(element, k,
+        g0, g1)], in the order of their crossing times estimated linearly within the step."""
         xe = np.append(x1, 0.0)
+        hits = []
         for e in self.c.nonlinear:
             g0 = self._g_ev.get(e.name)
             g1 = np.asarray(e.events(xe[e.idx], t1), float)
-            if g0 is not None and g0.size and g1.size:
-                for k in range(g1.size):
-                    if g0[k] < 0.0 <= g1[k]:
-                        return e, k, float(g0[k]), float(g1[k])
-        return None
+            if g0 is not None and g0.size and g1.size and g0.size == g1.size:
+                for k in np.nonzero((g0 < 0.0) & (g1 >= 0.0))[0]:
+                    hits.append((e, int(k), float(g0[k]), float(g1[k])))
+        return sorted(hits, key=_crossing_fraction)
+
+    def _crossing(self, x1, t1):
+        """The earliest crossing in the step (``_crossings``), or None."""
+        hits = self._crossings(x1, t1)
+        return hits[0] if hits else None
+
+    def _locate_all(self, hits, h, res):
+        """Locate the step's device events (review R-E4a S1(a)): the earliest by its linear estimate is located by
+        regula falsi (``_locate``), which shortens the step to just after its crossing; at that end the crossings are
+        taken again from the step's start, and any other event that has crossed by then is located the same way
+        within the shortened step — until every event crossing in the step crosses within the last located bracket.
+        Returns (res, h, the events to fire at the step's end, in the order of their crossings). [error in earlier]
+        Only the first crossing in the element's order was located; another that crossed earlier in the same step
+        was ≥ 0 at the located time, was taken as the new left value and never fired (a cell driven from discharge
+        to 14 A of charge in one step: «charging» was lost)."""
+        done = set()
+        for _ in range(4 * len(hits) + 8):
+            todo = [x for x in hits if (x[0].name, x[1]) not in done]
+            if not todo:
+                break
+            hit = todo[0]
+            res, h_new, _ = self._locate(hit, h, res)
+            done.add((hit[0].name, hit[1]))
+            if h_new < h:
+                h = h_new
+                hits = self._crossings(res[1], self.t + h)
+                keys = {(x[0].name, x[1]) for x in hits}
+                done &= keys
+                done.add((hit[0].name, hit[1]))
+        return res, h, hits
 
     def _g_of(self, e, k, x1, t1):
         xe = np.append(x1, 0.0)
@@ -1281,7 +1441,8 @@ class Transient:
 
     # ------------------------------------------------------------------------------------------------- stepping
     def act(self, fn):
-        """Apply an action to the circuit now (e.g. ``lambda c: c["S1"].set(True)``), then re-initialise."""
+        """Apply an action to the circuit now (e.g. ``lambda c: c["S1"].set(True)``), then re-initialise (device events
+        its jump fires appear in the next chunk's ``events``)."""
         fn(self.c)
         self._restart()
         if self.h_fixed is None and self._h_last:
@@ -1301,9 +1462,11 @@ class Transient:
         if self._first_chunk and self.record and (self.t_points is None or self._is_point(self.t)):
             self._record_now(out)
         self._first_chunk = False
+        self._drain_jump_events(out)
         while self.t < t_until:
             if self._pending_restart:
                 self._restart()
+            self._drain_jump_events(out)
             stop, restart = self._next_stop()
             gap = stop - self.t
             if gap <= self._t_floor(stop):
@@ -1356,23 +1519,24 @@ class Transient:
                                         "circuit.step_too_small"))
                 continue
             landed = h_used == h and landing
-            # device events inside the step: locate by regula falsi on the step size
-            hit = self._crossing(res[1], self.t + h_used) if c.nonlinear else None
-            if hit is not None:
-                res, h_used, landed = self._locate(hit, h_used, res)
-                land_left = False
+            # device events inside the step: locate by regula falsi on the step size, the earliest first
+            hits = self._crossings(res[1], self.t + h_used) if c.nonlinear else []
+            if hits:
+                res, h_used, hits = self._locate_all(hits, h_used, res)
+                landed = land_left = False
             fac = 5.0 if self.h_fixed is None else 1.0
             h_next = h_used * (min(fac, 0.9 * err ** (-1.0 / 3.0)) if err > 0 else fac)
             if self._factored and h_used <= h_next < H_HOLD * h_used:
                 h_next = h_used          # keep h, and with it the factorisation
             self._accept(h_used, res, land_left if landed else False, out, stop if landed else None)
             self.h = min(max(h_next, self.hmin), self.hmax) if self.h_fixed is None else self.h_fixed
-            if hit is not None:
-                e, k = hit[0], hit[1]
-                rec = {"t": self.t, "element": e.name, **e.fire(k, self.t)}
-                needs_restart = rec.pop("restart", True)   # an element's event that changes no equation: recorded only
-                out["events"].append(rec)
-                self.stats["events"] += 1
+            if hits:
+                needs_restart = False
+                for e, k, _g0, _g1 in hits:       # every event that crossed in the step, in the order of crossing
+                    rec = {"t": self.t, "element": e.name, **e.fire(k, self.t)}
+                    needs_restart = rec.pop("restart", True) or needs_restart   # an event changing no equation: only
+                    out["events"].append(rec)                                     # recorded
+                    self.stats["events"] += 1
                 if needs_restart:
                     self._pending_restart = True
                     self.h = max(0.1 * h_used, 10 * self.hmin) if self.h_fixed is None else self.h_fixed
@@ -1384,10 +1548,11 @@ class Transient:
                 self._pending_restart = True
                 if self.h_fixed is None:
                     self.h = max(0.1 * h_used, 10 * self.hmin)
-            if self.h_fixed is None and landed and not restart and hit is None and err <= 1.0:
+            if self.h_fixed is None and landed and not restart and not hits and err <= 1.0:
                 self.h = max(self.h, h_prop)   # a step shortened only to land keeps the proposed size
         if self._pending_restart and self.t < self.t_end:
             self._restart()
+        self._drain_jump_events(out)
         return self._pack(out)
 
     def _stalled(self, exc):

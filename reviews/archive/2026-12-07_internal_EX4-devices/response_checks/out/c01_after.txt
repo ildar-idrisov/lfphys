@@ -1,0 +1,39 @@
+== (a) energy balance on random paths, independent quadrature
+path 0: work 735.006772 J/m3, stored (quad) 244.454342 (model 244.454342), dissipated 490.552429; balance residual 2.13e-09 (trapezoid on 20000 sub-steps per leg)
+path 1: work 857.638587 J/m3, stored (quad) 123.215933 (model 123.215933), dissipated 734.422654; balance residual -3.79e-10 (trapezoid on 20000 sub-steps per leg)
+path 2: work 743.408568 J/m3, stored (quad) 210.596407 (model 210.596407), dissipated 532.812161; balance residual -5.71e-10 (trapezoid on 20000 sub-steps per leg)
+path 3: work 770.515815 J/m3, stored (quad) 151.250895 (model 151.250895), dissipated 619.264922; balance residual -1.13e-09 (trapezoid on 20000 sub-steps per leg)
+
+== (b) minor loops: closure and area
+[   -50,    50] after      0: max|B(cycle2)-B(cycle1)| 0.00e+00 T (first cycle from the bias), cycle 3 vs 2: 0.0e+00 T; area 1.56988 vs cycle_loss 1.56988 J/m3
+[   100,   300] after    800: max|B(cycle2)-B(cycle1)| 0.00e+00 T (first cycle from the bias), cycle 3 vs 2: 0.0e+00 T; area 0.48981 vs cycle_loss 0.48981 J/m3
+[  -700,   200] after  -1000: max|B(cycle2)-B(cycle1)| 1.89e-02 T (first cycle from the bias), cycle 3 vs 2: 0.0e+00 T; area 104.10141 vs cycle_loss 104.10142 J/m3
+[    20,    60] after      0: max|B(cycle2)-B(cycle1)| 2.61e-02 T (first cycle from the bias), cycle 3 vs 2: 0.0e+00 T; area 0.05864 vs cycle_loss 0.05864 J/m3
+
+== (c) small-signal regime of the fitted core (symmetric loops ±Ĥ about the demagnetised state)
+pinning fields with J_s > 0 (A/m): 0, 0.123039, 0.278059, 0.350332, 0.441391, 0.556118, 0.700664, 0.882782 …
+ Ĥ (A/m)  B̂ (T)    loss/cycle (J/m3)  Q_core=2πW/ΔW   Rayleigh-like loss ∝ Ĥ³ through the Ĥ=40 point
+    1.0  0.0019         0.000014          422.4         0.000013
+    2.0  0.0038         0.000111          213.8         0.000104
+    2.5  0.0047         0.000217          171.4         0.000203
+    3.0  0.0057         0.000374          143.8         0.000350
+    5.0  0.0096         0.001737           87.0         0.001622
+   10.0  0.0197         0.013842           44.8         0.012974
+   14.9  0.0301         0.045149           31.2         0.042916
+   15.1  0.0305         0.047168           30.7         0.044667
+   20.0  0.0413         0.109173           23.8         0.103789
+   27.4  0.0583         0.269697           18.6         0.266877
+   27.6  0.0587         0.274518           18.5         0.272764
+   30.0  0.0644         0.358163           17.0         0.350286
+   40.0  0.0887         0.830308           13.4         0.830308
+   60.0  0.1438         3.612284            7.5         2.802291
+  100.0  0.2988        26.319019            3.6        12.973569
+initial relative permeability (reversible cells only): 1489.8;  drawn initial curve at 0.05 T: 1530 (B/µ0H)
+[a cell with pinning κ moves only when the field swing exceeds 2κ: below Ĥ = 5 A/m (the smallest κ > 0) the fitted core is lossless, and the loss steps at Ĥ = κ_k]
+
+== (d) the fitted cells
+cells 58, ΣJ_s 1.8343 T; largest: (κ 595, a 1280, J_s 0.695), (κ 0, a 160, J_s 0.334), (κ 0, a 80, J_s 0.274), (κ 205, a 1280, J_s 0.106)
+anhysteretic B at    1000 A/m: 1.1094 T
+anhysteretic B at    3000 A/m: 1.4604 T
+anhysteretic B at   10000 A/m: 1.7288 T
+anhysteretic B at   30000 A/m: 1.8326 T

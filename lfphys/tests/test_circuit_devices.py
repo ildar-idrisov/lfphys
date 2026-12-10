@@ -1071,3 +1071,65 @@ def test_saturation_flag_follows_the_flux_and_does_not_restart():
     B = tr.x[c.node("T1.phi")] / tf.core.shape.Ae
     assert tf.saturated == (abs(B) > tf.core.B_end)
     assert tr.stats["restarts"] == 1
+
+
+class _ModeLaw(CD.Device):
+    """A test device: a 1 S conductance and an internal unknown s whose own law depends on the analysis (s = 1 at the
+    DC point, 2 in the transient, and its row's conductance 4 in the AC analysis; the solver's convention, as the
+    fuse's: a mode changes only an element's own rows); it declares ``uses_mode`` and records the modes it saw."""
+    terminals = ("a", "b")
+    internal = ("s",)
+    internal_kinds = (("s", "x", None),)
+    uses_mode = True
+    S = {"dc": 1.0, "tran": 2.0, "ac": 0.0}
+
+    def __init__(self):
+        self.seen = set()
+
+    def evaluate(self, x, t: float = 0.0, mode: str = "tran"):
+        self.seen.add(mode)
+        v = x[0] - x[1]
+        g_s = 4.0 if mode == "ac" else 1.0
+        f = np.array([v, -v, g_s * x[2] - self.S[mode]])
+        jf = np.array([[1.0, -1.0, 0.0], [-1.0, 1.0, 0.0], [0.0, 0.0, g_s]])
+        return f, np.zeros(3), jf, np.zeros((3, 3))
+
+
+def test_device_element_passes_the_mode_only_to_devices_that_declare_it():
+    """(EX4 E-Cell hook) ``DeviceElement`` calls ``evaluate(x, t, mode=ctx.mode)`` for a device with ``uses_mode``: the
+    DC point, the transient and the AC analysis each see their own law (s = 1, then 2 after the transient's
+    re-initialisation; the AC row's conductance 4 in the linearisation); a device without it is called as before."""
+    from lfphys.theories.approx import circuits as K
+    dev = _ModeLaw()
+    c = K.Circuit()
+    c.add(K.Ground("0"), K.VSource("V1", "a", "0", 1.0, ac=1.0), CD.as_element(dev, "G1", "a", "0"))
+    op = c.dc()
+    k = c.names.index("G1.s")
+    assert op["x"][k] == 1.0 and op["i"]["G1"] == pytest.approx(1.0, rel=1e-12) and "dc" in dev.seen
+    out = c.transient(1e-3, start="dc").run()
+    assert np.all(out["x"][:, k] == 2.0)
+    ac = c.ac([1.0], at=op)
+    assert ac["i"]["G1"][0] == pytest.approx(1.0, rel=1e-12) and dev.seen == {"dc", "tran", "ac"}
+    _, _, _, jf = c["G1"].evaluate(np.append(op["x"], 0.0)[c["G1"].idx], 0.0, K.Ctx(nolimit=True, mode="ac"))
+    assert jf[2, 2] == 4.0
+    d = CD.as_element(CD.Diode(CD.D1N4007), "D1", "a", "0")
+    assert not getattr(d.device, "uses_mode", False)
+
+
+def test_catalogue_names_the_school_benches_parts():
+    """(EX4 E-D4 hook) ``DEVICES`` holds every part of ``circuit_parts.PARTS`` (the same entries, no key of the earlier
+    catalogue overwritten), and the modules import in either order (no cycle: ``circuit_parts`` does not import this
+    module)."""
+    import subprocess
+    import sys
+    from lfphys.theories.models import circuit_parts as CP
+    for k, v in CP.PARTS.items():
+        assert CD.DEVICES[k] is v
+    base = ({"1n4007", "ipp60r180p7", "ipa60r280cfd7", "an201709_transformer", "an201709_resonant_inductor",
+             "an201709_output_choke", "etd39_n87"} | {"nichicon_" + k.lower() for k in CD.UPW_PARTS}
+            | {"wima_" + k.lower() for k in CD.WIMA_MKS2_PARTS} | set(CD.LAMPS))
+    assert not base & set(CP.PARTS) and set(CD.DEVICES) == base | set(CP.PARTS)
+    for first in ("circuit_parts", "circuit_devices", "cell", "resistance_wire", "iron_core"):
+        code = (f"import lfphys.theories.models.{first}; from lfphys.theories.models import circuit_devices as CD, "
+                f"circuit_parts as CP; assert set(CP.PARTS) <= set(CD.DEVICES)")
+        subprocess.run([sys.executable, "-c", code], check=True)

@@ -1,0 +1,7 @@
+grid (38, 35, 14) nodes 18620
+(a) octant K_lin vs FIT diagonal: max rel diff 6.66e-16
+(b) gauge t+Gg: max |dh|/|h| 8.66e-11, Psi rel diff [7.77156117e-16 1.33226763e-15]
+(c) tangent K v vs central difference: rel err 1.26e-10
+(d) W direct 3.207922736554106e-02  W module 3.207922736554108e-02  rel -4.44e-16
+(e) 2160 faces cut the winding partially
+(e) Ampere on 14400 faces: max | |circ h| - |I_face| | = 6.58e-05 A (largest face current 0.521 A; sampling error ~ 1/20000 of a face's)

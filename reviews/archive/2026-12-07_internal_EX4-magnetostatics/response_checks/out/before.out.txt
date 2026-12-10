@@ -1,0 +1,371 @@
+applied /lf/reviews/archive/2026-12-07_internal_EX4-magnetostatics/response_checks/before.diff to /tmp/old/lfphys/core/em/magnetostatics.py
+/tmp/old/lfphys/__init__.py
+...F.FF.......FF....FFF.                                                 [100%]
+=================================== FAILURES ===================================
+________________________ test_square_turns_closed_forms ________________________
+
+    def test_square_turns_closed_forms():
+        """Neumann's formula for square turns: the general pair (s1 ≠ s2) equals the equal-sides form at s1 = s2 (1e-15)
+        and the double line integral over the loops by Gauss–Legendre (a second method, 200 points per side: ≤ 5e-15
+        measured, tolerance 1e-12); a thick square winding tends to the square current sheet as its thickness → 0 (1.6e-5 at
+        t = 1 µm); the offsets' Gauss rule, split at the logarithmic kink d₂ = d₁, converges geometrically: LD's 562 15
+        (sharp corners) 31.52898486, 31.52898515, 31.52898517 mH at n = 8, 12, 16 (review R-E4b's independent quadrature:
+        31.5289852 mH); ``square_mutual`` of a winding with itself is ``square_coil``, and symmetric in its two windings."""
+        import warnings
+    
+        from scipy.integrate import IntegrationWarning
+        assert float(ms.square_loops_general(0.03, 0.03, 0.01)) == pytest.approx(float(ms.square_loops(0.03, 0.01)),
+                                                                                 rel=1e-14)
+        for s1, s2, u in ((0.03, 0.03, 0.01), (0.022, 0.031, 0.004), (0.025, 0.025, 0.07)):
+            assert float(ms.square_loops_general(s1, s2, u)) == pytest.approx(_square_loops_line_integral(s1, s2, u),
+                                                                              rel=1e-12)
+        with warnings.catch_warnings():                  # t = 1 µm: QUADPACK's roundoff note on a 1e-7 m kink, harmless
+            warnings.simplefilter("ignore", IntegrationWarning)
+            thin = ms.square_coil(0.03, 1e-6, 0.07, 1000, n=8)
+        assert thin == pytest.approx(ms.square_sheet_solenoid(0.03 + 0.5e-6, 0.07, 1000), rel=5e-5)
+        L = [ms.square_coil(0.021924717, 0.0091629786, 0.07, 1000, n=n) for n in (8, 12, 16)]
+>       assert abs(L[1] - L[0]) < 2e-8 * L[2] and abs(L[2] - L[1]) < 3e-9 * L[2]
+E       assert (np.float64(3.550127548698767e-05) < (2e-08 * np.float64(0.03154652781126514)))
+E        +  where np.float64(3.550127548698767e-05) = abs((np.float64(0.0315595427785382) - np.float64(0.03159504405402519)))
+
+old/tests/test_magnetostatics.py:146: AssertionError
+___________________ test_air_square_winding_against_neumann ____________________
+
+    def test_air_square_winding_against_neumann():
+        """LD's 562 15 as a winding of sharp-cornered square turns (bore 2.192 cm, 9.16 mm thick, 7 cm long, 1000 turns),
+        alone, a conforming grid: the inductance at 5 and 3.33 mm (32.879, 32.145 mH; 2.5 and 2 mm give 31.892, 31.769 mH:
+        three-grid orders 2.04, 1.81, review R-E4b c02), Richardson-extrapolated for second order, against Neumann's
+        formula (``square_coil``, 31.52899 mH): +9.2e-4 with the far grid graded by 1.3 per cell (the default), +2.1e-4
+        with 1.15, +4.8e-5 with 1.08 — the part Richardson leaves is the graded far grid's floor (review R-E4b N1), which
+        falls as (growth − 1)^2.2 and does not depend on h. Asserted: 1.5e-3 at growth 1.3, 4e-4 at 1.15."""
+        c = _ld_coil(shape="rect")
+        neu = ms.square_coil(c["p"], c["t"], 0.07, 1000, n=8)
+        for growth, tol in ((1.3, 1.5e-3), (1.15, 4e-4)):
+            L = []
+            for h in (0.005, 0.0033333333):
+                p = ms.u_core_problem([c], None, h, growth=growth)
+                L.append(p.solve([1.0]).psi[0])
+            rich = L[1] + (L[1] - L[0]) * 0.0033333333 ** 2 / (0.005 ** 2 - 0.0033333333 ** 2)
+            assert rich == pytest.approx(neu, rel=tol)
+>           assert L[0] > L[1] > rich > neu
+E           assert np.float64(0.0315581231625134) > np.float64(0.031595043995154795)
+
+old/tests/test_magnetostatics.py:207: AssertionError
+____________________ test_mutual_inductance_against_neumann ____________________
+
+    def test_mutual_inductance_against_neumann():
+        """The mutual inductance — the off-diagonal entry every leakage and coupling result rests on (review R-E4b V1) —
+        of two coaxial windings of sharp-cornered square turns in air (562 14's section: 500 turns, bore half-side
+        2.192 cm, 9.35 mm thick, 7 cm long; the second 1.5 cm above the first) against Neumann's formula over both windings
+        (``square_mutual``: 0.782466 mH): the solver's matrix at 5 mm cells −0.07 % (review R-E4b c10: −0.07, −0.14, −0.12 %
+        at 5, 3.33, 2.5 mm), tolerance 0.3 %; the matrix symmetric (the solver's M₁₂ against M₂₁ before symmetrising)."""
+        c = _ld_coil("562_14", shape="rect")
+        s1 = c["span"]
+        s2 = (s1[1] + 0.015, s1[1] + 0.085)
+>       neu = ms.square_mutual(c["p"], c["t"], s1, 500, c["p"], c["t"], s2, 500, n=8)
+              ^^^^^^^^^^^^^^^^
+E       AttributeError: module 'lfphys.core.em.magnetostatics' has no attribute 'square_mutual'
+
+old/tests/test_magnetostatics.py:219: AttributeError
+_______________________ test_energy_coenergy_and_secant ________________________
+
+ld_pair = (<lfphys.core.em.magnetostatics.Magnetostatics object at 0x7fcbb8a72610>, <lfphys.core.em.magnetostatics.Solution object at 0x7fcbb8a7b010>)
+
+    def test_energy_coenergy_and_secant(ld_pair):
+        """The field's energy from the field: W = Σ_octants (V/8)(B·H − w'(|H|)), summed here over the octants' B and H
+        (``octant_B``, the edges' h/l, the materials' w'), equals ``Solution.W`` (7e-16 measured, tolerance 1e-12);
+        W + W' = Σ Ψ_k I_k, which holds only for a solved field (the difference is −φᵀGᵀb̃, the residual of div B = 0):
+        4e-16 measured (1e-15 on the gapped column, 0.02–1.9 T), tolerance 1e-11, and broken by 1.2e-3 when the potential
+        is scaled by 1.001 (so the check can fail; review R-E4b T2: the identity used to be the definition of W). The
+        secant matrix reproduces the flux linkages (Ψ = L_sec I: 1.4e-14), both matrices symmetric (3e-14, 3e-13)."""
+        p, s = ld_pair
+        H = p._octant_H(s.h, np.arange(p.mat.size))
+        Bo = s.octant_B()
+        wp = 0.5 * p.mu_lin * np.sum(H * H, axis=-1)
+        for m in np.unique(p.mat[p.nl]):                          # the core's boxes (each its own entry, LD's curve)
+            o = p.nl[p.mat[p.nl] == m]
+            wp[o] = p.materials[m].eval(np.sqrt(np.sum(H[o] ** 2, axis=-1)))[3]
+        W_oct = p.symmetry * float(np.sum(p._V8 * (np.sum(Bo * H, axis=-1) - wp)))
+        Wco_oct = p.symmetry * float(np.sum(p._V8 * wp))
+        assert W_oct == pytest.approx(s.W, rel=1e-12) and Wco_oct == pytest.approx(s.Wco, rel=1e-12)
+        assert s.W + s.Wco == pytest.approx(float(s.psi @ s.currents), rel=1e-11)
+        off = ms.Solution(p, 1.001 * s.phi, p.source(s.currents)[0], s.currents, [])
+>       assert abs((off.W + off.Wco) / float(off.psi @ off.currents) - 1) > 1e-4
+E       assert 0.0 > 0.0001
+E        +  where 0.0 = abs((((0.03199975097957198 + 0.035237604555068795) / 0.06723735553464077) - 1))
+E        +    where 0.03199975097957198 = <lfphys.core.em.magnetostatics.Solution object at 0x7fcbb8b9c510>.W
+E        +    and   0.035237604555068795 = <lfphys.core.em.magnetostatics.Solution object at 0x7fcbb8b9c510>.Wco
+E        +    and   0.06723735553464077 = float((array([ 0.42110668, -0.83755626]) @ array([ 0.1 , -0.03])))
+E        +      where array([ 0.42110668, -0.83755626]) = <lfphys.core.em.magnetostatics.Solution object at 0x7fcbb8b9c510>.psi
+E        +      and   array([ 0.1 , -0.03]) = <lfphys.core.em.magnetostatics.Solution object at 0x7fcbb8b9c510>.currents
+
+old/tests/test_magnetostatics.py:413: AssertionError
+____________________ test_leakage_and_coupling_are_inverse _____________________
+
+ld_pair = (<lfphys.core.em.magnetostatics.Magnetostatics object at 0x7fcbb8a72610>, <lfphys.core.em.magnetostatics.Solution object at 0x7fcbb8a7b010>)
+
+    def test_leakage_and_coupling_are_inverse(ld_pair):
+        """``coupling`` rebuilds the matrix's k from ``leakage``'s T-equivalent (1e-14 measured, tolerance 1e-12) for the
+        turns ratio 500 : 1000 of the pair; with a magnetising inductance 1/1.24 of the 3-D one (the 1-D model's, review
+        R-E4b L4) the coupling is lower, as a circuit with the 1-D branch has it."""
+        p, s = ld_pair
+        Li, _ = s.inductance("incremental")
+        lk = ms.leakage(Li, (500, 1000))
+>       assert ms.coupling(lk["Ls1"], lk["Ls2"], lk["Lm1"], (500, 1000)) == pytest.approx(lk["k"], rel=1e-12)
+               ^^^^^^^^^^^
+E       AttributeError: module 'lfphys.core.em.magnetostatics' has no attribute 'coupling'
+
+old/tests/test_magnetostatics.py:427: AttributeError
+________________________________ test_refusals _________________________________
+
+    def test_refusals():
+        with pytest.raises(ValueError) as e:
+            ms.Linear(0.5)
+        assert code_of(e.value) == "magnetostatics.bad_input"
+        with pytest.raises(ValueError) as e:
+            ms.Grid([0, 1, 1], [0, 1, 2], [0, 1, 2])
+        assert code_of(e.value) == "magnetostatics.bad_input"
+        with pytest.raises(ValueError) as e:
+            ms.Winding(1, (0, 0), (1.0, 0.0), (0.1, 0.1), 0.0, 10)
+        assert code_of(e.value) == "magnetostatics.bad_input"
+        with pytest.raises(ValueError) as e:
+            ms.coil_section(100, 1e-3, 0.05, 0.6, R=1e-6)
+        assert code_of(e.value) == "magnetostatics.bad_input"
+        with pytest.raises(MemoryError) as e:
+            ax = np.linspace(0, 1, 200)
+            ms.Grid(ax, ax, ax)
+        assert code_of(e.value) == "magnetostatics.grid_too_large"
+        prob, _ = _column(0.5e-3)
+        with pytest.raises(RuntimeError) as e:
+            prob.solve([40.0], max_newton=1)
+        assert code_of(e.value) == "magnetostatics.no_convergence"
+        # non-finite inputs (review R-E4b N2: they reached SuperLU as «Factor is exactly singular», uncoded)
+        for bad in ([float("nan")], [float("inf")], [-float("inf")]):
+            with pytest.raises(ValueError) as e:
+>               prob.solve(bad)
+
+old/tests/test_magnetostatics.py:541: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+old/lfphys/core/em/magnetostatics.py:820: in solve
+    A, M = self._system(K)
+           ^^^^^^^^^^^^^^^
+old/lfphys/core/em/magnetostatics.py:791: in _system
+    return A, _Multigrid(A, (g.x, g.y, g.z))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+old/lfphys/core/em/magnetostatics.py:604: in __init__
+    self.coarse = splu(A.tocsc())
+                  ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+A = <Compressed Sparse Column sparse matrix of dtype 'float64'
+	with 11676 stored elements and shape (864, 864)>
+permc_spec = None, diag_pivot_thresh = None, relax = None, panel_size = None
+options = None
+
+    def splu(A, permc_spec=None, diag_pivot_thresh=None,
+             relax=None, panel_size=None, options=None):
+        """
+        Compute the LU decomposition of a sparse, square matrix.
+    
+        Parameters
+        ----------
+        A : sparse array or matrix
+            Sparse array to factorize. Most efficient when provided in CSC
+            format. Other formats will be converted to CSC before factorization.
+        permc_spec : str, optional
+            How to permute the columns of the matrix for sparsity preservation.
+            (default: 'COLAMD')
+    
+            - ``NATURAL``: natural ordering.
+            - ``MMD_ATA``: minimum degree ordering on the structure of A^T A.
+            - ``MMD_AT_PLUS_A``: minimum degree ordering on the structure of A^T+A.
+            - ``COLAMD``: approximate minimum degree column ordering
+    
+        diag_pivot_thresh : float, optional
+            Threshold used for a diagonal entry to be an acceptable pivot.
+            See SuperLU user's guide for details [1]_
+        relax : int, optional
+            Expert option for customizing the degree of relaxing supernodes.
+            See SuperLU user's guide for details [1]_
+        panel_size : int, optional
+            Expert option for customizing the panel size.
+            See SuperLU user's guide for details [1]_
+        options : dict, optional
+            Dictionary containing additional expert options to SuperLU.
+            See SuperLU user guide [1]_ (section 2.4 on the 'Options' argument)
+            for more details. For example, you can specify
+            ``options=dict(Equil=False, IterRefine='SINGLE'))``
+            to turn equilibration off and perform a single iterative refinement.
+    
+        Returns
+        -------
+        invA : scipy.sparse.linalg.SuperLU
+            Object, which has a ``solve`` method.
+    
+        See also
+        --------
+        spilu : incomplete LU decomposition
+    
+        Notes
+        -----
+        When a real array is factorized and the returned SuperLU object's ``solve()``
+        method is used with complex arguments an error is generated. Instead, cast the
+        initial array to complex and then factorize.
+    
+        This function uses the SuperLU library.
+    
+        References
+        ----------
+        .. [1] SuperLU https://portal.nersc.gov/project/sparse/superlu/
+    
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from scipy.sparse import csc_array
+        >>> from scipy.sparse.linalg import splu
+        >>> A = csc_array([[1., 0., 0.], [5., 0., 2.], [0., -1., 0.]], dtype=float)
+        >>> B = splu(A)
+        >>> x = np.array([1., 2., 3.], dtype=float)
+        >>> B.solve(x)
+        array([ 1. , -3. , -1.5])
+        >>> A.dot(B.solve(x))
+        array([ 1.,  2.,  3.])
+        >>> B.solve(A.dot(x))
+        array([ 1.,  2.,  3.])
+        """
+    
+        if is_pydata_spmatrix(A):
+            A_cls = type(A)
+            def csc_construct_func(*a, cls=A_cls):
+                return cls.from_scipy_sparse(csc_array(*a))
+            A = A.to_scipy_sparse().tocsc()
+        else:
+            csc_construct_func = csc_array
+    
+        if not (issparse(A) and A.format == "csc"):
+            A = csc_array(A)
+            warn('splu converted its input to CSC format',
+                 SparseEfficiencyWarning, stacklevel=2)
+    
+        # sum duplicates for non-canonical format
+        A.sum_duplicates()
+        A = A._asfptype()  # upcast to a floating point format
+    
+        M, N = A.shape
+        if (M != N):
+            raise ValueError("can only factor square matrices")  # is this true?
+    
+        indices, indptr = safely_cast_index_arrays(A, np.intc, "SuperLU")
+    
+        _options = dict(DiagPivotThresh=diag_pivot_thresh, ColPerm=permc_spec,
+                        PanelSize=panel_size, Relax=relax)
+        if options is not None:
+            _options.update(options)
+    
+        # Ensure that no column permutations are applied
+        if (_options["ColPerm"] == "NATURAL"):
+            _options["SymmetricMode"] = True
+    
+>       return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+                              csc_construct_func=csc_construct_func,
+                              ilu=False, options=_options)
+E       RuntimeError: Factor is exactly singular
+
+/usr/local/lib/python3.11/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:433: RuntimeError
+_______________________ test_memory_estimate_and_refusal _______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fcbb8b0c150>
+
+    def test_memory_estimate_and_refusal(monkeypatch):
+        """The memory model against the measured peaks (review R-E4b N6; Docker, 8 GB container, one process per case,
+        a solve and both inductance matrices of LD's U-core with 562 14 and 562 15; the peaks also in the comment at
+        ``MEM_BASE``): the estimate is an upper envelope, 1.02–1.11 times each peak (asserted within 1–1.15). The largest
+        grid ``MAX_NODES`` sets up within ``MAX_BYTES``; LD's core at 1.15 mm cells (6.01 GB measured, a 6.25 GB estimate)
+        is beyond the limit; a problem over the limit is refused before its operators are assembled, with
+        ``magnetostatics.grid_too_large`` (here with the limit lowered to 0.1 GB)."""
+        measured = [  # (nodes, octants of nonlinear iron, peak bytes): LD's curve, air, linear µr 2500
+            (87230, 25600, 256.5e6), (174798, 85248, 465.7e6), (325314, 202752, 878.3e6), (325314, 0, 585.5e6),
+            (325314, 0, 595.8e6), (516460, 393600, 1504.9e6), (791856, 0, 1315.3e6), (791856, 0, 1340.0e6),
+            (791856, 795600, 2542.8e6), (1359714, 0, 2209.0e6), (1359714, 1507840, 4463.4e6),
+            (1696080, 2147040, 6009.5e6)]
+        for n, nl, peak in measured:
+>           assert 1.0 < ms.memory_estimate(n, nl) / peak < 1.15, (n, nl, peak)
+                         ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'lfphys.core.em.magnetostatics' has no attribute 'memory_estimate'
+
+old/tests/test_magnetostatics.py:562: AttributeError
+_______________________ test_refusals_of_a_falling_curve _______________________
+
+    def test_refusals_of_a_falling_curve():
+        """A material with dB/dH < 0 where the field goes is refused with ``magnetostatics.bad_input`` (review R-E4b N3:
+        it used to be solved silently, though the coenergy is then not convex and Newton's convergence not assured); the
+        same material in its increasing part (below 500 A/m) is solved."""
+>       p = ms.u_core_problem([_ld_coil("562_14")], _FallingCurve(), 0.02, ext=0.1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+old/tests/test_magnetostatics.py:589: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+old/lfphys/core/em/magnetostatics.py:1004: in u_core_problem
+    return Magnetostatics(grid, iron=iron, sources=wins, boundary=bnd, symmetry=2.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lfphys.core.em.magnetostatics.Magnetostatics object at 0x7fcbb8a629d0>
+grid = <lfphys.core.em.magnetostatics.Grid object at 0x7fcbb6913f50>
+iron = [(Box(x0=0, x1=0.04, y0=0, y1=0.13, z0=0, z1=0.04), <test_magnetostatics._FallingCurve object at 0x7fcbb9b360d0>), (Bo...), (Box(x0=0, x1=0.15, y0=0.13, y1=0.17, z0=0, z1=0.04), <test_magnetostatics._FallingCurve object at 0x7fcbb9b360d0>)]
+sources = [Winding(axis=1, centre=(0.02, 0.02), span=(0.045, 0.115), bore=(0.02290791299572914, 0.02290791299572914), thickness=0.009349978135683907, turns=500, shape='wound', name='562_14')]
+boundary = {'x-': 'dirichlet', 'x+': 'dirichlet', 'y-': 'dirichlet', 'y+': 'dirichlet', ...}
+symmetry = 2.0
+
+    def __init__(self, grid: Grid, iron=(), sources=(), boundary=None, symmetry: float = 1.0):
+        t0 = time.process_time()
+        self.grid = g = grid
+        self.sources = list(sources)
+        self.symmetry = float(symmetry)
+        bnd = {f: "dirichlet" for f in _FACES}
+        for k, v in (boundary or {}).items():
+            if k not in bnd or v not in ("dirichlet", "neumann"):
+                raise _bad(T("a box face is one of x-, x+, y-, y+, z-, z+ and its condition dirichlet or neumann"))
+            bnd[k] = v
+        self.boundary = bnd
+        # the corner octants of every cell (cell-major, eight each): their three edges, lengths, volume/8, centres
+        nx, ny, nz = g.shape
+        I, J, K = (v.ravel() for v in np.meshgrid(np.arange(nx - 1), np.arange(ny - 1), np.arange(nz - 1),
+                                                    indexing="ij"))
+        A = np.array([o[0] for o in _OCT]); Bo = np.array([o[1] for o in _OCT]); C = np.array([o[2] for o in _OCT])
+        I8, J8, K8 = (np.repeat(v, 8) for v in (I, J, K))
+        A8, B8, C8 = (np.tile(v, I.size) for v in (A, Bo, C))
+        self._E = (g.edge_x(I8, J8 + B8, K8 + C8), g.edge_y(I8 + A8, J8, K8 + C8), g.edge_z(I8 + A8, J8 + B8, K8))
+        self._l = (g.dx[I8], g.dy[J8], g.dz[K8])
+        self._V8 = self._l[0] * self._l[1] * self._l[2] / 8.0
+        Xo = g.x[I8] + (0.25 + 0.5 * A8) * g.dx[I8]
+        Yo = g.y[J8] + (0.25 + 0.5 * B8) * g.dy[J8]
+        Zo = g.z[K8] + (0.25 + 0.5 * C8) * g.dz[K8]
+        # materials per octant (the last region containing the octant's centre)
+        mat = np.zeros(I8.size, dtype=np.int32)
+        self.materials = [None]
+        for region, m in iron:
+            if not hasattr(m, "eval"):
+                raise _bad(T("a material needs an eval(H) method"))
+            self.materials.append(m)
+            mat[region.contains(Xo, Yo, Zo)] = len(self.materials) - 1
+        self.mat = mat
+        mu = np.full(mat.size, MU0)
+        nonlin = []
+        for idx, m in enumerate(self.materials):
+>           if idx and m.linear:
+                       ^^^^^^^^
+E           AttributeError: '_FallingCurve' object has no attribute 'linear'
+
+old/lfphys/core/em/magnetostatics.py:700: AttributeError
+=========================== short test summary info ============================
+FAILED old/tests/test_magnetostatics.py::test_square_turns_closed_forms - ass...
+FAILED old/tests/test_magnetostatics.py::test_air_square_winding_against_neumann
+FAILED old/tests/test_magnetostatics.py::test_mutual_inductance_against_neumann
+FAILED old/tests/test_magnetostatics.py::test_energy_coenergy_and_secant - as...
+FAILED old/tests/test_magnetostatics.py::test_leakage_and_coupling_are_inverse
+FAILED old/tests/test_magnetostatics.py::test_refusals - RuntimeError: Factor...
+FAILED old/tests/test_magnetostatics.py::test_memory_estimate_and_refusal - A...
+FAILED old/tests/test_magnetostatics.py::test_refusals_of_a_falling_curve - A...
+8 failed, 16 passed in 109.02s (0:01:49)
+exit 1

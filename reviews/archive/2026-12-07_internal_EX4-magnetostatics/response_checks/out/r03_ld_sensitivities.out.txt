@@ -1,0 +1,15 @@
+== (1) L5: the bore from 562 15's resistance
+R x 0.95 (9.025 ohm): p 2.1583 cm, clearance 1.58 mm; air L(562 15) 30.687 mH; Ls1 64.73 Ls2 64.73 mH, L_sc 128.11 mH, k 0.9793
+R x 1.00 (9.500 ohm): p 2.2908 cm, clearance 2.91 mm; air L(562 15) 33.601 mH; Ls1 63.99 Ls2 63.99 mH, L_sc 126.67 mH, k 0.9795
+R x 1.05 (9.975 ohm): p 2.4233 cm, clearance 4.23 mm; air L(562 15) 36.599 mH; Ls1 63.16 Ls2 63.16 mH, L_sc 125.04 mH, k 0.9798
+
+== (2) L6: leakage with an isotropic core of low µ
+µr     30: Ls1 44.87 mH  Ls2 44.87 mH  Lm1 0.0227 H  k 0.3359
+µr    100: Ls1 56.71 mH  Ls2 56.71 mH  Lm1 0.1040 H  k 0.6471
+µr    270: Ls1 61.26 mH  Ls2 61.26 mH  Lm1 0.3116 H  k 0.8357
+µr   2500: Ls1 63.99 mH  Ls2 63.99 mH  Lm1 3.0605 H  k 0.9795
+
+== (3) L1: the magnetising current against the path length (1-D model, stiff source)
+l_e 0.41 m: i_m and the core loss x 0.854, L_m x 1.171 of the centre line's
+l_e 0.48 m: i_m and the core loss x 1.000, L_m x 1.000 of the centre line's
+l_e 0.56 m: i_m and the core loss x 1.167, L_m x 0.857 of the centre line's

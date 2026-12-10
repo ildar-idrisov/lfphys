@@ -1,0 +1,9 @@
+Existing electricity worlds' tests on the working tree (each world alone, timeout 1500 s, pytest -v):
+u45_power_electronics: ================== 11 passed, 16 skipped in 291.63s (0:04:51) ==================
+u46_electrons_in_wire: ======================== 20 passed in 818.90s (0:13:38) ========================
+s26_lamp_circuit: 36 passed, 0 failed before the timeout, inside the slow 'every grid point builds' tests
+s32_ac_filter: 11 passed, 0 failed before the timeout, inside the slow 'every grid point builds' tests
+
+The slow test s26 test_every_grid_point_builds…[lab.iu] alone, base commit 4f0a988 (git archive) against the working tree, run side by side:
+base 4f0a988: 1 passed in 3179.26s (0:52:59)
+working tree: 1 passed in 3190.34s (0:53:10)

@@ -115,6 +115,10 @@ CODES: dict[str, str] = {
                      "changing faster than the shortest step, e.g. the end of a charge-control diode's recovery)",
     "circuit.event_location": "a device's event (a fuse melting, a filament burning out) could not be located: a step "
                               "inside the step that crossed it did not converge",
+    "circuit.event_cascade": "device events fired by a re-initialisation's jump kept changing the circuit at one time "
+                             "(more re-initialisations in a row than the limit; EX4)",
+    "circuit.periodic_held_state": "the periodic steady state by shooting asked of a circuit with an element whose state "
+                                   "advances per step (a hysteretic core): use method=\"run\" (EX4)",
     # transmission lines (theories.approx.tline, EX3 E-T)
     "tline.bad_line": "a transmission line's parameter outside its range (a length, radius, delay or impedance "
                       "not positive, wires overlapping, an unknown termination)",
@@ -135,7 +139,14 @@ CODES: dict[str, str] = {
                                    "that is not an underflowed tail of the transform)",
     # circuit devices and electric materials (theories.models.circuit_devices, core.data; EX3 E-D)
     "device.bad_parameter": "a circuit device's parameter or rating outside its admissible range, or an unknown part",
-    "data.out_of_range": "a material property asked outside the range of its measured data (copper, tungsten, N87)",
+    "data.out_of_range": "a material property asked outside the range of its measured data (copper, tungsten, N87; "
+                         "EX4: ISOTAN, CuZn37, air and its convection correlations, the E91 cell, the parts of "
+                         "theories.models.circuit_parts)",
+    "hysteresis.no_convergence": "the inverse hysteresis model (H from B) did not converge (theories.models.iron_core)",
+    # 3-D magnetostatics (core.em.magnetostatics; EX4 E-B)
+    "magnetostatics.bad_input": "a magnetostatic grid, region, winding, material or boundary that is not admissible",
+    "magnetostatics.grid_too_large": "a magnetostatic grid with more nodes than the limit (memory)",
+    "magnetostatics.no_convergence": "the magnetostatic solver (Newton or its linear solver) did not converge",
     # electrical instruments (theories.models.instruments_electric; EX3 E-M)
     "instrument.bad_setting": "an instrument's setting, range, terminal or part outside what its manual allows, or a "
                               "reading asked outside the computed signal",

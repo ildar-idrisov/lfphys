@@ -1,0 +1,5 @@
+W 0.12 m: nodes  100719  L_sc 203.00 mH  (2.6 s)
+W 0.24 m: nodes  152703  L_sc 312.30 mH  (3.8 s)
+W 0.36 m: nodes  204687  L_sc 419.85 mH  (4.9 s)
+slope dL_sc/dW 0.12-0.24 m: 0.9108 H/m;  2-D (c07): 4 W'_yz / I^2 = 0.8978 H/m;  ratio 1.0145
+slope dL_sc/dW 0.24-0.36 m: 0.8963 H/m;  2-D (c07): 4 W'_yz / I^2 = 0.8978 H/m;  ratio 0.9983

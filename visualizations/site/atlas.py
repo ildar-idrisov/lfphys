@@ -328,7 +328,8 @@ def _unread_at(viz: dict, spec: dict, msgs: list, last: dict) -> list[str]:
             if d.get("manual") or not src or src.startswith("control:"):
                 continue
             why = [f"{src} is null" for _ in [0] if meas.get(src) is None and not notes.get(src)] \
-                + [f"its sigma {d['sigma']} is null" for _ in [0] if d.get("sigma") and meas.get(d["sigma"]) is None] \
+                + [f"its sigma {d['sigma']} is null" for _ in [0] if d.get("sigma") and meas.get(d["sigma"]) is None
+                   and not (meas.get(src) is None and notes.get(src))] \
                 + [f"its event {d['event']!r} has not happened" for _ in [0] if d.get("event") and d["event"] not in events]
             if why:
                 at = f"at t = {t_end:g}" if spec.get("axis") is not None else "at the point's end"

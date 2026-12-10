@@ -1,0 +1,21 @@
+DA_DELTA for low end 0.200 %: 6.164151e-04
+DA_DELTA for middle 0.225 %: 6.938097e-04
+DA_DELTA for high end 0.250 %: 7.712807e-04
+module's DA_DELTA 6.938000e-04 (the middle, rounded to 4 digits: 6.9380e-04)
+its low-frequency loss π·δ/ln 10 = 9.466e-04; ΣΔC/C over the 9 branches 0.624 %
+
+the method as printed (Ri = 10 GΩ), the module's DA_DELTA, every part (%):
+C (µF)   typical  sheet's bounds
+   0.1   0.1100   0.0574
+  0.15   0.1389   0.0883
+  0.22   0.1616   0.1178
+  0.33   0.1802   0.1456
+  0.47   0.1925   0.1519
+  0.68   0.2019   0.1593
+     1   0.2090   0.1647
+   1.5   0.2142   0.1681
+   2.2   0.2176   0.1707
+   3.3   0.2200   0.1726
+   4.7   0.2215   0.1740
+   6.8   0.2226   0.1751
+    10   0.2233   0.1760

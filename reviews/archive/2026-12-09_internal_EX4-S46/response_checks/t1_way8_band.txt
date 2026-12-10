@@ -1,0 +1,9 @@
+leakage uncertainty u = 1.4591% (the largest |step| of the first-order limit over the pairs)
+  562_13 → 562_13, r10: U₂/U₁ 0.6592 (L_σ × 0.9854), 0.6548, 0.6505 (× 1.0146)
+  562_13 → 562_13, r1: U₂/U₁ 0.1021 (L_σ × 0.9854), 0.1006, 0.0992 (× 1.0146)
+  562_13 → 562_15, r100: U₂/U₁ 1.9961 (L_σ × 0.9854), 1.9771, 1.9583 (× 1.0146)
+the finer grids (first-order least squares; mH):
+  562_13:562_13 Ls1: grids 5, 3.33, 2.5, 2, 1.67, 1.43, 1.25 mm; finest 15.7440; three-grid limit 15.6652 (table 15.6652); 7-grid limit 15.6724 (-0.046%); largest residual 0.0082 (0.052%); three-grid step -0.833%
+  562_13:562_13 Ls2: grids 5, 3.33, 2.5, 2, 1.67, 1.43, 1.25 mm; finest 15.7425; three-grid limit 15.6626 (table 15.6626); 7-grid limit 15.6704 (-0.050%); largest residual 0.0083 (0.053%); three-grid step -0.841%
+  562_14:562_18 Ls1: grids 5, 3.33, 2.5, 2, 1.67, 1.43, 1.25 mm; finest 63.9098; three-grid limit 63.5167 (table 63.5166); 7-grid limit 63.5859 (-0.109%); largest residual 0.0466 (0.073%); three-grid step -0.953%
+  562_14:562_18 Ls2: grids 5, 3.33, 2.5, 2, 1.67, 1.43, 1.25 mm; finest 0.6543; three-grid limit 0.6477 (table 0.6477); 7-grid limit 0.6499 (-0.349%); largest residual 0.0008 (0.120%); three-grid step -1.397%

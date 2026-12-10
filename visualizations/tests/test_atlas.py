@@ -494,6 +494,24 @@ def test_every_instrument_reads_on_every_point(A, tmp_path, monkeypatch):
     assert e == [] and len([p for p in problems if "instrument tape has nothing to read" in p]) == 5  # every point
 
 
+def test_a_noted_null_reads_without_its_sigma(A):
+    """EX4 (W46's `atlas_noted_null`, applied at I4): a meter's «OL» is a null reading with its reason (``meas_note``)
+    and, having no number, no sigma either; RULES §10 «A null with a reason» takes it as what the bench shows, so the
+    builder no longer asks for its sigma. A null sigma beside a number still fails, and so does a null without a note."""
+    viz = {"screens": [{"kind": "lab", "id": "lab", "instruments": {"am": {"reads": "I", "sigma": "I_err"}},
+                        "steps": [{"id": "s", "atlas": "lab.s", "instruments": ["am"]}]}]}
+    spec = {"id": "lab.s"}
+
+    def at(meas, note=None):
+        return A.unread(viz, spec, [({"type": "frame", "t": 1.0, "meas": meas, "meas_note": note or {}}, b"")])
+    assert at({"I": None, "I_err": None}, {"I": {"$t": "OL"}}) == []
+    assert at({"I": 0.5, "I_err": 0.01}) == []
+    assert at({"I": 0.5, "I_err": None}) == ["step s: instrument am has nothing to read at the point's end "
+                                             "(its sigma I_err is null)"]
+    assert at({"I": None, "I_err": None}) == ["step s: instrument am has nothing to read at the point's end "
+                                              "(I is null; its sigma I_err is null)"]
+
+
 @pytest.mark.parametrize("aid, stop", [
     ("lab.ticks", {"events": {"tick": 2}, "after_s": 0.0, "max_world_s": 3.0}),  # frame_dt 1/60; an event between frames
     ("throws", {"event": "landing", "after_s": 0.0, "max_world_s": 3.0}),  # fps 20 at the world's speed

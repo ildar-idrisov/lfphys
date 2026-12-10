@@ -1,0 +1,19 @@
+== (1) effective path of the frame (2-D, extruded through the 4 cm depth)
+mu_r    500: leg flux / (mu A / l_e) = 1.1913  -> effective path 0.4029 m  (5.2 s)
+mu_r   2500: leg flux / (mu A / l_e) = 1.1754  -> effective path 0.4084 m  (4.8 s)
+mu_r  10000: leg flux / (mu A / l_e) = 1.1724  -> effective path 0.4094 m  (5.1 s)
+
+== (2) short-circuit inductance of 562 14 -> 562 14, yoke on (N1 I1 = -N2 I2 = 500 A-turns per A)
+2 mm cells, box 1.0 m beyond the core; mu_r   2500: W'_xy 3.4863e-01 J/m (both coils), W'_yz 2.2446e-01 J/m (one coil);  side 0.0552 m;  L_sc = 87.99 mH (xy part 38.47, yz part 49.53)
+2 mm cells, box 1.0 m beyond the core; mu_r 100000: W'_xy 3.4905e-01 J/m (both coils), W'_yz 2.2479e-01 J/m (one coil);  side 0.0552 m;  L_sc = 88.11 mH (xy part 38.51, yz part 49.60)
+module's notes: L_sigma1 + L_sigma2 = 63.69 + 63.62 = 127.3 mH (562 14 -> 14, 2.5 mm)
+window-only Rogowski estimate (H = NI/h_w across the window, h_w = 9 cm, both coils' sides facing it):
+   gap between the coils 0.0455 m, effective width 0.0517 m: 9.96 mH
+
+== (3) the xy section's energy per metre (562 14 -> 14, mu_r 2500): grid and box
+cell 2.0 mm, box 0.3 m beyond the core: W'_xy 3.31046e-01 J/m
+cell 1.5 mm, box 0.3 m beyond the core: W'_xy 3.26029e-01 J/m
+cell 1.0 mm, box 0.3 m beyond the core: W'_xy 3.28683e-01 J/m
+cell 2.0 mm, box 0.8 m beyond the core: W'_xy 3.47342e-01 J/m
+cell 2.0 mm, box 1.0 m beyond the core: W'_xy 3.48634e-01 J/m
+cell 3.0 mm, box 1.5 m beyond the core: W'_xy 3.51919e-01 J/m

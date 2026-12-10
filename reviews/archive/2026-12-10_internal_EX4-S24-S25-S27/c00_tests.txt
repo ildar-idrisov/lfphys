@@ -1,0 +1,29 @@
+== s24_ohms_law (LFVIZ_RECORDINGS=/rec24)
+......................ssss.................                              [100%]
+=========================== short test summary info ============================
+SKIPPED [4] s24_ohms_law/tests/test_s24_screens.py:152: needs the built atlas or LFVIZ_S24_SLOW=1
+39 passed, 4 skipped in 49.06s
+== s25_connections (LFVIZ_RECORDINGS=/rec25)
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 62%]
+........................................................................ [ 78%]
+........................................................................ [ 94%]
+........ssss...............                                              [100%]
+=========================== short test summary info ============================
+SKIPPED [4] s25_connections/tests/test_s25_screens.py:172: no built atlas with the current key (site/record.py --world s25_connections), and LFVIZ_S25_SLOW=1 not set
+455 passed, 4 skipped in 68.60s (0:01:08)
+== s27_emf_internal_resistance (LFVIZ_RECORDINGS=/rec27)
+.....................................                                    [100%]
+37 passed in 75.51s (0:01:15)
+== i18n
+..........................................................               [100%]
+58 passed, 53 deselected in 36.92s
+== the related links (tests/test_site_registry.py)
+E   AssertionError: one-sided related links (both ends exist): [('s24_ohms_law', 's26_lamp_circuit'), ('s24_ohms_law', 's27_emf_internal_resistance'), ('s24_ohms_law', 'r14_long_circuit'), ('s24_ohms_law', 'u46_electrons_in_wire'), ('s25_connections', 's26_lamp_circuit'), ('s25_connections', 's27_emf_internal_resistance'), ('s25_connections', 'r14_long_circuit'), ('s25_connections', 'u46_electrons_in_wire'), ('s27_emf_internal_resistance', 'u46_electrons_in_wire'), ('s27_emf_internal_resistance', 'r14_long_circuit'), ('s27_emf_internal_resistance', 's26_lamp_circuit'), ('s46_oscillating_circuit', 'u46_electrons_in_wire'), ('s46_oscillating_circuit', 's32_ac_filter'), ('s46_oscillating_circuit', 'u45_power_electronics'), ('s46_oscillating_circuit', 's26_lamp_circuit')]
+    assert not [('s24_ohms_law', 's26_lamp_circuit'), ('s24_ohms_law', 's27_emf_internal_resistance'), ('s24_ohms_law', 'r14_long_cir..._electrons_in_wire'), ('s25_connections', 's26_lamp_circuit'), ('s25_connections', 's27_emf_internal_resistance'), ...]
+/lf/visualizations/tests/test_site_registry.py:172: AssertionError: one-sided related links (both ends exist): [('s24_ohms_law', 's26_lamp_circuit'), ('s24_ohms_law', 's27_emf_internal_resistance'), ('s24_ohms_law', 'r14_long_circuit'), ('s24_ohms_law', 'u46_electrons_in_wire'), ('s25_connections', 's26_lamp_circuit'), ('s25_connections', 's27_emf_internal_resistance'), ('s25_connections', 'r14_long_circuit'), ('s25_connections', 'u46_electrons_in_wire'), ('s27_emf_internal_resistance', 'u46_electrons_in_wire'), ('s27_emf_internal_resistance', 'r14_long_circuit'), ('s27_emf_internal_resistance', 's26_lamp_circuit'), ('s46_oscillating_circuit', 'u46_electrons_in_wire'), ('s46_oscillating_circuit', 's32_ac_filter'), ('s46_oscillating_circuit', 'u45_power_electronics'), ('s46_oscillating_circuit', 's26_lamp_circuit')]
+=========================== short test summary info ============================
+FAILED tests/test_site_registry.py::test_related_links_point_somewhere_and_are_mutual
+1 failed, 126 deselected in 1.82s

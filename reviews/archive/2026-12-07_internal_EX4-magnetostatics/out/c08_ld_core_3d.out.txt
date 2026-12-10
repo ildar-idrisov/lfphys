@@ -1,0 +1,25 @@
+== (1) 562 15 alone, closed core, linear mu_r 2500: L_3D / L_1D
+h 5.00 mm: nodes   78141  L_3D 12.5398 H  L_1D 10.4720 H  ratio 1.1975  (1.7 s)
+h 3.33 mm: nodes  159975  L_3D 12.4989 H  L_1D 10.4720 H  ratio 1.1936  (3.6 s)
+h 2.50 mm: nodes  294030  L_3D 12.4817 H  L_1D 10.4720 H  ratio 1.1919  (8.4 s)
+
+== (2) 562 14 -> 562 14, yoke on
+linear 2500                 h 5.00 mm: L11 3.1341 H  M -3.0697 H  k 0.9794  L_sc 127.51 mH  (Ls1 64.42, Ls2 64.42)  3.6 s
+linear 2500                 h 3.33 mm: L11 3.1245 H  M -3.0605 H  k 0.9795  L_sc 126.67 mH  (Ls1 63.99, Ls2 63.99)  6.9 s
+linear 2500                 h 2.50 mm: L11 3.1200 H  M -3.0563 H  k 0.9796  L_sc 126.12 mH  (Ls1 63.71, Ls2 63.71)  16.2 s
+LD curve, incr. at NI 20 A  h 5.00 mm: L11 2.7893 H  M -2.7249 H  k 0.9769  L_sc 127.23 mH  (Ls1 64.39, Ls2 64.33)  4.3 s
+LD curve, incr. at NI 20 A  h 3.33 mm: L11 2.7803 H  M -2.7164 H  k 0.9770  L_sc 126.39 mH  (Ls1 63.90, Ls2 63.96)  13.4 s
+LD curve, incr. at NI 20 A  h 2.50 mm: L11 2.7712 H  M -2.7075 H  k 0.9770  L_sc 125.85 mH  (Ls1 63.69, Ls2 63.62)  49.2 s
+
+== (3) sensitivity of L_sc (562 14 -> 14, linear 2500, 3.33 mm)
+assumed (7 cm, fill 0.6)         L_sc 126.67 mH  k 0.9795
+{'length': 0.063}                L_sc 129.61 mH  k 0.9790
+{'fill': 0.5}                    L_sc 125.78 mH  k 0.9797
+{'length': 0.063, 'fill': 0.5}   L_sc 128.75 mH  k 0.9792
+
+== (4) 562 13 -> 562 13, yoke off (LD curve, incremental at N I = 20 A)
+h 5.00 mm: L11 18.985 mH  M -6.593 mH  k 0.3473  (3.8 s)
+h 3.33 mm: L11 18.845 mH  M -6.543 mH  k 0.3472  (10.6 s)
+h 2.50 mm: L11 18.725 mH  M -6.493 mH  k 0.3467  (33.9 s)
+box dirichlet (5 mm): L11 18.9849 mH  M -6.5926 mH  k 0.34726
+box neumann   (5 mm): L11 18.9558 mH  M -6.5943 mH  k 0.34788

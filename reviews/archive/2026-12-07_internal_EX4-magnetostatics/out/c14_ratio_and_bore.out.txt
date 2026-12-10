@@ -1,0 +1,12 @@
+== (1) U2/U1, 562 13 -> 562 13, 50 Hz
+L_m 0.500 H: U2/U1 = 0.954 / 0.653 / 0.097 at 100 / 10 / 1 ohm
+L_m 0.677 H: U2/U1 = 0.961 / 0.657 / 0.097 at 100 / 10 / 1 ohm
+L_m 1.000 H: U2/U1 = 0.968 / 0.661 / 0.098 at 100 / 10 / 1 ohm
+X_sigma per side at 50 Hz: 4.96 ohm
+
+== (2) the bore from 562 15's resistance
+R 8.550 ohm: p 2.0257 cm, clearance round the leg 0.26 mm
+R 9.025 ohm: p 2.1583 cm, clearance round the leg 1.58 mm
+R 9.500 ohm: p 2.2908 cm, clearance round the leg 2.91 mm
+R 9.975 ohm: p 2.4233 cm, clearance round the leg 4.23 mm
+R 10.450 ohm: p 2.5559 cm, clearance round the leg 5.56 mm

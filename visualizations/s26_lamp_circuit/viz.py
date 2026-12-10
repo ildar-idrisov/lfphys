@@ -670,8 +670,9 @@ VIZ = {
     "teaser": T("A cold lamp takes fourteen times its current for the first milliseconds."),
     "curriculum": [{"system": "FRP-OOO-2025-base", "grade": 8}, {"system": "FRP-SOO-2025-base", "grade": 10},
                    {"system": "AP2", "unit": 11}, {"system": "IB-2025", "topic": "B.5"}],
-    "related": ["S24", "S25", "S27", "S28", "S46", "s32_ac_filter", "u45_power_electronics", "u46_electrons_in_wire",
-                "r14_long_circuit"],
+    # EX4 (I4): the planned ids S24, S25, S27, S46 replaced by their worlds
+    "related": ["s24_ohms_law", "s25_connections", "s27_emf_internal_resistance", "S28", "s46_oscillating_circuit",
+                "s32_ac_filter", "u45_power_electronics", "u46_electrons_in_wire", "r14_long_circuit"],
     "recordings": [
         {"id": "warmup", "preset": "warmup", "seconds": 8, "fps": 30, "speed": 0.025, "seed": 1, "poster": 6,
          "quantize": {"samples.s": "u16:col"},

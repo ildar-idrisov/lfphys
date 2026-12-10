@@ -1,0 +1,36 @@
+== (1) circular current sheet a = 1, l = 2
+Maxwell double integral 1.358891758823e-06 H   module lorenz_solenoid 1.358891758824e-06  rel 9.3e-13
+h = a/5: nodes   42875  L/Lref - 1 = -0.06986   B_z(0) +0.02237  B_z(end) +0.02011  (rel. to closed form)  0.3 s
+h = a/10: nodes  117649  L/Lref - 1 = -0.01367   B_z(0) +0.00731  B_z(end) +0.00765  (rel. to closed form)  1.4 s
+h = a/15: nodes  226981  L/Lref - 1 = -0.00292   B_z(0) +0.00419  B_z(end) +0.00565  (rel. to closed form)  4.0 s
+h = a/20: nodes  389017  L/Lref - 1 = -0.00313   B_z(0) +0.00406  B_z(end) +0.00531  (rel. to closed form)  8.5 s
+observed orders vs the closed form: ['2.35', '3.81', '-0.25']
+Richardson (p=2) from the last two grids: -0.00340
+
+== (2) square loops: closed form against the brute-force line integral
+s1 0.030 s2 0.030 u 0.010: closed 5.6790710143e-08 brute 5.6790710143e-08 rel -3.3e-15  module -1.1e-16
+s1 0.022 s2 0.031 u 0.004: closed 4.3607680540e-08 brute 4.3607680540e-08 rel -3.4e-15  module 0.0e+00
+s1 0.025 s2 0.025 u 0.070: closed 2.4282008821e-09 brute 2.4282008821e-09 rel -5.1e-15  module 0.0e+00
+
+== (3) LD 562 15, sharp-cornered square turns (shape rect), alone in air (half model, Dirichlet box)
+winding: p 0.02192 m, t 0.00916 m, span (0.045, 0.115), R_geometry 9.500 ohm
+my Neumann, n =  8 per piece: 31.5289849 mH
+my Neumann, n = 12 per piece: 31.5289851 mH
+my Neumann, n = 16 per piece: 31.5289852 mH
+module square_coil(n=32): 31.5335091 mH (rel to mine 1.4e-04)
+rect h = 5.000 mm: nodes   78141  L = 32.87886 mH  (L/Neumann - 1 = +0.04281)  0.8 s
+rect h = 3.333 mm: nodes  159975  L = 32.14512 mH  (L/Neumann - 1 = +0.01954)  2.3 s
+rect h = 2.500 mm: nodes  278487  L = 31.89208 mH  (L/Neumann - 1 = +0.01152)  5.4 s
+rect h = 2.000 mm: nodes  451605  L = 31.76906 mH  (L/Neumann - 1 = +0.00761)  12.3 s
+observed orders vs Neumann: ['1.93', '1.84', '1.85']
+three-grid observed orders: ['2.04', '1.81']
+rect Richardson p=2 (last two): 31.55037 mH; p=1: 31.27701 mH  (p=2 vs Neumann +0.00068)
+rect Richardson p=2 from 5 and 3.33 mm (the module's test): 31.55812 mH
+wound h = 5.000 mm: nodes   78141  L = 34.93806 mH  0.9 s
+wound h = 3.333 mm: nodes  159975  L = 34.19534 mH  2.7 s
+wound h = 2.500 mm: nodes  294030  L = 33.94208 mH  6.6 s
+wound h = 2.000 mm: nodes  469336  L = 33.82382 mH  14.0 s
+three-grid observed orders: ['2.07', '1.97']
+wound Richardson p=2 (last two): 33.61357 mH; p=1: 33.35076 mH
+wound Richardson p=2 from 5 and 3.33 mm (the module's test): 33.60116 mH
+Wheeler (equal-area circle of the mean turn, wound): 33.384 mH; printed 36 mH

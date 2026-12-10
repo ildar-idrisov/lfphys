@@ -1,0 +1,12 @@
+== (a) _ACV against the supplement's Table 2
+cells compared 31, mismatches 0; 600 V at 3 kHz: None (supplement: unspecified beyond 2.5 kHz)
+«add 12 counts» band in the code: ((5000.0, 20000.0), 12)
+
+== (b) AC amperes below the valid fraction of range (87V)
+0.4 A range at 4% of range: shown 0.0160 A, error ±None, flags ('below_valid_fraction', 'unspecified'), note T('no specified accuracy: the reading is below {p:.3g} % of its range (the manual specifies this AC range from {p:.3g} % to 100 % of range)', **{'p': 5.0})
+10.0 A range at 10% of range: shown 1.00 A, error ±None, flags ('below_valid_fraction', 'unspecified'), note T('no specified accuracy: the reading is below {p:.3g} % of its range (the manual specifies this AC range from {p:.3g} % to 100 % of range)', **{'p': 15.0})
+0.4 A range at 6% of range: shown 0.0240 A, error ±0.0004399999506519831, flags (), note None
+10.0 A range at 20% of range: shown 2.00 A, error ±0.03999999588766526, flags (), note None
+
+== (c) micrometer
+true 0.3549 mm → shown 0.35 mm ± 0.007 mm: the true value lies -2.1 µm outside the band; worst over 0.300–0.400 mm: 0.00 µm outside (the graduation's half, 5 µm, minus the MPE, 2 µm)

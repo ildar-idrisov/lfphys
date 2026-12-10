@@ -1,0 +1,18 @@
+sphere R/8: nodes 68921, 0.7 s
+sphere R/16: nodes 250047, 4.1 s
+sphere R/24: nodes 571787, 13.1 s
+sphere B_centre / closed form: ratios 1.12746 1.06598 1.04406
+   orders vs closed form: 0.95 1.00
+   Richardson p=1 (last two): 1.00023; (first two, the module's): 1.00451
+toroid 8/unit: nodes 81461, 0.4 s
+toroid 16/unit: nodes 340603, 2.8 s
+toroid 24/unit: nodes 801837, 13.6 s
+toroid L / closed form: ratios 0.86483 0.93095 0.95496
+   orders vs closed form: 0.97 1.05
+   Richardson p=1 (last two): 1.00297; (first two, the module's): 0.99708
+ring 4 cells: nodes 28175, Newton 5 steps, alphas [1.0, 1.0, 1.0, 1.0, 1.0], W' non-increasing: True, 0.5 s
+ring 8 cells: nodes 99825, Newton 5 steps, alphas [1.0, 1.0, 1.0, 1.0, 1.0], W' non-increasing: True, 4.0 s
+ring 12 cells: nodes 219375, Newton 6 steps, alphas [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], W' non-increasing: True, 17.4 s
+nonlinear ring Psi / N h int B dr: ratios 0.78485 0.88860 0.92783
+   orders vs closed form: 0.95 1.07
+   Richardson p=1 (last two): 1.00628; (first two, the module's): 0.99235

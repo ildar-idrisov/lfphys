@@ -1,0 +1,26 @@
+....................                                                     [100%]
+============================== slowest durations ===============================
+21.65s call     tests/test_magnetostatics.py::test_energy_against_the_ramp
+6.71s call     tests/test_magnetostatics.py::test_gapped_core_against_the_magnetic_circuit
+5.14s call     tests/test_magnetostatics.py::test_toroid_linear
+4.46s call     tests/test_magnetostatics.py::test_box_bracket_and_size
+3.50s call     tests/test_magnetostatics.py::test_air_square_winding_against_neumann
+3.45s call     tests/test_magnetostatics.py::test_nonlinear_toroid_against_the_ring_integral
+3.15s call     tests/test_magnetostatics.py::test_ld_air_inductances_as_computed
+2.93s call     tests/test_magnetostatics.py::test_sphere_in_uniform_field
+2.19s call     tests/test_magnetostatics.py::test_lorenz_against_maxwell_loops
+2.10s call     tests/test_magnetostatics.py::test_incremental_inductance_against_differences
+1.58s call     tests/test_magnetostatics.py::test_air_solenoid_against_lorenz
+0.82s setup    tests/test_magnetostatics.py::test_energy_coenergy_and_secant
+0.61s call     tests/test_magnetostatics.py::test_square_turns_closed_forms
+0.54s call     tests/test_magnetostatics.py::test_energy_coenergy_and_secant
+0.26s call     tests/test_magnetostatics.py::test_curve_is_the_fitted_cores_initial_branch
+0.21s call     tests/test_magnetostatics.py::test_nonlinear_column_is_its_magnetic_circuit[2.0]
+0.14s call     tests/test_magnetostatics.py::test_nonlinear_column_is_its_magnetic_circuit[0.05]
+0.08s call     tests/test_magnetostatics.py::test_nonlinear_column_is_its_magnetic_circuit[40.0]
+0.03s call     tests/test_magnetostatics.py::test_refusals
+0.02s call     tests/test_magnetostatics.py::test_langevin_against_mpmath
+0.01s call     tests/test_magnetostatics.py::test_slice_for_a_picture
+
+(39 durations < 0.005s hidden.  Use -vv to show these durations.)
+20 passed in 59.96s

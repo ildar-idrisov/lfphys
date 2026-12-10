@@ -1,0 +1,10 @@
+== (1) memory and time
+h 2.50 mm: nodes   325314  Newton 6  CG   620  wall 53.8 s  peak RSS 0.89 GB  (2.74 kB/node)
+h 2.00 mm: nodes   516460  Newton 6  CG   731  wall 111.6 s  peak RSS 1.48 GB  (2.86 kB/node)
+h 1.60 mm: nodes   791856  Newton 6  CG   848  wall 203.5 s  peak RSS 2.53 GB  (3.20 kB/node)
+
+== (2) small gaps (yoke lifted)
+gap 1.000 mm: nodes   93513  min dy 0.500 mm (aspect 10)  Newton 8  CG   649 (per Newton step: [58, 47, 39, 34, 30, 47, 94, 300])  wall 6.4 s  L 1.3368 H
+gap 0.250 mm: nodes  107604  min dy 0.125 mm (aspect 40)  Newton 8  CG  1188 (per Newton step: [102, 58, 72, 70, 63, 77, 148, 598])  wall 11.3 s  L 3.5063 H
+gap 0.100 mm: nodes  115290  min dy 0.050 mm (aspect 100)  Newton 7  CG  1676 (per Newton step: [133, 142, 98, 100, 128, 156, 919])  wall 16.1 s  L 6.0938 H
+gap 0.050 mm: nodes  120414  min dy 0.025 mm (aspect 200)  Newton 7  CG  2291 (per Newton step: [187, 204, 128, 142, 192, 237, 1201])  wall 21.7 s  L 7.7001 H

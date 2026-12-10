@@ -1,0 +1,9 @@
+== s24_ohms_law on its built atlas (LFVIZ_RECORDINGS=/rec24)
+......................                                                   [100%]
+22 passed in 7.75s
+== s25_connections on its built atlas (LFVIZ_RECORDINGS=/rec25)
+....................                                                     [100%]
+20 passed in 17.02s
+== s27_emf_internal_resistance on its built atlas (LFVIZ_RECORDINGS=/rec27)
+.................                                                        [100%]
+17 passed in 3.50s

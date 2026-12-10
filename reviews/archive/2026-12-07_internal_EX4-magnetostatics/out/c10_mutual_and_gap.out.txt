@@ -1,0 +1,9 @@
+Neumann M (two 562 14 sections, 1.5 cm apart, coaxial): 0.782466 mH
+h 5.00 mm: nodes   85827  M 0.781934 mH  M/Neumann - 1 = -0.00068  (3.4 s)
+h 3.33 mm: nodes  177750  M 0.781384 mH  M/Neumann - 1 = -0.00138  (9.4 s)
+h 2.50 mm: nodes  312243  M 0.781547 mH  M/Neumann - 1 = -0.00118  (23.6 s)
+
+== (2) gapped frame: rough fringing factor against the module's L/L_c
+g 4.0 mm: McLyman F 1.644   module L/L_c 1.700   ratio 1.034
+g 1.0 mm: McLyman F 1.230   module L/L_c 1.284   ratio 1.044
+g 0.5 mm: McLyman F 1.132   module L/L_c 1.178   ratio 1.040

@@ -1368,7 +1368,8 @@ VIZ = {
                  "chapters": T("magnetics, inverters, resonant conversion and soft switching")},
                 {"text": T("Infineon AN201709, 800 W ZVS phase shift full bridge evaluation board, rev. 1.1 (2025)"),
                  "chapters": "2.1, 3.3, 4.1–4.4, 5.1"}],
-    "related": ["U12", "s26_lamp_circuit", "s32_ac_filter", "u46_electrons_in_wire"],
+    # s46_oscillating_circuit added at EX4 (I4): it lists u45
+    "related": ["U12", "s26_lamp_circuit", "s32_ac_filter", "u46_electrons_in_wire", "s46_oscillating_circuit"],
     "recordings": [
         {"id": "converter", "preset": "psfb", "seconds": 10, "fps": 20, "speed": 1e-6, "seed": 1, "poster": 5,
          "captions": [

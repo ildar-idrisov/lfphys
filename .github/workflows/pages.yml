@@ -25,7 +25,8 @@
 #               measured on the worlds' private builds of 2026-12-05 on an i9-9900K, one core a point): S36 4.4 h of
 #               CPU (its points use up to four threads), u45 2.5 h, r14 2.1 h (its slowest point ~15 min), S32 0.8 h:
 #               with --jobs 4 about 1.1, 0.8, 0.8 and 0.2 h, so even a runner 1.5 times slower ends within the
-#               job's 340 minutes (GitHub's limit 360);
+#               job's 340 minutes (GitHub's limit 360); EX4 (the worlds' private builds of 2026-12-09/10): S46 1.8 h
+#               of CPU (31 min of wall at --jobs 4), S25 0.18 h, S24 0.08 h, S27 0.04 h;
 #   3. build:   assembles the static site from the registry and the recordings (site/build.py), fails when anything is
 #               missing, stale, failed or over budget (site/check.py), smoke-tests it in Chromium served under
 #               /lfphys/ by Python's http.server from a parent folder, EN and RU, playing every recording
@@ -124,9 +125,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # every world folder with tests is in one shard: s03_projectile goes with tests/; the EX3 school worlds
-        # (s26_lamp_circuit, s32_ac_filter, s36_lenses) have one of their own; u45, u46 are in "u4", r14 in "r1"
-        shard: ["tests s0", "s2 s3", "u3", "u4 r1 p0"]
+        # every world folder with tests is in one shard: s03_projectile goes with tests/; the school worlds of EX3
+        # and EX4 in two: "s2" (s24_ohms_law, s25_connections, s26_lamp_circuit, s27_emf_internal_resistance) and
+        # "s3 s4" (s32_ac_filter, s36_lenses, s46_oscillating_circuit; s46's tests without recordings about 7 min of
+        # one CPU, EX4 W46); u45, u46 are in "u4", r14 in "r1"
+        shard: ["tests s0", "s2", "s3 s4", "u3", "u4 r1 p0"]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f  # v3.12.0

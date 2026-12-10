@@ -1,0 +1,43 @@
+(a) S27: start «zero» (as built) against «dc»
+  {'source': 'fresh', 'load': 'r10'}: 394 samples: max |Δv| 0 V, max |Δi| 0 A
+  {'source': 'fresh', 'load': 'short', 'vm': 'cell_am'}: 642 samples: max |Δv| 0 V, max |Δi| 0 A
+  {'source': 'half', 'load': 'r1', 'input': 'mA', 'T_C': -20.0}: 526 samples: max |Δv| 0 V, max |Δi| 0 A
+  {'source': 'art', 'load': 'r2', 'vm': 'cell'}: 425 samples: max |Δv| 0 V, max |Δi| 0 A
+  {'source': 'art', 'load': 'short', 'input': 'mA'}: 429 samples: max |Δv| 0 V, max |Δi| 0 A
+  {'source': 'supply', 'load': 'short'}: 22 samples: max |Δv| 0 V, max |Δi| 0 A
+  {'source': 'supply', 'load': 'r05', 'vm': 'cell_am', 'input': 'mA'}: 22 samples: max |Δv| 0 V, max |Δi| 0 A
+  {'source': 'fresh', 'load': 'r1', 't_open': 20.0}: 1235 samples: max |Δv| 0 V, max |Δi| 0 A
+
+(b) the artificial cell, the voltmeter across the source and the ammeter
+  dc start, engine as it is: refused, circuit.no_dc
+  with the proposal: still refused, circuit.no_dc
+    asked: max S at row q (v) = 2.43e-17 → floor 2.43e-29; worst node q: |Σi| 2.43e-17, Σ|i| 2.43e-17 (ratio 1); largest |x| 1.61
+    asked: max S at row q (v) = 2.43e-17 → floor 2.43e-29; worst node q: |Σi| 2.43e-17, Σ|i| 2.43e-17 (ratio 1); largest |x| 1.61
+  with a floor of the solver's iabstol (1e-15 A) instead: 425 samples: max |Δv| 0 V, max |Δi| 0 A
+
+(c) EX3's floating bridge with the proposed rule
+  UPW1J470MPD, 1000 Ω: 2 states judged; method gmin; |v − fsolve| 4.69e-10 V
+    old refuse, proposed refuse, iabstol floor refuse: max S at row p (v) = 7.15e+27 → floor 7.15e+15; worst node p: |Σi| 7.15e+27, Σ|i| 7.15e+27 (ratio 1); largest |x| 1.96e+11
+    old accept, proposed accept, iabstol floor accept: max S at row a (v) = 0.0156 → floor 1.56e-14; worst node a: |Σi| 6.46e-15, Σ|i| 0.0156 (ratio 4.15e-13); largest |x| 8.38
+/lf/reviews/2026-12-10_internal_EX4-S24-S25-S27/c03_dc_start.py:205: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+ solution is possible.
+  ref = fsolve(kcl, [8.4, -0.6, 7.8], xtol=1e-14)
+  UPW1V471MPD, 100 Ω: 2 states judged; method gmin; |v − fsolve| 6.63e-10 V
+    old refuse, proposed refuse, iabstol floor refuse: max S at row p (v) = 3.01e+31 → floor 3.01e+19; worst node p: |Σi| 3.01e+31, Σ|i| 3.01e+31 (ratio 1); largest |x| 6.71e+14
+    old accept, proposed accept, iabstol floor accept: max S at row b (v) = 0.151 → floor 1.51e-13; worst node a: |Σi| 1.27e-14, Σ|i| 0.151 (ratio 8.44e-14); largest |x| 8.27
+
+(d) a constructed non-solution judged by both rules
+  source 10 V, the divider's node moved by 1e-05 V (1e-06 of V): old refuse, proposed accept; max S at row h (v) = 0.02 → floor 2e-14; worst node m: |Σi| 2e-14, Σ|i| 1e-08 (ratio 2e-06); largest |x| 10
+  source 10 V, the divider's node moved by 0.01 V (1e-03 of V): old refuse, proposed refuse; max S at row h (v) = 0.02 → floor 2e-14; worst node m: |Σi| 2e-11, Σ|i| 1e-08 (ratio 0.002); largest |x| 10
+  source 10 V, the divider's node moved by 1 V (1e-01 of V): old refuse, proposed refuse; max S at row h (v) = 0.02 → floor 2e-14; worst node m: |Σi| 2e-09, Σ|i| 1e-08 (ratio 0.2); largest |x| 10
+  source 1000 V, the divider's node moved by 0.001 V (1e-06 of V): old refuse, proposed accept; max S at row h (v) = 2 → floor 2e-12; worst node m: |Σi| 2e-12, Σ|i| 1e-06 (ratio 2e-06); largest |x| 1e+03
+  source 1000 V, the divider's node moved by 1 V (1e-03 of V): old refuse, proposed refuse; max S at row h (v) = 2 → floor 2e-12; worst node m: |Σi| 2e-09, Σ|i| 1e-06 (ratio 0.002); largest |x| 1e+03
+  source 1000 V, the divider's node moved by 100 V (1e-01 of V): old refuse, proposed refuse; max S at row h (v) = 2 → floor 2e-12; worst node m: |Σi| 2e-07, Σ|i| 1e-06 (ratio 0.2); largest |x| 1e+03
+  10 V, 3 A load, a 1 TΩ : 1 TΩ divider, its node moved by 0.01 V: old refuse, proposed accept, iabstol floor refuse; max S at row h (v) = 6 → floor 6e-12; worst node m: |Σi| 2e-14, Σ|i| 1e-11 (ratio 0.002); largest |x| 10
+  10 V, 3 A load, a 1 TΩ : 1 TΩ divider, its node moved by 1 V: old refuse, proposed accept, iabstol floor refuse; max S at row h (v) = 6 → floor 6e-12; worst node m: |Σi| 2e-12, Σ|i| 1e-11 (ratio 0.2); largest |x| 10
+  10 V, 3 A load, a 1 TΩ : 1 TΩ divider, its node moved by 2.5 V: old refuse, proposed accept, iabstol floor refuse; max S at row h (v) = 6 → floor 6e-12; worst node m: |Σi| 5e-12, Σ|i| 1e-11 (ratio 0.5); largest |x| 10
+
+(e) S24: the voltmeter in series with the ohmmeter on (DC start at −1 ms, the switch open)
+  engine as it is: RuntimeError circuit.no_dc
+  proposed: runs; the ohmmeter reads 2.5 Ω
+  iabstol floor: runs; the ohmmeter reads 2.5 Ω

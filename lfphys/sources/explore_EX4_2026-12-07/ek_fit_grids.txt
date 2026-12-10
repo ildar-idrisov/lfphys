@@ -1,0 +1,39 @@
+== the free grid alone (no Rayleigh region): the κ grid's end and the a grid
+κ ≤ 595 A/m, a ≤ 1280 A/m: weighted rms 1.127; B rms/max (T) descending 0.0052/0.0192, ascending 0.0054/0.0192, initial 0.0126/0.0309
+   H rms/max (A/m) {'descending': (6.86, 29.61), 'ascending': (7.66, 32.88), 'initial': (18.83, 56.9)}; cells 35, ΣJ_s 1.836 T
+   Hc 77.93 A/m, Br 0.3571 T, area 384.6 J/m³, µr(120 A/m) 2465, anhysteretic B(10 kA/m) 1.730 T; cells with J_s > 0.05 T (κ, a, J_s): [(30.0, 20.0, 0.055), (0.0, 80.0, 0.248), (0.0, 160.0, 0.344), (210.0, 1280.0, 0.111), (215.0, 1280.0, 0.054), (595.0, 1280.0, 0.694)]
+κ ≤ 595 A/m, a ≤ 5120 A/m: weighted rms 1.126; B rms/max (T) descending 0.0052/0.0192, ascending 0.0054/0.0192, initial 0.0126/0.0309
+   H rms/max (A/m) {'descending': (6.82, 29.68), 'ascending': (7.61, 32.46), 'initial': (18.85, 56.9)}; cells 37, ΣJ_s 4.360 T
+   Hc 77.93 A/m, Br 0.3571 T, area 384.7 J/m³, µr(120 A/m) 2466, anhysteretic B(10 kA/m) 2.771 T; cells with J_s > 0.05 T (κ, a, J_s): [(30.0, 20.0, 0.055), (0.0, 80.0, 0.25), (0.0, 160.0, 0.342), (210.0, 5120.0, 0.409), (215.0, 5120.0, 0.264), (595.0, 5120.0, 2.711)]
+κ ≤ 795 A/m, a ≤ 1280 A/m: weighted rms 0.567; B rms/max (T) descending 0.0043/0.0191, ascending 0.0045/0.0191, initial 0.0097/0.0272
+   H rms/max (A/m) {'descending': (3.91, 22.07), 'ascending': (4.51, 24.6), 'initial': (10.69, 51.49)}; cells 45, ΣJ_s 1.875 T
+   Hc 77.94 A/m, Br 0.3568 T, area 390.7 J/m³, µr(120 A/m) 2467, anhysteretic B(10 kA/m) 1.771 T; cells with J_s > 0.05 T (κ, a, J_s): [(5.0, 40.0, 0.052), (0.0, 80.0, 0.206), (0.0, 160.0, 0.383), (220.0, 1280.0, 0.118), (795.0, 1280.0, 0.726)]
+κ ≤ 795 A/m, a ≤ 5120 A/m: weighted rms 0.567; B rms/max (T) descending 0.0043/0.0191, ascending 0.0045/0.0191, initial 0.0097/0.0272
+   H rms/max (A/m) {'descending': (3.9, 22.02), 'ascending': (4.5, 24.53), 'initial': (10.69, 51.48)}; cells 46, ΣJ_s 4.374 T
+   Hc 77.94 A/m, Br 0.3568 T, area 390.7 J/m³, µr(120 A/m) 2467, anhysteretic B(10 kA/m) 2.803 T; cells with J_s > 0.05 T (κ, a, J_s): [(5.0, 40.0, 0.051), (0.0, 80.0, 0.207), (0.0, 160.0, 0.382), (220.0, 5120.0, 0.455), (795.0, 5120.0, 2.887)]
+κ ≤ 960 A/m, a ≤ 1280 A/m: weighted rms 0.395; B rms/max (T) descending 0.0042/0.0190, ascending 0.0043/0.0190, initial 0.0091/0.0268
+   H rms/max (A/m) {'descending': (3.78, 32.57), 'ascending': (2.95, 20.0), 'initial': (3.58, 12.41)}; cells 52, ΣJ_s 4.462 T
+   Hc 77.96 A/m, Br 0.3566 T, area 394.8 J/m³, µr(120 A/m) 2469, anhysteretic B(10 kA/m) 4.032 T; cells with J_s > 0.05 T (κ, a, J_s): [(5.0, 40.0, 0.071), (0.0, 80.0, 0.164), (0.0, 160.0, 0.423), (230.0, 1280.0, 0.064), (910.0, 1280.0, 0.054), (960.0, 1280.0, 3.266)]
+κ ≤ 960 A/m, a ≤ 5120 A/m: weighted rms 0.395; B rms/max (T) descending 0.0042/0.0190, ascending 0.0043/0.0190, initial 0.0091/0.0268
+   H rms/max (A/m) {'descending': (3.78, 32.58), 'ascending': (2.94, 20.0), 'initial': (3.6, 12.5)}; cells 52, ΣJ_s 14.594 T
+   Hc 77.96 A/m, Br 0.3566 T, area 394.8 J/m³, µr(120 A/m) 2469, anhysteretic B(10 kA/m) 8.232 T; cells with J_s > 0.05 T (κ, a, J_s): [(5.0, 40.0, 0.071), (0.0, 80.0, 0.164), (0.0, 160.0, 0.422), (230.0, 5120.0, 0.249), (910.0, 5120.0, 0.21), (960.0, 5120.0, 13.057)]
+
+== the free grid alone, finer grids
+κ every 2.5 A/m: weighted rms 1.116; B rms/max (T) descending 0.0052/0.0192, ascending 0.0054/0.0192, initial 0.0125/0.0304
+   H rms/max (A/m) {'descending': (6.84, 29.5), 'ascending': (7.64, 33.12), 'initial': (18.72, 56.1)}; cells 38, ΣJ_s 1.833 T
+   Hc 77.93 A/m, Br 0.3571 T, area 384.7 J/m³, µr(120 A/m) 2469, anhysteretic B(10 kA/m) 1.728 T; cells with J_s > 0.05 T (κ, a, J_s): [(30.0, 20.0, 0.055), (0.0, 80.0, 0.247), (0.0, 160.0, 0.345), (212.5, 1280.0, 0.164), (597.5, 1280.0, 0.69)]
+a by factors √2: weighted rms 1.120; B rms/max (T) descending 0.0052/0.0193, ascending 0.0054/0.0193, initial 0.0126/0.0309
+   H rms/max (A/m) {'descending': (6.76, 29.63), 'ascending': (7.59, 33.52), 'initial': (18.88, 56.92)}; cells 39, ΣJ_s 1.833 T
+   Hc 77.91 A/m, Br 0.3562 T, area 385.1 J/m³, µr(120 A/m) 2463, anhysteretic B(10 kA/m) 1.727 T; cells with J_s > 0.05 T (κ, a, J_s): [(0.0, 113.13708498984761, 0.359), (0.0, 160.0, 0.183), (200.0, 1280.0, 0.182), (595.0, 1280.0, 0.681)]
+a from 5 A/m: weighted rms 1.076; B rms/max (T) descending 0.0038/0.0163, ascending 0.0040/0.0164, initial 0.0099/0.0296
+   H rms/max (A/m) {'descending': (6.67, 29.92), 'ascending': (7.45, 30.87), 'initial': (18.71, 53.72)}; cells 54, ΣJ_s 1.846 T
+   Hc 79.00 A/m, Br 0.3567 T, area 385.3 J/m³, µr(120 A/m) 2514, anhysteretic B(10 kA/m) 1.738 T; cells with J_s > 0.05 T (κ, a, J_s): [(35.0, 20.0, 0.059), (0.0, 80.0, 0.266), (0.0, 160.0, 0.325), (205.0, 1280.0, 0.191), (595.0, 1280.0, 0.666)]
+one shared a = 68.4 A/m (the best of 40 from 20 to 400 A/m): weighted rms 3.773; B rms/max (T) descending 0.0397/0.0921, ascending 0.0398/0.0921, initial 0.0362/0.0720
+   H rms/max (A/m) {'descending': (34.16, 242.38), 'ascending': (34.55, 244.38), 'initial': (29.77, 124.33)}; cells 15, ΣJ_s 1.044 T
+   Hc 69.57 A/m, Br 0.2838 T, area 378.2 J/m³, µr(120 A/m) 2082, anhysteretic B(10 kA/m) 1.050 T; cells with J_s > 0.05 T (κ, a, J_s): [(0.0, 68.35745595776105, 0.348), (35.0, 68.35745595776105, 0.102), (60.0, 68.35745595776105, 0.341), (160.0, 68.35745595776105, 0.068), (595.0, 68.35745595776105, 0.075)]
+
+== adopted: κ ≤ 595 A/m, a 10 … 1280 A/m, the Rayleigh region below 50 A/m (RAYLEIGH)
+adopted: weighted rms 1.131; B rms/max (T) descending 0.0053/0.0193, ascending 0.0055/0.0193, initial 0.0127/0.0309
+   H rms/max (A/m) {'descending': (6.85, 29.64), 'ascending': (7.65, 32.8), 'initial': (18.86, 56.89)}; cells 58, ΣJ_s 1.834 T
+   Hc 77.91 A/m, Br 0.3572 T, area 384.7 J/m³, µr(120 A/m) 2465, anhysteretic B(10 kA/m) 1.729 T; cells with J_s > 0.05 T (κ, a, J_s): [(0.0, 80.0, 0.274), (0.0, 160.0, 0.334), (205.0, 1280.0, 0.106), (210.0, 1280.0, 0.056), (595.0, 1280.0, 0.695)]
+   the Rayleigh region's block(s): {20.0: 0.0620716582070415} (a: ΣJ_s in T)

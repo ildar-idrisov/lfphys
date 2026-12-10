@@ -1862,6 +1862,7 @@
  "{param} {old} → dropped": "{param} {old} → отброшено",
  "{part} — clamped to the largest speed {vmax:.4g} (the hand gave {gave:.4g}; reduce the throw scale)": "{part} — ограничено наибольшей скоростью {vmax:.4g} (рука дала {gave:.4g}; уменьшите масштаб броска)",
  "{part} — clamped to the largest speed {vmax:.4g} {unit} (the hand gave {gave:.4g}; reduce the throw scale)": "{part} — ограничено наибольшей скоростью {vmax:.4g} {unit} (рука дала {gave:.4g}; уменьшите масштаб броска)",
+ "{part}'s slider": "движок {part}",
  "{quantity} of {y} against {x}: {value}; {label}": "{quantity} зависимости {y} от {x}: {value}; {label}",
  "{s:.0f} s": "{s:.0f} с",
  "{s:.1f} s": "{s:.1f} с",

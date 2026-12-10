@@ -736,7 +736,9 @@ VIZ = {
     "teaser": T("A diode lets the current through one way; a capacitor fills the gaps."),
     "curriculum": [{"system": "FRP-SOO-2025-base", "grade": 10}, {"system": "FRP-SOO-2025-base", "grade": 11},
                    {"system": "AQA-7408", "section": "3.7.5"}],
-    "related": ["S28", "S46", "U12", "s26_lamp_circuit", "u45_power_electronics", "u46_electrons_in_wire"],
+    # EX4 (I4): the planned id S46 replaced by its world
+    "related": ["S28", "s46_oscillating_circuit", "U12", "s26_lamp_circuit", "u45_power_electronics",
+                "u46_electrons_in_wire"],
     "recordings": [
         {"id": "lamp_ac", "preset": "lamp_ac", "seconds": 5, "fps": 30, "speed": 0.02, "seed": 1, "poster": 3,
          "quantize": {"scope.s": "u16:col"},

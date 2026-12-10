@@ -1,0 +1,78 @@
+built with code hash 05200c7c811e; the working tree's code hash 05200c7c811e
+
+(a) checks per atlas: id, count, failed, informations, the smallest margin (tol − |value|)/tol
+  explore: 72 points, 3.339 MB, cpu 1315 s
+    charge         n    72 failed 0 info   0  smallest margin 1.0000  (|x| 1.88789e-09 at {'cl': '562_15', 'cr': 'open', 'cap': '10.0', 'res': '0.0', 'chg': '10.0'}, t 0.0)
+    energy         n    72 failed 0 info   0  smallest margin 0.5096  (|x| 9.80717e-05 at {'cl': '562_14', 'cr': 'closed', 'cap': '10.0', 'res': '47.0', 'chg': '2.0'}, t 0.0)
+    open_hyst      n    24 failed 0 info  24  smallest margin inf
+    open_normal    n    24 failed 0 info  24  smallest margin inf
+    period_ac      n    48 failed 0 info   8  smallest margin 0.7784  (|x| 4.43172e-05 at {'cl': '562_15', 'cr': 'open', 'cap': '0.1', 'res': '47.0', 'chg': '2.0'}, t 0.0)
+    skin           n    24 failed 0 info  24  smallest margin inf
+    tellegen       n    72 failed 0 info   0  smallest margin 0.8688  (|x| 1.31224e-07 at {'cl': '562_14', 'cr': 'open', 'cap': '10.0', 'res': '0.0', 'chg': '10.0'}, t 0.0)
+  resonance: 48 points, 4.322 MB, cpu 2069 s
+    closure        n   432 failed 0 info   0  smallest margin 0.0018  (|x| 0.00099817 at {'cl': '562_15', 'cr': 'closed', 'cap': '10.0', 'res': '47.0', 'amp': '10.0'}, t 22.1297)
+      tight periods used: [(1, 274), (2, 129), (3, 26), (4, 2), (5, 1)]; loose: max 17; the most tight periods 5 at {'cl': '562_15', 'cr': 'closed', 'cap': '0.1', 'res': '0.0', 'amp': '10.0'}, f 221.297, closure 0.0008341480414678971
+    energy         n   432 failed 0 info   0  smallest margin 0.9297  (|x| 1.4067e-05 at {'cl': '562_15', 'cr': 'closed', 'cap': '0.1', 'res': '47.0', 'amp': '10.0'}, t 0.0)
+    series_closed  n  1008 failed 0 info   0  smallest margin 1.0000  (|x| 7.70731e-12 at {'cl': '562_15', 'cr': 'none', 'cap': '0.1', 'res': '0.0', 'amp': '10.0'}, t 2652.58)
+    tellegen       n   432 failed 0 info   0  smallest margin 0.9998  (|x| 2.36723e-10 at {'cl': '562_15', 'cr': 'closed', 'cap': '0.1', 'res': '0.0', 'amp': '10.0'}, t 0.0)
+  transformer: 120 points, 1.608 MB, cpu 1125 s
+    closure        n    60 failed 0 info   0  smallest margin 0.1955  (|x| 0.000804542 at {'pri': '562_13', 'sec': '562_14', 'yoke': True, 'ld': 'open'}, t 0.0)
+      tight periods used: [(1, 60)]; loose: max 15; the most tight periods 1 at {'pri': '562_14', 'sec': '562_15', 'yoke': True, 'ld': 'short'}, f 0.0, closure 1.1109928959865092e-05
+    energy         n    60 failed 0 info   0  smallest margin 0.9863  (|x| 2.735e-06 at {'pri': '562_18', 'sec': '562_13', 'yoke': True, 'ld': 'open'}, t 0.0)
+    le_41          n    12 failed 0 info  12  smallest margin inf
+    le_56          n    12 failed 0 info  12  smallest margin inf
+    open_eddy      n    60 failed 0 info  60  smallest margin inf
+    ratio_closed   n    60 failed 0 info   0  smallest margin 1.0000  (|x| 4.45105e-14 at {'pri': '562_18', 'sec': '562_15', 'yoke': False, 'ld': 'r100'}, t 0.0)
+    rheostat       n     7 failed 0 info   7  smallest margin inf
+    tellegen       n    60 failed 0 info   0  smallest margin 1.0000  (|x| 8.23855e-13 at {'pri': '562_14', 'sec': '562_18', 'yoke': True, 'ld': 'open'}, t 0.0)
+  lab.rlc: 40 points, 1.631 MB, cpu 4 s
+    series_closed  n   640 failed 0 info   0  smallest margin 1.0000  (|x| 6.12958e-12 at {'cap': '0.1', 'res': '10.0', 'vmp': 'C', 'clp': 'return'}, t 2472.0)
+  lab.period: 28 points, 0.496 MB, cpu 733 s
+    charge         n    28 failed 0 info   0  smallest margin 1.0000  (|x| 1.88789e-09 at {'cap': '10.0', 'cr': 'closed', 'chg': '10.0'}, t 0.0)
+    energy         n    28 failed 0 info   0  smallest margin 0.5864  (|x| 8.27212e-05 at {'cap': '10.0', 'cr': 'closed', 'chg': '2.0'}, t 0.0)
+    period_ac      n    14 failed 0 info   0  smallest margin 0.7567  (|x| 4.86638e-05 at {'cap': '0.47', 'cr': 'none', 'chg': '2.0'}, t 0.0)
+    skin           n    14 failed 0 info  14  smallest margin inf
+    tellegen       n    28 failed 0 info   0  smallest margin 1.0000  (|x| 4.44405e-12 at {'cap': '10.0', 'cr': 'closed', 'chg': '10.0'}, t 0.0)
+  lab.ratio: 96 points, 0.480 MB, cpu 1015 s
+    closure        n    96 failed 0 info   0  smallest margin 0.1889  (|x| 0.000811051 at {'pri': '562_13', 'sec': '562_15', 'ld': 'open', 'v1p': 'supply'}, t 0.0)
+      tight periods used: [(1, 96)]; loose: max 29; the most tight periods 1 at {'pri': '562_14', 'sec': '562_15', 'ld': 'r1', 'v1p': 'supply'}, f 0.0, closure 1.9334371861351375e-05
+    energy         n    96 failed 0 info   0  smallest margin 0.9882  (|x| 2.36803e-06 at {'pri': '562_18', 'sec': '562_15', 'ld': 'r1', 'v1p': 'supply'}, t 0.0)
+    rheostat       n    14 failed 0 info  14  smallest margin inf
+    tellegen       n    96 failed 0 info   0  smallest margin 1.0000  (|x| 1.28354e-12 at {'pri': '562_14', 'sec': '562_18', 'ld': 'open', 'v1p': 'supply'}, t 0.0)
+  lab.currents: 36 points, 0.205 MB, cpu 148 s
+    closure        n    36 failed 0 info   0  smallest margin 0.1795  (|x| 0.000820546 at {'pri': '562_13', 'sec': '562_18', 'ld': 'r100'}, t 0.0)
+      tight periods used: [(1, 36)]; loose: max 13; the most tight periods 1 at {'pri': '562_14', 'sec': '562_15', 'ld': 'r1'}, f 0.0, closure 4.057621711313584e-05
+    energy         n    36 failed 0 info   0  smallest margin 0.9890  (|x| 2.20526e-06 at {'pri': '562_18', 'sec': '562_15', 'ld': 'r1'}, t 0.0)
+    rheostat       n     7 failed 0 info   7  smallest margin inf
+    tellegen       n    36 failed 0 info   0  smallest margin 1.0000  (|x| 6.78497e-13 at {'pri': '562_14', 'sec': '562_18', 'ld': 'r100'}, t 0.0)
+  atlases 12.080 MB + recordings 0.121 MB = 12.201 MB; CPU 6520 s = 1.81 h (the build's host)
+
+  the Free oscillations points whose period check is an information (Q < 3 or fewer than 3 crossings):
+    {'cl': '562_14', 'cr': 'none', 'cap': '1.0', 'res': '47.0', 'chg': '2.0'}: value None, ref 0.0006171465633281354, rel None
+    {'cl': '562_14', 'cr': 'none', 'cap': '1.0', 'res': '47.0', 'chg': '10.0'}: value None, ref 0.0006171465633281354, rel None
+    {'cl': '562_14', 'cr': 'none', 'cap': '10.0', 'res': '47.0', 'chg': '2.0'}: value None, ref 0.003363065407029209, rel None
+    {'cl': '562_14', 'cr': 'none', 'cap': '10.0', 'res': '47.0', 'chg': '10.0'}: value None, ref 0.003363065407029209, rel None
+    {'cl': '562_14', 'cr': 'open', 'cap': '10.0', 'res': '47.0', 'chg': '2.0'}: value None, ref 0.00567144687523141, rel None
+    {'cl': '562_14', 'cr': 'open', 'cap': '10.0', 'res': '47.0', 'chg': '10.0'}: value None, ref 0.00567144687523141, rel None
+    {'cl': '562_15', 'cr': 'none', 'cap': '10.0', 'res': '47.0', 'chg': '2.0'}: value 0.004265380858159076, ref 0.0042848537539566, rel -0.004544588197331852
+    {'cl': '562_15', 'cr': 'none', 'cap': '10.0', 'res': '47.0', 'chg': '10.0'}: value 0.004265380858143323, ref 0.0042848537539566, rel -0.0045445882010082955
+
+(b) the Watch captions against the recordings
+  free: T_last 0.001192889 … 0.001192974 s (1/T 838.24 Hz; caption f 838.3)
+  free: CH1's largest sample within ±T/4 of t = 1 T: 4.2089 V (caption 4.2)
+  free: CH1's largest sample within ±T/4 of t = 10 T: 0.8897 V (caption 0.9)
+  iron: the periods from zero crossings as the frames show them: [53.25, 52.5, 52.24, 52.04, 51.88, 51.62, 51.52, 51.44, 51.31, 51.25, 51.21, 51.17, 51.1, 51.07, 51.04, 51.0, 50.98, 50.97, 50.94, 50.93, 50.92, 50.9, 50.89, 50.89, 50.88, 50.87, 50.86, 50.86, 50.85] ms (captions T0 53.2, T1 50.9)
+  iron: the loss split at the recording's end: Q_cu 18.8 %, Q_hyst 51.4 %, Q_eddy 26.4 %, Q_cap 3.3 %, Q_R 0.1 % (captions hyst 51, eddy 26, cu 19); left 0.3522 µJ of 504.9
+  transformer: (U₂/U₁, I₁) per world: [(0.9679755, 0.06955371), (0.6548207, 0.6397978), (0.1006445, 0.9052138)] (captions {'open': 0.968, 'r10': 0.655, 'r1': 0.101, 'I0': 0.07, 'I10': 0.64, 'I1': 0.905})
+
+(c) the README's ways on the atlas
+  way 1: at 878.8 Hz: [0.4759, 9.47, 8.61] sum 18.56 V, across all three 1.284 V (README 0.45 + 7.93 + 9.28 = 17.7 V against 1.64 V)
+  way 5: clip at the far end, 878.8 Hz: I 0.04759 → 0.01674 A; the voltmeter across C None (note: {"$t": "no specified accuracy: the reading is below {p:.3g} % of its range (the manual specifies this AC range from {p:.)
+  way 7, iron 10 µF 10.0 V: Δt₅/5 along the ring 52.640 … 51.040 ms (26 positions), resolution 0.160 ms
+  way 7, iron 10 µF 2.0 V: Δt₅/5 along the ring 51.360 … 50.880 ms (30 positions), resolution 0.160 ms
+  way 9: I₁ 1.037 A, B̂ 0.4641 T (README 1.036 A, 0.464 T)
+Traceback (most recent call last):
+  File "/notes/work/c02_atlas_scan.py", line 202, in <module>
+    print(f"  way 10 ({v1p}): U₁ {m['U1_vm']} ± {m['U1_vm_err']} V, I₁ {m['I1_am']} A, U₂/U₁ "
+                                                                        ~^^^^^^^^^
+KeyError: 'I1_am'

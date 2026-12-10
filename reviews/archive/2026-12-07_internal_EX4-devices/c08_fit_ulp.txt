@@ -1,0 +1,6 @@
+as stored         : cells 35 (same set as stored: True), ΣJ_s 1.835519, max branch diff 4.61e-15 T (test allows 1e-9), residual_n 1.1274
+H × (1 + 2^-52)   : cells 35 (same set as stored: True), ΣJ_s 1.835519, max branch diff 1.67e-15 T (test allows 1e-9), residual_n 1.1274
+H × (1 − 2^-52)   : cells 35 (same set as stored: True), ΣJ_s 1.835519, max branch diff 2.16e-15 T (test allows 1e-9), residual_n 1.1274
+B × (1 + 2^-52)   : cells 35 (same set as stored: True), ΣJ_s 1.835519, max branch diff 1.83e-15 T (test allows 1e-9), residual_n 1.1274
+κ grid reversed   : cells 35 (same set as stored: True), ΣJ_s 1.835519, max branch diff 6.27e-15 T (test allows 1e-9), residual_n 1.1274
+a grid reversed   : cells 35 (same set as stored: True), ΣJ_s 1.835519, max branch diff 2.72e-15 T (test allows 1e-9), residual_n 1.1274

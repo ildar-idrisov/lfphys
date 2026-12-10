@@ -434,9 +434,20 @@ async function circuitChecks(page, tag, X, mf, pickTo, play, W, axis = false) {
       readout: o ? o.closest(".scope").querySelector(".scope-readout").innerText : "",
       wire: (() => { const w = document.querySelector(".dm-screen:not([hidden]) .sch-wire"); return w && w.offsetParent ? w.__wire || null : null; })() }; })()`);
   // a part's current as schematic.js takes it: a multi-terminal part's into its first pin (a MOSFET's drain, a
-  // transformer's a1: «TX.a1»; EX3 step I, u45), else the element's own
-  const curOf = (F, q) => (q.kind === "mosfet" ? F.i[`${q.id}.d`] : q.kind === "transformer" ? F.i[`${q.id}.a1`] : F.i[q.id]);
-  const computed = (F, q) => (q.kind === "mosfet" || q.kind === "transformer" ? Object.keys(F.i).some((k) => k.startsWith(`${q.id}.`)) : q.id in F.i);
+  // transformer's a1: «TX.a1»; EX3 step I, u45), else the element's own; EX4 F-S4's kinds as partPaths draws them, one
+  // record a path (its `sub`): a rheostat's a → slider (into a) and slider → b (out of b), a transformer on its core's
+  // two windings (into a1, a2), a two-way switch's blade (into c)
+  const MULTI = { mosfet: 1, transformer: 1, transformer_core: 1, rheostat: 1, switch2: 1 };
+  const curOf = (F, q) => {
+    const at = (pin) => F.i[`${q.id}.${pin}`];
+    if (q.kind === "mosfet") return at("d");
+    if (q.kind === "transformer") return at("a1");
+    if (q.kind === "transformer_core") return at(q.sub === "2" ? "a2" : "a1");
+    if (q.kind === "rheostat") return q.sub === "b" ? (typeof at("b") === "number" ? -at("b") : undefined) : at("a");
+    if (q.kind === "switch2") return at("c");
+    return F.i[q.id];
+  };
+  const computed = (F, q) => (MULTI[q.kind] ? Object.keys(F.i).some((k) => k.startsWith(`${q.id}.`)) : q.id in F.i);
   // the scope's samples may be float32 (u45's traces): its time and values equal the frame's at float32 precision
   const same32 = (a, b) => a === b || (typeof a === "number" && typeof b === "number" && Math.fround(a) === Math.fround(b));
   const qErr = (k) => { const q = (mf.quant || {})[k]; return q ? Number(q.max_err) || 0 : 0; };
@@ -652,7 +663,9 @@ for (const [W, H] of SIZES) {
         }, c.param);
         const inV = (b) => b && b.top >= -1 && b.bottom <= vis.H + 1;
         const overlap = vis.bar && vis.ctl && vis.ctl.bottom > vis.bar.top + 1;
-        if (!(inV(vis.canvas) && inV(vis.ctl) && inV(vis.bar)) || overlap) bad.push({ param: c.param, ...vis });
+        // a static screen (time "none") has no time bar (W25)
+        const barOk = inV(vis.bar) || (explore.time === "none" && vis.bar === null);
+        if (!(inV(vis.canvas) && inV(vis.ctl) && barOk) || overlap) bad.push({ param: c.param, ...vis });
       }
       check(`${tag0} explore (phone): each control on the screen together with the view and the time bar (D12)`, !bad.length, { bad });
     }
@@ -663,7 +676,9 @@ for (const [W, H] of SIZES) {
       await until("!!X.state.refused");
       await settle(page);
       const ref = await page.locator(".dm-screen:not([hidden]) .dm-refusal-side").innerText();
-      const playOff = await page.locator(".dm-screen:not([hidden]) .dm-play").isDisabled();
+      // a static screen (time "none") has no ▶ at all (W25: S25's Explore, the first world on one)
+      const playOff = explore.time === "none" ? (await page.locator(".dm-screen:not([hidden]) .dm-play").count()) === 0
+        : await page.locator(".dm-screen:not([hidden]) .dm-play").isDisabled();
       const why = tr(mfE.refusals[mfE.points[firstRefused][2] - 1]).trim();
       check(`${tag0} explore: a refused point says why and ▶ is off`, ref.trim() === why && playOff, { values: rv, ref, want: why });
       await page.screenshot({ path: `${SHOTS}/demo_${WORLD}${shot}_explore_refused_${LANG}_${tag0s}.png` });
@@ -1360,6 +1375,7 @@ for (const [W, H] of SIZES) {
     const playToEnd = async () => {
       if (await page.evaluate(`${X}.state.refused`)) return;
       if (ex.time === "axis") { await setTimeline(page, 1e6); await settle(page); return; }  // the last position (F-L1)
+      if (ex.time === "none") { await settle(page); return; }  // a static screen shows its point's end (W25)
       await page.locator(".dm-screen:not([hidden]) .dm-play").click();
       await until("!X.state.playing && X.state.cur && X.state.cur.launchedAt !== null", 60000);
       await settle(page);

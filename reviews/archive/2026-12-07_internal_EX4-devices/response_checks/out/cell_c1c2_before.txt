@@ -1,0 +1,10 @@
+C1. fresh E91 at 21 °C: E(0) 1.6411 V; R0 0.0830, R1 0.0341, R2 0.0745, R3 0.7054 Ω; r(0.1 s) 0.1373, r(1 s) 0.1886, r(2 s) 0.1917 Ω; fast sum 0.1917 Ω
+   E(Q) knots: [(0.0, 1.64112), (0.05, 1.49019), (0.15, 1.46855), (0.3, 1.44088)]
+   10 Ω from rest: U at 1 ms, 0.1 s, 1 s, 2 s: [1.6268, 1.6189, 1.6106, 1.6099]
+   fig. 10 first pulse (published vector samples: 10 mA 1.6107/1.6044, 500 mA at 1 s 1.5283, 50 mA 1.5853–1.5868): model 10 mA 1.6391, 500 mA 1 s 1.5463, 50 mA after 1 s 1.6293, after 14 s 1.6299
+   E(0) the linear model infers from each published sample: 10 mA 1.6064, 500 mA 1.6232, 50 mA 1.5968 V
+   fig. 12 (100 mA) first point at 12.8 s: published 1.6040 V, model 1.6205 V
+   fig. 10 (50 mA) first line point at 0.373 h: published 1.5580 V, model 1.5516 V
+C2. the DC start under a load
+   R_L 10.00 Ω: dc() U 1.50602 V, I 0.1506 A; transient start='dc' U(0,1µs,10ms) [1.50602, 1.50602, 1.50601]; start='zero' U [1.62761, 1.6276, 1.62292]
+   R_L 0.03 Ω: dc() U 0.05310 V, I 1.7702 A; transient start='dc' U(0,1µs,10ms) [0.0531, 0.0531, 0.0531]; start='zero' U [0.43556, 0.43554, 0.34157]

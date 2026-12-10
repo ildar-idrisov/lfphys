@@ -45,7 +45,9 @@ own against its data sheet and closed forms (``lfphys/tests/test_circuit_devices
   flux waveform (``igse_loss_density``) with the material's local Steinmetz parameters read from its loss curves
   (``n87_steinmetz_local``; a single law through the four printed points misses the curves by up to a factor 3.7).
 * Passive parts' data (``DEVICES``): Nichicon UPW aluminium electrolytic capacitors (C, tan δ, impedance, leakage),
-  WIMA MKS 2 film capacitors (C, tan δ, insulation resistance), AN201709's resonant inductor and output choke.
+  WIMA MKS 2 film capacitors (C, tan δ, insulation resistance), AN201709's resonant inductor and output choke; the
+  school benches' parts of ``theories.models.circuit_parts`` (Vishay PR02 resistors, WIMA MKS 4 capacitors, slide
+  rheostats; EX4).
 """
 
 from __future__ import annotations
@@ -1912,6 +1914,13 @@ for _k, _e in LAMPS.items():
                    "basis": "EX3 electricity design §2.2, §2.7, §8 item 3"}
 del _k, _e
 
+# EX4 E-D4: the school benches' passive parts (Vishay PR02, WIMA MKS 4, slide rheostats) live in their own module; the
+# catalogue names them here too (``circuit_parts`` imports ``circuits_elements`` and ``core.data_alloys``, not this
+# module: no cycle)
+from lfphys.theories.models import circuit_parts as _CP  # noqa: E402
+
+DEVICES.update(_CP.PARTS)
+
 
 # ------------------------------------------------------------------------------------------------------------------
 # the adapter to the circuit solver
@@ -1928,7 +1937,10 @@ def as_element(device: Device, name: str, *nodes):
 
 class DeviceElement(Element):
     """A device as a circuit element (made by ``as_element``); a module-level class, so a circuit holding it can be
-    pickled (checkpoints)."""
+    pickled (checkpoints). A device that declares ``uses_mode = True`` gets the solver's analysis as
+    ``evaluate(x, t, mode=...)`` ("dc", "tran" or "ac"; the cell of ``theories.models.cell`` holds its state of charge at
+    the DC operating point). As for the solver's own elements (the fuse), a mode may change only the device's internal
+    rows: the solver's reports (currents, powers, the DC balance check) evaluate the terminal rows without a mode."""
     linear = False
 
     def __init__(self, device: Device, name: str, *nodes):
@@ -1949,7 +1961,12 @@ class DeviceElement(Element):
                 ctx.limited = True
         if not ctx.nolimit:
             self._x_prev = xl.copy()
-        f, q, jf, jq = self.device.evaluate(xl, t)
+        if getattr(self.device, "uses_mode", False):
+            # a device whose law depends on the analysis ("dc", "tran", "ac"): the cell's DC operating point holds its
+            # state of charge (EX4 E-Cell)
+            f, q, jf, jq = self.device.evaluate(xl, t, mode=ctx.mode)
+        else:
+            f, q, jf, jq = self.device.evaluate(xl, t)
         if xl is not x and not np.array_equal(xl, x):
             # SPICE's companion: the laws linearised at the limited iterate, evaluated at the solver's x, so that
             # the residual Newton sees belongs to the x it holds

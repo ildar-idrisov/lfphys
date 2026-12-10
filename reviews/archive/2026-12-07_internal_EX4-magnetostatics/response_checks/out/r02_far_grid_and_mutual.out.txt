@@ -1,0 +1,21 @@
+== (1) 562 15 alone: Richardson(5, 3.33 mm) by the far grid's growth
+Neumann (square_coil, n = 12): 31.5289851 mH
+rect  growth 1.30: L 32.87886 / 32.14512 mH  Richardson 31.55812 mH  vs Neumann +9.24e-04  (5.7 s)
+rect  growth 1.15: L 32.85874 / 32.12361 mH  Richardson 31.53551 mH  vs Neumann +2.07e-04  (7.8 s)
+rect  growth 1.08: L 32.84945 / 32.11670 mH  Richardson 31.53050 mH  vs Neumann +4.80e-05  (11.6 s)
+wound growth 1.30: L 34.93806 / 34.19534 mH  Richardson 33.60116 mH  (4.6 s)
+wound growth 1.15: L 34.91636 / 34.17224 mH  Richardson 33.57695 mH  (7.3 s)
+wound growth 1.08: L 34.90640 / 34.16483 mH  Richardson 33.57158 mH  (11.8 s)
+
+== (2) circular current sheet against Lorenz
+a/5 growth 1.30: nodes   42875  L/L_Lorenz - 1 = -0.06986
+a/10 growth 1.30: nodes  117649  L/L_Lorenz - 1 = -0.01367
+a/10 growth 1.15: nodes  300763  L/L_Lorenz - 1 = -0.01573
+
+== (3) coaxial windings (562 14's section, 1.5 cm apart) against Neumann
+square_mutual n =  6: 0.782465941 mH
+square_mutual n =  8: 0.782465941 mH
+square_mutual n = 10: 0.782465941 mH
+h 5.00 mm growth 1.30 nodes  85827: M 0.781934 mH (-6.80e-04)  L11 8.25306 mH (+4.33e-02)  asym 8.3e-15  4.1 s
+h 3.33 mm growth 1.30 nodes 177750: M 0.781384 mH (-1.38e-03)  L11 8.06655 mH (+1.98e-02)  asym 5.6e-15  12.2 s
+h 5.00 mm growth 1.15 nodes 170100: M 0.782989 mH (+6.69e-04)  L11 8.24812 mH (+4.27e-02)  asym 9.4e-15  5.8 s

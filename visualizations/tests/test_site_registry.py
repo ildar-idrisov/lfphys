@@ -61,7 +61,12 @@ RATE_KB = {"u31_light_travel": 0.33, "u32_double_slit": 1.6, "u33_quantum_1d": 9
            # «drift» 23 440 B / 60, s32 «half_wave» 51 927 B / 150, s36 «flash» 190 977 B / 600, u45 «converter»
            # 79 340 B / 200, u46 «story» 97 033 B / 320, r14 «field» 189 475 B / 160
            "s26_lamp_circuit": 0.40, "s32_ac_filter": 0.35, "s36_lenses": 0.32, "u45_power_electronics": 0.40,
-           "u46_electrons_in_wire": 0.31, "r14_long_circuit": 1.2}
+           "u46_electrons_in_wire": 0.31, "r14_long_circuit": 1.2,
+           # EX4 (2026-12-09/10, the worlds' private builds; the largest recording's bytes_gz / frames_recorded): s24
+           # «warm» 64 366 B / 200, s25 «story» 71 468 B / 270, s27 «story» 115 241 B / 714, s46 «transformer»
+           # 45 070 B / 162
+           "s24_ohms_law": 0.32, "s25_connections": 0.26, "s27_emf_internal_resistance": 0.17,
+           "s46_oscillating_circuit": 0.28}
 BASE_KB = {"u38_wave_3d": 6300.0}
 #: the hard limits of the design §4.3 (the site's check fails above them; the targets are 3 MB and 12 MB)
 FILE_LIMIT_KB, WORLD_LIMIT_KB = 10_000.0, 25_000.0

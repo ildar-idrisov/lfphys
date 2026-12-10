@@ -1,0 +1,44 @@
+== (a) 500 turns (2.5 Ω) through 100 Ω, 50 Hz, 230 V peak, 0.1 s from a demagnetised core: the committed hysteresis energy against the tightest run (the commit takes each step as a monotone move of H)
+reltol 1e-07: steps  4696, hysteresis energy 0.857913 J (vs reltol 1e-7: +0.0e+00); ledger relative 3.8e-07
+reltol 1e-05: steps  1007, hysteresis energy 0.857741 J (vs reltol 1e-7: -2.0e-04); ledger relative 4.1e-05
+reltol 1e-04: steps   460, hysteresis energy 0.857002 J (vs reltol 1e-7: -1.1e-03); ledger relative 1.8e-04
+reltol 1e-03: steps   200, hysteresis energy 0.850803 J (vs reltol 1e-7: -8.3e-03); ledger relative 4.0e-04
+
+== (b) eddy branch: sinusoidal flux imposed, winding without resistance (classical formula)
+f    50 Hz B̂ 0.8: eddy power 1.684191 W vs π²σd²f²B̂²V/6 1.684412 W (rel -1.3e-04); skin factor (µr ~2122) 0.999807
+f   150 Hz B̂ 0.5: eddy power 5.920964 W vs π²σd²f²B̂²V/6 5.921763 W (rel -1.3e-04); skin factor (µr ~1326) 0.999321
+R_eddy (one-turn equivalent) 4.8000e-02 Ω; for 0.35 mm / 25…59 µΩcm the eddy power scales by (d/0.5 mm)²·(30/ρ): 0.49×(0.51…1.2)
+
+== (c) free LC ring: 562 15 on the core, 1 µF charged to 600 V, switched at t = 1 µs
+ cycle   t (s)     V̂ (V)    Ĥ (A/m, from N î/l_e)   decrement ln(V̂_n/V̂_n+1)   copper + eddy alone (est.)
+    0  0.0000   600.0000        767.26             0.8723                 0.1752
+    1  0.0157   250.7862        121.70             1.1612                 0.2156
+    2  0.0355    78.5269         49.67             0.5380                 0.1929
+    3  0.0529    45.8544         32.09             0.3935                 0.1873
+    4  0.0699    30.9384         22.34             0.3376                 0.1841
+    5  0.0865    22.0735         16.37             0.2954                 0.1820
+    6  0.1028    16.4280         12.38             0.2684                 0.1805
+   11  0.1830     5.0234          3.94             0.2063                 0.1771
+   16  0.2621     1.8757          1.49             0.1872                 0.1762
+   21  0.3409     0.7477          0.60             0.1804                 0.1758
+   26  0.4195     0.3051          0.24             0.1783                 0.1757
+   31  0.4980     0.1257          0.10             0.1755                 0.1755
+   36  0.5766     0.0523          0.04             0.1755                 0.1755
+   41  0.6551     0.0217          0.02             0.1755                 0.1754
+   46  0.7336     0.0090          0.01             0.1755                 0.1753
+   51  0.8121     0.0038          0.00             0.1755                 0.1752
+   56  0.8906     0.0016          0.00             0.1755                 0.1756
+   61  0.9692     0.0007          0.00             0.1756                 0.1750
+   66  1.0477     0.0003          0.00             0.1755                 0.1754
+   71  1.1263     0.0001          0.00             0.1752                 0.1744
+   76  1.2047     0.0000          0.00             0.1755                 0.1756
+   81  1.2832     0.0000          0.00             0.1759                 0.1764
+   86  1.3618     0.0000          0.00             0.1759                 0.1747
+   91  1.4403     0.0000          0.00             0.1755                 0.1759
+   96  1.5189     0.0000          0.00             0.1773                 0.1736
+  101  1.5975     0.0000          0.00             0.1764                 0.1730
+  106  1.6763     0.0000          0.00             0.1727                 0.1717
+  111  1.7546     0.0000          0.00             0.1789                 0.1746
+  116  1.8331     0.0000          0.00             0.1692                 0.1773
+  121  1.9123     0.0000          0.00             0.1842                 0.1740
+cycles 126; ledger relative 3.5e-06; core hysteresis energy 0.1322 J of ½CV² = 0.1800 J

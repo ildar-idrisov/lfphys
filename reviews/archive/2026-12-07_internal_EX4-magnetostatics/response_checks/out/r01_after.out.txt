@@ -1,0 +1,29 @@
+== (1) N2: non-finite inputs
+current [nan]: ValueError magnetostatics.bad_input: the sources' currents (and field factors) must be finite numbers
+current [inf]: ValueError magnetostatics.bad_input: the sources' currents (and field factors) must be finite numbers
+phi0 NaN: ValueError magnetostatics.bad_input
+
+== (2) N3: a falling curve
+I 3 A: ValueError magnetostatics.bad_input
+I 0.001 A: solved, Newton 4, psi 0.0010665 Wb
+
+== (3) T2: the field's energy
+LD pair 1 cm, I = (0.1, -0.03) A   W_oct/W - 1 +6.7e-16   (W + W')/(Psi I) - 1 -4.4e-16   off the solution (phi x 1.001): +1.2e-03
+column I = 0.05 A                  W_oct/W - 1 -1.8e-15   (W + W')/(Psi I) - 1 +8.9e-16   off the solution (phi x 1.001): +8.0e-03
+column I = 2 A                     W_oct/W - 1 +2.2e-16   (W + W')/(Psi I) - 1 +4.4e-16   off the solution (phi x 1.001): +3.2e-03
+column I = 40 A                    W_oct/W - 1 -2.9e-15   (W + W')/(Psi I) - 1 -1.1e-15   off the solution (phi x 1.001): +8.6e-05
+
+== (4) T1: Langevin errors in units of eps * kappa (the test allows 8)
+as computed (this CPU): L 1.00, L' 1.01, G 1.50
+libm results moved by up to 1 ulp (closed forms): L 1.02, L' 1.59, G 0.99
+libm results moved by up to 2 ulp (closed forms): L 1.26, L' 2.54, G 1.15
+
+== (5) V3: square_coil, 562 15 sharp corners, split at the kink
+n  4: 31.5289717580 mH
+n  6: 31.5289836098 mH
+n  8: 31.5289848599 mH
+n 12: 31.5289851450 mH
+n 16: 31.5289851705 mH
+
+== (6) L4: coupling(leakage(L)) against k
+k 0.957886189546595  coupling 0.957886189546595  rel 0.0e+00; with L_m1/1.24: 0.9483

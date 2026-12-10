@@ -1,0 +1,20 @@
+== (a) 10 Ω load from rest, 600 s: Radau vs the circuit solver
+steps 492; max |U_solver − U_Radau| after 1 ms 3.55e-08 V; U(1 ms) 1.62678, U(1 s) 1.61057, U(600 s) 1.50520 V
+chemical energy drawn 148.387729 J = losses 2.796557 + delivered 145.295513 + Δ½Cv² 0.295705 J (residual -3.1e-07); solver ledger relative 3.4e-07
+
+== (b) effective resistance at 100 ms
+model E91 fresh 21 °C: r(0.1 s) 0.1373 Ω (bulletin fig. 2 at 21 °C: 0.137), r(1 s) 0.1886 Ω (handbook fig. 10 «1 Sec Ri» fresh: 0.130), time constants 0.006511 s, 0.3176 s, 9784 s
+fig. 1 trace fit: r(0.1 s) 0.2160 Ω (text: 0.107 V / 0.5 A = 0.214 Ω)
+    -20 °C: r(0.1 s) 0.4060 Ω
+     +0 °C: r(0.1 s) 0.2462 Ω
+    +40 °C: r(0.1 s) 0.0964 Ω
+
+== (c) the DC operating point with the 10 Ω load connected
+start='dc': U(0) 1.50602 V; from rest (a): U(1 s) 1.61057, U(60 s) 1.59912, U(600 s) 1.50520 V; slow branch at DC: v3 = R3·i = 0.1062 V (τ3 2.72 h)
+from rest after 1 h: U 1.40963 V (charge drawn 145.6 mA·h, while the DC point holds the fresh state)
+
+== (d) device events
+short circuit at 10 ms through 0.03 Ω: events [(0.01, 'beyond_data')]; flags {'beyond_data': True, 'charging': False, 'exhausted': False}
+ramp: accepted step times in the ramp [0.0, 157.821, 521.226, 1000.0] ns; cell current there [-0.242, 2.0, 7.162, 13.963] A; events [(0.001000157821, 'beyond_data')]; flags {'beyond_data': True, 'charging': False, 'exhausted': False}
+short circuit (0.03 Ω) closed from the start, start='dc': |i| 1.77 A at t = 0, 1.77 A at 10 ms; events []; flags {'beyond_data': False, 'charging': False, 'exhausted': False}
+short circuit (0.03 Ω) closed from the start, start='zero': |i| 14.52 A at t = 0, 11.39 A at 10 ms; events []; flags {'beyond_data': False, 'charging': False, 'exhausted': False}

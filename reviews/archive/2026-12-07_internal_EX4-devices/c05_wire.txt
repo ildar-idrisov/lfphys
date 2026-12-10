@@ -1,0 +1,26 @@
+== (a) the air table against AHTT Table A.6 (printed rows 250–1000 K)
+T 250: ρ printed 1.413, ideal gas 1.4119 (-0.08%); ν from module 1.1360 vs printed 1.135 (1e-5 m²/s)
+T 300: ρ printed 1.177, ideal gas 1.1766 (-0.03%); ν from module 1.5757 vs printed 1.575 (1e-5 m²/s)
+T 500: ρ printed 0.7058, ideal gas 0.7060 (+0.02%); ν from module 3.8373 vs printed 3.839 (1e-5 m²/s)
+T 1000: ρ printed 0.3529, ideal gas 0.3530 (+0.02%); ν from module 12.2612 vs printed 12.27 (1e-5 m²/s)
+rows compared 24, printed rows found 24, mismatches 0
+
+== (b) steady states in still air at 20 °C (ε 'high' = 0.56 and 'low' = 0.03)
+brass_0_5        2 A ε high: this script   41.19 °C (Ra 0.233, film 304 K); model ends=none   41.19 °C; with terminals   40.44 °C, R/R20 +3.475%
+brass_0_5        2 A ε low : this script   42.90 °C (Ra 0.248, film 305 K); model ends=none   42.90 °C; with terminals   42.05 °C, R/R20 +3.749%
+brass_0_5        3 A ε high: this script   65.11 °C (Ra 0.415, film 316 K); model ends=none   65.11 °C; with terminals   63.56 °C, R/R20 +7.405%
+brass_0_5        3 A ε low : this script   68.88 °C (Ra 0.437, film 318 K); model ends=none   68.88 °C; with terminals   67.11 °C, R/R20 +8.009%
+constantan_0_35  1 A ε high: this script   93.80 °C (Ra 0.19, film 330 K); model ends=none   93.80 °C; with terminals   93.08 °C, R/R20 -0.004%
+constantan_0_35  1 A ε low : this script   98.63 °C (Ra 0.196, film 332 K); model ends=none   98.63 °C; with terminals   97.83 °C, R/R20 -0.007%
+constantan_0_35  2 A ε high: this script  251.58 °C (Ra 0.226, film 409 K); model ends=none  251.53 °C; with terminals  249.73 °C, R/R20 -0.243%
+constantan_0_35  2 A ε low : this script  275.19 °C (Ra 0.219, film 421 K); model ends=none  275.08 °C; with terminals  272.87 °C, R/R20 -0.308%
+constantan_1_0   2 A ε high: this script   47.47 °C (Ra 2.3, film 307 K); model ends=none   47.47 °C; with terminals   46.78 °C, R/R20 +0.008%
+constantan_1_0   2 A ε low : this script   50.74 °C (Ra 2.52, film 309 K); model ends=none   50.74 °C; with terminals   49.94 °C, R/R20 +0.009%
+
+== (c) end losses: lumped fin formula against the 1-D nonlinear wire (finite differences, 4001 nodes)
+brass_0_5        3 A: 1-D mean rise  43.498 K vs lumped  43.556 K (+0.13%); R 1-D 0.364637 vs lumped 0.364671 Ω (+0.0093%); centre 65.1 °C
+constantan_0_35  2 A: 1-D mean rise 229.405 K vs lumped 229.730 K (+0.14%); R 1-D 5.080550 vs lumped 5.080597 Ω (+0.0009%); centre 251.5 °C
+constantan_1_0   2 A: 1-D mean rise  26.729 K vs lumped  26.783 K (+0.20%); R 1-D 0.623940 vs lumped 0.623940 Ω (+0.0001%); centre 47.5 °C
+
+== (d) the transient: brass 0.5 mm, current stepped 0 → 2 A at t = 0.01 s, 60 s
+max |T_solver − T_Radau| 1.01e-04 K over 172 points; T(60 s) 40.420 °C; steady 40.440 °C; τ 8.55 s; ledger relative 0.0e+00

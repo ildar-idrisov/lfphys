@@ -1,0 +1,36 @@
+lead 0.017241 Ω (the world's kit.lead() 0.017241 Ω); coil 562 15: L 0.036 H, R 9.5 Ω
+
+(a) the free ring, 562 15 air, 1 µF, 5 V, no resistor
+  pole s = -144.061 + j5267.4091: f_d 838.3342 Hz, Q 18.2887, e-folding 6.9415 ms
+  envelope after 1 / 10 periods from 5 V: 4.2106 / 0.8967 V
+  Watch captions: f 838.3, Q 18.2, tau 6.9 ms, U1 4.2, U10 0.9
+  the coil alone ωL/R 19.961; with the three leads 19.853
+  MKS 4 1 µF: C∞ 9.4319e-07 F, ΣΔC 7.245e-08 F, R_ins 7.58e+10 Ω, R_s (left out) 0.05 Ω = 0.52 % of the loop's resistance
+  with R_s in the loop: Q 18.2009 (without 18.2887)
+
+(b) Lab part 2 on the air coil: the coil's resistance against Thomson's period
+  C µF   R²C/4L     1/√(1−x)−1   T_pole/T_Thomson−1   (R = coil + 3 leads, no resistor)
+    0.1  6.336e-05  3.168e-05    -1.357e-03
+   0.22  1.394e-04  6.970e-05    -7.290e-04
+   0.47  2.978e-04  1.489e-04    -9.727e-05
+      1  6.336e-04  3.169e-04    +5.797e-04
+    2.2  1.394e-03  6.977e-04    +1.446e-03
+    4.7  2.978e-03  1.492e-03    +2.673e-03
+     10  6.336e-03  3.183e-03    +4.772e-03
+  line through 0, unweighted: slope 1.19621 ms/√µF against 2π√L 1.19215 (+0.341%)
+  (README way 7: 1.1955 against 1.1922, +0.3 %; the drawer's «how»: «the coil's resistance lengthens the period by a factor 1/√(1 − (R/2)²C/L) (below 10⁻³ here)»)
+
+(c) «Resonance»: 562 15 air, 1 µF, no resistor, 10 Vpp (EMF 5 V peak behind 50 Ω)
+  largest current at 838.83 Hz, largest U_C at 817.34 Hz
+  exact half-power band 715.80 … 982.94 Hz: Q = f0/Δf = 3.1399
+  the 41-point grid (2^(1/20) steps): largest I at 838.82 Hz, largest U_C at 810.247 Hz
+  Q by the test's estimator (grid points inside the band): 3.595; with linear interpolation of I² at the band's edges: 3.122; exact 3.140; ω0L/R_loop 3.187 (no capacitor loss)
+  generator's terminals: 3.459 V at 419.41 Hz, 3.462 V at 1677.64 Hz, 0.606 V at 838.82 Hz
+
+(d) the transformer with its yoke, phasors (linear magnetising inductance; no core loss)
+  pair, load        μa 1500   μa 2000   μa 2500   (U₂/U₁; README)        I₁ at μa 2000
+  562_13:562_13 open    0.9616  0.9709  0.9766   (0.968 Watch)   0.064 A
+  562_13:562_13 10 Ω    0.6529  0.6575  0.6604   (0.656 Watch)   0.635 A
+  562_13:562_13 1 Ω     0.1005  0.1010  0.1013   (0.101 Watch / 0.104 Lab)   0.903 A
+  562_13:562_15 100 Ω   1.9728  1.9850  1.9924   (1.98 way 8)   0.747 A
+  562_13:562_15 open    3.8464  3.8837  3.9064   (41.7 V way 11)   0.064 A

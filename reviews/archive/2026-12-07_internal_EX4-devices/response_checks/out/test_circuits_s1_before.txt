@@ -1,0 +1,19 @@
+E       AssertionError: assert [('M1', 'over')] == [('M2', 'over...'M1', 'over')]
+E         
+E         At index 0 diff: ('M1', 'over') != ('M2', 'over')
+E         Right contains one more item: ('M1', 'over')
+E         Use -v to get more diff
+E           AssertionError: dc
+E           assert [] == [(0.0, 'M1', 'over')]
+E             
+E             Right contains one more item: (0.0, 'M1', 'over')
+E             Use -v to get more diff
+E       AssertionError: assert (['beyond_data'] == ['charging', 'beyond_data']
+E         
+E         At index 0 diff: 'beyond_data' != 'charging'
+E         Right contains one more item: 'beyond_data'
+E         Use -v to get more diff)
+FAILED ../../t/test_circuits.py::test_several_events_crossing_in_one_step_are_all_located_and_fired_in_time_order
+FAILED ../../t/test_circuits.py::test_events_already_true_at_the_start_fire_at_t0
+FAILED ../../t/test_circuits.py::test_the_cells_events_in_one_step_and_at_the_start
+3 failed, 37 deselected in 1.64s

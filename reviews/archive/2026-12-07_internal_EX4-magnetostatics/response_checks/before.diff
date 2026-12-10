@@ -1,0 +1,405 @@
+--- lfphys/lfphys/core/em/magnetostatics.py (after R-E4b)
++++ lfphys/lfphys/core/em/magnetostatics.py (as reviewed)
+@@ -30,8 +30,7 @@
+ 
+ **The material at the corners.** Each cell is split into its eight corner octants; an octant's field is the vector
+ (h_x/l_x, h_y/l_y, h_z/l_z) of the three edges meeting at that corner and the coenergy is
+-W' = Σ_cells Σ_octants (V/8) w'(|H|), w'(H) = ∫₀^H B dH; the material is assigned per octant (by the octant's
+-centre: a half-cell staircase for a curved body). For a linear material this is exactly the standard diagonal
++W' = Σ_cells Σ_octants (V/8) w'(|H|), w'(H) = ∫₀^H B dH. For a linear material this is exactly the standard diagonal
+ FIT material matrix (each edge in two octants of each of its four cells: µ V/(4 l²) per cell); for an isotropic
+ nonlinear curve it is an energy-consistent extension: b̃ is the gradient of a convex functional, the tangent operator
+ µ_s I + (µ_d − µ_s) ĤĤᵀ (µ_s = B/H, µ_d = dB/dH) is symmetric positive definite, and Newton's method with a line
+@@ -45,65 +44,40 @@
+ the box either φ = 0 (H tangential to the face vanishes: a wall of infinite permeability, the field's lines enter it
+ normally) or the natural condition b·n = 0 (a superconducting wall). The first raises an inductance, the second lowers
+ it: the two bracket the open-space value, and for a dipole's far field in a sphere they err by +2δ and −δ (the images
+-of a dipole in a permeable and in a superconducting sphere), so (L_D + 2 L_N)/3 cancels the leading term there
+-(``bracket``; for a box that weight is not verified, so the bracket's half-width is quoted as the box's error only).
+-A grid face may also be a symmetry plane (b·n = 0 there), with ``symmetry`` the factor for the whole.
+-
+-**The far grid's floor.** The graded cells far from the parts do not shrink with h (``axis``): their error stays
+-when h is refined and passes unchanged through Richardson's extrapolation in h. It is measured per problem by one
+-more solve with a smaller growth (1.15) and quoted beside the Richardson value: for LD's 562 15 in air +9.2e-4 at
+-the default growth 1.3, +2.1e-4 at 1.15, +4.8e-5 at 1.08 (review R-E4b N1).
++of a dipole in a permeable and in a superconducting sphere), so (L_D + 2 L_N)/3 cancels the leading term
++(``bracket``). A grid face may also be a symmetry plane (b·n = 0 there), with ``symmetry`` the factor for the whole.
+ 
+ **Outputs.** Flux linkages Ψ_k = t_kᵀ b̃ (t_k per ampere: N times the mean flux through the turns), the field's energy
+-W = Σ (V/8)(B·H − w') = hᵀb̃ − W' and coenergy W' (W + W' = Σ Ψ_k I_k at a solved field: the difference is the
+-residual of div B = 0 weighted by φ), the incremental inductance matrix
++W = Σ (V/8)(B·H − w') and coenergy W' (W + W' = Σ Ψ_k I_k exactly), the incremental inductance matrix
+ ∂Ψ_k/∂I_l (the tangent operator) and the secant («frozen permeability») matrix with Ψ = L_sec I at the operating
+ point, the leakage inductances of a pair of windings, B in every cell (a slice for a picture).
+ 
+ **Closed forms used as checks** (``lorenz_solenoid``: the current-sheet solenoid by Lorenz's formula as Nagaoka's
+ coefficient with complete elliptic integrals; ``maxwell_loops``: coaxial circles; ``square_sheet_solenoid``: a
+-solenoid of square turns by Neumann's formula over parallel straight segments; ``square_coil``,
+-``square_mutual``: thick windings of square turns, their self and mutual inductances; ``toroid``;
+-``sphere_in_field``; ``gapped_core``: the magnetic circuit).
+-
+-**Verified** (``tests/test_magnetostatics.py``, 2026-12-07, after review R-E4b 2026-12-08; each against a closed
+-form or a second method). Air coils: a circular current sheet (non-conforming: the circle cuts the cells) against
+-Lorenz's formula −6.99 %, −1.37 % at a/5, a/10 cells, of which the far grid's floor is +0.21 % at a/10 (growth 1.3
+-against 1.15); the error stalls near −0.3 % at a/15…a/20, so no order is claimed; LD's 562 15 as square turns (a
+-conforming grid) against Neumann's formula: second order (three-grid orders 2.04, 1.81), Richardson from 5 and 3.33 mm
+-+9.2e-4 with the far grid graded by 1.3 and +2.1e-4 by 1.15; two coaxial square windings' mutual inductance against
+-Neumann's formula −0.07 % at 5 mm cells. Linear iron: a µr = 1000 sphere in a uniform field and a µr = 1000 toroid,
+-both staircased, first order (observed orders 0.95–1.05), Richardson (p = 1) of the two finest of three grids within
+-2e-4 and 3e-3; a gapped frame against the magnetic circuit: above it by the fringing (sign), tending to it as the gap
+-closes, 1.03–1.04 times the textbook fringing factor. Nonlinear iron: a gapped column whose field is exactly
+-one-dimensional against its magnetic circuit to 1e-9 (Ψ, both inductances, W) from 0.02 T to 1.9 T in 3–8 Newton
+-steps; a saturated ring against N h ∫B(NI/2πr) dr, Richardson within 0.8 %. Energy and identities: W from the
+-octants' B·H − w' against Σ Ψ I − W' at a solved field 1e-15 (1.2e-3 off it), Ψ = L_sec I to 1e-14, the incremental
+-matrix against central differences 3e-11, the energy against the sources' work along a ramp (quadrature-limited,
+-4e-4), the box's bracket closing as its size cubed.
+-
+-**Cost** (Docker, four CPU threads; review R-E4b N6, X2): LD's U-core with two coils, a half model, a nonlinear solve
+-and both inductance matrices (wall, peak memory): 5 mm cells (87 000 nodes) 8 s, 0.26 GB; 2.5 mm (325 000) 57 s, 0.88
+-GB; 1.6 mm (792 000) 4 min, 2.5 GB; 1.3 mm (1.36 million) 8 min, 4.5 GB; 1.15 mm (1.70 million) 11 min, 6.0 GB (measured
+-with other jobs on the host). The memory grows by ~1.6 kB per node and ~1.5 kB per octant of nonlinear iron
+-(``memory_estimate``, an upper envelope of the measurements); a problem whose estimate exceeds ``MAX_BYTES`` (6 GB,
+-under the 8 GB container) is refused before its operators are assembled (``magnetostatics.grid_too_large``): for LD's
+-two-coil core that is cells below about 1.2 mm. The multigrid's iteration count grows with the grid's grading and size
+-(400–1100 CG iterations per nonlinear solve): a world tabulates offline (``u_core_problem`` per set-up, matrices per
+-operating point), never at run time.
+-
+-**Idealisations, stated.** Isotropic iron: a laminated core is anisotropic across its sheets (its stacking factor and
+-the insulation between sheets lower µ normal to them, to the order of µr 30), and about half the leakage flux of LD's
+-transformer enters the legs' faces normal to the sheets. Bounded by isotropic solves of 562 14 → 562 14 on LD's core
+-(linear, 3.33 mm cells; review R-E4b L6): L_σ1 = 63.99 mH at µr 2500, 61.26 mH at 270 (the geometric mean of 2500 and
+-30: −4.3 %), 56.71 mH at 100, 44.87 mH at 30 (the normal permeability everywhere, an extreme lower bound: −30 %); a µ
+-above 2500 adds at most +0.8 % (µr 1e5, the E-B notes). A single-valued curve (no hysteresis, no history in a static
+-solve). A published loop is a core's apparent curve: its H axis is N i/l_e with some path length l_e, and the same curve
+-taken as the steel's local law in 3-D gives the frame's own effective path instead (LD's U-core with yoke: about 0.41 m
+-against the centre line's 0.48 m, +17–19 % flux in linear iron, 9–25 % with the nonlinear curve; review R-E4b L1), so
+-the magnetising inductance of a 3-D solve is not the circuit's: LD's l_e is an unprinted datum (0.41, 0.48 or 0.56 m),
+-shown as a sensitivity of the circuit. Windings as uniform current densities along their turns (no wire structure, no
+-leads); the box's boundary at a finite distance (its error bracketed) and the far grid's floor (measured).
++solenoid of square turns by Neumann's formula over parallel straight segments; ``toroid``; ``sphere_in_field``;
++``gapped_core``: the magnetic circuit).
++
++**Verified** (``tests/test_magnetostatics.py``, 2026-12-07; each against a closed form or a second method). Air
++coils: a circular current sheet against Lorenz's formula −1.37 % at a/10 cells, order 2.35; LD's 562 15 as square turns
++against Neumann's formula 8e-4 after Richardson's extrapolation from 5 and 3.33 mm cells (order 1.9). Linear iron: a
++µr = 1000 sphere in a uniform field and a µr = 1000 toroid, both staircased, first order, Richardson within 0.5 % and
++0.3 %; a gapped frame against the magnetic circuit: above it by the fringing (sign) and tending to it as the gap
++closes. Nonlinear iron: a gapped column whose field is exactly one-dimensional against its magnetic circuit to 1e-9
++(Ψ, both inductances, W) from 0.02 T to 1.9 T in 3–8 Newton steps; a saturated ring against N h ∫B(NI/2πr) dr,
++Richardson within 0.8 %. Identities: W + W' = ΣΨI exactly, Ψ = L_sec I to 1e-14, the incremental matrix against
++central differences 3e-11, the energy against the sources' work along a ramp (quadrature-limited, 4e-4), the box's
++bracket closing as its size cubed.
++
++**Cost** (Docker, four CPU threads): LD's U-core with two coils, a half model at 5 mm cells (~90 000 nodes): a
++nonlinear solve 2.5–4 s, with both inductance matrices ~8 s; at 2.5 mm (~330 000 nodes) 20–50 s and ~60 s. The
++multigrid's iteration count grows with the grid's grading (300–900 per Newton solve at 2.5 mm): a world tabulates
++offline (``u_core_problem`` per set-up, matrices per operating point), never at run time.
++
++**Idealisations, stated.** Isotropic iron (a laminated core is anisotropic across its sheets: its stacking factor and
++the insulation between sheets lower µ normal to them); a single-valued curve (no hysteresis, no history in a static
++solve; a published loop is the assembled core's apparent curve, and using it as the steel's local law is itself an
++idealisation, measured for LD's core in the E-B notes); windings as uniform current densities along their turns (no
++wire structure, no leads); the box's boundary at a finite distance (its error bracketed).
+ """
+ 
+ from __future__ import annotations
+@@ -146,27 +120,11 @@
+ 
+ MU0 = sc.mu_0
+ _EPS = np.finfo(float).eps
+-#: the memory model of a problem (bytes): MEM_BASE + MEM_PER_NODE·nodes + MEM_PER_NL_OCTANT·(octants of nonlinear
+-#: materials), measured (review R-E4b N6; Docker, 4 CPU threads; peak RSS of a solve and both inductance matrices of
+-#: LD's U-core with two coils, one process per case): 12 cases from 87 000 to 1.70 million nodes, air, linear and
+-#: LD's curve, least squares 77 MB + 1572 B/node + 1514 B/nonlinear octant; the constants are its upper envelope
+-#: (1.02–1.11 times every measured peak; 6.01 GB measured at 1.70 million nodes and 2.15 million nonlinear octants).
+-#: The octants' set-up costs ~1.6 kB per node, the nonlinear tangent and its multigrid ~1.5 kB per nonlinear octant.
+-MEM_BASE, MEM_PER_NODE, MEM_PER_NL_OCTANT = 1.0e8, 1600.0, 1600.0
+-#: the largest memory estimate a problem may have (bytes): a margin under the 8 GB container this project runs in
+-MAX_BYTES = 6.0e9
+-#: the largest number of grid nodes (the grid's own arrays and the octants' set-up before the materials are known:
+-#: MEM_BASE + MEM_PER_NODE·nodes, 3.3 GB at the limit)
++#: largest number of grid nodes a problem may have (memory: 2.6 kB per node measured with a nonlinear solve and its
++#: inductance matrices, 0.85 GB at 325 000 nodes; 2 million nodes ≈ 5.3 GB)
+ MAX_NODES = 2_000_000
+ 
+ 
+-def memory_estimate(n_nodes: int, n_nonlinear_octants: int = 0) -> float:
+-    """The peak memory (bytes) of a problem with ``n_nodes`` grid nodes and ``n_nonlinear_octants`` octants of
+-    nonlinear materials through a solve and both inductance matrices (the measured model above; linear materials and
+-    air cost what the set-up costs)."""
+-    return MEM_BASE + MEM_PER_NODE * float(n_nodes) + MEM_PER_NL_OCTANT * float(n_nonlinear_octants)
+-
+-
+ def _bad(msg):
+     return coded(ValueError(msg), "magnetostatics.bad_input")
+ 
+@@ -254,12 +212,7 @@
+     and also the locus of the tips of its symmetric loops (a cell with κ_k < H_m sits at H_m − κ_k at a tip, as on the
+     initial curve), i.e. the normal magnetisation curve: the static curve for an amplitude. Pass the fitted cells
+     (``ld_material().kappa, .a, .Js``). Coenergy w'(H) = µ₀H²/2 + Σ J_s,k a_k ln(sinh u/u), u = (H − κ_k)/a_k > 0,
+-    in closed form. The slope jumps where H crosses a κ_k (a cell starts to move): Newton's method is damped.
+-
+-    The tips' locus gives amplitudes: Ψ/I on it is the secant inductance for a cycle of that amplitude. Its slope (the
+-    «incremental» matrix of a solve on this curve) is the slope of the tips' locus, not the reversible (small-signal)
+-    permeability at a point of a loop (there, for a small reversal, only the cells with κ_k = 0 move): a 3-D
+-    incremental value is no small-signal AC inductance of a hysteretic core (review R-E4b L7)."""
++    in closed form. The slope jumps where H crosses a κ_k (a cell starts to move): Newton's method is damped."""
+     linear = False
+ 
+     def __init__(self, kappa, a, Js, title=None):
+@@ -303,13 +256,7 @@
+     most h_local in a refined interval, and grows geometrically (by about ``growth`` per cell) away from a refined
+     interval and outside the points. Each interval between neighbouring points gets ⌈∫dx/s⌉ cells placed at equal
+     steps of ∫dx/s (between the points without refinement: equal cells, so grids of h and h/2 are nested where the
+-    points allow, as Richardson's extrapolation assumes).
+-
+-    **The far grid's floor** (review R-E4b N1): away from the parts s ≈ (growth − 1)·dist does not depend on h, so the
+-    far grid's error stays when h is refined, and Richardson's extrapolation in h carries it through unchanged. Measured
+-    for LD's 562 15 in air (square turns, against Neumann's formula after Richardson from 5 and 3.33 mm): +9.2e-4,
+-    +2.1e-4, +4.8e-5 at growth 1.3, 1.15, 1.08 (falling as (growth − 1)^2.2); a circular current sheet at a/10: +0.21 %
+-    between growth 1.3 and 1.15. A result quotes it from one more solve with growth 1.15."""
++    points allow, as Richardson's extrapolation assumes)."""
+     p = np.unique(np.asarray(points, float))
+     if p.size < 1 or not (h > 0 and lo < p[0] and hi > p[-1] and growth > 1.0):
+         raise _bad(T("an axis needs points inside (lo, hi), a spacing > 0 and a growth > 1"))
+@@ -420,7 +367,7 @@
+ 
+ 
+ # ------------------------------------------------------------------------------------------------------------------
+-# regions (which octants are iron: by the octant's centre, a half-cell staircase for curved bodies)
++# regions (which cells are iron: by the cell's centre)
+ 
+ @dataclass(frozen=True)
+ class Box:
+@@ -441,7 +388,7 @@
+ 
+ @dataclass(frozen=True)
+ class Sphere:
+-    """A ball of radius r about c (staircased by the octants' centres: half cells)."""
++    """A ball of radius r about c (staircased by the cells' centres)."""
+     c: tuple
+     r: float
+ 
+@@ -451,8 +398,7 @@
+ 
+ @dataclass(frozen=True)
+ class Ring:
+-    """A ring a < r < b about the axis through (cx, cy) along z, z0 < z < z1 (staircased by the octants' centres: half
+-    cells)."""
++    """A ring a < r < b about the axis through (cx, cy) along z, z0 < z < z1 (staircased by the cells' centres)."""
+     cx: float
+     cy: float
+     a: float
+@@ -709,15 +655,11 @@
+ 
+ 
+ class Magnetostatics:
+-    """A magnetostatic problem on ``grid``: ``iron`` a list of (region, material) assigned per corner octant of each
+-    cell (the last region containing an octant's centre wins; octants in none are air: a half-cell staircase),
+-    ``sources`` a list of windings (each with a current) and optionally a ``UniformField``; ``boundary`` maps each box
+-    face ("x-", …, "z+") to "dirichlet" (φ = 0, the default) or "neumann" (b·n = 0: a superconducting wall or a
+-    symmetry plane); ``symmetry`` multiplies flux linkages and energies (2 for a half model on one symmetry plane).
+-    A material is ``Linear``, ``LangevinCurve`` or any object with ``eval(H)`` → (B, B/H, dB/dH, w'); a curve that is
+-    not increasing (dB/dH ≤ 0) or not finite where the field goes is refused (``magnetostatics.bad_input``). A problem
+-    whose memory estimate (``memory_estimate``) exceeds ``MAX_BYTES`` is refused before it is assembled
+-    (``magnetostatics.grid_too_large``)."""
++    """A magnetostatic problem on ``grid``: ``iron`` a list of (region, material) (the last region containing a cell's
++    centre wins; cells in none are air), ``sources`` a list of windings (each with a current) and optionally a
++    ``UniformField``; ``boundary`` maps each box face ("x-", …, "z+") to "dirichlet" (φ = 0, the default) or
++    "neumann" (b·n = 0: a superconducting wall or a symmetry plane); ``symmetry`` multiplies flux linkages and energies
++    (2 for a half model on one symmetry plane)."""
+ 
+     def __init__(self, grid: Grid, iron=(), sources=(), boundary=None, symmetry: float = 1.0):
+         t0 = time.process_time()
+@@ -755,18 +697,13 @@
+         mu = np.full(mat.size, MU0)
+         nonlin = []
+         for idx, m in enumerate(self.materials):
+-            if idx and getattr(m, "linear", False):
++            if idx and m.linear:
+                 mu[mat == idx] = MU0 * m.mu_r
+             elif idx:
+                 nonlin.append(idx)
+         self.mu_lin = mu
+         is_nl = np.isin(mat, nonlin)
+         self.nl = np.flatnonzero(is_nl)
+-        self.memory_bytes = memory_estimate(g.n_nodes, self.nl.size)
+-        if self.memory_bytes > MAX_BYTES:            # refused before the operators are assembled (review R-E4b N6)
+-            raise coded(MemoryError(T("the problem needs about {gb:.3g} GB of memory, more than the limit {lim:.3g} GB",
+-                                      gb=self.memory_bytes / 1e9, lim=MAX_BYTES / 1e9)),
+-                        "magnetostatics.grid_too_large")
+         w = np.where(is_nl, 0.0, mu) * self._V8
+         kd = np.zeros(g.n_edges)
+         for E, l in zip(self._E, self._l):
+@@ -804,11 +741,6 @@
+         for idx in np.unique(mats):
+             sel = mats == idx
+             B[sel], mus[sel], mud[sel], wp[sel] = self.materials[idx].eval(Hm[sel])
+-        # a user's material: the convexity of W' (and Newton's global convergence) needs an increasing curve
+-        if not (np.all(np.isfinite(B)) and np.all(np.isfinite(wp)) and np.all(mus > 0) and np.all(mud > 0)
+-                and np.all(np.isfinite(mus)) and np.all(np.isfinite(mud))):
+-            raise _bad(T("a material's curve must give a finite B and coenergy, B/H > 0 and dB/dH > 0 (a single-valued "
+-                         "increasing curve)"))
+         return Hv, Hm, B, mus, mud, wp
+ 
+     def _flux(self, h, nl=None):
+@@ -863,8 +795,6 @@
+         currents = np.atleast_1d(np.asarray(currents, float))
+         if currents.size != len(self.sources):
+             raise _bad(T("one current (or field factor) per source"))
+-        if not np.all(np.isfinite(currents)):
+-            raise _bad(T("the sources' currents (and field factors) must be finite numbers"))
+         return sum((I * t for I, t in zip(currents, self._t)), np.zeros(self.grid.n_edges)), currents
+ 
+     def solve(self, currents, tol: float = 1e-8, max_newton: int = 60, phi0=None, verbose=False):
+@@ -877,8 +807,6 @@
+         w0 = time.perf_counter()
+         tt, currents = self.source(currents)
+         phi = np.zeros(self.grid.n_nodes) if phi0 is None else np.asarray(phi0, float).copy()
+-        if phi.shape != (self.grid.n_nodes,) or not np.all(np.isfinite(phi)):
+-            raise _bad(T("a starting potential needs one finite value per grid node"))
+         history = []
+         linear = self.nl.size == 0
+         cg_total = 0
+@@ -930,9 +858,8 @@
+ 
+ class Solution:
+     """The field of a solved problem: flux linkages ``psi`` (Wb-turns, per source; for a UniformField the flux
+-    through its «circuit» is meaningless and left out of the matrices), the field's energy ``W`` = Σ (V/8)(B·H − w')
+-    and coenergy ``Wco`` = Σ (V/8) w' over the octants (J; within the box, times ``symmetry``; for windings alone
+-    W + W' = Σ Ψ_k I_k at a solved field), the inductance matrices, B per cell."""
++    through its «circuit» is meaningless and left out of the matrices), energies ``W``, ``Wco`` (J), the inductance
++    matrices, B per cell."""
+ 
+     def __init__(self, prob: Magnetostatics, phi, tt, currents, history):
+         self.prob, self.phi, self.currents, self.history = prob, phi, currents, history
+@@ -943,17 +870,13 @@
+         s = prob.symmetry
+         self.Wco = s * Wc
+         self.psi = s * np.array([float(t @ bt) for t in prob._t])
+-        # the field's energy from the field itself: W = Σ_octants (V/8)(B·H − w'(H)) = hᵀb̃ − W' (b̃ is the octants'
+-        # flux, so hᵀb̃ = Σ (V/8) B·H exactly); W + W' = Σ Ψ_k I_k then holds only for a solved field (the difference
+-        # is −φᵀGᵀb̃, the residual of div B = 0 weighted by the potential): a check of the solve, not a definition
+-        self.W = s * float(self.h @ bt) - self.Wco
++        self.W = float(self.psi @ currents) - self.Wco if all(
++            isinstance(x, (Winding, ToroidalWinding)) for x in prob.sources) else None
+         self.residual = float(np.linalg.norm(prob.free * (prob.G.T @ bt)))
+ 
+     def inductance(self, kind: str = "incremental"):
+         """The inductance matrix (H) of the windings at this operating point: "incremental" ∂Ψ_k/∂I_l (the tangent
+-        µ_d along H, µ_s across it) or "secant" (the frozen secant permeability µ_s = B/H of every octant: Ψ = L I).
+-        On a ``LangevinCurve`` (the tips' locus of symmetric loops) the secant matrix is the amplitude's; the
+-        incremental one is the locus's slope, not a small-signal inductance at a point of a loop (review R-E4b L7)."""
++        µ_d along H, µ_s across it) or "secant" (the frozen secant permeability µ_s = B/H of every octant: Ψ = L I)."""
+         prob = self.prob
+         if kind not in ("incremental", "secant"):
+             raise _bad(T("an inductance is incremental or secant"))
+@@ -1084,23 +1007,13 @@
+ def leakage(L, turns):
+     """The leakage inductances of two coupled windings referred by their turns ratio a = N1/N2 (the T-equivalent with
+     an ideal transformer of ratio a): L_σ1 = L11 − a|M|, L_σ2 = L22 − |M|/a, the magnetising inductance a|M| on side 1,
+-    and the coupling |M|/√(L11 L22) *of this matrix*. A circuit that keeps L_σ1, L_σ2 from here but takes its
+-    magnetising inductance from elsewhere (LD's core: the 1-D model, review R-E4b L1, L4) has its own coupling:
+-    ``coupling(L_σ1, L_σ2, L_m1, turns)`` with its L_m1, at its operating point."""
++    and the coupling |M|/√(L11 L22)."""
+     L = np.asarray(L, float)
+     a = turns[0] / turns[1]
+     M = abs(L[0, 1])                 # the windings' senses: the sign of M is the choice of terminals
+     return {"Ls1": L[0, 0] - a * M, "Ls2": L[1, 1] - M / a, "Lm1": a * M, "k": M / math.sqrt(L[0, 0] * L[1, 1])}
+ 
+ 
+-def coupling(Ls1: float, Ls2: float, Lm1: float, turns) -> float:
+-    """The coupling coefficient of the T-equivalent (leakages L_σ1, L_σ2, the magnetising inductance L_m1 on side 1,
+-    the ratio a = N1/N2): L11 = L_σ1 + L_m1, L22 = L_σ2 + L_m1/a², M = L_m1/a, so k = L_m1/√((L_σ1 + L_m1)(a²L_σ2 +
+-    L_m1)) — the inverse of ``leakage``."""
+-    a = turns[0] / turns[1]
+-    return Lm1 / math.sqrt((Ls1 + Lm1) * (a * a * Ls2 + Lm1))
+-
+-
+ # ------------------------------------------------------------------------------------------------------------------
+ # closed forms (the checks)
+ 
+@@ -1171,56 +1084,24 @@
+     return MU0 / (4 * math.pi) * 4 * (I(abs(s1 - s2)) - I(s1 + s2))
+ 
+ 
+-def _square_axial(s1: float, s2: float, span1, span2) -> float:
+-    """∫_{span1} ∫_{span2} M_sq(s1, s2, z₂ − z₁) dz₁ dz₂ = ∫ w(u) M_sq(s1, s2, |u|) du, w(u) the length of the z₁ in
+-    span1 with z₁ + u in span2 (a trapezoid); adaptive quadrature between its corners, u = 0 (the logarithmic end when
+-    the spans overlap and s1 = s2) and ±|s1 − s2|, ±10|s1 − s2| (where M_sq bends)."""
++def square_coil(p: float, thickness: float, length: float, N: float, n: int = 24) -> float:
++    """The inductance (H) of a winding of square turns with sharp corners (half-sides p + d, 0 ≤ d ≤ thickness, axial
++    length ℓ, N turns, uniform current density), by Neumann's formula: (N/(tℓ))² ∫∫ dd₁dd₂ 2∫₀^ℓ (ℓ − u) M(u) du, the
++    offsets by Gauss–Legendre with n points (the integrand is continuous with a logarithmic kink on d₁ = d₂: the
++    convergence in n is algebraic, stated by the tests), u by adaptive quadrature."""
+     from scipy.integrate import quad
+-    a0, a1 = (float(v) for v in span1)
+-    b0, b1 = (float(v) for v in span2)
+-    lo, hi = b0 - a1, b1 - a0
+-    e = abs(s1 - s2)
+-    same = a0 == b0 and a1 == b1
+-
+-    def f(u):
+-        return (min(a1, b1 - u) - max(a0, b0 - u)) * float(square_loops_general(s1, s2, abs(u)))
+-    if same:                                       # symmetric in u: twice the half [0, ℓ]
+-        lo = 0.0
+-    cuts = sorted({lo, hi} | {c for c in (b0 - a0, b1 - a1, 0.0, e, -e, 10 * e, -10 * e) if lo < c < hi})
+-    val = sum(quad(f, c0, c1, limit=400, epsabs=0.0, epsrel=1e-12)[0] for c0, c1 in zip(cuts[:-1], cuts[1:]))
+-    return 2.0 * val if same else val
+-
+-
+-def square_mutual(p1: float, t1: float, span1, N1: float, p2: float, t2: float, span2, N2: float,
+-                  n: int = 12) -> float:
+-    """The mutual inductance (H) of two coaxial windings of square turns with sharp corners (parallel sides): winding
+-    k has half-sides p_k + d, 0 ≤ d ≤ t_k (t_k > 0), the axial range ``span_k`` and N_k turns at a uniform current
+-    density. Neumann's formula: N₁N₂/(t₁ℓ₁t₂ℓ₂) ∫∫ dd₁ dd₂ ∫∫ dz₁ dz₂ M_sq(p₁ + d₁, p₂ + d₂, z₂ − z₁). The offsets by
+-    Gauss–Legendre with n points, the inner one split where p₂ + d₂ = p₁ + d₁ (the logarithmic kink of overlapping
+-    windings: two panels make the rule converge geometrically), the axial integral by ``_square_axial``. With the same
+-    winding twice it is the winding's self-inductance (``square_coil``)."""
+     x, w = np.polynomial.legendre.leggauss(n)
+-
+-    def gl(a, b):
+-        return a + (b - a) * 0.5 * (x + 1), (b - a) * 0.5 * w
+-    if not (t1 > 0 and t2 > 0 and span1[1] > span1[0] and span2[1] > span2[0]):
+-        raise _bad(T("a winding needs an axis, a span of positive length, a bore > 0, a thickness ≥ 0 and turns > 0"))
++    d = 0.5 * thickness * (x + 1)
++    w = 0.5 * thickness * w
+     tot = 0.0
+-    for d1, w1 in zip(*gl(0.0, t1)):
+-        k = p1 + d1 - p2                            # the kink: p₂ + d₂ = p₁ + d₁
+-        panels = [(0.0, k), (k, t2)] if 0.0 < k < t2 else [(0.0, t2)]
+-        for a, b in panels:
+-            for d2, w2 in zip(*gl(a, b)):
+-                tot += w1 * w2 * _square_axial(p1 + d1, p2 + d2, span1, span2)
+-    return N1 * N2 / (t1 * (span1[1] - span1[0]) * t2 * (span2[1] - span2[0])) * tot
+-
+-
+-def square_coil(p: float, thickness: float, length: float, N: float, n: int = 12) -> float:
+-    """The inductance (H) of a winding of square turns with sharp corners (half-sides p + d, 0 ≤ d ≤ thickness, axial
+-    length ℓ, N turns, uniform current density), by Neumann's formula: (N/(tℓ))² ∫∫ dd₁dd₂ 2∫₀^ℓ (ℓ − u) M(u) du
+-    (``square_mutual`` of the winding with itself: the inner offset integral split at d₂ = d₁, the logarithmic kink,
+-    so the Gauss rule converges geometrically in n: LD's 562 15 to 1e-8 at n = 8)."""
+-    return square_mutual(p, thickness, (0.0, length), N, p, thickness, (0.0, length), N, n=n)
++    for i in range(n):
++        for j in range(i, n):
++            s1, s2 = p + d[i], p + d[j]
++            f = lambda u: (length - u) * float(square_loops_general(s1, s2, u))
++            pts = [min(length, abs(s1 - s2) * k) for k in (1.0, 10.0)] if i != j else None
++            val = quad(f, 0.0, length, limit=400, epsabs=0.0, epsrel=1e-12, points=pts)[0]
++            tot += (1.0 if i == j else 2.0) * w[i] * w[j] * 2.0 * val
++    return (N / (thickness * length)) ** 2 * tot
+ 
+ 
+ def toroid(mu_r: float, N: float, h: float, a: float, b: float) -> float:
+@@ -1244,10 +1125,6 @@
+ 
+ def bracket(L_dirichlet, L_neumann):
+     """The open-space estimate from the permeable (φ = 0) and the superconducting (b·n = 0) box: (L_D + 2L_N)/3, and
+-    the bracket's half-width (L_D − L_N)/2. The 2 : 1 weight is exact for a dipole's far field in a sphere (its images
+-    err by +2δ and −δ); for a box it is not verified (review R-E4b N4: for 562 15 in air the ratio of the two boxes'
+-    errors came out 1.28, 0.74, −0.29 for boxes 0.3, 0.6, 1.2 m beyond the parts), so the half-width bounds the box's
+-    error only. The graded far grid's own error (``axis``: its floor, measured by a solve with a smaller growth) is
+-    apart and is reported beside it."""
++    the bracket's half-width (L_D − L_N)/2 as its error bound."""
+     L_dirichlet, L_neumann = np.asarray(L_dirichlet, float), np.asarray(L_neumann, float)
+     return (L_dirichlet + 2 * L_neumann) / 3.0, 0.5 * np.abs(L_dirichlet - L_neumann)

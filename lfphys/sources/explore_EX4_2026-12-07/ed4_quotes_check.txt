@@ -1,0 +1,108 @@
+pr010203.pdf: sha256 1b65216400497850…
+dectable.pdf: sha256 4f95b883b667801c…
+e_WIMA_MKS_4.pdf: sha256 26b7a4345799fcc0…
+mylar.pdf: sha256 92790f6f7a459f3f…
+0611003e.pdf: sha256 e363911818ef16a6…
+3b_1003066.html: sha256 f0807bd448631630…
+ISOTAN.pdf: sha256 cd514615eb9817b8…
+pet.html: sha256 aaef05cb9ab99826…
+
+== the module's quotations
+FOUND   general guide  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt,pet.html
+FOUND   Typical Characteristics and Graphs of the Polyester (PET) Film  -> pet.html
+FOUND   Basic technical
+  data of capacitors  -> kb_basic.html
+FOUND   Mylar® - Electrical Properties  -> mylar.layout.txt,mylar.raw.txt
+FOUND   Sliding Rheostat, 100 Ohm, 320 W  -> 3b_1003066.html
+FOUND   Do not exceed the maximum rated current (0.95 A)  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   ± 2 % and ± 5 % utilize the E24 Series, ± 1 % uses E96  -> dectable.layout.txt,dectable.raw.txt
+FOUND   PR02 Cu-LEAD  -> pr010203.raw.txt
+FOUND   Resistance range (1) … 0.33 Ω to 1 MΩ  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Resistance tolerance (2) … ± 1 %; ± 5 %  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Temperature coefficient … ± 250 ppm/K  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Rated dissipation, P70 1Ω≤R … 2W  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   R<1Ω … 1.2 W  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Thermal resistance (Rth) … 75 K/W  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Operating voltage, Umax. AC/DC … 500 V  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   E-series E24, E96 (± 1 %); E24 (± 5 %)  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   (2) 1 % tolerance is available for R -range from 1 Ω upwards  -> pr010203.layout.txt
+FOUND   The maximum permissible hot-spot temperature is 205 °C for PR01, 220 °C for PR02 and 250 °C for PR03.  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Applied maximum film temperature, ϑF max. 250 °C  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Temperature coefficient At (20 / -55 / 20) °C and (20 / 155 / 20) °C ≤ ± 250 ppm/K  -> pr010203.raw.txt
+FOUND   Endurance U = P 70 x R or U = Umax.  -> pr010203.layout.txt
+FOUND   A climatic category LCT / UCT / 56 is applied, defined by the lower category temperature (LCT = -55 °C), the u  -> pr010203.raw.txt
+FOUND   Derating  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   PR02 Hot-spot temperature rise (ΔT) as a function of dissipated power  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Capacitance tolerances: ± 20%, ± 10% ± 5%  -> e_WIMA_MKS_4.raw.txt
+FOUND   Tolerance: 20 % =M 10 % =K 5 % =J  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   Insulation resistance at +20° C: Ur Utest C ≤ 0.33 µF 0.33 µF < C ≤ 220 µF 63 VDC 50 V 1 x 10⁴ MΩ 3000 sec (MΩ  -> e_WIMA_MKS_4.raw.txt
+FOUND   Measuring time: 1 min.  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   Dissipation factors at + 20° C: tan δ at f C ≤ 0.1 µF 0.1 µF < C ≤ 1.0 µF C > 1.0 µF 1 kHz 8 x 10-3 8 x 10-3 1  -> e_WIMA_MKS_4.raw.txt
+FOUND   Rated voltages: 63 VDC  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   63 VDC/40 VAC*  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   * AC voltages: f ≤ 50 Hz; 1.4 x Urms + UDC ≤ Ur  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   Operating temperature range: –55° C to +125° C  -> e_WIMA_MKS_4.raw.txt
+FOUND   A voltage derating factor of 1.25 % per K must be applied from +85° C for DC voltages and from +75° C for AC v  -> e_WIMA_MKS_4.raw.txt
+FOUND   Impedance change with frequency (general guide).  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   Typical Electrical Properties of Mylar® Polyester Film  -> mylar.layout.txt,mylar.raw.txt
+IMAGE    Dissipation Factor 25°C - 50Hz 0.0025
+IMAGE    25°C - 1KHz 0.005
+FOUND   Basic technical data of capacitors  -> kb_basic.html
+FOUND   Dissipation factor change versus frequency. Example: MKS 4, 0.1µF/400VDC (general guide)  -> pet.html
+FOUND   Capacitance change versus frequency (general guide)  -> pet.html
+FOUND   Insulation resistance change versus temperature (general guide)  -> pet.html
+FOUND   Dielectric absorption in % at +23°C: 0.20 to 0.25  -> pet.html
+FOUND   The standard MIL-C-19978 describes the measuring method of the dielectric absorption.  -> kb_basic.html
+FOUND   The capacitor Cx is charged for 15 minutes on a reference DC voltage, e.g. up to the rated DC voltage of the c  -> kb_basic.html
+FOUND   … discharged over a resistance of 50 Ω. The discharging resistance is removed from the capacitor after 10 sec.  -> kb_basic.html
+FOUND   The "regained voltage" is measured after a period of 15 minutes with a high ohmic (Ri > 10000 MΩ) millivoltmet  -> kb_basic.html
+FOUND   is largely independent of the capacitance of the capacitor and the thickness of the dielectric  -> kb_basic.html
+FOUND   Ri > 10000 MΩ  -> kb_basic.html
+FOUND   Permissible AC voltage in relation to frequency  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   Slide resistor  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   Resistance element: Oxidized Constantan wire, uniformly wound around a cylindrical tube.  -> 0611003e.raw.txt
+FOUND   1.) 1 red socket: Variable terminal (slider/wiper)  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   2.) 2 black sockets: Fixed terminals at both ends of the resistance track  -> 0611003e.raw.txt
+FOUND   Resistance tolerance +/- 10 %  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   Permissible power (continuous operation): 160 W  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   short-time load (max. 15 min) 200 W (max. 320 W)  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   10 Ohm 4A 40 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   33 Ohm 2.2 A 72.6 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   100 Ohm 1.25 A 125 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   330 Ohm 0.7 A 231 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   1000 Ohm 0.4 A 400 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   Do not exceed the maximum rated current (0.95 A).  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   Resistance: 100 Ω  -> 3b_1003066.html
+FOUND   Resistance tolerance: 10% from nominal value  -> 3b_1003066.html
+FOUND   Max. permissible power: 320 W (continuous operation), 640 W (max. 15 min)  -> 3b_1003066.html
+FOUND   Max. permissible current: 1.8 A (continuous operation), 2.5 A (max. 15 min)  -> 3b_1003066.html
+FOUND   Max. permissible voltage: 600 V AC/DC  -> 3b_1003066.html
+FOUND   DIN 17471 permits a TC = -80 to +40 ppm/K in the temperature range from +20 to +105°C  -> ISOTAN.layout.txt,ISOTAN.raw.txt
+67 found, 0 missing, 2 read from page images
+
+== the test's typed source lines (SHEET)
+FOUND   Resistance range (1) 0.22 Ω to 1 MΩ 0.33 Ω to 1 MΩ 1 Ω to 1 MΩ 0.68 Ω to 1 MΩ 1 Ω to 1 MΩ  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Resistance tolerance (2) ± 1 %; ± 5 % ± 1 %; ± 5 % ± 1 %; ± 5 % ± 1 %; ± 5 % ± 1 %; ± 5 %  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Temperature coefficient ± 250 ppm/K ± 250 ppm/K ± 250 ppm/K ± 250 ppm/K ± 250 ppm/K  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   1Ω≤R 1W 2W 1.3 W 3W 2.5 W  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   R<1Ω 0.6 W 1.2 W - 1.6 W -  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Thermal resistance (Rth) 135 K/W 75 K/W 115 K/W 60 K/W 75 K/W  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Operating voltage, Umax. AC/DC 350 V 500 V 500 V 750 V 750 V  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   Applied maximum film temperature, ϑF max. 250 °C  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   The maximum permissible hot-spot temperature is 205 °C for PR01, 220 °C for PR02 and 250 °C for PR03.  -> pr010203.layout.txt,pr010203.raw.txt
+FOUND   1 kHz 8x 10-3 8x 10-3 10 x 10-3  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   10 kHz 15 x 10-3 15 x 10-3 –  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   100 kHz 30 x 10-3 – –  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   63 VDC 50 V 1 x 104 MΩ 3 000 sec (MΩ x F)  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   Measuring time: 1 min.  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   0.1 F 2.5 7 10 7.5 MKS4C031002A  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   1.0 F 5 10.5 10.3 7.5 MKS4C041002E  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   2.2 „ 5 11 13 10 MKS4C042203F  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   4.7 „ 7 14 18 15 MKS4C044704D  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   10 F 9 16 18 15 MKS4C051004J  -> e_WIMA_MKS_4.layout.txt,e_WIMA_MKS_4.raw.txt
+FOUND   10 Ohm 4A 40 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   33 Ohm 2.2 A 72.6 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   100 Ohm 1.25 A 125 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   330 Ohm 0.7 A 231 V  -> 0611003e.layout.txt,0611003e.raw.txt
+FOUND   1000 Ohm 0.4 A 400 V  -> 0611003e.layout.txt,0611003e.raw.txt
+24 found, 0 missing, 0 read from page images

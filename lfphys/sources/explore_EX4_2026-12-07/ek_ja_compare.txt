@@ -1,0 +1,5 @@
+JA fit: Ms 992125 A/m (J_s 1.2467 T), a 262 A/m, k 495.6 A/m, c 0.7608, alpha 0.0006235; residual rms 0.0188 T, max 0.0531 T, weighted (B only) rms 4.475
+JA minor loop 200 → −100 → 200 A/m: B at the turning point per cycle (T): [0.72049, 0.58311, 0.54951, 0.53991, 0.53713, 0.53632, 0.53608, 0.53602, 0.536, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599, 0.53599]
+  drift: first cycle -0.13738 T, last -0.000000 T, total -0.18450 T; steps with dM/dH < 0 on these paths: 0
+energy-based model, same path: B at the turning point per cycle (T): [0.72405, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859, 0.67859]
+  drift: first cycle -0.045458 T, then 0.0e+00 T

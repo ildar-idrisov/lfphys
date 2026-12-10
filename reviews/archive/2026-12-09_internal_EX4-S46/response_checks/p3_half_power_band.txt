@@ -1,0 +1,3 @@
+exact: f0 838.828 Hz, band 715.704 … 983.072 Hz, Q 3.1373
+the screen's 41 frequencies: largest I at 838.82 Hz; Q from the grid points inside the band 3.595; with I² interpolated at the edges 3.119
+ω0L/R of the coil alone 19.97

@@ -1,0 +1,25 @@
+........................................................................ [ 72%]
+........................................................................ [ 90%]
+.......................................                                  [100%]
+=============================== warnings summary ===============================
+tests/test_circuit_devices.py::test_dc_of_a_bridge_on_a_floating_supply[UPW1J470MPD-1000.0]
+tests/test_circuit_devices.py::test_dc_of_a_bridge_on_a_floating_supply[UPW1V471MPD-100.0]
+  /lf/lfphys/tests/test_circuit_devices.py:695: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+   solution is possible.
+    ref = fsolve(kcl, [8.4, -0.6, 7.8], xtol=1e-14)
+
+tests/test_circuit_devices.py::test_inductors_in_series_without_a_node_capacitance_are_refused_by_name
+  /usr/local/lib/python3.11/site-packages/scipy/_lib/_util.py:1181: LinAlgWarning: Diagonal number 2 is exactly zero. Singular matrix.
+    return f(*arrays, *other_args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 8 durations ==============================
+19.89s call     tests/test_instruments_electric.py::test_the_school_transformer_t_network_keeps_its_thevenin_and_damps_the_rectifier_ringing
+16.11s call     tests/test_circuit_devices.py::test_gate_charge_against_the_sheet[ipp60r180p7]
+15.34s call     tests/test_iron_core.py::test_periodic_state_of_an_iron_cored_coil
+15.31s call     tests/test_circuit_devices.py::test_gate_charge_against_the_sheet[ipa60r280cfd7]
+12.28s call     tests/test_circuit_devices.py::test_rectifier_reported_rarely_keeps_every_charging_pulse[all]
+9.63s call     tests/test_circuits.py::test_pwm_edges_are_landed_and_the_periodic_state_matches_the_closed_form
+9.62s call     tests/test_iron_core.py::test_core_in_the_circuit_against_an_independent_evaluation
+8.24s call     tests/test_cell.py::test_step_response_of_the_rc_network
+399 passed, 3 warnings in 259.61s (0:04:19)

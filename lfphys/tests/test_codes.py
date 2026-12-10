@@ -56,6 +56,9 @@ FROZEN = {
     "thin_wires.bad_geometry", "thin_wires.segment_short", "thin_wires.bad_time",
     "thin_wires.inversion_failed", "circuit.singular_restart", "circuit.stall", "circuit.event_location",
     "fdtd.exact_flux", "fdtd.flux_near_wire",
+    "hysteresis.no_convergence",  # EX4 E-K (theories.models.iron_core)
+    "magnetostatics.bad_input", "magnetostatics.grid_too_large", "magnetostatics.no_convergence",  # EX4 E-B
+    "circuit.event_cascade", "circuit.periodic_held_state",  # EX4 E-H (theories.approx.circuits)
 }
 
 

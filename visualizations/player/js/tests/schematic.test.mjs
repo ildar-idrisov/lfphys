@@ -10,12 +10,17 @@
 //    currents that do not add up to zero listed);
 //  - the numbers: SI prefixes in both languages, the width's one fixed scale, the arrow's direction, the scale bar;
 //  - the scope: the 1–2–5 knobs, «… /div», the sweep's window, the sample at or before a moment (never interpolated),
-//    the peak detector keeping a one-sample spike among 10⁵ samples and drawing sparse samples exactly, the screen's y.
+//    the peak detector keeping a one-sample spike among 10⁵ samples and drawing sparse samples exactly, the screen's y;
+//  - EX4 step F-S4 (design lfphys/sources/explore_EX4_2026-12-07_design.md §3–§5): the new kinds — a coil on an iron
+//    core, a transformer on its core with or without the yoke, a cell with its internal resistance, a resistance wire on
+//    its board, a slide rheostat, a two-way switch, an instrument's protective earth — their pins, settings, geometry,
+//    nodes, Kirchhoff's law with their currents, their own consistency and the accessible list's ends.
 // Run from visualizations/: node --test player/js/tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { setCatalogue } from "../i18n.js";
-import { arrowSign, compose, designator, displayText, endName, groups, niceBar, nodesOf, placement, siText, widthOf, wireCurrents } from "../schematic.js";
+import { arrowSign, compose, coreSegments, designator, displayText, earthNode, endName, frameOf, groups, KINDS, niceBar, nodesOf, partPaths,
+         partProblems, pinsOf, placement, rheostatGeometry, siText, switch2Geometry, switchPos, transformerGeometry, widthOf, wireCurrents } from "../schematic.js";
 import { columns, divText, onGrid, sampleIndexAt, step125, sweepWindow, yOf } from "../scope.js";
 
 setCatalogue("en", {});
@@ -235,4 +240,215 @@ test("review EX3-circuits S8: the accessible list names a part's ends by the par
   assert.equal(endName(L, nodeOf, "g", "C1"), "ground, B");
   assert.equal(endName(L, nodeOf, "zz", "C1"), "—");
   for (const pt of ["a", "b", "g"]) assert.ok(!/^[a-z]$/.test(endName(L, nodeOf, pt, "R1")), "no internal point id");
+});
+
+// --- EX4 step F-S4: the new kinds ------------------------------------------------------------------------------------------
+const near = (P, Q, tol, msg) => assert.ok(Math.hypot(P[0] - Q[0], P[1] - Q[1]) <= tol, `${msg}: [${P}] vs [${Q}]`);
+
+test("F-S4: the new kinds' pins; their settings refused when they cannot be drawn", () => {
+  const pts = { a: [0, 0], b: [4, 0], c: [2, 2], d: [6, 0], e: [6, 2] };
+  const one = (part) => compose({ points: pts, parts: [part] }).parts[0];
+  assert.deepEqual(pinsOf(one({ id: "L", kind: "inductor_core", from: "a", to: "b", core: "open" })), [["from", "a"], ["to", "b"]]);
+  assert.deepEqual(pinsOf(one({ id: "G", kind: "cell", from: "a", to: "b", internal: true })), [["from", "a"], ["to", "b"]]);
+  assert.deepEqual(pinsOf(one({ id: "W", kind: "resistance_wire", from: "a", to: "b" })), [["from", "a"], ["to", "b"]]);
+  assert.deepEqual(pinsOf(one({ id: "Rh", kind: "rheostat", pins: { a: "a", b: "b", w: "c" }, pos: 0.3 })), [["a", "a"], ["b", "b"], ["w", "c"]]);
+  assert.deepEqual(pinsOf(one({ id: "S", kind: "switch2", pins: { c: "a", a: "d", b: "e" }, pos: "b" })), [["c", "a"], ["a", "d"], ["b", "e"]]);
+  assert.deepEqual(pinsOf(one({ id: "T", kind: "transformer_core", pins: { a1: "a", b1: "c", a2: "d", b2: "e" }, core: "closed" })).map((x) => x[0]), ["a1", "b1", "a2", "b2"]);
+  assert.deepEqual(pinsOf(one({ id: "PE", kind: "earth", at: "c" })), [["at", "c"]]);
+  assert.equal(earthNode({ kind: "earth", at: "c" }), "0"); assert.equal(earthNode({ kind: "earth", at: "c", node: "pe" }), "pe");
+  assert.equal(earthNode({ kind: "ground", at: "c", node: "pe" }), "0");  // a ground symbol is always the reference
+  for (const k of ["inductor_core", "cell", "resistance_wire", "rheostat", "switch2", "transformer_core", "earth"]) assert.ok(KINDS[k], k);
+  const refuse = (part, rx) => assert.throws(() => compose({ points: pts, parts: [part] }), rx);
+  refuse({ id: "L", kind: "inductor_core", from: "a", to: "b", core: "half" }, /core is half/);
+  refuse({ id: "Rh", kind: "rheostat", pins: { a: "a", b: "b", w: "c" }, pos: 1.2 }, /slider at 1.2/);
+  refuse({ id: "Rh", kind: "rheostat", pins: { a: "a", b: "b", w: "c" } }, /slider at undefined/);
+  refuse({ id: "Rh", kind: "rheostat", pins: { a: "a", b: "b", w: "zz" }, pos: 0 }, /unknown point zz/);
+  refuse({ id: "S", kind: "switch2", pins: { c: "a", a: "d", b: "e" }, pos: "c" }, /position is c/);
+  refuse({ id: "T", kind: "transformer_core", pins: { a1: "a", b1: "c", a2: "d", b2: "e" }, windings: ["250"] }, /two texts/);
+  refuse({ id: "PE", kind: "earth", at: "q" }, /unknown point q/);
+  assert.deepEqual(one({ id: "S", kind: "switch2", pins: { c: "a", a: "d", b: "e" }, pos: null }).pos, null);  // between the contacts
+});
+
+test("F-S4: the geometry — the core's line and its gap, the slider on the winding, the blade on its contact, the windings facing the core", () => {
+  const f = frameOf([10, 20], [10, 120], -1);  // a vertical part drawn to its other side
+  near(f.at(...f.local([37, 55])), [37, 55], 1e-12, "local and at are inverse");
+  near(f.at(-50, 0), [10, 20], 1e-12, "from"); assert.deepEqual(f.n, [1, -0]);
+  assert.deepEqual(coreSegments("closed", 20, 6), [[-20, 20]]);
+  assert.deepEqual(coreSegments("open", 20, 6), [[-20, -3], [3, 20]]);  // IEC A00127: the line interrupted, a gap
+  assert.deepEqual(coreSegments("none", 20, 6), []);
+  // the rheostat: A (0,0) → B (200,0), the slider's pin W above the winding (y < 0)
+  const R = (pos) => rheostatGeometry([0, 0], [200, 0], [150, -40], pos, 20);
+  assert.equal(R(0).hb, 60);  // 0.3 of the length, longer than a resistor's body
+  near(R(0).tip, [40, -6.4], 1e-9, "pos 0: the contact at the winding's a end, on W's side");
+  near(R(1).tip, [160, -6.4], 1e-9, "pos 1: at b");
+  near(R(0.25).tip, [70, -6.4], 1e-9, "pos 0.25");
+  near(R(0.25).top, [70, -40], 1e-9, "the arrow's top at W's height");
+  near(R(0.25).lead.at(-1), [150, -40], 1e-12, "the slider's lead ends at W");
+  near(rheostatGeometry([0, 0], [200, 0], [100, 5], 0.5, 20).tip, [100, 6.4], 1e-9, "W below: the contact on the lower edge");
+  // the two-way switch: C (0,0), a above-right, b below-right
+  const S = (pos) => switch2Geometry([0, 0], [100, -30], [100, 30], pos, 20);
+  near(S("a").end, S("a").ka, 1e-12, "on a"); near(S("b").end, S("b").kb, 1e-12, "on b");
+  assert.ok(S("a").ka[1] < 0 && S("a").kb[1] > 0, "a's contact on a's side");
+  const bl = (G) => Math.hypot(G.end[0] - G.pivot[0], G.end[1] - G.pivot[1]);
+  assert.ok(Math.abs(bl(S("a")) - 38.4) < 1e-9 && Math.abs(bl(S("b")) - 38.4) < 1e-9, "the blade 1.6 × the contacts' 24 px off the axis");
+  assert.equal(S("a").yk, 24);  // the contacts spread toward the pins (30 px off the axis), at most 1.2·hh
+  const nearPins = switch2Geometry([0, 0], [100, -5], [100, 5], "a", 20);
+  assert.deepEqual([nearPins.yk, nearPins.blade], [12, 28]);  // pins close to the axis: 0.6·hh, the blade 1.4·hh
+  for (const k of ["ka", "kb"]) assert.ok(Math.hypot(S(null).end[0] - S(null)[k][0], S(null).end[1] - S(null)[k][1]) > 5, "between: touching neither");
+  near(S("a").leadA.at(-1), [100, -30], 1e-12, "a's lead ends at A"); near(S("a").leadB.at(-1), [100, 30], 1e-12, "b's lead ends at B");
+  near(switch2Geometry([0, 0], [100, 30], [100, -30], "a", 20).end, [S("a").kb[0], 24], 1e-9, "a below: its contact below");
+  // the transformer: two vertical windings, the second to the right: they bulge toward each other, the core between
+  const T = transformerGeometry([0, 0], [0, 100], [80, 0], [80, 100], 23);
+  const towards = (w, b, other) => { const tip = w.at(0, b * 5); return Math.abs(tip[0] - other) < Math.abs(w.M[0] - other); };
+  assert.ok(towards(T.w1, T.bulge1, 80) && towards(T.w2, T.bulge2, 0), JSON.stringify([T.bulge1, T.bulge2]));
+  near(T.coreC, [40, 50], 1e-12, "the core in the middle"); assert.equal(T.hh, 23);
+  const U = transformerGeometry([80, 0], [80, 100], [0, 0], [0, 100], 23);  // mirrored: still facing
+  assert.ok(towards(U.w1, U.bulge1, 0) && towards(U.w2, U.bulge2, 80));
+  assert.equal(transformerGeometry([0, 0], [0, 20], [80, 0], [80, 100], 23).hh, 8);  // a short winding: shorter humps
+});
+
+// S46's discharge bench (design §3): the lab supply charges C through the two-way switch, then C discharges into the
+// coil on the closed U-core through a 10 Ω PR02 (the scope's current sense); the scope's reference lead and the
+// supply's return are earthed
+const S46 = {
+  points: { sp: [0, 0], sa: [3, -0.8], sc: [2, 0], sb: [3, 0.8], ct: [4, 0.8], c0: [4, 4], lt: [7, 0.8], lb: [7, 2.6], rb: [7, 4],
+            s0: [0, 4], g0: [2, 4] },
+  parts: [{ id: "U", kind: "dc_source", from: "sp", to: "s0" },
+          { id: "S", kind: "switch2", pins: { c: "sc", a: "sa", b: "sb" }, pos: "a" },
+          { id: "C", kind: "capacitor", from: "ct", to: "c0" },
+          { id: "L", kind: "inductor_core", from: "lt", to: "lb", core: "closed", label: "L", value: "562 15" },
+          { id: "R", kind: "resistor", from: "lb", to: "rb" },
+          { id: "PE", kind: "earth", at: "g0", arrow: true }],
+  wires: [{ path: ["sp", [0, -0.8], "sa"] }, { path: ["sc", [2, 0.8], "ct"] }, { path: ["sb", "lt"] },
+          { path: ["c0", "rb"] }, { path: ["s0", "g0"] }, { path: ["g0", "c0"] }],
+  scale: { I: 0.1 },
+};
+const S46_NET = { U: ["p", "0"], S: ["top", "p", "coil"], C: ["top", "0"], L: ["coil", "m"], R: ["m", "0"] };
+
+test("F-S4: the two-way switch and the iron-cored coil in Kirchhoff's law: charging, then discharging into the coil", () => {
+  const L = compose(S46);
+  const n = nodesOf(L, S46_NET);
+  assert.deepEqual(n.problems, []);
+  assert.deepEqual([n.nodeOf.sa, n.nodeOf.sc, n.nodeOf.ct, n.nodeOf.sb, n.nodeOf.lt, n.nodeOf.lb, n.nodeOf.g0], ["p", "top", "top", "coil", "coil", "m", "0"]);
+  // charging (switch on a): 20 mA from the supply into C; the coil's side carries nothing
+  const charge = { U: -0.02, "S.a": 0.02, "S.c": -0.02, "S.b": 0, C: 0.02, L: 0, R: 0 };
+  const rc = wireCurrents(L, charge);
+  assert.deepEqual(rc.problems, []); assert.deepEqual(rc.missing, []);
+  close(rc.current.get("w0:0"), 0.02, 1e-12, "supply → a");
+  close(rc.current.get("w1:0"), 0.02, 1e-12, "c → C's top");
+  assert.equal(rc.current.get("w2:0"), 0);
+  close(rc.earth.get("g0"), 0, 1e-15, "no current into the earth: the loop closes through the wires");
+  // discharging (the frame's switch on b): C's 35 mA through the coil and R
+  const i = 0.035, dis = { U: 0, "S.a": 0, "S.c": i, "S.b": -i, C: -i, L: i, R: i };
+  const rd = wireCurrents(L, dis, { switches: { S: "b" } });
+  assert.deepEqual(rd.problems, []);
+  close(rd.current.get("w1:0"), -i, 1e-12, "C's top → c, against the wire's direction");
+  close(rd.current.get("w2:0"), i, 1e-12, "b → the coil");
+  close(rd.current.get("w3:0"), -i, 1e-12, "R → C's bottom, against c0 → rb");
+  // the same currents with the switch drawn on a: its open contact b carries 35 mA — said
+  const wrong = wireCurrents(L, dis);
+  assert.ok(wrong.problems.some((p) => p.kind === "part" && /contact b is drawn open/.test(p.text)), JSON.stringify(wrong.problems));
+  assert.ok(wireCurrents(L, { ...dis, "S.c": 0.03 }, { switches: { S: "b" } }).problems.some((p) => /S's c, a and b add up/.test(p.text)));
+  assert.equal(switchPos(L.parts[1], { S: "b" }), "b"); assert.equal(switchPos(L.parts[1], null), "a"); assert.equal(switchPos({ id: "S", pos: null }), null);
+  // the accessible list: from the contact's node to the coil
+  assert.deepEqual(partPaths(L.parts[1], dis, { switches: { S: "b" } }), [{ sub: "", a: "sc", b: "sb", i }]);
+  assert.deepEqual(partPaths({ ...L.parts[1], pos: null }, dis), []);
+  assert.equal(endName(L, n.nodeOf, "sc", "S"), "C"); assert.equal(endName(L, n.nodeOf, "sb", "S"), "L");
+  assert.equal(endName(L, n.nodeOf, "c0", "C"), "ground, U, R");  // the earth symbol is named like the ground
+});
+
+test("F-S4: the scope's reference lead on the coil's far end shorts R through the earth: the earth's currents", () => {
+  // the generator's return earthed at s0 (a second earth symbol), the probe's reference clip at m (the coil's far end)
+  const L = compose({ ...S46, points: { ...S46.points, clip: [8, 2.6], ge: [0, 5] },
+                      parts: [...S46.parts, { id: "PE2", kind: "earth", at: "clip", arrow: true }, { id: "PE3", kind: "earth", at: "ge" }],
+                      wires: [...S46.wires, { path: ["lb", "clip"] }, { path: ["s0", "ge"] }] });
+  const NET = S46_NET;  // the clip's node m is the earth's: m = 0 in the computed circuit
+  const nm = nodesOf(L, { ...NET, L: ["coil", "0"], R: ["0", "0"] });
+  assert.deepEqual(nm.problems, [], "two earths on one node without a wire between them: the mains earth joins them");
+  const i = 0.04, iR = 0;  // R shorted: its current none; the coil's current returns through the earth
+  const I = { U: 0, "S.a": 0, "S.c": i, "S.b": -i, C: -i, L: i, R: iR };
+  const r = wireCurrents(L, I, { switches: { S: "b" } });
+  assert.deepEqual(r.problems, []);
+  close(r.earth.get("clip"), i, 1e-12, "40 mA into the earth at the clip");
+  assert.equal(r.earth.get("g0"), null, "two earth symbols on one wired node: their split is not determined");
+  assert.equal(r.earth.get("ge"), null);
+  // the generator's node with one earth: what leaves the earth there
+  const L2 = compose({ ...S46, points: { ...S46.points, clip: [8, 2.6] }, parts: [...S46.parts, { id: "PE2", kind: "earth", at: "clip" }],
+                       wires: [...S46.wires, { path: ["lb", "clip"] }] });
+  const r2 = wireCurrents(L2, I, { switches: { S: "b" } });
+  close(r2.earth.get("clip"), i, 1e-12, "into the earth at the clip"); close(r2.earth.get("g0"), -i, 1e-12, "out of the earth at the return");
+  assert.deepEqual(partPaths(L2.parts.find((p) => p.id === "PE2"), I, { earthI: r2.earth.get("clip") }), [{ sub: "", a: "clip", b: "earth", i }]);
+  // an earth on its own node name: a drawing that puts the clip on the circuit's node m is said
+  const pe = { ...S46, parts: S46.parts.map((p) => (p.id === "PE" ? { ...p, node: "pe" } : p)) };
+  const bad = nodesOf(compose(pe), S46_NET);
+  assert.ok(bad.problems.some((p) => p.kind === "joined" && /PE is on pe/.test(p.text)), JSON.stringify(bad.problems));
+});
+
+// S24/S27's DC bench (design §4): a cell with its internal resistance drawn, an ammeter on its A socket, a slide rheostat
+// as a variable resistor (its end a and the slider), the 0.5 mm constantan on its board, a voltmeter across the wire
+const DC = {
+  points: { gp: [0, 0], gm: [0, 4], ma: [2, 0], mb: [4, 0], ra: [5, 0], rb: [9, 0], rw: [7, -1.2], ww: [10, 0], wa: [10, 1], wb: [10, 3.4],
+            va: [12, 1], vb: [12, 3.4], z: [10, 4] },
+  parts: [{ id: "G", kind: "cell", from: "gp", to: "gm", internal: true, label: "ℰ" },
+          { id: "A", kind: "ammeter", from: "ma", to: "mb", ends: ["A", "COM"] },
+          { id: "Rh", kind: "rheostat", pins: { a: "ra", b: "rb", w: "rw" }, pos: 0.4, label: "Rh" },
+          { id: "W", kind: "resistance_wire", from: "wa", to: "wb", label: "W", value: "0.5 mm" },
+          { id: "V", kind: "voltmeter", from: "va", to: "vb" }],
+  wires: [{ path: ["gp", "ma"] }, { path: ["mb", "ra"] }, { path: ["rw", [10, -1.2], "ww"] }, { path: ["ww", "wa"] }, { path: ["wa", "va"] },
+          { path: ["vb", "wb"] }, { path: ["wb", "z"] }, { path: ["z", "gm"] }],
+  scale: { I: 3 },
+};
+
+test("F-S4: a cell, an ammeter's socket, a rheostat by its end and slider, a wire on its board: nodes and Kirchhoff's law", () => {
+  const L = compose(DC);
+  const NET = { G: ["p", "0"], A: ["p", "q"], Rh: ["q", "free", "w"], W: ["w", "0"], V: ["w", "0"] };
+  const n = nodesOf(L, NET);
+  assert.deepEqual(n.problems, []);
+  assert.deepEqual([n.nodeOf.rb, n.nodeOf.rw, n.nodeOf.wa, n.nodeOf.z], ["free", "w", "w", "0"]);
+  const i = 0.2412, iV = 6.0e-8;  // the circuit's current and the voltmeter's 10 MΩ
+  const I = { G: -i, A: i, "Rh.a": i, "Rh.b": 0, "Rh.w": -i, W: i - iV, V: iV };
+  const r = wireCurrents(L, I);
+  assert.deepEqual(r.problems, []); assert.deepEqual(r.missing, []);
+  close(r.current.get("w2:0"), i, 1e-12, "the slider's lead carries the circuit's current");
+  close(r.current.get("w4:0"), iV, 1e-9, "wa → va: the voltmeter's");
+  close(r.current.get("w7:0"), i, 1e-12, "the return z → the cell's negative pole");
+  // the rheostat's pins must add up: a slider current that does not is said
+  const bad = wireCurrents(L, { ...I, "Rh.w": -0.2 });
+  assert.ok(bad.problems.some((p) => p.kind === "part" && /Rh's a, b and slider add up/.test(p.text)), JSON.stringify(bad.problems));
+  assert.ok(bad.problems.some((p) => p.kind === "kcl"), "and the node w's sum too");
+  assert.deepEqual(partProblems(L.parts[2], { "Rh.a": 1, "Rh.b": -0.25, "Rh.w": -0.75 }), []);
+  // the accessible list: the winding from a to the slider carries the current, from the slider to b none
+  assert.deepEqual(partPaths(L.parts[2], I), [{ sub: "a", a: "ra", b: "slider", i }, { sub: "b", a: "slider", b: "rb", i: -0 }]);
+  assert.equal(endName(L, n.nodeOf, "rw", "Rh"), "W, V");
+  assert.equal(endName(L, n.nodeOf, "ra", "Rh"), "A");
+  assert.equal(endName(L, n.nodeOf, "gp", "G"), "A");
+  assert.deepEqual(partPaths(L.parts[0], I), [{ sub: "", a: "gp", b: "gm", i: -i }]);  // the cell: one element, from + to −
+  // the rheostat used by its two fixed ends (way 7): the slider's lead open, the slider changes nothing
+  const ends = compose({ ...DC, points: { ...DC.points, rw: [7, -1.2] }, parts: DC.parts.map((p) => (p.id === "Rh" ? { ...p, pos: 0.9 } : p)),
+                         wires: [...DC.wires.filter((w) => w.path[0] !== "rw"), { path: ["rb", [9, -0.6], [10, -0.6], "ww"] }] });
+  const r2 = wireCurrents(ends, { ...I, "Rh.b": -i, "Rh.w": 0 });
+  assert.deepEqual(r2.problems, []);
+  assert.deepEqual(partPaths(ends.parts[2], { ...I, "Rh.b": -i, "Rh.w": 0 }).map((x) => x.i), [i, i]);
+});
+
+test("F-S4: the transformer on its core: each winding's current in Kirchhoff's law, its nodes by pin, its windings' sums", () => {
+  const L = compose({
+    points: { up: [0, 0], un: [0, 3], a1: [3, 0], b1: [3, 3], a2: [5, 0], b2: [5, 3], ra: [8, 0], rb: [8, 3] },
+    parts: [{ id: "U", kind: "ac_source", from: "up", to: "un" },
+            { id: "T", kind: "transformer_core", pins: { a1: "a1", b1: "b1", a2: "a2", b2: "b2" }, core: "open", windings: ["250", "1000"] },
+            { id: "RL", kind: "resistor", from: "ra", to: "rb" }, { id: "gnd", kind: "ground", at: "un" }],
+    wires: [{ path: ["up", "a1"] }, { path: ["b1", "un"] }, { path: ["a2", "ra"] }, { path: ["b2", "rb"] }],
+  });
+  const I = { U: -0.84, "T.a1": 0.84, "T.b1": -0.84, "T.a2": -0.19, "T.b2": 0.19, RL: 0.19 };
+  const r = wireCurrents(L, I);
+  assert.deepEqual(r.problems, []);
+  close(r.current.get("w0:0"), 0.84, 1e-12, "up → a1"); close(r.current.get("w2:0"), 0.19, 1e-12, "a2 → the load");
+  const NL = { U: ["n1", "0"], T: ["n1", "0", "s1", "s2"], RL: ["s1", "s2"] };
+  assert.deepEqual(nodesOf(L, NL).problems, []);
+  assert.ok(nodesOf(L, { ...NL, T: ["n1", "0", "s2", "s1"] }).problems.some((p) => p.kind === "joined"), "the secondary's ends swapped");
+  const bad = wireCurrents(L, { ...I, "T.b1": -0.80, U: -0.80 });
+  assert.ok(bad.problems.some((p) => p.kind === "part" && /winding a1–b1/.test(p.text)), JSON.stringify(bad.problems));
+  assert.deepEqual(partPaths(L.parts[1], I), [{ sub: "1", a: "a1", b: "b1", i: 0.84 }, { sub: "2", a: "a2", b: "b2", i: -0.19 }]);
+  // the existing transformer kind keeps its behaviour: no winding check is added to it
+  assert.deepEqual(partProblems({ id: "T", kind: "transformer" }, { "T.a1": 1, "T.b1": 0 }), []);
 });

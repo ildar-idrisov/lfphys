@@ -52,6 +52,9 @@ def _close(a, b, rel, scale=None):
     ("block_vc_10_1_9", ("eta",), "74.0 %"), ("block_vc_10_1_9", ("P0",), "1.60 W"),
     ("block_vc_10_1_9", ("uk",), "uk 24 %"), ("block_vc_10_1_9", ("noload_factor",), "1.25 times"),
     ("tek_afg1022", ("r_out",), "50 Ω typical"), ("tek_afg1022", ("rise",), "< 12 ns"),
+    ("mitutoyo_103_137", ("range",), "range 0 - 25 mm"), ("mitutoyo_103_137", ("graduation",), "graduation 0.01 mm"),
+    ("mitutoyo_103_137", ("mpe",), "±2 µm"), ("mitutoyo_103_137", ("force",), "5 - 10 N"),
+    ("mitutoyo_103_137", ("flatness",), "flatness 0.6 µm"), ("mitutoyo_103_137", ("parallelism",), "parallelism 2 µm"),
 ])
 def test_every_catalogue_value_is_the_quoted_one(key, path, text):
     e = M.INSTRUMENTS[key]
@@ -62,7 +65,9 @@ def test_every_catalogue_value_is_the_quoted_one(key, path, text):
               "< 5.8 ns": 5.8e-9, "17.0 pF": 17.0e-12, "110 pF": 110e-12, "200 MHz": 200e6,
               "0 to 8 V at 0 to 3 A": (8.0, 3.0), "0 to 15 V at 0 to 2 A": (15.0, 2.0),
               "0.01 % plus 2 mV": (1e-4, 2e-3), "74.0 %": 0.74, "1.60 W": 1.60, "uk 24 %": 0.24,
-              "1.25 times": 1.25, "50 Ω typical": 50.0, "< 12 ns": 12e-9}[text]
+              "1.25 times": 1.25, "50 Ω typical": 50.0, "< 12 ns": 12e-9, "range 0 - 25 mm": (0.0, 25e-3),
+              "graduation 0.01 mm": 0.01e-3, "±2 µm": 2e-6, "5 - 10 N": (5.0, 10.0), "flatness 0.6 µm": 0.6e-6,
+              "parallelism 2 µm": 2e-6}[text]
     v = e["data"]
     for k in path:
         v = v[k]
@@ -323,15 +328,19 @@ def test_ac_conversions_of_a_sine_and_a_half_wave_rectified_sine():
 def test_ac_readings_with_ranges_accuracy_and_flags():
     t = np.linspace(0, 0.02, 20001)
     s = 9 * math.sqrt(2) * np.sin(2 * np.pi * 50 * t)
-    r = F87.read_ac(t, s, 0, 0.02)
+    r = F87.read_ac(t, s, 0, 0.02, frequency=50.0)
     assert r.text == "9.00" and r.range == 60.0 and r.flags == ()
     assert r.err_high == pytest.approx(0.007 * r.value + 0.02, rel=1e-12)
-    r = F83.read_ac(t, s, 0, 0.02)
+    r = F83.read_ac(t, s, 0, 0.02, frequency=50.0)
     assert r.text == "9.00" and r.err_high == pytest.approx(0.005 * r.value + 0.02, rel=1e-12)
     r = F87.read_ac(t, s, 0, 0.02, frequency=300.0)
     assert r.err_high == pytest.approx(0.010 * r.value + 0.04, rel=1e-12)
+    # [error in earlier] (EX4 E-M4) 9 V at 8 kHz was «unspecified» from the unbordered 2005 table: the 60 V range is
+    # specified to 20 kHz, ±(2.0 % + 20) (Calibration Manual Supplement, Table 2); beyond 20 kHz nothing is
     r = F87.read_ac(t, s, 0, 0.02, frequency=8000.0)
-    assert r.err_high is None and "unspecified" in r.flags
+    assert r.err_high == pytest.approx(0.020 * r.value + 0.20, rel=1e-12) and r.flags == ()
+    r = F87.read_ac(t, s, 0, 0.02, frequency=25000.0)
+    assert r.err_high is None and "unspecified" in r.flags and "outside_band" in r.flags
     # a square: non-sinusoidal, the typical addition −(2 % Rdg + 2 % full scale) on the low side
     tq = np.array([0, 0.25, 0.25, 0.75, 0.75, 1.0]) * 0.02
     r = F87.read_ac(tq, np.array([2.0, 2, -2, -2, 2, 2]), 0, 0.02, frequency=50.0)
@@ -339,17 +348,18 @@ def test_ac_readings_with_ranges_accuracy_and_flags():
     assert r.err_low == pytest.approx(r.err_high + 0.02 * 2.0 + 0.02 * 6.0)
     # a narrow pulse train: crest factor above 3 at full scale
     tp = np.array([0, 0.004, 0.004, 0.0042, 0.0042, 0.02])
-    r = F87.read_ac(tp, np.array([0, 0, 50.0, 50.0, 0, 0]), 0, 0.02, range=6.0)
+    r = F87.read_ac(tp, np.array([0, 0, 50.0, 50.0, 0, 0]), 0, 0.02, frequency=50.0, range=6.0)
     assert "crest_factor" in r.flags
-    r = F87.read_ac(t, 0.01 * s, 0, 0.02, range=6.0)
-    assert "below_3_percent" in r.flags
+    r = F87.read_ac(t, 0.01 * s, 0, 0.02, frequency=50.0, range=6.0)
+    assert "below_valid_fraction" in r.flags
     # [error in earlier] (EX3 s32): a constant signal (a supply's DC on the AC function) raised ZeroDivisionError
     # (its ms − mean² left ~1e-8 V of rounding, its mean |x − mean| exactly 0); the ac-coupled reading is 0, below the
     # specification's 3 % of range
     for meter in (F87, F83):
         tc = np.linspace(0, 0.02, 2001)
         r = meter.read_ac(tc, np.full(tc.size, 13.94), 0, 0.02, frequency=50.0)
-        assert r.value == 0.0 and r.shown == 0.0 and "below_3_percent" in r.flags and "non_sinusoidal" not in r.flags
+        assert r.value == 0.0 and r.shown == 0.0 and "non_sinusoidal" not in r.flags
+        assert ("below_valid_fraction" in r.flags) == (meter is F87)
         assert M.window_stats(tc, np.full(tc.size, 13.94), 0, 0.02)["ac_rms"] == 0.0
     # the deviations' formula on a large offset: a 1 mV triangle on 10 kV (ms − mean² lost 3 % of it to rounding)
     t2 = np.array([0, 0.25, 0.75, 1.0]) * 0.02
@@ -570,6 +580,286 @@ def test_the_generator_doubles_its_emf_for_a_50_ohm_setting_and_its_50_ohms_chan
     assert code_of(e.value) == "instrument.bad_setting"
 
 
+# ---------------------------------------------------------------------------------------------------- EX4 E-M4
+
+# every cell of the 87V's AC volts table, Fluke 80 Series V Calibration Manual Supplement (PN 2102915, Issue 4, 11/08),
+# Change #3 «replace Table 2» (each cell bordered): (range, a frequency inside the cell, (% of reading, counts) or None)
+ACV87 = [(0.6, 50.0, (0.7, 4)), (6.0, 50.0, (0.7, 2)), (60.0, 50.0, (0.7, 2)), (600.0, 50.0, (0.7, 2)),
+         (1000.0, 50.0, (0.7, 2)),
+         (0.6, 100.0, (1.0, 4)), (6.0, 300.0, (1.0, 4)), (60.0, 800.0, (1.0, 4)), (600.0, 35.0, (1.0, 4)),
+         (1000.0, 900.0, (1.0, 4)),
+         (0.6, 3000.0, (2.0, 4)), (6.0, 4000.0, (2.0, 4)), (60.0, 3000.0, (2.0, 4)), (600.0, 2000.0, (2.0, 4)),
+         (600.0, 3000.0, None), (1000.0, 2000.0, None),
+         (0.6, 10000.0, (2.0, 20)), (6.0, 15000.0, (2.0, 20)), (60.0, 19000.0, (2.0, 20)), (600.0, 10000.0, None),
+         (1000.0, 10000.0, None),
+         (6.0, 25.0, None), (6.0, 25000.0, None)]
+
+
+def _sine(rms, f=50.0, n=4001):
+    t = np.linspace(0.0, 1.0 / f, n)
+    return t, rms * math.sqrt(2.0) * np.sin(2.0 * np.pi * f * t)
+
+
+@pytest.mark.parametrize("rng, f, spec", ACV87)
+def test_the_87v_ac_volts_accuracy_is_the_calibration_supplements_table(rng, f, spec):
+    """A sine at half the range (above the 10 % footnote, inside 3–100 %) read with the range fixed: the error is
+    ±(% of reading + counts) of the cell, or none and «no specified accuracy» where the table says «unspecified» or has
+    no band."""
+    t, y = _sine(0.5 * rng)
+    r = F87.read_ac(t, y, 0.0, t[-1], frequency=f, range=rng)
+    if spec is None:
+        assert r.err_high is None and r.err_low is None and {"unspecified", "outside_band"} <= set(r.flags)
+        n = F87.note(r, frequency=f)
+        assert n is not None and n.msgid.startswith("no specified accuracy") and n.args["f"] == f
+    else:
+        assert r.err_high == pytest.approx(spec[0] / 100.0 * r.value + spec[1] * r.resolution, rel=1e-12)
+        assert r.flags == () and F87.note(r, frequency=f) is None
+
+
+def test_the_ten_percent_footnote_stands_on_the_5_to_20_khz_band_only():
+    """«[1] Below 10 % of range, add 12 counts.» (on the 5 - 20 kHz¹ column); [error in earlier] 6 counts were added at
+    every frequency."""
+    t, y = _sine(0.3)                                     # 5 % of the 6 V range
+    for f, (pct, cnt) in ((50.0, (0.7, 2)), (300.0, (1.0, 4)), (3000.0, (2.0, 4)), (10000.0, (2.0, 32))):
+        r = F87.read_ac(t, y, 0.0, t[-1], frequency=f, range=6.0)
+        assert r.err_high == pytest.approx(pct / 100.0 * r.value + cnt * 1e-3, rel=1e-12), f
+    t, y = _sine(0.7)                                     # 11.7 % of the 6 V range: no addition at 10 kHz
+    r = F87.read_ac(t, y, 0.0, t[-1], frequency=10000.0, range=6.0)
+    assert r.err_high == pytest.approx(0.02 * r.value + 20 * 1e-3, rel=1e-12)
+
+
+def test_below_3_percent_the_87v_has_no_specified_accuracy_and_the_83v_adds_its_counts():
+    t, y = _sine(0.12)                                    # 2 % of the 6 V range, 120 counts
+    r = F87.read_ac(t, y, 0.0, t[-1], frequency=50.0, range=6.0)
+    assert r.err_high is None and {"below_valid_fraction", "unspecified"} <= set(r.flags)
+    n = F87.note(r, frequency=50.0)
+    assert n.msgid.startswith("no specified accuracy: the reading is below") and n.args["p"] == pytest.approx(3.0)
+    r83 = F83.read_ac(t, y, 0.0, t[-1], frequency=50.0, range=6.0)    # «Below a reading of 200 counts, add 10 counts»
+    assert r83.err_high == pytest.approx(0.005 * r83.value + 12 * 1e-3, rel=1e-12)
+    assert "unspecified" not in r83.flags and F83.note(r83) is None
+    # AC amperes on the 87V below 3 % of the 400 mA range, and outside 45 Hz to 2 kHz
+    t, y = _sine(0.008)
+    r = F87.read_ac(t, y, 0.0, t[-1], quantity="A", frequency=50.0, range=0.4)
+    assert r.err_high is None and "below_valid_fraction" in r.flags
+    t, y = _sine(0.2)
+    r = F87.read_ac(t, y, 0.0, t[-1], quantity="A", frequency=3000.0, range=0.4)
+    assert r.err_high is None and "outside_band" in r.flags
+    n = F87.note(r, frequency=3000.0)
+    assert (n.args["lo"], n.args["hi"]) == (45.0, 2000.0)
+    assert F87.note(r).msgid.startswith("no specified accuracy: the frequency lies outside")
+
+
+@pytest.mark.parametrize("rng, frac", [(600e-6, 0.03), (6000e-6, 0.03), (0.06, 0.03), (0.4, 0.05), (6.0, 0.03),
+                                       (10.0, 0.15)])
+def test_the_87v_ac_amperes_are_valid_from_their_ranges_fraction(rng, frac):
+    """Review R-E4a M1: the Users Manual's footnote 2 (typed here from the manual, 80 Series V Users Manual, May 2004,
+    the AC current table): «valid from 3 % to 100 % of range, except 400 mA range (5 % to 100 % of range) and 10 A range
+    (15 % to 100 % or range)». A sine at 0.8 and at 1.2 times the range's limit: no accuracy below, the table's above.
+    Before the fix 0.4 A at 4 % read ±0.36 mA and 10 A at 10 % ±0.03 A with no flag: this test failed."""
+    assert F87.valid_fraction("A", rng) == frac and F87.valid_fraction("V", 6.0) == 0.03
+    assert F83.valid_fraction("A", rng) is None
+    term = "uA" if rng < 0.01 else ("mA" if rng < 1.0 else "A")
+    for k, specified in ((0.8, False), (1.2, True)):
+        t, y = _sine(k * frac * rng)
+        r = F87.read_ac(t, y, 0.0, t[-1], quantity="A", terminal=term, frequency=50.0, range=rng)
+        assert r.range == rng
+        if specified:
+            assert r.err_high == pytest.approx(0.01 * r.value + 2 * r.resolution, rel=1e-12) and r.flags == ()
+        else:
+            assert r.err_high is None and {"below_valid_fraction", "unspecified"} <= set(r.flags)
+            assert F87.note(r).args["p"] == pytest.approx(100.0 * frac)
+
+
+def test_an_ac_reading_needs_the_signals_frequency():
+    """Review R-E4a M3: the frequency is the signal's, not the window's: five 50 Hz periods read at 50 Hz are specified;
+    without a frequency the reading is refused (before: 1/(t1 − t0) = 10 Hz made it «no specified accuracy»)."""
+    t = np.linspace(0.0, 0.1, 50001)
+    y = 9 * math.sqrt(2) * np.sin(2 * np.pi * 50 * t)
+    r = F87.read_ac(t, y, 0.0, 0.1, frequency=50.0)
+    assert r.flags == () and r.err_high == pytest.approx(0.007 * r.value + 0.02, rel=1e-12)
+    for f in (None, 0.0, -50.0):
+        with pytest.raises(ValueError) as e:
+            F87.read_ac(t, y, 0.0, 0.1, frequency=f)
+        assert code_of(e.value) == "instrument.bad_setting"
+    with pytest.raises(TypeError):
+        F87.read_ac(t, y, 0.0, 0.1)                       # pylint: disable=missing-kwoa
+
+
+def test_the_specified_spans_of_the_ac_ranges():
+    assert F87.ac_span("V", 0.6) == (30.0, 20000.0) and F87.ac_span("V", 60.0) == (30.0, 20000.0)
+    assert F87.ac_span("V", 600.0) == (30.0, 2500.0) and F87.ac_span("V", 1000.0) == (30.0, 1000.0)
+    assert F83.ac_span("V", 60.0) == (30.0, 5000.0) and F83.ac_span("V", 600.0) == (30.0, 2500.0)
+    assert F83.ac_span("V", 1000.0) == (30.0, 1000.0) and F87.ac_span("A", 0.4) == (45.0, 2000.0)
+
+
+# --- the meters as parts
+
+def test_a_meter_part_puts_the_multimeters_own_elements_and_reads_like_it():
+    am = M.MeterPart(F87, "AM", "x", "y", role="ammeter", terminal="mA")
+    (e,) = am.elements()
+    (e0,) = F87.ammeter("AM", "x", "y", terminal="mA")
+    assert type(e) is type(e0) and e.nodes == e0.nodes and e.r == e0.r == 1.8 and e.curve_key == "dmm_b_44_100"
+    assert am.r == 1.8 and am.quantity == "A" and M.MeterPart(F87, "A2", "x", "y", role="ammeter", terminal="A").r == 0.03
+    vm = M.MeterPart(F87, "VM", "x", "y", role="voltmeter")
+    assert [type(x) for x in vm.elements()] == [K.Resistor] and vm.r == 10e6 and vm.quantity == "V"
+    vc = M.MeterPart(F87, "VM", "x", "y", role="voltmeter", capacitance=True)
+    assert [type(x) for x in vc.elements()] == [K.Resistor, K.Capacitor] and vc.elements()[1].C == 100e-12
+    for y in (0.2415, 0.7, -0.05):
+        assert am.reading(y) == F87.read_dc([0.0, 1.0], [y, y], quantity="A", terminal="mA", response=False)
+    assert vm.reading(4.7619) == F87.read_dc([0.0, 1.0], [4.7619] * 2, quantity="V", response=False)
+
+
+def test_chain_nodes_and_meters_in_series_reproduce_the_burdens_closed_form():
+    assert M.chain_nodes("s2", "a", 0) == ["a"] and M.chain_nodes("s2", "a", 1) == ["s2", "a"]
+    assert M.chain_nodes("s2", "a", 3) == ["s2", "c1", "c2", "a"]
+    U, R, ro = 3.5, 13.46, 0.01
+    for terminal in ("mA", "A"):
+        parts, nodes = M.in_series(F87, [("AM", "ammeter", {"terminal": terminal})], "s", "a")
+        assert nodes == ["s", "a"] and parts[0].a == "s" and parts[0].b == "a"
+        vm = M.MeterPart(F87, "VM", "a", "0", role="voltmeter")
+        c = K.Circuit()
+        c.add(K.VSource("V", "s", "0", K.DC(U), r_out=ro), *parts[0].elements(), K.Resistor("R", "a", "0", R),
+              *vm.elements())
+        d = c.dc()
+        Rl = R * 10e6 / (R + 10e6)
+        I = U / (ro + parts[0].r + Rl)
+        _close(float(parts[0].signal(d["v"], d["i"])), I, 1e-12)
+        _close(float(vm.signal(d["v"], d["i"])), I * Rl, 1e-12)
+    # a voltmeter and an ammeter both in series (s26's «voltmeter in series»): 0.35 µA through 10 MΩ
+    parts, nodes = M.in_series(F87, [("VM", "voltmeter", {}), ("AM", "ammeter", {"terminal": "A"})], "s", "a")
+    assert nodes == ["s", "c1", "a"]
+    c = K.Circuit()
+    c.add(K.VSource("V", "s", "0", K.DC(U)), *[x for p in parts for x in p.elements()], K.Resistor("R", "a", "0", R))
+    d = c.dc()
+    I = U / (10e6 + 0.03 + R)
+    _close(float(parts[1].signal(d["v"], d["i"])), I, 1e-12)
+    _close(float(parts[0].signal(d["v"], d["i"])), I * 10e6, 1e-12)
+
+
+def test_the_display_through_chunks_is_the_display_of_the_whole_run_to_the_last_bit():
+    rng = np.random.default_rng(7)
+    t = np.cumsum(rng.uniform(1e-4, 3e-2, 400))
+    x = np.sin(9.0 * t) + 0.2 * rng.standard_normal(t.size)
+    tau = F87.response_tau("dc")
+    whole = M.first_order(t, x, tau)
+    for cuts in ([1, 2, 3], [57, 58, 200, 399], list(range(1, 400, 13))):
+        d = M.Display(tau)
+        out = [d.push(t[a:b], x[a:b]) for a, b in zip([0] + cuts, cuts + [t.size])]
+        np.testing.assert_array_equal(np.concatenate(out), whole)
+        np.testing.assert_array_equal(d.y, whole)
+    assert M.Display(tau).push([], []).size == 0
+
+
+def test_the_display_of_a_streamed_transient_follows_the_voltage_it_measures():
+    """A voltmeter on a charging RC (the run delivered by ``Transient.advance`` in chunks): its display is one pole
+    behind the capacitor's voltage, u(t) = U(1 − (τ e^(−t/τ) − τ_m e^(−t/τ_m))/(τ − τ_m)) (closed form)."""
+    R, C, U = 1e5, 2e-6, 5.0
+    vm = M.MeterPart(F87, "VM", "b", "0", role="voltmeter")
+    c = K.Circuit()
+    c.add(K.VSource("V", "a", "0", K.Step(0.0, 0.0, U)), K.Resistor("R", "a", "b", R), K.Capacitor("C", "b", "0", C),
+          *vm.elements())
+    tp = np.linspace(0.0, 1.0, 2001)
+    tr = c.transient(1.0, t_points=tp, reltol=1e-10, vabstol=1e-13)
+    disp = M.Display(F87.response_tau("dc"))
+    ts = []
+    for t_to in (0.013, 0.2, 0.2005, 0.61, 1.0):
+        ch = tr.advance(t_to)
+        disp.push(ch["t"], vm.signal(ch["v"], ch["i"]))
+        ts.append(np.asarray(ch["t"]))
+    ts = np.concatenate(ts)
+    Rp = R * 10e6 / (R + 10e6)
+    Uinf, tau, tm = U * 10e6 / (R + 10e6), Rp * C, F87.response_tau("dc")
+    k = ts > 0
+    u = Uinf * (1.0 - (tau * np.exp(-ts[k] / tau) - tm * np.exp(-ts[k] / tm)) / (tau - tm))
+    assert np.max(np.abs(disp.y[k] - u)) < 2e-6 * U          # the linear display of the sampled run, exact on segments
+
+
+# --- the earth
+
+def test_the_returns_of_the_instruments_are_their_documents():
+    assert M.return_kind("tek_afg1022") == "earth" and M.return_kind("tek_tds2002b") == "earth"
+    for k in ("agilent_e3610a", "fluke_87v", "fluke_83v", "block_vc_10_1_9"):
+        assert M.return_kind(k) == "floating"
+        assert M.INSTRUMENTS[k]["data"]["return"] == "floating"
+    assert "No floating ground, signal ground connected to chassis ground" in M.RETURNS["tek_afg1022"][1]
+    assert "Connect the probe reference lead to earth ground only." in M.RETURNS["tek_tds2002b"][1]
+    assert M.earth_bonds("PE", {"agilent_e3610a": "x", "fluke_87v": "y"}, r=0.1) == []
+    two = M.earth_bonds("PE", [("tek_tds2002b", "n"), ("tek_tds2002b", "m"), ("fluke_87v", "x")], r={"tek_tds2002b": 0.2},
+                        inductance=1e-6)
+    assert [(e.name, e.nodes, type(e), e.dcr, e.L) for e in two] == [
+        ("PE.0.tek_tds2002b", ("n", "pe"), K.Inductor, 0.2, 1e-6), ("PE.1.tek_tds2002b", ("m", "pe"), K.Inductor, 0.2, 1e-6)]
+
+
+def test_a_probe_reference_away_from_the_generators_return_shorts_the_part_between_through_the_earth():
+    """DC: the generator (50 Ω, its return at node 0) → R1 → R2 → R3 → 0, CH2's tip on the R1–R2 node, its reference
+    clip on the R2–R3 node: R3 is in parallel with the two earth paths (closed form); the clip at 0 changes nothing."""
+    E, R1, R2, R3, re = 2.0, 10.0, 47.0, 9.5, 0.05
+    scope, gen = M.Oscilloscope(), M.FunctionGenerator()
+    Rp = 10e6
+
+    def run(ref):
+        c = K.Circuit()
+        c.add(*gen.elements("G", "g", "0", waveform=K.DC(E), load_setting="highz"), K.Resistor("R1", "g", "m", R1),
+              K.Resistor("R2", "m", "n", R2), K.Resistor("R3", "n", "0", R3), *scope.probe("P2", "m", ref),
+              *M.earth_bonds("PE", {"tek_afg1022": "0", "tek_tds2002b": ref}, r=re))
+        return c.dc()
+
+    par = lambda a, b: a * b / (a + b)
+    d = run("n")
+    I = E / (50.0 + R1 + par(R2, Rp) + par(R3, 2 * re))
+    _close(d["v"]["n"], I * par(R3, 2 * re), 1e-11)
+    _close(d["v"]["m"], I * (par(R3, 2 * re) + par(R2, Rp)), 1e-11)
+    _close(d["i"]["PE.tek_tds2002b"], d["v"]["n"] / (2 * re), 1e-9)   # node n to the earth, the earth to 0
+    assert d["v"]["n"] < 0.02 * E * R3 / (50.0 + R1 + R2 + R3)        # R3 all but shorted: 1.1 % of its voltage
+    d0 = run("0")                                                       # the clip at the generator's return
+    vm = E * par(R2 + R3, Rp) / (50.0 + R1 + par(R2 + R3, Rp))
+    _close(d0["v"]["n"], vm * R3 / (R2 + R3), 1e-11)
+    assert abs(d0["i"]["PE.tek_tds2002b"]) < 1e-15
+
+
+@pytest.mark.parametrize("f", [200.0, 838.8, 3000.0])
+def test_the_earth_loop_in_a_series_rlc_against_its_phasor_closed_form(f):
+    """S46's way 5: the generator → 10 Ω → the coil (36 mH, 9.5 Ω) → 1 µF → the generator's return, CH2's reference clip
+    at the coil's far end: the capacitor is in parallel with the two earth paths (each 0.05 Ω and 1 µH), the probe
+    (10 MΩ ∥ 17 pF) across the coil; the AC solution against the phasor closed form."""
+    R, L, Rl, C, re, le = 10.0, 36e-3, 9.5, 1e-6, 0.05, 1e-6
+    pr = M.INSTRUMENTS["tek_p2220"]["data"][10]
+    c = K.Circuit()
+    c.add(K.VSource("G", "g", "0", 0.0, r_out=M.INSTRUMENTS["tek_afg1022"]["data"]["r_out"], ac=1.0),
+          K.Resistor("R", "g", "m", R), K.Inductor("L", "m", "n", L, dcr=Rl), K.Capacitor("C", "n", "0", C),
+          *M.Oscilloscope().probe("P2", "m", "n"),
+          *M.earth_bonds("PE", {"tek_afg1022": "0", "tek_tds2002b": "n"}, r=re, inductance=le))
+    a = c.ac([f])
+    w = 2 * math.pi * f
+    par = lambda x, y: x * y / (x + y)
+    Zmn = par(Rl + 1j * w * L, par(pr["R"], 1 / (1j * w * pr["C"])))
+    Zn0 = par(1 / (1j * w * C), 2 * (re + 1j * w * le))
+    I = 1.0 / (50.0 + R + Zmn + Zn0)
+    vn = complex(a["v"]["n"][0])
+    assert abs(vn - I * Zn0) <= 1e-10 * abs(I * Zn0)
+    assert abs(complex(a["v"]["m"][0]) - I * (Zmn + Zn0)) <= 1e-10 * abs(I * (Zmn + Zn0))
+    # against the circuit with the clip at the return: the capacitor's voltage is gone
+    Z0 = 50.0 + R + Rl + 1j * w * L + 1 / (1j * w * C)
+    assert abs(vn) < 0.05 * abs(1 / (1j * w * C) / Z0)
+
+
+# --- the micrometer
+
+def test_the_micrometer_reads_to_its_graduation_with_its_maximum_permissible_error():
+    """The reading is the nearest graduation; its band is the MPE (±2 µm) plus half a graduation (±5 µm) and contains
+    the true diameter everywhere (review R-E4a M2: with the MPE alone a true 0.3549 mm read «0.35 ± 0.002 mm», 2.9 µm
+    outside, and this test's sweep failed)."""
+    m = M.Micrometer()
+    for d, text in ((0.5e-3, "0.50"), (0.354e-3, "0.35"), (0.356e-3, "0.36"), (0.0, "0.00"), (25e-3, "25.00"),
+                    (0.7e-3, "0.70"), (1.0e-3, "1.00")):
+        r = m.read(d)
+        assert r.text == text and r.unit == "mm" and r.resolution == 1e-5 and r.err_high == r.err_low == pytest.approx(7e-6, rel=1e-12), d
+        assert abs(r.shown - d) <= 0.5e-5 * (1 + 1e-9) and r.value == d and r.flags == ()
+    for d in np.linspace(0.300e-3, 0.400e-3, 10001):
+        r = m.read(float(d))
+        assert r.shown - r.err_low <= d <= r.shown + r.err_high, d
+
+
 # ---------------------------------------------------------------------------------------------------- refusals
 
 @pytest.mark.parametrize("call", [
@@ -581,6 +871,12 @@ def test_the_generator_doubles_its_emf_for_a_50_ohm_setting_and_its_50_ohms_chan
     lambda: M.Oscilloscope().trace([0, 1e-6], [0, 0], s_div=1e-3), lambda: M.LabSupply(range="30V"),
     lambda: M.transformer_equivalent("tek_afg1022"), lambda: M.clearing_time("dmm_x", 1.0),
     lambda: M.first_order([1, 0], [0, 0], 1.0), lambda: M.window_stats([0, 1], [0, 0], 0.5, 2.0),
+    lambda: M.MeterPart(F87, "X", "a", "b", role="ohmmeter"),
+    lambda: M.MeterPart(F87, "X", "a", "b", role="ammeter", terminal="B"), lambda: M.chain_nodes("a", "b", -1),
+    lambda: M.Display(0.0), lambda: M.return_kind("tek_x"), lambda: F87.ac_span("W", 6.0),
+    lambda: M.earth_bonds("E", {"tek_afg1022": "0"}, r=0.0),
+    lambda: M.earth_bonds("E", {"tek_afg1022": "0"}, r=0.1, inductance=-1e-6),
+    lambda: M.Micrometer("fluke_87v"), lambda: M.Micrometer().read(26e-3), lambda: M.Micrometer().read(-1e-6),
 ])
 def test_refusals_carry_their_code(call):
     with pytest.raises(ValueError) as e:

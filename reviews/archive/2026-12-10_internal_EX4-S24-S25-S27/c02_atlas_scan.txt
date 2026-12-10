@@ -1,0 +1,180 @@
+=== s24_ohms_law: build code_hash 9f5652105260 — working tree 9f5652105260 (same); recorder_hash aafb8a22ae628bcb; made 2026-12-10T02:12:30+00:00
+  atlas explore: 96 points, 1 refused, 2.059 MB (largest point 37.6 kB), CPU 83 s; checks {'ok': 711, 'info': 382}
+    refusal: PR02 R1: the film reaches the sheet's maximum of 250 °C at t = 0 s; beyond it the sheet gives no resistance. What to change: take a larger resistor or a lower voltage: a PR02 is rated 2 W
+    smallest margin tellegen: 1.000 of tol (|value| 1.83e-13, tol 1e-09, point 61)
+    smallest margin cold: 1.000 of tol (|value| 9.68e-12, tol 1e-05, point 22)
+    smallest margin resistive: 1.000 of tol (|value| 9.68e-12, tol 1e-05, point 22)
+    smallest margin energy: 1.000 of tol (|value| 1.72e-14, tol 1e-07, point 61)
+    smallest margin ohm: 1.000 of tol (|value| 0, tol 1e-09, point 0)
+  atlas lab.iu: 576 points, 4 refused, 1.316 MB (largest point 2.7 kB), CPU 55 s; checks {'ok': 5148, 'info': 1144}
+    refusal: PR02 R1: the film reaches the sheet's maximum of 250 °C at t = 0 s; beyond it the sheet gives no resistance. What to change: take a larger resistor or a lower voltage: a PR02 is rated 2 W
+    refusal: PR02 R1: the film reaches the sheet's maximum of 250 °C at t = 0.00815578 s; beyond it the sheet gives no resistance. What to change: take a larger resistor or a lower voltage: a PR02 is rated 2 W
+    smallest margin cold: 0.601 of tol (|value| 3.99e-06, tol 1e-05, point 35)
+    smallest margin resistive: 0.601 of tol (|value| 3.99e-06, tol 1e-05, point 35)
+    smallest margin tellegen: 0.739 of tol (|value| 1.39e-07, tol 5.34e-07, point 530)
+    smallest margin energy: 0.739 of tol (|value| 1.39e-07, tol 5.34e-07, point 530)
+    smallest margin ohm: 1.000 of tol (|value| 0, tol 1e-09, point 0)
+  atlas lab.wire: 112 points, 0 refused, 0.800 MB (largest point 13.9 kB), CPU 132 s; checks {'ok': 1007, 'info': 512}
+    smallest margin resistive: 0.014 of tol (|value| 9.86e-06, tol 1e-05, point 79)
+    smallest margin tellegen: 0.988 of tol (|value| 1.2e-11, tol 1e-09, point 3)
+    smallest margin ohmmeter: 0.999 of tol (|value| 6.98e-10, tol 1e-06, point 3)
+    smallest margin energy: 1.000 of tol (|value| 2.88e-12, tol 1e-07, point 81)
+    smallest margin cold: 1.000 of tol (|value| 7.06e-11, tol 1e-05, point 1)
+  atlas lab.rheostat: 66 points, 0 refused, 0.168 MB (largest point 2.6 kB), CPU 7 s; checks {'ok': 592, 'info': 264, 'na': 2}
+    smallest margin tellegen: 1.000 of tol (|value| 4.03e-13, tol 1e-09, point 49)
+    smallest margin energy: 1.000 of tol (|value| 4.03e-13, tol 1e-07, point 49)
+    smallest margin cold: 1.000 of tol (|value| 1.52e-11, tol 1e-05, point 56)
+    smallest margin resistive: 1.000 of tol (|value| 1.52e-11, tol 1e-05, point 56)
+    smallest margin ohm: 1.000 of tol (|value| 0, tol 1e-09, point 0)
+  recording ohm: 0.058 MB, checks {'ok': 16, 'failed': 0, 'expected': 0, 'info': 4, 'na': 0}, captions 4, worlds 4
+  recording warm: 0.064 MB, checks {'ok': 8, 'failed': 0, 'expected': 0, 'info': 4, 'na': 0}, captions 4, worlds 2
+  recording pair: 0.043 MB, checks {'ok': 12, 'failed': 0, 'expected': 0, 'info': 5, 'na': 0}, captions 3, worlds 3
+  world total 4.508 MB, CPU 281 s
+  [ohm] 4 worlds, 120 frames; failed checks []
+    caption at 0: The 0.5 mm constantan wire, 1 m long, on 1 V: the ammeter reads 0.391 A.
+    caption at 3: On 2 V: 0.781 A — twice the voltage, twice the current.
+    caption at 6: On 4 V: 1.562 A.
+    caption at 9: On 6 V: 2.343 A. U/I stays 2.50 Ω: Ohm's law, I = U/R, for a constantan wire.
+    world 0: 30 frames, last t 2.9: {'t_s': 2.9, 'U_V': 0.975, 'I_A': 0.391, 'T_el': 21.3888, 'R_el': 2.49557}; readings {'VM': '0.975 V', 'AM': '0.391 A'}
+    world 1: 30 frames, last t 2.9: {'t_s': 2.9, 'U_V': 1.949, 'I_A': 0.781, 'T_el': 25.4985, 'R_el': 2.495624}; readings {'VM': '1.949 V', 'AM': '0.781 A'}
+    world 2: 30 frames, last t 2.9: {'t_s': 2.9, 'U_V': 3.898, 'I_A': 1.562, 'T_el': 41.6765, 'R_el': 2.495748}; readings {'VM': '3.898 V', 'AM': '1.562 A'}
+    world 3: 30 frames, last t 2.9: {'t_s': 2.9, 'U_V': 5.847, 'I_A': 2.343, 'T_el': 68.1963, 'R_el': 2.495705}; readings {'VM': '5.847 V', 'AM': '2.343 A'}
+  [warm] 2 worlds, 200 frames; failed checks []
+    caption at 0: The brass wire on 1 V: 2.460 A after the first second.
+    caption at 4: It warms to 47.5 °C in 30 s and its resistance grows by another 4.1 %: the current falls to 2.378 A. Ohm's law holds «under constant physical conditions».
+    caption at 10: The thin constantan wire, 0.35 mm, at the supply's 2 A limit (the 15 V range).
+    caption at 14: It reaches 250 °C — a hot wire — yet its resistance changes by only -0.24 %: constantan is made for that.
+    world 0: 100 frames, last t 29.7: {'t_s': 29.7, 'U_V': 0.845, 'I_A': 2.378, 'T_el': 47.5209, 'R_el': 0.3554156}; readings {'VM': '0.845 V', 'AM': '2.378 A'}
+    world 1: 100 frames, last t 29.7: {'t_s': 29.7, 'U_V': 10.16, 'I_A': 2.0, 'T_el': 249.711, 'R_el': 5.080599}; readings {'VM': '10.16 V', 'AM': '2.000 A'}
+  [pair] 3 worlds, 90 frames; failed checks []
+    caption at 0: One 0.7 mm constantan wire, 1 m: R = U/I = 1.27 Ω.
+    caption at 3: Two of them in series, 2 m: 2.55 Ω — twice the length, twice the resistance.
+    caption at 6: Two side by side, twice the cross-section: 0.64 Ω — half the resistance.
+    world 0: 30 frames, last t 2.9: {'t_s': 2.9, 'U_V': 0.951, 'I_A': 0.747, 'T_el': 21.3833, 'R_el': 1.27325}; readings {'VM': '0.951 V', 'AM': '0.747 A'}
+    world 1: 30 frames, last t 2.9: {'t_s': 2.9, 'U_V': 0.975, 'I_A': 0.383, 'T_el': 20.365, 'R_el': 2.546485}; readings {'VM': '0.975 V', 'AM': '0.383 A'}
+    world 2: 30 frames, last t 2.9: {'t_s': 2.9, 'U_V': 0.907, 'I_A': 1.425, 'T_el': 21.2582, 'R_el': 0.6366245}; readings {'VM': '0.907 V', 'AM': '1.425 A'}
+=== s25_connections: build code_hash e6b56504db68 — working tree e6b56504db68 (same); recorder_hash aafb8a22ae628bcb; made 2026-12-10T01:23:20+00:00
+  atlas explore: 675 points, 279 refused, 0.920 MB (largest point 2.7 kB), CPU 204 s; checks {'ok': 2745, 'info': 2142}
+    refusal: a series connection has no branches: one current flows through R1, R2 and the main line. What to change: put the ammeter in the main line
+    refusal: in this connection R1 lies in the main line: its current is the main line's. What to change: put the ammeter in the main line, or in the branch of R2 or R3
+    refusal: this connection has no R3: it has R1, R2. What to change: put the ammeter in the main line or in a branch of the connection
+    refusal: this connection has no R3: it has R1, R2. What to change: put the voltmeter across a resistor of the connection or across the whole of it
+    smallest margin tellegen: 0.691 of tol (|value| 2.48e-09, tol 8.01e-09, point 533)
+    smallest margin I: 0.798 of tol (|value| 2.02e-08, tol 1e-07, point 624)
+    smallest margin AM: 0.932 of tol (|value| 6.81e-09, tol 1e-07, point 211)
+    smallest margin energy: 0.979 of tol (|value| 2.12e-08, tol 1e-06, point 624)
+    smallest margin VM: 1.000 of tol (|value| 7.64e-16, tol 1e-07, point 497)
+    smallest margin I_R1: 1.000 of tol (|value| 7.18e-16, tol 1e-07, point 495)
+  atlas lab.series: 54 points, 0 refused, 0.140 MB (largest point 2.6 kB), CPU 25 s; checks {'ok': 324, 'info': 216}
+    smallest margin tellegen: 0.600 of tol (|value| 4.47e-09, tol 1.12e-08, point 46)
+    smallest margin I: 0.781 of tol (|value| 2.19e-08, tol 1e-07, point 23)
+    smallest margin energy: 0.975 of tol (|value| 2.46e-08, tol 1e-06, point 23)
+    smallest margin I_R1: 1.000 of tol (|value| 7.41e-16, tol 1e-07, point 45)
+    smallest margin VM: 1.000 of tol (|value| 5.96e-16, tol 1e-07, point 19)
+    smallest margin I_R2: 1.000 of tol (|value| 4.52e-16, tol 1e-07, point 52)
+  atlas lab.parallel: 162 points, 0 refused, 0.449 MB (largest point 3.1 kB), CPU 118 s; checks {'ok': 1134, 'info': 972}
+    smallest margin I: 0.941 of tol (|value| 5.88e-09, tol 1e-07, point 125)
+    smallest margin AM: 0.968 of tol (|value| 3.17e-09, tol 1e-07, point 122)
+    smallest margin tellegen: 0.989 of tol (|value| 1.1e-11, tol 1e-09, point 150)
+    smallest margin energy: 0.994 of tol (|value| 5.89e-09, tol 1e-06, point 125)
+    smallest margin I_R1: 1.000 of tol (|value| 5.27e-16, tol 1e-07, point 117)
+    smallest margin I_R2: 1.000 of tol (|value| 4.48e-16, tol 1e-07, point 111)
+  atlas lab.mixed: 540 points, 0 refused, 1.599 MB (largest point 3.3 kB), CPU 302 s; checks {'ok': 4320, 'info': 3780}
+    smallest margin tellegen: 0.612 of tol (|value| 2.09e-08, tol 5.39e-08, point 506)
+    smallest margin I: 0.798 of tol (|value| 2.02e-08, tol 1e-07, point 74)
+    smallest margin AM: 0.913 of tol (|value| 8.68e-09, tol 1e-07, point 167)
+    smallest margin energy: 0.979 of tol (|value| 2.12e-08, tol 1e-06, point 74)
+    smallest margin I_R3: 1.000 of tol (|value| 7.71e-16, tol 1e-07, point 504)
+    smallest margin VM: 1.000 of tol (|value| 7.64e-16, tol 1e-07, point 6)
+  recording story: 0.071 MB, checks {'ok': 63, 'failed': 0, 'expected': 0, 'info': 54, 'na': 0}, captions 8, worlds 9
+  world total 3.180 MB, CPU 653 s
+  [story] 9 worlds, 270 frames; failed checks []
+    caption at 0: R1 = 10 Ω and R2 = 20 Ω in series on 6 V, a voltmeter across R1 and an ammeter in the main line. The switch closes; the meters' displays settle in a few tenths of a second.
+    caption at 2: The voltmeter across R1 reads 1.885 V, the ammeter in the main line 188.5 mA.
+    caption at 5: Moved across R2, the voltmeter reads 3.769 V.
+    caption at 8: Across both: 5.654 V; 1.885 + 3.769 = 5.654 V. One current flows through both, and the voltages add.
+    caption at 11: The same with two resistors of 1 MΩ: across R1 the voltmeter reads 2.857 V, not half of 6 V.
+    caption at 17: Across both 6.000 V, but 2.857 + 2.857 = 5.714 V, 4.8 % less. The voltmeter's own 10 MΩ in parallel with 1 MΩ lowers the voltage it measures: the meter has changed the circuit.
+    caption at 20: R1 and R2 in parallel on 3 V: the ammeter on its mA input in the main line reads 352.9 mA.
+    caption at 26: In the branch of R1 it read 253.0 mA, in the branch of R2 136.9 mA: together 389.9 mA, 10.5 % more than in the main line. Wherever it is put, the mA input's 1.8 Ω changes the circuit.
+    world 0: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 1.885, 'I_A': 0.1885, 'I': 0.1884698}; readings {'VM': '1.885 V', 'AM': '188.5 mA'}
+    world 1: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 3.769, 'I_A': 0.1885, 'I': 0.18847}; readings {'VM': '3.769 V', 'AM': '188.5 mA'}
+    world 2: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 5.654, 'I_A': 0.1885, 'I': 0.1884703}; readings {'VM': '5.654 V', 'AM': '188.5 mA'}
+    world 3: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 2.857, 'I_A': 3.1e-06, 'I': 3.142692e-06}; readings {'VM': '2.857 V', 'AM': '3.1 µA'}
+    world 4: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 2.857, 'I_A': 3.1e-06, 'I': 3.142692e-06}; readings {'VM': '2.857 V', 'AM': '3.1 µA'}
+    world 5: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 6.0, 'I_A': 3.6e-06, 'I': 3.599784e-06}; readings {'VM': '6.000 V', 'AM': '3.6 µA'}
+    world 6: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 2.352, 'I_A': 0.3529, 'I': 0.3528618}; readings {'VM': '2.352 V', 'AM': '352.9 mA'}
+    world 7: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 2.986, 'I_A': 0.253, 'I': 0.4023267}; readings {'VM': '2.986 V', 'AM': '253.0 mA'}
+    world 8: 30 frames, last t 1.45: {'t_s': 1.45, 'U_V': 2.985, 'I_A': 0.1369, 'I': 0.4353763}; readings {'VM': '2.985 V', 'AM': '136.9 mA'}
+=== s27_emf_internal_resistance: build code_hash b0c5396e9e90 — working tree b0c5396e9e90 (same); recorder_hash aafb8a22ae628bcb; made 2026-12-10T01:07:00+00:00
+  atlas explore: 112 points, 0 refused, 0.972 MB (largest point 14.3 kB), CPU 101 s; checks {'ok': 452, 'info': 141}
+    smallest margin i_1: 0.559 of tol (|value| 0.000398, tol 0.000903, point 52)
+    smallest margin energy: 0.707 of tol (|value| 8.78e-07, tol 3e-06, point 21)
+    smallest margin i_1e-06: 0.774 of tol (|value| 2.26e-09, tol 1e-08, point 52)
+    smallest margin tellegen: 1.000 of tol (|value| 2.66e-13, tol 1e-09, point 56)
+    smallest margin limit: 1.000 of tol (|value| 0, tol 1e-06, point 108)
+  atlas lab.ui: 84 points, 0 refused, 0.668 MB (largest point 14.2 kB), CPU 58 s; checks {'ok': 338, 'info': 72}
+    smallest margin energy: 0.756 of tol (|value| 7.31e-07, tol 3e-06, point 66)
+    smallest margin i_1: 0.921 of tol (|value| 8.74e-05, tol 0.00111, point 72)
+    smallest margin i_1e-06: 0.949 of tol (|value| 5.1e-10, tol 1e-08, point 12)
+    smallest margin tellegen: 1.000 of tol (|value| 2.98e-13, tol 1e-09, point 4)
+    smallest margin limit: 1.000 of tol (|value| 0, tol 1e-06, point 74)
+  atlas lab.short: 6 points, 0 refused, 0.061 MB (largest point 14.2 kB), CPU 4 s; checks {'ok': 25, 'info': 5}
+    smallest margin energy: 0.772 of tol (|value| 6.84e-07, tol 3e-06, point 0)
+    smallest margin i_1: 0.921 of tol (|value| 8.74e-05, tol 0.00111, point 0)
+    smallest margin i_1e-06: 0.949 of tol (|value| 5.1e-10, tol 1e-08, point 0)
+    smallest margin tellegen: 1.000 of tol (|value| 1.66e-14, tol 1e-09, point 1)
+    smallest margin limit: 1.000 of tol (|value| 0, tol 1e-06, point 2)
+  recording story: 0.115 MB, checks {'ok': 11, 'failed': 0, 'expected': 0, 'info': 3, 'na': 0}, captions 7, worlds 3
+  world total 1.816 MB, CPU 168 s
+  [story] 3 worlds, 714 frames; failed checks []
+    caption at 0: A fresh AA cell (Energizer E91) and 1 Ω of a rheostat. Before the switch closes the voltmeter on the cell reads 1.614 V: its EMF.
+    caption at 0.4: The switch closes: at once the voltage falls to 1.498 V and 1.41 A flows — the cell's ohmic resistance, 0.083 Ω, takes the difference. The meters' displays follow in about 0.1 s.
+    caption at 2: Then the voltage keeps falling as the cell polarises: 1.371 V after 1 s, so the cell now acts as 0.19 Ω.
+    caption at 6: Slower still: 1.358 V after 20 s — the charge drawn lowers the EMF itself.
+    caption at 9.8: The switch opens: the voltage jumps back by the ohmic part and recovers, 1.599 V after 1 s, not yet the EMF of the rested cell.
+    caption at 17.8: The lab supply set to 1.5 V on the same 1 Ω: 1.499 V. It does not sag: its output resistance is about 0.72 mΩ.
+    caption at 20.8: Shorted through the ammeter, the supply holds its current limit, 3 A, and its voltage falls to 0.193 V: E/I tells nothing about a regulated supply.
+    world 0: 534 frames, last t 40.8333: {'t_s': 40.8333333, 'U_V': 1.603, 'I_A': 0.0, 'U': 1.603039, 'I': 1.603039e-07, 'E': 1.61446, 'E_V': 1.614}; readings {'VM': '1.603 V', 'AM': '0.000 A'}
+    world 1: 90 frames, last t 0.148333: {'t_s': 0.148333333, 'U_V': 1.499, 'I_A': 1.279, 'U': 1.4989908, 'I': 1.4081872, 'E': 1.5, 'E_V': 1.5}; readings {'VM': '1.499 V', 'AM': '1.279 A'}
+    world 2: 90 frames, last t 0.148333: {'t_s': 0.148333333, 'U_V': 0.3135, 'I_A': 2.724, 'U': 0.19344827, 'I': 3.0, 'E': 1.5, 'E_V': 1.5}; readings {'VM': '0.3135 V', 'AM': '2.724 A'}
+
+(d) the rheostats' largest currents above PHYWE's safety note (0.95 A)
+  s27_emf_internal_resistance/explore: 23 points; the winding's largest current (A), rating:
+    (('fresh', 'r1', -20.0), 1.232, 2.2, 'info')
+    (('fresh', 'r1', 0.0), 1.331, 2.2, 'info')
+    (('fresh', 'r1', 21.0), 1.407, 2.2, 'info')
+    (('fresh', 'r1', 40.0), 1.438, 2.2, 'info')
+    (('fresh', 'r05', -20.0), 1.993, 2.2, 'info')
+    (('fresh', 'r05', 0.0), 2.263, 2.2, 'info')
+    (('fresh', 'r05', 21.0), 2.493, 2.2, 'info')
+    (('fresh', 'r05', 40.0), 2.592, 2.2, 'info')
+    (('half', 'r1', 0.0), 1.011, 2.2, 'info')
+    (('half', 'r1', 21.0), 1.11, 2.2, 'info')
+    (('half', 'r1', 40.0), 1.153, 2.2, 'info')
+    (('half', 'r05', -20.0), 1.336, 2.2, 'info')
+    (('half', 'r05', 0.0), 1.617, 2.2, 'info')
+    (('half', 'r05', 21.0), 1.887, 2.2, 'info')
+    (('half', 'r05', 40.0), 2.013, 2.2, 'info')
+    (('supply', 'r1', -20.0), 1.408, 2.2, 'info')
+    (('supply', 'r1', 0.0), 1.408, 2.2, 'info')
+    (('supply', 'r1', 21.0), 1.408, 2.2, 'info')
+    (('supply', 'r1', 40.0), 1.408, 2.2, 'info')
+    (('supply', 'r05', -20.0), 2.654, 2.2, 'info')
+    (('supply', 'r05', 0.0), 2.654, 2.2, 'info')
+    (('supply', 'r05', 21.0), 2.654, 2.2, 'info')
+    (('supply', 'r05', 40.0), 2.654, 2.2, 'info')
+  s27_emf_internal_resistance/lab.ui: 8 points; the winding's largest current (A), rating:
+    (('r1', 'cell', 'A', 'fresh'), 1.407, 2.2, 'info')
+    (('r1', 'cell', 'A', 'supply'), 1.408, 2.2, 'info')
+    (('r1', 'cell_am', 'A', 'fresh'), 1.407, 2.2, 'info')
+    (('r1', 'cell_am', 'A', 'supply'), 1.408, 2.2, 'info')
+    (('r05', 'cell', 'A', 'fresh'), 2.493, 2.2, 'info')
+    (('r05', 'cell', 'A', 'supply'), 2.654, 2.2, 'info')
+    (('r05', 'cell_am', 'A', 'fresh'), 2.493, 2.2, 'info')
+    (('r05', 'cell_am', 'A', 'supply'), 2.654, 2.2, 'info')
+
+(c) the budget (RULES.md §10: 6 MB an atlas, 12 MB a world)
+  s24_ohms_law: 4.51 MB, CPU 0.08 h
+  s25_connections: 3.18 MB, CPU 0.18 h
+  s27_emf_internal_resistance: 1.82 MB, CPU 0.05 h

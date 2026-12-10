@@ -1,0 +1,15 @@
+lab.rlc: 40 set-ups, 416 positions with a row, 184 without
+      70 × I_am: no specified accuracy: the reading is below 3 % of its range (the manual specifies this AC
+      67 × U_vm: no specified accuracy: the reading is below 3 % of its range (the manual specifies this AC
+      20 × I_am: no specified accuracy: 2038 Hz lies outside 45 Hz to 2000 Hz, where the manual specifies t
+      20 × I_am: no specified accuracy: 2472 Hz lies outside 45 Hz to 2000 Hz, where the manual specifies t
+      20 × I_am: no specified accuracy: 3000 Hz lies outside 45 Hz to 2000 Hz, where the manual specifies t
+    the browser check's path (cap over its values, the rest at {'cap': '1.0', 'res': '10.0', 'vmp': 'all', 'clp': 'return'}): 0.1: 2/7; 1.0: 7/7
+lab.period: 28 set-ups, 465 positions with a row, 0 without
+    the browser check's path (cap over its values, the rest at {'cap': '1.0', 'cr': 'none', 'chg': '10.0'}): 0.1: 7/7; 0.22: 7/7; 0.47: 7/7; 1.0: 7/7; 2.2: 7/7; 4.7: 5/5; 10.0: 2/2
+lab.ratio: 96 set-ups, 96 positions with a row, 0 without
+    the browser check's path (pri over its values, the rest at {'pri': '562_13', 'sec': '562_13', 'ld': 'open', 'v1p': 'coil'}): 562_18: row; 562_13: row; 562_14: row
+lab.currents: 24 set-ups, 18 positions with a row, 6 without
+       5 × I2_am: no specified accuracy: the reading is below 3 % of its range (the manual specifies this AC
+       3 × I1_am: no specified accuracy: the reading is below 3 % of its range (the manual specifies this AC
+    the browser check's path (pri over its values, the rest at {'pri': '562_13', 'sec': '562_13', 'ld': 'r1'}): 562_18: row; 562_13: row

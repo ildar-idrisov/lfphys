@@ -1,0 +1,17 @@
+        Before the fix 0.4 A at 4 % read ±0.36 mA and 10 A at 10 % ±0.03 A with no flag: this test failed."""
+        Before the fix 0.4 A at 4 % read ±0.36 mA and 10 A at 10 % ±0.03 A with no flag: this test failed."""
+        Before the fix 0.4 A at 4 % read ±0.36 mA and 10 A at 10 % ±0.03 A with no flag: this test failed."""
+        Before the fix 0.4 A at 4 % read ±0.36 mA and 10 A at 10 % ±0.03 A with no flag: this test failed."""
+        Before the fix 0.4 A at 4 % read ±0.36 mA and 10 A at 10 % ±0.03 A with no flag: this test failed."""
+        Before the fix 0.4 A at 4 % read ±0.36 mA and 10 A at 10 % ±0.03 A with no flag: this test failed."""
+        outside, and this test's sweep failed)."""
+E             comparison failed
+FAILED ../../t/test_instruments_electric.py::test_the_87v_ac_amperes_are_valid_from_their_ranges_fraction[0.0006-0.03]
+FAILED ../../t/test_instruments_electric.py::test_the_87v_ac_amperes_are_valid_from_their_ranges_fraction[0.006-0.03]
+FAILED ../../t/test_instruments_electric.py::test_the_87v_ac_amperes_are_valid_from_their_ranges_fraction[0.06-0.03]
+FAILED ../../t/test_instruments_electric.py::test_the_87v_ac_amperes_are_valid_from_their_ranges_fraction[0.4-0.05]
+FAILED ../../t/test_instruments_electric.py::test_the_87v_ac_amperes_are_valid_from_their_ranges_fraction[6.0-0.03]
+FAILED ../../t/test_instruments_electric.py::test_the_87v_ac_amperes_are_valid_from_their_ranges_fraction[10.0-0.15]
+FAILED ../../t/test_instruments_electric.py::test_an_ac_reading_needs_the_signals_frequency
+FAILED ../../t/test_instruments_electric.py::test_the_micrometer_reads_to_its_graduation_with_its_maximum_permissible_error
+8 failed, 132 deselected in 2.63s

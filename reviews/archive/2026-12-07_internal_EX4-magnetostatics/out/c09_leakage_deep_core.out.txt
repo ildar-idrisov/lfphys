@@ -1,0 +1,5 @@
+D 0.20 m: nodes  121695  L11 15.5468 H  M -15.4197 H  L_sc 253.23 mH  (4.6 s)
+D 0.40 m: nodes  191235  L11 31.0604 H  M -30.8591 H  L_sc 401.24 mH  (7.8 s)
+D 0.60 m: nodes  260775  L11 46.5737 H  M -46.2988 H  L_sc 548.03 mH  (10.5 s)
+slope dL_sc/dD between 0.2 and 0.4 m: 0.7400 H/m;  2-D (c07): 2 W'_xy / I^2 = 0.6973 H/m;  ratio 1.0614
+slope dL_sc/dD between 0.4 and 0.6 m: 0.7340 H/m;  2-D (c07): 2 W'_xy / I^2 = 0.6973 H/m;  ratio 1.0526

@@ -1,0 +1,42 @@
+== MKS 4, losses='sheet': C, R_s, branches (of them absorption), fit residual of the dielectric, total tan δ / printed at the sheet's frequencies, C'(50 Hz)/C − 1, C'(f_hi)/C − 1 (f_hi), absorption by WIMA's method
+     0.1 µF R_s 0.0945 Ω n 25 (9) res 3.4e-03 1e+03:1.0027 1e+04:0.9962 1e+05:0.9922  +1.045 %  -4.038 % (1e+05 Hz)  DA 0.0574 %
+    0.15 µF R_s 0.0826 Ω n 23 (9) res 1.9e-03 1e+03:1.0019 1e+04:0.9988  +1.044 %  -1.518 % (1e+04 Hz)  DA 0.0883 %
+    0.22 µF R_s 0.0727 Ω n 23 (9) res 1.4e-03 1e+03:1.0014 1e+04:0.9987  +1.042 %  -1.498 % (1e+04 Hz)  DA 0.1178 %
+    0.33 µF R_s 0.0636 Ω n 23 (9) res 7.3e-04 1e+03:1.0007 1e+04:0.9986  +1.040 %  -1.471 % (1e+04 Hz)  DA 0.1456 %
+    0.47 µF R_s 0.0565 Ω n 24 (9) res 5.3e-05 1e+03:0.9999 1e+04:0.9984  +1.038 %  -1.446 % (1e+04 Hz)  DA 0.1519 %
+    0.68 µF R_s 0.0500 Ω n 23 (9) res 1.1e-03 1e+03:0.9989 1e+04:0.9982  +1.034 %  -1.426 % (1e+04 Hz)  DA 0.1593 %
+       1 µF R_s 0.0500 Ω n 22 (9) res 3.8e-03 1e+03:0.9964 1e+04:0.9974  +1.028 %  -1.333 % (1e+04 Hz)  DA 0.1647 %
+     1.5 µF R_s 0.0500 Ω n 20 (9) res 2.6e-05 1e+03:1.0000  +1.262 %  +0.000 % (1e+03 Hz)  DA 0.1681 %
+     2.2 µF R_s 0.0397 Ω n 20 (9) res 2.6e-05 1e+03:1.0000  +1.251 %  +0.000 % (1e+03 Hz)  DA 0.1707 %
+     3.3 µF R_s 0.0397 Ω n 20 (9) res 2.6e-05 1e+03:1.0000  +1.215 %  +0.000 % (1e+03 Hz)  DA 0.1726 %
+     4.7 µF R_s 0.0583 Ω n 20 (9) res 2.6e-05 1e+03:1.0000  +1.095 %  +0.000 % (1e+03 Hz)  DA 0.1740 %
+     6.8 µF R_s 0.0583 Ω n 20 (9) res 2.6e-05 1e+03:1.0000  +0.993 %  +0.000 % (1e+03 Hz)  DA 0.1751 %
+      10 µF R_s 0.0583 Ω n 20 (9) res 2.6e-05 1e+03:1.0000  +0.837 %  +0.000 % (1e+03 Hz)  DA 0.1760 %
+== MKS 4, losses='typical': C, R_s, branches (of them absorption), fit residual of the dielectric, total tan δ / printed at the sheet's frequencies, C'(50 Hz)/C − 1, C'(f_hi)/C − 1 (f_hi), absorption by WIMA's method
+     0.1 µF R_s 0.0945 Ω n 24 (9) res 7.4e-03 1e+03:0.5593 1e+04:0.5454 1e+05:0.7340  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.1100 %
+    0.15 µF R_s 0.0826 Ω n 24 (9) res 7.4e-03 1e+03:0.5616 1e+04:0.5576  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.1389 %
+    0.22 µF R_s 0.0727 Ω n 24 (9) res 7.4e-03 1e+03:0.5645 1e+04:0.5726  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.1616 %
+    0.33 µF R_s 0.0636 Ω n 24 (9) res 7.4e-03 1e+03:0.5684 1e+04:0.5933  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.1802 %
+    0.47 µF R_s 0.0565 Ω n 24 (9) res 7.4e-03 1e+03:0.5728 1e+04:0.6165  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.1925 %
+    0.68 µF R_s 0.0500 Ω n 24 (9) res 7.4e-03 1e+03:0.5786 1e+04:0.6474  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2019 %
+       1 µF R_s 0.0500 Ω n 24 (9) res 7.4e-03 1e+03:0.5912 1e+04:0.7139  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2090 %
+     1.5 µF R_s 0.0500 Ω n 24 (9) res 7.4e-03 1e+03:0.4887  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2142 %
+     2.2 µF R_s 0.0397 Ω n 24 (9) res 7.4e-03 1e+03:0.4964  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2176 %
+     3.3 µF R_s 0.0397 Ω n 24 (9) res 7.4e-03 1e+03:0.5239  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2200 %
+     4.7 µF R_s 0.0583 Ω n 24 (9) res 7.4e-03 1e+03:0.6137  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2215 %
+     6.8 µF R_s 0.0583 Ω n 24 (9) res 7.4e-03 1e+03:0.6906  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2226 %
+      10 µF R_s 0.0583 Ω n 24 (9) res 7.4e-03 1e+03:0.8079  +0.582 %  -2.257 % (1e+05 Hz)  DA 0.2233 %
+
+AC solver against the closed-form Z (1 Hz–316 kHz, 4 parts, with and without R_s): largest relative 4.73e-09
+5 V step through 1 kΩ, 1 µF: TR-BDF2 (reltol 1e-10) against Radau: largest |Δv| 9.27e-08 V; v(1 ms) 3.147080 V (ideal 1 µF 3.160603)
+
+== PR02 10 Ω ±5 % (u = −0.4, α = −250 ppm/K, 30 °C): closed form against 200 fixed-point steps
+  U 0.5 V: closed 9.77079849069718 Ω, fixed point 9.77079849069718 Ω, film 31.92 °C
+  U 2.0 V: closed 9.69972465314397 Ω, fixed point 9.69972465314397 Ω, film 60.93 °C
+  U 4.0 V: closed 9.46487792725963 Ω, fixed point 9.46487792725963 Ω, film 156.78 °C
+drift band of 10 Ω ±1 % at 1 W (relative): [0.9714375000000001, 1.0289375]
+
+== the self-heated element (10 Ω, 20 °C): the voltages where a run leaves the sheet (R = a + c·P closed form)
+  α +250 ppm/K: over_U 4.4721 V, over_P (2 W) 4.5552 V, hot spot 220 °C 5.2915 V, film 250 °C (refused) 5.6947 V, runaway inf V
+  α +0 ppm/K: over_U 4.4721 V, over_P (2 W) 4.4721 V, hot spot 220 °C 5.1640 V, film 250 °C (refused) 5.5377 V, runaway inf V
+  α -250 ppm/K: over_U 4.4721 V, over_P (2 W) 4.3875 V, hot spot 220 °C 5.0332 V, film 250 °C (refused) 5.3762 V, runaway 11.5470 V

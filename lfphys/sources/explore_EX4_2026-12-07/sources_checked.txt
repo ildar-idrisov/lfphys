@@ -31,7 +31,8 @@ Parts and kits
   Vishay PR01/PR02/PR03                https://www.vishay.com/docs/28729/pr010203.pdf  1b65216400497850
   Energizer «Battery Internal Resistance» bulletin v1.1.0  https://data.energizer.com/pdfs/batteryir.pdf  19c8dc9430dd916c
   Energizer Alkaline Handbook          https://data.energizer.com/pdfs/alkaline_appman.pdf  03dcd59e7cc2ebb9
-  Energizer E91 data sheet             https://data.energizer.com/pdfs/e91.pdf (and two spellings)  NOT OBTAINED (an HTML page)
+  Energizer E91 data sheet             https://data.energizer.com/pdfs/e91.pdf (and two spellings)  NOT OBTAINED (an HTML page);
+                                       obtained in step E-Cell from copies: see «Added after the design» below
   PHYWE LEP 4.4.01 «Transformer» (not used: figures only)  https://www.nikhef.nl/~h73/kn1c/praktikum/phywe/LEP/Experim/4_4_01.pdf  ed3dfadb22ddaee9
   TCU transformer lab (not used)       https://personal.tcu.edu/ystrzhemechn/Classes/2010/Summer/Labs/lab10.pdf  5c4b3a29f6f26c75
 
@@ -44,3 +45,26 @@ Prior art
 Not read (named for the implementation steps): Jiles & Atherton, J. Magn. Magn. Mater. 61, 48 (1986); Churchill & Chu,
 Int. J. Heat Mass Transfer 18, 1049 (1975); Mungan, Eur. J. Phys. (2026); the AFG1022's and TDS2002B's manuals on their
 earthed returns; CircuitJS1's inductor and transformer (GPL).
+
+Added after the design (the steps E-K, E-B, E-Cell, E-W, E-D4, E-M4 and the reviews R-E4a, R-E4b; recorded at the
+integration step I4, 2026-12-10, from the modules' and scripts' own source lines, where each is quoted and checked)
+  Energizer E91 data sheet, form EBC-1102Q, a copy   https://courses.egr.uh.edu/ECE/ECE2100/Archive/Spring%202024%20Honors/E91.pdf  9283de2beb50e6dc
+  Energizer E91 data sheet, form EBC-1102P           https://www.farnell.com/datasheets/1968873.pdf  4765c4f70d023d2c   (the same quotes and drawings)
+  Vishay decade table                                https://www.vishay.com/docs/31001/dectable.pdf  4f95b883b667801c
+  WIMA MKS 4 data sheet                              https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_4.pdf  26b7a4345799fcc0
+  WIMA «Typical Characteristics and Graphs of the Polyester (PET) Film»  https://www.wima.de/en/?p=6776  aaef05cb9ab99826
+  WIMA knowledge base «Basic technical data of capacitors»  https://www.wima.de/en/service/knowledge-base/basic-technical-data-of-capacitors/  (the absorption method)
+  Mylar A electrical properties (a distributor's copy)  https://converting-tasm.pl/wp-content/uploads/2024/01/info-mylar-a-electrical-properties_ekotech_2023.pdf  92790f6f7a459f3f
+  PHYWE 06110-03 … 06118-03 rheostats, operating instructions  https://phywe-itemservice.s3.eu-central-1.amazonaws.com/sites/DMS-Phywe/PROD/de-DE/item/phy_operatingmanuals/06/06110-03/0611003e.pdf  e363911818ef16a6
+  3B Scientific «Sliding Rheostat, 100 Ohm, 320 W», 1003066 (product page)  f0807bd448631630
+  Lienhard & Lienhard, A Heat Transfer Textbook v6.00  https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf  d318176a9cac997d   (Table A.6)
+  Fluke 80 Series V Users Manual, May 2004 Rev. 1 8/04 (a copy at a university's teaching lab)  e85a96fd4f299767   (the AC footnotes: valid fractions of range)
+  Fluke 83V and 87V Detailed Specifications, 2161164 D-US-N Rev B 4/2005 (Farnell copy 2830418.pdf)  aedf14fbacb85735
+  Fluke 80 Series V Calibration Manual Supplement, PN 2102915, Issue 4, 11/08 (Table 2, the Model 87's AC volts)
+  Cogent Power «Electrical Steel Non Oriented Fully Processed»  fbb6deddf75136f6   (typical coercivities of 0.50 mm grades)
+The fits, digitisations and transcription checks of these steps, each with its output (`.txt`): ek_core_loop_dense,
+ek_fit_grids, ek_ja_compare, ek_rayleigh (E-K); ecell_svgpaths, ecell_digitise, ecell_fit (E-Cell); ew_isotan_paths,
+ew_isotan_digitise, ew_isotan_fit, ew_bench_numbers (E-W); ed4_vector_readings, ed4_parse_decade, ed4_measure,
+ed4_typical_fit, ed4_absorption_fit, ed4_wima_pet_graphs, ed4_quotes_check (E-D4); ex4_transcriptions_check (R-E4a T1).
+Churchill & Chu's correlation is taken as Lienhard and Lienhard print it (eq. (8.29); E-W). Not obtained: Jiles &
+Atherton 1986 (nothing is taken from it; the model used is the energy-based one, `iron_core`).

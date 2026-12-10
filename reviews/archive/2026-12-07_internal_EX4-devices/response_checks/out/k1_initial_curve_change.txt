@@ -1,0 +1,9 @@
+initial: max |B_new − B_old| 0.0056 T at H = 30.0 A/m
+descending: max |B_new − B_old| 0.0007 T at H = -37.0 A/m
+ascending: max |B_new − B_old| 0.0007 T at H = 37.0 A/m
+initial curve, H ≥ 60 A/m: max |ΔB| 0.00101 T
+initial curve, H ≥ 100 A/m: max |ΔB| 0.00070 T
+initial curve, H ≥ 200 A/m: max |ΔB| 0.00070 T
+initial curve, H ≥ 500 A/m: max |ΔB| 0.00070 T
+initial curve, H ≥ 1000 A/m: max |ΔB| 0.00070 T
+initial curve, H ≥ 3000 A/m: max |ΔB| 0.00070 T

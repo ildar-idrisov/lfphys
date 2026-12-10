@@ -1,0 +1,24 @@
+p5.svg: sha256 69d46c29b5874346…
+p7.svg: sha256 76707e2b5f8638a6…
+p6.svg: sha256 2535bdad2d197c9b…
+
+== PR02 derating: 27 vertical grid lines 11.8980 pt per 10 °C, 11 horizontal; the curve's vertices (°C, % of P70):
+   -54.99 °C  100.00 %
+    70.29 °C  100.00 %
+   199.99 °C   -0.00 %
+
+== PR02 hot-spot rise (Cu leads): grid 11 × 9; line from (0.0000 W, -0.000 K) to (1.99793 W, 149.091 K): 74.623 K/W (printed R_th 75 K/W)
+
+== MKS 4 impedance curves: each panel's curve vertices that are local minima of |Z| (largest y), left to right
+  PCM 7.5  C 6.8e-07   f_r 2.538e+06 Hz  |Z|_min 0.05005 Ω (vertices 2, spread 0.0 % in |Z|)  ESL 5.78 nH
+  PCM 7.5  C 1.5e-08   f_r 2.885e+07 Hz  |Z|_min 0.1775 Ω (vertices 1, spread 0.0 % in |Z|)  ESL 2.03 nH
+  PCM 10   C 3.3e-07   f_r 4.333e+06 Hz  |Z|_min 0.03972 Ω (vertices 2, spread 0.0 % in |Z|)  ESL 4.09 nH
+  PCM 10   C 1.5e-09   f_r 8.587e+07 Hz  |Z|_min 0.3728 Ω (vertices 1, spread 0.0 % in |Z|)  ESL 2.29 nH
+  PCM 15   C 1e-05     f_r 5.722e+05 Hz  |Z|_min 0.05758 Ω (vertices 2, spread 1.2 % in |Z|)  ESL 7.74 nH
+  PCM 15   C —         f_r 4.3e+07 Hz  |Z|_min 2.588 Ω (vertices 1, spread 0.0 % in |Z|)  ESL nan nH
+  PCM 22.5 C 1.5e-06   f_r 1.298e+06 Hz  |Z|_min 0.01907 Ω (vertices 2, spread 1.9 % in |Z|)  ESL 10 nH
+  PCM 22.5 C 1e-07     f_r 4.956e+06 Hz  |Z|_min 0.0635 Ω (vertices 1, spread 0.0 % in |Z|)  ESL 10.3 nH
+  PCM 27.5 C 4.7e-05   f_r 2.057e+05 Hz  |Z|_min 0.00197 Ω (vertices 2, spread 2.1 % in |Z|)  ESL 12.7 nH
+  PCM 27.5 C 1e-07     f_r 4.332e+06 Hz  |Z|_min 0.04882 Ω (vertices 1, spread 0.0 % in |Z|)  ESL 13.5 nH
+  PCM 37.5 C —         f_r 2.964e+05 Hz  |Z|_min 0.00518 Ω (vertices 1, spread 0.0 % in |Z|)  ESL nan nH
+  PCM 37.5 C 4.7e-07   f_r 1.375e+06 Hz  |Z|_min 0.03163 Ω (vertices 1, spread 0.0 % in |Z|)  ESL 28.5 nH

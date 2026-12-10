@@ -787,20 +787,172 @@ def test_an_event_that_cannot_be_located_is_a_coded_refusal(monkeypatch):
     c.add(K.VSource("V1", "in", "0", 10.0), K.Fuse("F1", "in", "out", r=1.0, i2t=1e-3, r_open=1e9),
           K.Resistor("RL", "out", "0", 1.0))
     tr = c.transient(1e-3, start="dc")
-    orig_crossing, orig_step = tr._crossing, tr._step
+    orig_crossings, orig_step = tr._crossings, tr._step
     state = {"locating": False}
 
-    def crossing(x1, t1):
-        hit = orig_crossing(x1, t1)
-        state["locating"] = hit is not None
-        return hit
+    def crossings(x1, t1):
+        hits = orig_crossings(x1, t1)
+        state["locating"] = bool(hits)
+        return hits
 
     def step(h, land_left, t1=None):
         if state["locating"]:
             raise K._NoConvergence
         return orig_step(h, land_left, t1)
-    monkeypatch.setattr(tr, "_crossing", crossing)
+    monkeypatch.setattr(tr, "_crossings", crossings)
     monkeypatch.setattr(tr, "_step", step)
     with pytest.raises(RuntimeError) as e:
         tr.run()
     assert code_of(e.value) == "circuit.event_location"
+
+
+# ------------------------------------------------------------------------------------- events at a re-initialisation
+class _Resistive(K.Element):
+    """A resistance (1/g) between a and b whose event functions are of its current (algebraic: they can jump at a
+    breakpoint's re-initialisation). Kinds: "monitor" (events "over" |i| − i_hi and "under" i_lo − |i|, recorded
+    without a restart), "breaker" (event "tripped" |i| − i_hi: opens to r_open, the equations change), "chatter" (a
+    relay that opens above i_hi and closes again below it, in no time: events "trip" and "reclose")."""
+
+    linear = False
+
+    def __init__(self, name, a, b, kind, r, i_hi, i_lo=0.0, r_open=1e6):
+        super().__init__(name, a, b)
+        self.kind, self.r, self.i_hi, self.i_lo, self.r_open = kind, r, i_hi, i_lo, r_open
+        self.open = False
+
+    def _g(self):
+        return 1.0 / (self.r_open if self.open else self.r)
+
+    def evaluate(self, x, t, ctx):
+        g = self._g()
+        i = g * (x[0] - x[1])
+        return (np.zeros(2), np.array([i, -i]), np.zeros((2, 2)), np.array([[g, -g], [-g, g]]))
+
+    def events(self, x, t):
+        i = abs(self._g() * (x[0] - x[1]))
+        if self.kind == "monitor":
+            return (i - self.i_hi, self.i_lo - i)
+        if self.kind == "breaker":
+            return () if self.open else (i - self.i_hi,)
+        return (-1.0, self.i_hi - i) if self.open else (i - self.i_hi, -1.0)
+
+    def fire(self, k, t):
+        if self.kind == "monitor":
+            return {"kind": ("over", "under")[k], "restart": False}
+        if self.kind == "breaker":
+            self.open = True
+            return {"kind": "tripped"}
+        self.open = k == 0
+        return {"kind": ("trip", "reclose")[k]}
+
+    def dissipated(self, x, t, left=False):
+        return self._g() * (x[0] - x[1]) ** 2
+
+
+def test_an_event_crossed_by_a_breakpoints_jump_is_recorded_at_the_breakpoint():
+    """[error in earlier] (EX4 E-Cell) A switch (1 mΩ) closes at 1 ms onto a resistance whose current is watched (2 Ω,
+    10 V: 0 → 5 A, past 3 A): the crossing happens in the re-initialisation's jump, not inside a step; it is recorded at the
+    breakpoint itself, once, without a restart (before the fix it was lost). The same crossing inside a step (the
+    source ramped) is located as before."""
+    c = K.Circuit()
+    c.add(K.VSource("V1", "in", "0", 10.0), K.Switch("S1", "in", "a", r_on=1e-3, r_off=math.inf,
+                                                     schedule=[(1e-3, True)]),
+          _Resistive("M1", "a", "0", "monitor", 2.0, i_hi=3.0, i_lo=-1.0))
+    tr = c.transient(2e-3, start="dc", reltol=1e-9)
+    out = tr.advance(1e-3)          # the breakpoint ends this chunk: its jump's event belongs to it
+    ev = out["events"]
+    assert ev == [{"t": 1e-3, "element": "M1", "kind": "over"}] and tr.stats["events"] == 1
+    rest = tr.run()
+    assert rest["events"] == [] and rest["i"]["M1"][-1] == pytest.approx(10.0 / 2.001, rel=1e-9)
+    c2 = K.Circuit()
+    c2.add(K.VSource("V1", "a", "0", K.Table([0.0, 1e-3, 2e-3], [0.0, 0.0, 10.0])),
+           _Resistive("M1", "a", "0", "monitor", 2.0, i_hi=3.0, i_lo=-1.0))
+    out2 = c2.transient(2e-3, start="dc", reltol=1e-9).run()
+    assert [e["kind"] for e in out2["events"]] == ["over"]
+    assert out2["events"][0]["t"] == pytest.approx(1.6e-3, rel=1e-8)
+
+
+def test_an_event_that_changes_the_circuit_at_a_jump_re_initialises_again():
+    """A breaker (1 Ω, trips at 4 A, opens to 1 MΩ) in series with a watched 1 Ω: the switch's (1 mΩ) closing at 1 ms
+    jumps the current to 5 A — the breaker trips and the monitor's «over» fires (the first jump); the breaker's opening needs a
+    second re-initialisation at the same time, whose jump (5 A → 10 µA) fires the monitor's «under»; then the run goes
+    on in the opened circuit (I = 10 V/(1 MΩ + 1.001 Ω)), its energy ledger balanced."""
+    c = K.Circuit()
+    c.add(K.VSource("V1", "in", "0", 10.0), K.Switch("S1", "in", "a", r_on=1e-3, r_off=math.inf,
+                                                     schedule=[(1e-3, True)]),
+          _Resistive("B1", "a", "b", "breaker", 1.0, i_hi=4.0),
+          _Resistive("M1", "b", "0", "monitor", 1.0, i_hi=3.0, i_lo=0.5))
+    tr = c.transient(2e-3, start="dc", reltol=1e-9)
+    restarts0 = tr.stats["restarts"]
+    out = tr.run()
+    ev = [(e["t"], e["element"], e["kind"]) for e in out["events"]]
+    assert ev == [(1e-3, "B1", "tripped"), (1e-3, "M1", "over"), (1e-3, "M1", "under")]
+    assert c["B1"].open and tr.stats["restarts"] - restarts0 == 2
+    assert out["i"]["M1"][-1] == pytest.approx(10.0 / (1e6 + 1.001), rel=1e-9)
+    assert tr.energy()["relative"] < 1e-6
+
+
+def test_several_events_crossing_in_one_step_are_all_located_and_fired_in_time_order():
+    """Review R-E4a S1(a): two watched 2 Ω resistances in parallel across a source that ramps from 0 to 10 V in 1 ns
+    at 1 ms (the ramp's corners are breakpoints, so one step spans it): «over» at 3 A (M1, first in the circuit's
+    order) is crossed at 0.6 ns, «over» at 1 A (M2) at 0.2 ns — both inside the step. Both are located (regula falsi
+    on the linear ramp: exact to the location's tolerance) and fired in the order of their times. Before the fix the
+    first in the element order (M1) was located and M2, ≥ 0 at that time, never fired."""
+    c = K.Circuit()
+    c.add(K.VSource("V1", "a", "0", K.Table([0.0, 1e-3, 1e-3 + 1e-9, 2e-3], [0.0, 0.0, 10.0, 10.0])),
+          _Resistive("M1", "a", "0", "monitor", 2.0, i_hi=3.0, i_lo=-1.0),
+          _Resistive("M2", "a", "0", "monitor", 2.0, i_hi=1.0, i_lo=-1.0))
+    out = c.transient(2e-3, start="dc", reltol=1e-9).run()
+    ev = [(e["element"], e["kind"]) for e in out["events"]]
+    assert ev == [("M2", "over"), ("M1", "over")]
+    assert out["events"][0]["t"] - 1e-3 == pytest.approx(0.2e-9, rel=1e-6)
+    assert out["events"][1]["t"] - 1e-3 == pytest.approx(0.6e-9, rel=1e-6)
+
+
+def test_events_already_true_at_the_start_fire_at_t0():
+    """Review R-E4a S1(b): a watched 2 Ω resistance on 10 V from t = 0 carries 5 A, past its 3 A: «over» fires at t0
+    (its function is negative at the de-energised state and ≥ 0 at the first consistent state), for a DC and for a
+    zero start; «under» (0.5 A − |i|) is ≥ 0 at rest and does not fire. Before the fix nothing was recorded."""
+    for start in ("dc", "zero"):
+        c = K.Circuit()
+        c.add(K.VSource("V1", "a", "0", 10.0), _Resistive("M1", "a", "0", "monitor", 2.0, i_hi=3.0, i_lo=0.5))
+        tr = c.transient(1e-3, start=start, reltol=1e-9)
+        out = tr.run()
+        assert [(e["t"], e["element"], e["kind"]) for e in out["events"]] == [(0.0, "M1", "over")], start
+        assert tr.stats["events"] == 1
+
+
+def test_the_cells_events_in_one_step_and_at_the_start():
+    """Review R-E4a S1 with the E91 (``theories.models.cell``), the review's two cases. (1) The cell in series with
+    0.1 Ω across a source that ramps from 1.4 V to 4 V in 1 µs at 1 ms: the current turns from discharge to about
+    13 A of charge inside the ramp, through −1 mA («charging») and −2 A («beyond_data»): both fire, «charging» first,
+    and both flags are set (before: «beyond_data» only, at 157.8 ns, and ``flags["charging"]`` stayed False). (2) The
+    cell shorted through 0.03 Ω from t = 0: «beyond_data» at t0 for a DC and a zero start (before: none)."""
+    from lfphys.theories.models import cell as CM
+    cell = CM.e91("fresh")
+    c = K.Circuit()
+    c.add(CM.cell_element(cell, "B1", "p", "0"), K.Resistor("Rs", "p", "s", 0.1),
+          K.VSource("V", "s", "0", K.Table([0.0, 1e-3, 1e-3 + 1e-6, 1.0], [1.4, 1.4, 4.0, 4.0])))
+    out = K.Transient(c, 2e-3, start="dc", reltol=1e-6).run()
+    ev = [(e["t"], e["kind"]) for e in out["events"] if e["element"] == "B1"]
+    assert [k for _, k in ev] == ["charging", "beyond_data"] and 1e-3 < ev[0][0] <= ev[1][0] < 1e-3 + 1e-6
+    assert cell.flags["charging"] and cell.flags["beyond_data"]
+    for start in ("dc", "zero"):
+        cell = CM.e91("fresh")
+        c = K.Circuit()
+        c.add(CM.cell_element(cell, "B1", "p", "0"), K.Switch("S", "p", "0", r_on=0.03, r_off=math.inf, closed=True))
+        out = K.Transient(c, 0.01, start=start, reltol=1e-6).run()
+        assert [(e["t"], e["kind"]) for e in out["events"] if e["element"] == "B1"] == [(0.0, "beyond_data")], start
+        assert cell.flags["beyond_data"]
+
+
+def test_events_that_keep_changing_the_circuit_at_one_time_are_refused():
+    """A relay that opens above 4 A and recloses below it in no time chatters for ever at the switch's closing: after
+    ``MAX_JUMP_RESTARTS`` re-initialisations at that time the run is refused (``circuit.event_cascade``)."""
+    c = K.Circuit()
+    c.add(K.VSource("V1", "in", "0", 10.0), K.Switch("S1", "in", "a", r_on=1e-3, r_off=math.inf,
+                                                     schedule=[(1e-3, True)]),
+          _Resistive("X1", "a", "0", "chatter", 2.0, i_hi=4.0))
+    tr = c.transient(2e-3, start="dc")
+    e = _raises("circuit.event_cascade", tr.run, exc=RuntimeError)
+    assert "20" in str(e)

@@ -234,6 +234,11 @@ PLAN = {
     "u45_power_electronics": (None, None, None, False),
     "u46_electrons_in_wire": (None, None, None, False),
     "r14_long_circuit": (None, None, None, False),
+    # EX4: likewise no live parameters, no actions, no slice planes
+    "s24_ohms_law": (None, None, None, False),
+    "s25_connections": (None, None, None, False),
+    "s27_emf_internal_resistance": (None, None, None, False),
+    "s46_oscillating_circuit": (None, None, None, False),
 }
 
 

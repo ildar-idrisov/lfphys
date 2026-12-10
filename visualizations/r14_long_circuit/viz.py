@@ -763,7 +763,9 @@ VIZ = {
                 "finite conductivity", "url": "https://doi.org/10.1109/TAP.1979.1142075"},
     ],
     "status": "hypothesis",
-    "related": ["S24", "S25", "S27", "S28", "U12", "p06", "s26_lamp_circuit", "u46_electrons_in_wire"],
+    # EX4 (I4): the planned ids S24, S25, S27 replaced by their worlds
+    "related": ["s24_ohms_law", "s25_connections", "s27_emf_internal_resistance", "S28", "U12", "p06",
+                "s26_lamp_circuit", "u46_electrons_in_wire"],
     "recordings": [
         {"id": "field", "preset": "field", "seconds": 32, "fps": 5, "speed": None, "seed": 1, "script": [],
          "poster": 20, "captions": FIELD_CAPTIONS,

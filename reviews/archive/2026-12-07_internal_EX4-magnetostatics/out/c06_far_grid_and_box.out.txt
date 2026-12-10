@@ -1,0 +1,21 @@
+== (1) circular sheet: L/L_Lorenz - 1
+h a/10 growth 1.30: nodes  117649  -0.01367  (1.4 s)
+h a/10 growth 1.15: nodes  300763  -0.01573  (3.0 s)
+h a/10 growth 1.08: nodes  753571  -0.01640  (6.6 s)
+h a/20 growth 1.30: nodes  389017  -0.00313  (8.7 s)
+h a/20 growth 1.15: nodes  912673  -0.00499  (18.1 s)
+h a/20 growth 1.08: 2146689 nodes, skipped (memory)
+
+== (2) LD 562 15, wound shape, alone, Dirichlet box 0.6 m
+h 3.333 mm growth 1.30: nodes  159975  L 34.19534 mH  (3.1 s)
+h 3.333 mm growth 1.15: nodes  326502  L 34.17224 mH  (4.3 s)
+h 2.500 mm growth 1.30: nodes  294030  L 33.94208 mH  (7.8 s)
+h 2.500 mm growth 1.15: nodes  566440  L 33.92083 mH  (14.3 s)
+
+== (3) box weights (5 mm cells, growth 1.3)
+ext 0.3: L_D 34.955662 mH  L_N 34.918377 mH  (L_D+2L_N)/3 34.930805 mH
+ext 0.6: L_D 34.938064 mH  L_N 34.932084 mH  (L_D+2L_N)/3 34.934077 mH
+ext 1.2: L_D 34.940157 mH  L_N 34.939293 mH  (L_D+2L_N)/3 34.939581 mH
+ext 0.3 -> 0.6: c_D/c_N = 1.284 (sphere: 2)
+ext 0.3 -> 1.2: c_D/c_N = 0.741 (sphere: 2)
+ext 0.6 -> 1.2: c_D/c_N = -0.290 (sphere: 2)

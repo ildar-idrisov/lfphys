@@ -1354,6 +1354,19 @@ channel to a node (an ideal probe) or `{meas: id}` (the instrument's trace: `dem
 atlas's scope quantisation); `{}` with `header.scope` is an instrument's scope checked by the world's own test (S32).
 The schematic's phone layout is each world's (at 390 px about 13–15 px per grid unit; crossing wires without a
 symbol; `../STATUS.md` V55 (an)).
+**EX4's kinds** (step F-S4; `schematic.js` `KINDS`, each drawn after an IEC 60617 symbol whose database id the code
+names): `inductor_core` (a coil on a magnetic core: `core` «closed», «open» with the yoke removed, «none»),
+`transformer_core` (two windings on a core, their starts dotted), `cell` (a primary cell, `internal: true` its internal
+resistance drawn in its case), `resistance_wire` (a wire on its board), `rheostat` (the winding's ends a, b and the
+slider w at `pos`), `switch2` (a two-way switch: common c, contacts a and b) and `earth` (an instrument's return on the
+protective earth, on the computed node `node`). A part of several pins sends one current per pin (`F.i["RH.a"]`, …):
+a rheostat's and a two-way switch's three pins add up to zero, a winding's current enters at one end and leaves at the
+other, an open contact carries none (`partProblems`, beyond the tolerance of the largest current), and the drawing
+draws one record per path (`partPaths`); `tests/browser/demo_screens.mjs` takes each record's current as `partPaths`
+does (W46's `demo_screens_ex4_kinds`, applied at EX4's integration). Two drawn nodes that are one computed node without
+a wire between them are allowed only for the ground and for a node an earth symbol names. Open: the Russian accessible
+list names an end «земля» in the nominative after «от»/«к», and the symbols' ids were taken from the database's search
+summaries (`../STATUS.md` V56).
 
 **The EX3 worlds on these rules.**
 * **S36** (`s36_lenses`; W-S36a, W-S36b) is the first world on an axis screen: Explore «Lens and screen» (108 points),
@@ -1411,6 +1424,43 @@ symbol; `../STATUS.md` V55 (an)).
 * **r14** (`r14_long_circuit`; R14) is the first research world with screens (above); its history screens are axis
   screens over the time (8 per decade, 1 ns to 10⁴ s), its Watch the FDTD's slices as u8; no Lab work, and no slider
   for «an off-grid value computed live» (its geometry values are selects; a live point takes 6–15 min of CPU).
+
+**The EX4 worlds on these rules** (design `../lfphys/sources/explore_EX4_2026-12-07_design.md`; `../STATUS.md` V56).
+* **S46** (`s46_oscillating_circuit`; W46) is the first world on LD's kit with a hysteretic iron core: Explore «Free
+  oscillations» (time; the run's ledger per frame), «Resonance» (an axis over the generator's frequency: the air coil by
+  the AC analysis, the iron by periods continued from the frequency before with Anderson's mixing), «Transformer» (a
+  50 Hz sweep; the 3-D leakage and open core tabulated offline in `engine/ms_table_data.py`, a module so that the
+  world's code hash covers it); Lab part 2 an axis over the ring's peaks (the scope's cursors, as the TDS2000B manual's
+  «Measuring Ring Frequency»); its 87V readings without a specified accuracy are noted nulls, and each Lab part's
+  default path stays inside the meters' specification (part 1's frequencies by the capacitor; part 3 the voltmeters
+  alone, part 4 the currents under load with the primaries 562 18 and 562 13), the out-of-specification readings
+  explained wrong ways; on a phone its stage (schematic, scope, readouts) is kept to about half the screen so that the
+  controls stay reachable under the sticky view. `tests/test_s46_ci.py` computes the Watch numbers, the iron ways and
+  the transformer's ways without recordings (review R-S4b R3).
+* **S24** (`s24_ohms_law`; W24): an element bench and a rheostat bench in one world (`bench`); the wires' temperature a
+  state of the circuit (the engine's `ResistanceWire`), the PR02 self-heated (`SelfHeatedResistor`; a set-up whose film
+  would pass 250 °C refused with the engine's text), the meters as parts (`MeterPart`, `Display`), the ohmmeter on the
+  cold wire held as in S26, the micrometer a readout with a declared ±7 µm; an «OL» of the mA input a noted null with
+  its computed reason (the fuse's curve ends at 1.235 A); Lab part 3 reads the rheostat's slider as `control:x`; any
+  `circuit.no_dc` of a set-up becomes a refusal with the engine's text (review R-S4a R1).
+* **S25** (`s25_connections`; W25) is the first published world with a static Explore screen (`time: "none"`: the
+  settled bench 1 s after the switch closes, two frames a point, 396 built and 279 refused set-ups — a meter's place
+  the connection has not, refused with the reason); its readouts give the meters' readings with the manual's accuracy
+  and, as the reference, the value at the same place without the meters (the rules of series and parallel connection,
+  `engine/bench.py closed_form`, also the checks' second method to 10⁻⁷); its resistors are Vishay PR02 at their marked
+  values, the sheet applied to the settled operating point (the quasi-static `SelfHeatedResistor` is not put in a
+  transient where a voltmeter's 100 pF charges in a nanosecond); an 87V «OL» (the µA input on 10 Ω) is a noted null
+  that Lab work refuses with its reason. `tests/browser/demo_screens.mjs` checks a static screen as `explore.js` draws
+  it: no ▶ at all (a refused point's ▶ «off»), no time bar on a phone (D12), `playToEnd` only settles (W25's
+  `demo_screens_static`, applied at EX4's integration).
+* **S27** (`s27_emf_internal_resistance`; W27) is the first world with a cell (`theories.models.cell`): its Explore and
+  both Lab parts are axis screens over the time since the switch closed (17 moments, 0 and 1 ms … 60 s; the frame at 0
+  the state just before the closing), so a reading's moment is a way of the bench (too early: the displays lag; late:
+  the cell polarises); its runs start from the solver's DC point, the rested cell (`bench.START = "dc"`, bit-identical
+  to a start from rest since the engine's per-node DC floor, review R-S4a D4); its «OL» readings are noted nulls; a
+  current below the solver's absolute tolerance (10⁻¹⁵ A) is sent as 0 (review R-S4a V1); the rheostat's safety note
+  and rating are world events (`rheostat_safety`, `rheostat_rating`); its view plots the run's samples against the time
+  since the switch last changed on a log axis.
 
 **What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
 so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the
@@ -1521,7 +1571,10 @@ Explore offers «⤓ CSV of this point» (`pointCsv`): «t, s», then every decl
 another's `sigma` (they are its «σ …» column), one row per frame up to the time shown, built from the decoded point.
 **A null with a reason** (step I-F): a frame's `meas_note: {id: T}` gives the reason of a null measurable (a meter's
 «OL»): the Explore readout shows the note instead of «—», Lab work's «Measure» says «“{what}” gives no number here:
-{why}» instead of «not reached yet», and `site/atlas.py unread` takes a noted null as what the bench shows. An
+{why}» instead of «not reached yet», and `site/atlas.py unread` takes a noted null as what the bench shows, without
+its `sigma` (an «OL» has no number and so no error; [error in earlier] until EX4's integration the builder still asked
+for the sigma and failed such a step: S46's `lab.rlc` and `lab.ratio`, S24's, S25's and S27's «OL» rows; W46's
+`atlas_noted_null` with its test `tests/test_atlas.py::test_a_noted_null_reads_without_its_sigma`). An
 instrument with `sigma` whose error is an instrument's accuracy per reading (not the run's spread) says so in its
 `error_note` («division 0.0001 V; error: the manual's accuracy …»).
 
@@ -1790,7 +1843,22 @@ part 1 4 points 0.10 MB; about 2.4 h of CPU on 2026-12-05, about 11 h on 2026-12
 0.61 MB, largest 16.9 kB; Lab part 2 10 points 0.02 MB); **r14** 0.44 MB (design 3–5 MB as recordings only: Watch
 `field` 0.19 MB, 160 frames, 1.18 kB a frame; «Light-second circuit» 8 points × 105 times 96 kB; «Gap and wire» 9
 points 133 kB; «Lenz's cables» 2 points 23 kB; 0 refused; about 2.1 h of one core on 2026-12-05, about 5.9 h of CPU on 2026-12-06 (the line's corners kept, review EX3-lines E1: «Light-second circuit» 7 906 s, «Gap and wire» 13 292 s), the 0.5 mm wires ~15 min a point).
-All six under the 12 MB target. The toys: s96 8 points 250 kB (scope samples as float64), s97 Explore 4 points 25 kB
+All six under the 12 MB target. Measured on 2026-12-09/10 by EX4's world steps (private builds, Docker, CPU, the host
+shared; the design's §6 estimates in brackets, the worlds' notes for I4 have every atlas): **S46** 12.2 MB (design 12.0:
+Watch `free`, `iron` 0.04 MB, 300 frames each, `transformer` 0.05 MB, 162 frames; Explore «Free oscillations» 72
+points 3.34 MB, largest 52.6 kB; «Resonance» 48 points 4.32 MB, largest 131.1 kB; «Transformer» 120 points 1.61 MB;
+Lab part 1 40 points 1.63 MB; part 2 28 points 0.50 MB; part 3 96 points 0.48 MB; part 4 24 points 0.14 MB; 0
+refused; build #10, the largest points as measured on build #8; about 1.8 h of CPU, 31 min of wall at `--jobs 4` on
+build #7), 0.2 MB over the 12 MB target (a warning, far under the 25 MB limit; the recorder's thinning reports
+«world over 12 MB» and leaves the recordings as they are: their frames are not what makes it large; `../STATUS.md`
+V56); **S24** 4.57 MB (design 3:
+Explore 2.07 MB, part 1 1.36 MB, part 2 0.81 MB, part 3 0.17 MB, recordings 0.16 MB; refused: Explore 1 and part 1 4,
+the 10 Ω PR02 on 6 V; 294 s of CPU); **S25** 3.18 MB (design 1.5: Watch `story` 0.07 MB, 270 frames; Explore
+«Connections» 675 points, 396 built, 0.92 MB, largest 2.7 kB; part 1 `lab.series` 54 points 0.14 MB; part 2
+`lab.parallel` 162 points 0.45 MB; part 3 `lab.mixed` 540 points 1.60 MB, largest 3.3 kB; 658 s of CPU, 188 s of wall
+at `--jobs 4`); **S27** 1.88 MB (design 1.7: `story` 0.12 MB, 714 frames; Explore 112 points 1.01 MB, largest point
+14.6 kB; `lab.ui` 84 points 0.69 MB; `lab.short` 6 points 0.06 MB; 0 refused; 154 s of CPU). S24, S25 and S27 under
+the 12 MB target. The toys: s96 8 points 250 kB (scope samples as float64), s97 Explore 4 points 25 kB
 and `lab.fine` 2 points 13 kB. A live point of S36 takes 116 s of CPU on average at the atlas's 1152 rays (up to about
 250 s), at or above the former fixed limit of 120 s; the limit is now the atlas's own («Compute live», above).
 

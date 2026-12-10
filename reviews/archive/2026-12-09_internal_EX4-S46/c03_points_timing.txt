@@ -1,0 +1,10 @@
+(a) heavy points recomputed
+  resonance {'cl': '562_15', 'cr': 'closed', 'cap': '10.0', 'res': '0.0', 'amp': '10.0'}: 285.2 CPU s; frames 17 (built 17), identical meas: 17
+  resonance {'cl': '562_14', 'cr': 'closed', 'cap': '10.0', 'res': '0.0', 'amp': '10.0'}: 246.3 CPU s; frames 17 (built 17), identical meas: 17
+  transformer {'pri': '562_18', 'sec': '562_13', 'yoke': True, 'ld': 'open'}: 573.1 CPU s; frames 42 (built 42), identical meas: 42
+
+(b) the ring's energy check against one ulp of an input (562 14, closed core, 10 µF, 47 Ω, 2 V)
+  as built  : energy residual 9.811339e-05 (tol 1e-4), steps 5346, last period 0.023265447008487317, U0 1.9999999963; 38.0 CPU s
+  C + 1 ulp : energy residual 9.811339e-05 (tol 1e-4), steps 5346, last period 0.023265447008487317, U0 1.9999999963; 38.1 CPU s
+  V + 1 ulp : energy residual 9.811279e-05 (tol 1e-4), steps 5346, last period 0.023265447008447904, U0 1.9999999963; 38.0 CPU s
+  C − 1 ulp : energy residual 9.811339e-05 (tol 1e-4), steps 5346, last period 0.023265447008487317, U0 1.9999999963; 37.7 CPU s

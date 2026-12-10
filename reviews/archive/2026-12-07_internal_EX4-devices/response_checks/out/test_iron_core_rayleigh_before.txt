@@ -1,0 +1,4 @@
+        K1 the cycle loss was 0 below Ĥ = 5 A/m and grew ∝ Ĥ^1.1 from 10 to 30 A/m: this test failed."""
+E       AttributeError: module 'lfphys.theories.models.iron_core' has no attribute 'rayleigh_constants'
+/t/test_iron_core.py:221: AttributeError
+1 failed, 20 deselected in 1.23s

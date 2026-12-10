@@ -1,0 +1,14 @@
+ahtt.pdf: sha256 d318176a9cac997d… (the copy read)
+Table A.6: 24 printed rows found, 24 module rows, 120 values compared, 0 mismatches
+fluke_um.pdf: sha256 e85a96fd4f299767… (the copy read)
+Fluke 87V valid fractions: footnotes «AC conversions for Model 87 are ac coupled, true rms respond…», «coupled and valid from 3 % to 100 % of r…»; 4 values compared, 0 mismatches
+ISOTAN.pdf: sha256 cd514615eb9817b8… (the copy read)
+ISOTAN: 17 values compared, 0 mismatches
+nofp.pdf: sha256 fbb6deddf75136f6… (the copy read)
+Cogent NOFP: 2 coercivities compared (iron_core.LAMINATION's reading), 0 mismatches
+56213.html: sha256 5b62991610913fc0… (the copy read)
+56214.html: sha256 672a74d4f633d69b… (the copy read)
+56215.html: sha256 970ffa911e9cba49… (the copy read)
+56218.html: sha256 df5be5b561499939… (the copy read)
+LD coils: 20 values compared, 0 mismatches
+total mismatches: 0

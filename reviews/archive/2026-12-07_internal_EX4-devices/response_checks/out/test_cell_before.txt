@@ -1,0 +1,81 @@
+.....FF........F.....                                                    [100%]
+=================================== FAILURES ===================================
+__________ test_dc_operating_point_is_the_rested_cell_just_connected ___________
+
+    def test_dc_operating_point_is_the_rested_cell_just_connected():
+        """On a resistor at DC the cell is the rested cell the instant the load is connected (R-E4a C2): the state of
+        charge and every polarisation branch held at rest, U = E·R_L/(R_L + R0); a run started there is the run of the cell
+        connected at t = 0 from rest (``start="zero"``), point for point; a 0.03 Ω short present from the start carries the
+        R0-limited E/(R0 + 0.03 Ω) ≈ 14 A. [error in earlier] The branches were at v_k = R_k·i: 1.506 V on 10 Ω (a cell
+        polarised for hours that had drawn nothing) and 1.77 A into the short."""
+        for state, T_C in (("fresh", 21.0), ("half", 0.0), ("half", 45.0)):
+            cell = CL.e91(state, T_C)
+            c = _circuit(cell, [K.Resistor("RL", "p", "0", 10.0)])
+            op = c.dc()
+            R, _ = cell.resistances(cell.Q0)
+            E = cell.open_circuit_voltage()
+>           assert abs(op["v"]["p"] - E * 10.0 / (10.0 + R[0])) < 1e-12
+E           assert np.float64(0.1215897952825582) < 1e-12
+E            +  where np.float64(0.1215897952825582) = abs((array(1.50601522) - ((1.64112 * 10.0) / (10.0 + 0.083036))))
+
+tests/test_cell.py:112: AssertionError
+______________ test_as_element_passes_the_mode_like_cell_element _______________
+
+    def test_as_element_passes_the_mode_like_cell_element():
+        """``circuit_devices.as_element`` passes the solver's mode to the cell (``uses_mode``): its DC operating point, a
+        transient and the AC analysis are those of ``cell_element``, bit for bit; without the mode the DC point would not
+        exist (the EMF's capacitance would be open at DC)."""
+        from lfphys.theories.models import circuit_devices as CD
+        res = []
+        for make in (CL.cell_element, CD.as_element):
+            cell = CL.e91("half", 0.0)
+            c = K.Circuit()
+            c.add(K.Ground("0"), make(cell, "B", "p", "0"), K.Resistor("RL", "p", "0", 10.0))
+            op = c.dc()
+            tr = c.transient(5.0, start="dc", reltol=1e-8)
+            out = tr.run()
+            ac = c.ac([1e-3, 1.0, 1e3])
+            res.append((op["x"], out["x"], ac["x"], np.array([op["v"]["p"]])))
+        assert type(CL.cell_element(CL.e91(), "B", "p", "0")).evaluate is CD.DeviceElement.evaluate
+        for a, b in zip(*res):
+            assert np.array_equal(a, b)
+        R, _ = CL.e91("half", 0.0).resistances(CL.e91("half", 0.0).Q0)
+        E = CL.e91("half", 0.0).open_circuit_voltage()
+>       assert abs(res[1][3][0] - E * 10.0 / (10.0 + R[0])) < 1e-12
+E       assert np.float64(0.2936891160079993) < 1e-12
+E        +  where np.float64(0.2936891160079993) = abs((np.float64(1.0201070871706528) - ((1.3492604453028063 * 10.0) / (10.0 + 0.269937164062057))))
+
+tests/test_cell.py:144: AssertionError
+_________________ test_fresh_cell_against_its_published_checks _________________
+
+    def test_fresh_cell_against_its_published_checks():
+        """The fresh E91 at 21 °C against the published readings of a fresh cell (R-E4a C1; the numbers ``ABOUT["conflicts"]``
+        states). Through the solver: fig. 10's first pulse (5 s at 10 mA from rest, then 500 mA for 1 s) within the fit's
+        stated residual (+1 mV for the solver against the fit's closed form); on 10 Ω from rest the voltage at 1 s and 2 s
+        (the handbook's «under load for one to two seconds», «approximately 10 ohms») within the band the same handbook's
+        curves give at that current (fig. 10's first pulse interpolated in the current: 1.581 V; fig. 12's first point
+        shifted to 0.16 A by the model's resistance: 1.593 V), 0.08–0.09 V above its «about 1.5 volts CCV»; the stated
+        resistances r(1 s) 0.189 Ω (fig. 10's «1 Sec Ri» 0.130 Ω, its first pulse 0.155 Ω) and r(0.1 s) 0.137 Ω (the sheet's
+        «Nominal IR: 150 to 300 milliohms (fresh)»). [error in earlier] E-Cell's E91 read 1.611 V at 1 s and missed the first
+        pulse by +35 mV at 10 mA."""
+        cell = CL.e91("fresh", 21.0)
+        w = K.Table([0.0, 5.0, 5.0, 6.0, 6.0, 7.0], [0.01, 0.01, 0.5, 0.5, 0.01, 0.01])
+        tp = np.array([5.0 - 1e-6, 6.0 - 1e-6])
+        out = _circuit(cell, [K.ISource("L", "p", "0", w)]).transient(7.0, start="dc", t_points=tp, reltol=1e-9).run()
+        V = np.array(out["v"]["p"])
+        stated = CL.E91["residuals"].get("fig10_first_pulse_V", (0.0, 0.0))     # (absent before R-E4a: the check fails)
+        r = V - np.array([FIG10_FIRST_PULSE["10 mA"], FIG10_FIRST_PULSE["500 mA at 1 s"]])
+>       assert np.max(np.abs(r)) <= stated[1] + 1e-3, r
+E       AssertionError: array([0.02769409, 0.01085173])
+E       assert np.float64(0.027694089142953127) <= (0.0 + 0.001)
+E        +  where np.float64(0.027694089142953127) = <function max at 0x7fed691c41f0>(array([0.02769409, 0.01085173]))
+E        +    where <function max at 0x7fed691c41f0> = np.max
+E        +    and   array([0.02769409, 0.01085173]) = <ufunc 'absolute'>(array([0.02769409, 0.01085173]))
+E        +      where <ufunc 'absolute'> = np.abs
+
+tests/test_cell.py:337: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cell.py::test_dc_operating_point_is_the_rested_cell_just_connected
+FAILED tests/test_cell.py::test_as_element_passes_the_mode_like_cell_element
+FAILED tests/test_cell.py::test_fresh_cell_against_its_published_checks - Ass...
+3 failed, 18 passed in 55.82s

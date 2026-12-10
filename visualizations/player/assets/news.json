@@ -21,7 +21,11 @@
     "s36_lenses": "2026-12-09",
     "u45_power_electronics": "2026-12-09",
     "u46_electrons_in_wire": "2026-12-09",
-    "r14_long_circuit": "2026-12-09"
+    "r14_long_circuit": "2026-12-09",
+    "s46_oscillating_circuit": null,
+    "s24_ohms_law": null,
+    "s25_connections": null,
+    "s27_emf_internal_resistance": null
   },
   "known": [
     "p01_gravity",

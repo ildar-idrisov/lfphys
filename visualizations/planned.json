@@ -715,11 +715,6 @@
     "topic": "B.5"
    }
   ],
-  "related": [
-   "s26_lamp_circuit",
-   "u46_electrons_in_wire",
-   "r14_long_circuit"
-  ],
   "batch": "AB2",
   "state": "planned"
  },
@@ -745,11 +740,6 @@
     "system": "AP2",
     "unit": 11
    }
-  ],
-  "related": [
-   "s26_lamp_circuit",
-   "u46_electrons_in_wire",
-   "r14_long_circuit"
   ],
   "batch": "AB2",
   "state": "planned"
@@ -797,11 +787,6 @@
     "system": "IB-2025",
     "topic": "B.5"
    }
-  ],
-  "related": [
-   "s26_lamp_circuit",
-   "u46_electrons_in_wire",
-   "r14_long_circuit"
   ],
   "batch": "AB2",
   "state": "planned"
@@ -1329,10 +1314,6 @@
     "system": "AQA-7408",
     "section": "3.7.5"
    }
-  ],
-  "related": [
-   "s32_ac_filter",
-   "s26_lamp_circuit"
   ],
   "batch": "AB4",
   "state": "planned"

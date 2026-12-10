@@ -1,0 +1,28 @@
+== (a) MKS 4 Debye networks
+ 0.10 µF: branches 17, fit residual 3.51e-03; tan δ at 5 Hz…100 kHz 0.0023(0.0023), 0.0040(0.0040), 0.0080(0.0080), 0.0150(0.0150), 0.0300(0.0300)  (model(target))
+        C'(f)/C'(1 kHz): 1.0149, 1.0105, 1.0000, 0.9849, 0.9559;  C∞/C(1 kHz) 0.8568
+        C'(50) − C'(1000): network 1.0491 % of C, Kramers–Kronig from C'' 1.0495 %
+        C'(1000) − C'(100000): network 4.4130 % of C, Kramers–Kronig from C'' 4.4130 %
+ 1.00 µF: branches 14, fit residual 3.46e-03; tan δ at 5 Hz…100 kHz 0.0023(0.0023), 0.0040(0.0040), 0.0080(0.0080), 0.0150(0.0150), 0.0111(0.0150)  (model(target))
+        C'(f)/C'(1 kHz): 1.0149, 1.0105, 1.0000, 0.9842, 0.9594;  C∞/C(1 kHz) 0.9527
+        C'(50) − C'(1000): network 1.0497 % of C, Kramers–Kronig from C'' 1.0497 %
+        C'(1000) − C'(100000): network 4.0556 % of C, Kramers–Kronig from C'' 4.0556 %
+10.00 µF: branches 11, fit residual 2.64e-05; tan δ at 5 Hz…100 kHz 0.0029(0.0029), 0.0050(0.0050), 0.0100(0.0100), 0.0172(0.0100), 0.0033(0.0100)  (model(target))
+        C'(f)/C'(1 kHz): 1.0188, 1.0132, 1.0000, 0.9780, 0.9631;  C∞/C(1 kHz) 0.9628
+        C'(50) − C'(1000): network 1.3248 % of C, Kramers–Kronig from C'' 1.3215 %
+        C'(1000) − C'(100000): network 3.6902 % of C, Kramers–Kronig from C'' 3.6901 %
+
+== (b) dielectric absorption of the 1 µF part in the circuit
+v(60 s) 10.0000 V, v(65 s) 5.32e-15 V, recovered v(125 s) 0.0000 V = 0.000 % of 10 V (the leakage 1/(R_ins C) = 3.33e-04 /s)
+
+== (c) PR02 self-heating
+U  1.00 V: closed form R 10.018714975 Ω vs fixed point 10.018714975; film 27.5 °C; flags over_P False over_hot_spot False
+U  4.00 V: closed form R 10.291502622 Ω vs fixed point 10.291502622; film 136.6 °C; flags over_P False over_hot_spot False
+U  4.47 V: closed form R 10.361568684 Ω vs fixed point 10.361568684; film 164.6 °C; flags over_P False over_hot_spot False
+Traceback (most recent call last):
+  File "/lf/reviews/2026-12-07_internal_EX4-devices/c06_parts.py", line 78, in <module>
+    s = r.steady(U=U)
+        ^^^^^^^^^^^^^
+  File "/lf/lfphys/lfphys/theories/models/circuit_parts.py", line 262, in steady
+    raise coded(ValueError(T("PR02: the film would exceed its maximum of 250 °C ({p:.4g} W at {t:.4g} °C "
+ValueError: PR02: the film would exceed its maximum of 250 °C (3.385 W at 20 °C ambient)

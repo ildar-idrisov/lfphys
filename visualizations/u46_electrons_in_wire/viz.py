@@ -584,8 +584,9 @@ VIZ = {
     "section": "electromagnetism",
     "ui": "standard",
     "teaser": T("74 µm a second along the wire, 20 cm either way at random: the current is the mean of 10¹⁰"),
-    "related": ["S24", "S25", "S27", "S28", "U12", "p06", "s26_lamp_circuit", "s32_ac_filter", "u45_power_electronics",
-                "r14_long_circuit"],
+    # EX4 (I4): the planned ids S24, S25, S27 replaced by their worlds, and s46 (which lists u46)
+    "related": ["s24_ohms_law", "s25_connections", "s27_emf_internal_resistance", "S28", "s46_oscillating_circuit",
+                "U12", "p06", "s26_lamp_circuit", "s32_ac_filter", "u45_power_electronics", "r14_long_circuit"],
     "courses": [{"text": T("N. W. Ashcroft, N. D. Mermin, Solid State Physics (1976)"), "chapters": "1–2"},
                 {"text": T("E. M. Purcell, D. J. Morin, Electricity and Magnetism, 3rd ed. (2013)"), "chapters": "4"}],
     "recordings": [

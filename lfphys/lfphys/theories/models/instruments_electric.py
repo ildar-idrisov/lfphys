@@ -40,6 +40,22 @@ the setting, the bandwidth, AC coupling and the record). So a wrong connection g
   1994) across its terminals.
 * Function generator **Tektronix AFG1022**: 50 Ω output; the amplitude shown is the voltage across the load setting
   (50 Ω by default), so the EMF is the shown amplitude × (R_set + 50 Ω)/R_set.
+
+**Added in EX4** (design ``lfphys/sources/explore_EX4_2026-12-07_design.md`` §2.4, step E-M4):
+
+* **The meters' placements as parts** (``MeterPart``, ``chain_nodes``, ``in_series``, ``Display``): an ammeter or a
+  voltmeter between two nodes, what it measures from a run, its display through a run delivered in chunks, its
+  reading — the parts ``s26_lamp_circuit``'s bench built by hand, so that the DC benches share one tested placement.
+* **«No specified accuracy»**: an AC reading at a frequency outside the manual's bands for its range, or an 87V reading
+  below its range's valid fraction (3 %; 5 % on 400 mA, 15 % on 10 A), carries no error and a note
+  (``Multimeter.note``). The 87V's AC volts table is the bordered
+  one of Fluke's Calibration Manual Supplement (``_ACV``).
+* **The bench's earth** (``RETURNS``, ``return_kind``, ``earth_bonds``): the AFG1022's signal ground and the
+  TDS2002B's probe reference are tied to the mains protective earth (their documents quoted), the E3610A, the Fluke
+  meters and the school's safety transformer float; ``earth_bonds`` puts the earth paths into the circuit, so a probe's
+  reference clip away from the generator's return shorts what lies between.
+* **A micrometer** (``Micrometer``, the Mitutoyo 103-137): a diameter read to its 0.01 mm graduation; its band is
+  the ±2 µm maximum permissible error plus half a graduation (±7 µm).
 """
 
 from __future__ import annotations
@@ -55,7 +71,8 @@ from lfphys.theories.approx import circuits as K
 
 __all__ = ["ABOUT", "INSTRUMENTS", "FUSE_CURVES", "TimeCurrentFuse", "Multimeter", "Reading", "Oscilloscope",
            "LabSupply", "FunctionGenerator", "school_ac_supply", "transformer_equivalent", "transformer_t_equivalent", "first_order",
-           "window_stats", "clearing_time", "curve_end", "AVG_TO_RMS"]
+           "window_stats", "clearing_time", "curve_end", "AVG_TO_RMS", "MeterPart", "chain_nodes", "in_series",
+           "Display", "RETURNS", "return_kind", "earth_bonds", "Micrometer"]
 
 ABOUT = {
     "layer": "theories", "kind": "model",
@@ -85,14 +102,28 @@ ABOUT = {
                 "(071-1817-02), Appendix A; P2220/P2221 data sheet (51W-17984-4, 2023); P2221 instructions"),
               T("Agilent E3610A/E3611A/E3612A Operating and Service Manual; E3600 Series data sheet"),
               T("Block VC 10/1/9 safety isolating transformer: data sheet and product page"),
-              T("Tektronix AFG1000 Series data sheet (75W-60160-3, 2022)")],
+              T("Tektronix AFG1000 Series data sheet (75W-60160-3, 2022)"),
+              T("Fluke 80 Series V Calibration Manual Supplement (PN 2102915, Issue 4, 11/08): Table 2, the Model 87 "
+                "AC voltage specifications"),
+              T("Tektronix AFG1022 Quick Start User Manual (077-1097-00); TDS1000B and TDS2000B User Manual "
+                "(071-1817-02), its safety summary: the instruments' returns and the protective earth"),
+              T("Mitutoyo Outside Micrometers Series 103 data sheet: the 103-137 (0 to 25 mm)")],
     "conflicts": [T("lfphys.theories.approx.circuits: an instrument is a few lumped elements, not its circuit (no "
                     "input protection, no converter dynamics beyond one pole, no ground loops or common-mode paths); "
                     "the display shows the conversion of the computed waveform, with the manual's accuracy as a "
                     "stated band, not as a random error"),
                   T("a fuse's real clearing under a varying current depends on its heat flow; the damage integral "
                     "reproduces the printed curve for a constant current and the I²t limit for short pulses, and "
-                    "between them is an approximation")],
+                    "between them is an approximation"),
+                  T("the mains protective earth that joins an earthed generator's and oscilloscope's returns is a "
+                    "lumped resistance and inductance per instrument, the bench's stated values (no document gives "
+                    "them); the earth's own impedance between outlets and any current in it from other equipment are "
+                    "not modelled"),
+                  T("a multimeter outside its specified AC band or, for the 87V, below the valid fraction of its "
+                    "range (3 %; 5 % on 400 mA, 15 % on 10 A) shows its reading with no accuracy, as the manual gives "
+                    "none; the micrometer's reading is the nearest graduation with its maximum permissible error and "
+                    "half a graduation as its band, the wire's flattening under the measuring force and the "
+                    "temperatures not modelled")],
 }
 
 AVG_TO_RMS = math.pi / (2.0 * math.sqrt(2.0))   # an average-responding meter's scale: the rms of a sine / its mean |·|
@@ -326,22 +357,43 @@ _DCA = {"fluke_87v": {600e-6: (0.2, 4), 6000e-6: (0.2, 2), 0.06: (0.2, 4), 0.4: 
         "fluke_83v": {600e-6: (0.4, 4), 6000e-6: (0.4, 2), 0.06: (0.4, 4), 0.4: (0.4, 2), 6.0: (0.4, 4),
                       10.0: (0.4, 2)}}
 _ACA = {"fluke_87v": (1.0, 2), "fluke_83v": (1.2, 2)}            # 45 Hz to 2 kHz, every range
+# the fraction of range from which the 87V's AC readings are valid (review R-E4a M1): the Users Manual's footnote 2 to
+# its AC current table (80 Series V Users Manual, May 2004 Rev. 1 8/04, sha256 e85a96fd4f299767…): «AC conversions for
+# Model 87 are ac coupled, true rms responding, and valid from 3 % to 100 % of range, except 400 mA range (5 % to 100 %
+# of range) and 10 A range (15 % to 100 % or range).» (the AC volts table's footnote: «valid from 3 % to 100 % of
+# range»); the 83V specifies its readings below 200 counts by its own footnote, so it has none. [error in earlier]
+# (R-E4a M1) 3 % was applied on every range.
+_AC_VALID = {"fluke_87v": {"V": 0.03, "A": 0.03, ("A", 0.4): 0.05, ("A", 10.0): 0.15}}
 _OHM = {"fluke_87v": {600.0: (0.2, 2), 6e3: (0.2, 1), 60e3: (0.2, 1), 600e3: (0.6, 1), 6e6: (0.6, 1),
                       50e6: (1.0, 3)},
         "fluke_83v": {600.0: (0.4, 2), 6e3: (0.4, 1), 60e3: (0.4, 1), 600e3: (0.7, 1), 6e6: (0.7, 1),
                       50e6: (1.0, 3)}}
-# AC voltage: bands (f_lo, f_hi, {range: (%, counts)}) in the order of the table; the first band containing f is used
+# AC voltage: bands (f_lo, f_hi, {range: (%, counts)}) in the order of the table; the first band containing f is used.
+# The 87V's from the 80 Series V Calibration Manual Supplement (PN 2102915, Issue 4, 11/08, Change #3: «replace Table
+# 2», a table with every cell bordered): 45–65 Hz 600 mV ±(0.7 % + 4), 6 V to 1000 V ±(0.7 % + 2); 30 Hz–1 kHz
+# ±(1.0 % + 4) on all five ranges; 1–5 kHz ±(2.0 % + 4) on 600 mV, 6 V and 60 V, on 600 V the same with «[3] Frequency
+# range: 1 kHz to 2.5 kHz», 1000 V «unspecified»; 5–20 kHz ±(2.0 % + 20) on 600 mV, 6 V and 60 V, «unspecified» on
+# 600 V and 1000 V; the band's footnote «[1] Below 10 % of range, add 12 counts.» (``_ACV_LOW``). The Users Manual's
+# bordered Table 10 (2004) agrees. [error in earlier] (EX4 E-M4) the table was read from the unbordered Detailed
+# Specifications (2005), where the 60 V row's cells are not marked: the 60 V range ended at 2.5 kHz here, the 1000 V
+# range had no accuracy at 45 Hz–1 kHz, and «add 6 counts» below 10 % of range was applied at every frequency.
 _ACV = {
-    "fluke_87v": [(45.0, 65.0, {0.6: (0.7, 4), 6.0: (0.7, 2), 60.0: (0.7, 2), 600.0: (0.7, 2)}),
-                  (30.0, 1000.0, {0.6: (1.0, 4), 6.0: (1.0, 4), 60.0: (1.0, 4), 600.0: (1.0, 4)}),
+    "fluke_87v": [(45.0, 65.0, {0.6: (0.7, 4), 6.0: (0.7, 2), 60.0: (0.7, 2), 600.0: (0.7, 2), 1000.0: (0.7, 2)}),
+                  (30.0, 1000.0, {0.6: (1.0, 4), 6.0: (1.0, 4), 60.0: (1.0, 4), 600.0: (1.0, 4), 1000.0: (1.0, 4)}),
                   (1000.0, 2500.0, {0.6: (2.0, 4), 6.0: (2.0, 4), 60.0: (2.0, 4), 600.0: (2.0, 4)}),
-                  (2500.0, 5000.0, {0.6: (2.0, 4), 6.0: (2.0, 4)}),
-                  (5000.0, 20000.0, {0.6: (2.0, 20), 6.0: (2.0, 20)})],
+                  (2500.0, 5000.0, {0.6: (2.0, 4), 6.0: (2.0, 4), 60.0: (2.0, 4)}),
+                  (5000.0, 20000.0, {0.6: (2.0, 20), 6.0: (2.0, 20), 60.0: (2.0, 20)})],
     "fluke_83v": [(50.0, 60.0, {0.6: (0.5, 4), 6.0: (0.5, 2), 60.0: (0.5, 2), 600.0: (0.5, 2), 1000.0: (0.5, 2)}),
                   (30.0, 1000.0, {0.6: (1.0, 4), 6.0: (1.0, 4), 60.0: (1.0, 4), 600.0: (1.0, 4), 1000.0: (1.0, 4)}),
                   (1000.0, 2500.0, {0.6: (2.0, 4), 6.0: (2.0, 4), 60.0: (2.0, 4), 600.0: (2.0, 4)}),
                   (2500.0, 5000.0, {0.6: (2.0, 4), 6.0: (2.0, 4), 60.0: (2.0, 4)})],
 }
+# the counts added below 10 % of range, per meter: (the band it applies in, counts); the 87V's footnote [1] stands on
+# the 5–20 kHz column only (12 counts in the Users Manual and the Calibration Supplement; the 2005 Detailed
+# Specifications print 6: the later documents are used)
+_ACV_LOW = {"fluke_87v": ((5000.0, 20000.0), 12)}
+# the frequency span in which a range's AC volts or amperes are specified (for the «no specified accuracy» note)
+_ACA_BAND = (45.0, 2000.0)
 # resolution per range: volts (600.0 mV … 1000 V) and amperes (600.0 µA … 10.00 A; 6.000 A and 6.000 V share 0.001)
 _RES = {0.6: 1e-4, 6.0: 1e-3, 60.0: 1e-2, 600.0: 0.1, 1000.0: 1.0,
         600e-6: 1e-7, 6000e-6: 1e-6, 0.06: 1e-5, 0.4: 1e-4, 10.0: 1e-2}
@@ -365,7 +417,7 @@ INSTRUMENTS = {
                  "burden": {"uA": 100.0, "mA": 1.8, "A": 0.03}, "fuse": {"uA": "dmm_b_44_100", "mA": "dmm_b_44_100",
                                                                        "A": "dmm_b_11a"},
                  "response_80": {"dc": 0.100, "ac": 0.120}, "ohm_v_oc": 7.3, "crest_full_scale": 3.0,
-                 "peak": 250e-6},
+                 "peak": 250e-6, "return": "floating"},
     },
     "fluke_83v": {
         "kind": "multimeter", "conversion": "average",
@@ -379,7 +431,7 @@ INSTRUMENTS = {
                  "burden": {"uA": 100.0, "mA": 1.8, "A": 0.03}, "fuse": {"uA": "dmm_b_44_100", "mA": "dmm_b_44_100",
                                                                        "A": "dmm_b_11a"},
                  "response_80": {"dc": 0.100, "ac": 0.100}, "ohm_v_oc": 7.3, "crest_full_scale": 3.0,
-                 "peak": None},
+                 "peak": None, "return": "floating"},
     },
     "fuse_dmm_b_44_100": {
         "kind": "fuse", "curve": "dmm_b_44_100",
@@ -405,7 +457,7 @@ INSTRUMENTS = {
         "basis": _TEK_BASIS,
         "data": {"R_in": 1e6, "C_in": 20e-12, "bandwidth": 60e6, "bw_limit": 20e6, "bandwidth_1x": 6e6,
                  "rise": 5.8e-9, "fs_max": 1e9, "record": 2500, "hdiv": 10, "dc_gain": 0.03,
-                 "f_low_ac": {"bnc": 10.0, "x10": 1.0}, "volts_div": (2e-3, 5.0)},
+                 "f_low_ac": {"bnc": 10.0, "x10": 1.0}, "volts_div": (2e-3, 5.0), "return": "earth"},
     },
     "tek_p2220": {
         "kind": "probe",
@@ -424,7 +476,8 @@ INSTRUMENTS = {
         "basis": ("Agilent E3610A/E3611A/E3612A Operating and Service Manual, Specifications and Supplemental "
                   "Characteristics (sha256 42083c378705df7c…); Agilent E3600 Series data sheet (sha256 "
                   "3997bc9595288b2e…)"),
-        "data": {"ranges": {"8V": (8.0, 3.0), "15V": (15.0, 2.0)}, "load_reg": (1e-4, 2e-3), "over": 0.05},
+        "data": {"ranges": {"8V": (8.0, 3.0), "15V": (15.0, 2.0)}, "load_reg": (1e-4, 2e-3), "over": 0.05,
+                 "return": "floating"},
     },
     "block_vc_10_1_9": {
         "kind": "transformer",
@@ -440,7 +493,8 @@ INSTRUMENTS = {
                  # school_ac_supply): «a secondary leakage inductance of 0.133mH and an inter-winding capacitance of
                  # 550pF» (J. Hagerman, «Calculating Optimum Snubbers», Hagerman Technology, 12 December 1994;
                  # sha256 38e2b37a891bce80…)
-                 "C_w": 550e-12, "C_w_basis": "typical (Hagerman 1994, a 12.6 V AC 1 A transformer)"},
+                 "C_w": 550e-12, "C_w_basis": "typical (Hagerman 1994, a 12.6 V AC 1 A transformer)",
+                 "return": "floating"},
     },
     "tek_afg1022": {
         "kind": "generator",
@@ -449,8 +503,45 @@ INSTRUMENTS = {
                     "1 Ω to 10 kΩ, or High Z); 1 mVp-p to 10 Vp-p into 50 Ω; amplitude accuracy ±(1 % of setting "
                     "+ 1 mVp-p); square-wave rise and fall time < 12 ns typical"),
         "basis": "Tektronix AFG1000 Series data sheet 75W-60160-3 (24 Feb 2022, sha256 873a74d054c964b1…)",
-        "data": {"r_out": 50.0, "vpp_max_50": 10.0, "rise": 12e-9},
+        "data": {"r_out": 50.0, "vpp_max_50": 10.0, "rise": 12e-9, "return": "earth"},
     },
+    "mitutoyo_103_137": {
+        "kind": "micrometer",
+        "title": T("Outside micrometer Mitutoyo 103-137 (0 to 25 mm, graduation 0.01 mm)"),
+        "values": T("range 0 - 25 mm; graduation 0.01 mm; maximum permissible error ±2 µm (J MPE, JIS B 7502: 2016 "
+                    "after ISO 3611: 2010); measuring force 5 - 10 N with the ratchet stop; flatness 0.6 µm; "
+                    "parallelism 2 µm; carbide-tipped measuring faces"),
+        "basis": ("Mitutoyo, Outside Micrometers Series 103, data sheet (Micrometer 02, the copy "
+                  "Mitutoyo_Series-103-Outside-Micrometers_DataSheet_0925.pdf of TestEquity, created 2024-09-27, "
+                  "sha256 1485a8a7851f25a5…), the metric table «With ratchet stop», row 103-137"),
+        "data": {"range": (0.0, 25e-3), "graduation": 0.01e-3, "mpe": 2e-6, "force": (5.0, 10.0),
+                 "flatness": 0.6e-6, "parallelism": 2e-6},
+    },
+}
+
+# Where an instrument's return (its COM, the generator's output shell, the probe's reference lead) is connected:
+# "earth" — to the mains protective earth through the power cord; "floating" — to nothing outside the bench. Each as
+# its document prints it (downloaded and searched 2026-12-07, EX4 E-M4):
+RETURNS = {
+    "tek_afg1022": ("earth", "Tektronix AFG1000 Series data sheet 75W-60160-3 (sha256 873a74d054c964b1…), row «Isolation»: «No "
+                             "floating ground, signal ground connected to chassis ground»; AFG1022 Quick Start User "
+                             "Manual 077-1097-00 (sha256 93dcb94252ed8cd0…): the power cord's «other end into a "
+                             "properly grounded power outlet». (Not the AFG3000's floating outputs: a different "
+                             "series.)"),
+    "tek_tds2002b": ("earth", "TDS1000B and TDS2000B User Manual 071-1817-02 (sha256 136ee7c8fc292e98…): «This "
+                              "product is grounded through the grounding conductor of the power cord.», «Connect the "
+                              "probe reference lead to earth ground only.», «Class 1 – grounded "
+                              "product.», «… you can use to take ground-referenced measurements.»; the P2220's row «Maximum "
+                              "Voltage Between the Reference Lead and Earth Ground»: «30 V»"),
+    "agilent_e3610a": ("floating", "E3610A/E3611A/E3612A Operating and Service Manual (sha256 42083c378705df7c…): "
+                                   "«The output of the supply is isolated from earth ground. Either output terminal "
+                                   "may be grounded or the output can be floated up to 240 volts off ground.»"),
+    "fluke_87v": ("floating", "80 Series V Users Manual: «Battery Type: 9 V zinc, NEDA 1604 or 6F22 or 006P» (a "
+                              "battery-powered meter, no earth connection)"),
+    "fluke_83v": ("floating", "80 Series V Users Manual: «Battery Type: 9 V zinc, NEDA 1604 or 6F22 or 006P»"),
+    "block_vc_10_1_9": ("floating", "its catalogue title «Safety isolating transformer» (EX3); its "
+                                    "secondary's isolation from the mains and the earth is inferred from that type, "
+                                    "not quoted"),
 }
 
 
@@ -462,7 +553,7 @@ class Reading:
     """What a multimeter shows: ``value`` (its conversion of the signal, unrounded), ``shown`` (rounded to the range's
     resolution; None when the display reads OL), ``text``, ``unit``, ``range`` (full scale), ``resolution``, the
     manual's accuracy as ``err_low``/``err_high`` (the reading may lie that far below/above the true conversion; None
-    where the manual leaves it unspecified) and ``flags`` ("overload", "below_3_percent", "unspecified",
+    where the manual leaves it unspecified) and ``flags`` ("overload", "below_valid_fraction", "unspecified",
     "crest_factor", "non_sinusoidal", "above_rating")."""
 
     value: float
@@ -637,38 +728,64 @@ class Multimeter:
         s = window_stats(t, y, t0, t1)
         return s["ac_rms"] if self.spec["conversion"] == "true_rms" else AVG_TO_RMS * s["mean_abs_ac"]
 
-    def read_ac(self, t, y, t0: float, t1: float, *, quantity: str = "V", terminal: str = "mA",
-                frequency: float | None = None, range="auto") -> Reading:
-        """The AC reading over the window [t0, t1] (whole periods, the steady display): the conversion, the range,
-        the accuracy of the band containing ``frequency`` (default 1/(t1 − t0)), the crest-factor limit (peak up to 3
-        times full scale), the «non-sinusoidal» addition when the waveform's form factor is not a sine's, the
-        3 %-of-range limit of the specification."""
+    def valid_fraction(self, quantity: str, rng: float) -> float | None:
+        """The fraction of a range from which the manual specifies an AC reading (the 87V: 3 %, its 400 mA range 5 %,
+        its 10 A range 15 %; None where no such limit is printed)."""
+        v = _AC_VALID.get(self.key)
+        if v is None:
+            return None
+        return v.get((quantity, float(rng)), v.get(quantity))
+
+    def read_ac(self, t, y, t0: float, t1: float, *, frequency: float, quantity: str = "V", terminal: str = "mA",
+                range="auto") -> Reading:
+        """The AC reading over the window [t0, t1] (whole periods, the steady display) of a signal of the frequency
+        ``frequency`` (Hz; required: the accuracy depends on it, and the window's length is not the signal's period —
+        [error in earlier] (R-E4a M3) it defaulted to 1/(t1 − t0), so five 50 Hz periods were read as 10 Hz): the
+        conversion, the range, the accuracy of the band containing the frequency, the crest-factor limit (peak up to 3
+        times full scale), the «non-sinusoidal» addition when the waveform's form factor is not a sine's, the lower
+        limit of the specification (``valid_fraction``). Where the manual gives no accuracy — a frequency outside the
+        range's bands (flag "outside_band"), or an 87V reading below its range's valid fraction (flag
+        "below_valid_fraction") — the reading carries no error (``err_low``/``err_high`` None, flag "unspecified") and
+        ``note`` says why: no error is invented."""
+        if frequency is None or not float(frequency) > 0:
+            raise _bad(T("an AC reading needs the signal's frequency in Hz (the accuracy depends on it), not {f}",
+                         f=str(frequency)))
         s = window_stats(t, y, t0, t1)
         v = s["ac_rms"] if self.spec["conversion"] == "true_rms" else AVG_TO_RMS * s["mean_abs_ac"]
-        f = 1.0 / (t1 - t0) if frequency is None else float(frequency)
+        f = float(frequency)
         flags = []
+        band = None
         if quantity == "V":
             rng = self._pick("V", None, v, range)
             spec = None
             for lo, hi, table in _ACV[self.key]:
                 if lo <= f <= hi:
                     spec = table.get(rng)
+                    band = (lo, hi)
                     break
         elif quantity == "A":
             rng = self._pick("A", terminal, v, range)
-            spec = _ACA[self.key] if 45.0 <= f <= 2000.0 else None
+            spec = _ACA[self.key] if _ACA_BAND[0] <= f <= _ACA_BAND[1] else None
         else:
             raise _bad(T("a quantity is V, A or ohm, not {q}", q=str(quantity)))
         res = self._res(quantity, rng)
-        if spec is not None:
+        if spec is None:
+            flags.append("outside_band")                        # the manual gives no accuracy at this frequency
+        else:
             pct, cnt = spec
-            if self.key == "fluke_87v" and quantity == "V" and abs(v) < 0.1 * rng:
-                cnt += 6                                        # «Below 10 % of range, add 6 counts»
+            low = _ACV_LOW.get(self.key)
+            if quantity == "V" and low is not None and band == low[0] and abs(v) < 0.1 * rng:
+                cnt += low[1]                                   # «[1] Below 10 % of range, add 12 counts.»
             if self.key == "fluke_83v" and abs(v) / res < 200:
                 cnt += 10                                       # «Below a reading of 200 counts, add 10 counts»
             spec = (pct, cnt)
-        if abs(v) < 0.03 * rng:
-            flags.append("below_3_percent")
+        frac = self.valid_fraction(quantity, rng)
+        if frac is not None and abs(v) < frac * rng:
+            # ``_AC_VALID``: below the range's valid fraction the 87V's manual gives no accuracy (the 83V's own footnote
+            # specifies its readings below 200 counts, so its accuracy is kept there). [error in earlier] (EX4 E-M4)
+            # the 87V's accuracy was given below 3 % of range; (R-E4a M1) 3 % on its 400 mA and 10 A ranges too.
+            flags.append("below_valid_fraction")
+            spec = None
         if s["peak_ac"] > self.d["crest_full_scale"] * rng:
             flags.append("crest_factor")
         extra = None
@@ -685,6 +802,138 @@ class Multimeter:
         if not math.isfinite(r) or r < 0:
             return Reading(r, None, "OL", "Ω", rng, _OHM_RES[rng], None, None, ("overload",))
         return self._reading(r, "ohm", rng, _OHM[self.key][rng], (), "Ω")
+
+    def ac_span(self, quantity: str, rng: float) -> tuple | None:
+        """(f_lo, f_hi) in Hz over which the manual specifies the AC accuracy of a range (the union of its bands:
+        the 87V's 6 V range 30 Hz to 20 kHz, its 600 V range 30 Hz to 2.5 kHz; amperes 45 Hz to 2 kHz), None when no
+        band specifies the range."""
+        if quantity == "A":
+            return _ACA_BAND
+        if quantity != "V":
+            raise _bad(T("a quantity is V, A or ohm, not {q}", q=str(quantity)))
+        spans = [(lo, hi) for lo, hi, table in _ACV[self.key] if float(rng) in table]
+        return (min(s[0] for s in spans), max(s[1] for s in spans)) if spans else None
+
+    def note(self, r: Reading, frequency: float | None = None):
+        """The reason a reading has no stated accuracy, for a bench's ``meas_note`` (None when it has one or reads
+        «OL», which the display itself says): «no specified accuracy» below an 87V's AC range's valid fraction
+        (``valid_fraction``), or at a frequency (``frequency``, Hz) outside the range's specified span (``ac_span``)."""
+        if "unspecified" not in r.flags or "overload" in r.flags:
+            return None
+        if "outside_band" in r.flags:
+            q = "V" if r.unit == "V" else "A"
+            span = self.ac_span(q, r.range)
+            if span is None:
+                return T("no specified accuracy: the manual gives none for this AC range at any frequency")
+            if frequency is None:
+                return T("no specified accuracy: the frequency lies outside {lo:.4g} Hz to {hi:.4g} Hz, where the "
+                         "manual specifies this AC range", lo=span[0], hi=span[1])
+            return T("no specified accuracy: {f:.4g} Hz lies outside {lo:.4g} Hz to {hi:.4g} Hz, where the manual "
+                     "specifies this AC range", f=float(frequency), lo=span[0], hi=span[1])
+        if "below_valid_fraction" in r.flags:
+            q = "V" if r.unit == "V" else "A"
+            return T("no specified accuracy: the reading is below {p:.3g} % of its range (the manual specifies this "
+                     "AC range from {p:.3g} % to 100 % of range)", p=100.0 * self.valid_fraction(q, r.range))
+        return T("no specified accuracy")
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# the meters' placements as parts of a bench (EX4 design §2.4)
+
+class MeterPart:
+    """One multimeter placed on a bench: an **ammeter** (a current input, ``terminal`` "uA", "mA" or "A": its burden
+    resistance in its fuse, ``Multimeter.ammeter``) or a **voltmeter** (its voltage input, 10 MΩ, with its < 100 pF when
+    ``capacitance``, ``Multimeter.voltmeter``) between the nodes ``a`` (the red lead) and ``b`` (COM). Where it is placed
+    is the bench's: an ammeter in series in a branch reads the branch's current, across an element it shorts it; a
+    voltmeter across an element reads its voltage, in series it passes almost nothing — the same part, the circuit
+    decides. ``signal`` takes the quantity the meter sees from a run's results, ``reading`` what its display shows for
+    a value. ``r`` is the resistance it puts between a and b (the burden or the input resistance)."""
+
+    def __init__(self, meter: Multimeter, name: str, a: str, b: str, *, role: str, terminal: str = "mA",
+                 capacitance: bool = False):
+        if role not in ("ammeter", "voltmeter"):
+            raise _bad(T("a meter's role is ammeter or voltmeter, not {r}", r=str(role)))
+        if role == "ammeter" and terminal not in meter.d["burden"]:
+            raise _bad(T("a current input is uA, mA or A, not {t}", t=str(terminal)))
+        self.meter, self.name, self.a, self.b, self.role = meter, str(name), str(a), str(b), role
+        self.terminal, self.capacitance = str(terminal), bool(capacitance)
+
+    @property
+    def quantity(self) -> str:
+        return "A" if self.role == "ammeter" else "V"
+
+    @property
+    def r(self) -> float:
+        return float(self.meter.d["burden"][self.terminal] if self.role == "ammeter" else self.meter.d["R_in"])
+
+    def elements(self) -> list:
+        if self.role == "ammeter":
+            return self.meter.ammeter(self.name, self.a, self.b, terminal=self.terminal)
+        return self.meter.voltmeter(self.name, self.a, self.b, capacitance=self.capacitance)
+
+    def signal(self, v: dict, i: dict) -> np.ndarray:
+        """What the meter measures from a run's node voltages ``v`` and element currents ``i`` (a chunk of
+        ``Transient.advance`` or a whole run): the current into its red lead, or v_a − v_b (node "0" is 0 V)."""
+        if self.role == "ammeter":
+            x = np.asarray(i[self.name], float)
+            return x.reshape(x.shape[0], -1)[:, 0] if x.ndim > 1 else x
+        va = np.asarray(v[self.a], float)
+        return va - (np.asarray(v[self.b], float) if self.b != "0" else 0.0)
+
+    def reading(self, y: float, range="auto") -> Reading:
+        """The display's reading of a settled value ``y`` (no response; the range, counts, «OL» and accuracy)."""
+        y = float(y)
+        return self.meter.read_dc([0.0, 1.0], [y, y], quantity=self.quantity, terminal=self.terminal,
+                                  range=range, response=False)
+
+
+def chain_nodes(first: str, last: str, n: int, prefix: str = "c") -> list:
+    """The nodes of n parts in series from ``first`` to ``last``: [first, prefix1, …, prefix(n−1), last] for n ≥ 1
+    (part k between nodes k and k + 1), [last] for n = 0 (the chain is empty: whatever leads into it meets ``last``)."""
+    n = int(n)
+    if n < 0:
+        raise _bad(T("a chain has n ≥ 0 parts"))
+    return [str(first)] + [f"{prefix}{k}" for k in range(1, n)] + [str(last)] if n else [str(last)]
+
+
+def in_series(meter: Multimeter, chain: list, first: str, last: str, prefix: str = "c") -> tuple:
+    """Meters in series between ``first`` and ``last`` in the given order: ``chain`` a list of (name, role, options)
+    (options as ``MeterPart``'s keywords). Returns (the parts, the chain's nodes from ``chain_nodes``)."""
+    nodes = chain_nodes(first, last, len(chain), prefix)
+    parts = [MeterPart(meter, nm, nodes[k], nodes[k + 1], role=role, **dict(opts or {}))
+             for k, (nm, role, opts) in enumerate(chain)]
+    return parts, nodes
+
+
+class Display:
+    """A multimeter's display following its input through a run delivered in chunks: one pole of time constant
+    ``tau`` (``Multimeter.response_tau``), exact on the piecewise-linear signal through the samples (``first_order``).
+    The first chunk starts at its own first value (the meter was on long before); each later chunk continues from the
+    previous chunk's last time, signal and display, so the result does not depend on how the run was cut."""
+
+    def __init__(self, tau: float):
+        if not (tau > 0 and math.isfinite(tau)):
+            raise _bad(T("a time constant must be finite and positive"))
+        self.tau = float(tau)
+        self.y = np.zeros(0)
+        self._t = None
+        self._x = None
+
+    def push(self, ts, sig) -> np.ndarray:
+        """Feed a chunk (times ``ts``, the meter's signal ``sig``); returns the display at those times."""
+        ts = np.asarray(ts, float)
+        sig = np.asarray(sig, float)
+        if ts.size == 0:
+            return np.zeros(0)
+        if self._t is None:
+            y = first_order(ts, sig, self.tau)
+        else:
+            tt = np.concatenate(([self._t], ts))
+            ss = np.concatenate(([self._x], sig))
+            y = first_order(tt, ss, self.tau, y0=float(self.y[-1]))[1:]
+        self.y = np.concatenate((self.y, y))
+        self._t, self._x = float(ts[-1]), float(sig[-1])
+        return y
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -894,3 +1143,71 @@ class FunctionGenerator:
         50 Ω."""
         return [K.VSource(name, out, ground, _Scaled(waveform, self.emf_factor(load_setting)),
                           r_out=self.d["r_out"])]
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# the bench's earth (EX4 design §2.4): the returns that the mains protective earth joins
+
+def return_kind(key: str) -> str:
+    """"earth" when the instrument's return is tied to the mains protective earth, "floating" when it is not
+    (``RETURNS``, each from its document)."""
+    if key not in RETURNS:
+        raise _bad(T("unknown instrument {key}", key=str(key)))
+    return RETURNS[key][0]
+
+
+def earth_bonds(name: str, returns: dict, *, r, inductance=0.0, earth: str = "pe") -> list:
+    """The protective earth as part of the circuit: for each instrument of ``returns`` ({instrument key: the node its
+    return is clipped to}, e.g. {"tek_afg1022": "0", "tek_tds2002b": "n"}) whose return is earthed (``return_kind``),
+    a path of resistance ``r`` (Ω; a number, or {key: Ω}) and ``inductance`` (H; the same forms) from that node to the
+    earth node ``earth`` — the return lead, the instrument's chassis bond and its power cord's protective conductor to
+    the outlets' common earth. Two earthed returns on different nodes so join those nodes through the earth: a
+    probe's reference clip on a node other than the generator's return shorts whatever lies between them. Floating
+    instruments add nothing. The path's values are the bench's (no document gives them); with them the earth current
+    is computed like any other. ``returns`` may also be a list of (key, node) pairs, for one instrument's several
+    returns (the two probes' reference leads of one oscilloscope); its paths are named "<name>.<index>.<key>"."""
+    pairs = list(returns.items()) if isinstance(returns, dict) else [tuple(x) for x in returns]
+    out = []
+    for j, (key, node) in enumerate(pairs):
+        if return_kind(key) != "earth":
+            continue
+        rk = float(r[key] if isinstance(r, dict) else r)
+        lk = float(inductance[key] if isinstance(inductance, dict) else inductance)
+        if not (rk > 0 and math.isfinite(rk)) or not (lk >= 0 and math.isfinite(lk)):
+            raise _bad(T("an earth path needs a finite resistance > 0 and an inductance ≥ 0"))
+        nm = f"{name}.{key}" if isinstance(returns, dict) else f"{name}.{j}.{key}"
+        out.append(K.Inductor(nm, str(node), earth, lk, dcr=rk) if lk > 0 else K.Resistor(nm, str(node), earth, rk))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# the micrometer (AQA required practical 5: the wire's diameter)
+
+class Micrometer:
+    """An outside micrometer (``INSTRUMENTS``, the Mitutoyo 103-137): the reading of a diameter to the nearest
+    graduation (0.01 mm; reading between the lines by eye is the student's, not modelled). The reading's band is the
+    maximum permissible error of the indication (±2 µm, J MPE of JIS B 7502 / ISO 3611) plus half a graduation (the
+    rounding to the line read), ±7 µm, the worst-case sum of two bounded errors, so the true diameter always lies inside
+    it. [error in earlier] (R-E4a M2) The band was the MPE alone: a true 0.3549 mm read «0.35 mm ± 0.002 mm», 2.9 µm
+    outside. The numbers of a
+    ``Reading`` are in metres, its ``text`` in millimetres as the thimble reads (``unit`` "mm"). [The wire's elastic
+    flattening under the 5–10 N ratchet force and the temperature of the frame and the wire are not modelled.]"""
+
+    def __init__(self, key: str = "mitutoyo_103_137"):
+        if key not in INSTRUMENTS or INSTRUMENTS[key]["kind"] != "micrometer":
+            raise _bad(T("unknown micrometer {key}", key=str(key)))
+        self.key = key
+        self.d = INSTRUMENTS[key]["data"]
+
+    def read(self, diameter: float) -> Reading:
+        """The micrometer's reading of a true diameter (m)."""
+        x = float(diameter)
+        lo, hi = self.d["range"]
+        if not (lo <= x <= hi):
+            raise _bad(T("a diameter of {d:.4g} mm lies outside the micrometer's {lo:.4g} to {hi:.4g} mm",
+                         d=x * 1e3, lo=lo * 1e3, hi=hi * 1e3))
+        g = self.d["graduation"]
+        n = math.floor(x / g + 0.5)
+        shown = n * g
+        e = self.d["mpe"] + 0.5 * g          # the indication's MPE plus the rounding to the graduation (R-E4a M2)
+        return Reading(x, shown, _fmt(n * g * 1e3, g * 1e3), "mm", hi, g, e, e, ())

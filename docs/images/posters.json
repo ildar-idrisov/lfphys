@@ -62,10 +62,31 @@
   "width": 1200,
   "quality": 85
  },
+ "s24_ohms_law": {
+  "key": "b2760ea606277f7f",
+  "from": "s24_ohms_law/ohm",
+  "bytes": 40278,
+  "width": 1200,
+  "quality": 85
+ },
+ "s25_connections": {
+  "key": "7fb02d1bf2b23f84",
+  "from": "s25_connections/story",
+  "bytes": 27462,
+  "width": 1200,
+  "quality": 85
+ },
  "s26_lamp_circuit": {
   "key": "544749f2444132af",
   "from": "s26_lamp_circuit/warmup",
   "bytes": 41393,
+  "width": 1200,
+  "quality": 85
+ },
+ "s27_emf_internal_resistance": {
+  "key": "48d15c1102b72355",
+  "from": "s27_emf_internal_resistance/story",
+  "bytes": 34754,
   "width": 1200,
   "quality": 85
  },
@@ -80,6 +101,13 @@
   "key": "7d33640e46969476",
   "from": "s36_lenses/flash",
   "bytes": 63941,
+  "width": 1200,
+  "quality": 85
+ },
+ "s46_oscillating_circuit": {
+  "key": "924e661446e570d0",
+  "from": "s46_oscillating_circuit/free",
+  "bytes": 46112,
   "width": 1200,
   "quality": 85
  },

@@ -1,0 +1,9 @@
+sha256 cd514615eb9817b88f1e8c7fbea3ce0d9b006c4b26ea20a87a6566b2dd979ba1
+graph1: x grid 9 lines, 1.2440 pt/°C, worst line off the fit 0.0352 °C; y grid 5 lines 277.602 pt per %, worst 0.00013 %
+  curve: 3 outlines, stroke thickness (vertical) median 1.704 pt; T -40.60 … 120.57 °C
+graph2: x grid 9 lines, 0.4981 pt/°C, worst line off the fit 0.0890 °C; y grid 5 lines 140.070 pt per %, worst 0.00031 %
+  curve: 1 outlines, stroke thickness (vertical) median 1.945 pt; T -99.89 … 300.09 °C
+degree 3: c = [0.0749952, -0.0973056, 0.0077661]; residual r.m.s. 0.0068 %, max 0.0178 % at -40 °C; mean TCR +20…+60 °C 3.73 ppm/K
+degree 4: c = [0.0714655, -0.121706, 0.0350385, -0.00668983]; residual r.m.s. 0.0034 %, max 0.0074 % at 130 °C; mean TCR +20…+60 °C 2.80 ppm/K
+degree 5: c = [0.0610889, -0.125373, 0.0649108, -0.0270528, 0.00383077]; residual r.m.s. 0.0023 %, max 0.0071 % at 130 °C; mean TCR +20…+60 °C 1.97 ppm/K
+degree 6: c = [0.0522961, -0.116204, 0.0890356, -0.0651367, 0.0215245, -0.00266438]; residual r.m.s. 0.0019 %, max 0.0056 % at 130 °C; mean TCR +20…+60 °C 1.64 ppm/K

@@ -1,0 +1,30 @@
+........................                                                 [100%]
+============================== slowest durations ===============================
+33.59s call     tests/test_magnetostatics.py::test_energy_against_the_ramp
+18.89s call     tests/test_magnetostatics.py::test_toroid_linear
+17.31s call     tests/test_magnetostatics.py::test_sphere_in_uniform_field
+11.67s call     tests/test_magnetostatics.py::test_air_square_winding_against_neumann
+10.10s call     tests/test_magnetostatics.py::test_gapped_core_against_the_magnetic_circuit
+6.59s call     tests/test_magnetostatics.py::test_air_solenoid_against_lorenz
+4.93s call     tests/test_magnetostatics.py::test_nonlinear_toroid_against_the_ring_integral
+4.85s call     tests/test_magnetostatics.py::test_box_bracket_and_size
+4.08s call     tests/test_magnetostatics.py::test_mutual_inductance_against_neumann
+3.87s call     tests/test_magnetostatics.py::test_incremental_inductance_against_differences
+3.24s call     tests/test_magnetostatics.py::test_ld_air_inductances_as_computed
+2.33s call     tests/test_magnetostatics.py::test_lorenz_against_maxwell_loops
+1.84s call     tests/test_magnetostatics.py::test_square_turns_closed_forms
+1.45s setup    tests/test_magnetostatics.py::test_energy_coenergy_and_secant
+1.09s call     tests/test_magnetostatics.py::test_energy_coenergy_and_secant
+0.54s call     tests/test_magnetostatics.py::test_leakage_and_coupling_are_inverse
+0.26s call     tests/test_magnetostatics.py::test_curve_is_the_fitted_cores_initial_branch
+0.25s call     tests/test_magnetostatics.py::test_nonlinear_column_is_its_magnetic_circuit[2.0]
+0.20s call     tests/test_magnetostatics.py::test_nonlinear_column_is_its_magnetic_circuit[0.05]
+0.11s call     tests/test_magnetostatics.py::test_nonlinear_column_is_its_magnetic_circuit[40.0]
+0.05s call     tests/test_magnetostatics.py::test_langevin_against_mpmath
+0.04s call     tests/test_magnetostatics.py::test_refusals_of_a_falling_curve
+0.03s call     tests/test_magnetostatics.py::test_refusals
+0.02s call     tests/test_magnetostatics.py::test_slice_for_a_picture
+0.01s call     tests/test_magnetostatics.py::test_memory_estimate_and_refusal
+
+(47 durations < 0.005s hidden.  Use -vv to show these durations.)
+24 passed in 127.77s (0:02:07)
