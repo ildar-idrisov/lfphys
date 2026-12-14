@@ -338,5 +338,8 @@ def test_a_point_does_not_depend_on_what_ran_before_it():
         fp(*other)
     assert fp("x8", 47.0, 8.0) == burn and fp("direct", 47.0, 6.0) == shown
     code = _FINGERPRINT + "print(repr(fingerprint('x8', 47.0, 8.0)))\nprint(repr(fingerprint('direct', 47.0, 6.0)))\n"
-    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=os.environ.copy(), check=True)
+    env = os.environ.copy()  # the fresh process gets this one's import path (conftest.py builds it, PYTHONPATH may not)
+    env["PYTHONPATH"] = os.pathsep.join(p for p in sys.path if p)
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env)
+    assert out.returncode == 0, out.stderr[-4000:]
     assert out.stdout.split("\n")[:2] == [repr(burn), repr(shown)], (out.stdout, out.stderr[-2000:])
