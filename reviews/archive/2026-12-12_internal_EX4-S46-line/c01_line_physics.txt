@@ -1,0 +1,66 @@
+the lamp: d 38.360 µm, l 40.801 mm, m 907.72 µg, R_cold 1.8745 Ω; the supply V20 10.9016 V behind 1.5499 + j1.7727 Ω; a lead 0.01724 Ω; ωL_σ 4.927 Ω (250 turns), 79.14 Ω (1000 turns) = 4.946 Ω referred
+μ_a used (T1, T2): {0.0: (1778.6, 1734.4), 10.0: (1779.1, 1732.2), 47.0: (1780.7, 1723.3), 100.0: (1782.7, 1708.3)}
+
+(a) the 16 points (U lamp V; my route — the atlas; rel)
+  direct     0 Ω 1: U 10.27597 (T 2549.7 K, I 0.38216 A) — atlas 10.28103, rel -4.92e-04; I_line atlas 0.38220
+  direct    10 Ω 1: U 7.24314 (T 2240.0 K, I 0.31464 A) — atlas 7.24501, rel -2.58e-04; I_line atlas 0.31466
+  direct    47 Ω 1: U 2.45707 (T 1498.3 K, I 0.17373 A) — atlas 2.45707, rel -5.43e-07; I_line atlas 0.17373
+  direct   100 Ω 1: U 0.86733 (T 1015.6 K, I 0.09877 A) — atlas 0.86730, rel +2.99e-05; I_line atlas 0.09876
+  xfmr       0 Ω 1: ideal 10.2615, series 7.2696, magnetising 6.3914 (T 2138.4 K, B̂ 0.0969/0.0758 T) — atlas 6.3833, rel +1.27e-03
+      (b) mine: P_supply 2.1631 = line 0.0002 + leads 0.0072 + copper 0.2395 + eddy 0.0398 + lamps 1.8764 (sum 2.1631); atlas: P_supply 2.2225, P_line 0.0002, P_xfmr 0.3424 (minus my copper: 0.1029 W of core loss, my eddy 0.0398), P_lamps 1.8726; atlas rest P_supply − line − xfmr − lamps 0.0074 (my leads 0.0072)
+  xfmr      10 Ω 1: ideal 10.0340, series 7.1401, magnetising 6.2870 (T 2125.4 K, B̂ 0.0972/0.0746 T) — atlas 6.2774, rel +1.54e-03
+      (b) mine: P_supply 2.1697 = line 0.0589 + leads 0.0071 + copper 0.2351 + eddy 0.0395 + lamps 1.8290 (sum 2.1697); atlas: P_supply 2.2287, P_line 0.0597, P_xfmr 0.3372 (minus my copper: 0.1020 W of core loss, my eddy 0.0395), P_lamps 1.8245; atlas rest P_supply − line − xfmr − lamps 0.0073 (my leads 0.0071)
+  xfmr      47 Ω 1: ideal 9.2408, series 6.6811, magnetising 5.9112 (T 2077.3 K, B̂ 0.0984/0.0703 T) — atlas 5.8975, rel +2.32e-03
+      (b) mine: P_supply 2.1845 = line 0.2576 + leads 0.0066 + copper 0.2196 + eddy 0.0385 + lamps 1.6621 (sum 2.1845); atlas: P_supply 2.2423, P_line 0.2609, P_xfmr 0.3186 (minus my copper: 0.0990 W of core loss, my eddy 0.0385), P_lamps 1.6560; atlas rest P_supply − line − xfmr − lamps 0.0068 (my leads 0.0066)
+  xfmr     100 Ω 1: ideal 8.2271, series 6.0769, magnetising 5.4038 (T 2009.2 K, B̂ 0.1000/0.0645 T) — atlas 5.3870, rel +3.11e-03
+      (b) mine: P_supply 2.1838 = line 0.4957 + leads 0.0060 + copper 0.1989 + eddy 0.0372 + lamps 1.4460 (sum 2.1838); atlas: P_supply 2.2399, P_line 0.5009, P_xfmr 0.2939 (minus my copper: 0.0950 W of core loss, my eddy 0.0372), P_lamps 1.4390; atlas rest P_supply − line − xfmr − lamps 0.0061 (my leads 0.0060)
+  direct     0 Ω 2: U 9.65492 (T 2491.6 K, I 0.73824 A) — atlas 9.66349, rel -8.87e-04; I_line atlas 0.73849
+  direct    10 Ω 2: U 4.95505 (T 1945.5 K, I 0.51019 A) — atlas 4.95609, rel -2.11e-04; I_line atlas 0.51023
+  direct    47 Ω 2: U 0.92998 (T 1042.4 K, I 0.20513 A) — atlas 0.92995, rel +2.67e-05; I_line atlas 0.20512
+  direct   100 Ω 2: U 0.26949 (T 658.0 K, I 0.10465 A) — atlas 0.26948, rel +3.42e-05; I_line atlas 0.10465
+  xfmr       0 Ω 2: ideal 9.6281, series 3.7452, magnetising 3.3518 (T 1682.2 K, B̂ 0.0855/0.0466 T) — atlas 3.3353, rel +4.94e-03
+      (b) mine: P_supply 1.8725 = line 0.0004 + leads 0.0136 + copper 0.4538 + eddy 0.0250 + lamps 1.3798 (sum 1.8725); atlas: P_supply 1.8979, P_line 0.0004, P_xfmr 0.5145 (minus my copper: 0.0607 W of core loss, my eddy 0.0250), P_lamps 1.3693; atlas rest P_supply − line − xfmr − lamps 0.0137 (my leads 0.0136)
+  xfmr      10 Ω 2: ideal 9.2115, series 3.6696, magnetising 3.2876 (T 1670.1 K, B̂ 0.0860/0.0459 T) — atlas 3.2714, rel +4.96e-03
+      (b) mine: P_supply 1.9342 = line 0.1124 + leads 0.0133 + copper 0.4444 + eddy 0.0250 + lamps 1.3391 (sum 1.9342); atlas: P_supply 1.9603, P_line 0.1127, P_xfmr 0.5053 (minus my copper: 0.0610 W of core loss, my eddy 0.0250), P_lamps 1.3289; atlas rest P_supply − line − xfmr − lamps 0.0134 (my leads 0.0133)
+  xfmr      47 Ω 2: ideal 7.8413, series 3.3928, magnetising 3.0485 (T 1623.8 K, B̂ 0.0880/0.0430 T) — atlas 3.0330, rel +5.10e-03
+      (b) mine: P_supply 2.1234 = line 0.4849 + leads 0.0123 + copper 0.4094 + eddy 0.0252 + lamps 1.1915 (sum 2.1234); atlas: P_supply 2.1521, P_line 0.4860, P_xfmr 0.4716 (minus my copper: 0.0621 W of core loss, my eddy 0.0252), P_lamps 1.1822; atlas rest P_supply − line − xfmr − lamps 0.0123 (my leads 0.0123)
+  xfmr     100 Ω 2: ideal 6.2771, series 3.0140, magnetising 2.7136 (T 1554.9 K, B̂ 0.0908/0.0389 T) — atlas 2.6998, rel +5.12e-03
+      (b) mine: P_supply 2.3013 = line 0.9084 + leads 0.0108 + copper 0.3610 + eddy 0.0257 + lamps 0.9953 (sum 2.3013); atlas: P_supply 2.3333, P_line 0.9099, P_xfmr 0.4250 (minus my copper: 0.0640 W of core loss, my eddy 0.0257), P_lamps 0.9875; atlas rest P_supply − line − xfmr − lamps 0.0109 (my leads 0.0108)
+  μ_a sensitivity, xfmr 0 Ω 1 lamp: μ 1490 6.2585, 1780 6.4042, 2465 6.6212 V
+  (the eddy shunt's share at 0 Ω: with it 6.3914 V; eddy 39.844 mW)
+  μ_a sensitivity, xfmr 47 Ω 1 lamp: μ 1490 5.7961, 1780 5.9243, 2465 6.1144 V
+  (the eddy shunt's share at 47 Ω: with it 5.9112 V; eddy 38.488 mW)
+
+(c) the direct line in time: my own lamp ODE (c_p(T)), the supply's R_k and L_k, the line; periodic steady state by a secant on T(0)
+      0 Ω 1: U_rms 10.281247 V, quasi-static 10.275967 V: rel +5.14e-04 (the atlas's run/closed form +4.93e-04); ripple ±35.35 K at 2550 K; τ with the series parts 21.82 ms, held at its voltage 21.24 ms (×1.03); 5 secant periods
+     10 Ω 1: U_rms 7.245186 V, quasi-static 7.243144 V: rel +2.82e-04 (the atlas's run/closed form +2.58e-04); ripple ±22.15 K at 2240 K; τ with the series parts 35.13 ms, held at its voltage 29.86 ms (×1.18); 5 secant periods
+     47 Ω 1: U_rms 2.457152 V, quasi-static 2.457073 V: rel +3.23e-05 (the atlas's run/closed form +5.43e-07); ripple ±4.72 K at 1498 K; τ with the series parts 145.52 ms, held at its voltage 94.21 ms (×1.54); 5 secant periods
+    100 Ω 1: U_rms 0.867332 V, quasi-static 0.867328 V: rel +4.45e-06 (the atlas's run/closed form -2.99e-05); ripple ±1.01 K at 1016 K; τ with the series parts 517.42 ms, held at its voltage 298.86 ms (×1.73); 5 secant periods
+      0 Ω 2: U_rms 9.663697 V, quasi-static 9.654919 V: rel +9.09e-04 (the atlas's run/closed form +8.87e-04); ripple ±32.67 K at 2492 K; τ with the series parts 23.81 ms, held at its voltage 22.53 ms (×1.06); 5 secant periods
+     10 Ω 2: U_rms 4.956227 V, quasi-static 4.955051 V: rel +2.37e-04 (the atlas's run/closed form +2.11e-04); ripple ±13.04 K at 1946 K; τ with the series parts 58.56 ms, held at its voltage 44.17 ms (×1.33); 5 secant periods
+     47 Ω 2: U_rms 0.929981 V, quasi-static 0.929976 V: rel +5.88e-06 (the atlas's run/closed form -2.67e-05); ripple ±1.12 K at 1042 K; τ with the series parts 476.60 ms, held at its voltage 276.53 ms (×1.72); 5 secant periods
+    100 Ω 2: U_rms 0.269488 V, quasi-static 0.269488 V: rel +9.52e-07 (the atlas's run/closed form -3.42e-05); ripple ±0.18 K at 658 K; τ with the series parts 1949.91 ms, held at its voltage 1092.51 ms (×1.78); 5 secant periods
+
+(d) the lamp's voltage with L_σ scaled (one lamp; the direct line beside)
+     0 Ω: scale 0.3 8.604, 0.4 8.340, 0.5 8.052, 0.6 7.743, 0.75 7.251, 1.0 6.391 V; direct 10.276 V
+    10 Ω: scale 0.3 8.425, 0.4 8.171, 0.5 7.893, 0.6 7.595, 0.75 7.119, 1.0 6.287 V; direct 7.243 V
+    47 Ω: scale 0.3 7.796, 0.4 7.575, 0.5 7.331, 0.6 7.069, 0.75 6.650, 1.0 5.911 V; direct 2.457 V
+  0 Ω, one lamp: the transformers lose even with no leakage at all (9.204 V against 10.276 V: the windings' resistance and the magnetising current)
+  10 Ω, one lamp: the transformers equal the direct line at L_σ × 0.712
+  hand estimate (iron beside the gap 4 cm, window depth 5.6 cm): L_σ1 + L_σ2' = 10.1 mH at 250 turns, against the 3-D table's 31.4 mH (window 2.5 mH, the outer sides 7.6 mH)
+  hand estimate (iron beside the gap 8 cm, window depth 7.2 cm): L_σ1 + L_σ2' = 14.4 mH at 250 turns, against the 3-D table's 31.4 mH (window 3.2 mH, the outer sides 11.2 mH)
+
+(e) the 16 points with the low-temperature emittance (0.099 at 1000 K, linear to 2300 K)
+      0 Ω 1: direct 10.2760 V (+0.0%, T 2550 K), xfmr 6.4420 V (+0.8%, T 2169 K)
+     10 Ω 1: direct 7.2575 V (+0.2%, T 2251 K), xfmr 6.3419 V (+0.9%, T 2159 K)
+     47 Ω 1: direct 2.7055 V (+10.1%, T 1662 K), xfmr 5.9821 V (+1.2%, T 2120 K)
+    100 Ω 1: direct 1.1169 V (+28.8%, T 1274 K), xfmr 5.4978 V (+1.7%, T 2065 K)
+      0 Ω 2: direct 9.6549 V (+0.0%, T 2492 K), xfmr 3.6108 V (+7.7%, T 1815 K)
+     10 Ω 2: direct 5.0690 V (+2.3%, T 2014 K), xfmr 3.5474 V (+7.9%, T 1805 K)
+     47 Ω 2: direct 1.1839 V (+27.3%, T 1296 K), xfmr 3.3118 V (+8.6%, T 1768 K)
+    100 Ω 2: direct 0.4117 V (+52.8%, T 939 K), xfmr 2.9827 V (+9.9%, T 1712 K)
+
+(f) LD's «Overhead line model» (VP3.4.5.8): 2 × 47 Ω in the line, lamp 2.5 V 0.1 A (sized at an assumed 2500 K), the supply 521 488 taken as 0.5 Ω resistive (no data read), 1 m leads assumed as 2 × 0.5 m here
+  250 : 1000 at 8 V: direct 1.332 V (T 1979 K); through the transformers 5.270 V (T 3289 K, 2.11 × rated); with no line 5.926 V
+  125 : 1000 at 6 V: direct 0.836 V (T 1665 K); through the transformers 5.315 V (T 3299 K, 2.13 × rated); with no line 5.524 V
+  the world's 12 V 5 W lamp on LD's 94 Ω line: through the transformers 5.461 V, direct 0.955 V

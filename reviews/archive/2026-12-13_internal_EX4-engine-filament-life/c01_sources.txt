@@ -1,0 +1,53 @@
+== (a) the code's tables against the transcription
+table 2: code 10 rows, printed 10; identical: True
+table 3 (Zwikker): code 14 rows, printed 14
+  DIFFERS: printed (2648, 0.00969), code (2648, 0.0096)
+table 4 (Langmuir): code 12 rows, printed 13
+  MISSING in the code: printed (3283, 30.0)
+
+== (b) every printed row against the code's line
+table 2 (P): measured/line − 1 from -0.168 to +0.141
+   2786: -0.035, 2773: +0.104, 2679: -0.007, 2574: -0.042, 2925: -0.067, 3034: -0.168, 2614: +0.104, 3068: +0.141, 2934: +0.087, 3183: -0.075
+table 3 (rate): measured/line − 1 from -0.114 to +0.514
+   2383: -0.093, 2503: -0.009, 2606: +0.041, 2628: -0.114, 2648: +0.030, 2749: +0.095, 2876: +0.450, 2878: +0.328, 3004: +0.390, 3094: +0.400, 3110: +0.300, 3115: +0.514, 3118: +0.467, 3123: +0.469
+table 4 (rate): measured/line − 1 from +0.157 to +0.806
+   2511: +0.757, 2602: +0.243, 2901: +0.420, 3283: +0.806, 2841: +0.159, 2938: +0.214, 2938: +0.378, 2987: +0.332, 2987: +0.503, 3047: +0.162, 3047: +0.565, 3053: +0.157, 3053: +0.541
+1927 rates, all printed rows: -0.114 … +0.806  (the code's stated band: −0.44 … +0.14)
+1927 rates without the 3283 K row: … +0.757
+in the test's convention (line/measured − 1): -0.446 … +0.129; 3283 K row: -0.446
+table 2 in the test's convention (line/measured − 1): -0.124 … +0.202
+
+== (c) table 2's pressures from its weight losses by eq. (1), P = m/(a t)·(2πRT/M)^½
+  2786 K: P from the weight loss     5.42 printed     5.42 (-0.0000); measured flux 6.172e-08 g/cm²/s, the code's rate 6.398e-08 (-0.035)
+  2773 K: P from the weight loss    5.216 printed     5.21 (+0.0012); measured flux 5.954e-08 g/cm²/s, the code's rate 5.385e-08 (+0.106)
+  2679 K: P from the weight loss    1.262 printed     1.26 (+0.0018); measured flux 1.466e-08 g/cm²/s, the code's rate 1.473e-08 (-0.005)
+  2574 K: P from the weight loss   0.2497 printed     0.25 (-0.0013); measured flux 2.958e-09 g/cm²/s, the code's rate 3.092e-09 (-0.043)
+  2925 K: P from the weight loss    30.78 printed     30.8 (-0.0007); measured flux 3.421e-07 g/cm²/s, the code's rate 3.669e-07 (-0.068)
+  3034 K: P from the weight loss    98.33 printed     98.3 (+0.0003); measured flux 1.073e-06 g/cm²/s, the code's rate 1.289e-06 (-0.168)
+  2614 K: P from the weight loss   0.5339 printed    0.534 (-0.0003); measured flux 6.277e-09 g/cm²/s, the code's rate 5.689e-09 (+0.103)
+  3068 K: P from the weight loss    196.6 printed      197 (-0.0019); measured flux 2.134e-06 g/cm²/s, the code's rate 1.873e-06 (+0.139)
+  2934 K: P from the weight loss       40 printed       40 (+0.0001); measured flux 4.439e-07 g/cm²/s, the code's rate 4.084e-07 (+0.087)
+  3183 K: P from the weight loss      542 printed      542 (+0.0000); measured flux 5.775e-06 g/cm²/s, the code's rate 6.246e-06 (-0.075)
+printed P reproduced from the weight losses to 1.90e-03 (rounding of the printed digits); the code's rate turned back into a pressure with the source's constants: 3.7e-05 (only R, M, 183.84/183.85)
+
+== (d) table 3's rate unit: P/rate (atm×10⁹ per printed unit) / √T, against table 4's
+  table 3: 1.661 … 1.668
+  table 4: 1.661 … 1.669
+  eq. (1) with the rate in 10⁻⁶ g cm⁻² s⁻¹: 1.664  → table 3's «×10⁹» header is a misprint for ×10⁶
+  (a 10⁻⁹ unit would put Zwikker's rates 1000 × below the line, against its own printed pressures)
+
+== (e) the line against Szwarc's second-law line and CRC/Alcock (Pa), extrapolations marked
+    T K   line Pa      2nd-law/line  CRC/line
+   2000   2.4844e-10    1.149        1.056  (Szwarc extrapolated; CRC in range)
+   2200   2.7837e-08    1.102        1.084  (Szwarc extrapolated; CRC in range)
+   2350   5.6593e-07    1.072        1.110  (Szwarc extrapolated; CRC in range)
+   2574   2.6448e-05    1.035        1.155
+   2800   6.8583e-04    1.005        1.207
+   3000   8.1230e-03    0.983        1.256
+   3183   5.9399e-02    0.966        1.303
+   3283   1.6041e-01    0.957        1.330  (Szwarc extrapolated)
+   3400   4.7625e-01    0.948        1.363  (Szwarc extrapolated)
+   3500   1.1395e+00    0.940        1.391  (Szwarc extrapolated)
+   3600   2.5975e+00    0.933        1.419  (Szwarc extrapolated)
+   3695   5.4519e+00    0.927        1.447  (Szwarc extrapolated)
+Note: the code's validity says CRC lies «30 % lower near the melting point»; the ratio above is CRC/line.

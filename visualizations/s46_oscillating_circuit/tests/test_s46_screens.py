@@ -115,8 +115,8 @@ def test_the_bench_is_a_bench_with_a_task_sheet():
     # the grids of the design's §3.2–§3.3 (the series resistor 0 or 47 Ω, the design's 10 Ω left out for the CPU budget;
     # Lab part 1 as an axis over its 15 frequencies, with a fifth voltmeter place)
     assert {a: len(_grid(SPECS[a])) for a in SPECS} == {"explore": 72, "resonance": 48, "transformer": 120,
-                                                       "lab.rlc": 40, "lab.period": 28, "lab.ratio": 96,
-                                                       "lab.currents": 24}
+                                                       "line": 24, "lab.rlc": 40, "lab.period": 28,
+                                                       "lab.ratio": 96, "lab.currents": 24}
 
 
 # --- every grid point --------------------------------------------------------------------------------------------------

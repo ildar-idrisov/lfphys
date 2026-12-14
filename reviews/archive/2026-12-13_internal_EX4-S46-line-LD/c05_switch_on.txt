@@ -1,0 +1,9 @@
+15 periods from rest, the filament at 293.15 K; the source is U√2·sin(ωt + 90°), so t0 = 0 is its peak and t0 = T/4 its zero crossing
+  x4:0:8       from the zero crossing: T_max 3695.0 K at 8.90 ms; burn-out events [('burnt', 8.9)]; the last period's mean 940.6 K, max 951.7 K (the closed form's steady mean 3444.7 K); CPU 105 s
+  x4:0:8       from the peak         : T_max 3683.8 K at 183.38 ms; burn-out events []; the last period's mean 3431.2 K, max 3683.0 K (the closed form's steady mean 3444.7 K); CPU 24 s
+  x4:10:8      from the zero crossing: T_max 3666.8 K at 18.38 ms; burn-out events []; the last period's mean 3408.5 K, max 3647.2 K (the closed form's steady mean 3413.3 K); CPU 23 s
+  x4:10:8      from the peak         : T_max 3646.2 K at 63.31 ms; burn-out events []; the last period's mean 3394.7 K, max 3644.6 K (the closed form's steady mean 3413.3 K); CPU 24 s
+  direct:0:6   from the zero crossing: T_max 3640.7 K at 56.93 ms; burn-out events []; the last period's mean 3419.7 K, max 3640.7 K (the closed form's steady mean 3446.3 K); CPU 2 s
+  direct:0:6   from the peak         : T_max 3637.8 K at 291.64 ms; burn-out events []; the last period's mean 3421.2 K, max 3637.8 K (the closed form's steady mean 3446.3 K); CPU 2 s
+  x4:47:8      from the zero crossing: T_max 3518.1 K at 38.26 ms; burn-out events []; the last period's mean 3297.1 K, max 3503.0 K (the closed form's steady mean 3298.2 K); CPU 24 s
+  x4:47:8      from the peak         : T_max 3506.0 K at 63.37 ms; burn-out events []; the last period's mean 3297.0 K, max 3503.7 K (the closed form's steady mean 3298.2 K); CPU 26 s

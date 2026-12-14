@@ -1,0 +1,28 @@
+== (a) 8 msgids on the diff's added code lines
+  ok   The vapour pressure of tungsten log₁₀(P/atm) = 7.933 − 45087/T recommended by Szwarc, Plante and Dia
+  ok   Tungsten: vapour pressure and free evaporation in vacuum (Szwarc, Plante and Diamond)
+  ok   a filament's life at its rating needs a filament made from its rating
+  ok   a filament's life needs its temperatures and a fraction of its diameter between 0 and 1
+  ok   against the downloaded texts: the equation, the three tables and the vaporization coefficient (lfphy
+  ok   measured from 2574 to 3183 K, the 1927 rates from 2383 to 3283 K; a straight line in 1/T beyond (wit
+  ok   tungsten's evaporation rate
+  ok   tungsten's vapour pressure
+8 entries added to ru.json; not used on the added code lines: none
+
+== (b) per added entry
+- EN: The vapour pressure of tungsten log₁₀(P/atm) = 7.933 − 45087/T recommended by Szwarc, Plan…
+  Latin words in RU (beyond symbols/units): ['RT']; Cyrillic in EN: none; numbers equal: True
+- EN: Tungsten: vapour pressure and free evaporation in vacuum (Szwarc, Plante and Diamond)
+  Latin words in RU (beyond symbols/units): none; Cyrillic in EN: none; numbers equal: True
+- EN: a filament's life at its rating needs a filament made from its rating
+  Latin words in RU (beyond symbols/units): none; Cyrillic in EN: none; numbers equal: True
+- EN: a filament's life needs its temperatures and a fraction of its diameter between 0 and 1
+  Latin words in RU (beyond symbols/units): none; Cyrillic in EN: none; numbers equal: True
+- EN: against the downloaded texts: the equation, the three tables and the vaporization coeffici…
+  Latin words in RU (beyond symbols/units): none; Cyrillic in EN: none; numbers equal: True
+- EN: measured from 2574 to 3183 K, the 1927 rates from 2383 to 3283 K; a straight line in 1/T b…
+  Latin words in RU (beyond symbols/units): none; Cyrillic in EN: none; numbers equal: True
+- EN: tungsten's evaporation rate
+  Latin words in RU (beyond symbols/units): none; Cyrillic in EN: none; numbers equal: True
+- EN: tungsten's vapour pressure
+  Latin words in RU (beyond symbols/units): none; Cyrillic in EN: none; numbers equal: True

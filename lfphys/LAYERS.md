@@ -179,8 +179,8 @@ re-initialises once; `theories.models.circuit_devices`: a faster `Diode.evaluate
 signal, `window_stats` without cancellation. New refusal codes: `thin_wires.inversion_failed`,
 `circuit.singular_restart`.
 
-**Added for EX4 (2026-12-07 … 2026-12-10; design `sources/explore_EX4_2026-12-07_design.md` §2 with its dated notes,
-the engine steps E-K, E-B, E-Cell, E-W, E-D4, E-M4, E-H and the reviews R-E4a, R-E4b, R-S4a), by layer (each layer and
+**Added for EX4 (2026-12-07 … 2026-12-13; design `sources/explore_EX4_2026-12-07_design.md` §2 with its dated notes,
+the engine steps E-K, E-B, E-Cell, E-W, E-D4, E-M4, E-H, S46's filament life and the reviews R-E4a, R-E4b, R-S4a, R-E4c), by layer (each layer and
 kind as the module's `ABOUT` declares it).** The core's hysteresis is not the design's Jiles–Atherton model but the
 energy-based dry-friction model; the owner decided on 2026-12-09 to keep it (`../AGENTS.md` §1, «2. да»).
 
@@ -195,6 +195,8 @@ energy-based dry-friction model; the owner decided on 2026-12-09 to keep it (`..
 | `theories.models.instruments_electric` (extended) | theories, model | the meters as circuit parts (`MeterPart`, `in_series`, `chain_nodes`), a display's response as a separate state (`Display`), instruments' returns on the protective earth (`earth_bonds`, `RETURNS`), the micrometer (`Micrometer`, ±7 µm: MPE plus half a graduation), the 87V's AC accuracy per range (`valid_fraction`: 3 %, the 400 mA range 5 %, the 10 A range 15 %; `ac_span`; `read_ac` needs the signal's frequency) | as before: instruments from their manuals |
 | `theories.approx.circuits` (extended) | theories, approximation | the commit hook for elements whose state advances once per accepted step (`Transient.commits_states`; a hysteretic core), its energy in the ledger; device events at breakpoints and at t0, every crossing in a step fired in time order, `circuit.event_cascade` after `MAX_JUMP_RESTARTS`; the periodic steady state refuses shooting for a held state (`circuit.periodic_held_state`); the DC balance with a per-node floor at the solver's `iabstol` (`_dc_balanced(…, iabstol)`, 10⁻¹⁵ A; review R-S4a D4, `tests/test_circuits_dc_balance.py`) | as before |
 | `theories.models.circuit_devices` (extended) | theories, model | a device may declare `uses_mode` and get the solver's analysis («dc», «tran», «ac») in `evaluate` (the cell's DC point); the catalogue names `circuit_parts.PARTS` | as before |
+| `core.data` (extended, 2026-12-13) | core, data | tungsten's vapour pressure and free evaporation in vacuum (`tungsten_vapor_pressure`, `tungsten_evaporation_rate`, `TUNGSTEN_EVAP`: Szwarc, Plante and Diamond 1965, measured 2574–3183 K, with the 1927 rates of Langmuir and Zwikker as second sources; a straight line in 1/T beyond, above 3183 K uncertain by about ×0.9–1.8; the DATASETS entry `tungsten_evaporation_szwarc`) | measured data |
+| `theories.models.circuit_devices` (extended, 2026-12-13) | theories, model | the filament's evaporation life (`Filament.evaporation_rate`, `life_bound`, `life_at_rating`, `life_ratio`): an order-of-magnitude estimate at a held temperature, a straight filament in vacuum losing a fraction `LIFE_F` (10 %) of its diameter, not a bound in either direction (review R-E4c); for S46's «Power line» (the owner's «Срок жизни нити», 2026-12-13) | an assumed end of life and a held temperature: a model |
 
 New refusal codes (`lfphys/codes.py`, frozen in `tests/test_codes.py`): `hysteresis.no_convergence` (E-K),
 `magnetostatics.bad_input`, `magnetostatics.grid_too_large`, `magnetostatics.no_convergence` (E-B),

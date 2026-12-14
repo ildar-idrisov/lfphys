@@ -32,7 +32,9 @@ own against its data sheet and closed forms (``lfphys/tests/test_circuit_devices
   i²R − ε_h(T)σπd₀l₀(T⁴ − T_a⁴) (Cezairliyan and McClure's emittance, defined on the room-temperature area), its
   enthalpy as the state's charge; the geometry from a rating and an operating temperature (or a measured cold
   resistance); burn-out at 3695 K; the visible and luminous output from Planck's law, the 650 nm emittance (grey across
-  the visible) and the CIE photopic V(λ).
+  the visible) and the CIE photopic V(λ); tungsten's free evaporation (Szwarc, Plante and Diamond's vapour pressure by
+  Langmuir's relation) and from it an order-of-magnitude estimate of the filament's life (a stated fraction of its
+  diameter lost at a held temperature).
 * ``Mosfet``: a switch-level superjunction MOSFET from Infineon's data sheets: the channel I = I_sat tanh(v_DS·G/I_sat)
   with I_sat(v_GS) from the transfer characteristic at V_DS = 20 V and the on-conductance G(v_GS) fitted to the
   output characteristics up to 6 V and 1/R_DS(on) from 10 V, scaled with R_DS(on)(T_j); the capacitances as charges from the sheet's own C_oss, C_rss and C_iss curves (digitised from its
@@ -795,6 +797,61 @@ class Filament(Device):
     def on_event(self, name: str, x=None, t: float = 0.0) -> None:
         if name == "burnt":
             self.burnt = True
+
+    # evaporation and life (step W46c, the owner's choice of 2026-12-13 after review R-S4d P1; review R-E4c) --------
+    #: the fraction of the diameter whose uniform loss is taken as the end of the life: an assumption (no source gives
+    #: one number; 0.05 and 0.20 are the stated sensitivity, the life is proportional to it)
+    LIFE_F = 0.10
+    #: the largest fraction accepted: a linear thinning far beyond it has no meaning for a filament (review R-E4c N1)
+    LIFE_F_MAX = 0.5
+
+    def evaporation_rate(self, T_K):
+        """Tungsten's free evaporation from the filament (kg s⁻¹ per m² of its room-temperature surface): the rate per
+        actual area (``data.tungsten_evaporation_rate``) times the surface's growth by thermal expansion, (l/l₀)²."""
+        r = D.tungsten_evaporation_rate(T_K) * D.tungsten_length_ratio(T_K) ** 2
+        return float(r) if np.ndim(r) == 0 else r
+
+    def life_bound(self, T_samples, f: float | None = None, t=None) -> float:
+        """An order-of-magnitude estimate of the filament's evaporation life (s) at the temperatures ``T_samples``: a
+        straight filament in vacuum thinning uniformly as d(t) = d₀ − 2Γ̄t/ρ at its present temperature (m ∝ d² and the
+        surface ∝ d, so the diameter falls linearly), Γ̄ the mean rate over the samples; the life ends when the
+        fraction ``f`` of d₀ is gone (``LIFE_F`` by default, at most ``LIFE_F_MAX``): t = f·d₀·ρ/(2Γ̄).
+
+        The samples: equally spaced over one period of a periodic state, its end sample (a repeat of its start)
+        left out, or one steady temperature; with ``t`` (their times, one period from first to last) the mean is the
+        trapezoid rule's instead. Not a bound in either direction (review R-E4c P2): the temperature is held, while
+        a uniformly thinning wire across a fixed voltage cools and lives about 1.4–1.5 × longer, behind a resistance or
+        at a fixed current it heats and lives shorter; coiling (atoms landing on the next turn) and a gas fill lengthen a
+        real lamp's life, hot spots, thermal cycling and recrystallisation shorten it. A burnt filament has no life to
+        estimate (refused)."""
+        if self.burnt:
+            raise _bad(T("a burnt filament has no life to estimate"))
+        a = np.asarray(T_samples)
+        f = self.LIFE_F if f is None else float(f)
+        if a.dtype.kind not in "fiu" or a.ndim > 1 or a.size == 0 or not 0.0 < f <= self.LIFE_F_MAX:
+            raise _bad(T("a filament's life needs a list of temperatures (numbers) and a fraction of its diameter "
+                         "above 0 and at most 0.5"))
+        G = self.evaporation_rate(a.astype(float).ravel())
+        if t is None:
+            Gm = float(np.mean(G))
+        else:
+            tt = np.asarray(t, float).ravel()
+            if tt.shape != np.shape(G) or tt.size < 2 or not np.all(np.diff(tt) > 0):
+                raise _bad(T("a filament's life needs increasing times, one for each temperature"))
+            Gm = float(np.trapezoid(G, tt) / (tt[-1] - tt[0]))
+        return math.inf if Gm <= 0.0 else f * self.d * D.TUNGSTEN["density"] / (2.0 * Gm)
+
+    def life_at_rating(self, f: float | None = None) -> float:
+        """``life_bound`` in the steady state at the rated voltage (a filament made by ``from_rating``); set by the
+        operating temperature the rating was sized at (for a bulb whose maker prints no life, an assumption)."""
+        if not getattr(self, "rating", None):
+            raise _bad(T("a filament's life at its rating needs a filament made from its rating"))
+        return self.life_bound([self.steady_temperature(self.rating[0])], f)
+
+    def life_ratio(self, T_samples, t=None) -> float:
+        """``life_bound`` over ``life_at_rating``: independent of the fraction f (both are proportional to it), and far
+        less dependent on the assumed operating temperature than either life."""
+        return self.life_bound(T_samples, t=t) / self.life_at_rating()
 
     def describe(self) -> dict:
         """The numbers a world's drawer shows: d, l, mass, R_cold, the rating's R_hot and their ratio."""

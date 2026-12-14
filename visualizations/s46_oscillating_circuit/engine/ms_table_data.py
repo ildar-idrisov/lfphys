@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 """The 3-D field's table for S46's bench, written by ``ms_tables`` (``--summarise … --module`` from the offline run of
 2026-12-08: 104 solves, 5.0 CPU-hours; restated by the first-order rule with ``--restate --module`` after review R-S4b
-T1, the solves' values unchanged): per quantity the values on the three grids (5, 3.33, 2.5 mm), the first-order limit
+T1, the solves' values unchanged; the A–M tap's pairs ``on:562_13_AM:562_15`` and ``on:562_13_ME:562_15`` added on
+2026-12-12 by ``--taps`` and ``--summarise … --merge --module``, 8 solves, 0.31 CPU-hours, step W46b): per quantity the values on the three grids (5, 3.33, 2.5 mm), the first-order limit
 ``value`` (the least-squares line v = a + b·h; what the circuit takes), its ``step`` from the finest grid and the
 uncertainty ``u`` = |step|, the line's largest residual ``scatter``, the observed three-grid order (information) and the
 far grid's ``floor`` (|growth 1.15 − growth 1.3| at 2.5 mm). A module, not a data file, so that the atlases' key covers
@@ -793,6 +794,38 @@ TABLE = {'off:562_13:562_13': {'G_xy': {'floor': [[3.004754356610718e-10, 2.1471
                               'u': 9.192884953119129e-06,
                               'value': 0.0006465858018001628,
                               'values': [0.0006645640640665709, 0.0006580732450846422, 0.0006557786867532819]}},
+ 'on:562_13_AM:562_15': {'Ls1': {'floor': 1.793072610298263e-05,
+                                 'h': [0.005, 0.003333, 0.0025],
+                                 'order': None,
+                                 'scatter': 4.759782150806809e-06,
+                                 'step': -3.266571496551938e-05,
+                                 'u': 3.266571496551938e-05,
+                                 'value': 0.004037152469703042,
+                                 'values': [0.004107243681784889, 0.004089697455941926, 0.004069818184668561]},
+                         'Ls2': {'floor': 0.0011239826650726314,
+                                 'h': [0.005, 0.003333, 0.0025],
+                                 'order': None,
+                                 'scatter': 0.0001378888513194898,
+                                 'step': -0.002416356079008697,
+                                 'u': 0.002416356079008697,
+                                 'value': 0.2538606227559419,
+                                 'values': [0.258831223765279, 0.257342887580446, 0.2562769788349506]}},
+ 'on:562_13_ME:562_15': {'Ls1': {'floor': 1.698343090233978e-05,
+                                 'h': [0.005, 0.003333, 0.0025],
+                                 'order': 0.5647292761767028,
+                                 'scatter': 9.529410030873278e-07,
+                                 'step': -4.157235504486214e-05,
+                                 'u': 4.157235504486214e-05,
+                                 'value': 0.0039031588979266496,
+                                 'values': [0.003987256549019463, 0.003960388704325635, 0.003944731252971512]},
+                         'Ls2': {'floor': 0.0010810300779784399,
+                                 'h': [0.005, 0.003333, 0.0025],
+                                 'order': None,
+                                 'scatter': 0.0001490760757341114,
+                                 'step': -0.0023489230588434884,
+                                 'u': 0.0023489230588434884,
+                                 'value': 0.25035980706601146,
+                                 'values': [0.25520672925943266, 0.25377329262085624, 0.25270873012485495]}},
  'on:562_14:562_13': {'Ls1': {'floor': 0.00026975730396872066,
                               'h': [0.005, 0.003333, 0.0025],
                               'order': 0.2527581224950318,

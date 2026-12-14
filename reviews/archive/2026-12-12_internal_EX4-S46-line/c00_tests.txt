@@ -1,0 +1,21 @@
+== (1) test_s46_line.py, no build
+..............sssssssss                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [9] s46_oscillating_circuit/tests/test_s46_line.py:28: the line through the transformers: needs the built atlas or LFVIZ_S46_SLOW=1
+14 passed, 9 skipped in 96.17s (0:01:36)
+== (2) on the built set
+................................                                         [100%]
+32 passed, 13 deselected in 4.42s
+== (3) i18n and the registry
+.........................................................                [100%]
+============================= slowest 5 durations ==============================
+150.93s call     tests/test_i18n.py::test_every_text_a_world_sends_is_translated[s46_oscillating_circuit]
+14.71s call     tests/test_i18n.py::test_every_msgid_of_the_code_is_translated[ru]
+10.47s call     tests/test_i18n.py::test_unused_catalogue_entries_are_reported
+10.18s call     tests/test_i18n.py::test_every_msgid_has_formats_the_player_renders
+5.88s call     tests/test_i18n.py::test_a_msgid_built_at_run_time_names_its_msgids
+57 passed, 54 deselected in 192.55s (0:03:12)
+.....                                                                    [100%]
+5 passed, 122 deselected in 2.55s
+new today (2026-12-12): u34_orbits/watch, u34_orbits/explore, u34_orbits/lab, u35_optics_bench/watch, u35_optics_bench/explore, u35_optics_bench/coatings, u35_optics_bench/polarisation, u35_optics_bench/lab, u37_bell_test/watch, u37_bell_test/explore, u37_bell_test/lab, u34_orbits/kerr, u34_orbits/inspiral, u35_optics_bench/beams, s26_lamp_circuit, s32_ac_filter, s36_lenses, u45_power_electronics, u46_electrons_in_wire, r14_long_circuit, s46_oscillating_circuit, s46_oscillating_circuit/line, s24_ohms_law, s25_connections, s27_emf_internal_resistance
+not public yet (null; set the deploy's date at the deploy): s46_oscillating_circuit, s46_oscillating_circuit/line, s24_ohms_law, s25_connections, s27_emf_internal_resistance

@@ -1,0 +1,16 @@
+== (1) the two new tests
+..                                                                       [100%]
+2 passed in 64.81s (0:01:04)
+== (2) test_data_electric.py, and test_circuit_devices.py -k filament
+..........................                                               [100%]
+26 passed, 71 deselected in 46.35s
+== (3) i18n
+........................................................................ [ 45%]
+........................................................................ [ 90%]
+...............                                                          [100%]
+159 passed in 18.37s
+E         visualizations/s46_oscillating_circuit/viz.py:1287: 'over a million minutes (about two years)'
+E       assert not ['visualizations/s46_oscillating_circuit/viz.py:295: "A real bulb\'s life here (an upper bound by tungsten\'s evaporation)"', "visualizations/s46_oscillating_circuit/viz.py:1287: 'over a million minutes (about two years)'"]
+
+tests/test_i18n.py:153: AssertionError
+1 failed, 55 passed, 55 deselected in 212.92s (0:03:32)

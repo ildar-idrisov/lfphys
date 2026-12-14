@@ -1,0 +1,272 @@
+(a) build code_hash 02e7d19164ef — reviewed tree 02e7d19164ef (same); recorder_hash aafb8a22ae628bcb — tree aafb8a22ae628bcb; made 2026-12-12T20:30:48+00:00
+    line atlas key f1ed3f58e9a286c3 — tree's plan f1ed3f58e9a286c3 (same)
+
+(b) 24 points (grid 24), 0.2570 MB, CPU 935 s; checks {'ok': 95, 'failed': 0, 'expected': 0, 'info': 51, 'na': 0}
+  p0 ('direct', 0.0, 6.0): 42 frames, 9.5 kB; tau 0.004371 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage None; C_line 1.381857e-11
+     meas: P_rated 3.8758, U_supply 5.99988, U_high 5.99818, U_drop 0.00563438, I_line 0.161972, U_lamp 5.99085, I_lamp 0.161971, P_supply 0.970419, P_line 0.000912649, P_lamps 0.968952, eff 0.998488, lumens 36.84, light_pct 1617, T_lamp 3430.48
+     check closure            ok     value 1.079134541925613e-06  ref None                   rel None tol 0.001, margin 0.999 of tol
+     check steady             ok     value 8.899123065747726e-07  ref None                   rel None tol 1e-05, margin 0.911 of tol
+     check tellegen           ok     value 1.2105242748314419e-11 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 7.223598019117551e-13  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 5.990855285087724      ref 5.990929777728382      rel -1.243e-05 tol 0.002, margin 0.994 of tol
+     check lamp_rating        info   value 5.990855285087724      ref 2.5                    rel +1.396e+00 tol None
+     closed[network]: U 5.99093, T 3446.257, I_line 0.1626085, P_lamps 0.9741723, P_line 0.0009197999, R_lamp 36.84281
+  p1 ('direct', 0.0, 8.0): REFUSED — the lamp burns out: its filament reaches tungsten's melting point (3695 K). What to change: the closed form's steady state puts 7.99 V on the 2.5 V lamp, 6.4 times its rated 0.25 W; LD's note: «At 8 V, the lamp may burn out»
+  p2 ('direct', 10.0, 6.0): 42 frames, 9.8 kB; tau 0.006765 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage None; C_line 1.381857e-11
+     meas: P_rated 1.7316, U_supply 5.99988, U_high 5.9986, U_drop 2.43647, I_line 0.121612, U_lamp 3.56179, I_lamp 0.121612, P_supply 0.729521, P_line 0.296316, P_lamps 0.432893, eff 0.593394, lumens 7.897, light_pct 346.7, T_lamp 2843.13
+     check closure            ok     value 4.699165550715272e-06  ref None                   rel None tol 0.001, margin 0.995 of tol
+     check steady             ok     value 5.123470542825924e-06  ref None                   rel None tol 1e-05, margin 0.488 of tol
+     check tellegen           ok     value 1.8016048806676153e-12 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.825282169023138e-13  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 3.561789474312112      ref 3.5582717964269324     rel +9.886e-04 tol 0.002, margin 0.506 of tol
+     check lamp_rating        info   value 3.561789474312112      ref 2.5                    rel +4.247e-01 tol None
+     closed[network]: U 3.558272, T 2847.829, I_line 0.1217467, P_lamps 0.4332064, P_line 0.2969606, R_lamp 29.22694
+  p3 ('direct', 10.0, 8.0): 42 frames, 9.8 kB; tau 0.006064 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage None; C_line 1.381857e-11
+     meas: P_rated 2.9719, U_supply 7.99984, U_high 7.99829, U_drop 2.95368, I_line 0.147428, U_lamp 5.04517, I_lamp 0.147427, P_supply 1.17891, P_line 0.435473, P_lamps 0.742982, eff 0.630226, lumens 22.91, light_pct 1006, T_lamp 3225.59
+     check closure            ok     value 1.3312075435209335e-06 ref None                   rel None tol 0.001, margin 0.999 of tol
+     check steady             ok     value 1.4370233751718763e-06 ref None                   rel None tol 1e-05, margin 0.856 of tol
+     check tellegen           ok     value 2.624450211121536e-12  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 5.237618024487868e-13  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 5.045172661347122      ref 5.037054664636018      rel +1.612e-03 tol 0.002, margin 0.194 of tol
+     check lamp_rating        info   value 5.045172661347122      ref 2.5                    rel +1.018e+00 tol None
+     closed[network]: U 5.037055, T 3235.134, I_line 0.1477348, P_lamps 0.7441457, P_line 0.4372706, R_lamp 34.09537
+  p4 ('direct', 47.0, 6.0): 42 frames, 9.3 kB; tau 0.04695 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage None; C_line 1.381857e-11
+     meas: P_rated 0.18471, U_supply 5.99988, U_high 5.9993, U_drop 5.15667, I_line 0.0548378, U_lamp 0.842089, I_lamp 0.0548377, P_supply 0.329033, P_line 0.282792, P_lamps 0.0461784, eff 0.140346, lumens 0.01637, light_pct 0.7187, T_lamp 1668.84
+     check closure            ok     value 0.00010587965381910193 ref None                   rel None tol 0.001, margin 0.894 of tol
+     check steady             ok     value 5.387184880147578e-08  ref None                   rel None tol 1e-05, margin 0.995 of tol
+     check tellegen           ok     value 2.538826076155973e-12  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 2.9874477881613664e-13 ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 0.8420894428697625     ref 0.8419988750498211     rel +1.076e-04 tol 0.002, margin 0.946 of tol
+     closed[network]: U 0.8419989, T 1668.951, I_line 0.05484026, P_lamps 0.04617536, P_line 0.2828053, R_lamp 15.35369
+  p5 ('direct', 47.0, 8.0): 42 frames, 8.8 kB; tau 0.02783 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage None; C_line 1.381857e-11
+     meas: P_rated 0.37978, U_supply 7.99984, U_high 7.99909, U_drop 6.65726, I_line 0.0707958, U_lamp 1.3412, I_lamp 0.0707956, P_supply 0.566376, P_line 0.471326, P_lamps 0.0949452, eff 0.167636, lumens 0.1716, light_pct 7.535, T_lamp 1983.94
+     check closure            ok     value 5.022753491270068e-05  ref None                   rel None tol 0.001, margin 0.950 of tol
+     check steady             ok     value 2.570683267853922e-08  ref None                   rel None tol 1e-05, margin 0.997 of tol
+     check tellegen           ok     value 2.5003305778367497e-12 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.759213456821574e-13  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 1.341201436143057      ref 1.3407568918737995     rel +3.316e-04 tol 0.002, margin 0.834 of tol
+     closed[network]: U 1.340757, T 1984.31, I_line 0.07080128, P_lamps 0.09492713, P_line 0.4713796, R_lamp 18.93694
+  p6 ('direct', 100.0, 6.0): 42 frames, 9.2 kB; tau 0.1905 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage None; C_line 1.381857e-11
+     meas: P_rated 0.029392, U_supply 5.99988, U_high 5.99958, U_drop 5.74336, I_line 0.0287118, U_lamp 0.255912, I_lamp 0.0287118, P_supply 0.172274, P_line 0.164909, P_lamps 0.00734799, eff 0.0426528, lumens 5.099e-06, light_pct 0.0002239, T_lamp 1070
+     check closure            ok     value 0.00023308581404241131 ref None                   rel None tol 0.001, margin 0.767 of tol
+     check steady             ok     value 1.5813162695849708e-07 ref None                   rel None tol 1e-05, margin 0.984 of tol
+     check tellegen           ok     value 4.0495507773216115e-12 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 9.382482274707194e-13  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 0.25591244442731614    ref 0.2559093597973341     rel +1.205e-05 tol 0.002, margin 0.994 of tol
+     closed[network]: U 0.2559094, T 1069.996, I_line 0.02871209, P_lamps 0.007347686, P_line 0.1649055, R_lamp 8.912956
+  p7 ('direct', 100.0, 8.0): 42 frames, 9.2 kB; tau 0.1068 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage None; C_line 1.381857e-11
+     meas: P_rated 0.064564, U_supply 7.99984, U_high 7.99944, U_drop 7.57268, I_line 0.0378568, U_lamp 0.426359, I_lamp 0.0378568, P_supply 0.302861, P_line 0.28669, P_lamps 0.0161411, eff 0.0532955, lumens 0.0002444, light_pct 0.01073, T_lamp 1294.8
+     check closure            ok     value 0.00021390751013776026 ref None                   rel None tol 0.001, margin 0.786 of tol
+     check steady             ok     value 1.4197608451335823e-07 ref None                   rel None tol 1e-05, margin 0.986 of tol
+     check tellegen           ok     value 4.265012628450494e-12  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 8.542762126281261e-13  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 0.42635925542450037    ref 0.42635279518362795    rel +1.515e-05 tol 0.002, margin 0.992 of tol
+     closed[network]: U 0.4263528, T 1294.818, I_line 0.03785768, P_lamps 0.01614071, P_line 0.2866906, R_lamp 11.262
+  p8 ('x4', 0.0, 6.0): 42 frames, 15.0 kB; tau 0.005757 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 2.3895, U_supply 5.99988, U_high 19.4595, U_drop 0.00127764, I_line 0.0367285, U_lamp 4.3833, I_lamp 0.136409, P_supply 0.68716, P_line 4.69278e-05, P_xfmr 0.0891949, P_lamps 0.597375, eff 0.869339, lumens 15.16, light_pct 665.5, T_lamp 3065.41
+     check closure            ok     value 0.0007780272509844457  ref None                   rel None tol 0.001, margin 0.222 of tol
+     check steady             ok     value 3.180601836984877e-07  ref None                   rel None tol 1e-05, margin 0.968 of tol
+     check tellegen           ok     value 2.917197499473058e-11  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 4.848824800109344e-07  ref None                   rel None tol 0.0002, margin 0.998 of tol
+     check lamp_ideal         info   value 4.383303997236301      ref 5.99601759441592       rel -2.690e-01 tol None
+     check lamp_series        info   value 4.383303997236301      ref 4.913675930735057      rel -1.079e-01 tol None
+     check lamp_magnetising   info   value 4.383303997236301      ref 4.317455230623488      rel +1.525e-02 tol None
+     check lamp_ripple        ok     value 4.383303997236301      ref 4.3808753762088735     rel +5.544e-04 tol 0.01, margin 0.945 of tol
+     check lamp_rating        info   value 4.383303997236301      ref 2.5                    rel +7.533e-01 tol None
+     closed[ideal]: U 5.996018, T 3447.32, I_line 0.04067114, P_lamps 0.9754558, P_line 5.754131e-05, R_lamp 36.85685
+     closed[series]: U 4.913676, T 3205.937, I_line 0.03642879, P_lamps 0.7159951, P_line 4.616327e-05, R_lamp 33.72119
+     closed[magnetising]: U 4.317455, T 3057.59, I_line 0.03673083, P_lamps 0.585455, P_line 4.693194e-05, R_lamp 31.8392, B1 0.05960312, B2 0.0500876, mu1 1694.938, mu2 1670.489
+     closed[ripple]: U 4.380875, T 3064.76, ripple 158.7836, R_th 2.180139, L_th 0.05778518, E_th 5.228809
+  p9 ('x4', 0.0, 8.0): 42 frames, 15.0 kB; tau 0.004342 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 3.979, U_supply 7.99984, U_high 26.6006, U_drop 0.00154318, I_line 0.0443619, U_lamp 6.09637, I_lamp 0.163442, P_supply 1.14758, P_line 6.84613e-05, P_xfmr 0.151955, P_lamps 0.994752, eff 0.866829, lumens 38.62, light_pct 1695, T_lamp 3450.06
+     check closure            ok     value 0.0008038109334515338  ref None                   rel None tol 0.001, margin 0.196 of tol
+     check steady             ok     value 9.683790760939084e-08  ref None                   rel None tol 1e-05, margin 0.990 of tol
+     check tellegen           ok     value 4.7967912120940514e-11 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 1.76603133036229e-07   ref None                   rel None tol 0.0002, margin 0.999 of tol
+     check lamp_ideal         info   value 6.096366155571161      ref 7.995130177159967      rel -2.375e-01 tol None
+     check lamp_series        info   value 6.096366155571161      ref 6.800996626399004      rel -1.036e-01 tol None
+     check lamp_magnetising   info   value 6.096366155571161      ref 5.983490997365711      rel +1.886e-02 tol None
+     check lamp_ripple        ok     value 6.096366155571161      ref 6.0907602893324455     rel +9.204e-04 tol 0.01, margin 0.908 of tol
+     check lamp_rating        info   value 6.096366155571161      ref 2.5                    rel +1.439e+00 tol None
+     closed[ideal]: U 7.99513, T 3695.0, I_line 0.04973407, P_lamps 1.590515, P_line 8.60429e-05, R_lamp 40.18956
+     closed[series]: U 6.800997, T 3608.485, I_line 0.04358457, P_lamps 1.18567, P_line 6.608038e-05, R_lamp 39.01047
+     closed[magnetising]: U 5.983491, T 3444.7, I_line 0.04449234, P_lamps 0.9722967, P_line 6.886168e-05, R_lamp 36.82226, B1 0.08040216, B2 0.06904473, mu1 1745.819, mu2 1721.331
+     closed[ripple]: U 6.09076, T 3448.886, ripple 234.4536, R_th 2.206512, L_th 0.05790297, E_th 6.997074
+  p10 ('x4', 10.0, 6.0): 42 frames, 15.2 kB; tau 0.005887 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 2.2863, U_supply 5.99988, U_high 19.5888, U_drop 0.723891, I_line 0.0361317, U_lamp 4.26029, I_lamp 0.134281, P_supply 0.684925, P_line 0.0261564, P_xfmr 0.0866662, P_lamps 0.571576, eff 0.834509, lumens 13.91, light_pct 610.4, T_lamp 3034
+     check closure            ok     value 0.00012373881268174698 ref None                   rel None tol 0.001, margin 0.876 of tol
+     check steady             ok     value 7.809207455146125e-08  ref None                   rel None tol 1e-05, margin 0.992 of tol
+     check tellegen           ok     value 3.1595636087077536e-11 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.8310194339617027e-07 ref None                   rel None tol 0.0002, margin 0.998 of tol
+     check lamp_ideal         info   value 4.260285861179716      ref 5.796496007331378      rel -2.650e-01 tol None
+     check lamp_series        info   value 4.260285861179716      ref 4.766515024803568      rel -1.062e-01 tol None
+     check lamp_magnetising   info   value 4.260285861179716      ref 4.199429241714888      rel +1.449e-02 tol None
+     check lamp_ripple        ok     value 4.260285861179716      ref 4.258019970858478      rel +5.321e-04 tol 0.01, margin 0.947 of tol
+     check lamp_rating        info   value 4.260285861179716      ref 2.5                    rel +7.041e-01 tol None
+     closed[ideal]: U 5.796496, T 3405.146, I_line 0.03991905, P_lamps 0.925559, P_line 0.03192604, R_lamp 36.3017
+     closed[series]: U 4.766515, T 3170.474, I_line 0.0358187, P_lamps 0.6829198, P_line 0.02570422, R_lamp 33.26843
+     closed[magnetising]: U 4.199429, T 3026.653, I_line 0.0361372, P_lamps 0.5607287, P_line 0.02616336, R_lamp 31.45051, B1 0.05979156, B2 0.04874308, mu1 1695.313, mu2 1666.027
+     closed[ripple]: U 4.25802, T 3033.38, ripple 153.4727, R_th 3.194731, L_th 0.05782015, E_th 5.223286
+  p11 ('x4', 10.0, 8.0): 42 frames, 15.1 kB; tau 0.004439 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 3.8226, U_supply 7.99984, U_high 26.7374, U_drop 0.875762, I_line 0.0437121, U_lamp 5.93966, I_lamp 0.161148, P_supply 1.14295, P_line 0.0382829, P_xfmr 0.148232, P_lamps 0.955655, eff 0.836132, lumens 36.02, light_pct 1581, T_lamp 3418.35
+     check closure            ok     value 3.778905037036748e-05  ref None                   rel None tol 0.001, margin 0.962 of tol
+     check steady             ok     value 2.0634915608801382e-08 ref None                   rel None tol 1e-05, margin 0.998 of tol
+     check tellegen           ok     value 3.70388598528749e-11   ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 9.609691317895039e-08  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_ideal         info   value 5.93965999497936       ref 7.7541032362459426     rel -2.340e-01 tol None
+     check lamp_series        info   value 5.93965999497936       ref 6.616855321521062      rel -1.023e-01 tol None
+     check lamp_magnetising   info   value 5.93965999497936       ref 5.834553664446097      rel +1.801e-02 tol None
+     check lamp_ripple        ok     value 5.93965999497936       ref 5.934573403882777      rel +8.571e-04 tol 0.01, margin 0.914 of tol
+     check lamp_rating        info   value 5.93965999497936       ref 2.5                    rel +1.376e+00 tol None
+     closed[ideal]: U 7.754103, T 3695.0, I_line 0.04823475, P_lamps 1.496063, P_line 0.04661276, R_lamp 40.18956
+     closed[series]: U 6.616855, T 3572.804, I_line 0.04293434, P_lamps 1.136358, P_line 0.03693127, R_lamp 38.52904
+     closed[magnetising]: U 5.834554, T 3413.265, I_line 0.04383812, P_lamps 0.9350067, P_line 0.03850247, R_lamp 36.40831, B1 0.08060872, B2 0.06735149, mu1 1746.377, mu2 1717.189
+     closed[ripple]: U 5.934573, T 3417.266, ripple 227.2378, R_th 3.227226, L_th 0.05792859, E_th 6.989273
+  p12 ('x4', 47.0, 6.0): 42 frames, 15.1 kB; tau 0.006416 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 1.9393, U_supply 5.99988, U_high 20.0274, U_drop 3.19661, I_line 0.0339939, U_lamp 3.83154, I_lamp 0.126625, P_supply 0.672363, P_line 0.108669, P_xfmr 0.0784055, P_lamps 0.484819, eff 0.721067, lumens 9.994, light_pct 438.7, T_lamp 2919.44
+     check closure            ok     value 5.9602688529549256e-05 ref None                   rel None tol 0.001, margin 0.940 of tol
+     check steady             ok     value 1.5215140985066952e-06 ref None                   rel None tol 1e-05, margin 0.848 of tol
+     check tellegen           ok     value 3.2887904134912797e-11 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.313014328783139e-09  ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_ideal         info   value 3.8315421880265297     ref 5.120465309848535      rel -2.517e-01 tol None
+     check lamp_series        info   value 3.8315421880265297     ref 4.262985193022603      rel -1.012e-01 tol None
+     check lamp_magnetising   info   value 3.8315421880265297     ref 3.785833560935294      rel +1.207e-02 tol None
+     check lamp_ripple        ok     value 3.8315421880265297     ref 3.8298074656409558     rel +4.530e-04 tol 0.01, margin 0.955 of tol
+     check lamp_rating        info   value 3.8315421880265297     ref 2.5                    rel +5.326e-01 tol None
+     closed[ideal]: U 5.120465, T 3254.605, I_line 0.03727171, P_lamps 0.7633913, P_line 0.1306313, R_lamp 34.34564
+     closed[series]: U 4.262985, T 3043.382, I_line 0.03366174, P_lamps 0.5739966, P_line 0.106552, R_lamp 31.66054
+     closed[magnetising]: U 3.785834, T 2913.531, I_line 0.03401097, P_lamps 0.4771227, P_line 0.1087743, R_lamp 30.03952, B1 0.06043659, B2 0.04402951, mu1 1696.899, mu2 1652.209
+     closed[ripple]: U 3.829807, T 2918.929, ripple 135.2302, R_th 6.922785, L_th 0.05842831, E_th 5.201093
+  p13 ('x4', 47.0, 8.0): 42 frames, 15.1 kB; tau 0.004818 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 3.2926, U_supply 7.99984, U_high 27.2066, U_drop 3.88881, I_line 0.041355, U_lamp 5.39189, I_lamp 0.152867, P_supply 1.11998, P_line 0.160828, P_xfmr 0.135293, P_lamps 0.823154, eff 0.734974, lumens 27.65, light_pct 1214, T_lamp 3302.55
+     check closure            ok     value 5.729482029496949e-05  ref None                   rel None tol 0.001, margin 0.943 of tol
+     check steady             ok     value 1.0980853710212683e-07 ref None                   rel None tol 1e-05, margin 0.989 of tol
+     check tellegen           ok     value 3.716680791668768e-11  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.2955405312071577e-07 ref None                   rel None tol 0.0002, margin 0.998 of tol
+     check lamp_ideal         info   value 5.39189341122018       ref 6.958537171909181      rel -2.251e-01 tol None
+     check lamp_series        info   value 5.39189341122018       ref 5.982113258216489      rel -9.866e-02 tol None
+     check lamp_magnetising   info   value 5.39189341122018       ref 5.310314542929427      rel +1.536e-02 tol None
+     check lamp_ripple        ok     value 5.39189341122018       ref 5.3879455855769605     rel +7.327e-04 tol 0.01, margin 0.927 of tol
+     check lamp_rating        info   value 5.39189341122018       ref 2.5                    rel +1.157e+00 tol None
+     closed[ideal]: U 6.958537, T 3638.495, I_line 0.04413368, P_lamps 1.228418, P_line 0.1831592, R_lamp 39.41754
+     closed[series]: U 5.982113, T 3444.412, I_line 0.0406191, P_lamps 0.9719494, P_line 0.1551491, R_lamp 36.81846
+     closed[magnetising]: U 5.310315, T 3298.153, I_line 0.04146887, P_lamps 0.8078317, P_line 0.1617085, R_lamp 34.90757, B1 0.08131872, B2 0.06138942, mu1 1748.262, mu2 1700.044
+     closed[ripple]: U 5.387946, T 3301.645, ripple 202.2786, R_th 6.971217, L_th 0.05849031, E_th 6.957094
+  p14 ('x4', 100.0, 6.0): 42 frames, 15.1 kB; tau 0.007796 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 1.5298, U_supply 5.99988, U_high 20.5539, U_drop 6.22968, I_line 0.031143, U_lamp 3.28906, I_lamp 0.116345, P_supply 0.645616, P_line 0.194019, P_xfmr 0.0687424, P_lamps 0.382458, eff 0.592392, lumens 6.068, light_pct 266.4, T_lamp 2761.43
+     check closure            ok     value 6.694414949019238e-05  ref None                   rel None tol 0.001, margin 0.933 of tol
+     check steady             ok     value 1.9546681792588465e-06 ref None                   rel None tol 1e-05, margin 0.805 of tol
+     check tellegen           ok     value 4.0995026832466916e-11 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.0146856247759305e-07 ref None                   rel None tol 0.0002, margin 0.998 of tol
+     check lamp_ideal         info   value 3.2890593690901926     ref 4.304492562686656      rel -2.359e-01 tol None
+     check lamp_series        info   value 3.2890593690901926     ref 3.643627302592981      rel -9.731e-02 tol None
+     check lamp_magnetising   info   value 3.2890593690901926     ref 3.2584641554648313     rel +9.389e-03 tol None
+     check lamp_ripple        ok     value 3.2890593690901926     ref 3.287987076427619      rel +3.261e-04 tol 0.01, margin 0.967 of tol
+     check lamp_rating        info   value 3.2890593690901926     ref 2.5                    rel +3.156e-01 tol None
+     closed[ideal]: U 4.304493, T 3054.219, I_line 0.03384387, P_lamps 0.5827209, P_line 0.2291214, R_lamp 31.79679
+     closed[series]: U 3.643627, T 2872.784, I_line 0.03084168, P_lamps 0.4495013, P_line 0.1902749, R_lamp 29.535
+     closed[magnetising]: U 3.258464, T 2756.969, I_line 0.03116324, P_lamps 0.3777014, P_line 0.1942632, R_lamp 28.11107, B1 0.061222, B2 0.03801422, mu1 1699.5, mu2 1633.279
+     closed[ripple]: U 3.287987, T 2761.072, ripple 112.2449, R_th 12.15515, L_th 0.06058751, E_th 5.162617
+  p15 ('x4', 100.0, 8.0): 42 frames, 15.1 kB; tau 0.005472 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}; C_line 1.381857e-11
+     meas: P_rated 2.656, U_supply 7.99984, U_high 27.7805, U_drop 7.64116, I_line 0.0381991, U_lamp 4.69265, I_lamp 0.141643, P_supply 1.07699, P_line 0.291897, P_xfmr 0.120488, P_lamps 0.663998, eff 0.616533, lumens 18.57, light_pct 815.4, T_lamp 3141.94
+     check closure            ok     value 5.1413420859298126e-05 ref None                   rel None tol 0.001, margin 0.949 of tol
+     check steady             ok     value 7.139342743032219e-07  ref None                   rel None tol 1e-05, margin 0.929 of tol
+     check tellegen           ok     value 4.0609269780965845e-11 ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.6625242531188876e-08 ref None                   rel None tol 0.0002, margin 1.000 of tol
+     check lamp_ideal         info   value 4.692651132170341      ref 5.967758951567663      rel -2.137e-01 tol None
+     check lamp_series        info   value 4.692651132170341      ref 5.190031335407007      rel -9.583e-02 tol None
+     check lamp_magnetising   info   value 4.692651132170341      ref 4.635150965609227      rel +1.241e-02 tol None
+     check lamp_ripple        ok     value 4.692651132170341      ref 4.690032425309272      rel +5.584e-04 tol 0.01, margin 0.944 of tol
+     check lamp_rating        info   value 4.692651132170341      ref 2.5                    rel +8.771e-01 tol None
+     closed[ideal]: U 5.967759, T 3441.405, I_line 0.04056538, P_lamps 0.9683341, P_line 0.3291673, R_lamp 36.77878
+     closed[series]: U 5.190031, T 3270.684, I_line 0.03755159, P_lamps 0.7795735, P_line 0.2820734, R_lamp 34.55277
+     closed[magnetising]: U 4.635151, T 3138.202, I_line 0.03829322, P_lamps 0.6538625, P_line 0.2933251, R_lamp 32.85801, B1 0.08219442, B2 0.05370557, mu1 1750.522, mu2 1681.157
+     closed[ripple]: U 4.690032, T 3141.259, ripple 171.2681, R_th 12.23181, L_th 0.06055456, E_th 6.90359
+  p16 ('x8', 0.0, 6.0): 42 frames, 14.9 kB; tau 0.004998 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.004037152, 0.2538606], 'T2': [0.2538606, 0.004037152]}; C_line 1.381857e-11
+     meas: P_rated 3.0422, U_supply 5.99988, U_high 42.9158, U_drop 0.00094228, I_line 0.0270878, U_lamp 5.12256, I_lamp 0.148645, P_supply 1.03356, P_line 2.55252e-05, P_xfmr 0.271486, P_lamps 0.760547, eff 0.735854, lumens 23.93, light_pct 1051, T_lamp 3242.76
+     check closure            ok     value 1.9336107252446276e-05 ref None                   rel None tol 0.001, margin 0.981 of tol
+     check steady             ok     value 6.794924541801668e-07  ref None                   rel None tol 1e-05, margin 0.932 of tol
+     check tellegen           ok     value 7.356949894873754e-11  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 2.6193210342606425e-06 ref None                   rel None tol 0.0002, margin 0.987 of tol
+     check lamp_ideal         info   value 5.122563327727132      ref 5.99644281940012       rel -1.457e-01 tol None
+     check lamp_series        info   value 5.122563327727132      ref 5.7992602165868465     rel -1.167e-01 tol None
+     check lamp_magnetising   info   value 5.122563327727132      ref 5.09030221493848       rel +6.338e-03 tol None
+     check lamp_ripple        ok     value 5.122563327727132      ref 5.1136995228569155     rel +1.733e-03 tol 0.01, margin 0.827 of tol
+     check lamp_rating        info   value 5.122563327727132      ref 2.5                    rel +1.049e+00 tol None
+     closed[ideal]: U 5.996443, T 3447.409, I_line 0.02033636, P_lamps 0.9755631, P_line 1.438645e-05, R_lamp 36.85802
+     closed[series]: U 5.79926, T 3405.737, I_line 0.01996476, P_lamps 0.9262441, P_line 1.386549e-05, R_lamp 36.30946
+     closed[magnetising]: U 5.090302, T 3247.588, I_line 0.02756049, P_lamps 0.7564118, P_line 2.642293e-05, R_lamp 34.25538, B1 0.1251341, B2 0.1156884, mu1 1824.961, mu2 1813.555
+     closed[ripple]: U 5.1137, T 3240.831, ripple 187.4523, R_th 0.8427207, L_th 0.01478255, E_th 5.260987
+  p17 ('x8', 0.0, 8.0): REFUSED — the lamp burns out: its filament reaches tungsten's melting point (3695 K). What to change: the run's filament reaches it on its way to the steady state (its 100 Hz ripple on a mean of 3622 K by the closed form, 4.8 times the lamp's rated 0.25 W); LD's note: «At 8 V, the lamp may burn out»
+  p18 ('x8', 10.0, 6.0): 42 frames, 15.1 kB; tau 0.005035 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.004037152, 0.2538606], 'T2': [0.2538606, 0.004037152]}; C_line 1.381857e-11
+     meas: P_rated 3.0021, U_supply 5.99988, U_high 42.9602, U_drop 0.539407, I_line 0.0269235, U_lamp 5.07879, I_lamp 0.147947, P_supply 1.03565, P_line 0.0145233, P_xfmr 0.269127, P_lamps 0.75052, eff 0.724683, lumens 23.35, light_pct 1025, T_lamp 3232.79
+     check closure            ok     value 2.18059981525299e-05   ref None                   rel None tol 0.001, margin 0.978 of tol
+     check steady             ok     value 9.031274970403952e-07  ref None                   rel None tol 1e-05, margin 0.910 of tol
+     check tellegen           ok     value 7.712636263286037e-11  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 2.8576116057163265e-06 ref None                   rel None tol 0.0002, margin 0.986 of tol
+     check lamp_ideal         info   value 5.078790645281515      ref 5.945855348796951      rel -1.458e-01 tol None
+     check lamp_series        info   value 5.078790645281515      ref 5.7507585947041555     rel -1.168e-01 tol None
+     check lamp_magnetising   info   value 5.078790645281515      ref 5.047123259527588      rel +6.274e-03 tol None
+     check lamp_ripple        ok     value 5.078790645281515      ref 5.070150184791298      rel +1.704e-03 tol 0.01, margin 0.830 of tol
+     check lamp_rating        info   value 5.078790645281515      ref 2.5                    rel +1.032e+00 tol None
+     closed[ideal]: U 5.945855, T 3436.807, I_line 0.02024162, P_lamps 0.9628263, P_line 0.008208714, R_lamp 36.71815
+     closed[series]: U 5.750759, T 3395.342, I_line 0.01987241, P_lamps 0.9142487, P_line 0.00791199, R_lamp 36.17311
+     closed[magnetising]: U 5.047123, T 3237.495, I_line 0.0273882, P_lamps 0.7464597, P_line 0.01502836, R_lamp 34.12569, B1 0.1251978, B2 0.1147115, mu1 1825.021, mu2 1812.078
+     closed[ripple]: U 5.07015, T 3230.892, ripple 185.5817, R_th 1.099567, L_th 0.01479131, E_th 5.254882
+  p19 ('x8', 10.0, 8.0): REFUSED — the lamp burns out: its filament reaches tungsten's melting point (3695 K). What to change: the run's filament reaches it on its way to the steady state (its 100 Hz ripple on a mean of 3611 K by the closed form, 4.8 times the lamp's rated 0.25 W); LD's note: «At 8 V, the lamp may burn out»
+  p20 ('x8', 47.0, 6.0): 42 frames, 15.1 kB; tau 0.005182 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.004037152, 0.2538606], 'T2': [0.2538606, 0.004037152]}; C_line 1.381857e-11
+     meas: P_rated 2.8566, U_supply 5.99988, U_high 43.1201, U_drop 2.47463, I_line 0.0263161, U_lamp 4.91828, I_lamp 0.145359, P_supply 1.04119, P_line 0.0651251, P_xfmr 0.260493, P_lamps 0.714138, eff 0.685889, lumens 21.3, light_pct 934.9, T_lamp 3195.72
+     check closure            ok     value 8.617718205183982e-05  ref None                   rel None tol 0.001, margin 0.914 of tol
+     check steady             ok     value 7.435813750688714e-07  ref None                   rel None tol 1e-05, margin 0.926 of tol
+     check tellegen           ok     value 8.197176730764988e-11  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 1.8355955476782704e-06 ref None                   rel None tol 0.0002, margin 0.991 of tol
+     check lamp_ideal         info   value 4.91827482721087       ref 5.7627502869732945     rel -1.465e-01 tol None
+     check lamp_series        info   value 4.91827482721087       ref 5.575195204950501      rel -1.178e-01 tol None
+     check lamp_magnetising   info   value 4.91827482721087       ref 4.888500766148087      rel +6.091e-03 tol None
+     check lamp_ripple        ok     value 4.91827482721087       ref 4.910333433403518      rel +1.617e-03 tol 0.01, margin 0.838 of tol
+     check lamp_rating        info   value 4.91827482721087       ref 2.5                    rel +9.673e-01 tol None
+     closed[ideal]: U 5.76275, T 3397.917, I_line 0.01989529, P_lamps 0.9172095, P_line 0.0372211, R_lamp 36.20688
+     closed[series]: U 5.575195, T 3357.217, I_line 0.01953488, P_lamps 0.8712835, P_line 0.03588475, R_lamp 35.67473
+     closed[magnetising]: U 4.888501, T 3199.921, I_line 0.02675222, P_lamps 0.710298, P_line 0.06729893, R_lamp 33.64425, B1 0.1254297, B2 0.1111228, mu1 1825.237, mu2 1806.143
+     closed[ripple]: U 4.910333, T 3193.896, ripple 178.7708, R_th 2.042842, L_th 0.01493213, E_th 5.229932
+  p21 ('x8', 47.0, 8.0): REFUSED — the lamp burns out: its filament reaches tungsten's melting point (3695 K). What to change: the run's filament reaches it on its way to the steady state (its 100 Hz ripple on a mean of 3572 K by the closed form, 4.5 times the lamp's rated 0.25 W); LD's note: «At 8 V, the lamp may burn out»
+  p22 ('x8', 100.0, 6.0): 42 frames, 15.2 kB; tau 0.00539 s; lamp {'d': 1.60066e-05, 'l': 0.006762836, 'mass': 2.619675e-08, 'R_cold': 1.784444, 'R_hot': 25.0, 'T_op': 2500.0, 'ratio': 14.00996, 'inrush': 1.400996, 'rated_current': 0.1}; leakage {'T1': [0.004037152, 0.2538606], 'T2': [0.2538606, 0.004037152]}; C_line 1.381857e-11
+     meas: P_rated 2.6569, U_supply 5.99988, U_high 43.3398, U_drop 5.09093, I_line 0.0254502, U_lamp 4.6935, I_lamp 0.141664, P_supply 1.04363, P_line 0.12957, P_xfmr 0.248472, P_lamps 0.664236, eff 0.636465, lumens 18.58, light_pct 815.7, T_lamp 3142.35
+     check closure            ok     value 0.0001102420049629446  ref None                   rel None tol 0.001, margin 0.890 of tol
+     check steady             ok     value 2.6965234875985354e-07 ref None                   rel None tol 1e-05, margin 0.973 of tol
+     check tellegen           ok     value 9.204222739773274e-11  ref None                   rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.085606374331519e-06  ref None                   rel None tol 0.0002, margin 0.985 of tol
+     check lamp_ideal         info   value 4.693497658994412      ref 5.511333999253675      rel -1.484e-01 tol None
+     check lamp_series        info   value 4.693497658994412      ref 5.334106971088138      rel -1.201e-01 tol None
+     check lamp_magnetising   info   value 4.693497658994412      ref 4.665693754789098      rel +5.959e-03 tol None
+     check lamp_ripple        ok     value 4.693497658994412      ref 4.686214276704607      rel +1.554e-03 tol 0.01, margin 0.845 of tol
+     check lamp_rating        info   value 4.693497658994412      ref 2.5                    rel +8.774e-01 tol None
+     closed[ideal]: U 5.511334, T 3343.151, I_line 0.01941083, P_lamps 0.8558334, P_line 0.07536916, R_lamp 35.49149
+     closed[series]: U 5.334107, T 3303.537, I_line 0.01906282, P_lamps 0.8134627, P_line 0.07269086, R_lamp 34.97726
+     closed[magnetising]: U 4.665694, T 3145.759, I_line 0.02584978, P_lamps 0.6605787, P_line 0.1336655, R_lamp 32.95398, B1 0.1257493, B2 0.1060815, mu1 1825.531, mu2 1796.395
+     closed[ripple]: U 4.686214, T 3140.574, ripple 169.3476, R_th 3.368019, L_th 0.01542607, E_th 5.188117
+  p23 ('x8', 100.0, 8.0): REFUSED — the lamp burns out: its filament reaches tungsten's melting point (3695 K). What to change: the run's filament reaches it on its way to the steady state (its 100 Hz ripple on a mean of 3515 K by the closed form, 4.2 times the lamp's rated 0.25 W); LD's note: «At 8 V, the lamp may burn out»
+
+(c) the shown points (T_max, ripple: over the frames' T_f, 2 periods sampled at the frame rate)
+  point                      U_lamp  P/0.25W   T_mean    T_max  ±ripple    gap 2nd    light%
+  ('direct', 0.0, 6.0)       5.9909    3.876   3430.5   3641.1    218.6  -1.24e-05  1.62e+03
+  ('direct', 10.0, 6.0)      3.5618    1.732   2843.1   2962.1    120.3  +9.89e-04       347
+  ('direct', 10.0, 8.0)      5.0452    2.972   3225.6   3403.3    180.9  +1.61e-03  1.01e+03
+  ('direct', 47.0, 6.0)      0.8421    0.185   1668.8   1685.4     16.6  +1.08e-04     0.719
+  ('direct', 47.0, 8.0)      1.3412    0.380   1983.9   2016.5     32.5  +3.32e-04      7.54
+  ('direct', 100.0, 6.0)     0.2559    0.029   1070.0   1072.8      2.8  +1.21e-05  0.000224
+  ('direct', 100.0, 8.0)     0.4264    0.065   1294.8   1300.9      6.1  +1.52e-05    0.0107
+  ('x4', 0.0, 6.0)           4.3833    2.389   3065.4   3220.0    155.9  +5.54e-04       666
+  ('x4', 0.0, 8.0)           6.0964    3.979   3450.1   3678.6    226.8  +9.20e-04   1.7e+03
+  ('x4', 10.0, 6.0)          4.2603    2.286   3034.0   3182.5    149.9  +5.32e-04       610
+  ('x4', 10.0, 8.0)          5.9397    3.823   3418.3   3640.5    220.7  +8.57e-04  1.58e+03
+  ('x4', 47.0, 6.0)          3.8315    1.939   2919.4   3048.0    129.5  +4.53e-04       439
+  ('x4', 47.0, 8.0)          5.3919    3.293   3302.6   3502.2    199.1  +7.33e-04  1.21e+03
+  ('x4', 100.0, 6.0)         3.2891    1.530   2761.4   2871.0    109.2  +3.26e-04       266
+  ('x4', 100.0, 8.0)         4.6927    2.656   3141.9   3312.1    170.3  +5.58e-04       815
+  ('x8', 0.0, 6.0)           5.1226    3.042   3242.8   3422.7    181.1  +1.73e-03  1.05e+03
+  ('x8', 10.0, 6.0)          5.0788    3.002   3232.8   3411.4    179.9  +1.70e-03  1.02e+03
+  ('x8', 47.0, 6.0)          4.9183    2.857   3195.7   3369.1    175.0  +1.62e-03       935
+  ('x8', 100.0, 6.0)         4.6935    2.657   3142.3   3307.8    167.4  +1.55e-03       816
+
+(d) 24 points written to /out/c01_points.json

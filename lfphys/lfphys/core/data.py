@@ -323,6 +323,26 @@ DATASETS = {
         "basis": ["Cezairliyan and McClure, J. Res. NBS 75A, 283 (1971)"],
         "checked": T("against the downloaded text: the two formulas and Table 2 (lfphys/tests/test_data_electric.py)"),
     },
+    "tungsten_evaporation_szwarc": {
+        "title": T("Tungsten: vapour pressure and free evaporation in vacuum (Szwarc, Plante and Diamond)"),
+        "statement": T("The vapour pressure of tungsten log₁₀(P/atm) = 7.933 − 45087/T recommended by Szwarc, Plante and "
+                       "Diamond from their Langmuir-method measurements (a vacuum microbalance), and the rate of free "
+                       "evaporation P·√(M/2πRT) with α = 1, as the source used to turn its measured losses into pressures, "
+                       "so the rate is the measured one; their own pressures and their re-evaluation of the 1927 "
+                       "evaporation rates of Langmuir and of Zwikker (as Jones, Langmuir and Mackay reported them) as "
+                       "second sources."),
+        "validity": T("measured from 2574 to 3183 K, the 1927 rates from 2383 to 3283 K; a straight line in 1/T beyond "
+                      "(within 293.15–3695 K: an extrapolation, stated wherever used). The measurements about the line "
+                      "(measured over line − 1): −17…+14 % (their own), −11…+81 % (1927; 24 of 27 above it). Above "
+                      "3183 K the line is the slow end of the evidence: Langmuir's 3283 K rate lies 81 % above it, CRC's "
+                      "equation after Alcock et al. 1.36–1.45 × above it at 3400–3695 K (within 6–11 % up to 2350 K, its "
+                      "range's end), Szwarc's own second-law line 0.93–0.95 ×; so the rate there is uncertain by about "
+                      "×0.9–1.8"),
+        "basis": ["Szwarc, Plante and Diamond, J. Res. NBS 69A, 417 (1965)",
+                  "Jones, Langmuir and Mackay, Phys. Rev. 30, 201 (1927) (through the 1965 re-evaluation)"],
+        "checked": T("against the downloaded scan (rendered, not its text layer): the equation and tables 2, 3 and 4 "
+                     "(lfphys/tests/test_data_electric.py)"),
+    },
     "ferrite_n87": {
         "title": T("SIFERRIT N87 ferrite (TDK): magnetisation curves and core losses"),
         "statement": T("The material sheet's values (initial permeability 2200, saturation flux density 490 mT at "
@@ -4059,6 +4079,36 @@ CEZAIRLIYAN_TABLE2 = (
 )
 
 
+#: Tungsten's free evaporation in vacuum. Szwarc, Plante and Diamond, «Vapor Pressure and Heat of Sublimation of
+#: Tungsten», J. Res. NBS 69A, 417 (1965) (nvlpubs.nist.gov jresv69An5p417_A1b.pdf, sha256 7c1dc8b1150889b7…, downloaded
+#: 2026-12-13): measured «by the Langmuir method in the temperature range 2574 to 3183 °K using a vacuum microbalance»,
+#: the pressure from the mass lost by their eq. (1), P = m/(a·t·α)·(2πRT/M)^½, «α is the vaporization coefficient, which
+#: was assumed equal to unity»; «Our recommended equation for the vapor pressure is logP(atm) = 7.933 - 45087/T». So the
+#: rate P·√(M/2πRT) with α = 1 returns the measured loss whatever the true α is (α cancels). Their table 2 (their own
+#: runs: T K, P atm×10⁹), and their re-evaluation on the 1948 IPTS of the evaporation rates of Langmuir (table 4) and of
+#: Zwikker (table 3) as Jones, Langmuir and Mackay (Phys. Rev. 30, 201 (1927); behind the publisher's login, not read
+#: here) reported them (T K, rate 10⁻⁶ g cm⁻² s⁻¹; table 3's header prints ×10⁹, a misprint: its own pressures need
+#: ×10⁶, as table 4's). Every value re-read from the scan rendered at 200 dpi (review R-E4c D1: not from the PDF's text
+#: layer). For context only: Pound, J. Phys. Chem. Ref. Data 1, 135 (1972) (srd.nist.gov jpcrdreprint 1.3253096.pdf,
+#: sha256 e7a550e0b7698a34…), table 3, the measured *condensation* coefficient of tungsten vapour on tungsten, «0.998 ±
+#: 0.0005» at «2200 ±20 K» (Chupka et al. 1963); Pound warns that evaporation and condensation coefficients need not be
+#: equal; not used. Beyond 3183 K the line is an extrapolation and the slow end of the evidence: Langmuir's 3283 K rate
+#: lies 81 % above it, 24 of the 27 rates of 1927 lie above it, CRC's equation after Alcock et al. (1984) lies 1.36–1.45
+#: × above it at 3400–3695 K and Szwarc's own second-law line 7.790 − 44680/T 0.93–0.95 ×: the rate there is uncertain by
+#: about ×0.9–1.8 (review R-E4c P3).
+TUNGSTEN_EVAP = {"logp_atm": (7.933, 45087.0), "logp_atm_second_law": (7.790, 44680.0), "alpha": 1.0,
+                 "measured_K": (2383.0, 3283.0), "line_measured_K": (2574.0, 3183.0), "range_K": (293.15, 3695.0),
+                 "extrapolated_band": (0.9, 1.8)}
+TUNGSTEN_EVAP_SZWARC = ((2786, 5.42), (2773, 5.21), (2679, 1.26), (2574, 0.250), (2925, 30.8), (3034, 98.3),
+                        (2614, 0.534), (3068, 197.0), (2934, 40.0), (3183, 542.0))          # (T K, P atm×10⁹)
+TUNGSTEN_EVAP_LANGMUIR = ((2511, 0.0020), (2602, 0.0059), (2901, 0.39), (3283, 30.0), (2841, 0.151), (2938, 0.52),
+                          (2938, 0.59), (2987, 1.01), (2987, 1.14), (3047, 1.73), (3047, 2.33), (3053, 1.84),
+                          (3053, 2.45))                                                    # (T K, 10⁻⁶ g cm⁻² s⁻¹)
+TUNGSTEN_EVAP_ZWIKKER = ((2383, 0.000115), (2503, 0.00099), (2606, 0.00525), (2628, 0.00621), (2648, 0.00969),
+                         (2749, 0.0427), (2876, 0.293), (2878, 0.275), (3004, 1.28), (3094, 3.47), (3110, 3.82),
+                         (3115, 4.69), (3118, 4.69), (3123, 4.95))                        # (T K, 10⁻⁶ g cm⁻² s⁻¹)
+
+
 def tungsten_resistivity(T_K):
     """The true resistivity of tungsten (Ω m, corrected for thermal expansion), White and Minges, 100–3695 K."""
     T = _check(i18n.T("tungsten's resistivity"), T_K, *TUNGSTEN["range_rho"], "K")
@@ -4153,6 +4203,34 @@ def tungsten_emittance_650(T_K):
     a, b = CEZAIRLIYAN["eps_650"]
     r = a + b * T
     return float(r) if r.ndim == 0 else r
+
+
+def _tungsten_vapor_pressure(T):
+    a, b = TUNGSTEN_EVAP["logp_atm"]
+    return 101325.0 * 10.0 ** (a - b / T)
+
+
+def tungsten_vapor_pressure(T_K):
+    """Tungsten's vapour pressure (Pa): Szwarc, Plante and Diamond's recommended log₁₀(P/atm) = 7.933 − 45087/T
+    (measured 2574–3183 K; Langmuir's and Zwikker's rates of 1927 reach 2383–3283 K; a straight line in 1/T beyond,
+    within 293.15–3695 K, an extrapolation: above 3183 K uncertain by about ×0.9–1.8, ``TUNGSTEN_EVAP``)."""
+    T = _check(i18n.T("tungsten's vapour pressure"), T_K, *TUNGSTEN_EVAP["range_K"], "K")
+    r = _tungsten_vapor_pressure(T)
+    return float(r) if r.ndim == 0 else r
+
+
+#: the molar gas constant (J mol⁻¹ K⁻¹, exact since 2019: N_A·k)
+_R_GAS = 8.314462618
+
+
+def tungsten_evaporation_rate(T_K):
+    """Tungsten's rate of free evaporation into vacuum (kg m⁻² s⁻¹): Langmuir's relation m = P·√(M/(2πRT)) with the
+    vapour pressure above and α = 1, as the source turned its measured losses into pressures (so α cancels)."""
+    import numpy as _np
+    T = _check(i18n.T("tungsten's evaporation rate"), T_K, *TUNGSTEN_EVAP["range_K"], "K")
+    M = TUNGSTEN["A_r"] * 1e-3
+    r = TUNGSTEN_EVAP["alpha"] * _tungsten_vapor_pressure(T) * _np.sqrt(M / (2.0 * _np.pi * _R_GAS * T))
+    return float(r) if _np.ndim(r) == 0 else r
 
 
 #: SIFERRIT N87 (TDK, June 2025), «Material properties»: «Initial permeability ... 2200 ... 25%» (T = 25 °C); «BS (25

@@ -1,0 +1,60 @@
+== (a) the life in the hot dimensions against life_bound
+d₀ = 16.007 µm, l₀ = 6.763 mm; worst relative gap at 1500–3600 K: 2.22e-16
+
+== (b) the assumed T_op
+T_op 2300 K: d 17.40 µm; life at rating   16986.2 h; n at 1.02/1.05/1.10: 16.49/16.40/16.26; analytic (BlnT10/T − ½)·dlnT/dlnV = 16.54 (dlnT/dlnV 0.371)
+      DC 5.39 V: T 3054 K, life   1008.5 s;   DC 4.92 V: T 2953 K, life   3163.3 s
+T_op 2500 K: d 16.01 µm; life at rating     439.0 h; n at 1.02/1.05/1.10: 15.13/15.05/14.91; analytic (BlnT10/T − ½)·dlnT/dlnV = 15.17 (dlnT/dlnV 0.370)
+      DC 5.39 V: T 3316 K, life     65.4 s;   DC 4.92 V: T 3207 K, life    186.1 s
+T_op 2700 K: d 14.81 µm; life at rating      19.4 h; n at 1.02/1.05/1.10: 13.96/13.89/13.76; analytic (BlnT10/T − ½)·dlnT/dlnV = 14.00 (dlnT/dlnV 0.369)
+      DC 5.39 V: T 3577 K, life      6.4 s;   DC 4.92 V: T 3461 K, life     16.7 s
+
+== (c) uniform thinning with the operating point re-solved (f = 10 %)
+lamp at 2.5 V initially: T0 2500.0 K, R_hot 25.000 Ω, life_bound 1.58e+06 s
+   voltage source  : T at 0.9 d₀  2451.8 K ( -48.2); time to lose 10 % 2.412e+06 s = 1.526 × life_bound
+   R_s = 0.2 R_hot : T at 0.9 d₀  2479.9 K ( -20.1); time to lose 10 % 1.856e+06 s = 1.175 × life_bound
+   R_s = R_hot     : T at 0.9 d₀  2554.8 K ( +54.8); time to lose 10 % 1.034e+06 s = 0.654 × life_bound
+   current source  : T at 0.9 d₀  2775.6 K (+275.6); time to lose 10 % 3.802e+05 s = 0.241 × life_bound
+lamp at 5.39 V initially: T0 3316.1 K, R_hot 35.140 Ω, life_bound 65.37 s
+   voltage source  : T at 0.9 d₀  3253.0 K ( -63.1); time to lose 10 % 88.99 s = 1.361 × life_bound
+   R_s = 0.2 R_hot : T at 0.9 d₀  3289.8 K ( -26.3); time to lose 10 % 73.6 s = 1.126 × life_bound
+   R_s = R_hot     : T at 0.9 d₀  3387.9 K ( +71.8); time to lose 10 % 47.41 s = 0.725 × life_bound
+   current source  : T at 0.9 d₀  3680.5 K (+364.4); time to lose 10 % 20.4 s = 0.312 × life_bound
+
+== (d) the ripple: mean Γ(T(t)) against Γ(mean T)
+±230 K about 3450 K: mean rate / rate at the mean T = 2.070; life_bound(samples)/life_bound([mean]) = 0.483
+
+== (e) edge cases
+  []                                 → ValueError [device.bad_parameter] a filament's life needs its temperatures and a fraction of its diameter between 0 and 1
+  [nan]                              → ValueError [data.out_of_range] tungsten's evaporation rate: — K is outside the data's range 293.15–3695 K
+  [290 K]                            → ValueError [data.out_of_range] tungsten's evaporation rate: 290 K is outside the data's range 293.15–3695 K
+  [293.15 K]                         → 3.244315066085816e+141
+  [3695 K]                           → 2.762233045471155
+  [3695.5 K]                         → ValueError [data.out_of_range] tungsten's evaporation rate: 3695.5 K is outside the data's range 293.15–3695 K
+  f=0                                → ValueError [device.bad_parameter] a filament's life needs its temperatures and a fraction of its diameter between 0 and 1
+  f=1                                → ValueError [device.bad_parameter] a filament's life needs its temperatures and a fraction of its diameter between 0 and 1
+  f=nan                              → ValueError [device.bad_parameter] a filament's life needs its temperatures and a fraction of its diameter between 0 and 1
+  f=-0.1                             → ValueError [device.bad_parameter] a filament's life needs its temperatures and a fraction of its diameter between 0 and 1
+  f=0.999                            → 16924.864847427736
+  2-D [[3000,3100]]                  → 845.1069509865491
+  ['3000']                           → 1694.180665408182
+  ['abc']                            → ValueError [None] could not convert string to float: 'abc'
+  not from a rating                  → ValueError [device.bad_parameter] a filament's life at its rating needs a filament made from its rating
+  life_ratio, not from a rating      → ValueError [device.bad_parameter] a filament's life at its rating needs a filament made from its rating
+  ambient 400 K, life_bound([400])   → 3.1179433317559938e+100
+  evaporation_rate(nan) scalar       → ValueError [data.out_of_range] tungsten's evaporation rate: — K is outside the data's range 293.15–3695 K
+  determinism: bitwise equal on repeat: True; life_at_rating twice equal: True
+  a filament after `burnt`: life_bound still answers (1694 s); no check of self.burnt (a caller's concern)
+  samples include the period's both ends (401 points, t=0 and t=P): rel. change of the life +1.29e-03
+
+== (f) mutations against the two new tests
+  none (control)                             data: passes; life: passes
+  log base e instead of 10                   data: CAUGHT ((2786, 5.42)); life: CAUGHT (assert)
+  atm not converted to Pa                    data: CAUGHT ((2786, 5.42)); life: CAUGHT (assert)
+  rate ×10                                   data: CAUGHT ((2786, 5.42)); life: CAUGHT (assert)
+  rate ×3                                    data: CAUGHT ((2786, 5.42)); life: passes
+  rate ×0.5                                  data: CAUGHT ((2786, 5.42)); life: passes
+  M in g/mol                                 data: CAUGHT ((2511, 0.002)); life: CAUGHT (assert)
+  2π dropped                                 data: CAUGHT ((2511, 0.002)); life: passes
+  g/cm² instead of kg/m² (×0.1)              data: CAUGHT ((2511, 0.002)); life: CAUGHT (assert)
+  λ² dropped in Filament.evaporation_rate    data: passes; life: passes

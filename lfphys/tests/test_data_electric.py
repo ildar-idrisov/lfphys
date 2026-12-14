@@ -128,6 +128,36 @@ def test_heat_capacity_and_emittance_against_cezairliyans_table():
             assert D.tungsten_emittance_650(T) == pytest.approx(eps650, abs=0.0015)
 
 
+def test_tungsten_evaporation_against_its_tables():
+    """Szwarc, Plante and Diamond (J. Res. NBS 69A, 417, 1965), as read from the scan: the recommended log₁₀(P/atm) =
+    7.933 − 45087/T; their own Langmuir-method pressures (table 2) lie −17…+14 % about it (measured over line − 1); the
+    evaporation rates of Langmuir and of Zwikker as Jones, Langmuir and Mackay reported them, on the 1948 IPTS (tables
+    4, 3), −11…+81 % (Langmuir's 3283 K run the highest, the only point above 3183 K; 24 of the 27 above the line); the
+    rate is P·√(M/2πRT) (their eq. (1), α = 1) to 10⁻⁹; CRC's equation after Alcock et al. («solid, 298 K to 2350 K», as
+    Wikipedia's «Vapor pressures of the elements» quotes it) 1.05–1.12 × the line from 2000 to 2350 K and, extrapolated,
+    1.30–1.50 × at 3400–3695 K; Szwarc's second-law line 0.92–0.96 × there: the band ×0.9–1.8 the validity states."""
+    assert D.TUNGSTEN_EVAP["logp_atm"] == (7.933, 45087.0) and D.TUNGSTEN_EVAP["alpha"] == 1.0
+    assert (2648, 0.00969) in D.TUNGSTEN_EVAP_ZWIKKER and (3283, 30.0) in D.TUNGSTEN_EVAP_LANGMUIR
+    dev = [p9 * 1e-9 * 101325.0 / D.tungsten_vapor_pressure(T) - 1 for T, p9 in D.TUNGSTEN_EVAP_SZWARC]
+    assert -0.17 <= min(dev) and max(dev) <= 0.15, dev
+    dev = [m6 * 1e-5 / D.tungsten_evaporation_rate(T) - 1 for tab in (D.TUNGSTEN_EVAP_LANGMUIR, D.TUNGSTEN_EVAP_ZWIKKER)
+           for T, m6 in tab]
+    assert -0.12 <= min(dev) and max(dev) <= 0.82 and sum(x > 0 for x in dev) == 24 and len(dev) == 27, dev
+    for T in (2600.0, 3000.0, 3500.0):
+        m = D.tungsten_vapor_pressure(T) * math.sqrt(0.18384 / (2 * math.pi * 8.314462618 * T))
+        assert D.tungsten_evaporation_rate(T) == pytest.approx(m, rel=1e-9)
+    crc = lambda T: 10 ** (7.951 - 44094 / T + 1.3677 * math.log10(T))  # noqa: E731
+    second = lambda T: 101325.0 * 10 ** (7.790 - 44680 / T)  # noqa: E731
+    for T in (2000.0, 2200.0, 2350.0):
+        assert 1.05 <= crc(T) / D.tungsten_vapor_pressure(T) <= 1.12, T
+    for T in (3400.0, 3550.0, 3695.0):
+        assert 1.30 <= crc(T) / D.tungsten_vapor_pressure(T) <= 1.50, T
+        assert 0.92 <= second(T) / D.tungsten_vapor_pressure(T) <= 0.96, T
+    with pytest.raises(ValueError) as e:
+        D.tungsten_evaporation_rate(3700.0)
+    assert code_of(e.value) == "data.out_of_range"
+
+
 def test_tungsten_refuses_outside_its_data():
     for f, x in ((D.tungsten_resistivity, 50.0), (D.tungsten_cp, 3700.0), (D.tungsten_length_ratio, 200.0)):
         with pytest.raises(ValueError) as e:
@@ -175,7 +205,8 @@ def test_n87_digitised_losses_against_the_printed_points():
 
 
 def test_the_datasets_name_their_sources():
-    for key in ("copper_iacs", "tungsten_white_minges", "tungsten_cezairliyan", "ferrite_n87"):
+    for key in ("copper_iacs", "tungsten_white_minges", "tungsten_cezairliyan", "tungsten_evaporation_szwarc",
+                "ferrite_n87"):
         e = D.DATASETS[key]
         assert {"title", "statement", "validity", "basis", "checked"} <= set(e) and e["basis"]
 

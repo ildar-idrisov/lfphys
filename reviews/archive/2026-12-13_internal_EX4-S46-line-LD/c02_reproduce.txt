@@ -1,0 +1,268 @@
+#### (1) the shown points nearest melting, fresh, against the build
+
+== ('x4', 0.0, 8.0)  (process CPU so far 1 s)
+   closed form: U 5.983491 V, T 3444.70 K, P/0.25 W 3.889
+     period   1: T(0)  3444.700  T(T)  3308.831  max  3647.837  min  3056.325  closure 9.96e-01  burnt False
+     period   2: T(0)  3308.831  T(T)  3318.833  max  3682.875  min  3213.555  closure 2.72e-03  burnt False
+     period   3: T(0)  3318.833  T(T)  3318.931  max  3682.409  min  3214.571  closure 9.42e-04  burnt False
+     period   4: T(0)  3318.931  T(T)  3318.807  max  3683.630  min  3214.341  closure 8.27e-04  burnt False
+     period   5: T(0)  3318.807  T(T)  3318.808  max  3683.610  min  3214.347  closure 8.04e-04  burnt False
+     5 periods; sha256 of every period's x(0), x(T) (bit-identity): 116aedad4d5bee11
+   outcome: shown; burn-out events []; CPU 19 s
+   U_lamp 6.096366155571161 V (repr), T_mean 3450.057 K, T_min 3214.35, T_max 3683.61; filament.burnt False
+   loose 3, tight 2, steps 2726, anderson 1, secant None, ran_out [], q 0.00998955 (measured True), tau 0.004342 s, tau_voltage 0.004342 s; closure 8.038e-04, lamp_change 9.684e-08
+   build:  U_lamp 6.0963660 V, T_mean 3450.060 K  →  run/build − 1 = +2.55e-08
+   ripple_closed_form: U 6.0907603 V, T 3448.89 K, ±234.5 K; R_th 2.2065 Ω, L_th 0.057903 H, E_th 6.99707 V; gap run/2nd − 1 = +9.204e-04 (tol 0.01)
+
+== ('x8', 47.0, 6.0)  (process CPU so far 23 s)
+   closed form: U 4.888501 V, T 3199.92 K, P/0.25 W 2.841
+     period   1: T(0)  3199.921  T(T)  3212.490  max  3352.980  min  2955.969  closure 1.00e+00  burnt False
+     period   2: T(0)  3212.490  T(T)  3216.903  max  3371.120  min  3012.403  closure 9.36e-03  burnt False
+     period   3: T(0)  3216.903  T(T)  3216.893  max  3373.126  min  3012.791  closure 7.16e-03  burnt False
+     period   4: T(0)  3216.878  T(T)  3216.705  max  3372.535  min  3013.201  closure 4.34e-02  burnt False
+     period   5: T(0)  3216.873  T(T)  3216.732  max  3372.634  min  3013.198  closure 2.43e-02  burnt False
+     period   6: T(0)  3216.619  T(T)  3216.568  max  3372.084  min  3013.411  closure 3.39e-02  burnt False
+     period   7: T(0)  3216.565  T(T)  3216.553  max  3372.106  min  3013.424  closure 1.34e-03  burnt False
+     period   8: T(0)  3216.550  T(T)  3216.576  max  3372.095  min  3013.411  closure 4.06e-04  burnt False
+     period   9: T(0)  3216.576  T(T)  3216.465  max  3372.136  min  3013.104  closure 8.85e-05  burnt False
+     period  10: T(0)  3216.465  T(T)  3216.462  max  3372.077  min  3013.101  closure 8.62e-05  burnt False
+     10 periods; sha256 of every period's x(0), x(T) (bit-identity): eb7d094865d7734a
+   outcome: shown; burn-out events []; CPU 30 s
+   U_lamp 4.91827482721087 V (repr), T_mean 3195.716 K, T_min 3013.10, T_max 3372.08; filament.burnt False
+   loose 8, tight 2, steps 4132, anderson 6, secant None, ran_out [], q 0.0210798 (measured True), tau 0.005182 s, tau_voltage 0.005176 s; closure 8.618e-05, lamp_change 7.436e-07
+   build:  U_lamp 4.9182750 V, T_mean 3195.720 K  →  run/build − 1 = -3.51e-08
+   ripple_closed_form: U 4.9103334 V, T 3193.90 K, ±178.8 K; R_th 2.0428 Ω, L_th 0.014932 H, E_th 5.22993 V; gap run/2nd − 1 = +1.617e-03 (tol 0.01)
+
+total process CPU 57 s
+#### (2) run A: 1 : 8, 47 Ω, 8 V first in a fresh process, then 1 : 4, 0 Ω, 8 V
+
+== ('x8', 47.0, 8.0)  (process CPU so far 1 s)
+   closed form: U 6.610731 V, T 3571.61 K, P/0.25 W 4.539
+     period   1: T(0)  3571.606  T(T)  2702.502  max  3695.000  min  2702.502  closure 2.35e-01  burnt True
+     period   2: T(0)  2702.502  T(T)  1976.583  max  2702.502  min  1976.583  closure 2.69e-01  burnt True
+     period   3: T(0)  1976.583  T(T)  1675.649  max  1976.583  min  1675.649  closure 1.52e-01  burnt True
+     period   4: T(0)  1462.427  T(T)  1351.984  max  1462.427  min  1351.984  closure 7.55e-02  burnt True
+     period   5: T(0)  1455.795  T(T)  1347.111  max  1455.795  min  1347.111  closure 7.46e-02  burnt True
+     period   6: T(0)   841.303  T(T)   827.442  max   841.303  min   827.442  closure 7.23e-02  burnt True
+     period   7: T(0)   799.925  T(T)   788.557  max   799.925  min   788.557  closure 1.42e-02  burnt True
+     period   8: T(0)   655.124  T(T)   650.013  max   655.124  min   650.013  closure 1.39e-02  burnt True
+     period   9: T(0)   687.661  T(T)   681.441  max   687.661  min   681.441  closure 9.03e-03  burnt True
+     period  10: T(0)   711.265  T(T)   704.141  max   711.265  min   704.141  closure 1.00e-02  burnt True
+     period  11: T(0)   500.383  T(T)   498.749  max   500.383  min   498.749  closure 8.38e-03  burnt True
+     period  12: T(0)   622.431  T(T)   618.287  max   622.431  min   618.287  closure 1.41e-02  burnt True
+     period  13: T(0)   657.548  T(T)   652.360  max   657.548  min   652.360  closure 7.88e-03  burnt True
+     period  14: T(0)   465.642  T(T)   464.466  max   465.642  min   464.466  closure 2.92e-02  burnt True
+     period  15: T(0)   405.060  T(T)   404.475  max   405.060  min   404.475  closure 1.81e-02  burnt True
+     period  16: T(0)   365.703  T(T)   365.387  max   365.703  min   365.387  closure 2.30e-03  burnt True
+     period  17: T(0)   352.292  T(T)   352.050  max   352.292  min   352.050  closure 6.89e-04  burnt True
+     period  18: T(0)   333.389  T(T)   333.239  max   333.389  min   333.239  closure 9.96e-04  burnt True
+     period  19: T(0)   348.264  T(T)   348.043  max   348.264  min   348.043  closure 9.40e-03  burnt True
+     period  20: T(0)   348.595  T(T)   348.372  max   348.595  min   348.372  closure 6.37e-04  burnt True
+     period  21: T(0)   347.442  T(T)   347.225  max   347.442  min   347.225  closure 6.22e-04  burnt True
+     period  22: T(0)   347.784  T(T)   347.566  max   347.784  min   347.566  closure 6.26e-04  burnt True
+     period  23: T(0)   346.904  T(T)   346.690  max   346.904  min   346.690  closure 6.15e-04  burnt True
+     period  24: T(0)   345.949  T(T)   345.740  max   345.949  min   345.740  closure 6.03e-04  burnt True
+     period  25: T(0)   343.499  T(T)   343.301  max   343.499  min   343.301  closure 5.72e-04  burnt True
+     period  26: T(0)   342.571  T(T)   342.378  max   342.571  min   342.378  closure 5.61e-04  burnt True
+     period  27: T(0)   342.086  T(T)   341.896  max   342.086  min   341.896  closure 5.55e-04  burnt True
+     period  28: T(0)   345.116  T(T)   344.911  max   345.116  min   344.911  closure 5.93e-04  burnt True
+     period  29: T(0)   340.966  T(T)   340.781  max   340.966  min   340.781  closure 5.41e-04  burnt True
+     period  30: T(0)   343.386  T(T)   343.189  max   343.386  min   343.189  closure 5.71e-04  burnt True
+     period  31: T(0)   344.114  T(T)   343.913  max   344.114  min   343.913  closure 9.50e-04  burnt True
+     period  32: T(0)   342.918  T(T)   342.723  max   342.918  min   342.723  closure 5.65e-04  burnt True
+     period  33: T(0)   342.821  T(T)   342.627  max   342.821  min   342.627  closure 5.64e-04  burnt True
+     period  34: T(0)   341.724  T(T)   341.535  max   341.724  min   341.535  closure 5.50e-04  burnt True
+     period  35: T(0)   343.255  T(T)   343.059  max   343.255  min   343.059  closure 5.69e-04  burnt True
+     period  36: T(0)   343.595  T(T)   343.397  max   343.595  min   343.397  closure 5.74e-04  burnt True
+     period  37: T(0)   342.062  T(T)   341.872  max   342.062  min   341.872  closure 5.55e-04  burnt True
+     period  38: T(0)   343.678  T(T)   343.479  max   343.678  min   343.479  closure 5.75e-04  burnt True
+     period  39: T(0)   345.227  T(T)   345.021  max   345.227  min   345.021  closure 5.94e-04  burnt True
+     period  40: T(0)   343.865  T(T)   343.666  max   343.865  min   343.666  closure 5.77e-04  burnt True
+     period  41: T(0)   344.555  T(T)   344.352  max   344.555  min   344.352  closure 5.86e-04  burnt True
+     period  42: T(0)   343.794  T(T)   343.596  max   343.794  min   343.596  closure 5.76e-04  burnt True
+     period  43: T(0)   342.493  T(T)   342.301  max   342.493  min   342.301  closure 5.60e-04  burnt True
+     period  44: T(0)   343.401  T(T)   343.204  max   343.401  min   343.204  closure 5.71e-04  burnt True
+     period  45: T(0)   344.852  T(T)   344.648  max   344.852  min   344.648  closure 5.89e-04  burnt True
+     period  46: T(0)   342.589  T(T)   342.396  max   342.589  min   342.396  closure 5.61e-04  burnt True
+     period  47: T(0)   343.159  T(T)   342.963  max   343.159  min   342.963  closure 5.68e-04  burnt True
+     period  48: T(0)   343.124  T(T)   342.929  max   343.124  min   342.929  closure 5.68e-04  burnt True
+     period  49: T(0)   342.883  T(T)   342.689  max   342.883  min   342.689  closure 5.65e-04  burnt True
+     period  50: T(0)   342.312  T(T)   342.121  max   342.312  min   342.121  closure 5.58e-04  burnt True
+     period  51: T(0)   342.351  T(T)   342.160  max   342.351  min   342.160  closure 5.58e-04  burnt True
+     period  52: T(0)   341.583  T(T)   341.395  max   341.583  min   341.395  closure 7.37e-04  burnt True
+     period  53: T(0)   340.186  T(T)   340.005  max   340.186  min   340.005  closure 5.31e-04  burnt True
+     period  54: T(0)   341.474  T(T)   341.287  max   341.474  min   341.287  closure 5.47e-04  burnt True
+     period  55: T(0)   339.585  T(T)   339.406  max   339.585  min   339.406  closure 5.24e-04  burnt True
+     period  56: T(0)   340.109  T(T)   339.928  max   340.109  min   339.928  closure 5.31e-04  burnt True
+     period  57: T(0)   339.989  T(T)   339.809  max   339.989  min   339.809  closure 5.29e-04  burnt True
+     period  58: T(0)   340.003  T(T)   339.822  max   340.003  min   339.822  closure 5.29e-04  burnt True
+     period  59: T(0)   339.897  T(T)   339.717  max   339.897  min   339.717  closure 5.28e-04  burnt True
+     period  60: T(0)   340.108  T(T)   339.927  max   340.108  min   339.927  closure 5.31e-04  burnt True
+     period  61: T(0)   339.755  T(T)   339.576  max   339.755  min   339.576  closure 5.26e-04  burnt True
+     period  62: T(0)   339.851  T(T)   339.671  max   339.851  min   339.671  closure 5.27e-04  burnt True
+     period  63: T(0)   339.900  T(T)   339.720  max   339.900  min   339.720  closure 5.28e-04  burnt True
+     period  64: T(0)   339.663  T(T)   339.484  max   339.663  min   339.484  closure 5.25e-04  burnt True
+     period  65: T(0)   339.630  T(T)   339.451  max   339.630  min   339.451  closure 5.25e-04  burnt True
+     period  66: T(0)   339.684  T(T)   339.505  max   339.684  min   339.505  closure 5.25e-04  burnt True
+     period  67: T(0)   339.667  T(T)   339.488  max   339.667  min   339.488  closure 5.25e-04  burnt True
+     period  68: T(0)   339.558  T(T)   339.380  max   339.558  min   339.380  closure 5.24e-04  burnt True
+     period  69: T(0)   339.434  T(T)   339.256  max   339.434  min   339.256  closure 5.22e-04  burnt True
+     period  70: T(0)   339.411  T(T)   339.234  max   339.411  min   339.234  closure 9.09e-03  burnt True
+     period  71: T(0)   339.380  T(T)   339.203  max   339.380  min   339.203  closure 5.22e-04  burnt True
+     period  72: T(0)   339.358  T(T)   339.180  max   339.358  min   339.180  closure 5.21e-04  burnt True
+     period  73: T(0)   339.210  T(T)   339.034  max   339.210  min   339.034  closure 5.19e-04  burnt True
+     period  74: T(0)   339.152  T(T)   338.976  max   339.152  min   338.976  closure 5.19e-04  burnt True
+     period  75: T(0)   338.935  T(T)   338.759  max   338.935  min   338.759  closure 5.77e-04  burnt True
+     period  76: T(0)   339.136  T(T)   338.959  max   339.136  min   338.959  closure 5.19e-04  burnt True
+     period  77: T(0)   339.176  T(T)   338.999  max   339.176  min   338.999  closure 5.19e-04  burnt True
+     period  78: T(0)   339.055  T(T)   338.879  max   339.055  min   338.879  closure 6.39e-04  burnt True
+     period  79: T(0)   338.769  T(T)   338.595  max   338.769  min   338.595  closure 5.14e-04  burnt True
+     period  80: T(0)   338.749  T(T)   338.574  max   338.749  min   338.574  closure 5.14e-04  burnt True
+     period  81: T(0)   338.104  T(T)   337.932  max   338.104  min   337.932  closure 5.06e-04  burnt True
+     period  82: T(0)   337.932  T(T)   337.761  max   337.932  min   337.761  closure 5.04e-04  burnt True
+     period  83: T(0)   301.142  T(T)   301.117  max   301.142  min   301.117  closure 8.42e-05  burnt True
+     period  84: T(0)   294.700  T(T)   294.695  max   294.700  min   294.695  closure 1.62e-05  burnt True
+     period  85: T(0)   293.210  T(T)   293.210  max   293.210  min   293.210  closure 4.76e-06  burnt True
+     period  86: T(0)   293.150  T(T)   293.150  max   293.150  min   293.150  closure 3.80e-06  burnt True
+     86 periods; sha256 of every period's x(0), x(T) (bit-identity): 99348b2d2521c5ef
+   outcome: LampBurnsOut(run=True); burn-out events [('burnt', '0.010715480087553795')]; CPU 1226 s
+
+== ('x4', 0.0, 8.0)  (process CPU so far 1227 s)
+   closed form: U 5.983491 V, T 3444.70 K, P/0.25 W 3.889
+     period   1: T(0)  3444.700  T(T)  3308.831  max  3647.837  min  3056.325  closure 9.96e-01  burnt False
+     period   2: T(0)  3308.831  T(T)  3318.833  max  3682.875  min  3213.555  closure 2.72e-03  burnt False
+     period   3: T(0)  3318.833  T(T)  3318.931  max  3682.409  min  3214.571  closure 9.42e-04  burnt False
+     period   4: T(0)  3318.931  T(T)  3318.807  max  3683.630  min  3214.341  closure 8.27e-04  burnt False
+     period   5: T(0)  3318.807  T(T)  3318.808  max  3683.610  min  3214.347  closure 8.04e-04  burnt False
+     5 periods; sha256 of every period's x(0), x(T) (bit-identity): 116aedad4d5bee11
+   outcome: shown; burn-out events []; CPU 19 s
+   U_lamp 6.096366155571161 V (repr), T_mean 3450.057 K, T_min 3214.35, T_max 3683.61; filament.burnt False
+   loose 3, tight 2, steps 2726, anderson 1, secant None, ran_out [], q 0.00998955 (measured True), tau 0.004342 s, tau_voltage 0.004342 s; closure 8.038e-04, lamp_change 9.684e-08
+   build:  U_lamp 6.0963660 V, T_mean 3450.060 K  →  run/build − 1 = +2.55e-08
+
+total process CPU 1246 s
+#### (3) run B: the same two after another point
+
+== ('x4', 0.0, 8.0)  (process CPU so far 1 s)
+   closed form: U 5.983491 V, T 3444.70 K, P/0.25 W 3.889
+     period   1: T(0)  3444.700  T(T)  3308.831  max  3647.837  min  3056.325  closure 9.96e-01  burnt False
+     period   2: T(0)  3308.831  T(T)  3318.833  max  3682.875  min  3213.555  closure 2.72e-03  burnt False
+     period   3: T(0)  3318.833  T(T)  3318.931  max  3682.409  min  3214.571  closure 9.42e-04  burnt False
+     period   4: T(0)  3318.931  T(T)  3318.807  max  3683.630  min  3214.341  closure 8.27e-04  burnt False
+     period   5: T(0)  3318.807  T(T)  3318.808  max  3683.610  min  3214.347  closure 8.04e-04  burnt False
+     5 periods; sha256 of every period's x(0), x(T) (bit-identity): 116aedad4d5bee11
+   outcome: shown; burn-out events []; CPU 19 s
+   U_lamp 6.096366155571161 V (repr), T_mean 3450.057 K, T_min 3214.35, T_max 3683.61; filament.burnt False
+   loose 3, tight 2, steps 2726, anderson 1, secant None, ran_out [], q 0.00998955 (measured True), tau 0.004342 s, tau_voltage 0.004342 s; closure 8.038e-04, lamp_change 9.684e-08
+   build:  U_lamp 6.0963660 V, T_mean 3450.060 K  →  run/build − 1 = +2.55e-08
+
+== ('x8', 47.0, 6.0)  (process CPU so far 20 s)
+   closed form: U 4.888501 V, T 3199.92 K, P/0.25 W 2.841
+     period   1: T(0)  3199.921  T(T)  3212.490  max  3352.980  min  2955.969  closure 1.00e+00  burnt False
+     period   2: T(0)  3212.490  T(T)  3216.903  max  3371.120  min  3012.403  closure 9.36e-03  burnt False
+     period   3: T(0)  3216.903  T(T)  3216.893  max  3373.126  min  3012.791  closure 7.16e-03  burnt False
+     period   4: T(0)  3216.878  T(T)  3216.705  max  3372.535  min  3013.201  closure 4.34e-02  burnt False
+     period   5: T(0)  3216.873  T(T)  3216.732  max  3372.634  min  3013.198  closure 2.43e-02  burnt False
+     period   6: T(0)  3216.619  T(T)  3216.568  max  3372.084  min  3013.411  closure 3.39e-02  burnt False
+     period   7: T(0)  3216.565  T(T)  3216.553  max  3372.106  min  3013.424  closure 1.34e-03  burnt False
+     period   8: T(0)  3216.550  T(T)  3216.576  max  3372.095  min  3013.411  closure 4.06e-04  burnt False
+     period   9: T(0)  3216.576  T(T)  3216.465  max  3372.136  min  3013.104  closure 8.85e-05  burnt False
+     period  10: T(0)  3216.465  T(T)  3216.462  max  3372.077  min  3013.101  closure 8.62e-05  burnt False
+     10 periods; sha256 of every period's x(0), x(T) (bit-identity): eb7d094865d7734a
+   outcome: shown; burn-out events []; CPU 31 s
+   U_lamp 4.91827482721087 V (repr), T_mean 3195.716 K, T_min 3013.10, T_max 3372.08; filament.burnt False
+   loose 8, tight 2, steps 4132, anderson 6, secant None, ran_out [], q 0.0210798 (measured True), tau 0.005182 s, tau_voltage 0.005176 s; closure 8.618e-05, lamp_change 7.436e-07
+   build:  U_lamp 4.9182750 V, T_mean 3195.720 K  →  run/build − 1 = -3.51e-08
+
+== ('x8', 47.0, 8.0)  (process CPU so far 51 s)
+   closed form: U 6.610731 V, T 3571.61 K, P/0.25 W 4.539
+     period   1: T(0)  3571.606  T(T)  2702.502  max  3695.000  min  2702.502  closure 2.35e-01  burnt True
+     period   2: T(0)  2702.502  T(T)  1976.583  max  2702.502  min  1976.583  closure 2.69e-01  burnt True
+     period   3: T(0)  1976.583  T(T)  1675.649  max  1976.583  min  1675.649  closure 1.52e-01  burnt True
+     period   4: T(0)  1462.427  T(T)  1351.984  max  1462.427  min  1351.984  closure 7.55e-02  burnt True
+     period   5: T(0)  1455.795  T(T)  1347.111  max  1455.795  min  1347.111  closure 7.46e-02  burnt True
+     period   6: T(0)   841.303  T(T)   827.442  max   841.303  min   827.442  closure 7.23e-02  burnt True
+     period   7: T(0)   799.925  T(T)   788.557  max   799.925  min   788.557  closure 1.42e-02  burnt True
+     period   8: T(0)   655.124  T(T)   650.013  max   655.124  min   650.013  closure 1.39e-02  burnt True
+     period   9: T(0)   687.661  T(T)   681.441  max   687.661  min   681.441  closure 9.03e-03  burnt True
+     period  10: T(0)   711.265  T(T)   704.141  max   711.265  min   704.141  closure 1.00e-02  burnt True
+     period  11: T(0)   500.383  T(T)   498.749  max   500.383  min   498.749  closure 8.38e-03  burnt True
+     period  12: T(0)   622.431  T(T)   618.287  max   622.431  min   618.287  closure 1.41e-02  burnt True
+     period  13: T(0)   657.548  T(T)   652.360  max   657.548  min   652.360  closure 7.88e-03  burnt True
+     period  14: T(0)   465.642  T(T)   464.466  max   465.642  min   464.466  closure 2.92e-02  burnt True
+     period  15: T(0)   405.060  T(T)   404.475  max   405.060  min   404.475  closure 1.81e-02  burnt True
+     period  16: T(0)   365.703  T(T)   365.387  max   365.703  min   365.387  closure 2.30e-03  burnt True
+     period  17: T(0)   352.292  T(T)   352.050  max   352.292  min   352.050  closure 6.89e-04  burnt True
+     period  18: T(0)   333.389  T(T)   333.239  max   333.389  min   333.239  closure 9.96e-04  burnt True
+     period  19: T(0)   348.264  T(T)   348.043  max   348.264  min   348.043  closure 9.40e-03  burnt True
+     period  20: T(0)   348.595  T(T)   348.372  max   348.595  min   348.372  closure 6.37e-04  burnt True
+     period  21: T(0)   347.442  T(T)   347.225  max   347.442  min   347.225  closure 6.22e-04  burnt True
+     period  22: T(0)   347.784  T(T)   347.566  max   347.784  min   347.566  closure 6.26e-04  burnt True
+     period  23: T(0)   346.904  T(T)   346.690  max   346.904  min   346.690  closure 6.15e-04  burnt True
+     period  24: T(0)   345.949  T(T)   345.740  max   345.949  min   345.740  closure 6.03e-04  burnt True
+     period  25: T(0)   343.499  T(T)   343.301  max   343.499  min   343.301  closure 5.72e-04  burnt True
+     period  26: T(0)   342.571  T(T)   342.378  max   342.571  min   342.378  closure 5.61e-04  burnt True
+     period  27: T(0)   342.086  T(T)   341.896  max   342.086  min   341.896  closure 5.55e-04  burnt True
+     period  28: T(0)   345.116  T(T)   344.911  max   345.116  min   344.911  closure 5.93e-04  burnt True
+     period  29: T(0)   340.966  T(T)   340.781  max   340.966  min   340.781  closure 5.41e-04  burnt True
+     period  30: T(0)   343.386  T(T)   343.189  max   343.386  min   343.189  closure 5.71e-04  burnt True
+     period  31: T(0)   344.114  T(T)   343.913  max   344.114  min   343.913  closure 9.50e-04  burnt True
+     period  32: T(0)   342.918  T(T)   342.723  max   342.918  min   342.723  closure 5.65e-04  burnt True
+     period  33: T(0)   342.821  T(T)   342.627  max   342.821  min   342.627  closure 5.64e-04  burnt True
+     period  34: T(0)   341.724  T(T)   341.535  max   341.724  min   341.535  closure 5.50e-04  burnt True
+     period  35: T(0)   343.255  T(T)   343.059  max   343.255  min   343.059  closure 5.69e-04  burnt True
+     period  36: T(0)   343.595  T(T)   343.397  max   343.595  min   343.397  closure 5.74e-04  burnt True
+     period  37: T(0)   342.062  T(T)   341.872  max   342.062  min   341.872  closure 5.55e-04  burnt True
+     period  38: T(0)   343.678  T(T)   343.479  max   343.678  min   343.479  closure 5.75e-04  burnt True
+     period  39: T(0)   345.227  T(T)   345.021  max   345.227  min   345.021  closure 5.94e-04  burnt True
+     period  40: T(0)   343.865  T(T)   343.666  max   343.865  min   343.666  closure 5.77e-04  burnt True
+     period  41: T(0)   344.555  T(T)   344.352  max   344.555  min   344.352  closure 5.86e-04  burnt True
+     period  42: T(0)   343.794  T(T)   343.596  max   343.794  min   343.596  closure 5.76e-04  burnt True
+     period  43: T(0)   342.493  T(T)   342.301  max   342.493  min   342.301  closure 5.60e-04  burnt True
+     period  44: T(0)   343.401  T(T)   343.204  max   343.401  min   343.204  closure 5.71e-04  burnt True
+     period  45: T(0)   344.852  T(T)   344.648  max   344.852  min   344.648  closure 5.89e-04  burnt True
+     period  46: T(0)   342.589  T(T)   342.396  max   342.589  min   342.396  closure 5.61e-04  burnt True
+     period  47: T(0)   343.159  T(T)   342.963  max   343.159  min   342.963  closure 5.68e-04  burnt True
+     period  48: T(0)   343.124  T(T)   342.929  max   343.124  min   342.929  closure 5.68e-04  burnt True
+     period  49: T(0)   342.883  T(T)   342.689  max   342.883  min   342.689  closure 5.65e-04  burnt True
+     period  50: T(0)   342.312  T(T)   342.121  max   342.312  min   342.121  closure 5.58e-04  burnt True
+     period  51: T(0)   342.351  T(T)   342.160  max   342.351  min   342.160  closure 5.58e-04  burnt True
+     period  52: T(0)   341.583  T(T)   341.395  max   341.583  min   341.395  closure 7.37e-04  burnt True
+     period  53: T(0)   340.186  T(T)   340.005  max   340.186  min   340.005  closure 5.31e-04  burnt True
+     period  54: T(0)   341.474  T(T)   341.287  max   341.474  min   341.287  closure 5.47e-04  burnt True
+     period  55: T(0)   339.585  T(T)   339.406  max   339.585  min   339.406  closure 5.24e-04  burnt True
+     period  56: T(0)   340.109  T(T)   339.928  max   340.109  min   339.928  closure 5.31e-04  burnt True
+     period  57: T(0)   339.989  T(T)   339.809  max   339.989  min   339.809  closure 5.29e-04  burnt True
+     period  58: T(0)   340.003  T(T)   339.822  max   340.003  min   339.822  closure 5.29e-04  burnt True
+     period  59: T(0)   339.897  T(T)   339.717  max   339.897  min   339.717  closure 5.28e-04  burnt True
+     period  60: T(0)   340.108  T(T)   339.927  max   340.108  min   339.927  closure 5.31e-04  burnt True
+     period  61: T(0)   339.755  T(T)   339.576  max   339.755  min   339.576  closure 5.26e-04  burnt True
+     period  62: T(0)   339.851  T(T)   339.671  max   339.851  min   339.671  closure 5.27e-04  burnt True
+     period  63: T(0)   339.900  T(T)   339.720  max   339.900  min   339.720  closure 5.28e-04  burnt True
+     period  64: T(0)   339.663  T(T)   339.484  max   339.663  min   339.484  closure 5.25e-04  burnt True
+     period  65: T(0)   339.630  T(T)   339.451  max   339.630  min   339.451  closure 5.25e-04  burnt True
+     period  66: T(0)   339.684  T(T)   339.505  max   339.684  min   339.505  closure 5.25e-04  burnt True
+     period  67: T(0)   339.667  T(T)   339.488  max   339.667  min   339.488  closure 5.25e-04  burnt True
+     period  68: T(0)   339.558  T(T)   339.380  max   339.558  min   339.380  closure 5.24e-04  burnt True
+     period  69: T(0)   339.434  T(T)   339.256  max   339.434  min   339.256  closure 5.22e-04  burnt True
+     period  70: T(0)   339.411  T(T)   339.234  max   339.411  min   339.234  closure 9.09e-03  burnt True
+     period  71: T(0)   339.380  T(T)   339.203  max   339.380  min   339.203  closure 5.22e-04  burnt True
+     period  72: T(0)   339.358  T(T)   339.180  max   339.358  min   339.180  closure 5.21e-04  burnt True
+     period  73: T(0)   339.210  T(T)   339.034  max   339.210  min   339.034  closure 5.19e-04  burnt True
+     period  74: T(0)   339.152  T(T)   338.976  max   339.152  min   338.976  closure 5.19e-04  burnt True
+     period  75: T(0)   338.935  T(T)   338.759  max   338.935  min   338.759  closure 5.77e-04  burnt True
+     period  76: T(0)   339.136  T(T)   338.959  max   339.136  min   338.959  closure 5.19e-04  burnt True
+     period  77: T(0)   339.176  T(T)   338.999  max   339.176  min   338.999  closure 5.19e-04  burnt True
+     period  78: T(0)   339.055  T(T)   338.879  max   339.055  min   338.879  closure 6.39e-04  burnt True
+     period  79: T(0)   338.769  T(T)   338.595  max   338.769  min   338.595  closure 5.14e-04  burnt True
+     period  80: T(0)   338.749  T(T)   338.574  max   338.749  min   338.574  closure 5.14e-04  burnt True
+     period  81: T(0)   338.104  T(T)   337.932  max   338.104  min   337.932  closure 5.06e-04  burnt True
+     period  82: T(0)   337.932  T(T)   337.761  max   337.932  min   337.761  closure 5.04e-04  burnt True
+     period  83: T(0)   301.142  T(T)   301.117  max   301.142  min   301.117  closure 8.42e-05  burnt True
+     period  84: T(0)   294.700  T(T)   294.695  max   294.700  min   294.695  closure 1.62e-05  burnt True
+     period  85: T(0)   293.210  T(T)   293.210  max   293.210  min   293.210  closure 4.76e-06  burnt True
+     period  86: T(0)   293.150  T(T)   293.150  max   293.150  min   293.150  closure 3.80e-06  burnt True
+     86 periods; sha256 of every period's x(0), x(T) (bit-identity): 99348b2d2521c5ef
+   outcome: LampBurnsOut(run=True); burn-out events [('burnt', '0.010715480087553795')]; CPU 1218 s
+
+total process CPU 1269 s

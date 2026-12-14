@@ -1,0 +1,17 @@
+{"tr":"direct","rl":"0.0","lp":"1"} slots {"tr":"direct","line":"r0","lamps":"1"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"direct","rl":"0.0","lp":"2"} slots {"tr":"direct","line":"r0","lamps":"2"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"direct","rl":"10.0","lp":"1"} slots {"tr":"direct","line":"r","lamps":"1"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"direct","rl":"10.0","lp":"2"} slots {"tr":"direct","line":"r","lamps":"2"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"direct","rl":"47.0","lp":"1"} slots {"tr":"direct","line":"r","lamps":"1"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"direct","rl":"47.0","lp":"2"} slots {"tr":"direct","line":"r","lamps":"2"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"direct","rl":"100.0","lp":"1"} slots {"tr":"direct","line":"r","lamps":"1"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"direct","rl":"100.0","lp":"2"} slots {"tr":"direct","line":"r","lamps":"2"}: 42 frames; netlist elements not drawn: none (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"0.0","lp":"1"} slots {"tr":"xfmr","line":"r0","lamps":"1"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"0.0","lp":"2"} slots {"tr":"xfmr","line":"r0","lamps":"2"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"10.0","lp":"1"} slots {"tr":"xfmr","line":"r","lamps":"1"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"10.0","lp":"2"} slots {"tr":"xfmr","line":"r","lamps":"2"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"47.0","lp":"1"} slots {"tr":"xfmr","line":"r","lamps":"1"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"47.0","lp":"2"} slots {"tr":"xfmr","line":"r","lamps":"2"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"100.0","lp":"1"} slots {"tr":"xfmr","line":"r","lamps":"1"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+{"tr":"xfmr","rl":"100.0","lp":"2"} slots {"tr":"xfmr","line":"r","lamps":"2"}: 42 frames; netlist elements not drawn: ISO (declared undrawn: ISO); no problem
+16 points (8 distinct slot sets), 672 frames checked, 0 with a problem

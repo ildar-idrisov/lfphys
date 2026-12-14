@@ -1,0 +1,49 @@
+(a) tungsten's vapour pressure line: B = 44320 K (ΔH_sub ≈ 848 kJ/mol); p(2500 K) = 1.044e-05 Pa, p(3695 K) = 5.65 Pa
+    the model's filament: d = 16.01 µm, l = 6.76 mm (sized at 2.5 V, 0.25 W, 2500 K)
+    at the rating (2500 K held): recession 6.433e-13 m/s, 10 % of the diameter in 346 h (an evaporation-only upper bound of the bulb's rated life; LD prints none)
+
+(a, b) the shown points: the evaporation-limited life (10 % of the diameter, rate averaged over the 100 Hz ripple), and the life law's ratio
+  point                   U_lamp  T_mean  T_peak  to melt  evap. life   / rated (V/2.5)^-12      ^-16
+  ('direct', 0.0, 6.0)     5.991    3434    3641       54      11.9 s  9.54e-06    2.79e-05  8.46e-07
+  ('direct', 0.0, 8.0)   refused
+  ('direct', 10.0, 6.0)    3.562    2844    2962      733      1.69 h  4.90e-03    1.43e-02  3.47e-03
+  ('direct', 10.0, 8.0)    5.045    3228    3403      292      81.1 s  6.52e-05    2.19e-04  1.32e-05
+  ('direct', 47.0, 6.0)    0.842    1669    1685     2010     2e+07 a  5.05e+08    4.69e+05  3.64e+07
+  ('direct', 47.0, 8.0)    1.341    1984    2016     1678   1.2e+03 a  3.09e+04    1.76e+03  2.12e+04
+  ('direct', 100.0, 6.0)   0.256    1070    1073     2622   1.3e+22 a  3.17e+23    7.55e+11  6.88e+15
+  ('direct', 100.0, 8.0)   0.426    1295    1301     2394   8.7e+14 a  2.21e+16    1.65e+09  1.95e+12
+  ('x4', 0.0, 6.0)         4.383    3060    3220      475       437 s  3.51e-04    1.18e-03  1.25e-04
+  ('x4', 0.0, 8.0)         6.096    3444    3679       16       9.7 s  7.80e-06    2.26e-05  6.40e-07
+  ('x4', 10.0, 6.0)        4.260    3029    3182      513       620 s  4.99e-04    1.67e-03  1.98e-04
+  ('x4', 10.0, 8.0)        5.940    3412    3640       55      12.9 s  1.04e-05    3.09e-05  9.70e-07
+  ('x4', 47.0, 6.0)        3.832    2915    3048      647  2.37e+03 s  1.91e-03    5.95e-03  1.08e-03
+  ('x4', 47.0, 8.0)        5.392    3298    3502      193      37.8 s  3.04e-05    9.87e-05  4.56e-06
+  ('x4', 100.0, 6.0)       3.289    2759    2871      824      5.02 h  1.45e-02    3.72e-02  1.24e-02
+  ('x4', 100.0, 8.0)       4.693    3139    3312      383       191 s  1.53e-04    5.23e-04  4.21e-05
+  ('x8', 0.0, 6.0)         5.123    3243    3423      272      67.7 s  5.44e-05    1.83e-04  1.04e-05
+  ('x8', 0.0, 8.0)       refused
+  ('x8', 10.0, 6.0)        5.079    3233    3411      284      74.7 s  6.01e-05    2.02e-04  1.19e-05
+  ('x8', 10.0, 8.0)      refused
+  ('x8', 47.0, 6.0)        4.918    3197    3369      326       108 s  8.72e-05    2.98e-04  1.99e-05
+  ('x8', 47.0, 8.0)      refused
+  ('x8', 100.0, 6.0)       4.693    3144    3308      387       188 s  1.51e-04    5.22e-04  4.20e-05
+  ('x8', 100.0, 8.0)     refused
+
+(c) the ripple form's steady mean and 100 Hz peak (K) at the assumed T_op 2300 / 2500 / 2700 K; «melt»: the closed form's balance lies above the melting point
+  ('direct', 0.0, 6.0)   U 5.991 V, 3166 ± 157 → 3322 (373 K under) | U 5.991 V, 3430 ± 219 → 3649 (46 K under) | melt (U 5.99)
+  ('direct', 10.0, 8.0)  U 5.042 V, 2974 ± 129 → 3103 (592 K under) | U 5.045 V, 3226 ± 181 → 3407 (288 K under) | ValueError: tungsten's resistivity: 3695.81 K is outside the data's range 100–3695 K
+  ('direct', 47.0, 8.0)  U 1.339 V, 1824 ± 22 → 1846 (1849 K under) | U 1.341 V, 1984 ± 34 → 2018 (1677 K under) | U 1.343 V, 2144 ± 49 → 2193 (1502 K under)
+  ('x4', 0.0, 8.0)       U 6.062 V, 3179 ± 165 → 3343 (352 K under) | U 6.091 V, 3449 ± 234 → 3683 (12 K under) | melt (U 5.98)
+  ('x4', 10.0, 8.0)      U 5.908 V, 3149 ± 160 → 3309 (386 K under) | U 5.935 V, 3417 ± 227 → 3645 (50 K under) | ValueError: tungsten's resistivity: 3697.93 K is outside the data's range 100–3695 K
+  ('x4', 47.0, 8.0)      U 5.368 V, 3042 ± 142 → 3184 (511 K under) | U 5.388 V, 3302 ± 202 → 3504 (191 K under) | ValueError: tungsten's resistivity: 3695.32 K is outside the data's range 100–3695 K
+  ('x4', 100.0, 8.0)     U 4.676 V, 2893 ± 121 → 3014 (681 K under) | U 4.690 V, 3141 ± 171 → 3313 (382 K under) | U 4.710 V, 3387 ± 237 → 3624 (71 K under)
+  ('x8', 47.0, 6.0)      U 4.905 V, 2944 ± 127 → 3071 (624 K under) | U 4.910 V, 3194 ± 179 → 3373 (322 K under) | U 4.917 V, 3440 ± 245 → 3685 (10 K under)
+  ('x8', 0.0, 8.0)       U 6.896 V, 3330 ± 188 → 3518 (177 K under) | ValueError: tungsten's resistivity: 3696.78 K is outside the data's range 100–3695 K | melt (U 6.85)
+  ('x8', 47.0, 8.0)      U 6.636 V, 3284 ± 180 → 3464 (231 K under) | ValueError: tungsten's resistivity: 3695.95 K is outside the data's range 100–3695 K | melt (U 6.59)
+  ('x8', 100.0, 8.0)     U 6.351 V, 3233 ± 171 → 3404 (291 K under) | ValueError: tungsten's resistivity: 3695.78 K is outside the data's range 100–3695 K | melt (U 6.31)
+
+(d) the direct points below 2300 K with a low-temperature emittance (quasi-static, behind the closed form's Thevenin equivalent)
+  ('direct', 47.0, 6.0)    the law: 0.8420 V at 1669 K (closed form 0.8420 V); low-T ε: 0.9147 V at 1808 K, U +8.6%
+  ('direct', 47.0, 8.0)    the law: 1.3408 V at 1984 K (closed form 1.3408 V); low-T ε: 1.3890 V at 2056 K, U +3.6%
+  ('direct', 100.0, 6.0)   the law: 0.2559 V at 1070 K (closed form 0.2559 V); low-T ε: 0.3291 V at 1327 K, U +28.6%
+  ('direct', 100.0, 8.0)   the law: 0.4264 V at 1295 K (closed form 0.4264 V); low-T ε: 0.5104 V at 1514 K, U +19.7%

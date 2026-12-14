@@ -13,11 +13,15 @@ TDS2002B with its 10X probes, the Fluke 87V and the school's AC supply Block VC 
 (``lfphys.theories.models.instruments_electric``), solved by the engine's network solver
 (``lfphys.theories.approx.circuits``): a capacitor's free oscillation in the coil (air, closed core, open core), the
 series circuit's periodic steady state at each frequency of the generator, and the transformer's periodic steady
-state at 50 Hz under its load.
+state at 50 Hz under its load; and LD's own «Overhead line model» VP3.4.5.8 (step W46b, the owner's choice after
+review R-S4c P3): the power supply 521 488 at 6 or 8 V (an ideal source) feeds the bulb 505 11, 2.5 V 0.1 A
+(``lfphys.theories.models.circuit_devices``: a tungsten filament heated by its current, sized from the rating at an
+assumed 2500 K) over a line with an STE resistor in each conductor, directly or through 1 : 4 or 1 : 8 step-up and
+step-down transformers on two of LD's U-cores.
 
 The screens: Watch (``free``: the air coil; ``iron``: the closed core; ``transformer``: 250 : 250 under three loads),
 Explore «Free oscillations» (time), «Resonance» (an axis over the generator's frequency), «Transformer» (time, a 50 Hz
-sweep), and Lab work in three parts (alternating current in a series RLC circuit; the period of free oscillations; a
+sweep), «Power line» (time, a 50 Hz sweep), and Lab work in three parts (alternating current in a series RLC circuit; the period of free oscillations; a
 transformer's ratio), nothing hidden and nothing judged, with a task sheet the teacher may change. No law parameter
 (school).
 """
@@ -32,6 +36,7 @@ from lfviz.params import Param, Schema
 from lfviz.sim import Simulation as BaseSimulation
 
 from lfphys.i18n import T
+from lfphys.theories.models import circuit_devices as CD
 from lfphys.theories.models import instruments_electric as M
 
 from .engine import bench as B
@@ -44,6 +49,9 @@ VM_LABELS = {"R": T("across R"), "coil": T("across the coil"), "C": T("across C"
              "RL": T("across R and the coil")}
 CLIP_LABELS = {"return": T("at the generator's return"), "far": T("at the coil's far end")}
 VM1_LABELS = {"coil": T("at the coil's sockets"), "supply": T("at the supply's sockets")}
+TRANS_LABELS = {"direct": T("direct"), "x4": T("1 : 4 (250 : 1000)"), "x8": T("1 : 8 (125 : 1000)")}
+RLINE_LABELS = {0.0: T("0 Ω (the leads)"), 10.0: T("10 Ω"), 47.0: T("47 Ω"), 100.0: T("100 Ω")}
+USET_LABELS = {6.0: T("6 V"), 8.0: T("8 V")}
 C_ALL = [0.1, 0.22, 0.47, 1.0, 2.2, 4.7, 10.0]
 def lab_freqs(C_uF: float) -> list:
     """Lab part 1's 15 log-spaced frequencies from 200 Hz: to 2 kHz (the 87V's AC amperes' band, its resonance 839 Hz
@@ -60,7 +68,8 @@ DIG = 7
 SCHEMA = Schema([
     Param("bench", T("Bench"), "select", "ring",
           options=[("ring", T("free oscillations")), ("series", T("a series circuit on the generator")),
-                   ("transformer", T("a transformer on the school's supply"))]),
+                   ("transformer", T("a transformer on the school's supply")),
+                   ("line", T("a model of a power line"))]),
     Param("coil", T("Coil"), "select", "562_15", options=[(k, COIL_LABELS[k]) for k in ("562_14", "562_15")],
           show_if={"bench": ["ring", "series"]},
           help=T("LD Didactic's coils for the U-core: their turns, DC resistance and inductance without core as "
@@ -103,6 +112,17 @@ SCHEMA = Schema([
           show_if={"bench": ["transformer"]}),
     Param("vm1", T("Primary's voltmeter"), "select", "coil", options=list(VM1_LABELS.items()),
           show_if={"meters": ["volts", "lab"]}),
+    Param("transmission", T("Transmission"), "select", "direct", options=list(TRANS_LABELS.items()),
+          show_if={"bench": ["line"]},
+          help=T("LD's «Overhead line model»: the line joins the supply to the lamp directly, or LD's coils 562 13 "
+                 "(250 turns, or 125 between its terminals A and M) → 562 15 (1000 turns) on a U-core step the voltage "
+                 "up at the supply and a second pair steps it down at the lamp.")),
+    Param("R_line", T("Resistor in each line conductor"), "select", 47.0, unit=T("Ω"), options=list(RLINE_LABELS.items()),
+          show_if={"bench": ["line"]},
+          help=T("LD's STE resistors, one in each of the line's two conductors (LD's set: 47 Ω, 577 28; also 10 Ω, "
+                 "577 20, and 100 Ω, 577 32); 0 Ω: the conductors' leads alone.")),
+    Param("U_set", T("Supply"), "select", 8.0, unit=T("V"), options=list(USET_LABELS.items()), show_if={"bench": ["line"]},
+          help=T("LD's power supply 521 488, its AC output in 2 V steps: LD's experiment uses 8 V, and 6 V with 1 : 8.")),
 ], presets={
     "free": {"label": T("A capacitor discharges into the air coil"),
              "params": {"bench": "ring", "coil": "562_15", "core": "none", "C_uF": 1.0, "R": 0.0, "V": 5.0}},
@@ -128,6 +148,8 @@ SCHEMA = Schema([
     "ratio": {"label": T("A transformer's ratio"),
               "params": {"bench": "transformer", "primary": "562_13", "secondary": "562_15", "yoke": True,
                          "load": "open", "meters": "volts", "vm1": "coil"}},
+    "line": {"label": T("A model of a power line"),
+             "params": {"bench": "line", "transmission": "direct", "R_line": 47.0, "U_set": 8.0}},
     "currents": {"label": T("A transformer's currents"),
                  "params": {"bench": "transformer", "primary": "562_13", "secondary": "562_13", "yoke": True,
                             "load": "r1", "meters": "lab", "vm1": "coil"}},
@@ -251,6 +273,30 @@ MEAS_XFMR_LAB = MEAS_XFMR + [
 ]
 #: Lab part 3: the two voltmeters alone (no ammeter in the windings' circuits)
 MEAS_XFMR_VOLTS = [m for m in MEAS_XFMR_LAB if not m["id"].startswith(("I1_am", "I2_am"))]
+MEAS_LINE = [
+    {"id": "t_s", "label": T("Time on the scope's screen"), "unit": "s"},
+    {"id": "u_lamp", "label": T("Lamp's voltage"), "unit": "V"},
+    {"id": "T_f", "label": T("Filament's temperature"), "unit": "K"},
+    {"id": "U_supply", "label": T("Supply's terminals: U (rms)"), "unit": "V"},
+    {"id": "U_high", "label": T("Line's voltage at the station's end (rms)"), "unit": "V"},
+    {"id": "U_drop", "label": T("Line's voltage drop (rms)"), "unit": "V"},
+    {"id": "I_line", "label": T("Line's current (rms)"), "unit": "A"},
+    {"id": "U_lamp", "label": T("Lamp: U (rms)"), "unit": "V"},
+    {"id": "I_lamp", "label": T("Lamp's current (rms)"), "unit": "A"},
+    {"id": "P_rated", "label": T("Lamp's power over its rated 0.25 W"), "unit": ""},
+    {"id": "P_supply", "label": T("Power from the supply"), "unit": "W"},
+    {"id": "P_line", "label": T("Loss in the line: I²R of its resistors and leads"), "unit": "W"},
+    {"id": "P_xfmr", "label": T("Loss in the two transformers"), "unit": "W"},
+    {"id": "P_lamps", "label": T("Power delivered to the lamp"), "unit": "W"},
+    {"id": "eff", "label": T("Share of the supply's power delivered to the lamp"), "unit": ""},
+    {"id": "lumens", "label": T("Lamp's light (luminous flux, mean)"), "unit": "lm"},
+    {"id": "light_pct", "label": T("Lamp's light (luminous flux): its share of the flux at 2.5 V"), "unit": "%"},
+    {"id": "T_lamp", "label": T("Filament's temperature (mean)"), "unit": "K"},
+    {"id": "life_lo_min", "label": T("A real bulb's life, estimate: shortest (its filament at the rating assumed at "
+                                     "2700 K)"), "unit": "min"},
+    {"id": "life_hi_min", "label": T("A real bulb's life, estimate: longest (2300 K assumed)"), "unit": "min"},
+    {"id": "life_ratio", "label": T("Its life over its life at the rating (2500 K assumed)"), "unit": ""},
+]
 
 _CACHE: dict = {}
 
@@ -265,6 +311,15 @@ def _cached(key, make):
 
 def ring_bench(coil, core, C_uF, R, V) -> B.Ring:
     return _cached(("ring", coil, core, C_uF, R, V), lambda: B.Ring(coil, core, C_uF * 1e-6, R, V))
+
+
+#: the life readout's range (minutes): beyond it the readout gives its reason, «over a million minutes»
+LIFE_SHOWN_MIN = 1e6
+
+
+def line_bench(transmission, R_line, U_set) -> B.PowerLine:
+    return _cached(("line", transmission, float(R_line), float(U_set)),
+                   lambda: B.PowerLine(transmission, R_line, U_set))
 
 
 def transformer_bench(primary, secondary, yoke, load, lab=None, le=0.48) -> B.Transformer:
@@ -295,6 +350,8 @@ class Simulation(BaseSimulation):
             self._init_ring()
         elif self.mode == "series":
             self._init_series()
+        elif self.mode == "line":
+            self._init_line()
         else:
             self._init_xfmr()
 
@@ -372,6 +429,50 @@ class Simulation(BaseSimulation):
                 self.r_am1 = mm.read_ac(tp, b.i["AM1"], 0.0, T_, frequency=B.F_MAINS, quantity="A", terminal="A")
                 self.r_am2 = mm.read_ac(tp, b.i["AM2"], 0.0, T_, frequency=B.F_MAINS, quantity="A", terminal="A")
 
+    # --- the power line ---------------------------------------------------------------------------------------------
+    def _init_line(self):
+        p = self.p
+        self.transmission = p.get("transmission", "direct")
+        self.R_line, self.U_set = float(p.get("R_line", 47.0)), float(p.get("U_set", 8.0))
+        self.core = "closed" if self.transmission != "direct" else "none"
+        try:
+            self.b = line_bench(self.transmission, self.R_line, self.U_set)
+        except B.LampBurnsOut as exc:
+            if exc.by == "ripple":
+                hint = T("set the supply to 6 V, or step up 1 : 4 only. Here the filament's own equations on the "
+                         "network's 50 Hz Thevenin equivalent (a second method, integrated by SciPy) reach it at a peak "
+                         "of its 100 Hz ripple {m:.1f} ms after the start, on a quasi-static mean of {t:.0f} K ({p:.1f} "
+                         "times the lamp's rated 0.25 W); LD's note: «At 8 V, the lamp may burn out»", m=1e3 * exc.ripple["t_melt"], t=exc.closed["T"],
+                         p=exc.closed["P_lamps"] / 0.25)
+            elif exc.run:
+                hint = T("set the supply to 6 V, or step up 1 : 4 only. Here the run's filament reaches it on its way "
+                         "to the steady state (its 100 Hz ripple on a mean of {t:.0f} K by the closed form, {p:.1f} times "
+                         "the lamp's rated 0.25 W); LD's note: «At 8 V, the lamp may burn out»", t=exc.closed["T"], p=exc.closed["P_lamps"] / 0.25)
+            else:
+                hint = T("set the supply to 6 V, or put a resistor in each line conductor. Here the closed form's steady "
+                         "state puts {u:.2f} V on the 2.5 V lamp, {p:.1f} times its rated 0.25 W; LD's note: «At 8 V, the "
+                         "lamp may burn out»", u=exc.closed["U"],
+                         p=exc.closed["P_lamps"] / 0.25)
+            raise PointRefused(T("the lamp burns out: its filament reaches tungsten's melting point (3695 K)"),
+                               hint) from None
+        b = self.b
+        n = B.N_PER
+        reps = 2
+        self.t2 = np.arange(reps * n + 1) * (b.T / n)
+        # the period's samples repeated, its start drawn from its end sample (the same state: the period closes): the
+        # first sample carries the secant's step of the filaments' temperature as an impulse in the probes' and the
+        # line's capacitances (review R-S4c N4: 568 nA drawn in the 2.9 pF where 50 Hz gives 3 nA)
+        k = np.arange(reps * n + 1) % n
+        self.idx2 = np.where(k == 0, n, k)
+        self.scope = M.Oscilloscope(B.SCOPE, B.PROBE)
+        u1 = (b.v["la"] - b.v["lb"])[self.idx2]
+        self.ch1 = np.asarray(self.scope.trace(self.t2, u1, attenuation=10)["v"])
+        self.scope_t = self.t2
+        self.scope_rows = np.column_stack([self.t2, self.ch1])
+        self.dt_scope = b.T / n
+        self.sm = b.summary()
+        self.default_speed = 0.01
+
     # --- the axis --------------------------------------------------------------------------------------------------
     def axis_values(self):
         if self.mode == "series" or (self.mode == "ring" and self.peaks_mode):
@@ -381,8 +482,11 @@ class Simulation(BaseSimulation):
     def engine_modules(self):
         mods = ["theories.approx.circuits", "theories.models.circuit_parts", "theories.models.instruments_electric",
                 "theories.models.iron_core"]
-        if (self.mode != "transformer" and self.core == "open") or (self.mode == "transformer" and not self.yoke):
+        if (self.mode not in ("transformer", "line") and self.core == "open") or \
+                (self.mode == "transformer" and not self.yoke):
             mods.append("core.em.magnetostatics")
+        if self.mode == "line":
+            mods += ["theories.models.circuit_devices", "tools.colour"]
         return mods
 
     # --- the header -------------------------------------------------------------------------------------------------
@@ -393,6 +497,13 @@ class Simulation(BaseSimulation):
                T("the coils' printed values («approx.») taken as exact; the switch's contacts ideal (no bounce); the "
                  "leads 0.5 m of 0.5 mm² copper each")]
         core = self.core if self.mode != "transformer" else ("closed" if self.yoke else "open")
+        if self.mode == "line":
+            out = [T("lumped elements (Kirchhoff's laws): the bench is a few metres across, the wavelength at 50 Hz "
+                     "6000 km; the coils' own capacitance (not printed; 10–500 pF) left out: at 50 Hz it would take "
+                     "below 3·10⁻⁴ of a winding's current (500 pF at the 1 : 8 line's 43 V)"),
+                   T("the coils' printed values («approx.») taken as exact; LD's leads 2.5 mm² copper, 50 and "
+                     "100 cm, with their printed 1.8 mΩ contact resistance; the line's resistors at their marked "
+                     "values (±5 %)")]
         if core == "closed":
             out.append(T("the closed core: the energy-based hysteresis model fitted to LD's published loop, taken as "
                          "quasi-static with H = N·i/l_e, l_e = 0.48 m (0.41 and 0.56 m shown as its sensitivity); "
@@ -408,6 +519,61 @@ class Simulation(BaseSimulation):
                          "laminations' classical eddy loss as a resistance across the coil; the open core's hysteresis "
                          "and the eddy currents of the flux normal to the laminations left out (their size beside the "
                          "copper's in the checks)"))
+        if self.mode == "line":
+            out.append(T("the lamp LD 505 11 (2.5 V, 0.1 A, 0.25 W): a straight tungsten filament in vacuum sized "
+                         "from its rating at an assumed operating temperature of 2500 K (LD prints only the rating; the "
+                         "engine's precedent, the MN 3.5-0.26), no heat to its leads. With 2300 or 2700 K assumed instead "
+                         "with 47 Ω in each conductor the lamp's voltage changes by under 0.4 % (directly at 8 V, through "
+                         "1 : 8 at 6 V, through 1 : 4 at 8 V with 2300 K), its filament's temperature by 160–260 K. Which "
+                         "set-ups burn out follows from this assumption: with 2700 K also LD's own 1 : 4 at 47 Ω and 8 V, "
+                         "1 : 4 at 0 and 10 Ω and 8 V, 1 : 8 at 0 and 10 Ω and 6 V, and directly 0 Ω at 6 V and 10 Ω at "
+                         "8 V; with 2300 K none of the four 1 : 8 set-ups at 8 V. A supply 3 % above its setting burns "
+                         "1 : 4 at 0 Ω and 8 V and directly 0 Ω at 6 V too; 3 % below spares 1 : 8 at 100 Ω and 8 V. The "
+                         "bench starts as a supply turned up to its setting: a cold lamp switched on at the voltage's zero "
+                         "crossing through 1 : 4 at 0 Ω and 8 V would melt after 8.9 ms (at the voltage's peak it "
+                         "survives)"))
+            out.append(T("the filament's total emittance is Cezairliyan and McClure's law, measured from 2300 to 3400 K, "
+                         "extrapolated outside: below (directly at 47 and 100 Ω, 1000–2000 K: there it is about three "
+                         "times tungsten's measured value at 1000 K, so the lamp's voltage and light come out low: with the "
+                         "measured value joined linearly to the law at 2300 K the lamp's voltage there would rise by "
+                         "4–29 %, by 3.6 % in LD's own direct set-up) and above (the overdriven lamp: its mean up to "
+                         "3450 K, its 100 Hz peaks up to 3680 K, just under tungsten's melting point, 3695 K)"))
+            out.append(T("the filament's life, an order-of-magnitude estimate: tungsten evaporates freely in vacuum at "
+                         "the rate of Szwarc, Plante and Diamond's vapour pressure (1965; measured to 3183 K; the over-driven "
+                         "filament runs above, where the rate is extrapolated and uncertain by about ×0.9–1.8), averaged "
+                         "over the period's samples of the filament; the life ends, by assumption, when {f:.0f} % of the "
+                         "diameter is gone (5 % halves it, 20 % doubles it), the temperature held. It is not a bound: a "
+                         "thinning wire across a fixed voltage cools and lives about 1.5 × longer, behind a resistance it "
+                         "lives shorter; coiling and a gas fill lengthen a real lamp's life, hot spots, the 100 Hz cycling "
+                         "and recrystallisation shorten it. The assumed temperature at the rating dominates: over 2300–2700 "
+                         "K the life of an over-driven point moves by a factor of about 160, so the screen gives it as a "
+                         "range (2500 K from the run, the ends from the second method's periodic state of a filament "
+                         "sized at 2300 and 2700 K). Its ratio to the life at the rating moves only a few times (2–4 on "
+                         "this screen's over-driven points): the robust number. LD prints no life for 505 11 (at the rating the model gives {r:.0f} h with 2500 K, about "
+                         "17 000 h with 2300 K, 19 h with 2700 K; RS's 2.5 V 0.3 A E10 lamp is rated 15 h, another "
+                         "lamp). When the range's shorter end is under {m:.0f} minutes, a demonstration's length, the "
+                         "screen says that a real bulb may burn out; the lamp is still shown glowing (only the melting "
+                         "point refuses a set-up)",
+                         f=100.0 * self.b.filament.LIFE_F, m=B.LIFE_DEMO_S / 60.0, r=self.sm["life_rated_s"] / 3600.0))
+            out.append(T("an open question (review R-S4d P3): the model gives LD's own «bright» step, 1 : 4 at 8 V with 47 Ω, "
+                         "a life from melting at once (2700 K assumed) to 12 minutes (2300 K), 38 s at 2500 K, and the "
+                         "1 : 8 step at 6 V 9 s to 37 minutes, while LD's procedure gives no warning for the 1 : 4 step (its note «At 8 V, the lamp may burn out» follows the 1 : 8 step). Either "
+                         "LD's bulb is consumed within a minute there, or the model overestimates the lamp's voltage (the "
+                         "supply's real output, the computed leakage, the filament's real temperature at its rating). One "
+                         "measurement of the lamp's voltage in LD's 1 : 4 set-up at 8 V would settle it"))
+            out.append(T("the supply LD 521 488 as an ideal 50 Hz source at its setting (its instruction sheet prints no "
+                         "output impedance or regulation): an isolating transformer of 60 VA sags a few per cent at its "
+                         "full 3 A; at this set-up's 0.03–0.2 A it would lower the lamp's voltage by well under 1 %, while "
+                         "its unloaded output may lie above the dial's value (the Block VC's sheet: 1.25 times at no "
+                         "load), which would raise it in proportion"))
+            out.append(T("the line's two conductors have about {c:.0f} pF between them (laid 5 cm apart: an assumption; "
+                          "at 50 Hz it takes below 10⁻⁵ of the line's current: up to 7·10⁻⁶ through 1 : 8, where "
+                          "the line runs at 43 V); between the transformers the line, and "
+                          "the supply's loop, float: each potential fixed by 1 kΩ to the scope's earthed chassis (one "
+                          "connection per circuit, no loop: no current); 562 13's A–M half (125 turns) the inner half of its layers, its resistance "
+                          "half the printed 0.6 Ω (its shorter turns would give 0.27 Ω), its leakage from the 3-D field "
+                          "(the outer half: 3 % less)", c=B.line_capacitance() * 1e12))
+            return out
         out.append(T("the capacitor: WIMA MKS 4, WIMA's typical dielectric loss and absorption at its marked value "
                      "(the sheet's maximum loss would lower the air coil's ring's Q from 18.3 to 17.3)"))
         return out
@@ -417,6 +583,8 @@ class Simulation(BaseSimulation):
             return self._header_ring()
         if self.mode == "series":
             return self._header_series()
+        if self.mode == "line":
+            return self._header_line()
         return self._header_xfmr()
 
     def _header_ring(self):
@@ -535,6 +703,92 @@ class Simulation(BaseSimulation):
         }
         return h, {}
 
+    def line_netlist(self) -> dict:
+        """The elements drawn, each on its nodes (a transformer's a1, b1, a2, b2)."""
+        b = self.b
+        net = {"AC": ["sa", "sb"], "W1": ["sa", "p1" if b.xfmr else "ls"], "W2": ["p2" if b.xfmr else "lsb", "sb"],
+               "CL": ["lc", "lcb"], "LP1": ["la", "lb"], "P1": ["la", "lb"], "GND1": ["lb", "0"],
+               "W5": ["u1" if b.xfmr else "lc", "la"], "W6": ["lb", "u2" if b.xfmr else "lcb"]}
+        if b.R_line > 0:
+            net.update(W3=["ls", "ra"], RL1=["ra", "lc"], RL2=["lcb", "rb"], W4=["rb", "lsb"])
+        else:
+            net.update(W3=["ls", "lc"], W4=["lcb", "lsb"])
+        if b.xfmr:
+            net.update(T1=["p1", "p2", "s1", "s2"], T2=["q1", "q2", "u1", "u2"], W7=["s1", "ls"], W8=["lsb", "s2"],
+                       W9=["lc", "q1"], W10=["q2", "lcb"], ISO=["lsb", "0"], ISO2=["sb", "0"])
+        return net
+
+    @staticmethod
+    def _life_text(end: dict):
+        """One end of the life range as a text: «melts», seconds, minutes, hours or years (two significant digits)."""
+        if end.get("melts"):
+            return T("melts")
+        x = end["s"]
+        for lim, div, unit in ((90.0, 1.0, "s"), (5400.0, 60.0, "min"), (172800.0, 3600.0, "h")):  # i18n-msgids: "s" "min" "h"
+            if x < lim:
+                return T("{v:.2g} {u}", v=x / div, u=T(unit))
+        if x < 3.15576e7:
+            return T("{v:.2g} days", v=x / 86400.0)
+        return T("{v:.2g} years", v=x / 3.15576e7)
+
+    def _life_header(self) -> dict:
+        """The filament's life for the screen's state (``web/view.js``): the 2500 K estimate of the run, its two ends
+        over the assumed operating temperature (2700 K the shorter, 2300 K the longer; «melts» at 2700 K), the ratio to
+        the rated life and the demonstration time."""
+        sm = self.sm
+        lo, hi = sm["life_ends"][B.LAMP_T_SENS[1]], sm["life_ends"][B.LAMP_T_SENS[0]]
+        return {"s": _r(sm["life_s"], 4), "rated_s": _r(sm["life_rated_s"], 4),
+                "ratio": _r(sm["life_s"] / sm["life_rated_s"], 4),
+                "lo_s": None if lo.get("melts") else _r(lo["s"], 4), "lo_melts": bool(lo.get("melts")),
+                "hi_s": None if hi.get("melts") else _r(hi["s"], 4), "demo_s": B.LIFE_DEMO_S,
+                "f": self.b.filament.LIFE_F, "T_op": list(B.LAMP_T_SENS)}
+
+    def _header_line(self):
+        b = self.b
+        vd = lambda x: B.div_125(max(x, 1e-3) * math.sqrt(2.0) / 3.5)  # noqa: E731
+        lamp = b.filament.describe()
+        h = {
+            "title": T("LD's overhead line model: {tr}, {r} in each conductor, the supply at {u}",
+                       tr=TRANS_LABELS[self.transmission], r=RLINE_LABELS[self.R_line], u=USET_LABELS[self.U_set]),
+            "text": T("LD Didactic's «Overhead line model» (VP3.4.5.8): the supply set to 8 or 6 V feeds a 2.5 V 0.1 A lamp "
+                      "over a «long line» with a resistor in each of its two conductors, directly or through a "
+                      "step-up transformer at the supply and a step-down one at the lamp. The engine computes the steady "
+                      "50 Hz state of the leads, the line, the transformers on their cores and the lamp's filament heated "
+                      "by its current; the scope's CH1 is on the lamp."),
+            "circuit": {"netlist": self.line_netlist(),
+                        "slots": {"tr": "direct" if not b.xfmr else "xfmr", "line": "r" if b.R_line > 0 else "r0"},
+                        "probes": {}},
+            "scope": {"bench": "line", "timeDiv": 0.004, "dt": self.dt_scope, "mode": "sweep",
+                      "channels": [{"id": "CH1", "probe": "10:1", "coupling": "dc", "perDiv": vd(self.sm["U_lamp"]),
+                                    "offsetDiv": 0.0}]},
+            "bench": {"transmission": self.transmission, "R_line": self.R_line, "U_set": self.U_set,
+                      "N_low": B.coil(b.low)["turns"] if b.xfmr else None,
+                      "resistor": ({"part": b.part[0], "load_W": b.part[1], "R": self.R_line} if b.part else None),
+                      "C_line": _r(b.C_line), "tau_filament": _r(b.info.get("tau"), 4),
+                      "lamp": {k: _r(v) for k, v in lamp.items()},
+                      "leakage": ({n: [_r(x) for x in d.Ls] for n, d in b.devices.items()} if b.xfmr else None),
+                      "closed": {m: {k: _r(v) for k, v in c.items() if isinstance(v, (int, float))}
+                                 for m, c in self.line_closed().items()},
+                      "life": self._life_header()},
+            "measurables": MEAS_LINE, "units": {"t": T("s")}, "actions": [],
+            "approximations": self._approximations(),
+        }
+        return h, {}
+
+    def line_closed(self) -> dict:
+        """The second methods' values for this set-up (``bench.line_closed_form``, ``bench.ripple_closed_form``; computed
+        once)."""
+        if getattr(self, "_cf", None) is not None:
+            return self._cf
+        if not self.b.xfmr:
+            self._cf = {"network": self.b.closed, "ripple": self.b.ripple}
+            return self._cf
+        out = {m: B.line_closed_form(self.transmission, self.R_line, self.U_set, m)
+               for m in ("ideal", "series", "magnetising")}
+        out["ripple"] = self.b.ripple                     # the bench's own (its burn-out guard, before the run)
+        self._cf = out
+        return out
+
     def after_header(self):
         if self.mode == "series":
             return
@@ -566,7 +820,8 @@ class Simulation(BaseSimulation):
             self.events_sent.add("screen_end")
             self.emit({"type": "event", "t": float(self.b.window), "kind": "screen_end",
                        "text": T("the screen's end: {w} s after the switch", w=f"{self.b.window:g}")})
-        if self.mode == "transformer" and "screen_end" not in self.events_sent and t >= 2 * self.b.T * (1 - 1e-9):
+        if self.mode in ("transformer", "line") and "screen_end" not in self.events_sent and \
+                t >= 2 * self.b.T * (1 - 1e-9):
             self.events_sent.add("screen_end")
             self.emit({"type": "event", "t": 2 * self.b.T, "kind": "screen_end",
                        "text": T("the screen's end: two periods")})
@@ -630,6 +885,8 @@ class Simulation(BaseSimulation):
             self._checks_ring()
         elif self.mode == "transformer":
             self._checks_xfmr()
+        elif self.mode == "line":
+            self._checks_line()
 
     def _check_solver(self, info, energy=True):
         self._check("tellegen", T("the solver's consistency: Kirchhoff's laws (Tellegen)"), info["tellegen"], None, "",
@@ -745,12 +1002,127 @@ class Simulation(BaseSimulation):
             self._check("coil_rating2", T("the secondary's current against the coil's rating"), self.sm["I2"], r2, "A",
                         None, T("LD prints the coil's maximum continuous current"), info=True)
 
+    def _checks_line(self):
+        b, sm = self.b, self.sm
+        info = b.info
+        self._check("closure", T("the period closes"), info["closure"], None, "", B.CLOSE_TIGHT,
+                    T("max over the unknowns of |x(T) − x(0)| over (its largest magnitude + its tolerance/10⁻⁶) for "
+                      "the period shown, after {l} periods at the loose tolerance and {t} at the tight one",
+                      l=info["loose"], t=info["tight"]), ok=info["closure"] <= B.CLOSE_TIGHT)
+        self._check("steady", T("the filament's temperature is steady"), info["lamp_change"], None, "", B.TOL_LAMP,
+                    T("how far the filament still is from its steady temperature at the start of the period shown, "
+                      "relative: its change over the period over (1 − q), q = {q:.4g} the decay of that change from "
+                      "one period to the next ({how}; the filament's thermal time {tau:.3g} s)", q=info["q"],
+                      tau=info["tau"], how=T("from the last two periods") if info["q_measured"] else
+                      T("not measured: its bound with the filament held at its voltage, the fastest decay, so the "
+                        "steady state is not established")),
+                    ok=info["lamp_change"] <= B.TOL_LAMP and bool(info["q_measured"]))
+        self._check_solver(info)
+        cf = self.line_closed()
+        ripple = (sm["T_max"] - sm["T_min"]) / 2.0
+        if not b.xfmr:
+            c = cf["network"]
+            self._check("lamp_closed", T("the lamp's voltage against a second method"), sm["U_lamp"], c["U"], "V",
+                        B.LINE_CF_TOL,
+                        T("a nodal solve written by hand (the ideal source, the leads, the line's resistors and "
+                          "capacitance, the probe, the scope's ground lead) with the lamp as the resistance of its "
+                          "filament at the steady temperature U²/R(T) = P_rad(T): {t:.1f} K. The run's filament ripples "
+                          "by ±{r:.1f} K at 100 Hz, which the closed form leaves out", t=c["T"], r=ripple),
+                        ok=abs(sm["U_lamp"] / c["U"] - 1.0) <= B.LINE_CF_TOL)
+        else:
+            n = B.coil(b.low)["turns"]
+            notes = {"ideal": T("through ideal transformers (the line's resistors and leads referred by ({n}/1000)²; the "
+                                "low sides' leads and the lamp as on the bench): the lamp would get this", n=n),
+                     "series": T("the same with each winding's resistance and 3-D leakage in series (no magnetising "
+                                 "current)"),
+                     "magnetising": T("the same with each core's magnetising branch at its own flux (the fitted loop's "
+                                      "amplitude permeability and loss: {m1:.0f} and {m2:.0f} at {b1:.3f} and {b2:.3f} "
+                                      "T), the filament at its steady mean temperature (its ripple left out)",
+                                      m1=cf["magnetising"]["mu1"], m2=cf["magnetising"]["mu2"],
+                                      b1=cf["magnetising"]["B1"], b2=cf["magnetising"]["B2"]),
+                     "ripple": T("the same network as a Thevenin equivalent at 50 Hz ({e:.3f} V behind {r:.3f} Ω and "
+                                 "{l:.4g} H) driving the filament's own equations, integrated by SciPy's Radau method "
+                                 "(not the engine's solver) to its periodic state: ripple ±{d:.0f} K (the run's ±{dr:.0f} "
+                                 "K); left out: the magnetising currents' harmonics", e=cf["ripple"]["E_th"],
+                                 r=cf["ripple"]["R_th"], l=cf["ripple"]["L_th"], d=cf["ripple"]["ripple"], dr=ripple)}
+            labels = {"ideal": T("the lamp's voltage: ideal transformers"),
+                      "series": T("the lamp's voltage: the windings' resistance and leakage"),
+                      "magnetising": T("the lamp's voltage: with the cores' magnetising branches"),
+                      "ripple": T("the lamp's voltage against a second method with the filament's ripple")}
+            for m in ("ideal", "series", "magnetising"):
+                self._check(f"lamp_{m}", labels[m], sm["U_lamp"], cf[m]["U"], "V", None, notes[m], info=True)
+        # the second method with the filament's ripple, asserted at every point (reviews R-S4c T1, R-S4d T1–T3): the
+        # over-driven 0.25 W filament ripples by up to ±234 K, which moves the rms by up to 2 % through the leakage
+        # reactance, so the quasi-static forms stay as they are (the direct one a check, the transformed ones
+        # information) and the ripple's form checks the lamp's voltage, the filament's mean temperature and its peak,
+        # on which the burn-out class hangs
+        rp = cf["ripple"]
+        tol = B.LINE_RIPPLE_TOL["xfmr" if b.xfmr else "direct"]
+        if not b.xfmr:
+            notes = {"ripple": T("the same network as a Thevenin equivalent at 50 Hz ({e:.3f} V behind {r:.3f} Ω) "
+                                 "driving the filament's own equations, integrated by SciPy's Radau method (not the "
+                                 "engine's solver) to its periodic state: ripple ±{d:.1f} K (the run's ±{dr:.1f} K)",
+                                 e=rp["E_th"], r=rp["R_th"], d=rp["ripple"], dr=ripple)}
+            labels = {"ripple": T("the lamp's voltage against a second method with the filament's ripple")}
+        self._check("lamp_ripple", labels["ripple"], sm["U_lamp"], rp["U"], "V", tol["U"], notes["ripple"],
+                    ok=abs(sm["U_lamp"] / rp["U"] - 1.0) <= tol["U"])
+        self._check("lamp_T_ripple", T("the filament's mean temperature against the same second method"), sm["T_lamp"],
+                    rp["T"], "K", tol["T"], T("the period's mean of the run's filament against the second method's "
+                                              "periodic state"),
+                    ok=abs(sm["T_lamp"] / rp["T"] - 1.0) <= tol["T"])
+        self._check("lamp_Tmax_ripple", T("the filament's peak temperature against the same second method"),
+                    sm["T_max"], rp["T_max"], "K", tol["T_max"],
+                    T("the run's highest temperature over the period's {n} samples against the second method's peak; "
+                      "tungsten melts at {m:.0f} K, {g:.1f} K above the run's peak (a set-up whose second method reaches "
+                      "the melting point is refused before any run)", n=B.N_PER, m=CD.Filament.T_MELT,
+                      g=CD.Filament.T_MELT - sm["T_max"]),
+                    ok=abs(sm["T_max"] / rp["T_max"] - 1.0) <= tol["T_max"] and sm["T_max"] < CD.Filament.T_MELT)
+        # the filament's life (the owner's choice of 2026-12-13, review R-S4d P1): the bound from the run's own period
+        # samples against the same second method's periodic state (a check), and the empirical lamp-life law as an order
+        # of magnitude (information)
+        f0 = b.filament
+        self._check("lamp_life", T("the filament's life estimate against the same second method"), sm["life_s"],
+                    rp["life_s"], "s", tol["life"],
+                    T("tungsten's free evaporation (Szwarc, Plante and Diamond 1965) averaged over the period's samples "
+                      "of the run's filament, until {f:.0f} % of its diameter is gone, against the same estimate from the "
+                      "second method's periodic state; at the rating {r:.0f} h with the assumed 2500 K (LD prints no "
+                      "life for 505 11); over 2300–2700 K this point's life is {lo} to {hi}, its ratio to the rated "
+                      "life {qlo:.3g} to {qhi:.3g}", f=100.0 * f0.LIFE_F, r=sm["life_rated_s"] / 3600.0,
+                      lo=self._life_text(sm["life_ends"][B.LAMP_T_SENS[1]]),
+                      hi=self._life_text(sm["life_ends"][B.LAMP_T_SENS[0]]),
+                      qlo=min(e.get("ratio", 0.0) for e in sm["life_ends"].values()),
+                      qhi=max(e.get("ratio", 0.0) for e in sm["life_ends"].values())),
+                    ok=abs(sm["life_s"] / rp["life_s"] - 1.0) <= tol["life"])
+        k = sm["U_lamp"] / B.LAMP_RATING["V"]
+        lo, hi = sorted(sm["life_rated_s"] * k ** -n for n in B.LIFE_LAW_N)
+        self._check("lamp_life_law", T("the filament's life estimate against the empirical lamp-life law"), sm["life_s"],
+                    sm["life_rated_s"] * k ** -float(np.mean(B.LIFE_LAW_N)), "s", None,
+                    T("life ∝ V⁻ⁿ with n from 12 to 16 (Fink and Beaty; lamp catalogues), stated for a few per cent "
+                      "around the rating: {lo:.3g}–{hi:.3g} s at {k:.2f} times the rated voltage, an order of magnitude "
+                      "only so far from it (the reference: n = 14); near the rating the evaporation alone gives n ≈ 15",
+                      lo=lo, hi=hi, k=k), info=True)
+        # the lamp above its rating (LD: «Note: At 8 V, the lamp may burn out.»): the engine's filament has no rating
+        # signal, only its burn-out at the melting point, so the over-rating is a computed information
+        r = B.LAMP_RATING
+        if sm["U_lamp"] > r["V"]:
+            self._check("lamp_rating", T("the lamp's voltage against its rating"), sm["U_lamp"], r["V"], "V", None,
+                        T("LD 505 11 is rated 2.5 V, 0.1 A, 0.25 W: here {p:.2g} times its power, the filament at "
+                          "{t:.0f} K against the 2500 K assumed at the rating (tungsten melts at 3695 K); LD's note: «At "
+                          "8 V, the lamp may burn out»", p=sm["P_lamps"] / r["P"], t=sm["T_lamp"]), info=True)
+        if b.part is not None:
+            p_res = sm["P_line_R"] / 2.0
+            if p_res > b.part[1]:
+                self._check("resistor_rating", T("each line resistor's power against its load capacity"), p_res,
+                            b.part[1], "W", None, T("LD prints the load capacity of {part}", part=b.part[0]), info=True)
+
     # --- frames -------------------------------------------------------------------------------------------------------
     def frame(self):
         if self.mode == "ring":
             return self._frame_peaks() if self.peaks_mode else self._frame_ring()
         if self.mode == "series":
             return self._frame_series()
+        if self.mode == "line":
+            return self._frame_line()
         return self._frame_xfmr()
 
     def _ring_currents(self, k):
@@ -940,6 +1312,72 @@ class Simulation(BaseSimulation):
             meta["meas_note"] = notes
         return meta, {}
 
+    def _lamp_look(self, Tf: float) -> dict:
+        """The lamp's glass on the schematic: the filament's colour (a black body at its temperature, in sRGB) and its
+        visible power over the value at its rating, 2.5 V (the display's scale; as S26's)."""
+        from lfphys.tools import colour
+        f0 = next(iter(self.b.filaments.values()))
+        if Tf < 700.0:
+            return {"T_K": _r(Tf, 6), "rgb": [0.0, 0.0, 0.0], "level": 0.0}
+        xyz = np.asarray(colour.blackbody_xyz(Tf))[0]
+        lin = np.maximum(colour.XYZ_TO_SRGB @ (xyz / max(xyz[1], 1e-300)), 0.0)
+        rgb = colour.srgb_encode(lin / max(float(lin.max()), 1e-300))
+        # the visible power over its value at the rating, not capped at 1 (review R-S4d V1: an over-driven lamp is
+        # drawn brighter than rated, its glow beyond the glass growing with the ratio; capped at 1000 for the drawing)
+        level = min(1000.0, f0.light(Tf)["visible_W"] / self.b.vis_rated)
+        return {"T_K": _r(Tf, 6), "rgb": [round(float(c), 4) for c in rgb], "level": round(float(level), 4)}
+
+    def _frame_line(self):
+        b, sm = self.b, self.sm
+        j = int(round(self.t / self.dt_scope))
+        j = min(max(j, 0), self.t2.size - 1)
+        k = int(self.idx2[j])
+        i = b.i
+
+        def cur(n):
+            return float(_arr(i[n])[k]) if n in i else 0.0
+        names = ["AC", "W1", "W2", "W3", "W4", "W5", "W6", "CL", "GND1", "LP1"]
+        if b.R_line > 0:
+            names += ["RL1", "RL2"]
+        if b.xfmr:
+            names += ["W7", "W8", "W9", "W10", "ISO", "ISO2"]
+        cc = {n: cur(n) for n in names}
+        cc.update(P1=cur("P1") + cur("P1.C"), PE=cur("GND1"))
+        if b.xfmr:
+            for n, d in b.xf.items():
+                cc.update(**{f"{n}.a1": float(d["i1"][k]), f"{n}.b1": -float(d["i1"][k]),
+                             f"{n}.a2": float(d["i2"][k]), f"{n}.b2": -float(d["i2"][k])})
+        Tk = float(b.T_lamp[k])
+        m = {"t_s": _r(self.t2[j], 9) if self.t2[j] > 0 else None, "u_lamp": _r(self.ch1[j]),
+             "P_rated": _r(sm["P_lamps"] / B.LAMP_RATING["P"], 5),
+             "T_f": _r(Tk, 6), "U_supply": _r(sm["U_supply"]), "U_high": _r(sm["U_high"]),
+             "U_drop": _r(sm["U_line"]), "I_line": _r(sm["I_line"]), "U_lamp": _r(sm["U_lamp"]),
+             "I_lamp": _r(sm["I_lamp"]), "P_supply": _r(sm["P_supply"]), "P_line": _r(sm["P_line"]),
+             "P_xfmr": _r(sm.get("P_cores")), "P_lamps": _r(sm["P_lamps"]), "eff": _r(sm["eff"]),
+             "lumens": _r(sm["lumens"], 4), "light_pct": _r(100.0 * sm["lumens"] / sm["lm_rated"], 4), "T_lamp": _r(sm["T_lamp"], 6),
+             "life_ratio": _r(sm["life_s"] / sm["life_rated_s"], 4)}
+        notes = {}
+        for key, T_ in (("life_lo_min", B.LAMP_T_SENS[1]), ("life_hi_min", B.LAMP_T_SENS[0])):
+            end = sm["life_ends"][T_]
+            if end.get("melts"):
+                m[key], notes[key] = None, T("melts (its filament's steady peak passes tungsten's melting point)")
+            elif end["s"] > 60.0 * LIFE_SHOWN_MIN:
+                m[key], notes[key] = None, T("over a million minutes (about two years)")
+            else:
+                m[key] = _r(end["s"] / 60.0, 4)
+        if not b.xfmr:
+            notes["P_xfmr"] = T("a direct line: no transformers")
+        nodes = ("sa", "sb", "ls", "lsb", "lc", "lcb", "la", "lb") + (("p1", "p2", "s1", "s2", "q1", "q2", "u1", "u2")
+                                                                     if b.xfmr else ())
+        meta = {"circuit": {"i": {n: _r(v, 8) for n, v in cc.items()},
+                            "v": {n: _r(b.v[n][k], 8) for n in nodes if n in b.v},
+                            "t": float(self.t2[j])},
+                "lamps": {"LP1": self._lamp_look(Tk)},
+                "meas": {kk: v for kk, v in m.items() if v is not None}}
+        if notes:
+            meta["meas_note"] = notes
+        return meta, {}
+
     # --- Lab work's computed values ---------------------------------------------------------------------------------
     @classmethod
     def lab_reference(cls, step_id, fixed, values, reference=None):
@@ -1012,6 +1450,10 @@ _LOAD5 = _sel("ld", T("Load"), list(LOAD_LABELS), [LOAD_LABELS[k] for k in LOAD_
 _LOAD4 = _sel("ld", T("Load"), ["open", "r100", "r10", "r1"], [LOAD_LABELS[k] for k in ("open", "r100", "r10", "r1")],
               "load", "open")
 _LOAD3 = _sel("ld", T("Load"), ["r100", "r10", "r1"], [LOAD_LABELS[k] for k in ("r100", "r10", "r1")], "load", "r1")
+_TRANS = _sel("tr", T("Transmission"), list(TRANS_LABELS), list(TRANS_LABELS.values()), "transmission", "direct")
+_RLINE = _sel("rl", T("Resistor in each line conductor"), list(RLINE_LABELS), list(RLINE_LABELS.values()), "R_line",
+              47.0)
+_USET = _sel("us", T("Supply"), list(USET_LABELS), list(USET_LABELS.values()), "U_set", 8.0)
 
 INSTRUMENTS = {
     "vm": {"kind": "readout", "label": T("Voltmeter: a Fluke 87V on AC volts (error: the manual's accuracy)"),
@@ -1328,6 +1770,13 @@ VIZ = {
          "quantize": {"scope.s": "u16:col"}, "overlays": ["voltages"], "traces": 0,
          "readouts": ["t_s", "U1", "U2", "ratio", "I1", "I2", "I_ratio", "I_mag", "B_hat", "Pcu", "P_hyst", "P_eddy",
                       "eff"]},
+        {"id": "line", "kind": "explore", "label": T("Power line"), "preset": "line", "fixed": {},
+         "controls": [dict(_TRANS), dict(_RLINE), dict(_USET)],
+         "acts": "next", "time": "flight", "fps": 10, "speed": 0.008,
+         "stop": {"events": {"screen_end": 1}, "after_s": 0, "max_world_s": 0.1},
+         "quantize": {"scope.s": "u16:col"}, "overlays": ["voltages"], "traces": 0,
+         "readouts": ["t_s", "U_lamp", "P_rated", "light_pct", "U_high", "I_line", "U_drop", "P_line", "P_xfmr",
+                      "P_lamps", "eff", "T_f"]},
         {"id": "lab", "kind": "lab", "instruments": INSTRUMENTS, "steps": STEPS, "worksheet": WORKSHEET},
     ],
 }

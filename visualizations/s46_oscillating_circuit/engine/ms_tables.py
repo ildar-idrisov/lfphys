@@ -47,11 +47,36 @@ PRIMARIES = ("562_18", "562_13", "562_14")
 SECONDARIES = ("562_18", "562_13", "562_14", "562_15")
 SINGLES = ("562_14", "562_15")
 H_BINS = np.geomspace(1e-3, 1e4, 141)   # A/m per ampere: the bins of |h| over the iron (volume per bin)
+#: LD's 562 13 used between its terminals A and M («Centre taps», the shop page): 125 of its 250 turns. Which half of
+#: the winding they are is not printed; the coil is wound layer on layer from its former (``iron_core.LD_WINDING``), so
+#: the first 125 turns are the inner half of its layers: the same bore and span, half the thickness ("inner", the
+#: assumption the «Power line» screen takes); "outer" is the other half (a sensitivity). Review R-S4c P3, step W46b.
+TAPS = {"562_13_AM": ("562_13", 125, "inner"), "562_13_ME": ("562_13", 125, "outer")}
+TAP_PAIRS = (("562_13_AM", "562_15"), ("562_13_ME", "562_15"))
+
+
+def turns_of(coil: str) -> int:
+    from lfphys.theories.models.iron_core import LD_COILS
+    return TAPS[coil][1] if coil in TAPS else LD_COILS[coil]["turns"]
+
+
+def winding(coil: str, leg: str) -> dict:
+    """``iron_core.ld_winding`` of a whole coil, or of a tap (``TAPS``): the inner or outer half of 562 13's layers."""
+    from lfphys.theories.models.iron_core import ld_winding
+    if coil not in TAPS:
+        return ld_winding(coil, leg)
+    base, n, half = TAPS[coil]
+    w = dict(ld_winding(base, leg))
+    t = w["t"] / 2.0
+    if half == "outer":
+        w["p"] = w["p"] + t
+    w.update(t=t, turns=n, name=coil, R_geometry=None)
+    return w
 
 
 def _problem(windings, h, yoke, growth):
-    from lfphys.theories.models.iron_core import ld_field_problem, ld_winding
-    ws = [ld_winding(c, leg) for c, leg in windings]
+    from lfphys.theories.models.iron_core import ld_field_problem
+    ws = [winding(c, leg) for c, leg in windings]
     return ld_field_problem(ws, h=h, yoke=yoke, growth=growth)
 
 
@@ -71,7 +96,7 @@ def case(kind: str, coils: tuple, h: float, growth: float) -> dict:
     from lfphys.theories.models.iron_core import LAMINATION, LD_COILS
     t0 = time.process_time()
     w0 = time.perf_counter()
-    N = [LD_COILS[c]["turns"] for c in coils]
+    N = [turns_of(c) for c in coils]
     legs = ("left", "right")[:len(coils)]
     prob = _problem(list(zip(coils, legs)), h, kind == "on", growth)
     out = {"kind": kind, "coils": list(coils), "h": h, "growth": growth, "nodes": int(prob.grid.n_nodes)}
@@ -112,7 +137,10 @@ def case(kind: str, coils: tuple, h: float, growth: float) -> dict:
     return out
 
 
-def jobs():
+def jobs(taps: bool = False):
+    if taps:      # the «Power line» screen's tapped pairs, yoke on (step W46b)
+        return [("on", pq, h, g) for g, hs in ((GROWTH, H_GRIDS), (GROWTH_FLOOR, H_GRIDS[-1:])) for h in hs
+                for pq in TAP_PAIRS]
     js = []
     for g, hs in ((GROWTH, H_GRIDS), (GROWTH_FLOOR, H_GRIDS[-1:])):
         for h in hs:
@@ -211,8 +239,14 @@ def summarise(lines):
         r = pick("single", (c,), GROWTH, H_GRIDS[-1])
         if r:
             out[key].update(h_bins=r["h_bins"], h_volume=r["h_volume"], V_iron=r["V_iron"], h_max=r["h_max"])
+    for p, s in TAP_PAIRS:
+        e1, e2 = entry("on", (p, s), lambda r: r["Ls1"]), entry("on", (p, s), lambda r: r["Ls2"])
+        if e1 is not None:
+            out[f"on:{p}:{s}"] = {"Ls1": e1, "Ls2": e2}
     for p in PRIMARIES:
         for s in SECONDARIES:
+            if entry("on", (p, s), lambda r: r["Ls1"]) is None:
+                continue
             out[f"on:{p}:{s}"] = {"Ls1": entry("on", (p, s), lambda r: r["Ls1"]),
                                   "Ls2": entry("on", (p, s), lambda r: r["Ls2"])}
             e = {q: entry("off", (p, s), (lambda r, q=q: r["L"][q[0]][q[1]]))
@@ -246,7 +280,8 @@ MODULE_HEAD = '''# SPDX-FileCopyrightText: 2026 Ildar Idrisov <idrisov.sci@gmail
 # SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 """The 3-D field's table for S46's bench, written by ``ms_tables`` (``--summarise … --module`` from the offline run of
 2026-12-08: 104 solves, 5.0 CPU-hours; restated by the first-order rule with ``--restate --module`` after review R-S4b
-T1, the solves' values unchanged): per quantity the values on the three grids (5, 3.33, 2.5 mm), the first-order limit
+T1, the solves' values unchanged; the A–M tap's pairs ``on:562_13_AM:562_15`` and ``on:562_13_ME:562_15`` added on
+2026-12-12 by ``--taps`` and ``--summarise … --merge --module``, 8 solves, 0.31 CPU-hours, step W46b): per quantity the values on the three grids (5, 3.33, 2.5 mm), the first-order limit
 ``value`` (the least-squares line v = a + b·h; what the circuit takes), its ``step`` from the finest grid and the
 uncertainty ``u`` = |step|, the line's largest residual ``scatter``, the observed three-grid order (information) and the
 far grid's ``floor`` (|growth 1.15 − growth 1.3| at 2.5 mm). A module, not a data file, so that the atlases' key covers
@@ -267,6 +302,9 @@ def main(argv=None):
     ap.add_argument("--out", help="append one JSON line per solve to this file")
     ap.add_argument("--jobs", type=int, default=1, help="processes (each about 1.5 GB at 2.5 mm)")
     ap.add_argument("--only", default="", help="run only the cases whose kind is in this comma list (on, off, single)")
+    ap.add_argument("--taps", action="store_true", help="run the tapped pairs of TAP_PAIRS (yoke on) instead")
+    ap.add_argument("--merge", action="store_true",
+                    help="with --summarise: merge the summarised entries into ms_table_data.TABLE")
     ap.add_argument("--summarise", help="summarise a JSON-lines file into the table (printed as JSON)")
     ap.add_argument("--restate", action="store_true",
                     help="print ms_table_data.TABLE re-derived by the current rule from its stored values (JSON)")
@@ -279,11 +317,15 @@ def main(argv=None):
         else:
             with open(a.summarise, encoding="utf-8") as f:
                 table = summarise(f.readlines())
+            if a.merge:
+                from .ms_table_data import TABLE
+                table = {**TABLE, **{k: v for k, v in table.items() if v and all(x is not None for x in v.values())}}
+                table = dict(sorted(table.items()))
         print(module_text(table) if a.module else json.dumps(table, indent=1), end="" if a.module else "\n")
         return
     if not a.out:
         ap.error("--out is required to run the solves")
-    js = jobs()
+    js = jobs(a.taps)
     if a.only:
         keep = set(a.only.split(","))
         js = [j for j in js if j[0] in keep]

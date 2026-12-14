@@ -1,0 +1,27 @@
+(a) the solver's circuit against the drawn netlist
+  direct 0 Ω 1: 9 element groups; all match
+  direct 0 Ω 2: 10 element groups; all match
+  direct 47 Ω 1: 10 element groups; all match; RL nodes (a, w, b) = ('ra', 'la', 'rb'), drawn (a, b, w) = ('ra', 'rb', 'la')
+  direct 47 Ω 2: 11 element groups; all match; RL nodes (a, w, b) = ('ra', 'la', 'rb'), drawn (a, b, w) = ('ra', 'rb', 'la')
+  xfmr 0 Ω 1: 16 element groups; all match
+  xfmr 0 Ω 2: 17 element groups; all match
+  xfmr 47 Ω 1: 17 element groups; all match; RL nodes (a, w, b) = ('ra', 'q1', 'rb'), drawn (a, b, w) = ('ra', 'rb', 'q1')
+  xfmr 47 Ω 2: 18 element groups; all match; RL nodes (a, w, b) = ('ra', 'q1', 'rb'), drawn (a, b, w) = ('ra', 'rb', 'q1')
+
+(b) the steady state at the build's tolerances and at tighter ones
+  xfmr 0 Ω 1, TOL_LAMP 1e-5 (build): U_lamp 6.3832520 V, T mean 2137.2597 K, I_line 0.0778915 A; closure 1.20e-04, lamp_change 3.99e-06; periods loose 13, tight 3, anderson 11, secant 1, steps 11296; CPU 92 s; |i_ISO| max 1.27e-17 A
+  xfmr 0 Ω 1, TOL_LAMP 1e-7: U_lamp 6.3832676 V, T mean 2137.2699 K, I_line 0.0778912 A; closure 8.82e-05, lamp_change 6.02e-08; periods loose 13, tight 7, anderson 11, secant 5, steps 18567; CPU 145 s; |i_ISO| max 1.24e-17 A
+    change: U_lamp +2.44e-06, T +0.0102 K
+  direct 100 Ω 2, TOL_LAMP 1e-5 (build): U_lamp 0.2694784 V, T mean 657.9533 K, I_line 0.1046476 A; closure 1.41e-05, lamp_change 6.67e-06; periods loose 5, tight 7, anderson 3, secant 5, steps 3205; CPU 17 s
+  direct 100 Ω 2, TOL_LAMP 1e-7: U_lamp 0.2694822 V, T mean 657.9611 K, I_line 0.1046475 A; closure 1.06e-07, lamp_change 5.18e-08; periods loose 5, tight 13, anderson 3, secant 11, steps 5671; CPU 30 s
+    change: U_lamp +1.42e-05, T +0.0078 K
+
+(c) the parts added for the solver, on xfmr 47 Ω, one lamp
+  the ring of C_line 2.879 pF with the two 1000-turn leakages 0.5038 H: 132.2 kHz; damped by the windings and line (9.5 + 9.5 + 47 Ω + leads): time constant 2L/R 15.3 ms
+  as built: U_lamp 5.8975101 V, T mean 2075.4093 K, I_line 0.0744835 A; closure 1.30e-04, lamp_change 2.32e-06; periods loose 9, tight 1, anderson 7, secant 0, steps 3270; CPU 25 s; |i_ISO| max 1.31e-17 A
+  C_line × 10: U_lamp 5.8976572 V, T mean 2075.4508 K, I_line 0.0744834 A; closure 8.78e-05, lamp_change 8.65e-06; periods loose 9, tight 3, anderson 7, secant 1, steps 5302; CPU 38 s; |i_ISO| max 1.29e-17 A
+    change: U_lamp +2.49e-05
+  C_line × 0.1: U_lamp 5.8975896 V, T mean 2075.4115 K, I_line 0.0744843 A; closure 7.93e-05, lamp_change 6.40e-06; periods loose 12, tight 4, anderson 10, secant 2, steps 6963; CPU 51 s; |i_ISO| max 1.23e-17 A
+    change: U_lamp +1.35e-05
+  R_FLOAT 1e9 Ω: U_lamp 5.8975863 V, T mean 2075.4089 K, I_line 0.0744843 A; closure 7.93e-05, lamp_change 7.45e-06; periods loose 18, tight 3, anderson 16, secant 1, steps 7089; CPU 52 s; |i_ISO| max 1.30e-17 A
+    change: U_lamp +1.29e-05

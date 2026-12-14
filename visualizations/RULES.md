@@ -1436,7 +1436,23 @@ summaries (`../STATUS.md` V56).
   alone, part 4 the currents under load with the primaries 562 18 and 562 13), the out-of-specification readings
   explained wrong ways; on a phone its stage (schematic, scope, readouts) is kept to about half the screen so that the
   controls stay reachable under the sticky view. `tests/test_s46_ci.py` computes the Watch numbers, the iron ways and
-  the transformer's ways without recordings (review R-S4b R3).
+  the transformer's ways without recordings (review R-S4b R3). Its Explore «Power line» (2026-12-12/13, W46b/W46c) is
+  LD's own «Overhead line model» VP3.4.5.8, after review R-S4c P3 and the owner's choice («заменить»):
+  - two iron-cored transformers (562 13 whole, or its A–M half from new 3-D solves) and a filament lamp in one periodic
+    steady state: Anderson's mixing at the loose tolerance, then the secant on the filament's temperature; «steady» is
+    accepted only with a measured decay ratio (review R-S4d N2);
+  - a set-up whose filament reaches the melting point is refused before any run, by the closed form's mean or by the
+    filament's own equations on the network's Thevenin equivalent (`engine/bench.py` `ripple_closed_form`); the run's
+    `burnt` event is a second guard that stops the run;
+  - every shown point is checked against that second method: the lamp's voltage, the filament's mean, its peak and its
+    life (`bench.LINE_RIPPLE_TOL`);
+  - the filament's evaporation life (the engine's `Filament.life_bound`; the owner's «Срок жизни нити», 2026-12-13) is
+    shown as a range over the assumed rated temperature (2300–2700 K), with the state «a real bulb may burn out …» when
+    its shorter end melts or is under 10 minutes (`bench.LIFE_DEMO_S`); such a point is not refused. The glass glows
+    beyond its rim above the rated visible power (the shared `player/js/schematic.js`; other worlds cap their level at
+    1);
+  - the scope has one probe: a second probe's reference on the supply would short the line's back conductor through
+    the earthed chassis.
 * **S24** (`s24_ohms_law`; W24): an element bench and a rheostat bench in one world (`bench`); the wires' temperature a
   state of the circuit (the engine's `ResistanceWire`), the PR02 self-heated (`SelfHeatedResistor`; a set-up whose film
   would pass 250 °C refused with the engine's text), the meters as parts (`MeterPart`, `Display`), the ohmmeter on the
@@ -1849,9 +1865,12 @@ Watch `free`, `iron` 0.04 MB, 300 frames each, `transformer` 0.05 MB, 162 frames
 points 3.34 MB, largest 52.6 kB; «Resonance» 48 points 4.32 MB, largest 131.1 kB; «Transformer» 120 points 1.61 MB;
 Lab part 1 40 points 1.63 MB; part 2 28 points 0.50 MB; part 3 96 points 0.48 MB; part 4 24 points 0.14 MB; 0
 refused; build #10, the largest points as measured on build #8; about 1.8 h of CPU, 31 min of wall at `--jobs 4` on
-build #7), 0.2 MB over the 12 MB target (a warning, far under the 25 MB limit; the recorder's thinning reports
-«world over 12 MB» and leaves the recordings as they are: their frames are not what makes it large; `../STATUS.md`
-V56); **S24** 4.57 MB (design 3:
+build #7), 0.2 MB over the 12 MB target; with «Power line» (2026-12-13, W46c's build #5, `site/check.py`'s count:
+the decimal sum of the recordings' and atlases' files) **12.51 MB** (design 0.25 MB for the screen: «Power line» 24
+points, 5 refused, 0.35 MB, largest point 23.3 kB, 663 s of CPU; the other screens as above within 0.01 MB, the
+recordings 0.13 MB; 1.91 h of CPU, 33 min of wall at `--jobs 4`), 0.51 MB over the 12 MB target (a warning, far under
+the 25 MB limit; the recorder's thinning reports «world over 12 MB» and leaves the recordings as they are: their
+frames are not what makes it large; `../STATUS.md` V56 (r)); **S24** 4.57 MB (design 3:
 Explore 2.07 MB, part 1 1.36 MB, part 2 0.81 MB, part 3 0.17 MB, recordings 0.16 MB; refused: Explore 1 and part 1 4,
 the 10 Ω PR02 on 6 V; 294 s of CPU); **S25** 3.18 MB (design 1.5: Watch `story` 0.07 MB, 270 frames; Explore
 «Connections» 675 points, 396 built, 0.92 MB, largest 2.7 kB; part 1 `lab.series` 54 points 0.14 MB; part 2

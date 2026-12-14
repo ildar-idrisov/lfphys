@@ -211,6 +211,30 @@ iron numbers of S46 rest on it and are hypotheses until LD's core is measured), 
 
 > 1. поправь заголовок, потом выкладывай. 2. да
 
+On 2026-12-10, after EX4's integration (commit ba54cf7), asked (1) whether to deploy EX4 once CI passes and (2)
+whether S46's Explore «Power line» screen of the design (16 points), found missing at the integration (STATUS V56
+(q)), is built before the deploy or left open, the owner answered on 2026-12-12:
+
+> 1. да.
+> 2. достроить
+
+On 2026-12-12, after review R-S4c of the built «Power line» screen found that LD's own experiment VP3.4.5.8 uses the
+same coils and cores with a 2.5 V 0.1 A lamp, 47 Ω in each lead and 8 V (the world's 12 V 5 W lamp on the 9 V supply
+has no headroom, so the transformers lose at 0 and 10 Ω), and asked whether to (1) replace the lamp and bench by LD's,
+(2) offer both, or (3) keep the 12 V lamp and state why, the owner answered:
+
+> 1. заменить
+
+On 2026-12-13, after review R-S4d (error P1) found that the «Power line» screen refuses a point only at tungsten's
+melting point, so that 15 of its 19 shown points run the 2.5 V bulb at 1.5–4 × its rated power as working states
+(evaporation bounds of the filament's life: about 38 s in LD's 1 : 4 step at 8 V, 108 s in its 1 : 8 step at 6 V), and
+asked whether to (1) compute the filament's life from tungsten's evaporation in the engine and show a point under a
+demonstration time (10 min) with a visible «a real bulb burns out within about N s», the glass brighter than rated and
+the README's cells marked, (2) show a visible warning above 1.5 × the rated voltage without new physics, or (3) refuse
+such points, the owner chose (in a choice dialog; the option's label, verbatim):
+
+> Срок жизни нити (Recommended)
+
 ## 2. Layout
 
 | path | content |

@@ -258,6 +258,50 @@ def test_filament_stamp_jacobians():
         _check_jacobians(f, x, rtol=1e-5, h=1e-6)
 
 
+def test_filament_life_bound_by_evaporation():
+    """The life estimate against a hand integration of the uniform thinning at a held temperature (the mass ρπd²l/4
+    losing Γ̄·πdl per second, stepped with the diameter itself: the closed form d₀ − 2Γ̄t/ρ to 10⁻⁴); the same life in
+    the hot dimensions (d_T = λd₀, ρ_T = ρ₀/λ³, the rate per actual area: review R-E4c T2, so that dropping the
+    expansion's λ² is caught); proportional to the fraction f; over a period's samples the mean rate, which exceeds the
+    rate at the mean temperature (the ripple shortens the life), and the trapezoid rule over (t, T) the same for equally
+    spaced samples; near the rating the empirical lamp-life law life ∝ V⁻ⁿ (n = 12–16 in the literature): the
+    evaporation alone gives n ≈ 15 for LD's 2.5 V 0.25 W bulb sized at 2500 K, asserted within 12–18 (it moves to 16.5 at
+    2300 K and 14 at 2700 K, review R-E4c P4); at the rating 439 h (a regression pin: it follows the assumed 2500 K, not
+    a measured life); inputs refused."""
+    f = CD.Filament.from_rating(2.5, 0.25, 2500.0)
+    T0 = 3200.0
+    G = f.evaporation_rate(T0)
+    rho = D.TUNGSTEN["density"]
+    d, t, dt = f.d, 0.0, f.life_bound([T0]) / 20000.0
+    while d > 0.9 * f.d:
+        m = rho * math.pi * d * d * f.l / 4 - G * math.pi * d * f.l * dt
+        d, t = math.sqrt(4 * m / (rho * math.pi * f.l)), t + dt
+    assert t == pytest.approx(f.life_bound([T0], 0.10), rel=1e-4)
+    lam = D.tungsten_length_ratio(T0)
+    hot = 0.10 * (lam * f.d) * (rho / lam ** 3) / (2.0 * D.tungsten_evaporation_rate(T0))
+    assert f.life_bound([T0]) == pytest.approx(hot, rel=1e-12)
+    assert f.life_bound([T0], 0.20) == pytest.approx(2 * f.life_bound([T0], 0.10), rel=1e-12)
+    assert f.life_bound([T0], 0.05) == pytest.approx(0.5 * f.life_bound([T0], 0.10), rel=1e-12)
+    ph = np.linspace(0, 2 * np.pi, 401)
+    ripple = T0 + 200.0 * np.sin(ph)
+    assert f.life_bound(ripple[:-1]) < f.life_bound([float(np.mean(ripple[:-1]))])
+    assert f.life_bound(ripple, t=ph / (2 * np.pi * 50)) == pytest.approx(f.life_bound(ripple[:-1]), rel=1e-6)
+    L0 = f.life_at_rating()
+    assert L0 / 3600 == pytest.approx(439.0, rel=2e-3)
+    for k in (1.02, 1.05, 1.10):
+        n = -math.log(f.life_bound([f.steady_temperature(2.5 * k)]) / L0) / math.log(k)
+        assert 12.0 <= n <= 18.0, (k, n)
+    assert f.life_ratio([f.steady_temperature(2.5)]) == pytest.approx(1.0, rel=1e-12)
+    assert f.life_bound([300.0]) > 1e100
+    for bad in (dict(T_samples=[T0], f=0.6), dict(T_samples=["3000"]), dict(T_samples=[[T0, T0]]),
+                dict(T_samples=[]), dict(T_samples=[T0, T0], t=[0.0])):
+        with pytest.raises(ValueError):
+            f.life_bound(**bad)
+    f.on_event("burnt")
+    with pytest.raises(ValueError):
+        f.life_bound([T0])
+
+
 def test_filament_light_against_planck_integration():
     """The visible power: Planck × ε(650 nm) × A₀ on the 5 nm grid (Simpson) against a 0.5 nm integration (1e-5);
     the luminous efficacy of a black body at 2856 K (CIE illuminant A's temperature) about 15 lm/W in the visible

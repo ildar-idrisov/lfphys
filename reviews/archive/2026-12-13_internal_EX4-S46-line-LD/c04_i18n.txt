@@ -1,0 +1,18 @@
+(a) 67 msgids added to locales/ru.json
+  msgid «LD 505 11 is rated 2.5 V, 0.1 A, 0.25 W: here {p:.2g} times its power, the filament at {t:.0f} K against the 2…»
+     RU has Latin words ['At', 'burn', 'lamp', 'may', 'out', 'the']
+  msgid «LD Didactic's «Overhead line model» (VP3.4.5.8): the supply set to 8 or 6 V feeds a 2.5 V 0.1 A lamp over a «l…»
+     RU has Latin words ['Didactic']
+  msgid «the closed form's steady state puts {u:.2f} V on the 2.5 V lamp, {p:.1f} times its rated 0.25 W; LD's note: «A…»
+     RU has Latin words ['At', 'burn', 'lamp', 'may', 'out', 'the']
+  msgid «the coils' printed values («approx.») taken as exact; LD's leads 2.5 mm² copper, 50 and 100 cm, with their pri…»
+     RU has Latin words ['approx']
+  msgid «the run's filament reaches it on its way to the steady state (its 100 Hz ripple on a mean of {t:.0f} K by the …»
+     RU has Latin words ['At', 'burn', 'lamp', 'may', 'out', 'the']
+  5 of 67 entries with a word of the other language (list above; symbols and names allowed)
+
+(b) README sections: EN 6789 chars, RU 7014 chars
+  Cyrillic in the EN section: ['заменить']
+  Latin words in the RU section: ['At', 'Didactic', 'Doc', 'Even', 'If', 'Lab', 'Note', 'PHYWE', 'The', 'as', 'at', 'before', 'brightly', 'burn', 'connected', 'dimly', 'glows', 'high', 'is', 'it', 'just', 'lamp', 'line', 'long', 'may', 'only', 'out', 'the', 'to', 'transformation', 'voltage', 'without']
+  numbers in EN, not in RU: {'2,5': 1, '0,1': 1, '0,25': 1, '3': 3}
+  numbers in RU, not in EN: {'8': 2, '6': 1, '2.5': 1, '0.1': 1, '0.25': 1}

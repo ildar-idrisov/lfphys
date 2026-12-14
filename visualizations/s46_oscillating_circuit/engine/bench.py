@@ -722,6 +722,602 @@ class Transformer:
 
 
 # ------------------------------------------------------------------------------------------------------------------
+# the power line model: LD Didactic's own «Overhead line model» VP3.4.5.8 (Explore «Power line»: design §3.2, FRP
+# «Модель линии электропередачи»; step W46b, the owner's choice of 2026-12-12 to replace the first variant, review
+# R-S4c P3). Its Lab Doc P3.4.5.8 (labdocs.leylab.de, read 2026-12-12; every quotation here re-checked word for word against the copies saved
+# then, 2026-12-13, review R-S4d D1): «2 Coil, 250 turns 56213», «2 Coil, 1 000 turns 56215», «2 Resistor
+# 47 Ohm, STE 2/19 57728», «8 Connecting lead, 32 A, 50 cm», «4 Connecting lead, 32 A, 100 cm», «Bulbs 2,5 V/0,1 A/0,25
+# W, E10», «2 U-core with yoke 56211», «AC/DC power supply 0...12 V/3 A 521488»; «connect one 47 Ω resistor to two
+# connecting leads and attach it as a “long line”»; the supply «set it to 8 V» directly and through 250 : 1000, «6 V»
+# through 125 : 1000 («re-plug the coils with 250 turns to halve them to 125 turns (terminals A and M)»), «Note: At 8 V,
+# the lamp may burn out.» (in the Lab Doc that note follows the 1 : 8 step's «Switch on the power supply and set it to
+# 6 V. Observe the lamp and record the observation.»)
+
+#: LD 505 11 «Bulbs 2,5 V/0,1 A/0,25 W, E10» (shop page: «Voltage: 2,5 V», «Current: 0,1 A», «Power: 0,25 W»): only its
+#: rating is published; the filament is sized from it at an assumed operating temperature (the engine's precedent for
+#: the MN 3.5-0.26: 2500 K; 2300 and 2700 K the stated sensitivity)
+LAMP_RATING = {"V": 2.5, "P": 0.25, "T_op": 2500.0}
+LAMP_T_SENS = (2300.0, 2700.0)
+#: LD's leads 501 28 / 501 33: «Conductor cross-section: 2.5 mm²», «Contact resistance: 1.8 mΩ», 50 and 100 cm
+LD_LEAD_AREA, LD_LEAD_CONTACT = 2.5e-6, 1.8e-3
+#: LD's STE 2/19 resistors in each of the line's two conductors (shop pages): 577 20 «Resistor, 10 Ω» «Load capacity:
+#: 1.4 W», 577 28 «Resistor 47 Ohm» «Load capacity: 2 W», 577 32 «Resistor 100 Ohm» «Load capacity: 2 W», each
+#: «Tolerance: 5%»; 0: the leads alone
+LINE = {0: None, 10: ("577 20", 1.4), 47: ("577 28", 2.0), 100: ("577 32", 2.0)}
+#: the transmission: directly, or 562 13 (250 turns, terminals A–E; or 125, A–M) → 562 15 (1000) at the supply and back
+TRANSMISSION = {"direct": None, "x4": "562_13", "x8": "562_13_AM"}
+SUPPLY_V = (6.0, 8.0)      # V rms: the 521 488's AC settings LD uses («2/4/6/8/10/12 V»)
+#: LD's 562 13 between A and M: 125 of its 250 turns, the inner half of its layers (``ms_tables.TAPS``); its resistance
+#: the turns' fraction of the printed «0.6 Ω approx.» (an assumption: the inner turns are shorter, the winding's
+#: geometry (``iron_core.LD_WINDING``) would give 0.27 Ω)
+TAP = {"turns": 125, "R": 0.3, "I_max": 5.0}
+#: the filaments' distance from their steady temperature at the start of the period shown, relative: the change over
+#: the period d over (1 − q), q the period map's decay ratio from the last two periods (the secant's slope; never below
+#: its held-at-voltage bound; review R-S4c N1); the check «steady»
+TOL_LAMP = 1e-5
+TOL_LAMP_LOOSE = 1e-4
+MAX_TIGHT_LINE = 16
+#: the direct line's lamp voltage against its quasi-static closed form (``line_closed_form``): the run's filament ripples
+#: at 100 Hz, which the closed form leaves out
+LINE_CF_TOL = 2e-3
+#: every point's lamp voltage, filament mean temperature and peak against ``ripple_closed_form`` (the network's 50 Hz
+#: Thevenin equivalent driving the filament's own equations; relative). Measured on the 19 shown points (step W46c,
+#: 2026-12-13): directly ≤ 3.2·10⁻⁵ (U), 8·10⁻⁶ (T, T_max); through the transformers ≤ 1.73·10⁻³ (U), 5.9·10⁻⁴ (T, 1.9
+#: K), 1.29·10⁻³ (T_max, 4.4 K): the magnetising currents' harmonics, which the Thevenin equivalent leaves out (review
+#: R-S4d T2: 1 % was 5.8 × the worst gap); the filament's life estimate (its evaporation over the period's samples):
+#: directly ≤ 8·10⁻⁴, through the transformers ≤ 2.7·10⁻² (the run's peaks a few kelvin hotter: the life is exponential
+#: in the temperature)
+LINE_RIPPLE_TOL = {"direct": {"U": 1e-4, "T": 1e-4, "T_max": 1e-4, "life": 2e-3},
+                   "xfmr": {"U": 3e-3, "T": 1e-3, "T_max": 2e-3, "life": 5e-2}}
+#: the demonstration time (the owner's choice of 2026-12-13, review R-S4d P1): a point whose filament's life estimate
+#: (``Filament.life_bound``: tungsten's evaporation, the fraction ``Filament.LIFE_F`` of its diameter) has its shorter
+#: end (the assumed operating temperature at 2700 K) under it is shown with the state «a real bulb may burn out …»
+#: (it is not refused: the melting point refuses)
+LIFE_DEMO_S = 600.0
+#: the empirical lamp-life law life ∝ V⁻ⁿ (Fink and Beaty, n = 16; lamp catalogues 12–13), stated for a few per cent
+#: around the rating: the life estimate's order of magnitude beside it (an information check), n from 12 to 16
+LIFE_LAW_N = (12.0, 16.0)
+LEAD_GAP = 0.05            # m: the line's two conductors apart (an assumption: laid loosely side by side on the bench)
+LINE_LENGTH = 2.0          # m: each conductor two 100 cm leads (LD: «one 47 Ω resistor to two connecting leads»)
+
+
+def lamp_filament(T_op: float | None = None):
+    """A fresh LD 505 11 filament (``circuit_devices.Filament.from_rating``, its own object: a burn-out is its state)."""
+    from lfphys.theories.models import circuit_devices as CD
+    r = LAMP_RATING
+    return CD.Filament.from_rating(r["V"], r["P"], r["T_op"] if T_op is None else float(T_op), name="ld_505_11")
+
+
+def ld_lead(length: float) -> float:
+    """One LD lead (Ω): its copper (2.5 mm², 20 °C) and the printed contact resistance."""
+    from lfphys.core import data as D
+    return D.copper_wire_resistance(length, LD_LEAD_AREA, 20.0) + LD_LEAD_CONTACT
+
+
+def coil(key: str) -> dict:
+    """LD's coils, and 562 13's A–M tap (``TAP``)."""
+    if key == "562_13_AM":
+        return {**kit.COILS["562_13"], **TAP}
+    return kit.COILS[key]
+
+
+def line_capacitance() -> float:
+    """The capacitance between the line's two conductors (F): a parallel pair of round conductors in air,
+    C = πε₀l/acosh(D/d), d the copper's diameter (2.5 mm²), l = ``LINE_LENGTH``, D = ``LEAD_GAP`` (assumed; the
+    insulation's permittivity left out). About 14 pF: at 50 Hz it takes below 10⁻⁵ of the line's current (up to
+    7·10⁻⁶ through 1 : 8, where the line runs at 43 V). It is in the circuit because two windings in series with no
+    capacitance at their nodes have one current, which the solver cannot start from (an index-2 structure)."""
+    from scipy.constants import epsilon_0
+    d = math.sqrt(4.0 * LD_LEAD_AREA / math.pi)
+    return math.pi * epsilon_0 * LINE_LENGTH / math.acosh(LEAD_GAP / d)
+
+
+R_FLOAT = 1e3              # Ω: the line between the two transformers and the supply's loop float (no document gives their
+                           # insulation to earth); the solver needs their potential fixed: this resistance from each to the
+                           # scope's earthed chassis (undrawn; one connection per circuit closes no loop, so it carries no
+                           # current whatever its value). 10¹², 10⁹ and 10⁶ Ω beside LD's 5 mΩ leads left a period's
+                           # restart singular (measured: no step converged)
+
+
+def line_leakage(primary: str, secondary: str) -> tuple:
+    """(L_σ1, L_σ2) of a pair with the yoke on, from the 3-D table (``ms_tables``, the A–M tap's pairs computed for this
+    screen). The step-down pair (1000 turns as primary) takes the step-up pair's values with the windings' roles
+    exchanged: the U-core's two legs are alike, and the table's own exchanged pairs agree within 0.02 % (562 13 ↔ 562 14)
+    and 0.1 % (562 14 ↔ 562 18), inside its ±1.5 % (tests/test_s46_line.py)."""
+    if f"on:{primary}:{secondary}" in kit.TABLE:
+        return kit.leakage(primary, secondary)
+    a, b = kit.leakage(secondary, primary)
+    return b, a
+
+
+class PowerLine:
+    """LD's «Overhead line model» on the bench: the 521 488's AC output set to ``U_set`` (V rms; an ideal 50 Hz source:
+    its instruction sheet prints no output impedance, stated), two 50 cm leads to the station's end, the line — each of
+    its two conductors two 100 cm leads with an STE resistor of ``R_line`` Ω (0: the leads alone) — and two 50 cm leads to
+    the LD 505 11 lamp. ``transmission`` "direct", or "x4" / "x8": 562 13 between A and E (250 turns) or A and M (125) →
+    562 15 (1000) on a U-core with its yoke at the station, two 50 cm leads to the line, two from the line to a second
+    such transformer (1000 → 250 or 125) at the consumer. Each core is ``iron_core.IronTransformer`` with the 3-D leakage,
+    as on the «Transformer» screen. The scope's CH1 on the supply's terminals, CH2 on the lamp, both reference leads on
+    the scope's earthed chassis (``R_GROUND``). ``T_op``: the lamp's assumed operating temperature (sensitivity).
+
+    The periodic steady state: a transient from the source's peak (no inrush), the filament at the temperature of the
+    quasi-static closed form (``line_closed_form``; only a start: the run finds its own), each period from the last,
+    Anderson's mixing of every unknown at the loose tolerance, then periods at the tight tolerance (the secant on the
+    filament's temperature) until the period closes (``CLOSE_TIGHT``) and the filament is within ``TOL_LAMP`` of its
+    steady temperature (by the periods' own decay ratio). Frames start from the period's end sample
+    (``Simulation._frame_line``, review R-S4c N4)."""
+
+    def __init__(self, transmission: str, R_line: float, U_set: float, *, le: float = 0.48, leak_scale: float = 1.0,
+                 T_op: float | None = None):
+        from lfphys.theories.models import circuit_devices as CD
+        from lfphys.theories.models import iron_core as IC
+        if transmission not in TRANSMISSION:
+            raise ValueError(T("the transmission is direct or through 250 : 1000 or 125 : 1000, not {x}",
+                               x=str(transmission)))
+        if int(R_line) not in LINE or float(U_set) not in SUPPLY_V:
+            raise ValueError(T("the line takes 0, 10, 47 or 100 Ω in each conductor, the supply 6 or 8 V"))
+        self.transmission, self.R_line, self.U_set, self.le = transmission, float(R_line), float(U_set), float(le)
+        self.xfmr = transmission != "direct"
+        self.low = TRANSMISSION[transmission]
+        r50, r100 = ld_lead(0.5), ld_lead(1.0)
+        self.r50, self.r100 = r50, r100
+        parts = [K.VSource("AC", "sa", "sb", K.Sine(F_MAINS, rms=self.U_set, phase_deg=90.0))]
+        self.devices, self.cores = {}, {}
+        if self.xfmr:
+            parts += [K.Resistor("W1", "sa", "p1", r50), K.Resistor("W2", "p2", "sb", r50),
+                      K.Resistor("W7", "s1", "ls", r50), K.Resistor("W8", "lsb", "s2", r50),
+                      K.Resistor("W9", "lc", "q1", r50), K.Resistor("W10", "q2", "lcb", r50)]
+            for name, (pc, sc), nodes in (("T1", (self.low, "562_15"), ("p1", "p2", "s1", "s2")),
+                                         ("T2", ("562_15", self.low), ("q1", "q2", "u1", "u2"))):
+                cp, cs = coil(pc), coil(sc)
+                Ls = tuple(leak_scale * x for x in line_leakage(pc, sc))
+                core = kit.iron_core(le)
+                dev = IC.IronTransformer((cp["turns"], cs["turns"]), (cp["R"], cs["R"]), Ls, core)
+                parts.append(IC.as_iron_element(dev, name, *nodes))
+                self.devices[name], self.cores[name] = dev, core
+            parts += [K.Resistor("W5", "u1", "la", r50), K.Resistor("W6", "lb", "u2", r50)]
+        else:
+            parts += [K.Resistor("W1", "sa", "ls", r50), K.Resistor("W2", "lsb", "sb", r50),
+                      K.Resistor("W5", "lc", "la", r50), K.Resistor("W6", "lb", "lcb", r50)]
+        # the line: each conductor two 100 cm leads (one element) and, beyond 0 Ω, an STE resistor at the consumer's end
+        R = self.R_line
+        self.part = LINE[int(R)]
+        if R > 0:
+            parts += [K.Resistor("W3", "ls", "ra", 2 * r100), K.Resistor("RL1", "ra", "lc", R),
+                      K.Resistor("RL2", "lcb", "rb", R), K.Resistor("W4", "rb", "lsb", 2 * r100)]
+        else:
+            parts += [K.Resistor("W3", "ls", "lc", 2 * r100), K.Resistor("W4", "lcb", "lsb", 2 * r100)]
+        self.C_line = line_capacitance()
+        parts.append(K.Capacitor("CL", "lc", "lcb", self.C_line))     # the line's capacitance, at the consumer's end
+        if self.xfmr:
+            parts.append(K.Resistor("ISO", "lsb", "0", R_FLOAT))
+        self.filament = lamp_filament(T_op)
+        self.filaments = {"LP1": self.filament}
+        parts.append(CD.as_element(self.filament, "LP1", "la", "lb"))
+        r = LAMP_RATING
+        self.vis_rated = self.filament.light(self.filament.steady_temperature(r["V"]))["visible_W"]
+        self.lm_rated = self.filament.light(self.filament.steady_temperature(r["V"]))["lumens"]
+        # the scope: one probe, CH1 on the lamp, its reference lead at the lamp's lower terminal. A second probe on the
+        # supply would put its reference lead at the supply's lower terminal: the scope's two references share its
+        # earthed chassis, which would short the line's back conductor (its 47 Ω) through the earth
+        self.scope = M.Oscilloscope(SCOPE, PROBE)
+        parts += self.scope.probe("P1", "la", "lb", attenuation=10)
+        parts += [K.Resistor("GND1", "lb", "0", R_GROUND / 2)]
+        if self.xfmr:   # the supply's loop floats too (an isolating transformer): its potential fixed like the line's
+            parts.append(K.Resistor("ISO2", "sb", "0", R_FLOAT))
+        self.circuit = K.Circuit()
+        self.circuit.add(*parts)
+        self.circuit.compile()
+        self.T = 1.0 / F_MAINS
+        self.tp = np.linspace(0.0, self.T, N_PER + 1)
+        self.closed = line_closed_form(transmission, R_line, U_set, "magnetising" if self.xfmr else "network",
+                                       T_op=T_op)
+        if self.closed["T"] >= CD.Filament.T_MELT - 1.0:
+            raise LampBurnsOut(self.closed, by="closed")
+        # the burn-out by the second method, before any run of the network (step W46c): the filament's own periodic
+        # state on the network's Thevenin equivalent; its 100 Hz ripple's peaks can pass the melting point when its
+        # quasi-static mean does not. The run's own event (below and in ``_steady``) stays a second guard
+        self.ripple = ripple_closed_form(transmission, R_line, U_set, T_op=T_op)
+        if self.ripple["burns"]:
+            raise LampBurnsOut(self.closed, by="ripple", ripple=self.ripple)
+        self._steady()
+        if self.filament.burnt:          # the run's own event: the filament reached the melting point on the way
+            raise LampBurnsOut(self.closed, by="run")
+        # the filament's life over the stated sensitivity of the assumed operating temperature (review R-E4c P1, the
+        # coordinator's relay of 2026-12-13): the run gives the 2500 K value from its own samples; the 2300 K and 2700 K
+        # ends come from the second method's periodic state of a filament sized at those temperatures (its samples;
+        # ``ripple_closed_form``); at 2700 K a filament may melt (the end «melts»)
+        self.life_ends = {T_: ripple_closed_form(transmission, R_line, U_set, T_op=T_) for T_ in LAMP_T_SENS}
+
+    def _steady(self):
+        c = self.circuit
+        U = list(c.unknowns)
+        self.unknowns = U
+        x = np.zeros(c.N)
+        lamp_ix = [U.index(f"{n}.T") for n in self.filaments]
+        for k in lamp_ix:
+            x[k] = self.closed["T"]
+        # the filament's thermal time held at its voltage, C(T) over dP_rad/dT + U²·(dR/dT)/R² at the closed form's
+        # operating point: a lower bound (review R-S4c N1: a series resistance lengthens it, up to 1.8× on this bench, since
+        # the input power then falls less as the filament warms); the distance from the steady state is taken from the
+        # periods' own decay ratio below, never with a shorter thermal time than this
+        from lfphys.core import data as D
+        f0, T0 = next(iter(self.filaments.values())), self.closed["T"]
+        G = f0._dP(T0) + self.closed["U"] ** 2 * f0._dR(T0) / f0.resistance(T0) ** 2
+        self.tau_voltage = f0.mass * D.tungsten_cp(T0) / G
+        q_min = math.exp(-self.T / self.tau_voltage)
+        atol = np.asarray(c._atol(TOL_TIGHT["vabstol"], TOL_TIGHT["iabstol"]), float)
+        info = {"method": "run", "loose": 0, "tight": 0, "steps": 0, "ran_out": []}
+        t0, start, res = 0.0, x, None
+        hist = []            # (the filaments' temperature at a period's start, its change over the period)
+
+        def decay():
+            """The period map's decay ratio q of the filaments' temperature from the last two periods (the secant's
+            slope s = Δd/ΔT₀ of a linear map: q = 1 + s), not below the held-at-voltage bound q_min; q_min without a
+            usable pair."""
+            if len(hist) >= 2:
+                (Ta, da), (Tb, db) = hist[-2], hist[-1]
+                if Tb != Ta:
+                    q = 1.0 + (db - da) / (Tb - Ta)
+                    if q < 0.999:
+                        return max(q, q_min), True
+            return q_min, False
+
+        for kind, tol, n_max, close, tl in (("loose", TOL_LOOSE, MAX_LOOSE, CLOSE_LOOSE, TOL_LAMP_LOOSE),
+                                            ("tight", TOL_TIGHT, MAX_TIGHT_LINE, CLOSE_TIGHT, TOL_LAMP)):
+            acc = None
+            done = False
+            for _ in range(n_max):
+                h0 = {n: core.hysteresis_loss for n, core in self.cores.items()}
+                tr = c.transient(t0 + self.T, t0=t0, start=start, t_points=(t0 + self.tp) if kind == "tight" else None,
+                                 **tol)
+                ch = tr.run()
+                if any(fl.burnt for fl in self.filaments.values()):
+                    # the run's own burn-out event: a burnt filament is an open circuit, no glowing steady state
+                    # is left to find (step W46c: the run used to go on for every remaining period, ~20 CPU-min)
+                    raise LampBurnsOut(self.closed, by="run")
+                info[kind] += 1
+                info["steps"] += tr.stats["steps"]
+                x0, x1 = np.asarray(tr.x_start, float), tr.x.copy()
+                Xp = np.asarray(ch["x"])
+                cl = closure(Xp, x0, x1, atol, 1e-6)
+                T0, d = float(np.mean(x0[lamp_ix])), float(np.mean(x1[lamp_ix] - x0[lamp_ix]))
+                hist.append((T0, d))
+                q, measured = decay()
+                # the period's start from the steady temperature, relative: |d|/(1 − q) over T
+                dT = abs(d) / (1.0 - q) / abs(T0)
+                if kind == "tight":
+                    res = (ch, cl, dT, tr, {n: core.hysteresis_loss - h0[n] for n, core in self.cores.items()})
+                    info.update(q=q, q_measured=measured, tau=-self.T / math.log(q))
+                t0 += self.T
+                # at the tight tolerance the distance counts only with a measured decay ratio (review R-S4d N2: the
+                # held-at-voltage bound is the fastest decay, so it would underestimate the distance); otherwise one
+                # more period gives the secant a usable pair
+                if cl <= close and dT <= tl and (kind == "loose" or measured):
+                    start = x1
+                    done = True
+                    break
+                # the filaments' thermal time grows as they cool (about 28 ms near 2000 K, about 0.19 s near 1070 K
+                # behind 100 Ω: the periods' own decay ratio, measured), so plain periods would close the electrical
+                # states long before the temperature. Loose: Anderson's mixing of every unknown; tight: the secant on
+                # the filament's temperature alone, every other unknown from the period's end (the cores' hysteresis makes the period map
+                # rough at the tight tolerance: Anderson on every unknown wandered at 10⁻⁵ there, measured)
+                if kind == "loose" and info[kind] >= 2:
+                    if acc is None:
+                        acc = Anderson(np.max(np.abs(Xp), axis=0) + atol / 1e-6)
+                    start = acc.next(x0, x1)
+                    info["anderson"] = info.get("anderson", 0) + 1
+                elif kind == "tight":
+                    start = x1.copy()
+                    (Ta, da), (Tb, db) = hist[-2], hist[-1]
+                    Tn = Tb + db
+                    if info["tight"] >= 2 and db != da:
+                        Tn = Tb - db * (Tb - Ta) / (db - da)
+                        # never more than the plain step's distance to the steady state the decay ratio implies
+                        step_max = abs(db) / (1.0 - q)
+                        Tn = min(max(Tn, Tb - step_max), Tb + step_max)
+                        info["secant"] = info.get("secant", 0) + 1
+                    start[lamp_ix] = Tn
+                else:
+                    start = x1
+            if not done:
+                info["ran_out"].append(kind)    # the checks then fail the point («the period closes», «steady»)
+        ch, cl, dT, tr, hyst = res
+        info.update(closure=cl, lamp_change=dT, tellegen=float(tr.tellegen), energy=tr.energy()["relative"])
+        self.info = info
+        t = np.asarray(ch["t"], float) - (t0 - self.T)
+        if t.size != self.tp.size or not np.allclose(t, self.tp, rtol=0, atol=1e-9 * self.T):
+            raise RuntimeError(T("the solver did not report the period's samples"))
+        self.v = {k: np.asarray(a, float) for k, a in ch["v"].items()}
+        self.v["0"] = np.zeros_like(self.tp)
+        self.i = {k: _one(a) for k, a in ch["i"].items()}
+        self.i_full = {k: np.asarray(a, float) for k, a in ch["i"].items()}
+        X = np.asarray(ch["x"])
+        self.X = X
+        self.T_lamp = X[:, lamp_ix[0]]
+        self.T_lamps = {n: X[:, k] for n, k in zip(self.filaments, lamp_ix)}
+        self.ledger = tr.energy()["elements"]
+        self.hyst_W = {n: h * F_MAINS for n, h in hyst.items()}
+        self.xf = {}
+        for n, dev in self.devices.items():
+            i1, i2 = X[:, U.index(f"{n}.i1")], X[:, U.index(f"{n}.i2")]
+            ie = X[:, U.index(f"{n}.ie")] if f"{n}.ie" in U else np.zeros_like(self.tp)
+            phi = X[:, U.index(f"{n}.phi")]
+            self.xf[n] = {"i1": i1, "i2": i2, "ie": ie, "phi": phi,
+                          "eddy_W": self.mean(self.cores[n].R_eddy * ie ** 2),
+                          "cu_W": self.mean(dev.R[0] * i1 ** 2) + self.mean(dev.R[1] * i2 ** 2),
+                          "B_hat": float(np.max(np.abs(phi))) / self.cores[n].shape.Ae,
+                          "i_mag": (dev.N[0] * i1 + dev.N[1] * i2 + ie) / dev.N[0]}
+
+    # --- the readings ---------------------------------------------------------------------------------------------
+    def rms(self, y) -> float:
+        return float(M.window_stats(self.tp, np.asarray(y, float), 0.0, self.T)["rms"])
+
+    def mean(self, y) -> float:
+        return float(M.window_stats(self.tp, np.asarray(y, float), 0.0, self.T)["mean"])
+
+    def summary(self) -> dict:
+        """rms values (V, A), mean powers (W), the filament's mean temperature, its extremes over the period (K), and the
+        mean luminous flux (lm) beside the flux at the rating (review R-S4d D2: the visible power's share dropped)."""
+        v = self.v
+        u_sup, u_lamp = v["sa"] - v["sb"], v["la"] - v["lb"]
+        i_line = self.i["W3"]
+        i_sup = self.i["W1"]
+        led = self.ledger
+        per = lambda n: led[n]["dissipated"] * F_MAINS if n in led else 0.0  # noqa: E731  (J per period → W)
+        P_line = per("W3") + per("W4") + per("RL1") + per("RL2")
+        P_lamp = per("LP1")
+        lm = np.array([self.filament.light(float(T_))["lumens"] for T_ in self.T_lamp])
+        out = {"U_supply": self.rms(u_sup), "I_supply": self.rms(i_sup), "P_supply": self.mean(u_sup * i_sup),
+               "U_lamp": self.rms(u_lamp), "I_lamp": self.rms(self.i["LP1"]), "P_lamps": P_lamp,
+               "I_line": self.rms(i_line), "U_line": self.rms(v["ls"] - v["lc"] - (v["lsb"] - v["lcb"])),
+               "U_high": self.rms(v["ls"] - v["lsb"]), "P_line": P_line, "P_line_R": per("RL1") + per("RL2"),
+               "I_R_peak": float(np.max(np.abs(i_line))),
+               "T_lamp": self.mean(self.T_lamp), "T_min": float(np.min(self.T_lamp)),
+               "T_max": float(np.max(self.T_lamp)), "lumens": self.mean(lm),
+               "life_s": self.filament.life_bound(self.T_lamp[:-1]), "life_rated_s": self.filament.life_at_rating(),
+               "life_ends": {T_: ({"melts": True} if r["burns"] else
+                                  {"s": r["life_s"], "ratio": r["life_s"] / lamp_filament(T_).life_at_rating(),
+                                   "rated_s": lamp_filament(T_).life_at_rating()})
+                             for T_, r in self.life_ends.items()},
+               "lm_rated": self.lm_rated}
+        out["eff"] = out["P_lamps"] / out["P_supply"] if out["P_supply"] > 0 else None
+        if self.xfmr:
+            out["P_xfmr"] = {n: {"cu": d["cu_W"], "hyst": self.hyst_W[n], "eddy": d["eddy_W"], "B_hat": d["B_hat"],
+                                 "I_mag": self.rms(d["i_mag"])} for n, d in self.xf.items()}
+            out["P_cores"] = sum(d["cu_W"] + self.hyst_W[n] + d["eddy_W"] for n, d in self.xf.items())
+        return out
+
+
+class LampBurnsOut(Exception):
+    """The set-up's lamp passes tungsten's melting point: LD's «Note: At 8 V, the lamp may burn out.» ``by``: "closed"
+    (the quasi-static closed form's steady temperature), "ripple" (the filament's own periodic state on the network's
+    Thevenin equivalent, ``ripple_closed_form``: the peaks of its 100 Hz ripple; before any run) or "run" (the run's
+    own ``burnt`` event, a second guard). The point is refused with this reason (no steady state of a glowing lamp to
+    show; a burnt filament is an open circuit)."""
+
+    def __init__(self, closed: dict, by: str = "closed", ripple: dict | None = None):
+        super().__init__("the lamp burns out")
+        self.closed, self.by, self.ripple = closed, by, ripple
+        self.run = by == "run"
+
+
+def core_branch(B_hat: float, le: float = 0.48) -> dict:
+    """The closed core's fundamental-frequency equivalent at a sinusoidal flux density of amplitude B̂ (T), for the
+    closed forms (no run): the symmetric loop's tip field H_m with B_tip(H_m) = B̂ on the fitted material (bisection),
+    the amplitude permeability µ_a = B̂/(µ₀H_m), and the core's loss per second at 50 Hz, the hysteresis
+    f·V_e·w(±H_m) (``cycle_loss``) plus the classical eddy loss (``eddy_loss_sine``). Returns mu_a, H_m, P (W)."""
+    core = kit.iron_core(le)
+    m = core.material
+    tip = lambda H: float(m.branch("descending", np.array([H]), H)[0])  # noqa: E731
+    lo, hi = 1e-3, 1e5
+    for _ in range(200):
+        mid = math.sqrt(lo * hi)
+        lo, hi = (mid, hi) if tip(mid) < B_hat else (lo, mid)
+    H = math.sqrt(lo * hi)
+    P = F_MAINS * core.shape.Ve * m.cycle_loss(-H, H) + core.eddy_loss_sine(F_MAINS, B_hat)
+    return {"mu_a": B_hat / (4e-7 * math.pi * H), "H_m": H, "P": P}
+
+
+def line_closed_form(transmission: str, R_line: float, U_set: float, model: str, *, leak_scale: float = 1.0,
+                     T_op: float | None = None) -> dict:
+    """The lamp of LD's line by hand (a second method, no run): the ideal source, the leads, the line's resistors and
+    capacitance and the probes as phasor admittances, the lamp as its filament's resistance R(T) at the quasi-static
+    balance U²/R(T) = P_rad(T) (``Filament``'s own laws; the 100 Hz ripple of the temperature left out), found by
+    bisection on T. ``model``: "network" (the direct line: a nodal solve, the scope's one ground lead at the lamp's lower
+    terminal, no loop); "ideal" (through ideal transformers: the high side referred to the lamp's side by
+    (N_low/1000)²); "series" (the same with each winding's resistance and 3-D leakage in series); "magnetising" (the same with each core's
+    magnetising branch between its windings: the amplitude permeability and the loss of the fitted loop at the branch's
+    own flux, ``core_branch``, iterated to agree; the magnetising current's harmonics left out). ``leak_scale``: the 3-D
+    leakage times this factor. Returns the lamp's U (V rms), T (K), I_line (A rms), P_lamps, P_line (W), and for
+    "magnetising" each core's B̂ and µ_a. A T at tungsten's melting point: the lamp burns out."""
+    from lfphys.theories.models import circuit_devices as CD
+    w = 2 * math.pi * F_MAINS
+    r50, r100 = ld_lead(0.5), ld_lead(1.0)
+    Rl = float(R_line)
+    zc_line = 2 * r100 + Rl                              # one conductor
+    yc = 1j * w * line_capacitance()
+    f = lamp_filament(T_op)
+    yp = _probe_y(w)
+    E = complex(U_set)
+    extra = {}
+    low = TRANSMISSION[transmission]
+
+    def solve(R_lamp):
+        """(U_lamp, I_line) phasors for the lamp's resistance R_lamp."""
+        yl = 1.0 / R_lamp
+        if model == "network":
+            br = [("sa", "sb", E, 1e-9), ("sa", "lc", 1.0 / (r50 + zc_line)),
+                  ("lc", "lcb", yc), ("lc", "la", 1.0 / r50), ("la", "lb", yl + yp), ("lb", "lcb", 1.0 / r50),
+                  ("lcb", "sb", 1.0 / (zc_line + r50)), ("lb", "0", 2.0 / R_GROUND)]
+            V = nodal(["sa", "sb", "lc", "lcb", "la", "lb", "0"], br)
+            return V["la"] - V["lb"], (V["sa"] - V["lc"]) / (r50 + zc_line)
+        # through the transformers: a ladder referred to the lamp's side (N_low turns); the scope's two ground leads join
+        # circuits that the transformers isolate, so no current flows in them
+        a = coil(low)["turns"] / kit.COILS["562_15"]["turns"]
+        z1 = 2 * r50                                      # W1, W2 (the source ideal)
+        z_hi = (2 * r50 + 2 * zc_line + 2 * r50) * a * a  # W7, W8, the line, W9, W10
+        z4 = 2 * r50                                      # W5, W6
+        if model in ("series", "magnetising"):
+            Llo, L15 = (leak_scale * x for x in line_leakage(low, "562_15"))
+            wlo = coil(low)["R"] + 1j * w * Llo
+            w15 = (kit.COILS["562_15"]["R"] + 1j * w * L15) * a * a
+        else:
+            wlo = w15 = 0.0
+        zl = 1.0 / (yl + yp)
+        yca = yc / (a * a)                                # the line's capacitance referred
+        if model != "magnetising":
+            z_load = 1.0 / (1.0 / (w15 + wlo + z4 + zl) + yca)
+            I1 = E / (z1 + wlo + w15 + z_hi + z_load)
+            I4 = I1 * z_load / (w15 + wlo + z4 + zl)
+            return I4 * zl, I1 * a
+        Ym = extra["Ym"]                                  # the two magnetising branches (admittances at N_low turns)
+        z = zl + z4 + wlo                                 # T2's low side: its leakage, W5, W6, the lamp
+        y2 = 1.0 / z + Ym[1]                              # with T2's branch
+        z = 1.0 / y2 + w15                                # T2's 1000-turn leakage (referred)
+        y3 = 1.0 / z + yca                                # with the line's capacitance at the consumer's end
+        z = 1.0 / y3 + z_hi + w15                         # the line, its leads and T1's 1000-turn leakage
+        y4 = 1.0 / z + Ym[0]                              # with T1's branch
+        I0 = E / (1.0 / y4 + wlo + z1)
+        V4 = E - I0 * (wlo + z1)                          # across T1's branch
+        I_hi = V4 / (1.0 / y3 + z_hi + w15)               # the line's current (referred)
+        I_t2 = (I_hi / y3) / (1.0 / y2 + w15)
+        V2 = I_t2 / y2                                    # across T2's branch
+        I_l = V2 / (zl + z4 + wlo)
+        extra["Vm"] = (V4, V2)
+        return I_l * zl, I_hi * a
+
+    def balance():
+        lo, hi = 293.15 + 1.0, CD.Filament.T_MELT
+        if abs(solve(f.resistance(hi))[0]) ** 2 / f.resistance(hi) > f.radiated_power(hi):
+            return hi                                     # above the melting point: it burns out
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            Rm = f.resistance(mid)
+            U, _I = solve(Rm)
+            if abs(U) ** 2 / Rm > f.radiated_power(mid):
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    if model == "magnetising":
+        N = coil(low)["turns"]
+        g = kit.iron_core(0.48).shape
+        mu = [kit.MU_A_MID, kit.MU_A_MID]
+        Pc = [0.0, 0.0]
+        for _ in range(40):
+            # each branch at N_low turns: 1/(jωL_m) + 1/R_c, R_c = |V|²/P from the loss at the branch's own flux
+            Lm = [4e-7 * math.pi * m_ * N * N * g.Ae / g.le for m_ in mu]
+            Vm = extra.get("Vm", (E, E))
+            extra["Ym"] = [1.0 / (1j * w * Lm[k]) + (Pc[k] / abs(Vm[k]) ** 2 if abs(Vm[k]) > 0 else 0.0)
+                           for k in range(2)]
+            Tl = balance()
+            solve(f.resistance(Tl))
+            Bh = [math.sqrt(2.0) * abs(v) / (w * N * g.Ae) for v in extra["Vm"]]
+            cb = [core_branch(b) for b in Bh]
+            new = [c["mu_a"] for c in cb]
+            Pc = [c["P"] for c in cb]
+            done = max(abs(new[k] / mu[k] - 1.0) for k in range(2)) < 1e-9
+            mu = new
+            if done:
+                break
+        extra.update(B_hat=Bh, mu_a=mu, P_core=Pc)
+    Tl = balance()
+    Rm = f.resistance(Tl)
+    U, I = solve(Rm)
+    out = {"U": abs(U), "T": Tl, "I_line": abs(I), "P_lamps": abs(U) ** 2 / Rm, "P_line": abs(I) ** 2 * 2 * zc_line,
+           "R_lamp": Rm}
+    if model == "magnetising":
+        out.update(B1=extra["B_hat"][0], B2=extra["B_hat"][1], mu1=extra["mu_a"][0], mu2=extra["mu_a"][1])
+    if model in ("magnetising", "network"):
+        # the network the lamp sees, as a Thevenin equivalent at 50 Hz (two solves; the branches as converged)
+        R2 = 2.0 * Rm
+        U2 = solve(R2)[0]
+        Zth = (U2 - U) / (U / Rm - U2 / R2)
+        out.update(E_th=U * (Zth + Rm) / Rm, Z_th=Zth)
+    return out
+
+
+def ripple_closed_form(transmission: str, R_line: float, U_set: float, *, T_op: float | None = None) -> dict:
+    """The transformed line's lamp with its filament's 100 Hz ripple, by a second method of its own (review R-S4c T1,
+    step W46b): the network the lamp sees at 50 Hz as a Thevenin equivalent E_th behind R_th + jωL_th
+    (``line_closed_form`` "magnetising": the windings' resistance and 3-D leakage, the cores' magnetising branches at
+    their own flux), and the lamp as its filament's ODE, C(T) dT/dt = R(T) i² − P_rad(T) with
+    L_th di/dt + (R_th + R(T)) i = e(t), integrated by SciPy's Radau method (not the engine's solver) period after
+    period until the filament's temperature repeats within 10⁻⁹ (the direct line: its nodal network, "network"). What it
+    leaves out: the magnetising currents' harmonics and the network's frequency dependence beyond one R and one L.
+    Returns the lamp's rms voltage U, its mean temperature T, the ripple ±dT and the peak T_max (K), ``burns`` False,
+    ``converged`` (whether the periods repeated within 10⁻⁹ in the 400 allowed; review R-S4d N3), and ``life_s``, the
+    filament's evaporation life estimate from its own periodic temperature (``Filament.life_bound`` over the period's
+    4000 samples).
+
+    The burn-out (step W46c): the integration ends at the event T = tungsten's melting point (``Filament.T_MELT``), and
+    then returns ``burns`` True, the time ``t_melt`` and the quasi-static closed form's mean ``T_qs`` (no periodic state
+    exists). Within the one step that crosses the melting point the filament's laws are taken at the melting point
+    (tungsten's data end there); the event ends the integration in that step. ``PowerLine`` refuses such a set-up before
+    any run of the network. The start is the quasi-static mean with no current, as the run's: a supply turned up to its
+    setting (LD: «set it to 8 V»), not a cold lamp switched onto the full voltage: switched on at the voltage's zero
+    crossing, the cores' inrush and the cold filament's low resistance would also melt it through 1 : 4 at 0 Ω and 8 V
+    (8.9 ms in the world's own circuit from rest, review R-S4d P2; 8.8 ms by this method from a cold filament)."""
+    from scipy.integrate import solve_ivp
+    from lfphys.core import data as D
+    from lfphys.theories.models import circuit_devices as CD
+    c = line_closed_form(transmission, R_line, U_set, "network" if transmission == "direct" else "magnetising",
+                         T_op=T_op)
+    f = lamp_filament(T_op)
+    T_MELT = CD.Filament.T_MELT
+    w = 2 * math.pi * F_MAINS
+    E, Z = c["E_th"], c["Z_th"]
+    Rth, Lth = Z.real, Z.imag / w
+    Em = abs(E) * math.sqrt(2.0)
+
+    inductive = Lth > 1e-6        # the direct line sees a resistance (its leads' and probe's reactance negligible)
+
+    def rhs(t, y):
+        i, T_ = y
+        T_ = min(T_, T_MELT)      # only inside the step that crosses the melting point (the event ends it)
+        R = f.resistance(T_)
+        if not inductive:
+            i = Em * math.sin(w * t) / (Rth + R)
+            return [0.0, (R * i * i - f.radiated_power(T_)) / (f.mass * D.tungsten_cp(T_))]
+        return [(Em * math.sin(w * t) - (Rth + R) * i) / Lth,
+                (R * i * i - f.radiated_power(T_)) / (f.mass * D.tungsten_cp(T_))]
+
+    def melt(t, y):
+        return y[1] - T_MELT
+    melt.terminal, melt.direction = True, 1
+
+    burnt = {"burns": True, "T_qs": c["T"], "R_th": Rth, "L_th": Lth, "E_th": abs(E)}
+    if c["T"] >= T_MELT - 1.0:
+        return {**burnt, "t_melt": 0.0}
+    y = [0.0, c["T"]]
+    Tp = 1.0 / F_MAINS
+    t0 = 0.0
+    done = False
+    for _ in range(400):
+        sol = solve_ivp(rhs, (t0, t0 + Tp), y, method="Radau", rtol=1e-10, atol=[1e-12, 1e-9], dense_output=True,
+                        events=melt)
+        if sol.status == 1:
+            return {**burnt, "t_melt": float(sol.t_events[0][0])}
+        y1 = sol.y[:, -1]
+        done = abs(y1[1] - y[1]) < 1e-9 * y[1] and abs(y1[0] - y[0]) < 1e-9 * (abs(y[0]) + 1e-3)
+        y, t0 = list(y1), t0 + Tp
+        if done:
+            break
+    ts = np.linspace(t0 - Tp, t0, 4001)
+    i, T_ = sol.sol(ts)
+    Rt = np.array([f.resistance(x) for x in T_])
+    if not inductive:
+        i = Em * np.sin(w * ts) / (Rth + Rt)
+    u = Rt * i
+    rms = lambda x: math.sqrt(float(np.trapezoid(x * x, ts) / Tp))  # noqa: E731
+    return {"U": rms(u), "T": float(np.trapezoid(T_, ts) / Tp), "ripple": float((T_.max() - T_.min()) / 2),
+            "T_max": float(T_.max()), "burns": False, "converged": bool(done), "R_th": Rth, "L_th": Lth, "E_th": abs(E),
+            "life_s": f.life_bound(T_[:-1])}
+
+
+# ------------------------------------------------------------------------------------------------------------------
 # second methods: the benches' phasors by a hand-written nodal solve with the parts' own impedance formulas (not the
 # engine's element stamps), for the checks
 

@@ -1,0 +1,192 @@
+(a) build code_hash dffc009b4541 — working tree dffc009b4541 (same); recorder_hash aafb8a22ae628bcb — tree aafb8a22ae628bcb; made 2026-12-12T09:08:25+00:00
+    atlas keys against the tree's plan: {'explore': 'same', 'resonance': 'same', 'transformer': 'same', 'line': 'same', 'lab.rlc': 'same', 'lab.period': 'same', 'lab.ratio': 'same', 'lab.currents': 'same'}
+
+(b) the line atlas: 16 points (grid 16), 0.2059 MB, CPU 710 s
+  p0 ('direct', 0.0, 1): 42 frames, 10.0 kB; tau_filament 0.02124 s; rheostat None; leakage None
+     meas: U_supply 10.2932, U_high 10.2932, U_drop 0.0122102, I_line 0.3822, U_lamp 10.281, I_lamp 0.382199, P_supply 3.93397, P_line 0.00435102, P_lamps 3.92929, eff 0.998811, lumens 40.2, light_pct 61.75, T_lamp 2549.62
+     check closure            ok     value 9.61287684913537e-06     ref None                     rel None tol 0.001, margin 0.990 of tol
+     check steady             ok     value 7.650698897641208e-06    ref None                     rel None tol 1e-05, margin 0.235 of tol
+     check tellegen           ok     value 2.4904330100119823e-13   ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 2.0106248571285307e-10   ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 10.281030359313744       ref 10.27597023953466        rel +4.924e-04 tol 0.002, margin 0.754 of tol
+     closed[network]: U 10.27597, T 2549.703, I_line 0.3821605, P_lamps 3.927059, P_line 0.00503609, R_lamp 26.88922
+  p1 ('direct', 0.0, 2): 42 frames, 10.2 kB; tau_filament 0.02253 s; rheostat None; leakage None
+     meas: U_supply 9.68708, U_high 9.68708, U_drop 0.0235928, I_line 0.738493, U_lamp 9.66349, I_lamp 0.738492, P_supply 7.1537, P_line 0.0162444, P_lamps 7.13626, eff 0.997563, lumens 32, light_pct 50.56, T_lamp 2491.95
+     check closure            ok     value 8.902277575464574e-06    ref None                     rel None tol 0.001, margin 0.991 of tol
+     check steady             ok     value 7.00331670528397e-06     ref None                     rel None tol 1e-05, margin 0.300 of tol
+     check tellegen           ok     value 3.54513794017994e-13     ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 9.993182042447134e-11    ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 9.663487440920276        ref 9.654921503675494        rel +8.872e-04 tol 0.002, margin 0.556 of tol
+     closed[network]: U 9.654922, T 2491.606, I_line 0.7382419, P_lamps 7.127658, P_line 0.01879314, R_lamp 26.15656
+  p2 ('direct', 10.0, 1): 42 frames, 10.2 kB; tau_filament 0.02986 s; rheostat {'part': 'phywe_06110_03', 'x': 1.0, 'R': 10.0}; leakage None
+     meas: U_supply 10.4016, U_high 10.4016, U_drop 3.15664, I_line 0.314659, U_lamp 7.24501, I_lamp 0.314658, P_supply 3.27303, P_line 0.993093, P_lamps 2.27972, eff 0.696516, lumens 10.33, light_pct 18.93, T_lamp 2240
+     check closure            ok     value 6.2829375950928345e-06   ref None                     rel None tol 0.001, margin 0.994 of tol
+     check steady             ok     value 4.866561969943303e-06    ref None                     rel None tol 1e-05, margin 0.513 of tol
+     check tellegen           ok     value 3.9233151033788005e-13   ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 5.006014638362829e-10    ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 7.245014349002855        ref 7.2431460928442775       rel +2.579e-04 tol 0.002, margin 0.871 of tol
+     closed[network]: U 7.243146, T 2240.022, I_line 0.3146423, P_lamps 2.278995, P_line 0.9934113, R_lamp 23.02031
+  p3 ('direct', 10.0, 2): 42 frames, 10.5 kB; tau_filament 0.04417 s; rheostat {'part': 'phywe_06110_03', 'x': 1.0, 'R': 10.0}; leakage None
+     meas: U_supply 10.0746, U_high 10.0746, U_drop 5.11857, I_line 0.510226, U_lamp 4.95609, I_lamp 0.510226, P_supply 5.14053, P_line 2.61117, P_lamps 2.52879, eff 0.491932, lumens 1.925, light_pct 4.495, T_lamp 1945.6
+     check closure            ok     value 8.41469023660886e-06     ref None                     rel None tol 0.001, margin 0.992 of tol
+     check steady             ok     value 6.518434474318152e-06    ref None                     rel None tol 1e-05, margin 0.348 of tol
+     check tellegen           ok     value 1.852875580366523e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 1.7992760130284807e-09   ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 4.9560936937176105       ref 4.955052398812676        rel +2.101e-04 tol 0.002, margin 0.895 of tol
+     closed[network]: U 4.955052, T 1945.538, I_line 0.5101881, P_lamps 2.528006, P_line 2.611895, R_lamp 19.42443
+  p4 ('direct', 47.0, 1): 42 frames, 9.5 kB; tau_filament 0.09421 s; rheostat {'part': 'phywe_06114_03', 'x': 0.47, 'R': 47.0}; leakage None
+     meas: U_supply 10.6279, U_high 10.6279, U_drop 8.1708, I_line 0.173729, U_lamp 2.45707, I_lamp 0.173728, P_supply 1.84644, P_line 1.41949, P_lamps 0.42688, eff 0.23119, lumens 0.0446, light_pct 0.189, T_lamp 1498.33
+     check closure            ok     value 1.3278417716055597e-05   ref None                     rel None tol 0.001, margin 0.987 of tol
+     check steady             ok     value 6.54282781589389e-06     ref None                     rel None tol 1e-05, margin 0.346 of tol
+     check tellegen           ok     value 3.551346440721659e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 6.88706025564013e-10     ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 2.457074144351682        ref 2.457073769886468        rel +1.524e-07 tol 0.002, margin 1.000 of tol
+     closed[network]: U 2.457074, T 1498.348, I_line 0.1737304, P_lamps 0.4268678, P_line 1.419607, R_lamp 14.14305
+  p5 ('direct', 47.0, 2): 42 frames, 10.2 kB; tau_filament 0.2765 s; rheostat {'part': 'phywe_06114_03', 'x': 0.47, 'R': 47.0}; leakage None
+     meas: U_supply 10.5774, U_high 10.5774, U_drop 9.64742, I_line 0.205125, U_lamp 0.929951, I_lamp 0.205125, P_supply 2.16977, P_line 1.97892, P_lamps 0.190764, eff 0.0879188, lumens 4.105e-05, light_pct 0.0005579, T_lamp 1042.38
+     check closure            ok     value 1.3543352089068764e-05   ref None                     rel None tol 0.001, margin 0.986 of tol
+     check steady             ok     value 5.85718246245732e-06     ref None                     rel None tol 1e-05, margin 0.414 of tol
+     check tellegen           ok     value 4.664904101844443e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 1.0341175871930163e-09   ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 0.929951141975328        ref 0.9299764025813854       rel -2.716e-05 tol 0.002, margin 0.986 of tol
+     closed[network]: U 0.9299764, T 1042.395, I_line 0.2051286, P_lamps 0.1907646, P_line 1.979104, R_lamp 9.067258
+  p6 ('direct', 100.0, 1): 42 frames, 9.9 kB; tau_filament 0.2989 s; rheostat {'part': 'phywe_06114_03', 'x': 1.0, 'R': 100.0}; leakage None
+     meas: U_supply 10.7469, U_high 10.7469, U_drop 9.87958, I_line 0.0987642, U_lamp 0.867302, I_lamp 0.0987641, P_supply 1.06145, P_line 0.975767, P_lamps 0.0856618, eff 0.0807026, lumens 2.26e-05, light_pct 0.0003391, T_lamp 1015.57
+     check closure            ok     value 1.4752079422026341e-05   ref None                     rel None tol 0.001, margin 0.985 of tol
+     check steady             ok     value 6.360191347819116e-06    ref None                     rel None tol 1e-05, margin 0.364 of tol
+     check tellegen           ok     value 5.056109233409222e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 5.671343219100102e-10    ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 0.8673022284542444       ref 0.8673285889022976       rel -3.039e-05 tol 0.002, margin 0.985 of tol
+     closed[network]: U 0.8673286, T 1015.582, I_line 0.09876605, P_lamps 0.08566255, P_line 0.9758097, R_lamp 8.781654
+  p7 ('direct', 100.0, 2): 42 frames, 10.1 kB; tau_filament 1.093 s; rheostat {'part': 'phywe_06114_03', 'x': 1.0, 'R': 100.0}; leakage None
+     meas: U_supply 10.7376, U_high 10.7376, U_drop 10.4681, I_line 0.104648, U_lamp 0.269478, I_lamp 0.104648, P_supply 1.12371, P_line 1.09548, P_lamps 0.0282014, eff 0.0250967, lumens 1.036e-10, light_pct 1.067e-08, T_lamp 657.953
+     check closure            ok     value 1.4147629732744404e-05   ref None                     rel None tol 0.001, margin 0.986 of tol
+     check steady             ok     value 6.6726626753682636e-06   ref None                     rel None tol 1e-05, margin 0.333 of tol
+     check tellegen           ok     value 6.49833877797118e-13     ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 5.851806244421129e-10    ref None                     rel None tol 0.0002, margin 1.000 of tol
+     check lamp_closed        ok     value 0.26947838655452705      ref 0.26948776862893964      rel -3.481e-05 tol 0.002, margin 0.983 of tol
+     closed[network]: U 0.2694878, T 657.9612, I_line 0.1046497, P_lamps 0.0282018, P_line 1.095533, R_lamp 5.150286
+  p8 ('xfmr', 0.0, 1): 42 frames, 14.2 kB; tau_filament 0.03408 s; rheostat None; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 10.0634, U_high 30.2258, U_drop 0.00268591, I_line 0.0778915, U_lamp 6.38325, I_lamp 0.293351, P_supply 2.2225, P_line 0.000209217, P_xfmr 0.342383, P_lamps 1.87255, eff 0.842543, lumens 6.048, light_pct 11.94, T_lamp 2137.26
+     check closure            ok     value 0.00011992103063661809   ref None                     rel None tol 0.001, margin 0.880 of tol
+     check steady             ok     value 3.989303553441027e-06    ref None                     rel None tol 1e-05, margin 0.601 of tol
+     check tellegen           ok     value 5.396528464527686e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 6.80563037279167e-07     ref None                     rel None tol 0.0002, margin 0.997 of tol
+     check lamp_ideal         info   value 6.383251960558854        ref 10.26151844955693        rel -3.779e-01 tol None
+     check lamp_series        info   value 6.383251960558854        ref 7.269582846971837        rel -1.219e-01 tol None
+     check lamp_magnetising   info   value 6.383251960558854        ref 6.358842625775028        rel +3.839e-03 tol None
+     closed[ideal]: U 10.26152, T 2548.378, I_line 0.09546525, P_lamps 3.918463, P_line 0.0003142625, R_lamp 26.87247
+     closed[series]: U 7.269583, T 2243.05, I_line 0.0788196, P_lamps 2.291938, P_line 0.0002142252, R_lamp 23.05771
+     closed[magnetising]: U 6.358843, T 2134.396, I_line 0.07781361, P_lamps 1.861557, P_line 0.0002087916, R_lamp 21.72101, B1 0.0966491, B2 0.07541988, mu1 1778.635, mu2 1734.411
+  p9 ('xfmr', 0.0, 2): 42 frames, 14.4 kB; tau_filament 0.06762 s; rheostat None; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 9.8247, U_high 22.8797, U_drop 0.00369275, I_line 0.10709, U_lamp 3.33532, I_lamp 0.41054, P_supply 1.89787, P_line 0.00039547, P_xfmr 0.514504, P_lamps 1.36932, eff 0.721503, lumens 0.2578, light_pct 0.8223, T_lamp 1679.06
+     check closure            ok     value 8.11785514985144e-05     ref None                     rel None tol 0.001, margin 0.919 of tol
+     check steady             ok     value 6.693813219010422e-06    ref None                     rel None tol 1e-05, margin 0.331 of tol
+     check tellegen           ok     value 2.491824792622899e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 1.1732601354372322e-07   ref None                     rel None tol 0.0002, margin 0.999 of tol
+     check lamp_ideal         info   value 3.335322940095212        ref 9.628098820643629        rel -6.536e-01 tol None
+     check lamp_series        info   value 3.335322940095212        ref 3.745211153017266        rel -1.094e-01 tol None
+     check lamp_magnetising   info   value 3.335322940095212        ref 3.329074270185769        rel +1.877e-03 tol None
+     closed[ideal]: U 9.628099, T 2489.043, I_line 0.1842749, P_lamps 7.096857, P_line 0.001170939, R_lamp 26.12432
+     closed[series]: U 3.745211, T 1753.15, I_line 0.1093632, P_lamps 1.638351, P_line 0.0004124242, R_lamp 17.12283
+     closed[magnetising]: U 3.329074, T 1677.926, I_line 0.1070108, P_lamps 1.365339, P_line 0.0003948728, R_lamp 16.23441, B1 0.08536624, B2 0.04635452, mu1 1758.134, mu2 1657.941
+  p10 ('xfmr', 10.0, 1): 42 frames, 14.4 kB; tau_filament 0.03467 s; rheostat {'part': 'phywe_06110_03', 'x': 1.0, 'R': 10.0}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 10.0706, U_high 30.4345, U_drop 0.774246, I_line 0.0771586, U_lamp 6.27736, I_lamp 0.29065, P_supply 2.22869, P_line 0.059742, P_xfmr 0.33716, P_lamps 1.82453, eff 0.818657, lumens 5.625, light_pct 11.22, T_lamp 2124.04
+     check closure            ok     value 8.330613273966688e-05    ref None                     rel None tol 0.001, margin 0.917 of tol
+     check steady             ok     value 2.649880067205581e-06    ref None                     rel None tol 1e-05, margin 0.735 of tol
+     check tellegen           ok     value 7.571090248308237e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 4.2046669331552525e-07   ref None                     rel None tol 0.0002, margin 0.998 of tol
+     check lamp_ideal         info   value 6.277362465875578        ref 10.034018079909563       rel -3.744e-01 tol None
+     check lamp_series        info   value 6.277362465875578        ref 7.140071688122395        rel -1.208e-01 tol None
+     check lamp_magnetising   info   value 6.277362465875578        ref 6.254331314875229        rel +3.682e-03 tol None
+     closed[ideal]: U 10.03402, T 2527.344, I_line 0.09428058, P_lamps 3.784042, P_line 0.08919478, R_lamp 26.60687
+     closed[series]: U 7.140072, T 2228.148, I_line 0.07803804, P_lamps 2.228784, P_line 0.06110935, R_lamp 22.87374
+     closed[magnetising]: U 6.254331, T 2121.308, I_line 0.07708528, P_lamps 1.814254, P_line 0.05962631, R_lamp 21.56074, B1 0.09697721, B2 0.07422086, mu1 1779.092, mu2 1732.235
+  p11 ('xfmr', 10.0, 2): 42 frames, 14.6 kB; tau_filament 0.06905 s; rheostat {'part': 'phywe_06110_03', 'x': 1.0, 'R': 10.0}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 9.83013, U_high 23.2588, U_drop 1.06322, I_line 0.105956, U_lamp 3.27137, I_lamp 0.406208, P_supply 1.96027, P_line 0.112659, P_xfmr 0.505346, P_lamps 1.3289, eff 0.677915, lumens 0.232, light_pct 0.7526, T_lamp 1667.02
+     check closure            ok     value 9.91080248749294e-05     ref None                     rel None tol 0.001, margin 0.901 of tol
+     check steady             ok     value 5.742292164099773e-06    ref None                     rel None tol 1e-05, margin 0.426 of tol
+     check tellegen           ok     value 3.334196036216657e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 1.659076070878086e-07    ref None                     rel None tol 0.0002, margin 0.999 of tol
+     check lamp_ideal         info   value 3.271369683622289        ref 9.211460910956758        rel -6.449e-01 tol None
+     check lamp_series        info   value 3.271369683622289        ref 3.6696190543582037       rel -1.085e-01 tol None
+     check lamp_magnetising   info   value 3.271369683622289        ref 3.265421241822753        rel +1.822e-03 tol None
+     closed[ideal]: U 9.211461, T 2448.64, I_line 0.1797937, P_lamps 6.624641, P_line 0.3243723, R_lamp 25.61679
+     closed[series]: U 3.669619, T 1739.893, I_line 0.1081478, P_lamps 1.587444, P_line 0.1173628, R_lamp 16.96577
+     closed[magnetising]: U 3.265421, T 1665.904, I_line 0.105882, P_lamps 1.325163, P_line 0.1124965, R_lamp 16.09307, B1 0.08586583, B2 0.04558656, mu1 1759.253, mu2 1656.132
+  p12 ('xfmr', 47.0, 1): 42 frames, 14.5 kB; tau_filament 0.03695 s; rheostat {'part': 'phywe_06114_03', 'x': 0.47, 'R': 47.0}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 10.0973, U_high 31.1765, U_drop 3.50329, I_line 0.0744835, U_lamp 5.89751, I_lamp 0.280794, P_supply 2.24231, P_line 0.260947, P_xfmr 0.318578, P_lamps 1.65601, eff 0.738527, lumens 4.275, light_pct 8.873, T_lamp 2075.41
+     check closure            ok     value 0.00013008603333985815   ref None                     rel None tol 0.001, margin 0.870 of tol
+     check steady             ok     value 2.323215716477514e-06    ref None                     rel None tol 1e-05, margin 0.768 of tol
+     check tellegen           ok     value 7.820393396601832e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 3.8703071911005923e-07   ref None                     rel None tol 0.0002, margin 0.998 of tol
+     check lamp_ideal         info   value 5.897510103143724        ref 9.240755727774506        rel -3.618e-01 tol None
+     check lamp_series        info   value 5.897510103143724        ref 6.681065431016939        rel -1.173e-01 tol None
+     check lamp_magnetising   info   value 5.897510103143724        ref 5.87847795933974         rel +3.238e-03 tol None
+     closed[ideal]: U 9.240756, T 2451.519, I_line 0.0900559, P_lamps 3.32873, P_line 0.3814527, R_lamp 25.6529
+     closed[series]: U 6.681065, T 2173.906, I_line 0.07521771, P_lamps 2.010134, P_line 0.2661072, R_lamp 22.2058
+     closed[magnetising]: U 5.878478, T 2073.058, I_line 0.07442167, P_lamps 1.647799, P_line 0.2605045, R_lamp 20.97131, B1 0.09815619, B2 0.06990722, mu1 1780.674, mu2 1723.327
+  p13 ('xfmr', 47.0, 2): 42 frames, 14.6 kB; tau_filament 0.07495 s; rheostat {'part': 'phywe_06114_03', 'x': 0.47, 'R': 47.0}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 9.85612, U_high 24.6753, U_drop 4.78118, I_line 0.101653, U_lamp 3.03301, I_lamp 0.389758, P_supply 2.15212, P_line 0.486037, P_xfmr 0.471571, P_lamps 1.18218, eff 0.549308, lumens 0.1524, light_pct 0.529, T_lamp 1620.68
+     check closure            ok     value 9.724383310135134e-05    ref None                     rel None tol 0.001, margin 0.903 of tol
+     check steady             ok     value 6.009102771221734e-06    ref None                     rel None tol 1e-05, margin 0.399 of tol
+     check tellegen           ok     value 2.4136043475063e-13      ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 6.230729632466286e-07    ref None                     rel None tol 0.0002, margin 0.997 of tol
+     check lamp_ideal         info   value 3.0330150892656955       ref 7.841332314883339        rel -6.132e-01 tol None
+     check lamp_series        info   value 3.0330150892656955       ref 3.392776920819998        rel -1.060e-01 tol None
+     check lamp_magnetising   info   value 3.0330150892656955       ref 3.0283190779507763       rel +1.551e-03 tol None
+     closed[ideal]: U 7.841332, T 2306.888, I_line 0.1644013, P_lamps 5.156496, P_line 1.271238, R_lamp 23.84817
+     closed[series]: U 3.392777, T 1689.813, I_line 0.1036005, P_lamps 1.405973, P_line 0.5048241, R_lamp 16.37434
+     closed[magnetising]: U 3.028319, T 1619.773, I_line 0.10159, P_lamps 1.17933, P_line 0.4854209, R_lamp 15.55242, B1 0.08780325, B2 0.04271981, mu1 1763.398, mu2 1648.625
+  p14 ('xfmr', 100.0, 1): 42 frames, 14.5 kB; tau_filament 0.04058 s; rheostat {'part': 'phywe_06114_03', 'x': 1.0, 'R': 100.0}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 10.1356, U_high 32.152, U_drop 7.07875, I_line 0.0707631, U_lamp 5.38705, I_lamp 0.267109, P_supply 2.23994, P_line 0.500934, P_xfmr 0.29391, P_lamps 1.43896, eff 0.642409, lumens 2.839, light_pct 6.257, T_lamp 2006.8
+     check closure            ok     value 0.00015536899731437222   ref None                     rel None tol 0.001, margin 0.845 of tol
+     check steady             ok     value 6.128466806426034e-06    ref None                     rel None tol 1e-05, margin 0.387 of tol
+     check tellegen           ok     value 5.563132150388612e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 6.308764075591648e-07    ref None                     rel None tol 0.0002, margin 0.997 of tol
+     check lamp_ideal         info   value 5.387048228569568        ref 8.227142456661017        rel -3.452e-01 tol None
+     check lamp_series        info   value 5.387048228569568        ref 6.076873987116793        rel -1.135e-01 tol None
+     check lamp_magnetising   info   value 5.387048228569568        ref 5.37220598100334         rel +2.763e-03 tol None
+     closed[ideal]: U 8.227142, T 2348.305, I_line 0.0844227, P_lamps 2.778223, P_line 0.712965, R_lamp 24.36301
+     closed[series]: U 6.076874, T 2098.763, I_line 0.07137503, P_lamps 1.734945, P_line 0.5096152, R_lamp 21.28506
+     closed[magnetising]: U 5.372206, T 2004.862, I_line 0.07071371, P_lamps 1.432853, P_line 0.5002154, R_lamp 20.14206, B1 0.09973934, B2 0.06409242, mu1 1782.654, mu2 1708.338
+  p15 ('xfmr', 100.0, 2): 42 frames, 14.7 kB; tau_filament 0.08508 s; rheostat {'part': 'phywe_06114_03', 'x': 1.0, 'R': 100.0}; leakage {'T1': [0.01568231, 0.2518971], 'T2': [0.2518971, 0.01568231]}
+     meas: U_supply 9.9048, U_high 26.6393, U_drop 9.5404, I_line 0.0953711, U_lamp 2.69977, I_lamp 0.365759, P_supply 2.33333, P_line 0.909913, P_xfmr 0.425018, P_lamps 0.987499, eff 0.423215, lumens 0.07817, light_pct 0.3023, T_lamp 1551.91
+     check closure            ok     value 9.861028923362791e-05    ref None                     rel None tol 0.001, margin 0.901 of tol
+     check steady             ok     value 4.9061105063090875e-06   ref None                     rel None tol 1e-05, margin 0.509 of tol
+     check tellegen           ok     value 2.025514786693975e-13    ref None                     rel None tol 1e-06, margin 1.000 of tol
+     check energy             ok     value 9.230127376260543e-07    ref None                     rel None tol 0.0002, margin 0.995 of tol
+     check lamp_ideal         info   value 2.6997718474157537       ref 6.277098018827205        rel -5.699e-01 tol None
+     check lamp_series        info   value 2.6997718474157537       ref 3.0140503274874577       rel -1.043e-01 tol None
+     check lamp_magnetising   info   value 2.6997718474157537       ref 2.696217515187291        rel +1.318e-03 tol None
+     closed[ideal]: U 6.277098, T 2124.171, I_line 0.1453317, P_lamps 3.649042, P_line 2.112859, R_lamp 21.59578
+     closed[series]: U 3.01405, T 1616.925, I_line 0.0971076, P_lamps 1.170748, P_line 0.9433138, R_lamp 15.51914
+     closed[magnetising]: U 2.696218, T 1551.146, I_line 0.09532177, P_lamps 0.9854829, P_line 0.9089372, R_lamp 14.75335, B1 0.09065048, B2 0.03868583, mu1 1768.941, mu2 1635.731
+
+(c) the README's table against the atlas (each cell: direct / through the transformers)
+  README.md: 8 rows, 0 cells off
+  README.ru.md: 8 rows, 0 cells off
+
+  prose: direct 47 Ω U_lamp 2.457 V, U_supply 10.63 V, light 0.189 %, P_line 1.419 W, P_lamps 0.4269 W; xfmr 47 Ω U_lamp 5.898 V, light 8.87 %, P_line 0.2609 W
+  xfmr 47 Ω 1 lamp lamp_ideal: 9.241 V
+  xfmr 47 Ω 1 lamp lamp_series: 6.681 V
+  largest |run/closed − 1|: ('xfmr', 0.0, 1) lamp_magnetising 3.84e-03; ('xfmr', 10.0, 1) lamp_magnetising 3.68e-03; ('xfmr', 47.0, 1) lamp_magnetising 3.24e-03; ('xfmr', 100.0, 1) lamp_magnetising 2.76e-03
+  direct points' |run/closed − 1|: 0/1 4.9e-04, 0/2 8.9e-04, 10/1 2.6e-04, 10/2 2.1e-04, 47/1 1.5e-07, 47/2 2.7e-05, 100/1 3.0e-05, 100/2 3.5e-05
+  xfmr points' |run/closed − 1|: 0/1 3.8e-03, 0/2 1.9e-03, 10/1 3.7e-03, 10/2 1.8e-03, 47/1 3.2e-03, 47/2 1.6e-03, 100/1 2.8e-03, 100/2 1.3e-03
+  the filament's ripple (T_max − T_min)/2 per point: 
+
+(d) sizes (gzip, decimal MB)
+  atlas explore         3.348 MB  CPU    1346 s
+  atlas resonance       4.324 MB  CPU    2003 s
+  atlas transformer     1.612 MB  CPU    1166 s
+  atlas line            0.206 MB  CPU     710 s
+  atlas lab.rlc         1.632 MB  CPU       4 s
+  atlas lab.period      0.497 MB  CPU     636 s
+  atlas lab.ratio       0.483 MB  CPU    1043 s
+  atlas lab.currents    0.140 MB  CPU     114 s
+  recording free        0.037 MB
+  recording iron        0.038 MB
+  recording transformer   0.045 MB
+  world 12.362 MB against the target 12 MB and the limit 25 MB; the line atlas 0.206 MB (design §6: 0.25 MB), largest point 14.7 kB; CPU of the build 1.95 h
+
+(e) 16 points written to /out/c02_line_points.json

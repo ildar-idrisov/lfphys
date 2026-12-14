@@ -1,0 +1,17 @@
+== (1) test_s46_line.py, no build
+..................sssssssssssssssss                                      [100%]
+=========================== short test summary info ============================
+SKIPPED [17] s46_oscillating_circuit/tests/test_s46_line.py:31: the line through the transformers: needs the built atlas or LFVIZ_S46_SLOW=1
+18 passed, 17 skipped in 61.05s (0:01:01)
+== (2) on the built set
+............................................                             [100%]
+44 passed, 13 deselected in 35.83s
+== (3) i18n
+.........................................................                [100%]
+============================= slowest 5 durations ==============================
+146.26s call     tests/test_i18n.py::test_every_text_a_world_sends_is_translated[s46_oscillating_circuit]
+14.89s call     tests/test_i18n.py::test_every_msgid_of_the_code_is_translated[ru]
+10.35s call     tests/test_i18n.py::test_unused_catalogue_entries_are_reported
+10.16s call     tests/test_i18n.py::test_every_msgid_has_formats_the_player_renders
+5.90s call     tests/test_i18n.py::test_a_msgid_built_at_run_time_names_its_msgids
+57 passed, 54 deselected in 187.92s (0:03:07)

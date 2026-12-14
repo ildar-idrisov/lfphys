@@ -6,8 +6,8 @@
 // displays; the oscilloscope (player/js/scope.js) with the world's own settings, fed the world's `scope` samples (the
 // instrument's trace); on the «Resonance» screen beside them the resonance curve: the rms current the world computed at
 // each frequency up to the one shown (an axis point: setAxis's frames), nothing drawn between two computed frequencies.
-// Three benches: the ring (a capacitor switched onto the coil), the series circuit on the generator, the transformer on
-// the school's supply. Drawing only: every number is the run's.
+// Four benches: the ring (a capacitor switched onto the coil), the series circuit on the generator, the transformer on
+// the school's supply, the power line (step W46b). Drawing only: every number is the run's (the lamps' glass too).
 import { t } from "/static/js/i18n.js";
 import { el, fmt, fresh2d } from "/static/js/ui.js";
 import { compose, createSchematic, siText } from "/static/js/schematic.js";
@@ -193,6 +193,57 @@ export const LAYOUT_XFMR = {
   margin: 1.6,
 };
 
+// --- the power line: LD's «Overhead line model» VP3.4.5.8 (step W46b): the supply, the step-up transformer, the line (a
+// resistor in each conductor, its capacitance), the step-down transformer, the lamp; the scope's one probe, CH1 on the
+// lamp, its ground lead to the earth (a second probe's reference on the supply would short the line's back conductor
+// through the scope's chassis). The line's 14 pF carries at most 0.26 µA, and the lamp the current drawn on its leads
+// and beside it on T2's winding (or the line's resistors): no current labels (review R-S4c V2). The bench is
+// about 25 units wide, so on a wide screen it is drawn above the scope, not beside it -------------------------------------
+export const LAYOUT_LINE = {
+  ...merge({
+    points: { up: [0, 0.8], un: [0, 3.6], sa: [0, 0], sb: [0, 4.4], ls: [8.8, 0], lsb: [8.8, 4.4], lc: [13, 0],
+              lcb: [13, 4.4], clt: [13, 1.4], clb: [13, 3.0], la: [21.2, 0], lbp: [21.2, 4.4], l1t: [21.2, 0.8],
+              l1b: [21.2, 3.6], p1u: [24.6, 0], jb: [24.6, 4.4], p1t: [24.6, 1.4], p1b: [24.6, 3.0], g1: [24.6, 5.4] },
+    wires: [{ path: ["up", "sa"] }, { path: ["un", "sb"] }, { path: ["lc", "clt"] }, { path: ["clb", "lcb"] },
+            { path: ["la", "l1t"] }, { path: ["l1b", "lbp"] }, { path: ["la", "p1u", "p1t"] }, { path: ["p1b", "jb"] },
+            { path: ["lbp", "jb"] }, { path: ["jb", "g1"], element: "GND1" }],
+    parts: [{ id: "AC", kind: "ac_source", from: "up", to: "un", label: "AC", side: -1 },
+            { id: "CL", kind: "capacitor", from: "clt", to: "clb", label: "C", side: -1, arrow: false },
+            { id: "LP1", kind: "lamp", from: "l1t", to: "l1b", label: "L", side: 1, arrow: false },
+            { id: "P1", kind: "box", from: "p1t", to: "p1b", label: "CH1", side: 1, arrow: false },
+            { id: "PE", kind: "earth", at: "g1" }],
+    netLabels: { sa: "sa", la: "la" } }),
+  probes: [{ id: "CH1", at: "p1t", color: "#e0b000" }],
+  undrawn: ["ISO", "ISO2"],
+  slots: {
+    tr: { choices: {
+      direct: { wires: [{ path: ["sa", "ls"], element: "W1" }, { path: ["lsb", "sb"], element: "W2" },
+                        { path: ["lc", "la"], element: "W5" }, { path: ["lbp", "lcb"], element: "W6" }] },
+      xfmr: {
+        points: { t1a: [5.4, 0.8], t1b: [5.4, 3.6], t1c: [6.8, 0.8], t1d: [6.8, 3.6], t1p: [5.4, 0], t1pb: [5.4, 4.4],
+                  t1s: [6.8, 0], t1sb: [6.8, 4.4], t2a: [16, 0.8], t2b: [16, 3.6], t2c: [17.4, 0.8], t2d: [17.4, 3.6],
+                  t2p: [16, 0], t2pb: [16, 4.4], t2s: [17.4, 0], t2sb: [17.4, 4.4] },
+        wires: [{ path: ["sa", "t1p"], element: "W1" }, { path: ["t1pb", "sb"], element: "W2" }, { path: ["t1p", "t1a"] },
+                { path: ["t1b", "t1pb"] }, { path: ["t1c", "t1s"] }, { path: ["t1d", "t1sb"] },
+                { path: ["t1s", "ls"], element: "W7" }, { path: ["lsb", "t1sb"], element: "W8" },
+                { path: ["lc", "t2p"], element: "W9" }, { path: ["t2pb", "lcb"], element: "W10" },
+                { path: ["t2p", "t2a"] }, { path: ["t2b", "t2pb"] }, { path: ["t2c", "t2s"] }, { path: ["t2d", "t2sb"] },
+                { path: ["t2s", "la"], element: "W5" }, { path: ["lbp", "t2sb"], element: "W6" }],
+        parts: [{ id: "T1", kind: "transformer_core", pins: { a1: "t1a", b1: "t1b", a2: "t1c", b2: "t1d" }, core: "closed",
+                  label: "T1", windings: ["N₁", "N₂"] },
+                { id: "T2", kind: "transformer_core", pins: { a1: "t2a", b1: "t2b", a2: "t2c", b2: "t2d" }, core: "closed",
+                  label: "T2", windings: ["N₁", "N₂"] }] } } },
+    line: { choices: {
+      r0: { wires: [{ path: ["ls", "lc"], element: "W3" }, { path: ["lcb", "lsb"], element: "W4" }] },
+      r: { points: { ra: [10.6, 0], rb: [10.6, 4.4] },
+           wires: [{ path: ["ls", "ra"], element: "W3" }, { path: ["rb", "lsb"], element: "W4" }],
+           parts: [{ id: "RL1", kind: "resistor", from: "ra", to: "lc", label: "R", side: -1 },
+                   { id: "RL2", kind: "resistor", from: "lcb", to: "rb", label: "R", side: 1 }] } } },
+  },
+  scale: { I: 0.25 },
+  margin: 2.0,
+};
+
 let STYLE = false;
 function addStyle() {
   if (STYLE) return;
@@ -202,6 +253,11 @@ function addStyle() {
 .s46-right { display: flex; flex-direction: column; flex: 1 1 45%; min-width: 0; min-height: 0; gap: 4px; }
 .s46-plot { flex: 0 0 38%; min-height: 90px; position: relative; }
 .s46-plot canvas { width: 100%; height: 100%; display: block; }
+.s46-life { margin: 0 0 4px; padding: 4px 8px; border: 1px solid #c0392b; border-left-width: 4px; border-radius: 4px;
+  color: #c0392b; font-weight: 600; font-size: 13px; line-height: 1.3; }
+/* a refused point keeps the previous point's view (the player does not call the view): its life state must not stay
+   under the refusal (step W46c, the screenshot review of demo5; :has() is Baseline since December 2023) */
+.dm-stage:has(.dm-refusal:not([hidden])) .s46-life { display: none; }
 @media (max-width: 999px) {
   .dm-stage:has(> .s46-c) { aspect-ratio: auto; max-height: none; }
   .dm-stage > div.s46-c { flex: none; min-height: 0; }
@@ -209,6 +265,23 @@ function addStyle() {
     margin: 0; opacity: 1; font-size: 12.5px; line-height: 1.25; padding: 3px 10px; gap: 1px 8px; max-height: 13vh;
     overflow-y: auto; }
 }`));
+}
+
+// a duration in two significant digits: «38 s», «1.8 min», «5.6 h» (the estimate is an order of magnitude)
+function dur(sec) {
+  if (sec < 90) return `${fmt(sec, ".2g")} ${t("s")}`;
+  if (sec < 5400) return `${fmt(sec / 60, ".2g")} ${t("min")}`;
+  if (sec < 172800) return `${fmt(sec / 3600, ".2g")} ${t("h")}`;
+  if (sec < 3.15576e7) return t("{v} days", { v: fmt(sec / 86400, ".2g") });
+  return t("{v} years", { v: fmt(sec / 3.15576e7, ".2g") });
+}
+
+// the power line's state (review R-E4c P1): the life's range over the assumed temperature of the filament at its
+// rating, 2300–2700 K; shown when its shorter end is under the demonstration time
+function lifeState(L) {
+  if (L.lo_melts) return t("A real bulb may burn out here at once (its filament at the rating assumed at 2700 K) or within {hi} (2300 K assumed): estimated from tungsten's evaporation", { hi: dur(L.hi_s) });
+  if (L.hi_s < L.demo_s) return t("A real bulb burns out here within {lo}–{hi} (estimated from tungsten's evaporation; its filament at the rating assumed at 2300–2700 K)", { lo: dur(L.lo_s), hi: dur(L.hi_s) });
+  return t("A real bulb may burn out here: its life is estimated at {lo} to {hi} (from tungsten's evaporation; its filament at the rating assumed at 2300–2700 K)", { lo: dur(L.lo_s), hi: dur(L.hi_s) });
 }
 
 function localReading(s) {
@@ -224,7 +297,10 @@ export function createView(ctx) {
   const plotCv = el("canvas", { class: "s46-curve", role: "img", "aria-label": t("Resonance curve") });
   const plotBox = el("div", { class: "s46-plot", hidden: true }, plotCv);
   const right = el("div", { class: "s46-right" }, scopeBox, plotBox);
-  const left = el("div", { class: "s46-left", style: { display: "flex", flexDirection: "column", flex: "1 1 55%", minWidth: "0", minHeight: "0" } }, sch.el);
+  // the power line's state «a real bulb may burn out …» (the owner's choice of 2026-12-13, reviews R-S4d P1, R-E4c P1):
+  // the shorter end of the filament's life estimate (2700 K assumed) melting or under the demonstration time
+  const lifeBox = el("div", { class: "s46-life", role: "status", hidden: true });
+  const left = el("div", { class: "s46-left", style: { display: "flex", flexDirection: "column", flex: "1 1 55%", minWidth: "0", minHeight: "0" } }, lifeBox, sch.el);
   const center = el("div", { class: "s46-c" }, left, right);
   const on = Object.fromEntries(OVERLAYS.map((o) => [o.id, o.default]));
   let header = null, shown = null, narrow = false, phone = false, scope = null, dt = 0, bench = "ring";
@@ -233,6 +309,8 @@ export function createView(ctx) {
   let ringRows = [];
   const apply = () => {
     sch.setVoltages(on.voltages);
+    const stack = narrow || bench === "line";     // the power line's wide bench above its scope (review R-S4c V2)
+    center.style.flexDirection = stack ? "column" : "row";
     const band = ctx.screen === "watch" && !phone ? WATCH_BAND : 0;
     center.style.paddingBottom = band ? `${band}px` : "";
     const curve = bench === "series";
@@ -245,13 +323,14 @@ export function createView(ctx) {
       if (scope) Object.assign(scope.el.firstChild.style, { minHeight: "0", height: `${PHONE_SCOPE}px`, flex: "none" });
     } else {
       center.style.height = ""; sch.el.style.height = ""; scopeBox.style.height = ""; plotBox.style.height = "";
-      plotBox.style.flex = ""; left.style.flex = "1 1 55%"; right.style.flex = "1 1 45%";
+      plotBox.style.flex = ""; left.style.flex = bench === "line" ? "1 1 42%" : "1 1 55%";
+      right.style.flex = bench === "line" ? "1 1 58%" : "1 1 45%";
       if (scope) Object.assign(scope.el.firstChild.style, { minHeight: "110px", height: "", flex: "1 1 auto" });
     }
   };
   new ResizeObserver(() => {
     const n = center.clientWidth < NARROW, ph = matchMedia("(max-width: 999px)").matches;
-    center.style.flexDirection = n ? "column" : "row";
+    center.style.flexDirection = n || bench === "line" ? "column" : "row";
     if (n !== narrow || ph !== phone) { narrow = n; phone = ph; apply(); }
     drawCurve();
   }).observe(center);
@@ -316,7 +395,10 @@ export function createView(ctx) {
       perF.clear(); ringRows = []; scopeSig = null;
       const c = h.circuit || {}, S = h.scope || {}, B = h.bench || {};
       bench = S.bench || "ring";
-      const base = bench === "ring" ? LAYOUT_RING : bench === "series" ? LAYOUT_SERIES : LAYOUT_XFMR;
+      const life = bench === "line" ? B.life : null;
+      lifeBox.hidden = !(life && (life.lo_melts || (life.lo_s !== null && life.lo_s < life.demo_s)));
+      if (!lifeBox.hidden) lifeBox.textContent = lifeState(life);
+      const base = bench === "ring" ? LAYOUT_RING : bench === "series" ? LAYOUT_SERIES : bench === "line" ? LAYOUT_LINE : LAYOUT_XFMR;
       const L = compose(base, c.slots || {});
       const relabel = (id, patch) => { const k = L.parts.findIndex((q) => q.id === id); if (k >= 0) L.parts[k] = { ...L.parts[k], ...patch }; };
       if (bench === "ring") {
@@ -329,6 +411,15 @@ export function createView(ctx) {
         relabel("L1", { value: (B.coil || "").replace("_", " "), core: B.core === "closed" ? "closed" : "none" });
         relabel("R1", { value: B.R ? siText(B.R, "Ω", 3) : undefined });
         relabel("G", { value: `${fmt(B.Vpp, ".3g")} ${t("Vpp")}` });
+      } else if (bench === "line") {
+        const nl = String(B.N_low || "");
+        relabel("T1", { windings: [nl, "1000"] });         // 562 13 (A–E 250 or A–M 125 turns) : 562 15
+        relabel("T2", { windings: ["1000", nl] });
+        if (B.R_line) { relabel("RL1", { value: siText(B.R_line, "Ω", 3) }); relabel("RL2", { value: siText(B.R_line, "Ω", 3) }); }
+        relabel("LP1", { value: "2.5 V 0.1 A" });  // i18n-msgids: "2.5 V 0.1 A"
+        // on a phone the supply's and the line capacitance's values are left to the header and the drawer (room)
+        if (!phone) relabel("CL", { value: siText(B.C_line, "F", 2) });
+        if (!phone) relabel("AC", { value: `${fmt(B.U_set, ".2g")} ${t("V")} 50 ${t("Hz")}` });
       } else {
         relabel("T", { windings: [String(B.N1), String(B.N2)], value: `${(B.primary || "").replace("_", " ")} : ${(B.secondary || "").replace("_", " ")}` });
         relabel("RL", { value: { r100: "100 Ω", r10: "10 Ω", r1: "1 Ω" }[B.load] });  // i18n-msgids: "100 Ω" "10 Ω" "1 Ω"
@@ -343,14 +434,15 @@ export function createView(ctx) {
       if (meta.type !== "scope" || !blobs || !blobs.s) return;
       const r = Float64Array.from(blobs.s);
       if (bench === "series") { perF.set(meta.f, r); return; }
-      if (dt > 0) for (let k = 0; k < r.length; k += 3) r[k] = Math.round(r[k] / dt) * dt;
-      if (scope) scope.push(r, 3);
+      const nc = ((header && header.scope && header.scope.channels) || [0, 0]).length + 1;   // t, then each channel
+      if (dt > 0) for (let k = 0; k < r.length; k += nc) r[k] = Math.round(r[k] / dt) * dt;
+      if (scope) scope.push(r, nc);
     },
     render(frame, tt) {
       if (!header || !frame) return;
       shown = frame;
       const readings = Object.fromEntries(Object.entries(frame.readings || {}).map(([k, v]) => [k, localReading(v)]));
-      sch.setState({ i: frame.circuit.i, v: frame.circuit.v, lamps: {}, switches: frame.switches || {}, blown: {}, readings });
+      sch.setState({ i: frame.circuit.i, v: frame.circuit.v, lamps: frame.lamps || {}, switches: frame.switches || {}, blown: {}, readings });
       if (bench === "series") {
         const f = frame.meas ? frame.meas.f : null;
         const sig = `${f}`;

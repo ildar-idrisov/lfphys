@@ -636,6 +636,13 @@ export function createSchematic({ layout = null, title = null } = {}) {
         if (lamp && lamp.level > 0) {  // the glass: the colour and the brightness the world computed (display scale)
           const [cr, cg, cb] = (lamp.rgb || [1, 0.8, 0.4]).map((c) => Math.round(255 * Math.max(0, Math.min(1, c))));
           g.fillStyle = `rgba(${cr},${cg},${cb},${Math.max(0, Math.min(1, lamp.level))})`; g.beginPath(); g.arc(0, 0, r, 0, 2 * Math.PI); g.fill();
+          if (lamp.level > 1) {  // brighter than the display's full scale (an over-driven lamp, S46): a glow beyond the
+            // glass, its radius growing with log₁₀ of the level (×10: 1.45 r, ×100: 1.9 r, capped at ×1000)
+            const R = r * (1 + 0.45 * Math.min(Math.log10(lamp.level), 3));
+            const gr = g.createRadialGradient(0, 0, r, 0, 0, R);
+            gr.addColorStop(0, `rgba(${cr},${cg},${cb},0.75)`); gr.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+            g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R, 0, 2 * Math.PI); g.arc(0, 0, r, 0, 2 * Math.PI, true); g.fill();
+          }
         }
         g.beginPath(); g.arc(0, 0, r, 0, 2 * Math.PI); g.stroke();
         const c = r * Math.SQRT1_2; g.beginPath(); g.moveTo(-c, -c); g.lineTo(c, c); g.moveTo(-c, c); g.lineTo(c, -c); g.stroke();
