@@ -1,0 +1,2 @@
+h = 0.2: grid (200, 200); split (E0 dt = 0.0125) against Chebyshev midpoint (T/400): 1.695e-04
+h = 0.1: grid (400, 400); split (E0 dt = 0.0125) against Chebyshev midpoint (T/400): 1.778e-04

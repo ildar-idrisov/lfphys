@@ -1,0 +1,25 @@
+28 quotations (23 distinct): 15 found, 0 missing, 8 the design's own names
+  found in plan.txt: «Time-dependent Aharonov–Bohm flux in a real double slit»
+  found in plan.txt: «…»
+  found in plan.txt: «medium–high»
+  found in plan.txt: «settles a live dispute»
+  found in sv2013_sv2013.raw.txt, sv2013_sv2013.txt: «only have whatever static AB-phase shift existed before»
+  found in rcm2019_rcm2019.raw.txt, rcm2019_rcm2019.txt: «is a formidable numerical task which is beyond the scope of this
+  calculation»
+  found in jps183_jps183.raw.txt, jps183_jps183.txt: «with increasing electric current
+  through this coil, a continuous movement of the interfe…»
+  found in plan.txt: «the effect exists»
+  found in bach2013_bach2013.raw.txt, bach2013_bach2013.txt: «two 50-nm-wide slits with a center-to-center separation of 280 nm»
+  found in bach2013_bach2013.raw.txt, bach2013_bach2013.txt: «100-nm-thin silicon-nitride membrane»
+  found in fastcoil2014_fastcoil2014.raw.txt, fastcoil2014_fastcoil2014.txt: «with the rise time of order of 10 ns»
+  found in wang2008_wang2008.raw.txt, wang2008_wang2008.txt: «pulses of up to 20 A and as short as 3 ps»
+  found in beaurepaire1996_beaurepaire1996.txt: «The magnetization of the film drops
+rapidly during the first picosecond»
+  found in caprez2007_caprez2007.raw.txt, caprez2007_caprez2007.txt: «±0.1 ns»
+  found in scene_py.txt: «a flux tube may be
+changed: its field is a thin solenoid»
+own names: «When is the Aharonov–Bohm phase acquired?», «ramp time against transit time and
+packet length», «When is the Aharonov–Bohm phase acquired? A flux switched during the
+flight», «Switch time», «Ramp», «Real interferometers», «time-dependent AB: magnetic and electric», «computes
+   the observable that the published formulas disagree on; the TDSE follows the first-order line integral; four
+   literal readings are excluded for this geometry»

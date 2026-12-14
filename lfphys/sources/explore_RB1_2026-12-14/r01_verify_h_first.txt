@@ -1,0 +1,3 @@
+# first run 2026-12-14 (the same code, then as runs/dbg3.py — kept — ~5 min); a re-run of r01_verify_h.py is queued under the heavy lock and writes r01_verify_h.txt
+h = 0.2: grid (200, 200); split (E0 dt = 0.0125) against Chebyshev midpoint (T/400): 1.695e-04
+h = 0.1: grid (400, 400); split (E0 dt = 0.0125) against Chebyshev midpoint (T/400): 1.778e-04

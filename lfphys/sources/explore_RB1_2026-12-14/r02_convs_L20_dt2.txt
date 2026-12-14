@@ -1,0 +1,24 @@
+# r02_delay  mode=convs  h=0.2  E0 dt=0.05  grid 321x255 = 81855 points; a=4 d=16 w=2 V0=3E0 L=20.0 sx=20 sz=1.5 edge=0.2 mark edge e_m=1.0  theta=180.0 deg
+# z_src=-8.75  screen half-width 26.00  t_end<= 14.76 (5828 steps)
+base: steps 5000  cpu 74.5 s  norm+absorbed-1 = -1.11e-15  on screen 0.162374  crossings 1.25e-15 (spin term 1.25e-15)
+paths: cpu A 27.1 s, B 27.1 s; |I| / P0 (L2 over the screen) 0.057
+unmarked self-fit: cA 1.000000 cB 1.000000 gamma 1.000000 V 1.000000 res 5.0e-16
+separation s(t) = share of psi_A on x > 0 at z_c: 9.0: 8.14e-03, 12.0: 1.73e-02, 18.0: 6.62e-02
+fringe period near the axis (unmarked, Hann window +-2 periods): 1.176 lambda, V_F0 = 0.9865
+
+run | V_F tot, +x, -x (windowed Fourier visibility near the axis / the unmarked one) | fringe phase shift tot (deg)
+unmarked             | 1.0000, 1.0000, 1.0000 | +0.0
+mark@-2              | 0.0001, 1.0000, 0.9986 | +0.0
+mark@9               | 0.0004, 1.0000, 0.9986 | +0.0
+mark@18              | 0.3224, 0.9757, 0.7588 | -0.0
+unmark@12            | 0.9995, 0.9996, 0.9996 | -0.0
+tilt@-2              | 0.7067, 0.9998, 0.9989 | -90.0
+
+run | z_c of the event(s) | s at the last event | V_tot (gamma) | V_+x (gamma) | V_-x (gamma) | fit residual tot | crossings BST / with spin term | crossings' mean z_c | <t>_tot - <t>_0, <t>_+x - <t>_-x | cpu s | norm+abs-1
+unmarked             | - | nan | 1.0000 (+1.0000) | 1.0000 (+0.5000) | 1.0000 (+0.5000) | 5.0e-16 | 1.254e-15 / 1.254e-15 | 17.7 | +0.00e+00, +0.00e+00 | 75 | -1.1e-15
+mark@-2              | -2.0 | nan | 0.0005 (-0.0005) | 1.0000 (+0.5000) | 1.0010 (-0.5005) | 6.4e-04 | 9.135e-16 / 1.056e-15 | 16.8 | -1.80e-05, +4.46e-05 | 93 | -4.4e-14
+mark@9               | 9.0 | 8.14e-03 | 0.0065 (-0.0065) | 1.0087 (+0.5048) | 1.0232 (-0.5112) | 5.4e-03 | 1.015e-15 / 1.070e-15 | 17.2 | -8.47e-06, +8.13e-03 | 78 | -1.3e-14
+mark@18              | 18.0 | 6.62e-02 | 0.7360 (+0.7360) | 1.1215 (+0.5640) | 0.3460 (+0.1720) | 1.7e-02 | 1.149e-15 / 1.147e-15 | 17.0 | +6.65e-05, +2.20e-02 | 70 | -3.3e-16
+unmark@12            | 12.0 | 1.73e-02 | 0.9399 (+0.9399) | 0.9399 (+0.4700) | 0.9399 (+0.4700) | 1.2e-02 | 8.981e-16 / 1.038e-15 | 16.9 | -8.28e-05, -6.73e-08 | 89 | -3.9e-14
+tilt@-2              | -2.0 | nan | 0.0005 (-0.0005) | 0.7070 (+0.3535) | 0.7080 (-0.3540) | 4.0e-02 | 3.989e-04 / 1.154e-03 | 14.9 | -1.80e-05, +3.15e-05 | 71 | -8.4e-14
+# total cpu (this process) 79 s

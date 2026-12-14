@@ -1,0 +1,63 @@
+Time scales of the line-integral AB phase in real electron set-ups (see --help)
+
+set-up                                           E   v (m/s)    lambda        d      d/2v f_c=2v/(2pi d) t src->flux t flux->det
+Bach 2013 double slit (no flux)                600 1.452e+07 5.005e-11 2.80e-07 9.645e-15      1.650e+13   3.238e-08   3.445e-08   [d, E from the paper; distances ~ (estimate)]
+Moellenstedt-Bayh biprism, 12 um coil        4e+04 1.121e+08 6.016e-12 3.00e-05 1.338e-13      1.190e+12   2.675e-09   2.675e-09   [coil 12 um (1962); E, d, distances estimate]
+Tonomura 1986 toroid                       1.5e+05 1.902e+08 2.957e-12 1.00e-05 2.629e-14      6.053e+12   1.578e-09   2.629e-09   [toroid ~6 um; E, d estimate]
+Becker 2019 Ni rod, 60 keV                   6e+04 1.338e+08 4.866e-12 2.00e-06 7.475e-15      2.129e+13   2.243e-09   3.738e-09   [E from the paper; d estimate]
+Becker 2019 Ni rod, 300 keV                  3e+05 2.328e+08 1.969e-12 2.00e-06 4.296e-15      3.705e+13   1.289e-09   2.148e-09   [E from the paper; d estimate]
+point projection 100 eV, 1 um ring             100 5.930e+06 1.226e-10 1.00e-06 8.432e-14      1.888e+12   1.686e-11   1.686e-08   [all estimate]
+slow electrons 1 eV, 1 um ring                   1 5.931e+05 1.226e-09 1.00e-06 8.430e-13      1.888e+11   1.686e-09   1.686e-07   [all estimate]
+
+Fraction F of the static shift for a sudden switch-on at dt relative to the passage (line integral):
+set-up                                        -10 ns       -1 ns       -1 ps           0       +1 ps       +1 ns      +10 ns
+Bach 2013 double slit (no flux)            1.000e+00   1.000e+00   9.969e-01   5.000e-01   3.070e-03   3.070e-06   3.070e-07
+Moellenstedt-Bayh biprism, 12 um coil      1.000e+00   1.000e+00   9.577e-01   5.000e-01   4.233e-02   4.258e-05   4.258e-06
+Tonomura 1986 toroid                       1.000e+00   1.000e+00   9.916e-01   5.000e-01   8.367e-03   8.369e-06   8.369e-07
+Becker 2019 Ni rod, 60 keV                 1.000e+00   1.000e+00   9.976e-01   5.000e-01   2.379e-03   2.379e-06   2.379e-07
+Becker 2019 Ni rod, 300 keV                1.000e+00   1.000e+00   9.986e-01   5.000e-01   1.367e-03   1.367e-06   1.367e-07
+point projection 100 eV, 1 um ring         1.000e+00   1.000e+00   9.732e-01   5.000e-01   2.678e-02   2.684e-05   2.684e-06
+slow electrons 1 eV, 1 um ring             1.000e+00   9.997e-01   7.770e-01   5.000e-01   2.230e-01   2.683e-04   2.683e-05
+
+A sinusoidal flux at frequency f is followed with the factor exp(-omega d/2v) (line integral):
+Bach 2013 double slit (no flux)          1e+09 Hz: 1; 1e+12 Hz: 0.941; 1e+13 Hz: 0.546; 1e+14 Hz: 0.00233
+Moellenstedt-Bayh biprism, 12 um coil    1e+09 Hz: 0.999; 1e+12 Hz: 0.432; 1e+13 Hz: 0.000224; 1e+14 Hz: 3.16e-37
+Tonomura 1986 toroid                     1e+09 Hz: 1; 1e+12 Hz: 0.848; 1e+13 Hz: 0.192; 1e+14 Hz: 6.69e-08
+Becker 2019 Ni rod, 60 keV               1e+09 Hz: 1; 1e+12 Hz: 0.954; 1e+13 Hz: 0.625; 1e+14 Hz: 0.00912
+Becker 2019 Ni rod, 300 keV              1e+09 Hz: 1; 1e+12 Hz: 0.973; 1e+13 Hz: 0.763; 1e+14 Hz: 0.0673
+point projection 100 eV, 1 um ring       1e+09 Hz: 0.999; 1e+12 Hz: 0.589; 1e+13 Hz: 0.005; 1e+14 Hz: 9.83e-24
+slow electrons 1 eV, 1 um ring           1e+09 Hz: 0.995; 1e+12 Hz: 0.00501; 1e+13 Hz: 9.9e-24; 1e+14 Hz: 9.06e-231
+
+Switch times quoted in the sources, against d/2v:
+  micro-coil (Pawliszak et al. 2014)                      1e-08 s; t_switch / (d/2v): 1.04e+06, 7.48e+04, 3.80e+05, 1.34e+06, 2.33e+06, 1.19e+05, 1.19e+04
+  photoconductive switch (Wang et al. 2008)               3e-12 s; t_switch / (d/2v): 3.11e+02, 2.24e+01, 1.14e+02, 4.01e+02, 6.98e+02, 3.56e+01, 3.56e+00
+  laser demagnetisation (Beaurepaire 1996: within ~1 ps)  1e-12 s; t_switch / (d/2v): 1.04e+02, 7.48e+00, 3.80e+01, 1.34e+02, 2.33e+02, 1.19e+01, 1.19e+00
+
+Impulse of the induced field of a sudden switch of one flux quantum h/e at r = d/2 (each path's kinetic
+momentum changes by -q dA = q (h/e)/(2 pi r) along the azimuth; at the slits that is along the beam, of
+opposite sign on the two paths): dp/p and dE = v dp
+  Bach 2013 double slit (no flux)          dp/p = 5.690e-05, dE = 6.824e-02 eV
+  Moellenstedt-Bayh biprism, 12 um coil    dp/p = 6.383e-08, dE = 4.921e-03 eV
+  Tonomura 1986 toroid                     dp/p = 9.413e-08, dE = 2.503e-02 eV
+  Becker 2019 Ni rod, 60 keV               dp/p = 7.745e-07, dE = 8.805e-02 eV
+  Becker 2019 Ni rod, 300 keV              dp/p = 3.133e-07, dE = 1.532e-01 eV
+  point projection 100 eV, 1 um ring       dp/p = 3.904e-05, dE = 7.807e-03 eV
+  slow electrons 1 eV, 1 um ring           dp/p = 3.904e-04, dE = 7.808e-04 eV
+
+Coherence time hbar/dE (energy spreads typical of the sources: estimate) against d/2v:
+  dE = 0.3 eV: tau_c = 2.194e-15 s; tau_c/(d/2v): 2.27e-01, 1.64e-02, 8.34e-02, 2.94e-01, 5.11e-01, 2.60e-02, 2.60e-03
+  dE = 0.7 eV: tau_c = 9.403e-16 s; tau_c/(d/2v): 9.75e-02, 7.03e-03, 3.58e-02, 1.26e-01, 2.19e-01, 1.12e-02, 1.12e-03
+  dE = 1.5 eV: tau_c = 4.388e-16 s; tau_c/(d/2v): 4.55e-02, 3.28e-03, 1.67e-02, 5.87e-02, 1.02e-01, 5.20e-03, 5.21e-04
+
+Published formulas read literally for a switch-on during the flight (emission t=0, passage t_p, detection t_d):
+  line integral: F = step at t_p (width d/2v);  Jing 2017: F = 1 for any switch before t_d;
+  Wakamatsu 2024 (uniform transit average, literal): F = (t_d - t_s)/t_d;  Gao 2025 / Wakamatsu 2026 (flux when the paths begin): F = 0;
+  Singleton-Vagenas / Macdougall-Singleton (no time-dependent part): F = 0.
+  For the set-ups above t_p and t_d - t_p are (s):
+  Bach 2013 double slit (no flux)          t_p = 3.238e-08, t_d - t_p = 3.445e-08
+  Moellenstedt-Bayh biprism, 12 um coil    t_p = 2.675e-09, t_d - t_p = 2.675e-09
+  Tonomura 1986 toroid                     t_p = 1.578e-09, t_d - t_p = 2.629e-09
+  Becker 2019 Ni rod, 60 keV               t_p = 2.243e-09, t_d - t_p = 3.738e-09
+  Becker 2019 Ni rod, 300 keV              t_p = 1.289e-09, t_d - t_p = 2.148e-09
+  point projection 100 eV, 1 um ring       t_p = 1.686e-11, t_d - t_p = 1.686e-08
+  slow electrons 1 eV, 1 um ring           t_p = 1.686e-09, t_d - t_p = 1.686e-07

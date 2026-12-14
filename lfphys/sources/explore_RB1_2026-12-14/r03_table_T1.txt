@@ -1,0 +1,23 @@
+set T1: base {"a": 1.0, "d": 2.0, "w": 0.5, "V0": 6.0, "Ww": 0.0, "edge": 0.4, "L": 6.0, "sx": 3.0, "sz": 2.0, "X": 17.0, "t_max": 40.0, "tol": 1e-09, "energies": [0.8, 1.0, 1.25], "h": 0.1, "profile": "gauss"}
+
+variant                grid  steps  s/run  k_near(0)   max|kn|  left/k2  E/E0 a/lam_E   k_far(0) max|kf|30 pair/eps    c0/cA    cB/cA |cAC|/|cA|  k_Sinha
+VB0              [343, 384]   2640     20  1.904e-03  4.53e-03  1.1e-05  0.80    0.89  5.070e-03  5.07e-03    1.022  4.1e-03 1.11e+00   4.00e-03  2.5e-02
+                                                                             1.00    1.00  9.487e-04  1.88e-03    0.730  2.0e-03 1.12e+00   3.01e-03  2.1e-02
+                                                                             1.25    1.12 -3.057e-03  3.06e-03    0.937  8.9e-03 1.12e+00   2.35e-03  1.8e-02
+VB0.6            [343, 384]   2640     20  9.992e-03  9.99e-03  2.9e-06  0.80    0.89  5.429e-03  5.72e-03    1.011  4.1e-03 5.39e-01   4.00e-03  2.5e-02
+                                                                             1.00    1.00  4.986e-03  6.13e-03    0.966  2.0e-03 8.82e-01   3.01e-03  2.1e-02
+                                                                             1.25    1.12 -1.679e-03  1.74e-03    0.933  8.9e-03 1.08e+00   2.35e-03  1.8e-02
+VB1              [343, 384]   2640     20  2.286e-03  2.99e-03  5.8e-06  0.80    0.89 -1.464e-04  3.79e-03   -0.932  4.1e-03 1.65e-01   4.00e-03  2.5e-02
+                                                                             1.00    1.00  5.511e-03  5.51e-03    0.936  2.0e-03 3.46e-01   3.01e-03  2.1e-02
+                                                                             1.25    1.12 -2.051e-03  7.02e-03    0.850  8.9e-03 6.97e-01   2.35e-03  1.8e-02
+VB1.5            [343, 384]   2640     20  9.696e-04  2.26e-03  4.4e-05  0.80    0.89 -1.368e-03  2.39e-03    0.802  4.1e-03 4.62e-02   4.00e-03  2.5e-02
+                                                                             1.00    1.00  2.541e-03  2.54e-03    0.891  2.0e-03 9.62e-02   3.01e-03  2.1e-02
+                                                                             1.25    1.12 -1.456e-03  1.83e-03    0.827  8.9e-03 2.19e-01   2.35e-03  1.8e-02
+VB2              [343, 384]   2640     19  4.618e-04  1.65e-03  8.0e-05  0.80    0.89 -1.552e-03  1.89e-03    0.845  4.1e-03 1.60e-02   4.00e-03  2.5e-02
+                                                                             1.00    1.00  1.388e-03  1.57e-03    0.834  2.0e-03 3.24e-02   3.01e-03  2.1e-02
+                                                                             1.25    1.12 -8.622e-04  8.62e-04    0.773  8.9e-03 7.23e-02   2.35e-03  1.8e-02
+VB3              [343, 384]   2640     19  1.217e-04  1.03e-03  2.0e-04  0.80    0.89 -1.197e-03  1.20e-03    0.855  4.1e-03 2.82e-03   4.00e-03  2.5e-02
+                                                                             1.00    1.00  3.341e-04  8.56e-04    0.516  2.0e-03 5.46e-03   3.01e-03  2.1e-02
+                                                                             1.25    1.12 -4.692e-04  4.69e-04    0.714  8.9e-03 1.17e-02   2.35e-03  1.8e-02
+
+k_near(0): kappa at the screen's centre (energy-integrated flux); k_far: the far field at energy E (kappa normalised by the triple pattern's centre at that E); pair/eps: the share of eps(0) in the looped-pair terms 2 Re(c_A* c_BC + c_B* c_AC + c_C* c_AB) (c: the connected amplitudes, Moebius inversion over the closures); left/k2: the largest leftover norm of the eight runs at the common end time over kappa_scale^2 (the check: <= 1e-2); c0/cA: the closed plate's amplitude (through the wall) over slit A's; cB/cA: the middle aperture's direct amplitude over A's; k_Sinha: 0.03 lam^1.5/(d^0.5 a) (thin slit, Fraunhofer).

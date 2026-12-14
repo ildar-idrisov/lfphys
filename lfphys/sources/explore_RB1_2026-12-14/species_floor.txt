@@ -1,0 +1,26 @@
+calibration (measured S1/h8 cost over the minimal-window estimate): x4.33; the real-size costs below are the minimal-window estimate (a lower bound), the a/lam max column uses the calibrated cost
+grid lambda/8; 1.02e-07 s per point-step (4 runs in parallel); budget 2 h per kappa (8 runs)
+
+case                                             a/lam     d/lam     w/lam     NF_a     NF_3  k_Sinha   points    steps CPU/kappa>=   GB/run a/lam max k_Sinha@max
+e- 600 eV, Bach 2013                          1.24e+03  5.44e+03     2e+03  0.00032    0.031  3.3e-07  1.6e+09  4.1e+05  4.14e+00 y  2.0e+02     22.29     1.4e-04
+e- 60 kV, Tavabi 2019                         7.39e+03  1.02e+05  6.16e+04        0        0  1.3e-08  8.3e+11  8.3e+06  4.50e+04 y  1.1e+05      6.26     5.2e-04
+e- 1.2 MV, Harada 2018                        1.58e+05  1.05e+06  1.32e+06        0        0  1.9e-10  1.9e+14  1.1e+08  1.33e+08 y  2.4e+07      9.69     3.8e-04
+n 1.845 nm, Zeilinger 1988                     1.2e+04  6.85e+04  5.64e+04    0.053      8.2  9.5e-09  5.4e+11  6.1e+06  2.11e+04 y  6.9e+04     13.34     2.6e-04
+He* 100 pm, Carnal 1991                          1e+04     8e+04       nan    0.016      4.5  1.1e-08  3.5e+08  5.0e+06  1.13e+01 y  4.5e+01     20.36     1.2e-04
+C60 4.6 pm, Nairz 2003                         1.2e+04  2.17e+04  4.35e+04  0.00055    0.012  1.7e-08  1.5e+11  2.7e+06  2.73e+03 y  2.0e+04     27.12     1.6e-04
+PcH2 3.5 pm, Cotter 2017                      2.29e+04  2.86e+04  7.14e+03   0.0032    0.039  7.8e-09  3.7e+10  2.0e+06  4.81e+02 y  4.7e+03     78.67     3.8e-05
+photon 810 nm, Sinha 2010                           37       123       nan   0.0062     0.36  7.3e-05  6.1e+05  8.6e+03      0.30 h  7.8e-02     46.91     5.1e-05
+39K BEC, lambda 3 um (hypothetical slits)        0.667         2     0.667        0        0  3.2e-02  3.5e+04  1.0e+03      0.00 h  4.5e-03     32.87     9.2e-05
+
+NF_a = a^2/(lambda L), NF_3 = (2d + a)^2/(lambda L) (0: far field); k_Sinha: the thin-slit Fraunhofer estimate; a/lam max: the largest slit width in wavelengths (the species' own d/a, w/a) whose kappa fits the budget; k_Sinha@max: the same estimate at that size.
+
+Sources:
+  e- 600 eV, Bach 2013: Bach et al. NJP 15 033018 (2013) sec. 2; L from Sawant et al. PRL 113 120406 (2014)
+  e- 60 kV, Tavabi 2019: Tavabi et al. Sci. Rep. 9 10458 (2019), Methods (far field)
+  e- 1.2 MV, Harada 2018: Harada et al. Sci. Rep. 8 1008 (2018), Methods (far field)
+  n 1.845 nm, Zeilinger 1988: Zeilinger et al. RMP 60 1067 (1988) via Sanz et al. quant-ph/0310095 (secondary); w = the wire's width as a stand-in (not a plate)
+  He* 100 pm, Carnal 1991: Carnal & Mlynek PRL 66 2689 (1991) via Cronin et al. RMP 81 1051 (2009); thickness not found; L unverified
+  C60 4.6 pm, Nairz 2003: Nairz, Arndt, Zeilinger AJP 71 319 (2003) p. 321
+  PcH2 3.5 pm, Cotter 2017: Cotter et al. Sci. Adv. 3 e1602478 (2017), Methods
+  photon 810 nm, Sinha 2010: Sinha et al. Science 329 418 (2010); thickness not stated
+  39K BEC, lambda 3 um (hypothetical slits): lambda from Eid et al. arXiv:2405.14466 (2024); slits hypothetical (no optical triple slit found)

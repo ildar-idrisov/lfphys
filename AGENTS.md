@@ -235,6 +235,11 @@ such points, the owner chose (in a choice dialog; the option's label, verbatim):
 
 > Срок жизни нити (Recommended)
 
+On 2026-12-14, after EX4 was deployed, asked «Начинать проект RB1 (R01–R03)?» (the next step of the order «а, б,
+потом ж»; the design first, `lfphys/sources/explore_RB1_2026-12-14_design.md`), the owner answered:
+
+> делай
+
 ## 2. Layout
 
 | path | content |

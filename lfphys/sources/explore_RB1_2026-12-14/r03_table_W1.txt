@@ -1,0 +1,15 @@
+set W1: base {"a": 1.0, "d": 4.4, "w": 1.6, "V0": 2.5, "Ww": 0.0, "edge": 0.5, "L": 8.0, "sx": 5.0, "sz": 2.0, "X": 24.0, "t_max": 40.0, "tol": 1e-09, "energies": [1.0], "h": 0.125}
+
+variant                grid  steps  s/run  k_near(0)   max|kn|  left/k2  E/E0 a/lam_E   k_far(0) max|kf|30 pair/eps    c0/cA    cB/cA |cAC|/|cA|  k_Sinha
+plug             [405, 336]   2640     20 -3.186e-04  4.65e-04  1.1e-03  1.00    1.00 -2.999e-05  2.08e-04    1.614  4.6e-04 1.21e+00   7.59e-04  1.4e-02
+absplug          [405, 336]   2640     20 -2.766e-04  4.35e-04  1.3e-03  1.00    1.00 -3.897e-04  3.90e-04    1.017  9.2e-04 1.21e+00   7.55e-04  1.4e-02
+front1           [405, 336]   8686     61 -4.304e-04  2.13e-02  8.5e-07  1.00    1.00 -3.399e-02  3.59e-02   -1.433  5.7e-01 1.06e+00   2.47e-01  1.4e-02
+front3           [405, 336]   8686     57  3.097e-02  4.71e-02  1.3e-05  1.00    1.00  2.516e-02  2.52e-02   -0.887  2.5e+00 1.28e+00   5.51e-02  1.4e-02
+back1            [405, 336]   7920     56 -1.051e-02  8.70e-02  9.3e-10  1.00    1.00 -3.161e-01  3.16e-01    2.065  7.7e-01 1.64e+00   1.53e-01  1.4e-02
+back1_zf4        [405, 336]   7920     56 -1.051e-02  8.70e-02  4.2e-09  1.00    1.00 -3.777e-02  1.49e-01   -1.212  5.6e-01 1.08e+00   2.46e-01  1.4e-02
+black            [405, 336]   1980     15 -1.306e-04  3.52e-04  4.9e-04  1.00    1.00 -3.740e-04  4.91e-04    1.019  1.8e-02 1.21e+00   3.50e-04  1.4e-02
+black_reflplug   [405, 336]   1980     15  1.385e-03  1.63e-03  1.9e-04  1.00    1.00 -7.694e-04  1.64e-03    1.052  1.3e-02 1.21e+00   1.89e-03  1.4e-02
+V5               [405, 336]   2640     20 -5.139e-04  7.77e-04  4.4e-04  1.00    1.00 -3.675e-04  7.84e-04    1.088  3.1e-04 1.21e+00   1.07e-03  1.4e-02
+thin0.5          [405, 324]   2640     19 -6.310e-05  7.12e-04  4.9e-04  1.00    1.00 -8.640e-05  6.77e-04    1.431  1.3e+00 1.21e+00   1.06e-03  1.4e-02
+
+k_near(0): kappa at the screen's centre (energy-integrated flux); k_far: the far field at energy E (kappa normalised by the triple pattern's centre at that E); pair/eps: the share of eps(0) in the looped-pair terms 2 Re(c_A* c_BC + c_B* c_AC + c_C* c_AB) (c: the connected amplitudes, Moebius inversion over the closures); left/k2: the largest leftover norm of the eight runs at the common end time over kappa_scale^2 (the check: <= 1e-2); c0/cA: the closed plate's amplitude (through the wall) over slit A's; cB/cA: the middle aperture's direct amplitude over A's; k_Sinha: 0.03 lam^1.5/(d^0.5 a) (thin slit, Fraunhofer).

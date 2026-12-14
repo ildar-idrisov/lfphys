@@ -1,0 +1,62 @@
+## explore_RB1_2026-12-14_design.md: 61 distinct quotations, 34 found, 27 own names, 0 missing; 244 texts searched
+OK	['dr01/plan.txt', 'audiences_2026-11-12_plan.md']	the three best research set-ups
+OK	['AGENTS.md', 'BRIEF.md']	а, б, потом ж
+OK	['AGENTS.md', 'BRIEF.md']	делай
+OK	['BRIEF.md']	Начинать проект RB1 (R01–R03)?
+OWN		…
+OK	['dr01/plan.txt', 'audiences_2026-11-12_plan.md']	medium–high
+OK	['dr01/plan.txt', 'audiences_2026-11-12_plan.md']	settles a live dispute
+OWN		When is the Aharonov–Bohm phase acquired?
+OWN		Marks in space and time
+OK	['test_r12_double_slit_2d.py']	the two parts of the wave no longer interfere
+OK	['dr01/plan.txt', 'audiences_2026-11-12_plan.md']	the effect exists
+OK	['dr01/plan.txt', 'audiences_2026-11-12_plan.md']	κ ~ 1e-8 for electrons
+OK	['dr01/rcm2019_rcm2019.txt', 'dr01/rcm2019_rcm2019.raw.txt']	is a formidable numerical task which is beyond the scope of this calculation
+OK	['dr01/jps183_jps183.raw.txt', 'dr01/jps186_jps186.raw.txt']	with increasing electric current through this coil, a continuous movement of the interference fringe
+OK	['dr01/bach2013_bach2013.raw.txt', 'dr01/bach2013_bach2013.txt']	two 50-nm-wide slits with a center-to-center separation of 280 nm
+OK	['dr01/bach2013_bach2013.raw.txt', 'dr01/bach2013_bach2013.txt']	100-nm-thin silicon-nitride membrane
+OK	['dr01/fastcoil2014_fastcoil2014.txt', 'dr01/fastcoil2014_fastcoil2014.raw.txt']	with the rise time of order of 10 ns
+OK	['dr01/wang2008_wang2008.txt', 'dr01/wang2008_wang2008.raw.txt']	pulses of up to 20 A and as short as 3 ps
+OK	['dr01/beaurepaire1996_beaurepaire1996.txt']	The magnetization of the film drops rapidly during the first picosecond
+OK	['dr01/caprez2007_caprez2007.raw.txt', 'dr01/caprez2007_caprez2007.txt']	The scatter of the arrival times is ±0.1 ns.
+OK	['dr01/scene_py.txt', 'scene.py']	a flux tube may be changed: its field is a thin solenoid
+OWN		When is the Aharonov–Bohm phase acquired? A flux switched during the flight
+OK	['dr01/plan.txt', 'audiences_2026-11-12_plan.md']	Номер = id в плане
+OWN		Switch time
+OWN		Ramp
+OWN		Real interferometers
+OWN		computes the observable that the published formulas disagree on; the TDSE follows the first-order li
+OWN		A delayed which-path mark and its erasure with massive particles in a spatial double slit
+OWN		the particle decided at the slits
+OWN		an unmark always restores
+OWN		erasure is retrocausal
+OK	['dr02/wiseman1998_pra/aps_abstract.html']	In the Bohmian analysis the former occurs at the time of the measurement, while the latter occurs af
+OK	['dr02/lee1998_prl/aps_abstract.html']	The pulsed B field is spatially uniform so it exerts no force on the neutrons
+OK	['dr02/margalit2015_science/1505.05765_raw.txt', 'dr02/margalit2015_science/1505.05765.txt']	In this case a momentum kick to each wave packet is inevitable, even if the two wave packets are wel
+OK	['dr02/wagner2023_scirep/raw.txt', 'dr02/wagner2023_scirep/s41598-023-29970-6.txt']	to yield a τ of 2 µs
+OK	['dr02/wagner2023_scirep/raw.txt', 'dr02/wagner2023_scirep/s41598-023-29970-6.txt']	at random with 100 µs interval
+OWN		A mark switched after the slits
+OWN		The same switch, late
+OWN		Moment of the mark
+OWN		Moment of the unmark
+OWN		Pulse and field edge
+OWN		Rotation axis
+OWN		an exact benchmark of the textbook prediction, with a design study for a neutron double-slit experim
+OK	['dr01/plan.txt', 'audiences_2026-11-12_plan.md']	Higher-order interference in real slits: Sorkin's κ for matter waves
+OK	['dr03/sinha2015.txt', 'dr03/sinha2015_scirep.txt']	In all examples we have numerically verified that this is a strict upper bound
+OK	['dr03/deraedt2012.txt']	κ (θ = 0) = 4 × 10−5
+OK	['dr03/deraedt2012.txt', 'dr03/deraedt2011.txt']	differ on the one-percent level
+OK	['dr03/rozenman2026.txt']	a rectangular barrier Vmax = 400 of thickness 0.25 λF
+OK	['dr03/cotter2017.txt']	would need to be in the vicinity of 100 nm of the diffraction mask, where the strong Casimir interac
+OK	['dr03/tavabi2019.txt']	not completely opaque to 300 kV electrons
+OK	['dr03/debrito2021_raw.txt']	overwhelmingly difficult problem even if treated numerically
+OK	['dr03/ghosh2025.txt']	The search for a genuine non-zero Sorkin parameter continues
+OK	['schrodinger_nd.py']	thousands of steps: the fp32 round-off accumulates in the norm and the phase
+OWN		Eight runs for one number
+OWN		Where κ comes from
+OWN		Closing a slit
+OWN		Slit width
+OWN		Wall
+OWN		Window in a light sheet
+OWN		a bench for the systematic floor of Sorkin tests
+OWN		first

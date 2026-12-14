@@ -1,0 +1,20 @@
+# r02_delay  mode=quick  h=0.2  E0 dt=0.1  grid 321x255 = 81855 points; a=4 d=16 w=2 V0=3E0 L=20.0 sx=20 sz=1.5 edge=0.2 mark edge e_m=1.0  theta=180.0 deg
+# z_src=-8.75  screen half-width 26.00  t_end<= 14.76 (2914 steps)
+base: steps 2600  cpu 53.0 s  norm+absorbed-1 = -2.99e-14  on screen 0.162370  crossings 6.41e-16 (spin term 6.41e-16)
+paths: cpu A 23.7 s, B 23.4 s; |I| / P0 (L2 over the screen) 0.057
+unmarked self-fit: cA 1.000000 cB 1.000000 gamma 1.000000 V 1.000000 res 1.8e-16
+separation s(t) = share of psi_A on x > 0 at z_c: 12.0: 1.73e-02, 20.0: 8.39e-02
+fringe period near the axis (unmarked, Hann window +-2 periods): 1.176 lambda, V_F0 = 0.9865
+
+run | V_F tot, +x, -x (windowed Fourier visibility near the axis / the unmarked one) | fringe phase shift tot (deg)
+unmarked             | 1.0000, 1.0000, 1.0000 | +0.0
+mark@3               | 0.0001, 1.0000, 0.9986 | -0.0
+mark@20              | 0.6057, 0.9770, 0.1124 | -0.0
+unmark@12            | 0.9995, 0.9996, 0.9996 | -0.0
+
+run | z_c of the event(s) | s at the last event | V_tot (gamma) | V_+x (gamma) | V_-x (gamma) | fit residual tot | crossings BST / with spin term | crossings' mean z_c | <t>_tot - <t>_0, <t>_+x - <t>_-x | cpu s | norm+abs-1
+unmarked             | - | nan | 1.0000 (+1.0000) | 1.0000 (+0.5000) | 1.0000 (+0.5000) | 1.8e-16 | 6.405e-16 / 6.405e-16 | 17.6 | +0.00e+00, +0.00e+00 | 53 | -3.0e-14
+mark@3               | 3.0 | nan | 0.0004 (-0.0004) | 1.0000 (+0.5000) | 1.0009 (-0.5004) | 6.1e-04 | 5.200e-16 / 5.875e-16 | 16.7 | -2.65e-05, +4.28e-05 | 58 | -4.2e-14
+mark@20              | 20.0 | 8.39e-02 | 0.8576 (+0.8576) | 1.1092 (+0.5559) | 0.6048 (+0.3017) | 9.7e-03 | 6.015e-16 / 6.014e-16 | 17.0 | -1.36e-05, +1.46e-02 | 46 | -2.9e-14
+unmark@12            | 12.0 | 1.73e-02 | 0.9398 (+0.9398) | 0.9399 (+0.4699) | 0.9399 (+0.4699) | 1.2e-02 | 4.720e-16 / 5.605e-16 | 16.9 | -8.33e-05, -6.73e-08 | 53 | -4.7e-14
+# total cpu (this process) 57 s

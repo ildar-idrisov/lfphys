@@ -1,0 +1,40 @@
+# CODATA 2022 (scipy.constants): gamma_n = 1.832472e+08 s^-1 T^-1 (gamma_n/2pi = 29.164694 MHz/T), gamma_e = 1.760860e+11, mu_B = 9.274010e-24 J/T
+# He* 2^3S1: g_J = 2.0023 (an estimate: snippet only), gamma = g_J mu_B / hbar = 1.7608e+11 s^-1 T^-1 (28.025 GHz/T)
+
+## neutron, Zeilinger et al. 1988  (RMP 60, 1067 via Sanz et al. 2005 (priorart B3): slits 21.9 / 22.5 um, bar 104.1 um, 5 m + 5 m)
+  v = 214.4 m/s, lambda/a = 8.31e-05 rad, fringe period at the screen lambda L/d = 73 um
+  beams begin to overlap at z_ov = 0.626 m (t = 0.00292 s), overlap fully at z_full = d a/lambda = 1.52 m (t = 0.00709 s); screen at 5.0 m = 3.29 z_full
+  the gap between the beams at the slits: d - a = 104 um
+  pi rotation in a region l = 1 mm: transit 4.66e-06 s, |B| = 0.00368 T; current sheet (field step mu0 K across it) K = 2.93e+03 A/m
+  pi rotation in a region l = 10 mm: transit 4.66e-05 s, |B| = 0.000368 T; current sheet (field step mu0 K across it) K = 293 A/m
+  pi rotation in a region l = 100 mm: transit 0.000466 s, |B| = 3.68e-05 T; current sheet (field step mu0 K across it) K = 29.3 A/m
+  gradient alternative over half the delay window (0.00146 s): G = pi/(gamma d tau) = 0.0929 T/m; relative Stern-Gerlach kick of the field-basis states hbar*pi/d: dk = 2.49e+04 1/m = half the fringes' wavenumber 2pi/d (the kick that shifts the two spin states' fringes by half a period each way)
+  static pi mark: spin-dependent arrival-time difference theta hbar/(m v^2) = 4.3e-12 s; flight to the screen 0.0233 s (ratio 1.8e-10); against a 3 us detector timing (Wagner 2023): 1.4e-06
+
+## He*, Carnal & Mlynek 1991  (PRL 66, 2689 (abstract) and the Cronin review (priorart B1): lambda = 100 pm; screen distance ~0.64 m is an estimate (snippet))
+  v = 996.9 m/s, lambda/a = 0.0001 rad, fringe period at the screen lambda L/d = 8 um
+  beams begin to overlap at z_ov = 0.035 m (t = 3.51e-05 s), overlap fully at z_full = d a/lambda = 0.08 m (t = 8.02e-05 s); screen at 0.64 m = 8.00 z_full
+  the gap between the beams at the slits: d - a = 7 um
+  pi rotation in a region l = 1 mm: transit 1e-06 s, |B| = 1.78e-05 T; current sheet (field step mu0 K across it) K = 14.2 A/m
+  pi rotation in a region l = 10 mm: transit 1e-05 s, |B| = 1.78e-06 T; current sheet (field step mu0 K across it) K = 1.42 A/m
+  gradient alternative over half the delay window (1.76e-05 s): G = pi/(gamma d tau) = 0.127 T/m; relative Stern-Gerlach kick of the field-basis states hbar*pi/d: dk = 3.93e+05 1/m = half the fringes' wavenumber 2pi/d (the kick that shifts the two spin states' fringes by half a period each way)
+  static pi mark: spin-dependent arrival-time difference theta hbar/(m v^2) = 5.02e-14 s; flight to the screen 0.000642 s (ratio 7.8e-11); against a 3 us detector timing (Wagner 2023): 1.7e-08
+
+## electron, Bach et al. 2013  (NJP 15, 033018 (published values, priorart B4); 600 eV; screen distance: an estimate)
+  v = 1.453e+07 m/s, lambda/a = 0.000806 rad, fringe period at the screen lambda L/d = 44.1 um
+  beams begin to overlap at z_ov = 0.00013 m (t = 8.96e-12 s), overlap fully at z_full = d a/lambda = 0.000337 m (t = 2.32e-11 s); screen at 0.24 m = 711.57 z_full
+  the gap between the beams at the slits: d - a = 0.21 um
+  gradient alternative over half the delay window (4.48e-12 s): G = pi/(gamma d tau) = 1.46e+07 T/m; relative Stern-Gerlach kick of the field-basis states hbar*pi/d: dk = 1.15e+07 1/m = half the fringes' wavenumber 2pi/d (the kick that shifts the two spin states' fringes by half a period each way)
+  static pi mark: spin-dependent arrival-time difference theta hbar/(m v^2) = 1.72e-18 s; flight to the screen 1.65e-08 s (ratio 1.0e-10); against a 3 us detector timing (Wagner 2023): 5.7e-13
+  electron: a transverse B rotating the spin by pi within l = 65.1 um needs 3.98 T; its cyclotron radius p/eB = 20.8 um: the Lorentz force turns the beam itself (spin marking by a transverse field is impossible; a longitudinal field or a Wien filter is needed, none fits a gap of 210 nm)
+
+## visibility after a rotation theta of one beam's internal state (two-path model, |<m_A|m_B>|)
+  theta =   0 deg: spin 1/2 |cos(theta/2)| = 1.0000;  spin 1 from m = +1 (He* 2^3S1) |d^1_11| = cos^2(theta/2) = 1.0000
+  theta =  45 deg: spin 1/2 |cos(theta/2)| = 0.9239;  spin 1 from m = +1 (He* 2^3S1) |d^1_11| = cos^2(theta/2) = 0.8536
+  theta =  90 deg: spin 1/2 |cos(theta/2)| = 0.7071;  spin 1 from m = +1 (He* 2^3S1) |d^1_11| = cos^2(theta/2) = 0.5000
+  theta = 135 deg: spin 1/2 |cos(theta/2)| = 0.3827;  spin 1 from m = +1 (He* 2^3S1) |d^1_11| = cos^2(theta/2) = 0.1464
+  theta = 180 deg: spin 1/2 |cos(theta/2)| = 0.0000;  spin 1 from m = +1 (He* 2^3S1) |d^1_11| = cos^2(theta/2) = 0.0000
+
+## the simulated geometry (r02_delay.py) in the same terms: a = 4 lambda, d = 16 lambda, screen L = 40 lambda
+  the same arrival-time ratio there: theta lambda / (2 pi L) = 1.3e-02 (a scale artefact of the lambda-sized geometry: 1e-9..1e-11 in the real experiments above)
+  z_ov = 23.2 lambda, z_full = d a / lambda = 64 lambda; screen at 0.62 z_full (real experiments: 0.6-3 z_full; the screen of the design's world must reach ~1-2 z_full, see final.md)

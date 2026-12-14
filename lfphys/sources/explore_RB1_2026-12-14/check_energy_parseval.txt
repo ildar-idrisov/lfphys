@@ -1,0 +1,8 @@
+config ABC, h = 0.125, 161 energies 0.45..1.65 E0, screen L = 8.000, line z_f = 2.250, end time 11.00
+total flux through |x| <= 8: direct 1.972345e-01, via energies 1.972347e-01
+max |difference| on |x| <= 8 in units of the pattern's peak: 2.50e-04
+  x =  0.000: direct 0.784006  via energies 0.784256
+  x =  2.000: direct 0.991196  via energies 0.991264
+  x =  4.375: direct 0.532264  via energies 0.532342
+  x =  6.000: direct 0.422527  via energies 0.422473
+  x =  8.000: direct 0.083174  via energies 0.083215

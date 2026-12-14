@@ -1,0 +1,2 @@
+h 0.2 grid [421, 454] points 191134 peak RSS 116 MB
+h 0.125 grid [673, 725] points 487925 peak RSS 173 MB

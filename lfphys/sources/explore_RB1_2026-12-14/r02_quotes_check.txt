@@ -1,0 +1,71 @@
+## priorart.md: 47 distinct quotations, 47 found, 0 own names, 0 missing
+OK	['dl/rembold2025_qst/abs_2502.19536.html', 'dl/manning2015_natphys/page.html']	…
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	Here, two voltage levels on the ST2 are switched quickly and at random
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	is varied at random with 100 µs interval
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	distance of 35 cm from the first plate of the interferometer to the spin-turner
+OK	['dl/manning2015_natphys/page.html']	Here, we use a single ultracold metastable helium atom in a Mach–Zehnder interferometer to
+OK	['dl/bramon2004_pra/aps_abstract.html']	In particular, the operation of a quantum eraser in the “delayed choice” mode is clearly i
+OK	['dl/ma2016_rmp/1407.2930_raw.txt']	In (Kim et al., 2000), pairs of entangled photons were used to mimic the entangled atom-ph
+OK	['dl/chapman1995_prl/aps_abstract.html']	the lost coherence can be recovered by observing only atoms that are correlated with photo
+OK	['dl/durr1998_nature/page.html']	We attribute it instead to correlations between the which-way detector and the atomic moti
+OK	['dl/ma2016_rmp/1407.2930_raw.txt', 'dl/ma2016_rmp/1407.2930.txt']	Matter-wave quantum erasure
+OK	['dl/carnal1991_prl/aps_abstract.html']	A supersonic beam of metastable helium atoms passes through a 2-μm-wide slit in a thin gol
+OK	['dl/carnal1991_prl/aps_abstract.html']	of two 1-μm-wide slits at a lateral distance of 8 μm
+OK	['dl/cronin2009_rmp/0712.3703_raw.txt']	Diffraction from a single 2-µm wide slit 62 cm from the double slit prepared the atom wave
+OK	['dl/cronin2009_rmp/0712.3703_raw.txt']	the average count rate was about one atom per second
+OK	['dl/cronin2009_rmp/0712.3703.txt', 'dl/cronin2009_rmp/0712.3703_raw.txt']	Atom interference pattern with a = 1.05m and d = 1.95m recorded with a pulsed source
+OK	['dl/zeilinger1988_rmp/aps_abstract.html']	diffraction of cold neutrons ( λ ≈ 2 nm) at single- and double-slit assemblies of dimensio
+OK	['dl/sanz2005_neutron/quant-ph_0310095_raw.txt']	λdB = 18.45 Å (with a bandwidth ∆λ = ±1.40 Å)
+OK	['dl/bach2013_njp_published/raw.txt', 'dl/bach2013_njp_published/njp_033018.txt']	The double-slit consists of two 62-nm-wide slits with a center-to-center separation of 272
+OK	['dl/bach2013_njp_published/raw.txt', 'dl/bach2013_njp_published/njp_033018.txt']	a de Broglie wavelength of 50 pm
+OK	['dl/bach2013_njp_published/raw.txt', 'dl/bach2013_njp_published/njp_033018.txt']	the electron detection rate in the pattern was about 1 Hz
+OK	['dl/bach2013_njp/1210.6243.txt', 'dl/bach2013_njp/1210.6243_raw.txt']	two 50-nm-wide slits with a center-to-center separation of 280 nm
+OK	['dl/margalit2015_science/1505.05765_raw.txt', 'dl/margalit2015_science/1505.05765.txt']	If φt is an odd multiple of π then the two fringe patterns are completely out of phase and
+OK	['dl/margalit2015_science/1505.05765_raw.txt', 'dl/margalit2015_science/1505.05765.txt']	In this case a momentum kick to each wave packet is inevitable, even if the two wave packe
+OK	['dl/arxivq/abs1.xml', 'dl/arxivq/q16.xml']	these measurements allow us to implement a quantum eraser, and a which-way measurement
+OK	['dl/qureshi2012_ptp/quant-ph_0501010.txt', 'dl/qureshi2012_ptp/quant-ph_0501010_raw.txt']	The which-way information can be erased simply by applying a transverse magnetic field wit
+OK	['dl/courtney2017_sg_dcqe/1712.02670.txt', 'dl/courtney2017_sg_dcqe/1712.02670_raw.txt']	This allows us to make a delayed choice for whether we erase the quantum information or no
+OK	['dl/arxivq/abs1.xml', 'dl/das2025_aop/2211.13362.txt']	We also consider a more challenging setup in which one of the slits is shut during flight.
+OK	['dl/arxivq/abs1.xml', 'dl/holland2003_pra/quant-ph_0302076.txt']	the trajectories that model the two-slit experiment are given
+OK	['dl/wiseman1998_pra/aps_abstract.html']	In the Bohmian analysis the former occurs at the time of the measurement, while the latter
+OK	['dl/henke2026_natphys/page.html']	at a central electron energy of 80 keV
+OK	['dl/henke2026_natphys/page.html']	approximately 510-nm spacing
+OK	['dl/henke2026_natphys/page.html']	The presented experiments are reminiscent of the well-known quantum-eraser scheme
+OK	['dl/henke2025_pra_proposal/2404.11368_raw.txt']	we introduce a double-slit geometry producing entanglement between photonic degrees of fre
+OK	['dl/kazakevich2024_prr/raw.txt', 'dl/kazakevich2024_prr/2404.18936.txt']	he/she would determine the statistics of the photon detection placed near the interaction 
+OK	['dl/ji2016_prl/abs_1506.04239.html', 'dl/arxivq/abs6.xml']	5 orders more efficiency compared with a classical Mott polarimeter
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	The ST2 component had an inductivity of L = 12.2 µH.
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	The current necessary for a +π/2 or −π/2 flip was I = ±2.25A.
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	to yield a τ of 2 µs
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	This flight through time is roughly 10 µs for neutrons with velocity of about 2000 ms−1 an
+OK	['dl/sponar2008_pra/0803.3545_raw.txt']	The oscillating field is produced by a water-cooled rf-coil with a length of 2 cm, operati
+OK	['dl/allman1992_prl/aps_abstract.html']	we have performed an analogous interferometry experiment with thermal neutorns subject to 
+OK	['dl/lee1998_prl/aps_abstract.html']	The pulsed B field is spatially uniform so it exerts no force on the neutrons.
+OK	['dl/klepp2014_review/1407.2526_raw.txt', 'dl/klepp2014_review/1407.2526.txt']	turned on only while the wave packets are inside
+OK	['dl/klepp2014_review/1407.2526_raw.txt']	macroscopic beam separation of several centimeters
+OK	['dl/storey1994_nature/page.html']	the amount of momentum transferred to the particle by a perfectly efficient detector (one 
+OK	['dl/arxivq/q23.xml', 'dl/mir2007_njp/abs_0706.3966.html']	that spreads well beyond [-\hbar/s, \hbar/s], but nevertheless has a variance consistent w
+OK	['dl/arxivq/q20.xml', 'dl/arxivq/q19.xml']	not a momentum kick that occurs at the point of the WWM, but nonclassically accumulates du
+## final.md: 19 distinct quotations, 7 found, 12 own names, 0 missing
+OWN		A delayed which-path mark and its erasure with massive particles in a spatial double slit
+OWN		the first delayed
+   eraser with massive particles
+OWN		Marks in space and time
+OWN		the particle decided at the slits
+OWN		an unmark always restores
+OWN		erasure is retrocausal
+OK	['dl/wiseman1998_pra/aps_abstract.html']	In the Bohmian analysis the former occurs at the time of
+the measurement, while the latter
+OK	['dl/lee1998_prl/aps_abstract.html']	The pulsed B field is spatially uniform so it exerts
+no force on the neutrons
+OK	['dl/margalit2015_science/1505.05765_raw.txt', 'dl/margalit2015_science/1505.05765.txt']	In this case a momentum kick to each wave packet is inevitable, even if the two wave packe
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	to yield a τ of 2 µs
+OK	['dl/wagner2023_scirep/raw.txt', 'dl/wagner2023_scirep/s41598-023-29970-6.txt']	at random with 100 µs interval
+OWN		A mark switched after the slits
+OWN		The same switch, late
+OWN		Moment of the mark
+OWN		Moment of the unmark
+OWN		Pulse and field edge
+OWN		Rotation axis
+OK	['visualizations/r12_double_slit_2d/tests/test_r12_double_slit_2d.py']	the two parts of the wave no longer interfere
+OK	['dl/rembold2025_qst/abs_2502.19536.html', 'dl/manning2015_natphys/page.html']	…

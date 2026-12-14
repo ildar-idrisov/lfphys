@@ -1,0 +1,58 @@
+set A, thick wall w = 1.6 a, d = 4.4 a: 30 valid points from 6 runs (a0.5, a0.75, a1, a1.5, a2, a3); left out (leftover check failed): none
+ a/lam  d/lam max|k_far| |k_far(0)|    Sinha meas/Sinha to cutoff   run  E/E0
+ 0.418   1.84  1.137e-03  9.193e-04  5.3e-02      0.022    -0.082  a0.5  0.70
+ 0.461   2.03  5.852e-03  5.852e-03  4.6e-02      0.128    -0.039  a0.5  0.85
+ 0.500   2.20  1.835e-03  1.835e-03  4.0e-02      0.045    +0.000  a0.5  1.00
+ 0.536   2.36  1.283e-03  1.283e-03  3.6e-02      0.035    +0.036  a0.5  1.15
+ 0.570   2.51  2.567e-04  1.040e-04  3.3e-02      0.008    +0.070  a0.5  1.30
+ 0.627   2.76  2.637e-03  2.637e-03  2.9e-02      0.092    +0.127 a0.75  0.70
+ 0.691   3.04  5.716e-04  3.286e-04  2.5e-02      0.023    +0.191 a0.75  0.85
+ 0.750   3.30  1.043e-03  9.617e-04  2.2e-02      0.047    +0.250 a0.75  1.00
+ 0.804   3.54  3.325e-04  2.580e-04  2.0e-02      0.017    +0.304 a0.75  1.15
+ 0.837   3.68  1.128e-03  1.031e-03  1.9e-02      0.060    +0.337    a1  0.70
+ 0.855   3.76  6.517e-04  6.517e-04  1.8e-02      0.036    +0.355 a0.75  1.30
+ 0.922   4.06  6.251e-04  6.251e-04  1.6e-02      0.039    +0.422    a1  0.85
+ 1.000   4.40  2.029e-04  1.261e-05  1.4e-02      0.014    +0.500    a1  1.00
+ 1.072   4.72  7.540e-04  7.540e-04  1.3e-02      0.059    -0.428    a1  1.15
+ 1.140   5.02  7.964e-04  7.964e-04  1.2e-02      0.068    -0.360    a1  1.30
+ 1.255   5.52  5.992e-04  5.749e-04  1.0e-02      0.059    -0.245  a1.5  0.70
+ 1.383   6.08  8.901e-04  8.901e-04  8.8e-03      0.101    -0.117  a1.5  0.85
+ 1.500   6.60  5.397e-04  1.250e-04  7.8e-03      0.069    +0.000  a1.5  1.00
+ 1.609   7.08  2.671e-03  1.002e-03  7.0e-03      0.381    +0.109  a1.5  1.15
+ 1.673   7.36  1.752e-03  1.752e-03  6.6e-03      0.265    +0.173    a2  0.70
+ 1.710   7.53  6.902e-04  6.902e-04  6.4e-03      0.108    +0.210  a1.5  1.30
+ 1.844   8.11  6.021e-04  6.021e-04  5.7e-03      0.105    +0.344    a2  0.85
+ 2.000   8.80  6.071e-04  6.071e-04  5.1e-03      0.120    -0.500    a2  1.00
+ 2.145   9.44  5.222e-04  2.262e-04  4.6e-03      0.115    -0.355    a2  1.15
+ 2.280  10.03  4.372e-04  4.372e-04  4.2e-03      0.105    -0.220    a2  1.30
+ 2.510  11.04  3.792e-04  2.329e-04  3.6e-03      0.105    +0.010    a3  0.70
+ 2.766  12.17  5.208e-04  5.208e-04  3.1e-03      0.168    +0.266    a3  0.85
+ 3.000  13.20  1.920e-04  1.920e-04  2.8e-03      0.070    +0.500    a3  1.00
+ 3.217  14.16  2.895e-04  2.449e-04  2.5e-03      0.117    -0.283    a3  1.15
+ 3.421  15.05  3.470e-04  3.131e-04  2.3e-03      0.153    -0.079    a3  1.30
+
+power law over a/lam = 0.42 ... 3.42 (0.91 decades, 29 points above 10x the floor 2e-05):
+  log10 max|k_far| = -3.090 + p log10(a/lam), p = -0.569; OLS s.e. 0.214 (too small: points not independent); leave-one-run-out jackknife s.e. 0.169; jackknife p range -0.627 ... -0.445
+  residuals (decades): 0.42:-0.07 0.46:+0.67 0.50:+0.18 0.54:+0.04 0.57:-0.64 0.63:+0.40 0.69:-0.24 0.75:+0.04 0.80:-0.44 0.84:+0.10 0.86:-0.14 0.92:-0.13 1.00:-0.60 1.07:-0.02 1.14:+0.02 1.25:-0.08 1.38:+0.12 1.50:-0.08 1.61:+0.63 1.67:+0.46 1.71:+0.06 1.84:+0.02 2.00:+0.04 2.14:-0.00 2.28:-0.07 2.51:-0.10 2.77:+0.06 3.22:-0.16 3.42:-0.07
+  rms residual 0.29 decades, max 0.67
+  fixed flat, p = 0     : best level 10^-3.13, rms residual 0.32 decades
+  fixed Sinha's p = -1.5: best level 10^-3.02, rms residual 0.38 decades
+  per run (largest of its energies): a0.5:5.9e-03 a0.75:2.6e-03 a1:1.1e-03 a1.5:2.7e-03 a2:1.8e-03 a3:5.2e-04
+
+monotonicity: 18 sign changes of the successive differences in 29 steps (a monotone law has 0)
+Spearman rank correlation of max|k_far| with a/lam: -0.534; two-sided permutation p = 0.002 (20000 permutations)
+odd-mode cutoff hypothesis: 11 points within 0.15 of a/lam = n/2 (n odd), mean log10 max|k_far| higher by +0.27 decades than the other 19; one-sided permutation p = 0.018 (a hypothesis test on one geometry series, one wall, one grid)
+  on the fit's residuals (trend removed): higher by +0.16 decades, one-sided permutation p = 0.082; the window 0.15 was chosen after seeing the data (post hoc)
+  the eight largest: 0.46(-0.04):5.9e-03 1.61(+0.11):2.7e-03 0.63(+0.13):2.6e-03 0.50(+0.00):1.8e-03 1.67(+0.17):1.8e-03 0.54(+0.04):1.3e-03 0.42(-0.08):1.1e-03 0.84(+0.34):1.1e-03
+
+near field (energy-integrated flux at L = max(8, 2d): the Fresnel number differs between runs), max |kappa_near| over the slits' span: a0.5:1.5e-03 a0.75:4.6e-04 a1:8.8e-05 a1.5:2.7e-04 a2:1.3e-04 a3:7.7e-05
+  power law p = -1.41 (OLS s.e. 0.50, 6 runs), residuals +0.26 -0.01 -0.55 +0.18 +0.06 +0.06 decades
+
+cost per kappa (8 runs, 4 CPUs): a0.5: t_end 16, 13 s/run, 2 CPU-min a0.75: t_end 17, 14 s/run, 2 CPU-min a1: t_end 17, 14 s/run, 2 CPU-min a1.5: t_end 25, 26 s/run, 4 CPU-min a2: t_end 43, 61 s/run, 8 CPU-min a3: t_end 113, 263 s/run, 35 CPU-min
+
+extrapolation to real plates: A HYPOTHESIS over 3-4 decades beyond the data, not a result. The spread uses the jackknife range of p and +-2 rms residuals; the ratios d/a, w/a, the wall and the edges of the other species differ from Bach's and from these runs:
+  e- 600 eV, Bach 2013   a/lam = 1.24e+03: fit 1e-05, range 3e-06 ... 1e-04  (Sinha's thin-slit estimate 3e-07)
+  n, Zeilinger 1988      a/lam =  1.2e+04: fit 4e-06, range 6e-07 ... 5e-05  (Sinha's thin-slit estimate 1e-08)
+  He*, Carnal 1991       a/lam =    1e+04: fit 4e-06, range 7e-07 ... 5e-05  (Sinha's thin-slit estimate 1e-08)
+  C60, Nairz 2003        a/lam =  1.2e+04: fit 4e-06, range 6e-07 ... 5e-05  (Sinha's thin-slit estimate 1e-08)
+  PcH2, Cotter 2017      a/lam = 2.29e+04: fit 3e-06, range 4e-07 ... 3e-05  (Sinha's thin-slit estimate 4e-09)

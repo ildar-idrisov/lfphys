@@ -1,0 +1,12 @@
+# extract of D-R03's null-test record null_S1.json (kappa_tdse.py --null 1 on set S1's geometry: closures applied
+# to the initial wave, so eps = 0 exactly; one common end time for the eight runs); written by the integrator, 2026-12-14
+params {"L": 8.0, "V0": 2.5, "Ww": 0.0, "X": 24.0, "a": 1.0, "aB": 0.0, "abs_W": 2.0, "abs_w": 6.0, "closure": "plug", "d": 4.4, "dtE": 0.1, "edge": 0.5, "energies": [1.0], "gap_src": 1.0, "h": 0.125, "mask_gap": 1.0, "mask_over": 1.0, "mask_t": 1.0, "null": 1.0, "open_V_B": 0.0, "open_W_B": 0.0, "plug_V": 0.0, "plug_W": 1.0, "profile": "slab", "screen_gap": 2.0, "sx": 5.0, "sz": 2.0, "t_end": 0.0, "t_max": 40.0, "tol": 1e-07, "w": 1.6, "zf_gap": 1.5}
+grid                         [405, 336]
+steps                        2200
+t_end                        11.145330200657156
+norm_left                    2.5766972699714842e-08
+kappa_near_centre            3.040189251718583e-15
+kappa_near_maxabs_core       8.43688883252047e-15
+kappa_far_E1_centre          -3.18817977411098e-15
+kappa_far_E1_maxabs_30deg    4.0967284144016736e-15
+P_ABC_centre                 0.11925481490147476

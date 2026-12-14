@@ -1,0 +1,6 @@
+reference run 'none': grid [505, 544] h=0.1667 dt=0.005066; visibility 0.92922, phase -0.000000; t_pass 3.899, d/v = 1.273, sigma_z/v = 0.796; mean arrival 8.750
+F = (fringe phase - reference) / (2 pi s1); visibility relative to the reference; predictions LI (line integral along the paths, time-integrated over the reference's arrivals), SV/MS, J, W, G (see --help)
+                   run   ts-tp     F_run    V/V0 |       LI   |LI|    SV      J      W     G
+                static  -3.899  +0.99947  1.0028 | +1.00000 1.0000  1.00  1.000  1.000  1.00
+            sw_D+0.000  -0.000  +0.48918  0.9267 | +0.50156 0.9228  0.00  1.000  0.550  0.00
+            sw_D+0.750  +0.750  +0.27187  0.9472 | +0.28157 0.9429  0.00  1.000  0.464  0.00

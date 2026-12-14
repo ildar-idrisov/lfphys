@@ -1,0 +1,13 @@
+grid (200, 200), h = 0.2, T = 3.0, flux ramp 0 -> 0.5 quanta over t in [1, 2.2] (passage at ~1.6), tube R = 0.3
+(1) split operator, E0 dt and the L2 distance to the next finer run (norm of the difference):
+    E0 dt = 0.2     vs 0.1    : 2.502e-03
+    E0 dt = 0.1     vs 0.05   : 6.229e-04  ratio 4.02
+    E0 dt = 0.05    vs 0.025  : 1.556e-04  ratio 4.00
+    E0 dt = 0.025   vs 0.0125 : 3.884e-05  ratio 4.01
+    norm 1.000000000001942; cpu 31.1 s
+(2) Chebyshev exponential midpoint (sub-steps T/200, T/400): their difference 1.710e-06; split (E0 dt = 0.0125) against Cheb T/400: 1.695e-04; against the Richardson value (4 c2 - c1)/3: 1.695e-04  (cpu 34.4 s)
+(3) gauge A + sin(2t) grad Lambda, V = -2 cos(2t) Lambda: E0 dt = 0.1: |psi' e^(-i g Lambda) - psi| = 1.906e-05; densities max diff 6.849e-08 (peak 1.483e-02)
+(3) gauge A + sin(2t) grad Lambda, V = -2 cos(2t) Lambda: E0 dt = 0.05: |psi' e^(-i g Lambda) - psi| = 4.764e-06; densities max diff 1.712e-08 (peak 1.483e-02)
+(3) gauge A + sin(2t) grad Lambda, V = -2 cos(2t) Lambda: E0 dt = 0.025: |psi' e^(-i g Lambda) - psi| = 1.190e-06; densities max diff 4.277e-09 (peak 1.483e-02)
+(5) static 0.5 quanta: split (E0 dt = 0.0125) against Chebyshev (one expansion to T): 1.702e-04
+(4) sudden switch to 0.5 quanta at step 150: TimeDependentFlux vs SplitOperator.rebuild: max |diff| 4.608e-15
