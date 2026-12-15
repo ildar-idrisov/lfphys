@@ -1,0 +1,20 @@
+S1. the family: on, off and a ramp at the passage (tiny geometry, Phi0/4)
+    branch ramp at step 267 (t = 1.353)
+    branch on at step 329 (t = 1.667)
+    off: from the start (a flux before its first change)
+    branch on_c at step 164 (t = 1.662)
+    off_c: from the start (a flux before its first change)
+  on    branched_at   329  F 0.479829  F_li 0.497245  V/V0 0.94216  F_err 4.38e-05
+  off   branched_at     0  F 0.515676  F_li 0.502755  V/V0 0.94248  F_err 1.32e-05
+  ramp  branched_at   267  F 0.477189  F_li 0.494513  V/V0 0.94996  F_err nan
+  F(on) + F(off) = 0.995505 (line integral 1.000000000); static F 0.997279
+
+S2. the run in time: schedule off at the passage, and static (tiny geometry, Phi0/4)
+  off   : F 0.515676 (the family's 0.515676, difference -9.53e-12), V/V0 0.94248, F_li 0.502755, F_static 0.9972793023375739, failed checks []
+  static: F 0.997279 (the family's 0.997279, difference -1.09e-11), V/V0 0.99805, F_li 1.000000, F_static 0.9972793023375739, failed checks []
+
+S3. the screens' switch knots inside their steps (full geometry, lead 4.5 d, dt = 0.1/E0)
+  sigma_z   10, d 8: t_pass 7.4803; the knots' fractional step: min distance to a step boundary 1.063e-01 (of a step)
+  sigma_z    5, d 8: t_pass 5.7296; the knots' fractional step: min distance to a step boundary 2.664e-02 (of a step)
+  sigma_z  2.5, d 8: t_pass 5.7296; the knots' fractional step: min distance to a step boundary 2.664e-02 (of a step)
+  sigma_z  2.5, d 4: t_pass 2.8648; the knots' fractional step: min distance to a step boundary 7.075e-02 (of a step)

@@ -72,7 +72,8 @@ The key of a recording is `sha256(spec + RECORDER_VERSION + recorder_hash + regi
 `sitelib.recorder_hash()` covers `record.py`, the image's `docker/requirements.lock` and `docker/Dockerfile`, and the
 budgets that decide the thinning (`BUDGET` of a file and a world, `MIN_KEPT_FPS`), so a change of the recorder or of a
 locked library makes every recording stale (`tests/test_code_hash.py`). `code_hash` covers the
-world's folder, `lfviz` and the engine, so a change there makes recordings stale; the server process's own modules
+world's folder, the Python files of the worlds it imports (`registry.world_imports`; r01 and r13 → r12), `lfviz` and
+the engine, so a change there makes recordings stale; the server process's own modules
 (`registry.SERVER_ONLY`: `app.py`, `runs.py`, `atlas_live.py`, which no worker imports) are left out, so an edit of a route
 re-records nothing (the live points' own key covers `atlas_live.py`: `atlas_live.point_key`). `RECORDER_VERSION` is raised when the recorder writes something different. The catalogue's entries carry the
 server's `code_hash` of each world (`registry.code_hash_current`: recomputed when a code file's size or time changes), and the player's recording badge

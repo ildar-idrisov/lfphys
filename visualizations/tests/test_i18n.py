@@ -192,6 +192,10 @@ SMALL = {
     # r14 (EX3): the history to 1 µs and a 5 ns field run (its defaults: 1 ns–10⁴ s, ~6.5 min and 1 GB; every preset
     # in full ~40 min)
     "r14_long_circuit": {"t_end": 1e-6, "field_ns": 5.0},
+    # r01 (RB1): a tiny geometry; the families' presets as a quick look, 3 switch times or 2 ramps (their defaults: 13
+    # runs of minutes each)
+    "r01_ab_switch_2d": {"a": 1.5, "d": 4.0, "w": 1.0, "L": 8.0, "sigma_x": 2.5, "sigma_z": 2.0,
+                         "grid": "coarse", "n_bohm": 100, "n_tracks": 10, "family": "quick"},
 }
 
 

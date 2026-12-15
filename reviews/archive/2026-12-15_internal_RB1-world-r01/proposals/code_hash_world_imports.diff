@@ -1,0 +1,55 @@
+--- a/visualizations/server/lfviz/registry.py
++++ b/visualizations/server/lfviz/registry.py
+@@ -1507,16 +1507,45 @@
+     return not (("tests" in f.relative_to(vf).parts) if own else ("tests" in f.relative_to(ROOT.parent).parts))
+ 
+ 
++_IMPORT = re.compile(r"^[ \t]*(?:from|import)[ \t]+([surp]\d{2}_[a-z0-9_]+)\b", re.M)
++
++
++def world_imports(viz_id: str) -> list[str]:
++    """The other worlds whose Python code a world runs, transitively (r01 and r13 import r12): the world packages named
++    by an ``import``/``from`` statement in its own ``*.py`` (tests excluded), read as text, without importing anything
++    (a batch build hashes every world before it imports one). ``runs._world_deps`` finds the same at run time; a test
++    compares the two for every world."""
++    seen, todo = [], [resolve(viz_id)]
++    while todo:
++        vf = folder(todo.pop())
++        for f in vf.rglob("*.py"):
++            if not _keep(f, vf):
++                continue
++            for dep in _IMPORT.findall(f.read_text(encoding="utf-8", errors="replace")):
++                if dep != viz_id and dep != vf.name and dep not in seen:
++                    folder(dep)  # KeyError: an import of a world that does not exist
++                    seen.append(dep)
++                    todo.append(dep)
++    return sorted(seen)
++
++
++def _own_files(vf: Path) -> list[Path]:
++    return [f for f in list(vf.rglob("*.py")) + list(vf.rglob("*.js")) if _keep(f, vf)]
++
++
+ def _code_files(viz_id: str, shared: list[Path] | None = None) -> tuple[Path, list[Path]]:
+-    """The files ``code_hash`` reads, sorted: the visualization folder's ``*.py`` and ``*.js``, the lfviz package and the
+-    engine, without ``__pycache__``, the server-only modules and the tests (``_keep``). ``shared``: the lfviz package's
+-    and the engine's files already kept (``_shared_cached``), when the caller has them."""
++    """The files ``code_hash`` reads, sorted: the visualization folder's ``*.py`` and ``*.js``, the ``*.py`` of the
++    worlds it imports (``world_imports``: r01's and r13's results are r12's code too), the lfviz package and the engine,
++    without ``__pycache__``, the server-only modules and the tests (``_keep``). ``shared``: the lfviz package's and the
++    engine's files already kept (``_shared_cached``), when the caller has them."""
+     vf = folder(viz_id)
++    deps = []
++    for dep in world_imports(viz_id):
++        df = folder(dep)
++        deps += [f for f in df.rglob("*.py") if _keep(f, df)]
+     if shared is None:
+-        files = sorted(list(vf.rglob("*.py")) + list(vf.rglob("*.js")) + _shared_raw())
+-        return vf, [f for f in files if _keep(f, vf)]
+-    own = [f for f in list(vf.rglob("*.py")) + list(vf.rglob("*.js")) if _keep(f, vf)]
+-    return vf, sorted(own + shared)
++        shared = [f for f in _shared_raw() if _keep(f, None)]
++    return vf, sorted(_own_files(vf) + deps + shared)
+ 
+ 
+ def _rel(f: Path, vf: Path) -> Path:

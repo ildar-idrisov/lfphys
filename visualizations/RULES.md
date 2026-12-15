@@ -761,7 +761,8 @@ Four audiences, one per visualization (`../AGENTS.md` §3 rule 14): **school** (
 are U31–U44, the research worlds R11–R13; S01–S45, U01–U30 and R01–R10 keep their plan ids when they land. EX3
 (2026-12-05) added the school worlds S26, S32 (its AC part; the oscillating circuit, resonance and the transformer stay
 planned as S46, «The oscillating circuit, free and forced oscillations, resonance, the transformer») and S36, and the new ids U45 (`u45_power_electronics`), U46 (`u46_electrons_in_wire`) and R14
-(`r14_long_circuit`), the next free numbers. The old
+(`r14_long_circuit`), the next free numbers. RB1 (2026-12-15) added the research world R01 (`r01_ab_switch_2d`),
+its plan id as the folder number. The old
 ids (`v01_light_travel` … `v17_mie_scattering`) are aliases (`registry.ALIASES`): `registry.folder/load/describe`,
 `/viz/<old>/…` (301), `/api/viz/<old>`, `POST /api/runs {viz: <old>}` and the run records (`runs.py` maps
 `meta.json`'s `viz` at load and notes `viz_alias`; such a run resumes by replay, its checkpoints naming the old
@@ -876,10 +877,14 @@ present, and the world's budget counts both.
   `docker/requirements.lock` and `Dockerfile` (whose base image is pinned by digest, the same as the workflow's
   `PY_SLIM`: review R-F F10, 2026-11-17), and the budgets that decide the thinning (review F3); `plan.py` marks
   each `present`, `stale` or `missing`. `code_hash` covers the world's folder (`*.py`, `*.js`, not its `tests/`),
-  `server/lfviz/` and the engine, except `registry.SERVER_ONLY` (`app.py`, `runs.py`, `atlas_live.py`: the server
+  the `*.py` of the worlds it imports (`registry.world_imports`: its own files read as text for `import`/`from <world
+  id>`, transitively, the same worlds as the server's run-time `runs._world_deps`, tested for every world; r01 and r13
+  import r12, so an edit of r12's Python re-keys them; another world's view is not followed: a view computes nothing;
+  review R-W, W-2), `server/lfviz/` and the engine, except `registry.SERVER_ONLY` (`app.py`, `runs.py`, `atlas_live.py`: the server
   process's own modules, which no worker imports; the live points' key covers `atlas_live.py` itself, §10), so an edit
   of an HTTP route, of the runs' bookkeeping or of the live endpoint re-records nothing; an edit of
-  `sim.py`, of the engine or of a world's file makes that world's (or every world's) recordings stale.
+  `sim.py`, of the engine, of a world's file or of a file of a world it imports makes that world's (or every
+  world's) recordings stale.
 * **Recording locally** (Docker, CPU, a memory cap; at most a few containers at once on a shared host):
   `docker run --rm --memory=12g -e LFPHYS_NO_GPU=1 --user "$(id -u):$(id -g)" -v "$PWD:/lf" -w /lf/visualizations
   lfphys-viz python3 site/record.py --stale` (or `--world <id>`, `--all`, `--rec <id>`, `--out DIR`). Then
@@ -1478,6 +1483,25 @@ summaries (`../STATUS.md` V56).
   and rating are world events (`rheostat_safety`, `rheostat_rating`); its view plots the run's samples against the time
   since the switch last changed on a log axis.
 
+**The RB1 world on these rules** (design `../lfphys/sources/explore_RB1_2026-12-14_design.md`; `../STATUS.md` V57).
+* **R01** (`r01_ab_switch_2d`; step W, review R-W processed by P-W, design
+  `../lfphys/sources/explore_RB1_2026-12-14_design.md` §1.7) is the second research world with screens (Watch + three
+  Explore axis screens, no Lab work), and the first whose atlas point is a **family of runs**: each point runs 13 (or
+  7) time-dependent Schrödinger runs on r12's bench to one common end (`core.quantum.run_family.common_end`) and its
+  axis's positions are the family's runs (the switch moments in world seconds, labelled by the measurable (t_s −
+  t_p)·v/d; the ramps' durations; the 12 interferometer–switch pairs by log₁₀ of the switch's rise over d/2v); the run
+  without flux and the static one are drawn at every position. A run switched at t_s > 0 starts from the run without
+  flux at its last step boundary strictly before t_s (bit for bit the run from t = 0). The world's `mode` selects the
+  simulation per set-up («A different simulation per set-up»): `run` (r12's Simulation subclassed, the full player and
+  Watch; on the CPU on every server, the driven operator's GPU path being unverified), `switch`/`ramp`
+  (`FamilySimulation`), `real` (closed forms beside a family). «Real interferometers» draws the delay of the switch on
+  an axis **stretched about the emission, the passage and the detection** (a window about each event where a curve
+  changes, compressed and shaded stretches between them, per-window ticks in ps or ns): times of fs–ps inside a flight
+  of ns are drawn and searched where they matter (review R-W, W-1). Its sliders are selects (compound controls): a
+  point takes 12–75 min of one CPU, so no off-grid value is computed live. Its Watch recordings are thinned for size
+  (the wave's image every 40 pairs at ≤ 110 px, the 3-D screen's image every fourth update, `wave.amp` and
+  `target.img` u8, `frame.pos|y` and `tracks.xz|y` u16): 0.90, 0.82, 0.84 MB each.
+
 **What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
 so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the
 points when it is in the header; a world repeats it in a message only after a live change.
@@ -1880,6 +1904,10 @@ at `--jobs 4`); **S27** 1.88 MB (design 1.7: `story` 0.12 MB, 714 frames; Explor
 the 12 MB target. The toys: s96 8 points 250 kB (scope samples as float64), s97 Explore 4 points 25 kB
 and `lab.fine` 2 points 13 kB. A live point of S36 takes 116 s of CPU on average at the atlas's 1152 rays (up to about
 250 s), at or above the former fixed limit of 120 s; the limit is now the atlas's own («Compute live», above).
+Measured on 2026-12-15 by RB1's processing step P-W (the rebuild after review R-W, a private build, Docker, CPU,
+i9-9900K cores 0–3, --jobs 4, the default point in the pool): **r01** 2.79 MB (design 7.5: recordings 0.90, 0.82, 0.84
+MB; atlases 0.10, 0.02, 0.10 MB), 6.57 h of CPU, 2.39 h of wall (the design ~1.2 h; step W's first build, with the
+default point before the pool, 2.9 h; «Switch time» 76 min, bound by its σz = 10λ points).
 
 **Making them.** `site/record.py --world <id>` (or `--stale`, `--all`) records a world's recordings, then builds its
 atlases; `site/atlas.py --world <id> [--atlas <id>]` builds only the atlases. Locally as in §9 (Docker, CPU,
@@ -1888,7 +1916,10 @@ recordings' and the atlases' keys (`.github/workflows/pages.yml`). `site/build.p
 `recordings/<world>/atlas/`; `site/check.py` checks every manifest against its files (size, sha256), the base, the keys,
 the budgets and the checks. `site/atlas.py --jobs N` and `site/record.py --jobs N` (step I-F) compute an atlas's points
 in N spawned processes and pack them in the grid's order: the same bytes (tested on the four toys and in
-`test_points_in_several_processes_are_the_same_bytes`); the workers have `oom_score_adj` 1000, and a point whose worker
+`test_points_in_several_processes_are_the_same_bytes`); the default point, whose header is the base, is one of the
+pool's points, submitted first (review R-W, W-3: alone before the pool it had cost r01's «Switch time» 24 of its 86
+minutes, and every two-point atlas ran its points one after the other; the same bytes on the four toys and S24's four
+atlases, 918 files); the workers have `oom_score_adj` 1000, and a point whose worker
 dies is computed in the parent. CI's record job runs `--jobs 4` with a 340 min timeout (u45's and r14's atlases take
 hours of one core); the viz-tests shard «s2 s3» (240 min) holds the EX3 school worlds; the build job's screens run on
 s98, u96, s97 and s96 (`site/fixtures.py`'s default list; 90 min).

@@ -1507,20 +1507,102 @@ def _keep(f: Path, vf: Path | None) -> bool:
     return not (("tests" in f.relative_to(vf).parts) if own else ("tests" in f.relative_to(ROOT.parent).parts))
 
 
-def _code_files(viz_id: str, shared: list[Path] | None = None) -> tuple[Path, list[Path]]:
-    """The files ``code_hash`` reads, sorted: the visualization folder's ``*.py`` and ``*.js``, the lfviz package and the
-    engine, without ``__pycache__``, the server-only modules and the tests (``_keep``). ``shared``: the lfviz package's
-    and the engine's files already kept (``_shared_cached``), when the caller has them."""
+#: an import of another world's package in a world's Python file (``from r12_double_slit_2d.engine import apparatus``,
+#: ``import r12_double_slit_2d``): the package's name, a world id
+_IMPORT = re.compile(r"^[ \t]*(?:from|import)[ \t]+([surp]\d{2}_[a-z0-9_]+)\b", re.M)
+#: per world folder: (its own ``*.py`` files' paths, sizes and modification times, the worlds they import), for
+#: ``code_hash_current`` (``/api/viz`` asks it for every world: the files are stat'ed, read only after a change)
+_IMPORTS: dict[str, tuple[tuple, list[str]]] = {}
+
+
+def _direct_imports(viz_id: str, cached: bool = False) -> list[str]:
+    """The other worlds a world's own ``*.py`` (tests excluded: ``_keep``) import, read as text (nothing is imported:
+    a batch build hashes every world before it imports one). A name that is no world's folder is left out (its import
+    fails when the world is loaded, with the error's own text). ``cached``: from ``_IMPORTS`` while the files are
+    unchanged."""
     vf = folder(viz_id)
+    files = sorted(f for f in vf.rglob("*.py") if _keep(f, vf))
+    sig = None
+    if cached:
+        try:
+            sig = tuple((str(f), st.st_size, st.st_mtime_ns) for f in files for st in (f.stat(),))
+        except OSError:  # a file removed between the listing and the stat: read without the cache
+            sig = None
+        hit = _IMPORTS.get(str(vf))
+        if sig is not None and hit is not None and hit[0] == sig:
+            return list(hit[1])
+    found: list[str] = []
+    for f in files:
+        try:
+            text = f.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for dep in _IMPORT.findall(text):
+            if dep != vf.name and dep not in found:
+                found.append(dep)
+    found = [d for d in found if _is_folder(d)]
+    if sig is not None:
+        _IMPORTS[str(vf)] = (sig, list(found))
+    return found
+
+
+def _is_folder(viz_id: str) -> bool:
+    try:
+        folder(viz_id)
+    except KeyError:
+        return False
+    return True
+
+
+def world_imports(viz_id: str, cached: bool = False) -> list[str]:
+    """The other worlds whose Python code a world runs, transitively, sorted (r01 and r13 import r12): the world
+    packages named by an ``import``/``from`` statement in its own ``*.py`` (``_direct_imports``) and in theirs. The
+    server finds the same at run time from the loaded modules (``runs._world_deps``); ``tests/test_code_hash.py``
+    compares the two for every world (review R-W, W-2). JavaScript imports are not followed: a view computes nothing,
+    and another world's view (r01's full player shows r12's scene) is not what a recording or an atlas holds."""
+    me = resolve(viz_id)
+    seen: list[str] = []
+    todo = [me]
+    while todo:
+        for dep in _direct_imports(todo.pop(), cached):
+            dep = resolve(dep)
+            if dep != me and dep not in seen:
+                seen.append(dep)
+                todo.append(dep)
+    return sorted(seen)
+
+
+def _own_files(vf: Path) -> list[Path]:
+    """A world folder's ``*.py`` and ``*.js`` that ``code_hash`` reads (``_keep``)."""
+    return [f for f in list(vf.rglob("*.py")) + list(vf.rglob("*.js")) if _keep(f, vf)]
+
+
+def _code_files(viz_id: str, shared: list[Path] | None = None, cached: bool = False) -> tuple[Path, list[Path]]:
+    """The files ``code_hash`` reads, sorted: the visualization folder's ``*.py`` and ``*.js``, the ``*.py`` of the
+    worlds it imports (``world_imports``: r01's and r13's runs execute r12's code too; review R-W, W-2), the lfviz
+    package and the engine, without ``__pycache__``, the server-only modules and the tests (``_keep``). ``shared``: the
+    lfviz package's and the engine's files already kept (``_shared_cached``), when the caller has them; ``cached``: the
+    imports from ``_IMPORTS`` while the world's files are unchanged (``code_hash_current``)."""
+    vf = folder(viz_id)
+    deps: list[Path] = []
+    for dep in world_imports(viz_id, cached):
+        df = folder(dep)
+        deps += [f for f in df.rglob("*.py") if _keep(f, df)]
     if shared is None:
-        files = sorted(list(vf.rglob("*.py")) + list(vf.rglob("*.js")) + _shared_raw())
-        return vf, [f for f in files if _keep(f, vf)]
-    own = [f for f in list(vf.rglob("*.py")) + list(vf.rglob("*.js")) if _keep(f, vf)]
-    return vf, sorted(own + shared)
+        shared = [f for f in _shared_raw() if _keep(f, None)]
+    return vf, sorted(_own_files(vf) + deps + shared)
 
 
 def _rel(f: Path, vf: Path) -> Path:
-    return f.relative_to(ROOT.parent) if f.is_relative_to(ROOT.parent) else Path("extra") / vf.name / f.relative_to(vf)
+    """The name a file is hashed under: its path in the repository, or for a world found through ``LFVIZ_EXTRA``
+    outside it ``extra/<world>/<path in the world>`` (the world's own file, or a file of a world it imports)."""
+    if f.is_relative_to(ROOT.parent):
+        return f.relative_to(ROOT.parent)
+    if not f.is_relative_to(vf):
+        for p in f.parents:
+            if _NAME.match(p.name) and (p / "viz.py").is_file():
+                return Path("extra") / p.name / f.relative_to(p)
+    return Path("extra") / vf.name / f.relative_to(vf)
 
 
 def code_files(viz_id: str) -> list[Path]:
@@ -1530,7 +1612,8 @@ def code_files(viz_id: str) -> list[Path]:
 
 
 def code_hash(viz_id: str) -> str:
-    """Hash of the code a run executes: the visualization folder, the lfviz package and the engine (no git needed)."""
+    """Hash of the code a run executes: the visualization folder, the Python files of the worlds it imports
+    (``world_imports``), the lfviz package and the engine (no git needed)."""
     vf, files = _code_files(viz_id)
     h = hashlib.sha256()
     for f in files:
@@ -1595,7 +1678,7 @@ def code_hash_current(viz_id: str) -> str:
     world's sorted list) is kept with its files' signature (``_ENGINE_PREFIX``): the same bytes are hashed in the same
     order, so the keys are ``code_hash``'s."""
     viz_id = resolve(viz_id)
-    vf, files = _code_files(viz_id, _shared_cached())
+    vf, files = _code_files(viz_id, _shared_cached(), cached=True)
     try:
         stats = [(str(f), st.st_size, st.st_mtime_ns) for f in files for st in (f.stat(),)]
     except OSError:  # a file removed between the listing and the stat: no cache

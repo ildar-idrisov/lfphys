@@ -1,0 +1,8 @@
+[snapshot]
+  r01_ab_switch_2d: code_hash bb0982ddb3ca; r12's files read: 0; imports at run time: ['r12_double_slit_2d']
+  r12_double_slit_2d: code_hash 94e8a240c0d3; r12's files read: 5; imports at run time: []
+  r13_arrival_times_2d: code_hash 5b4ef64c0f8c; r12's files read: 0; imports at run time: ['r12_double_slit_2d']
+[r12's engine/apparatus.py with one comment line more]
+  r01_ab_switch_2d: code_hash bb0982ddb3ca; r12's files read: 0; imports at run time: ['r12_double_slit_2d']
+  r12_double_slit_2d: code_hash f492cc407ce8; r12's files read: 5; imports at run time: []
+  r13_arrival_times_2d: code_hash 5b4ef64c0f8c; r12's files read: 0; imports at run time: ['r12_double_slit_2d']

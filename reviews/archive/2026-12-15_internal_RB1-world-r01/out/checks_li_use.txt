@@ -1,0 +1,31 @@
+A. the scaled bench: the stored line integral and readings against the closed form
+  switch point 0 {'packet': '10', 'flux_q': '0.25'}: z_L 30.000, 118 bins; max |F_li - closed form| 4.28e-08 (mod 1/s1), |V_li - closed form| 4.80e-08, readings 4.97e-08
+  switch point 1 {'packet': '10', 'flux_q': '1'}: z_L 30.000, 118 bins; max |F_li - closed form| 4.94e-07 (mod 1/s1), |V_li - closed form| 5.04e-08, readings 4.95e-08
+  switch point 2 {'packet': '5', 'flux_q': '0.25'}: z_L 30.000, 60 bins; max |F_li - closed form| 3.14e-08 (mod 1/s1), |V_li - closed form| 4.97e-08, readings 3.71e-08
+  switch point 3 {'packet': '5', 'flux_q': '1'}: z_L 30.000, 60 bins; max |F_li - closed form| 4.72e-08 (mod 1/s1), |V_li - closed form| 4.55e-08, readings 4.84e-08
+  switch point 4 {'packet': '2.5', 'flux_q': '0.25'}: z_L 30.000, 41 bins; max |F_li - closed form| 4.25e-08 (mod 1/s1), |V_li - closed form| 4.59e-08, readings 4.52e-08
+  switch point 5 {'packet': '2.5', 'flux_q': '1'}: z_L 30.000, 41 bins; max |F_li - closed form| 4.24e-08 (mod 1/s1), |V_li - closed form| 4.84e-08, readings 3.71e-08
+  ramp point 0 {'flux_q': '0.25'}: z_L 30.000, 60 bins; max |F_li - closed form| 2.98e-08 (mod 1/s1), |V_li - closed form| 4.84e-08, readings 4.81e-08
+  ramp point 1 {'flux_q': '1'}: z_L 30.000, 60 bins; max |F_li - closed form| 4.63e-08 (mod 1/s1), |V_li - closed form| 5.22e-08, readings 3.22e-08
+  real point 0 {'slits': '4'}: z_L 30.000, 37 bins; max |F_li - closed form| 5.85e-08 (mod 1/s1), |V_li - closed form| 4.53e-08, readings 4.89e-08
+  real point 1 {'slits': '8'}: z_L 30.000, 41 bins; max |F_li - closed form| 4.25e-08 (mod 1/s1), |V_li - closed form| 4.59e-08, readings 4.52e-08
+  worst: F_li 4.94e-07, V_li 5.22e-08, readings 4.97e-08 (the stored values are float32/7 digits: ~1e-7 is agreement)
+
+B. the real interferometers
+ k set-up     switch |li - closed| at the 161        built gap (nc, det, em, fa)        dense sup (nc, det, em, fa)  argmax delays of the dense sup, ns
+ 0 biprism    pulse                  2.98e-08        1        1        1   0.4943         1        1        1   0.4944   -0.002985, 5.347, 2.977e-06, 2.658
+ 1 point      pulse                  1.39e-11 0.0002477        1 0.0002477   0.9924         1        1   0.9998   0.9965   -0.002988, 16.88, 3.981e-06, 0.03695
+     the engine at t0 = -0.0029877 ns: F_LI 1.000000, no_change 0.000000, difference +1.000000 (closed form F 1.000000)
+     the engine at t0 = 16.877 ns: F_LI 0.000000, detection 1.000000, difference -1.000000 (closed form F 0.000000)
+     the engine at t0 = 3.9812e-06 ns: F_LI 0.999839, emission 0.000000, difference +0.999839 (closed form F 0.999839)
+     the engine at t0 = 0.036946 ns: F_LI 0.001244, flight_average 0.997722, difference -0.996478 (closed form F 0.001244)
+ 2 tonomura   pulse                  2.89e-08        1        1        1   0.6175         1        1        1   0.6222   -0.002993, 4.204, 7.873e-06, 1.582
+ 3 bach       pulse                  2.87e-08        1        1        1   0.5125         1        1        1    0.515   -0.002991, 66.82, 5.138e-06, 32.39
+ 4 becker60   pulse                  2.88e-08        1        1        1   0.6176         1        1        1   0.6237   -0.002999, 5.977, 1.324e-05, 2.245
+ 5 becker300  pulse                  2.98e-08        1        1        1   0.6177         1        1        1   0.6236   -0.00299, 3.433, 4.202e-06, 1.29
+ 6 biprism    coil                   2.89e-08        1   0.2675   0.2675  0.06481         1   0.2675   0.2675  0.06674   -9.999, -4.642, -4.629, 2.677
+ 7 point      coil                   2.95e-08        1        1 0.001705   0.6981         1        1 0.001705   0.7026   -9.999, 6.872, -0.005175, 0.02026
+ 8 tonomura   coil                   2.89e-08        1   0.2629   0.1578  0.08082         1   0.2629   0.1578  0.08206   -9.996, -5.781, -5.745, 1.579
+ 9 bach       coil                   2.98e-08        1        1        1   0.4396         1        1        1   0.4406   -9.973, 56.82, 0.02004, 32.38
+10 becker60   coil                   2.87e-08        1   0.3738   0.2243   0.1165         1   0.3738   0.2243   0.1165   -9.987, -2.362, -4.016, 2.235
+11 becker300  coil                   2.88e-08        1   0.2148   0.1289   0.0667         1   0.2148   0.1289  0.06694   -9.999, -6.556, -6.378, 1.284

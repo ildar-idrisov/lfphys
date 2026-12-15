@@ -1638,7 +1638,7 @@ VIZ = {
         {"text": T("Halliday, Resnick & Walker, Fundamentals of Physics"), "chapters": "35, 38"},
         {"text": T("Hecht, Optics"), "chapters": "9"},
     ],
-    "related": ["S38", "r12_double_slit_2d", "R01", "R02", "R05", "R08", "R09"],
+    "related": ["S38", "r12_double_slit_2d", "R01", "r01_ab_switch_2d", "R02", "R05", "R08", "R09"],
     "recordings": [
         # Watch: «The double slit, step by step» (design §6.1). The source sends 1000 photons per second of world time;
         # the script's speed (world seconds per played second) goes from 2 photons per played second to 200, and each

@@ -222,5 +222,12 @@
   "bytes": 70772,
   "width": 1200,
   "quality": 85
+ },
+ "r01_ab_switch_2d": {
+  "key": "57cf53a960ba959f",
+  "from": "r01_ab_switch_2d/quantum_switched",
+  "bytes": 78697,
+  "width": 1200,
+  "quality": 85
  }
 }

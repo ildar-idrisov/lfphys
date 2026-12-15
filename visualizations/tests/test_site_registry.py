@@ -55,7 +55,7 @@ RATE_KB = {"u31_light_travel": 0.33, "u32_double_slit": 1.6, "u33_quantum_1d": 9
            "u35_optics_bench": 0.28, "u36_qcd": 0.2, "u37_bell_test": 0.075, "u38_wave_3d": 5.0,
            "u39_fast_observer": 10.6, "u40_hydrogen_3d": 0.35, "u41_quarkonium_3d": 0.42, "u42_kerr_shadow": 1.6,
            "u43_optical_vortices": 5.4, "u44_mie_scattering": 4.1, "r11_thomas_3d": 1.3, "r12_double_slit_2d": 8.3,
-           "r13_arrival_times_2d": 8.8,
+           "r13_arrival_times_2d": 8.8, "r01_ab_switch_2d": 2.7,
            "s03_projectile": 0.07,  # S03: 46.6 kB gzip for 800 frames of "independence" (2026-11-14), with a margin
            # EX3 (2026-12-04/05, the worlds' private builds; the largest recording's bytes_gz / frames_recorded): s26
            # «drift» 23 440 B / 60, s32 «half_wave» 51 927 B / 150, s36 «flash» 190 977 B / 600, u45 «converter»

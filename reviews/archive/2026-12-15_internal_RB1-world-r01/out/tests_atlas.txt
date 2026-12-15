@@ -1,0 +1,8 @@
+.......                                                                  [100%]
+============================== slowest durations ===============================
+0.05s call     r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_built_recording_captions[quantum_switched]
+0.04s call     r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_built_recording_captions[after]
+0.04s call     r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_built_recording_captions[before]
+
+(18 durations < 0.005s hidden.  Use -vv to show these durations.)
+7 passed, 6 deselected in 0.66s

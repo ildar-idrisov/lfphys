@@ -733,6 +733,43 @@ def test_points_in_several_processes_are_the_same_bytes(tmp_path):
     assert [m["type"] for m, _b in msgs] == [m["type"] for m, _b in ref] and oc.frames == _oc.frames
 
 
+def test_the_default_point_is_computed_in_the_pool_first(tmp_path, monkeypatch):
+    """Review R-W, W-3: with ``--jobs`` > 1 the default point (its header is the base) is one of the pool's points,
+    submitted first, not computed alone in the parent before the pool (24 of the 86 minutes of r01's «Switch time»);
+    the files are the same bytes as one process makes. A thread pool stands in for the processes (``_pool``)."""
+    import importlib  # noqa: PLC0415
+    import threading  # noqa: PLC0415
+    from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+    if str(VIZ / "site") not in sys.path:
+        sys.path.append(str(VIZ / "site"))
+    A = importlib.import_module("atlas")
+    e1, p1, _w = A.build_world(W, tmp_path / "one", ["explore"])
+    submitted, here = [], []
+
+    class Pool(ThreadPoolExecutor):
+        def submit(self, fn, *args, **kw):
+            submitted.append(args[2])  # _pool_point(vid, spec, values)
+            return super().submit(fn, *args, **kw)
+
+    real = A.run_point
+
+    def run_point(*a, **kw):
+        if threading.current_thread() is threading.main_thread():
+            here.append(a[2])
+        return real(*a, **kw)
+
+    monkeypatch.setattr(A._Points, "_pool", lambda self, n: Pool(max_workers=n))
+    monkeypatch.setattr(A, "run_point", run_point)
+    e2, p2, _w = A.build_world(W, tmp_path / "pool", ["explore"], jobs=3)
+    spec = _spec()
+    assert p1 == p2 == [] and here == []  # nothing computed in the parent
+    assert submitted[0] == A.defaults(spec) and len(submitted) == len(A.grid(spec["controls"]))
+    d1, d2 = tmp_path / "one" / W / "atlas" / "explore", tmp_path / "pool" / W / "atlas" / "explore"
+    assert sorted(p.name for p in d1.iterdir()) == sorted(p.name for p in d2.iterdir())
+    for f in d1.iterdir():
+        assert f.read_bytes() == (d2 / f.name).read_bytes(), f.name
+
+
 def test_a_pool_that_breaks_gives_its_points_to_a_smaller_one(tmp_path):
     """EX3 step I (R14's geometry: eight ~8 GB points in a 22 GB container, the kernel killed one, and every point of
     the broken pool was then computed one by one): a broken pool hands its unfinished points to a pool of half as many

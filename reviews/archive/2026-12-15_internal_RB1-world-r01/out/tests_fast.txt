@@ -1,0 +1,10 @@
+......sssssss                                                            [100%]
+============================== slowest durations ===============================
+192.19s call     r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_the_run_and_the_family_compute_the_same_switch
+27.72s setup    r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_a_family_ends_at_one_time_with_every_check
+2.87s call     r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_a_branched_run_is_the_run_from_the_start_bit_for_bit
+0.09s call     r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_real_interferometers_closed_forms
+0.03s call     r01_ab_switch_2d/tests/test_r01_ab_switch_2d.py::test_the_world_passes_the_registry
+
+(27 durations < 0.005s hidden.  Use -vv to show these durations.)
+6 passed, 7 skipped in 223.84s (0:03:43)

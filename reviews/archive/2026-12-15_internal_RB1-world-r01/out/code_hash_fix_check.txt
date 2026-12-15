@@ -1,0 +1,14 @@
+[patched registry, r12 plain]
+  r01_ab_switch_2d: imports ['r12_double_slit_2d'] (at run time ['r12_double_slit_2d'])
+  r13_arrival_times_2d: imports ['r12_double_slit_2d'] (at run time ['r12_double_slit_2d'])
+  worlds whose static and run-time imports differ: []
+  r01_ab_switch_2d: code_hash 1f8b938f8d6c (code_hash_current 1f8b938f8d6c); r12 files read 4
+  r12_double_slit_2d: code_hash 2ef90325d5d1 (code_hash_current 2ef90325d5d1); r12 files read 5
+  r13_arrival_times_2d: code_hash c6f097cc7c9a (code_hash_current c6f097cc7c9a); r12 files read 4
+[patched registry, r12 edited]
+  r01_ab_switch_2d: imports ['r12_double_slit_2d'] (at run time ['r12_double_slit_2d'])
+  r13_arrival_times_2d: imports ['r12_double_slit_2d'] (at run time ['r12_double_slit_2d'])
+  worlds whose static and run-time imports differ: []
+  r01_ab_switch_2d: code_hash 18b255d89b83 (code_hash_current 18b255d89b83); r12 files read 4
+  r12_double_slit_2d: code_hash 575c7cbf77dc (code_hash_current 575c7cbf77dc); r12 files read 5
+  r13_arrival_times_2d: code_hash c027c0c6391d (code_hash_current c027c0c6391d); r12 files read 4

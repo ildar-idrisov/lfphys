@@ -239,6 +239,8 @@ PLAN = {
     "s25_connections": (None, None, None, False),
     "s27_emf_internal_resistance": (None, None, None, False),
     "s46_oscillating_circuit": (None, None, None, False),
+    # RB1: no live parameters, no actions, no slice planes
+    "r01_ab_switch_2d": (None, None, None, False),
 }
 
 
@@ -402,7 +404,10 @@ def test_shared_buffers_in_a_worlds_state_are_known():
              # the steady period's transient (``ss["chunk"]``): its node voltages ``v[n]`` are columns of the solution
              # ``x``, both only read (the windows' starts copied by ``np.array``), so copies of them after a restore
              # continue the same (EX3 step I)
-             "u45_power_electronics"}
+             "u45_power_electronics",
+             # r12's pairs on r12's bench (RB1): the absorber ``W`` and the potential ``V`` of the run and its companion
+             # are the driven Hamiltonians' ``base`` and the benches' arrays (``sim.rb``, ``sim.rb_c``), all only read
+             "r01_ab_switch_2d"}
     for viz_id in registry.viz_ids():
         sim, run = _world(viz_id, [])
         arrays = []

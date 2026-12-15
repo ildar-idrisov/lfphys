@@ -60,7 +60,9 @@ Exit code: 0 when every atlas was built within its hard limits, 1 otherwise.
 ``--jobs N`` (EX3 step I; ``site/record.py`` passes it on) computes the points of an atlas in N processes (a process
 pool, ``spawn``) and packs them in the parent in the grid's order, so the files are the same bytes as with one: a point
 is the world's own run for its values and seed, whichever process runs it (each process has its own caches; a world's
-result never depends on what an earlier point computed). The worker processes take the parent's memory limit each and
+result never depends on what an earlier point computed). The default point, whose header is the base the others are
+packed against, is one of the pool's points, submitted first (review R-W, W-3: computed alone before the pool it had
+cost r01's «Switch time» atlas 24 of its 86 minutes, and every two-point atlas ran its points one after the other). The worker processes take the parent's memory limit each and
 ``oom_score_adj`` 1000: when the container's memory runs out the kernel ends a worker, not the builder, and the points
 not yet computed are computed one by one in the parent. CI's record job uses ``--jobs 4`` (its runner's four cores):
 u45's 2.5 h, r14's 2.1 h and S36's 4.4 h of CPU (the worlds' private builds, 2026-12-05) fit the job's limit.
@@ -409,12 +411,18 @@ class _Points:
     they are computed here, after the pool has stopped (EX3 step I: R14's geometry points take ~8 GB each, and
     eight of them did not fit). The files are the same bytes in every case."""
 
-    def __init__(self, vid: str, spec: dict, todo: list[tuple[int, dict]], jobs: int, log=_log):
+    def __init__(self, vid: str, spec: dict, todo: list[tuple[int, dict]], jobs: int, log=_log,
+                 first: int | None = None):
         self.vid, self.spec, self.log, self.futs, self.ex = vid, spec, log, {}, None
         self.todo = dict(todo)
         self.workers = min(jobs, len(todo)) if jobs > 1 and len(todo) > 1 else 1
         if self.workers > 1:
-            self._start(sorted(self.todo))
+            # ``first`` (the default point, whose header is the base) is submitted first: the parent waits for it
+            # while the other workers compute the rest (review R-W, W-3)
+            order = sorted(self.todo)
+            if first in self.todo:
+                order = [first] + [i for i in order if i != first]
+            self._start(order)
 
     def _pool(self, n: int):
         import multiprocessing as mp  # noqa: PLC0415
@@ -495,35 +503,37 @@ def build_atlas(vid: str, spec: dict, out: Path, plan_entry: dict, log=_log, job
     pt_t, pt_l = L.BUDGET["point"]
     at_t, at_l = L.BUDGET["atlas"]
     cpu = 0.0
+    # every point, the default too, in the pool (``_Points``): the default is submitted first and taken here first, its
+    # header is the base the other points are packed against; with one process it is computed here first, as before
+    # (review R-W, W-3: the default point alone before the pool cost r01's «Switch time» 24 of its 86 minutes)
+    points = _Points(vid, spec, [(i, dict(zip(params, combo))) for i, combo in enumerate(pts)], jobs, log, first=i_def)
     try:
-        msgs0, oc0 = run_point(vid, spec, dflt, log=log)
-    except headless.PointRefused as e:
-        return None, [f"{where}: the default point {dflt} is refused by the world: {e}"], warns
-    except (headless.RunFailed, ValueError) as e:
-        return None, [f"{where}: the default point {dflt} failed: {e}"], warns
-    try:
-        base = base_header(spec, msgs0)
-    except ValueError as e:  # a blob the quantisation refuses (±inf)
-        return None, [f"{where}: the default point's header cannot be packed: {e}"], warns
-    base_gz = pack_base_file(base)
-    bsha = hashlib.sha256(base_gz).hexdigest()
-    problems += [f"{where}: {x}" for x in check_declarations(viz, spec, base[0])]
-    refs = {}
-    for ref_id in spec.get("laws") or []:
         try:
-            refs[ref_id] = reference(viz, spec, headless.resolve(viz, spec["preset"], spec["fixed"]), ref_id)
-        except Exception as e:  # noqa: BLE001 - the world gave no reference: the step cannot be checked
-            problems.append(f"{where}: lab_reference({ref_id!r}) failed: {type(e).__name__}: {e}")
-    counts = counted(viz, spec)
-    packed: dict = {}  # point index -> its packed messages, kept until the pool is made (EX2 §5 F10)
-    files: dict[str, bytes] = {}
-    entries, refusals, rkeys = [], [], {}
-    checks = {"ok": 0, "failed": 0, "expected": 0, "info": 0, "na": 0}
-    quant: dict = {}
-    t0 = time.monotonic()
-    points = _Points(vid, spec, [(i, dict(zip(params, combo))) for i, combo in enumerate(pts) if i != i_def],
-                     jobs, log)
-    try:
+            msgs0, oc0 = points.get(i_def, dflt)
+        except headless.PointRefused as e:
+            return None, [f"{where}: the default point {dflt} is refused by the world: {e}"], warns
+        except (headless.RunFailed, ValueError) as e:
+            return None, [f"{where}: the default point {dflt} failed: {e}"], warns
+        try:
+            base = base_header(spec, msgs0)
+        except ValueError as e:  # a blob the quantisation refuses (±inf)
+            return None, [f"{where}: the default point's header cannot be packed: {e}"], warns
+        base_gz = pack_base_file(base)
+        bsha = hashlib.sha256(base_gz).hexdigest()
+        problems += [f"{where}: {x}" for x in check_declarations(viz, spec, base[0])]
+        refs = {}
+        for ref_id in spec.get("laws") or []:
+            try:
+                refs[ref_id] = reference(viz, spec, headless.resolve(viz, spec["preset"], spec["fixed"]), ref_id)
+            except Exception as e:  # noqa: BLE001 - the world gave no reference: the step cannot be checked
+                problems.append(f"{where}: lab_reference({ref_id!r}) failed: {type(e).__name__}: {e}")
+        counts = counted(viz, spec)
+        packed: dict = {}  # point index -> its packed messages, kept until the pool is made (EX2 §5 F10)
+        files: dict[str, bytes] = {}
+        entries, refusals, rkeys = [], [], {}
+        checks = {"ok": 0, "failed": 0, "expected": 0, "info": 0, "na": 0}
+        quant: dict = {}
+        t0 = time.monotonic()
         for i, combo in enumerate(pts):
             values = dict(zip(params, combo))
             try:

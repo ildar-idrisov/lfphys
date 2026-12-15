@@ -882,7 +882,7 @@ Written at the integration step I-1 after the steps F1 (the routes' 1.7×10⁻�
 engine) and the reviews R-E1 (the engine, with F1's docstrings and tests) and R-F2 (r12's crossings), processed by
 P-E1 and P-F2 (2026-12-15; `reviews/archive/2026-12-15_internal_RB1-engine-R01/`,
 `reviews/archive/2026-12-15_internal_RB1-r12-crossings/`); the text above is kept as it was. R01-E5 and the world
-`r01_ab_switch_2d` are not part of these notes. Every open item is in `STATUS.md` V57. Every number below is a
+`r01_ab_switch_2d` were added after review R-W's processing (below). Every open item is in `STATUS.md` V57. Every number below is a
 hypothesis until reproduced by the world's own runs, except where a review reproduced it (said so).
 
 **The owner's answers.** On 2026-12-15 «согласен со всеми рекомендациями» (§5: Q1–Q4, the recommendation each time;
@@ -1019,6 +1019,49 @@ tests 47 passed, 2 skipped; r12's own runs (presets `ab`, `mark90`, `narrow`) wi
 all 18 arrays bit for bit equal — the static paths are unchanged [useful]. r12's suite after P-F2: 29 passed, 1 skipped
 (the GPU comparison). The engine's files are in every world's code hash, so these edits re-key every world's recordings
 and atlases (`visualizations/RULES.md` §9) without changing what they show, except r12's new help line.
+
+**R01's world, `r01_ab_switch_2d`** (step W, review R-W processed by P-W, 2026-12-15; `reviews/archive/
+2026-12-15_internal_RB1-world-r01/`; every number from the world's own private builds, a hypothesis until reproduced).
+Built as §1.7 with these deviations: an atlas point is a **family of runs** (the switched or ramped runs, the run
+without flux, the static one, companions) on an axis over the switch time, the ramp or the 12 interferometer–switch
+pairs, not 78 + 10 independent points (each would have needed its own run without flux): 92 runs (66 + 10 switched or
+ramped, 16 references) against the design's 88, plus 28 companions, and the scaled families beside «Real
+interferometers» 26 runs and 8 companions [useful]; the packet starts 4.5 d before the plate (with r12's start the
+switch times −4 d/v (σz 2.5, 5λ) and −2 d/v (σz 2.5λ) fall before the preparation) [useful]; «Real interferometers»'
+scaled family at d ∈ {4, 8}λ (σz 2.5λ, Φ₀/4), and its d = 8λ point is «Switch time»'s σz 2.5λ, Φ₀/4 point again
+[neutral].
+* [useful] **§1.3 reproduced** (the world's bench with r12's start, σz 5λ, Φ₀/4): static F 0.99947, V/V₀ 1.0028; −3.0:
+  0.92328 / 1.0015; −0.75: 0.69960 / 0.9536; at the passage 0.48964 / 0.9267 (line integral 0.50160 / 0.9228); +0.75:
+  0.27217 / 0.9471; +3.0: 0.03169 / 0.9991; switched off at the passage 0.50885 (§1.3: 0.509), on + off 0.99849 (0.998);
+  every row to its printed digits.
+* [useful, hypothesis] **Watch** (start 4.5 d, σz 5λ): Φ₀ switched at the passage F 0.5247, V/V₀ 0.1423 (line integral
+  0.5591, 0.1176; §1.7: 0.52, 0.144); Φ₀/4 at +3 d/v F 0.01425, at −3 d/v 0.9412; arrival-resolved F 0.11 → 0.86
+  between 5 % and 95 % of the arrivals, V/V₀ per bin 0.95–1.01: a mixture of shifted patterns.
+* [useful, hypothesis] **«Switch time»**: the largest departure from the line integral over the 11 switch times 0.025 /
+  0.012 / 0.0091 at Φ₀/4 for σz 2.5 / 5 / 10λ (0.028 / 0.034 / 0.0069 at Φ₀), against a numerical error ≤ 1.7×10⁻⁴;
+  V/V₀ at the passage 0.9647 / 0.9265 / 0.8703 (§1.7's 0.969 / 0.927 / 0.870); the four literal readings off by
+  0.22–0.96 (excluded for this geometry). **«Ramp»**: F 0.4898 → 0.4802 for τ = ¼ … 8 d/v, the departure −0.012 →
+  −0.006.
+* [error in earlier, minor] §1.7's «F ≈ 0.03 / 0.92» for `after`/`before` were runs at ±3.0 time units (±2.36 d/v); at
+  ±3 d/v 0.014 / 0.941. §1.3's ramp τ = 8 d/v (F 0.48590) began before its packet's preparation: 0.4802 with the
+  packet prepared first. §1.7's «companion adds ~35 %»: at λ/5 r12's rule takes the finer grid, +72 % a run. §1.4's
+  table: Bach et al.'s published d is 272 nm (the arXiv text's 280 nm; d/2v 9.4 fs, not 9.6). §1.7's `before` «the
+  deficit the induced field's 1/r tail»: there is no field before the switch; the deficit is the paths' winding
+  already made, d/(2πD).
+* [weakens] **«Real interferometers»** (closed forms at the real scale): with any known switch the flux cannot change
+  while an electron passes (rise ÷ d/2v 22–700 for a 3 ps edge, 7×10⁴–2×10⁶ for a 10 ns coil); §1.4's 3 ps are a current
+  pulse in a waveguide (Wang et al. 2008; as §1.4 notes), which the world uses as the edge of a held flux, so
+  labelled. [useful, hypothesis] Where a switch
+  completes between the emission and the passage, the line integral and the readings «no time-dependent shift» and
+  «emission» differ by the whole static shift (the point projection with the 3 ps edge: 1.0 and 0.9998); with the 10 ns
+  coil the readings «detection» and «emission» differ by 0.13–0.37 where the flight is a few ns. [error in earlier]
+  step W's first build sampled these curves at 161 delays over the flight and reported 0.00025 for that point
+  projection (review R-W, W-1); the axis is now stretched about the three events. The scaled family beside it: the
+  largest departure 0.070 at d = 4λ, 0.025 at 8λ (σz 2.5λ) — the trend of §1.3's d family, toward the line integral as
+  d/λ grows (an extrapolation).
+* [weakens] **Cost**: 6.57 h of CPU, 2.39 h of wall at --jobs 4 here (§1.7: ~1.2 h): a point is 13 runs + 4
+  companions, the companions at +72 %, the packet 4.5 d away; on CI ~2.5–3.6 h on the
+  push run's runner, ~4.8 h on the slowest seen, against the record job's 340 min. Size 2.79 MB (§1.7: ~7.5).
 
 ---
 
