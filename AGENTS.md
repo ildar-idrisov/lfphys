@@ -240,6 +240,14 @@ On 2026-12-14, after EX4 was deployed, asked «Начинать проект RB1
 
 > делай
 
+On 2026-12-15, asked the RB1 design's four questions (§5: Q1 RB1's composition — R01 now, R03 after its far-field
+floor is explained, R02 merged with R08 later; Q2 first fix the two findings in the existing engine and r12 — the two
+routes' 1.7×10⁻⁴ for a static flux tube and the no-crossing reading of r12's test; Q3 every claim a hypothesis, no
+«first», «settles a dispute» replaced by the computed agreement and the excluded readings; Q4 the per-world details
+follow the design's defaults), each with the integrator's recommendation, the owner answered:
+
+> согласен со всеми рекомендациями
+
 ## 2. Layout
 
 | path | content |
