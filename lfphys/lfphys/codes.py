@@ -175,6 +175,12 @@ CODES: dict[str, str] = {
     "qscene.device_memory": "a scene operator and the scene are on different devices (GPU memory short)",
     "qscene.no_localisation_point": "a localisation jump found no point in the environment's region",
     "quantum.negative_probability": "a negative probability beyond round-off",
+    "quantum.bad_profile": "a time profile of a driven Hamiltonian with parameters that are not admissible (not finite, a "
+                           "negative ramp or non-positive pulse duration, an unknown shape)",
+    "quantum.frozen_drive": "the Hamiltonian of a drive frozen at one time (a driven SplitOperator's H) passed where a "
+                            "time interval needs the drive itself (Bohm's guidance over an interval: pass it with t0)",
+    "quantum.state_mismatch": "a saved split-operator state restored into an operator on another grid, with another "
+                              "time step, of the other kind of wave or with(out) the absorbed record",
     "hydrogen.level": "no Dirac level with these quantum numbers",
     "cornell.box": "the Cornell states need a larger box",
     # QCD (core.qcd.running)

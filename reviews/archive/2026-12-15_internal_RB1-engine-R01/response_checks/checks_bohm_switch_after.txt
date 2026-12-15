@@ -1,0 +1,13 @@
+     dt               t_s position    max err   mean err   sub-steps (max, total)
+ 0.0100    on an interval boundary  1.203e-06  8.616e-07            1       10000
+ 0.0100         inside, 0.37 of it  2.212e-06  1.803e-06            2       10200
+ 0.0100     on the middle snapshot  6.496e-06  6.062e-06            2       10200
+        the wave (switch at 0.74 of a split step): max |rho - rho_exact| / max rho = 5.67e-14, steps split 1
+ 0.0050    on an interval boundary  8.096e-08  5.309e-08            1       20000
+ 0.0050         inside, 0.37 of it  3.061e-07  2.738e-07            2       20200
+ 0.0050     on the middle snapshot  1.353e-06  1.318e-06            2       20200
+        the wave (switch at 0.74 of a split step): max |rho - rho_exact| / max rho = 1.15e-13, steps split 1
+ 0.0025    on an interval boundary  1.581e-08  5.708e-09            1       40000
+ 0.0025         inside, 0.37 of it  6.623e-08  5.588e-08            2       40200
+ 0.0025     on the middle snapshot  3.239e-07  3.142e-07            2       40200
+        the wave (switch at 0.74 of a split step): max |rho - rho_exact| / max rho = 2.27e-13, steps split 1

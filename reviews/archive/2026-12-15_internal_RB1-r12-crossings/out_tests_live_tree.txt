@@ -1,0 +1,10 @@
+........                                                                 [100%]
+============================= slowest 3 durations ==============================
+10.27s call     ::test_an_ideal_mark_lets_no_trajectory_cross_and_the_field_in_slit_b_does
+1.32s call     tests/test_bohm_mark_axis.py::test_crossings_need_a_complex_overlap_or_an_asymmetry
+0.28s call     tests/test_bohm_mark_axis.py::test_a_real_overlap_keeps_every_trajectory_on_its_side[180.0-axis4]
+8 passed in 13.69s
+
+real	0m15.709s
+user	0m0.010s
+sys	0m0.009s

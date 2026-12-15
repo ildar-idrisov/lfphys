@@ -85,6 +85,52 @@ regions, the packet, the mark's coupling, the references.
   potential steps ±b₀ at the ends) is in the result. The 3-D scene draws the mark as an orange box in slit B's channel
   (the observer, or the spin's field), more opaque the more the path is marked (0.12 + 0.5 sin²(θ/2)); the plane's
   window shades the same region.
+* **Why Bohm trajectories cross the axis under the mark** (check of 2026-12-15, `../../STATUS.md` V57 (c); reproduced
+  by an independent review, R-F2: the crossing measures and visibilities at 180° in both geometries and at 90° in the
+  tests', slit B's transmissions there and the channel's levels; the other numbers are hypotheses until reproduced).
+  Not because the two parts of the wave no longer interfere: a crossing signals a broken mirror symmetry, not lost
+  interference. For a mirror-symmetric mark — the spin of the packet's half x > 0 turned about y before the plate, no
+  field acting afterwards, so that the wave at −x is the mirror image of the wave at x up to one spin rotation (for
+  two uniform parts: a real overlap cos(θ/2)) — the density stays even and the current across the axis vanishes: the
+  crossing measure ∫dt ∫|j_x(0, z, t)| dz (the mean number of crossings per particle) is round-off, ≤ 10⁻¹⁴, at 90°
+  and 180° in both geometries below (the statement, derived for every θ, its conditions and counter-examples:
+  `../../lfphys/tests/test_bohm_mark_axis.py`). This mark disturbs the wave too: its sharp edge (0.2 λ) kicks the two
+  σ_y components sideways in opposite directions and leaves a visibility of 0.19 at 180° in the tests' geometry (0.24
+  in the presets'), more than this world's mark's 0.14 (0.20). Two more mirror-symmetric marks fade the fringes as
+  much as this world's mark or more, and let no trajectory cross either (round-off): the same field as this world's in
+  both slits with opposite signs, half the turn each (visibility 0.136 against this world's 0.139 in the tests'
+  geometry, 0.068 against 0.200 in the presets'), and an exact which-path mark — the wave's spin-up part meets only
+  slit A open, its spin-down part only slit B — which leaves no fringes (0.002, the tests' geometry). Conversely, a
+  barrier or a well in slit B alone, without spin, lets trajectories cross with the fringes nearly kept (visibility
+  0.89 and 0.81 against 0.87 unmarked; crossing measures 0.018 and 0.048, the tests' geometry).
+
+  The crossings come from what this world's field does to the waves' spatial parts. The field keeps one direction,
+  e_y, so σ_y commutes with H and the wave is exactly the sum of two scalar waves, its σ_y components: one crosses
+  slit B's channel over a barrier +b₀, the other through a well −b₀, and their transmitted waves differ by more than
+  the turn's opposite phases — in amplitude, delay and transverse shape (the channel's modes) — so slit B's wave is no
+  longer the mirror image of slit A's. The observer (the path detector at slit B) uses the same coupling on the
+  detector's two states: the particle's wave in slit B meets the same barrier and well, and its trajectories cross
+  for the same reason — in this sense this world's detector is not an ideal which-path detector.
+  * The tests' geometry (a = 1.5 λ, w = λ; at 180° b₀ = 0.46 E₀): the well lowers the channel's third transverse mode
+    below E₀ (E⊥ from 1.14 to 0.72 E₀), and the well component leaves slit B with 1.39 times the unmarked
+    probability, in a wave twice as wide; the barrier component with 1.00 times. Slit B sends 1.20 times as much as
+    slit A, and nearly all crossings run from B to A: measure 0.026 per particle, 12–17 of 600 particles in three
+    seeds (90°: 0.012, 4–7).
+  * The presets' geometry (a = 2 λ, w = 2 λ; b₀ = 0.24 E₀): the transmissions stay within 1.5 % of the unmarked one,
+    but the barrier lifts the third mode, which carries a quarter of the flux, to just below E₀ (E⊥ from 0.67 to
+    0.90 E₀): a third of the barrier component's wave is reshaped (no longer along the unmarked wave), and the
+    component leaves narrower and 0.85 λ later. Each component's side effects alone (the other component's kept
+    ideal) give crossing measures of similar size with opposite net flows; together they partly cancel, and the
+    crossings run both ways: measure 0.0054 at 180°, 8 of the preset's 2000 particles, 6 of them from A (90°: 0.0023,
+    2 of 2000).
+
+  The same field in both slits with opposite signs (above) has the same side effects in both channels, and no
+  trajectory crosses. In thicker plates (a longer, weaker field for the same turn) the crossings fall with the side
+  effects: 0.026, 0.017, 0.0084, 0.0041 for w = 1, 2, 3, 4 λ in the tests' geometry at 180° (the turn measured behind
+  slit B 190°–181°). A model that gives slit B's wave only the measured turn, common phase, amplitudes and delays
+  gives a crossing measure about half of the computed one in the tests' geometry and 0.4 of it in the presets'; the
+  rest is attributed, by elimination, to the change of the waves' transverse shape (the mode content above; not
+  modelled separately).
 * **The Aharonov–Bohm flux.** A tube of flux Φ inside the plate between the slits, with a Gaussian field profile of
   radius R = min(w, (d − a)/2)/6 (its field ≤ e⁻⁹ of the peak at the plate's faces): the wave never meets the field,
   only the vector potential. Charged particles only. A flux switched while the wave is on its way gives it the kick of
@@ -216,8 +262,10 @@ and the screen stays empty until then; slit B closed after the packet has left t
 < 2·10⁻³ of its peak, closed before it changes it by > 0.2; the half flux quantum gives a symmetric pattern with the
 fringes moved by half a period; a quarter quantum of either sign moves the run, the reference and the approximate
 theories' curves the same way; λ/6 and λ/8 give the same pattern within 3·10⁻³ of its peak; a 180° mark lets
-trajectories cross the axis; the observer at slit B marks the path of a particle without spin (⁴He: the fringes go,
-trajectories cross the axis), is drawn in 3-D and follows a live θ; refusals (a mark switched off, a spin mark for
+trajectories cross the axis, and on the same bench a mirror-symmetric 180° mark (the spin of the packet's half x > 0
+turned before the plate) lets none cross while the field in slit B does, and the same field in both slits with
+opposite signs again none; the observer at slit B marks the path of a particle without spin (⁴He: the fringes go,
+trajectories cross the axis, as under the spin's field), is drawn in 3-D and follows a live θ; refusals (a mark switched off, a spin mark for
 ⁴He and C₆₀, a flux for a neutral
 particle, edges narrower than the grid, an experiment over its cost limit) leave the world as it was; GPU = CPU. The
 live plate (review UX-ui U12): V₀ set at t = 0 is a world built with it, bit for bit (another V₀ is not: the negative

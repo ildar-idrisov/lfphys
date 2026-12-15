@@ -1,0 +1,11 @@
+..                                                                       [100%]
+============================= slowest 5 durations ==============================
+62.13s call     visualizations/r12_double_slit_2d/tests/test_r12_double_slit_2d.py::test_path_mark_lets_trajectories_cross_the_axis
+10.24s call     visualizations/r12_double_slit_2d/tests/test_r12_double_slit_2d.py::test_an_ideal_mark_lets_no_trajectory_cross_and_the_field_in_slit_b_does
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+2 passed in 72.85s (0:01:12)
+
+real	1m18.138s
+user	0m0.017s
+sys	0m0.003s

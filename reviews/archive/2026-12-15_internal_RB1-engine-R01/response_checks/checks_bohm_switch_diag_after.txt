@@ -1,0 +1,8 @@
+dt = 0.005, guidance interval h = 0.01
+  switch at 0.00 of an interval, defaults (rtol 1e-5, atol 1e-6 step, max_sub 4096)  : max 8.096e-08, mean 5.309e-08, mean x-bias -5.088e-08
+  switch at 0.00 of an interval, rtol 1e-8, atol 1e-10                               : max 8.096e-08, mean 5.309e-08, mean x-bias -5.088e-08
+  switch at 0.00 of an interval, rtol 1e-8, atol 1e-10, max_sub 65536                : max 8.096e-08, mean 5.309e-08, mean x-bias -5.088e-08
+  switch at 0.37 of an interval, defaults (rtol 1e-5, atol 1e-6 step, max_sub 4096)  : max 3.061e-07, mean 2.738e-07, mean x-bias -2.736e-07
+  switch at 0.37 of an interval, rtol 1e-8, atol 1e-10                               : max 3.061e-07, mean 2.738e-07, mean x-bias -2.736e-07
+  switch at 0.37 of an interval, rtol 1e-8, atol 1e-10, max_sub 65536                : max 3.061e-07, mean 2.738e-07, mean x-bias -2.736e-07
+  switch at 0.37, the interval split at the switch (defaults)              : max 8.084e-08, mean 5.303e-08, mean x-bias -5.083e-08

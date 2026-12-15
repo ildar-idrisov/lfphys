@@ -22,15 +22,38 @@ b = -mu B for a magnetic moment mu in a field B; for a charged spin-1/2 particle
     go costs no splitting error.
   Unitary for W = 0; second order in dt (local error O(dt^3) with the commutator [T, V]). The probability W removes is
   accumulated point by point (``absorbed``): norm + absorbed = 1 holds for the scheme to round-off.
+* **Potentials that change in time** (RB1 design §4 C1, R01's part; ``DrivenHamiltonian``): A(r, t) = A_0(r) +
+  sum_k s_k(t) A_k(r) and V(r, t) = V_0(r) + sum_k u_k(t) V_k(r), each s_k, u_k a closed-form ``Profile`` (constant,
+  instantaneous switch, linear ramp, sin^2 rise, rectangular or sin^2 pulse, sinusoid; sums and multiples of them; a
+  ramp of zero duration is the switch, exactly). A step from t to t + dt is the Strang step of H(t + dt/2), the
+  exponential midpoint rule (second order in dt): the kinetic step's gauge phases from sum_k s_k chi_k at the midpoint,
+  both potential half steps with V at the midpoint, recomputed only when a profile's value there differs from the
+  last step's (a constant stretch costs nothing extra); where A vanishes (no A_0, every s_k = 0) the kinetic step is
+  the free one over all axes, as the static operator's. A profile's knot (a switch, the ends of a ramp or a pulse)
+  inside a step splits that step there, each part a Strang step of its own length, so a switch acts at its exact time;
+  a knot on a step boundary needs no split, and a switch there equals ``SplitOperator.rebuild`` between the steps bit
+  for bit (CPU). The fields these potentials imply are the model's: a thin solenoid's flux changed in its own
+  (Coulomb) gauge with no scalar potential has the induced field E = -dA/dt outside it in the quasistatic limit (no
+  retardation, no radiation, no back-action on the solenoid's current); a gauge term g(t) grad(Lambda) in A goes with
+  -q g'(t) Lambda in V. The second route is the exponential midpoint rule with every factor by the Chebyshev expansion
+  (``chebyshev_midpoint``). ``SplitOperator.state``/``set_state`` carry the time and the absorbed record for a resume
+  bit for bit, checked against the operator's frame (grid, dt, scalar or spinor, record), not its schedule: a run may
+  branch from another's state (``quantum.state_mismatch`` otherwise). A spin coupling b(r, t) that changes in time is
+  not here (deferred to RB1's R02 with R08: the design's C1 gives it the integral of its profile over each half step).
 * **A second, independent route** (for tests and references): the Chebyshev expansion of exp(-iHt/hbar) (Tal-Ezer &
   Kosloff 1984) for the same spatial operator, exact to a set tolerance for any t in one go; with a vector potential
   H psi is formed as sum_i (p_i - q A_i)^2 psi / 2m by spectral derivatives, not by the split operator's gauge phases.
+  Away from the window's faces the two spatial operators agree (relative 3e-8 on a packet at lambda/5; at the steep
+  wall of a post they differ by the grid's error, 8e-6 of a state at lambda/5, 7e-7 at lambda/10); at the faces they
+  differ when the line integral of A across the window does not vanish (below). The split operator converges at
+  second order in dt to the Chebyshev expansion of its own operator sum_i e^{iq chi_i} p_i^2 e^{-iq chi_i} / 2m (tests).
 * **Stationary states:** LOBPCG (Knyazev 2001) with H psi spectral and a Fourier preconditioner (T + s)^-1: the
   lowest states of 2-D and 3-D problems without assembling a matrix.
 * **Observables:** norm, <r>, <p>, <H>, the probability current j = (hbar/m) Im(psi^dag grad psi) - (q/m) A |psi|^2
-  (spinors: summed over the components; the divergence-free spin term (hbar/2m) curl(psi^dag sigma psi) of the Pauli
-  current on request), values and gradients of psi at arbitrary points (``sample``: Lagrange interpolation of the
-  grid's samples), absorbing layers and their reflection.
+  = Re(psi^dag (p - qA) psi)/m (spinors: summed over the components; the divergence-free spin term (hbar/2m)
+  curl(psi^dag sigma psi) of the Pauli current on request), with a ``DrivenHamiltonian`` the A of the time asked (C2:
+  ``SplitOperator.flux`` takes the operator's present time), values and gradients of psi at arbitrary points
+  (``sample``: Lagrange interpolation of the grid's samples), absorbing layers and their reflection.
 
 * **A changed grid** (plan P16.1): ``resample`` carries a wave to a grid of another step or window exactly as the
   band-limited function the old grid holds (its trigonometric interpolant with numpy's modes, the split operator's
@@ -44,7 +67,14 @@ b = -mu B for a magnetic moment mu in a field B; for a charged spin-1/2 particle
 Grid convention (as ``lfphys.core.optics.angular_spectrum``): sample i of an axis with n points and spacing d sits at
 center + (i - n//2) d. Requirements, which runs check: k_max = pi/d well above the wave's wavenumbers; the wave
 negligible at the window's edges (the grid is periodic) or absorbed there; with a vector potential whose line integral
-across the window does not vanish, psi must vanish at those edges (the gauge phase wraps there).
+across the window does not vanish (a flux tube, a uniform field), psi must vanish at those edges (the gauge phase
+wraps there). The two routes close the periodic window differently: the split operator's gauge phases chi_i jump
+where the window wraps (every grid line closes with no line integral of A; the flux returns at the faces), the
+Chebyshev route keeps A periodic (every grid line keeps its line integral as a holonomy). Neither is the open plane: a
+wave that reaches the faces errs by the same amount in both, and the routes then differ by about as much (a static tube
+in a post with 3.8e-5 of the probability within 3 wavelengths of the faces of a +-20 lambda window and no absorbers:
+1.7e-4, independent of dt and of the grid step; RB1 design §1.8 (a), STATUS V57 (b); tests). Compare the routes only
+while the wave is off the faces (the Chebyshev route has no absorbers).
 
 The heavy part (FFTs, phase factors) runs on the CPU or on GPU 0 (``lfphys.core.backend``, kernel
 "quantum.split_operator"); eigenstates and the Chebyshev reference run on the CPU.
@@ -60,6 +90,7 @@ import numpy as np
 from scipy import special
 from scipy.sparse import linalg as sla
 
+from lfphys.codes import coded
 from lfphys.i18n import T
 
 from .. import backend
@@ -69,12 +100,14 @@ ABOUT = {
     "title": T("The Schrödinger (and Pauli) equation in 2-D and 3-D"),
     "statement": T("Evolution of the wave function on a grid by the split-operator method (spectrally exact kinetic "
                    "term; the vector potential as gauge phases along the axes; spin ½ as an exact 2×2 exponential at "
-                   "every point), absorbing detectors with the absorbed probability accounted for; an independent "
-                   "reference: the Chebyshev expansion; stationary states by LOBPCG; the probability current and the "
-                   "values of ψ at any points."),
+                   "every point), absorbing detectors with the absorbed probability accounted for; a vector potential "
+                   "and a potential that change in time by given profiles (switch, ramp, pulse, sinusoid), each step "
+                   "with their values at its midpoint; an independent reference: the Chebyshev expansion; stationary "
+                   "states by LOBPCG; the probability current and the values of ψ at any points."),
     "validity": T("a non-relativistic particle (spin ½ after Pauli); the grid finer than the wavelength, the window "
                   "wider than the wave or with absorbers at its edges (the norm, the energy and the time step are "
-                  "checked in every run)"),
+                  "checked in every run); potentials that change in time are given functions of time: the fields they "
+                  "imply are the model's (a solenoid's induced field quasistatic: no retardation, no radiation)"),
     "basis": ["Schrödinger 1926; Pauli 1927",
               T("Feit, Fleck, Steiger, J. Comput. Phys. 47, 412 (1982) — split-operator method"),
               T("Tal-Ezer & Kosloff, J. Chem. Phys. 81, 3967 (1984) — Chebyshev expansion"),
@@ -214,9 +247,12 @@ class Grid:
         K = self.kmesh()
         return self.hbar * np.array([float(np.sum(K[i] * w)) for i in range(self.ndim)]) / float(np.sum(w))
 
-    def current(self, psi, H: "Hamiltonian | None" = None, spin_term: bool = False) -> np.ndarray:
+    def current(self, psi, H: "Hamiltonian | DrivenHamiltonian | None" = None, spin_term: bool = False,
+                t: float | None = None) -> np.ndarray:
         """The probability current (ndim, *shape): (hbar/m) Im(psi^dag grad psi) - (q/m) A |psi|^2; with
-        ``spin_term`` (spinors, 3-D) plus the Pauli magnetisation current (hbar/2m) curl(psi^dag sigma psi)."""
+        ``spin_term`` (spinors, 3-D) plus the Pauli magnetisation current (hbar/2m) curl(psi^dag sigma psi). With a
+        ``DrivenHamiltonian`` the A of time ``t`` (needed)."""
+        H = static_at(H, t)
         p = self._comps(psi)
         g = self.grad(p)  # (nc, ndim, *shape)
         j = self.hbar / self.m * np.imag(np.sum(np.conj(p)[:, None] * g, axis=0))
@@ -238,14 +274,17 @@ class Grid:
         shape[axis] = -1
         return np.real(np.fft.ifft(1j * self.k[axis].reshape(shape) * np.fft.fft(f, axis=axis), axis=axis))
 
-    def flux(self, psi, axis: int, index: int, H: "Hamiltonian | None" = None, order: int = 8) -> np.ndarray:
+    def flux(self, psi, axis: int, index: int, H: "Hamiltonian | DrivenHamiltonian | None" = None, order: int = 8,
+             t: float | None = None) -> np.ndarray:
         """The current j_axis on the grid plane ``index`` of ``axis`` (an array over the other axes): the derivative
         along ``axis`` by the centred finite difference of ``order`` (the derivative of the Lagrange polynomial
-        through ``order`` + 1 samples), which needs only the neighbouring planes (no FFT)."""
-        return plane_flux(self, np.asarray(psi), axis, index, H, order, np)
+        through ``order`` + 1 samples), which needs only the neighbouring planes (no FFT). With a
+        ``DrivenHamiltonian`` the A of time ``t``."""
+        return plane_flux(self, np.asarray(psi), axis, index, H, order, np, t)
 
-    def energy(self, psi, H: "Hamiltonian") -> float:
-        """<H> (the Hermitian part: W is left out)."""
+    def energy(self, psi, H: "Hamiltonian | DrivenHamiltonian", t: float | None = None) -> float:
+        """<H> (the Hermitian part: W is left out); a ``DrivenHamiltonian`` at time ``t``."""
+        H = static_at(H, t)
         p = self._comps(psi)
         Hp = H.apply(p)
         return float(np.real(np.vdot(p, Hp)) / np.real(np.vdot(p, p)))
@@ -268,8 +307,10 @@ def plane_values(grid: Grid, psi, axis: int, index: int, order: int = 8, xp=np):
     return p[sl(index)], dpsi
 
 
-def plane_flux(grid: Grid, psi, axis: int, index: int, H=None, order: int = 8, xp=np):
-    """``Grid.flux`` for a state on any device (``xp``: NumPy or CuPy); returns the array module's array."""
+def plane_flux(grid: Grid, psi, axis: int, index: int, H=None, order: int = 8, xp=np, t: float | None = None):
+    """``Grid.flux`` for a state on any device (``xp``: NumPy or CuPy); returns the array module's array. A
+    ``DrivenHamiltonian`` gives the A of time ``t`` (RB1 C2: j = Re(psi^dag (p - qA(t)) psi)/m)."""
+    H = static_at(H, t)
     pc, dpsi = plane_values(grid, psi, axis, index, order, xp)
     j = grid.hbar / grid.m * xp.imag(xp.sum(xp.conj(pc) * dpsi, axis=0))
     if H is not None and H.A is not None:
@@ -629,31 +670,541 @@ class Hamiltonian:
         return lo - pad, hi + pad
 
 
+# --- potentials that change in time (RB1 design §4 C1) ----------------------------------------------------------------
+def _bad_profile(text):
+    return coded(ValueError(text), "quantum.bad_profile")
+
+
+def _finite(*vals):
+    for v in vals:
+        if v is not None and not math.isfinite(float(v)):
+            raise _bad_profile(T("a time profile's parameters must be finite numbers"))
+
+
+class Profile:
+    """A closed-form function of time s(t) that multiplies one term of a ``DrivenHamiltonian`` (a flux in units of the
+    term's own, a potential's strength). ``p(t)`` takes a number (returns a float) or an array (returns an array).
+    ``knots``: the times where its formula changes (sorted); ``breaks``: those where it jumps; ``varies(a, b)``: whether
+    it is not constant on the open interval (a, b) between two consecutive knots; ``before``, ``late``: its value before
+    any change and after every change (where a sinusoid oscillates, its offset: the mean, the static part);
+    ``timescale``: its shortest time of change where it varies (inf where it never varies smoothly). Profiles add and
+    scale: ``p + q``, ``c * p``, ``-p``."""
+    knots: tuple = ()
+    breaks: tuple = ()
+    before: float = 0.0
+    late: float = 0.0
+    timescale: float = math.inf
+
+    def __call__(self, t):
+        a = np.asarray(t, float)
+        v = np.asarray(self._value(a), float)
+        return float(v) if a.ndim == 0 else np.broadcast_to(v, a.shape).copy()
+
+    def _value(self, a):
+        raise NotImplementedError
+
+    def varies(self, a: float, b: float) -> bool:
+        return False
+
+    def params(self) -> dict:
+        raise NotImplementedError
+
+    def __add__(self, other):
+        if isinstance(other, (int, float)):
+            other = Constant(other)
+        if not isinstance(other, Profile):
+            return NotImplemented
+        return Sum((self, other))
+
+    __radd__ = __add__
+
+    def __mul__(self, c):
+        if not isinstance(c, (int, float)):
+            return NotImplemented
+        return Scaled(float(c), self)
+
+    __rmul__ = __mul__
+
+    def __neg__(self):
+        return Scaled(-1.0, self)
+
+    def __sub__(self, other):
+        return self + (-1.0) * other
+
+
+class Constant(Profile):
+    """s(t) = c (the static limit: a driven term with a constant profile reproduces the static Hamiltonian bit for
+    bit)."""
+
+    def __init__(self, c: float = 1.0):
+        _finite(c)
+        self.c = self.before = self.late = float(c)
+
+    def _value(self, a):
+        return np.full(a.shape, self.c)
+
+    def params(self):
+        return {"kind": "constant", "c": self.c}
+
+
+class Switch(Profile):
+    """An instantaneous switch from ``before`` to ``after`` at ``t``: s = after for t' >= t (right-continuous), else
+    before. Its effect on a charged wave is the kick of the induced field, -q (after - before) A_k: exact in the scheme
+    (the step is split at t, or t is a step boundary)."""
+
+    def __init__(self, t: float, before: float = 0.0, after: float = 1.0):
+        _finite(t, before, after)
+        self.t, self.before, self.after = float(t), float(before), float(after)
+        self.late = self.after
+        self.knots = self.breaks = (self.t,)
+
+    def _value(self, a):
+        return np.where(a >= self.t, self.after, self.before)
+
+    def params(self):
+        return {"kind": "switch", "t": self.t, "before": self.before, "after": self.after}
+
+
+class Ramp(Profile):
+    """From ``before`` to ``after`` over [t0, t0 + tau]: linearly (``shape`` "linear") or as sin^2(pi (t - t0) / 2 tau)
+    ("sin2": no jump of the rate at either end). tau = 0 is the instantaneous switch at t0, exactly (the same values,
+    knots and breaks as ``Switch``)."""
+
+    SHAPES = ("linear", "sin2")
+
+    def __init__(self, t0: float, tau: float, before: float = 0.0, after: float = 1.0, shape: str = "linear"):
+        _finite(t0, tau, before, after)
+        if tau < 0:
+            raise _bad_profile(T("a ramp's duration must not be negative"))
+        if shape not in self.SHAPES:
+            raise _bad_profile(T("unknown shape of a time profile: {shape}", shape=str(shape)))
+        self.t0, self.tau, self.shape = float(t0), float(tau), shape
+        self.before, self.after = float(before), float(after)
+        self.late = self.after
+        if self.tau == 0.0:
+            self.knots = self.breaks = (self.t0,)
+        else:
+            self.knots = (self.t0, self.t0 + self.tau)
+            self.timescale = self.tau
+
+    def _value(self, a):
+        if self.tau == 0.0:
+            return np.where(a >= self.t0, self.after, self.before)
+        x = (a - self.t0) / self.tau
+        xc = np.clip(x, 0.0, 1.0)
+        f = xc if self.shape == "linear" else np.sin(0.5 * math.pi * xc) ** 2
+        mid = self.before + (self.after - self.before) * f
+        return np.where(x >= 1.0, self.after, np.where(x <= 0.0, self.before, mid))
+
+    def varies(self, a, b):
+        return self.tau > 0 and self.after != self.before and b > self.t0 and a < self.t0 + self.tau
+
+    def params(self):
+        return {"kind": "ramp", "t0": self.t0, "tau": self.tau, "before": self.before, "after": self.after,
+                "shape": self.shape}
+
+
+class Pulse(Profile):
+    """``amp`` on [t0, t0 + tau) and 0 elsewhere (``shape`` "rect"), or amp sin^2(pi (t - t0) / tau) on [t0, t0 + tau]
+    ("sin2"); tau > 0."""
+
+    SHAPES = ("rect", "sin2")
+
+    def __init__(self, t0: float, tau: float, amp: float = 1.0, shape: str = "rect"):
+        _finite(t0, tau, amp)
+        if not tau > 0:
+            raise _bad_profile(T("a pulse's duration must be positive"))
+        if shape not in self.SHAPES:
+            raise _bad_profile(T("unknown shape of a time profile: {shape}", shape=str(shape)))
+        self.t0, self.tau, self.amp, self.shape = float(t0), float(tau), float(amp), shape
+        self.knots = (self.t0, self.t0 + self.tau)
+        if shape == "rect":
+            self.breaks = self.knots if self.amp != 0 else ()
+        else:
+            self.timescale = self.tau
+
+    def _value(self, a):
+        inside = (a >= self.t0) & (a < self.t0 + self.tau)
+        if self.shape == "rect":
+            return np.where(inside, self.amp, 0.0)
+        return np.where(inside, self.amp * np.sin(math.pi * (a - self.t0) / self.tau) ** 2, 0.0)
+
+    def varies(self, a, b):
+        return self.shape == "sin2" and self.amp != 0 and b > self.t0 and a < self.t0 + self.tau
+
+    def params(self):
+        return {"kind": "pulse", "t0": self.t0, "tau": self.tau, "amp": self.amp, "shape": self.shape}
+
+
+class Sinusoid(Profile):
+    """offset + amp sin(omega (t - t_on) + phase) from ``t_on`` on (offset before it; ``t_on`` None: for all t, as
+    offset + amp sin(omega t + phase))."""
+
+    def __init__(self, amp: float, omega: float, phase: float = 0.0, offset: float = 0.0, t_on: float | None = None):
+        _finite(amp, omega, phase, offset, t_on)
+        self.amp, self.omega, self.phase, self.offset = float(amp), float(omega), float(phase), float(offset)
+        self.t_on = None if t_on is None else float(t_on)
+        self.before = self.late = self.offset
+        if self.amp != 0 and self.omega != 0:
+            self.timescale = 1.0 / abs(self.omega)
+        if self.t_on is not None:
+            self.knots = (self.t_on,)
+            self.breaks = (self.t_on,) if self.amp * math.sin(self.phase) != 0 else ()
+
+    def _value(self, a):
+        if self.t_on is None:
+            return self.offset + self.amp * np.sin(self.omega * a + self.phase)
+        return np.where(a >= self.t_on, self.offset + self.amp * np.sin(self.omega * (a - self.t_on) + self.phase),
+                        self.offset)
+
+    def varies(self, a, b):
+        return self.amp != 0 and self.omega != 0 and (self.t_on is None or b > self.t_on)
+
+    def params(self):
+        return {"kind": "sinusoid", "amp": self.amp, "omega": self.omega, "phase": self.phase, "offset": self.offset,
+                "t_on": self.t_on}
+
+
+class Sum(Profile):
+    """The sum of profiles."""
+
+    def __init__(self, parts):
+        flat = []
+        for p in parts:
+            flat.extend(p.parts if isinstance(p, Sum) else [p])
+        self.parts = tuple(flat)
+        self.knots = tuple(sorted({k for p in self.parts for k in p.knots}))
+        self.breaks = tuple(sorted({k for p in self.parts for k in p.breaks}))
+        self.before = float(sum(p.before for p in self.parts))
+        self.late = float(sum(p.late for p in self.parts))
+        self.timescale = min([p.timescale for p in self.parts] + [math.inf])
+
+    def _value(self, a):
+        return sum(np.asarray(p._value(a), float) for p in self.parts)
+
+    def varies(self, a, b):
+        return any(p.varies(a, b) for p in self.parts)
+
+    def params(self):
+        return {"kind": "sum", "parts": [p.params() for p in self.parts]}
+
+
+class Scaled(Profile):
+    """c times a profile."""
+
+    def __init__(self, c: float, p: Profile):
+        _finite(c)
+        self.c, self.p = float(c), p
+        self.knots = p.knots
+        self.breaks = p.breaks if self.c != 0 else ()
+        self.before, self.late = self.c * p.before, self.c * p.late
+        self.timescale = p.timescale
+
+    def _value(self, a):
+        return self.c * np.asarray(self.p._value(a), float)
+
+    def varies(self, a, b):
+        return self.c != 0 and self.p.varies(a, b)
+
+    def params(self):
+        return {"kind": "scaled", "c": self.c, "profile": self.p.params()}
+
+
+def constant(c: float = 1.0) -> Profile:
+    return Constant(c)
+
+
+def switch(t: float, before: float = 0.0, after: float = 1.0) -> Profile:
+    return Switch(t, before, after)
+
+
+def ramp(t0: float, tau: float, before: float = 0.0, after: float = 1.0) -> Profile:
+    return Ramp(t0, tau, before, after, "linear")
+
+
+def sin2_rise(t0: float, tau: float, before: float = 0.0, after: float = 1.0) -> Profile:
+    return Ramp(t0, tau, before, after, "sin2")
+
+
+def pulse(t0: float, tau: float, amp: float = 1.0, shape: str = "rect") -> Profile:
+    return Pulse(t0, tau, amp, shape)
+
+
+def sinusoid(amp: float, omega: float, phase: float = 0.0, offset: float = 0.0, t_on: float | None = None) -> Profile:
+    return Sinusoid(amp, omega, phase, offset, t_on)
+
+
+def _combine(base, terms, s):
+    """base (a list of arrays per axis, or None) + sum_k s_k terms_k, the terms with s_k = 0 left out (so that a single
+    term with s = 1 is that term's arrays exactly, and nothing at all is None)."""
+    out = base
+    for arrs, sk in zip(terms, s):
+        if sk == 0.0:
+            continue
+        out = [sk * a for a in arrs] if out is None else [o + sk * a for o, a in zip(out, arrs)]
+    return out
+
+
+class DrivenHamiltonian:
+    """H(t) = (p - q A(r, t))^2/2m + V(r, t) - iW + b.sigma with potentials that change in time (RB1 design §4 C1):
+
+        A(r, t) = A_0(r) + sum_k s_k(t) A_k(r),        V(r, t) = V_0(r) + sum_k u_k(t) V_k(r).
+
+    ``base``: the static part, a ``Hamiltonian`` (V_0, W, A_0, q, b); ``A_terms``: pairs (``VectorPotential`` A_k,
+    ``Profile`` s_k); ``V_terms``: pairs (array V_k of the grid's shape, ``Profile`` u_k). ``at(t)`` is the Hamiltonian
+    at one time (its A and line integrals summed from the terms' own, computed once); ``A_at(X, t)`` A at points, t a
+    number or one per point (Bohm's guidance at the integrator's sub-steps). The spin coupling b is static here (a
+    b(r, t) is deferred to R02 with R08). What the potentials imply is the model's: see the module's note."""
+
+    def __init__(self, base: Hamiltonian, A_terms=(), V_terms=()):
+        if not isinstance(base, Hamiltonian):
+            raise ValueError(T("a driven Hamiltonian is built on a static Hamiltonian"))
+        g = base.grid
+        self.base, self.grid, self.q = base, g, base.q
+        At, Vt = [], []
+        for A, s in A_terms:
+            if not isinstance(A, VectorPotential) or not isinstance(s, Profile):
+                raise ValueError(T("a time-dependent term is a pair (vector potential or array, profile)"))
+            At.append((A, s))
+        for V, u in V_terms:
+            if not isinstance(u, Profile):
+                raise ValueError(T("a time-dependent term is a pair (vector potential or array, profile)"))
+            Vt.append((np.broadcast_to(np.asarray(V, float), g.shape), u))
+        self.A_terms, self.V_terms = tuple(At), tuple(Vt)
+        profs = [p for _, p in self.A_terms + self.V_terms]
+        self.profiles = tuple(profs)
+        self.knots = tuple(sorted({float(k) for p in profs for k in p.knots}))
+        self.breaks = tuple(sorted({float(k) for p in profs for k in p.breaks}))
+        self._arrays = self._chis = None
+        self._last = None
+
+    @property
+    def spinor(self) -> bool:
+        return self.base.spinor
+
+    @property
+    def has_A(self) -> bool:
+        return self.base.A is not None or bool(self.A_terms)
+
+    def with_base(self, base: Hamiltonian) -> "DrivenHamiltonian":
+        """The same terms on another static part (a live change of V_0, W, A_0 or b): the terms' arrays are shared."""
+        out = DrivenHamiltonian(base, self.A_terms, [(V, u) for V, u in self.V_terms])
+        if base.grid is self.grid:
+            out._arrays, out._chis = self._arrays, self._chis
+        return out
+
+    def values(self, t: float) -> tuple[tuple, tuple]:
+        """(s_k(t), u_k(t)) as floats."""
+        return tuple(p(float(t)) for _, p in self.A_terms), tuple(p(float(t)) for _, p in self.V_terms)
+
+    def knots_in(self, a: float, b: float, tol: float = 0.0) -> list[float]:
+        """The knots strictly inside (a, b), more than ``tol`` from either end."""
+        return [k for k in self.knots if a + tol < k < b - tol]
+
+    def varies(self, a: float, b: float) -> bool:
+        return any(p.varies(a, b) for p in self.profiles)
+
+    @property
+    def time_dependent(self) -> bool:
+        """Whether H changes at any time: a knot, or a profile that varies somewhere (False: constant profiles only,
+        the static Hamiltonian ``at(t)`` at every t)."""
+        return bool(self.knots) or self.varies(-math.inf, math.inf)
+
+    def term_arrays(self):
+        """The A_k sampled on the grid (per term, per axis; computed once)."""
+        if self._arrays is None:
+            self._arrays = [A.arrays(self.grid) for A, _ in self.A_terms]
+        return self._arrays
+
+    def term_chi(self):
+        """The line integrals chi_k of every A_k along the axes (``VectorPotential.line_integrals``; computed once)."""
+        if self._chis is None:
+            self._chis = [A.line_integrals(self.grid) for A, _ in self.A_terms]
+        return self._chis
+
+    def A_now(self, s) -> VectorPotential | None:
+        """The vector potential A_0 + sum_k s_k A_k as a function (None where it vanishes: no A_0 and every s_k = 0)."""
+        fns = ([] if self.base.A is None else [(1.0, self.base.A)]) + \
+              [(sk, A) for (A, _), sk in zip(self.A_terms, s) if sk != 0.0]
+        if not fns:
+            return None
+        if len(fns) == 1 and fns[0][0] == 1.0:
+            return fns[0][1]
+        parts = [(c, A.fn) for c, A in fns]
+        return VectorPotential(lambda i, *X: sum(c * f(i, *X) for c, f in parts), fns[0][1].label)
+
+    def V_now(self, u):
+        """V_0 + sum_k u_k V_k (None where nothing: no V_0 and every u_k = 0)."""
+        base = None if self.base.V is None else np.asarray(self.base.V, float)
+        out = _combine(None if base is None else [base], [[V] for V, _ in self.V_terms], u)
+        return None if out is None else out[0]
+
+    def at(self, t: float) -> Hamiltonian:
+        """The Hamiltonian at time ``t`` (the profiles' values there; right-continuous at a switch). The last one is
+        kept: repeated calls while no profile changes cost nothing."""
+        key = self.values(t)
+        if self._last is not None and self._last[0] == key:
+            return self._last[1]
+        H = _FrozenHamiltonian(self, key[0], key[1], float(t))
+        self._last = (key, H)
+        return H
+
+    def A_at(self, X, t) -> np.ndarray:
+        """A at points X (N, ndim) at time t: a number, or an array (N,) of one time per point. Zero where A
+        vanishes."""
+        X = np.asarray(X, float)
+        tt = np.asarray(t, float)
+        out = None if self.base.A is None else self.base.A.at(X)
+        for A, p in self.A_terms:
+            sv = p(tt)
+            if np.ndim(sv) == 0:
+                if sv == 0.0:
+                    continue
+                term = sv * A.at(X)
+            else:
+                sv = np.broadcast_to(np.asarray(sv, float), X.shape[:1])
+                if not np.any(sv):
+                    continue
+                term = sv[:, None] * A.at(X)
+            out = term if out is None else out + term
+        return np.zeros(X.shape) if out is None else out
+
+
+class _FrozenHamiltonian(Hamiltonian):
+    """A ``DrivenHamiltonian`` at one time: a static Hamiltonian whose A arrays and line integrals are summed from the
+    drive's terms (no sampling of A again)."""
+
+    def __init__(self, drive: DrivenHamiltonian, s, u, t: float):
+        super().__init__(drive.grid, V=drive.V_now(u), W=drive.base.W, A=drive.A_now(s), q=drive.q, b=drive.base.b)
+        self.drive, self.s, self.u, self.t = drive, s, u, t
+
+    def A_arrays(self):
+        if self.A is None:
+            return None
+        if self._A is None:
+            base = None if self.drive.base.A is None else self.drive.base.A_arrays()
+            self._A = _combine(base, self.drive.term_arrays(), self.s)
+        return self._A
+
+    def chi(self):
+        if self.A is None:
+            return None
+        if self._chi is None:
+            base = None if self.drive.base.A is None else self.drive.base.chi()
+            self._chi = _combine(base, self.drive.term_chi(), self.s)
+        return self._chi
+
+
+def static_at(H, t: float | None):
+    """The static Hamiltonian of ``H`` at time ``t``: a ``DrivenHamiltonian``'s ``at(t)`` (t needed), anything else as
+    it is."""
+    if isinstance(H, DrivenHamiltonian):
+        if t is None:
+            raise ValueError(T("a Hamiltonian that changes in time needs the time t"))
+        return H.at(t)
+    return H
+
+
+def same_grid(a: Grid, b: Grid) -> bool:
+    """Whether two grids are the same lattice (the same object, or equal shape, steps, axes, mass and hbar)."""
+    return a is b or (a.shape == b.shape and np.array_equal(a.d, b.d) and np.array_equal(a.center, b.center)
+                      and (a.m, a.hbar) == (b.m, b.hbar))
+
+
 # --- time evolution: the split operator ---------------------------------------------------------------------------------
+KNOT_TOL = 1e-9  # a knot within this fraction of a step from a step boundary is on the boundary (no split)
+
+
 class SplitOperator:
     """Strang split-operator steps of ``H`` with time step ``dt``, the state kept on the chosen device between steps.
     ``put``/``get`` move a state to and from the device; ``step(psi, n)`` returns psi after n steps; with
     ``track_absorbed`` the probability W removes is accumulated point by point (``absorbed``: probability per cell).
-    ``rebuild`` changes the potentials (a live change of the set-up) between steps."""
+    ``rebuild`` changes the potentials (a live change of the set-up) between steps.
 
-    def __init__(self, H: Hamiltonian, dt: float, track_absorbed: bool = False, force_cpu: bool = False, why: str = ""):
-        self.H, self.dt = H, float(dt)
-        g = H.grid
-        nc = 2 if H.spinor else 1
+    ``H`` may be a ``DrivenHamiltonian`` (RB1 C1): then each step is the Strang step of H at its midpoint (the module's
+    note), a profile's knot inside a step splits it there, and the operator keeps its time ``t`` = ``t0`` + (steps
+    done) dt (``t0`` the time of the first step's start). ``H`` (the attribute) is the Hamiltonian at the present time:
+    a driven operator's ``drive.at(t)``, so ``flux`` takes the current with A(t). ``recomputed`` counts the gauge
+    phases ("G") and potential factors ("P") built for steps and the steps split at a knot ("split")."""
+
+    def __init__(self, H: "Hamiltonian | DrivenHamiltonian", dt: float, track_absorbed: bool = False,
+                 force_cpu: bool = False, why: str = "", t0: float = 0.0):
+        self.drive = H if isinstance(H, DrivenHamiltonian) else None
+        self._H = H.base if self.drive is not None else H
+        self.dt = float(dt)
+        self.t0, self.n = float(t0), 0
+        g = self._H.grid
+        nc = 2 if self._H.spinor else 1
+        has_A = self._H.A is not None or (self.drive is not None and self.drive.has_A)
         # the state, the potential factors, the kinetic factor (or the gauge phases), temporaries: ~ 8 arrays
-        footprint = 16 * g.size * nc * (6 + (2 * g.ndim if H.A is not None else 0)) + 16 * g.size * 2
+        footprint = 16 * g.size * nc * (6 + (2 * g.ndim if has_A else 0)) + 16 * g.size * 2
+        if self.drive is not None:  # the terms' line integrals and potentials, the kinetic factor without A
+            footprint += 8 * g.size * (g.ndim * len(self.drive.A_terms) + len(self.drive.V_terms)) + 16 * g.size
         self.choice = backend.choose(KERNEL, g.size, footprint=footprint, force="cpu" if force_cpu else None, why=why)
         self.xp = self.choice.xp
         self.track = bool(track_absorbed)
         self.acc = None
+        self.recomputed = {"G": 0, "P": 0, "split": 0}
         self._build()
 
     @property
     def device(self) -> str:
         return self.choice.device
 
+    @property
+    def H(self) -> Hamiltonian:
+        """The Hamiltonian at the present time (a driven operator's ``drive.at(t)``, right-continuous at a switch)."""
+        return self._H if self.drive is None else self.drive.at(self.t)
+
+    @property
+    def grid(self) -> Grid:
+        return self._H.grid
+
+    @property
+    def t(self) -> float:
+        """The present time: t0 + (steps done) dt."""
+        return self.t0 + self.n * self.dt
+
+    @t.setter
+    def t(self, value: float):
+        self.t0, self.n = float(value), 0
+
+    def _frame(self) -> dict:
+        """What a saved state is meaningless without: the lattice, the time step, the kind of wave, the record."""
+        g = self.grid
+        return {"shape": tuple(g.shape), "d": tuple(float(x) for x in g.d), "center": tuple(float(x) for x in g.center),
+                "m": g.m, "hbar": g.hbar, "dt": self.dt, "spinor": bool(self._H.spinor), "track": self.track}
+
+    def state(self) -> dict:
+        """What the operator carries between steps (for an exact resume, RB1 C4): its time, the absorbed record, and
+        its frame (grid, dt, scalar or spinor, whether absorption is recorded), which ``set_state`` checks. The
+        Hamiltonian and its schedule are not part of it: a state continues under the restoring operator's own
+        Hamiltonian from its time, so a run can branch from another's state (R01's world: each switched run starts from
+        the no-flux run's state at the last step boundary before its switch; as a live ``rebuild(drive=...)`` there).
+        That the two schedules agree up to the state's time is the caller's."""
+        return {"t0": self.t0, "n": self.n, "acc": None if self.acc is None else backend.to_numpy(self.acc).copy(),
+                "frame": self._frame()}
+
+    def set_state(self, st: dict):
+        """Restore ``state()``: the next step is the one an uninterrupted run would take, bit for bit. A state of an
+        operator on another grid, with another dt, of the other kind of wave or with(out) the absorbed record is
+        refused (code ``quantum.state_mismatch``)."""
+        if "frame" in st:
+            mine = self._frame()
+            bad = sorted(k for k in mine if st["frame"].get(k) != mine[k])
+            if bad:
+                raise coded(ValueError(T("a saved state of the split operator does not fit this operator: {what} "
+                                         "differ", what=", ".join(bad))), "quantum.state_mismatch", keys=bad)
+        self.t0, self.n = float(st["t0"]), int(st["n"])
+        self.acc = None if st["acc"] is None else self.xp.asarray(np.array(st["acc"], float))
+        if self.loss is not None and self.acc is None:
+            self.acc = self.xp.zeros(self.grid.shape)
+
     def _build(self):
-        H, xp, g = self.H, self.xp, self.H.grid
+        if self.drive is not None:
+            self._build_driven()
+            return
+        H, xp, g = self._H, self.xp, self._H.grid
         hb, m, dt = g.hbar, g.m, self.dt
         tau = dt / (2 * hb)
         V = np.zeros(g.shape) if H.V is None else np.asarray(H.V, float)
@@ -688,10 +1239,108 @@ class SplitOperator:
                 self.Kh.append(xp.asarray(np.exp(-1j * hb * k2 * dt / (4 * m))))
                 self.Kf.append(xp.asarray(np.exp(-1j * hb * k2 * dt / (2 * m))))
 
-    def rebuild(self, V=None, W=None, A=None, b=None, q=None, keep=("V", "W", "A", "b")):
+    # --- the driven operator (RB1 C1) ------------------------------------------------------------------------------
+    def _build_driven(self):
+        D, xp = self.drive, self.xp
+        base = D.base
+        self._W = None if base.W is None else np.asarray(base.W, float)
+        self._V0 = None if base.V is None else xp.asarray(np.asarray(base.V, float))
+        self._Vk = [xp.asarray(np.ascontiguousarray(V)) for V, _ in D.V_terms]
+        self._chi0 = None if base.A is None else [xp.asarray(c) for c in base.chi()]
+        self._chik = [[xp.asarray(c) for c in chis] for chis in D.term_chi()]
+        self._full = self._factors(self.dt)
+        self.loss = self._full["loss"]
+        if self.loss is not None and self.acc is None:
+            self.acc = xp.zeros(base.grid.shape)
+        self.P = self.U = self.G = self.K = None
+        self.Kh, self.Kf = self._full["Kh"], self._full["Kf"]
+
+    def _factors(self, h: float) -> dict:
+        """What a Strang step of length h needs apart from the profiles' values: the absorbers' damping and loss, the
+        kinetic factors along the axes, the spin rotation's matrix (a spinor). The gauge phases and the potential
+        factors are filled in at the step's midpoint (``_drive_to``)."""
+        g, xp = self.grid, self.xp
+        hb, m = g.hbar, g.m
+        tau = h / (2 * hb)
+        W = self._W
+        f = {"h": h, "tau": tau, "damp": 1.0 if W is None else xp.asarray(np.exp(-W * tau)),
+             "loss": None if (W is None or not self.track) else xp.asarray(-np.expm1(-W * h / hb)),
+             "K": None, "Kh": [], "Kf": [], "bpart": None, "s": None, "G": None, "u": None, "P": None, "U": None}
+        if self.drive.has_A:
+            for i in range(g.ndim):
+                shape = [1] * g.ndim
+                shape[i] = -1
+                k2 = (g.k[i] ** 2).reshape(shape)
+                f["Kh"].append(xp.asarray(np.exp(-1j * hb * k2 * h / (4 * m))))
+                f["Kf"].append(xp.asarray(np.exp(-1j * hb * k2 * h / (2 * m))))
+        if self._H.spinor:
+            b = np.asarray(self._H.b, float)
+            bm = np.sqrt(np.sum(b * b, axis=0))
+            n = np.where(bm > 0, b / np.where(bm > 0, bm, 1.0), 0.0)
+            c, s = np.cos(bm * tau), np.sin(bm * tau)
+            f["bpart"] = [xp.asarray(c - 1j * s * n[2]), xp.asarray(-1j * s * (n[0] - 1j * n[1])),
+                          xp.asarray(-1j * s * (n[0] + 1j * n[1])), xp.asarray(c + 1j * s * n[2])]
+        return f
+
+    def _drive_to(self, tm: float, f: dict):
+        """Set the step's factors for the profiles' values at its midpoint tm: the gauge phases from A_0 + sum s_k A_k
+        and the potential factors from V_0 + sum u_k V_k, each rebuilt only when its values differ from those the factor
+        set ``f`` holds."""
+        xp, g = self.xp, self.grid
+        s, u = self.drive.values(tm)
+        if f["s"] != s:
+            chi = _combine(self._chi0, self._chik, s)
+            f["G"] = None if chi is None else [xp.exp(-1j * self.drive.q * c / g.hbar) for c in chi]
+            f["s"] = s
+            self.recomputed["G"] += 1
+        if f["u"] != u:
+            V = _combine(None if self._V0 is None else [self._V0], [[Vk] for Vk in self._Vk], u)
+            V = xp.zeros(g.shape) if V is None else V[0]
+            ph = xp.exp(-1j * V * f["tau"]) * f["damp"]
+            if f["bpart"] is not None:
+                f["U"], f["P"] = [ph * bp for bp in f["bpart"]], None
+            else:
+                f["P"], f["U"] = ph, None
+            f["u"] = u
+            self.recomputed["P"] += 1
+        self.P, self.U, self.loss, self.G = f["P"], f["U"], f["loss"], f["G"]
+        self.Kh, self.Kf = f["Kh"], f["Kf"]
+        if self.G is None:
+            if f["K"] is None:
+                f["K"] = xp.asarray(np.exp(-1j * g.hbar * g.k2() * f["h"] / (2 * g.m)))
+            self.K = f["K"]
+
+    def _driven_steps(self, psi, n: int):
+        for _ in range(n):
+            ta, tb = self.t, self.t0 + (self.n + 1) * self.dt
+            cuts = self.drive.knots_in(ta, tb, KNOT_TOL * self.dt)
+            if not cuts:
+                self._drive_to(ta + 0.5 * self.dt, self._full)
+                psi = self._pot(self._kin(self._pot(psi)))
+            else:  # a knot inside the step: a Strang step of its own length on each side of it
+                edges = [ta, *cuts, tb]
+                for a, b in zip(edges[:-1], edges[1:]):
+                    self._drive_to(0.5 * (a + b), self._factors(b - a))
+                    psi = self._pot(self._kin(self._pot(psi)))
+                self.recomputed["split"] += 1
+            self.n += 1
+        return psi
+
+    def rebuild(self, V=None, W=None, A=None, b=None, q=None, keep=("V", "W", "A", "b"), drive=None):
         """New potentials from the next step on (a live change). Arguments left as None keep their current value
-        unless their name is missing from ``keep``."""
-        H = self.H
+        unless their name is missing from ``keep``. A driven operator changes its static part (V_0, W, A_0, b) and keeps
+        its terms; ``drive`` (a ``DrivenHamiltonian``) replaces everything: the operator is driven by it from now on."""
+        if drive is not None:
+            if not isinstance(drive, DrivenHamiltonian):
+                raise ValueError(T("rebuild(drive=...) takes a DrivenHamiltonian"))
+            if not same_grid(drive.grid, self.grid):
+                raise ValueError(T("the new drive is on another grid than the operator"))
+            if drive.spinor != self._H.spinor:
+                raise ValueError(T("a scalar wave cannot be turned into a spinor or back while running"))
+            self.drive, self._H = drive, drive.base
+            self._build()
+            return
+        H = self._H
         new = Hamiltonian(H.grid, V=V if V is not None else (H.V if "V" in keep else None),
                           W=W if W is not None else (H.W if "W" in keep else None),
                           A=A if A is not None else (H.A if "A" in keep else None),
@@ -699,7 +1348,9 @@ class SplitOperator:
                           b=b if b is not None else (H.b if "b" in keep else None))
         if new.spinor != H.spinor:
             raise ValueError(T("a scalar wave cannot be turned into a spinor or back while running"))
-        self.H = new
+        if self.drive is not None:
+            self.drive = self.drive.with_base(new)
+        self._H = new
         self._build()
 
     def put(self, psi):
@@ -710,10 +1361,10 @@ class SplitOperator:
 
     def absorbed(self) -> np.ndarray | None:
         """Probability removed by W so far, per cell (sums to the norm lost)."""
-        return None if self.acc is None else backend.to_numpy(self.acc) * self.H.grid.dV
+        return None if self.acc is None else backend.to_numpy(self.acc) * self.grid.dV
 
     def _rho(self, psi):
-        return self.xp.sum(psi.real * psi.real + psi.imag * psi.imag, axis=0) if self.H.spinor else \
+        return self.xp.sum(psi.real * psi.real + psi.imag * psi.imag, axis=0) if self._H.spinor else \
             psi.real * psi.real + psi.imag * psi.imag
 
     def _pot(self, psi):
@@ -725,8 +1376,8 @@ class SplitOperator:
         return self.xp.stack([self.U[0] * a + self.U[1] * b, self.U[2] * a + self.U[3] * b])
 
     def _kin(self, psi):
-        xp, g = self.xp, self.H.grid
-        off = 1 if self.H.spinor else 0
+        xp, g = self.xp, self.grid
+        off = 1 if self._H.spinor else 0
         axes = tuple(range(off, off + g.ndim))
         if self.G is None:
             return xp.fft.ifftn(self.K * xp.fft.fftn(psi, axes=axes), axes=axes)
@@ -739,20 +1390,25 @@ class SplitOperator:
         return psi
 
     def step(self, psi, n: int = 1):
-        for _ in range(int(n)):
+        n = max(0, int(n))
+        if self.drive is not None:
+            return self._driven_steps(psi, n)
+        for _ in range(n):
             psi = self._pot(self._kin(self._pot(psi)))
+        self.n += n
         return psi
 
     def norm(self, psi) -> float:
-        return float(backend.to_numpy(self.xp.sum(self._rho(psi)))) * self.H.grid.dV
+        return float(backend.to_numpy(self.xp.sum(self._rho(psi)))) * self.grid.dV
 
     def flux(self, psi, axis: int, index: int, order: int = 8) -> np.ndarray:
-        """The current through grid plane ``index`` of ``axis`` (``Grid.flux``), computed on the device."""
-        return backend.to_numpy(plane_flux(self.H.grid, psi, axis, index, self.H, order, self.xp))
+        """The current through grid plane ``index`` of ``axis`` (``Grid.flux``), computed on the device; a driven
+        operator's with A at its present time ``t`` (RB1 C2)."""
+        return backend.to_numpy(plane_flux(self.grid, psi, axis, index, self.H, order, self.xp))
 
     def plane(self, psi, axis: int, index: int, order: int = 8):
         """psi and d psi / d(axis) on grid plane ``index`` (``plane_values``), moved to the host."""
-        pc, d = plane_values(self.H.grid, psi, axis, index, order, self.xp)
+        pc, d = plane_values(self.grid, psi, axis, index, order, self.xp)
         return backend.to_numpy(pc), backend.to_numpy(d)
 
     def absorbed_in(self, region) -> float:
@@ -762,7 +1418,7 @@ class SplitOperator:
             return 0.0
         if isinstance(region, np.ndarray) and region.dtype == bool:
             region = self.xp.asarray(region)
-        return float(backend.to_numpy(self.xp.sum(self.acc[region]))) * self.H.grid.dV
+        return float(backend.to_numpy(self.xp.sum(self.acc[region]))) * self.grid.dV
 
     def density(self, psi) -> np.ndarray:
         """|psi|^2 on the host."""
@@ -774,7 +1430,8 @@ def chebyshev(H: Hamiltonian, psi, t: float, tol: float = 1e-13) -> np.ndarray:
     """exp(-i H t / hbar) psi by the Chebyshev expansion (Tal-Ezer & Kosloff 1984): with H = E_mid + R Hn,
     exp(-iHt/hbar) = e^{-i E_mid t/hbar} sum_k (2 - delta_k0) (-i)^k J_k(R t/hbar) T_k(Hn); the series is cut where the
     Bessel coefficients fall below ``tol`` (beyond k ~ R t / hbar they fall faster than geometrically). The Hermitian
-    part of H only (no absorbing W)."""
+    part of H only (no absorbing W); the window periodic with A as given, so with a vector potential it agrees with the
+    split operator only while the wave stays off the window's faces (the module's note on the grid)."""
     g = H.grid
     lo, hi = H.bounds()
     R, Em = 0.5 * (hi - lo), 0.5 * (hi + lo)
@@ -793,6 +1450,27 @@ def chebyshev(H: Hamiltonian, psi, t: float, tol: float = 1e-13) -> np.ndarray:
         f0, f1 = f1, 2 * Hn(f1) - f0
         out += 2 * (-1j) ** k * J[k] * f1
     return np.exp(-1j * Em * t / g.hbar) * out
+
+
+def chebyshev_midpoint(H: "Hamiltonian | DrivenHamiltonian", psi, t0: float, t1: float, h: float,
+                       tol: float = 1e-13) -> np.ndarray:
+    """The evolution from t0 to t1 under a ``DrivenHamiltonian`` by the exponential midpoint rule, every factor
+    exp(-i H(t_mid) tau / hbar) by ``chebyshev`` (RB1 C1's second route: spectral (p - qA)^2, no gauge phases):
+    [t0, t1] is cut at the profiles' knots; on a piece where no profile varies one expansion covers it (exact), elsewhere
+    equal sub-steps of at most ``h``. Second order in h. A static Hamiltonian: one expansion. The Hermitian part only,
+    and the window periodic with A as given (compare with the split operator only off the faces: ``chebyshev``)."""
+    if not isinstance(H, DrivenHamiltonian):
+        return chebyshev(H, psi, t1 - t0, tol)
+    edges = [float(t0)] + [k for k in H.knots if t0 < k < t1] + [float(t1)]
+    p = np.asarray(psi, complex)
+    for a, b in zip(edges[:-1], edges[1:]):
+        if not b > a:
+            continue
+        m = max(1, int(math.ceil((b - a) / h - 1e-9))) if H.varies(a, b) else 1
+        for j in range(m):
+            ta, tb = a + (b - a) * j / m, a + (b - a) * (j + 1) / m
+            p = chebyshev(H.at(0.5 * (ta + tb)), p, tb - ta, tol)
+    return p
 
 
 # --- stationary states -------------------------------------------------------------------------------------------------

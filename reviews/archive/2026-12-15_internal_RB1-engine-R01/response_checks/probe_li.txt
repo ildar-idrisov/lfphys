@@ -1,0 +1,35 @@
+E1-7: max |F - exp(-omega d/2v) sin(omega t_p + phase)| over 8 phases
+  omega d/2v =   3e+00: 2.074e-09  (57.3 ms per call)
+  omega d/2v =   1e+00: 1.920e-09  (23.1 ms per call)
+  omega d/2v =   3e-01: 4.500e-09  (5.9 ms per call)
+  omega d/2v =   1e-01: 5.179e-08  (1.9 ms per call)
+  omega d/2v =   3e-02: 1.551e-08  (1.9 ms per call)
+  omega d/2v =   1e-02: 5.247e-09  (1.9 ms per call)
+  omega d/2v =   1e-03: 5.257e-10  (1.9 ms per call)
+  omega d/2v =   1e-04: 5.257e-11  (1.9 ms per call)
+  omega d/2v =   1e-05: 5.256e-12  (2.0 ms per call)
+  omega d/2v =   1e-07: 5.218e-14  (2.0 ms per call)
+bench paths, sinusoid vs before (pattern of 40 bins), timing:
+  omega 2.0: 1.03 s, F_mix -0.001674575
+  omega 0.0001: 0.09 s, F_mix 0.644394957
+E1-1/E1-2: emission at 0, detection 9
+  t_s -1.2e+00 on : no_change 1.0000, detection 1.0000, emission 1.0000, flight_average 1.0000; LI(t_emit=0) 1.000000000000000, LI(no emission) 0.962529844872347
+  t_s -1.2e+00 off: no_change 0.0000, detection 0.0000, emission 0.0000, flight_average 0.0000; LI(t_emit=0) -0.000000000000000, LI(no emission) 0.037470155127653
+  t_s -1.0e-09 on : no_change 1.0000, detection 1.0000, emission 1.0000, flight_average 1.0000; LI(t_emit=0) 1.000000000000000, LI(no emission) 0.951925751110826
+  t_s -1.0e-09 off: no_change 0.0000, detection 0.0000, emission 0.0000, flight_average 0.0000; LI(t_emit=0) -0.000000000000000, LI(no emission) 0.048074248889174
+  t_s +0.0e+00 on : no_change 1.0000, detection 1.0000, emission 1.0000, flight_average 1.0000; LI(t_emit=0) 1.000000000000000, LI(no emission) 0.951925751099508
+  t_s +0.0e+00 off: no_change 0.0000, detection 0.0000, emission 0.0000, flight_average 0.0000; LI(t_emit=0) -0.000000000000000, LI(no emission) 0.048074248900492
+  t_s +1.0e-09 on : no_change 0.0000, detection 1.0000, emission 0.0000, flight_average 1.0000; LI(t_emit=0) 0.951925751088189, LI(no emission) 0.951925751088189
+  t_s +1.0e-09 off: no_change 1.0000, detection 0.0000, emission 1.0000, flight_average 0.0000; LI(t_emit=0) 0.048074248911811, LI(no emission) 0.048074248911811
+  t_s +2.0e+00 on : no_change 0.0000, detection 1.0000, emission 0.0000, flight_average 0.7778; LI(t_emit=0) 0.909681245798889, LI(no emission) 0.909681245798889
+  t_s +2.0e+00 off: no_change 1.0000, detection 0.0000, emission 1.0000, flight_average 0.2222; LI(t_emit=0) 0.090318754201111, LI(no emission) 0.090318754201111
+L5 points (review): F with t_emit = 0
+  sz 2.5, k -4: t_s -2.984: F 1.000000000000000 (without t_emit 0.960416575839435, diff +4.0e-02)
+  sz 2.5, k -2: t_s -0.438: F 1.000000000000000 (without t_emit 0.922020869622631, diff +7.8e-02)
+  sz 2.5, k -1: t_s +0.836: F 0.852416382349567 (without t_emit 0.852416382349567, diff +0.0e+00)
+  sz 5.0, k -4: t_s -1.194: F 1.000000000000000 (without t_emit 0.960416575839435, diff +4.0e-02)
+  sz 5.0, k -2: t_s +1.353: F 0.922020869622631 (without t_emit 0.922020869622631, diff +0.0e+00)
+  sz 5.0, k -1: t_s +2.626: F 0.852416382349567 (without t_emit 0.852416382349567, diff +0.0e+00)
+  sz 10.0, k -4: t_s +2.387: F 0.960416575839435 (without t_emit 0.960416575839435, diff +0.0e+00)
+  sz 10.0, k -2: t_s +4.934: F 0.922020869622631 (without t_emit 0.922020869622631, diff +0.0e+00)
+  sz 10.0, k -1: t_s +6.207: F 0.852416382349567 (without t_emit 0.852416382349567, diff +0.0e+00)

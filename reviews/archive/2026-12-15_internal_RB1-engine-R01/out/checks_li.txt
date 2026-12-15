@@ -1,0 +1,52 @@
+L1: deficit of a switch at distance D before the passage / remainder after it (d = 8)
+     D/d   geometry 1-F   d/(2 pi D)     d/(pi D)   module 1-F  geometry F(after)  module F(after)
+      10   1.590225e-02 1.591549e-02 3.183099e-02 1.590225e-02       1.590225e-02     1.590225e-02
+     100   1.591536e-03 1.591549e-03 3.183099e-03 1.591536e-03       1.591536e-03     1.591536e-03
+    1000   1.591549e-04 1.591549e-04 3.183099e-04 1.591549e-04       1.591549e-04     1.591549e-04
+
+L2: the Lorentzian by quad
+  integral 0.999999999999996 (1), value at t_p + d/2v over the peak 0.500000000000000 (1/2): half-width d/2v = 0.636620
+  switch at t_p-3.00: quad 0.933439924623965, module 0.933439924623966
+  switch at t_p+0.00: quad 0.500000000000000, module 0.500000000000000
+  switch at t_p+0.75: quad 0.224030417198483, module 0.224030417198483
+
+L3: the literal readings for a flux switched on before the emission (t_emit = 0, t_s = -1.2, t_arr = 9;
+    the flux is static at s1 throughout the flight, so every reading should give the static shift, F = 1)
+  t_s = -1.20: no_change 0.0000, detection 1.0000, emission 1.0000, flight_average 1.0000
+  t_s = -0.01: no_change 0.0000, detection 1.0000, emission 1.0000, flight_average 1.0000
+  t_s = +0.00: no_change 0.0000, detection 1.0000, emission 1.0000, flight_average 1.0000
+  t_s = +0.01: no_change 0.0000, detection 1.0000, emission 0.0000, flight_average 0.9989
+  t_s = +2.00: no_change 0.0000, detection 1.0000, emission 0.0000, flight_average 0.7778
+  readings_pattern, switch at -1.2: no_change F_mix 0.0000, detection F_mix 1.0000, emission F_mix 1.0000, flight_average F_mix 1.0000
+  line integral (bench paths), switch at -1.2, arrival 9: F = 0.962530
+  switch OFF at -1.2 (no flux during the flight): no_change 1.0000, detection 0.0000, emission 0.0000, flight_average 0.0000
+
+L4: bench paths (d = 8, L = 30, detector on the axis), switch at t_s: module vs the winding still to come
+  t_s - t_p = -5.00: winding to come / static 0.959688428, module F 0.959688428, diff -1.11e-16
+  t_s - t_p = -0.50: winding to come / static 0.711922367, module F 0.711922367, diff 1.11e-16
+  t_s - t_p = +0.00: winding to come / static 0.500000000, module F 0.500000000, diff 3.33e-16
+  t_s - t_p = +0.50: winding to come / static 0.272332553, module F 0.272332553, diff 1.67e-16
+  t_s - t_p = +3.00: winding to come / static 0.025648262, module F 0.025648262, diff 3.47e-17
+
+L5: the line integral on r12's bench paths (rays from z = -infinity) for the world's planned switch times
+    (design §1.7: (t_s - t_p) v/d in {-4, -2, -1}, sigma_z in {2.5, 5, 10}; r12's source at z_src = -(4.5 sigma_z +
+    w/2 + 1), the packet prepared at t = 0, t_p = -z_src/v): where t_s < 0 the flux is static through the whole
+    flight (the run prepares the packet in it), yet the module counts the paths' winding before the emission
+  sigma_z  2.5: t_p  2.109, (t_s - t_p) v/d = -4: t_s =  -2.984 (BEFORE the emission: the run is the static one (F = 1)); module F = 0.96042, spurious deficit 0.0396
+  sigma_z  2.5: t_p  2.109, (t_s - t_p) v/d = -2: t_s =  -0.438 (BEFORE the emission: the run is the static one (F = 1)); module F = 0.92202, spurious deficit 0.0780
+  sigma_z  2.5: t_p  2.109, (t_s - t_p) v/d = -1: t_s =  +0.836 (after the emission); module F = 0.85242
+  sigma_z  5.0: t_p  3.899, (t_s - t_p) v/d = -4: t_s =  -1.194 (BEFORE the emission: the run is the static one (F = 1)); module F = 0.96042, spurious deficit 0.0396
+  sigma_z  5.0: t_p  3.899, (t_s - t_p) v/d = -2: t_s =  +1.353 (after the emission); module F = 0.92202
+  sigma_z  5.0: t_p  3.899, (t_s - t_p) v/d = -1: t_s =  +2.626 (after the emission); module F = 0.85242
+  sigma_z 10.0: t_p  7.480, (t_s - t_p) v/d = -4: t_s =  +2.387 (after the emission); module F = 0.96042
+  sigma_z 10.0: t_p  7.480, (t_s - t_p) v/d = -2: t_s =  +4.934 (after the emission); module F = 0.92202
+  sigma_z 10.0: t_p  7.480, (t_s - t_p) v/d = -1: t_s =  +6.207 (after the emission); module F = 0.85242
+
+L6: a sinusoid s = sin(omega t + phase) slow against the passage (omega d/2v << 1e-4): closed form
+    exp(-omega d/2v) sin(omega t_p + phase); the module's tail (the last 1e-4 rad at the mean) claims an error
+    of order eps^2/(omega d/2v) of the amplitude, which exceeds eps itself here
+  omega d/2v =   1e-01: max |F - closed form| over 8 phases = 5.179e-08   (eps^2/(omega d/2v) = 1.0e-07, eps = 1e-4)
+  omega d/2v =   1e-03: max |F - closed form| over 8 phases = 2.320e-06   (eps^2/(omega d/2v) = 1.0e-05, eps = 1e-4)
+  omega d/2v =   1e-04: max |F - closed form| over 8 phases = 5.374e-06   (eps^2/(omega d/2v) = 1.0e-04, eps = 1e-4)
+  omega d/2v =   1e-05: max |F - closed form| over 8 phases = 5.398e-05   (eps^2/(omega d/2v) = 1.0e-03, eps = 1e-4)
+  omega d/2v =   1e-07: max |F - closed form| over 8 phases = 6.356e-05   (eps^2/(omega d/2v) = 1.0e-01, eps = 1e-4)

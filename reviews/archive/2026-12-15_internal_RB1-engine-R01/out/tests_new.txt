@@ -1,0 +1,28 @@
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 59%]
+........................................................................ [ 74%]
+........................................................................ [ 89%]
+....................................................                     [100%]
+============================= slowest 15 durations =============================
+33.03s call     tests/test_bohm_driven.py::test_equivariance_with_a_flux_quantum_switched_on_during_the_flight
+14.99s call     tests/test_run_family.py::test_common_end_and_a_resume_equal_to_the_uninterrupted_run
+12.45s call     tests/test_run_family.py::test_the_leftover_check_flags_a_truncated_run
+8.41s call     tests/test_schrodinger_nd_driven.py::test_a_time_dependent_gauge_term_changes_nothing_but_the_phase
+8.21s call     tests/test_schrodinger_nd_driven.py::test_the_current_with_A_of_its_time_carries_the_probability_through_a_line
+8.13s call     tests/test_schrodinger_nd_driven.py::test_a_ramped_flux_and_a_pulsed_potential_converge_at_second_order
+6.62s call     tests/test_schrodinger_nd.py::test_aharonov_bohm_tube_in_a_post_split_converges_to_chebyshev
+5.99s call     tests/test_schrodinger_nd.py::test_the_routes_close_the_periodic_window_differently
+5.90s call     tests/test_bohm_driven.py::test_trajectories_in_a_uniform_vector_potential_are_the_free_ones_moved
+5.04s call     tests/test_schrodinger_nd_driven.py::test_the_split_operator_agrees_with_the_chebyshev_midpoint_route_at_second_order
+2.31s call     tests/test_codes.py::test_md_codes
+1.67s call     tests/test_schrodinger_nd_driven.py::test_a_uniform_vector_potential_moves_a_free_packet_as_a_whole
+1.54s call     tests/test_i18n_engine.py::test_no_function_shadows_T
+1.50s call     tests/test_schrodinger_nd_driven.py::test_norm_plus_absorbed_is_one_with_a_drive
+1.11s call     tests/test_codes.py::test_every_code_is_raised_somewhere_and_every_raised_code_is_known
+484 passed in 124.30s (0:02:04)
+
+real	20m33.100s
+user	0m0.022s
+sys	0m0.028s

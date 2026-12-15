@@ -1,0 +1,7 @@
+t0 =   +0.0: slowest t_tol =   40.600 (duration 40.600), t_end =   44.660, margin after the slowest =  +4.060 (design: 0.1 x 40.600 = 4.060); leftovers fast 2.72e-08, slow 6.87e-05
+t0 =  +40.0: slowest t_tol =   80.600 (duration 40.600), t_end =   88.660, margin after the slowest =  +8.060 (design: 0.1 x 40.600 = 4.060); leftovers fast 1.53e-08, slow 4.73e-05
+t0 =   -3.0: slowest t_tol =   37.600 (duration 40.600), t_end =   41.360, margin after the slowest =  +3.760 (design: 0.1 x 40.600 = 4.060); leftovers fast 2.84e-08, slow 7.07e-05
+
+real	0m15.741s
+user	0m0.007s
+sys	0m0.011s

@@ -1,0 +1,2 @@
+r12_mark180: C(t_test) fd 1.5709e-03 sp 1.5719e-03 | C(full) fd 4.0135e-03 sp 4.0166e-03 N -2.061e-03 (L->R 9.761e-04, R->L 3.037e-03) C_H 4.2034e-03 V_F 0.0130 screen 0.2735 left 2.5e-03 [20.6 s]
+ideal180_half_packet: C(t_test) fd 9.9773e-16 sp 1.0084e-15 | C(full) fd 1.2171e-15 sp 1.2383e-15 N -1.164e-15 (L->R 2.651e-17, R->L 1.191e-15) C_H 1.4634e-15 V_F 0.0360 screen 0.3372 left 1.5e-03 [20.1 s]

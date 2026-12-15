@@ -876,6 +876,152 @@ design's defaults unless the owner objects to any of them.
 
 ---
 
+## 6. Notes after the implementation (2026-12-15)
+
+Written at the integration step I-1 after the steps F1 (the routes' 1.7×10⁻⁴), F2 (r12's crossings) and E (R01's
+engine) and the reviews R-E1 (the engine, with F1's docstrings and tests) and R-F2 (r12's crossings), processed by
+P-E1 and P-F2 (2026-12-15; `reviews/archive/2026-12-15_internal_RB1-engine-R01/`,
+`reviews/archive/2026-12-15_internal_RB1-r12-crossings/`); the text above is kept as it was. R01-E5 and the world
+`r01_ab_switch_2d` are not part of these notes. Every open item is in `STATUS.md` V57. Every number below is a
+hypothesis until reproduced by the world's own runs, except where a review reproduced it (said so).
+
+**The owner's answers.** On 2026-12-15 «согласен со всеми рекомендациями» (§5: Q1–Q4, the recommendation each time;
+`AGENTS.md` §1): R01 now, R03 after its far-field floor is explained, R02 with R08 later; first the two findings of §0
+item 2; every claim a hypothesis; the per-world details by §1.9, §2.8, §3.8.
+
+**What was built against §1.5 and §4.**
+
+| step | built | deviation, with its reason |
+|---|---|---|
+| F1 | `core.quantum.schrodinger_nd`'s docstrings (how each route closes a periodic window) and two tests in `lfphys/tests/test_schrodinger_nd.py`; no code that runs changed | — (the cause of §1.8 (a): below) |
+| F2, P-F2 | `lfphys/tests/test_bohm_mark_axis.py` (the no-crossing statement with its conditions and controls); r12's test docstrings and a new r12 test; r12's README EN/RU; r12's help line (`web/view.js`, `locales/ru.json`) | r12's `viz.py` unchanged; the reading of §2.2 (vi) refined (below) |
+| E | C1 for A and V in `schrodinger_nd` (`Profile`s, `DrivenHamiltonian`, the driven split operator, `chebyshev_midpoint`); C2's current with A(t) (`Grid.current`, `plane_flux`, `SplitOperator.flux`); C4 as its own module `core.quantum.run_family` (core, numerics: `common_end`, `WaveRun`, `check_leftover`); R01-E3 in `theories.interpretations.bohm`; R01-E4 as `theories.approx.ab_line_integral` | C1's spin coupling b(r, t) and C2's spin-resolved records (`plane_flux_matrix`, `analyser_flux`) are R02's and wait for it [neutral]; a switch splits a step instead of being aligned to one (below) [useful]; no L/R exponential rise of a real coil (`ramp` and `sin2_rise` stand in for §1.7's «Real interferometers») [neutral]; the driven operator's GPU path written, not run on a GPU [neutral] |
+| P-E1 (R-E1) | the line integral's emission time `t_emit`, the reading «no_change» redefined, Bohm's sub-steps clipped at a drive's knots, the common end from the family's start, the refusals `quantum.frozen_drive` and `quantum.state_mismatch` | below |
+
+**The routes' 1.7×10⁻⁴ was the window's faces, not a route difference** [error in earlier] (§0 item 2 (i), §1.5's
+table, §1.8 (a), §4 item 1 (a); step F1, its docstrings and tests reviewed with R-E1). r01_verify's set-up has no
+absorbers: by T = 3 its scattered packets put 3.8×10⁻⁵ of the probability within 3λ of the faces of the ±20λ periodic
+window, and 95.6 % of the routes' difference sits there. With a line integral of A across the window the two routes
+close the window differently: the split operator's gauge phases jump where it wraps (every grid line closes with no
+line integral of A), the Chebyshev route keeps A periodic (every line keeps ∮A_i as a holonomy). The split operator
+converges at dt² to the Chebyshev expansion of its own operator (2.07×10⁻⁴, 5.18×10⁻⁵, 1.30×10⁻⁵, 3.24×10⁻⁶ for E₀dt
+0.05 … 0.00625, the same digits with and without the flux), and that expansion differs from the Chebyshev route by
+1.6972×10⁻⁴, the number r01_verify saw saturate (1.6975×10⁻⁴); its independence of h (1.695 and 1.778 ×10⁻⁴ at λ/5
+and λ/10) is the faces'. Neither closure is the open plane: against a ±40λ window both routes err by the same
+1.32×10⁻⁴. In a window the wave does not reach (packet from z₀ = −14λ, ±36λ, T 3.6) the routes agree to the split's dt²
+error plus 4.4×10⁻⁶ (the post's steep wall at λ/5, which a finer grid reduces: 8.1×10⁻⁶ → 7.3×10⁻⁷ from λ/5 to λ/10
+on a smaller set-up), and r01_tdab's ramp agrees with the Chebyshev midpoint at dt² (5.06×10⁻⁵, 1.27×10⁻⁵, 3.54×10⁻⁶
+for E₀dt 0.025 … 0.00625). No route changed [useful: the cause pinned by two tests]; a split operator with the Chebyshev route's closure was built and measured: the routes then agree
+at the faces, but it is no closer to the open plane and costs more — not adopted [neutral]. r12 is not affected
+(only the split route, absorbers on all four faces: ≤ 3×10⁻¹¹ of the probability within 2 cells of the faces; with the
+other closure its pattern changes by 2×10⁻⁷ of the peak) [useful].
+
+**The deficit of a far switch is d/(2πD), not d/(πD)** [error in earlier] (§1.3 «a switch at distance D before the
+slits leaves the deficit d/(πD); after the passage, d/(πz)», §1.4 item 1 «to within d/(πD)»; found by step E,
+confirmed by R-E1). For paths at ±d/2, F = 1/2 − arctan(2D/d)/π, so 1 − F = arctan(d/2D)/π ≈ d/(2πD) before the
+passage, and F ≈ d/(2πz) a distance z after it (R-E1: 1.5902×10⁻² at D = 10d against d/(2πD) = 1.5915×10⁻²). The
+computed numbers were right: `r01_scales.txt`'s biprism row 1 ns away, 4.258×10⁻⁵ (§1.4's «4×10⁻⁵»), is d/(2πD). The
+test compares 1 − F with arctan(Th/1 ns)/π to 10⁻¹⁴.
+
+**Switches split a step instead of being aligned to one: exact at any time** [useful] (§1.5 «switch on a step
+boundary vs `rebuild` 4.6×10⁻¹⁵», §1.6 «the extension aligns a switch to a step boundary»). A profile's knot (a switch,
+the ends of a ramp or a pulse) inside a step splits that step there, each part a Strang step of its own length, so a
+switch acts at its exact time and §1.6's 8×10⁻⁴ of F from rounding the switch to the step does not arise: the world
+can place t_s relative to the computed passage freely. A knot at 0.3 of a step equals the static operators of 0.3 dt
+and 0.7 dt composed, bit for bit; on a step boundary a switch equals `rebuild` bit for bit (the prototype's 4.6×10⁻¹⁵
+came from the gauge phases of a zero flux: a zero A now takes the free kinetic factor, as the static operator);
+ramps shorter than a step converge to the switch as O(τ) (6.70×10⁻⁵, 1.67×10⁻⁵, 4.18×10⁻⁶ for 0.4, 0.1, 0.025 dt).
+R-E1 checked it independently: a free packet in a uniform A switched at 0.74 of a step lands at −(q/m)a(T − t_s) to
+≤ 2.3×10⁻¹³ of the peak density. Bohm's guidance follows suit since P-E1 (R-E1 E1-3): no Runge–Kutta sub-step
+straddles a knot, so a switch inside a guidance interval converges as dt² (2.2×10⁻⁶, 3.1×10⁻⁷, 6.6×10⁻⁸ at dt 0.01,
+0.005, 0.0025; step E's first version 3.0×10⁻⁵, 2.8×10⁻⁵, 2.7×10⁻⁵) [useful].
+
+**The emission time in the line integral, and the reading «no time-dependent shift»** [error in earlier, step E's
+first version] (R-E1 E1-1, E1-2; R01-E4, §1.1's table). Step E's line integral had no emission time: a flux changed
+before the emission counted as changing during the flight, which gave F = 0.960, 0.922 and 0.960 instead of 1 at three
+of §1.7's planned «Switch time» points (σz 2.5λ at −4 and −2 d/v, σz 5λ at −4 d/v: with the packet prepared at t = 0,
+these switches come before the emission); and its «no_change» reading took the flux before any change of the
+profile, which gave 0 for a switch on before the emission. Now the line integral takes the profile at max(t, t_emit)
+(the particle is prepared in the flux of its emission time: a change before it is a static flux for the whole flight;
+the world passes t_emit = 0), and «no_change» is the static flux the particle starts in — for switches and rectangular
+pulses the same as «emission», as §1.1's table has it. The citation of Singleton & Vagenas 2013 is restricted to what
+its text says (checked against it by P-E1): for a change on the flight's time scale «One would only have whatever
+static AB-phase shift existed before the start of any time variation of the magnetic flux»; for a change slow against
+the flight they give the flux of the moment (§1.1, column (iv)), which this reading does not represent. Also from
+R-E1: the common end time of C4 counts its 1.1 × from the family's start (with a clock started at 40 the margin had
+been 8.06 instead of 4.06; members may enter later, branched from another's state) [useful]; the line integral's
+tail error for slow profiles (step E: up to 6×10⁻⁵) is now ≤ 5×10⁻⁸ [error in earlier, step E's first version]. The
+literal readings are mixed over the run's arrival times as complex fringes, like the line integral; `r01_analyse.py`
+averaged their F linearly (for a whole-quantum switch the two differ) [neutral: a choice].
+
+**r12's crossings: the reading confirmed and refined** [error in earlier in r12 and in §2.2 (vi)] (§0 item 2 (ii),
+§2.2 (vi), §4 item 1 (b); step F2, reproduced by R-F2 where said, processed by P-F2; `STATUS.md` V57 (c), V26 (a)).
+* r12's test `test_path_mark_lets_trajectories_cross_the_axis` and its README attributed the crossings under the mark
+  to lost interference [error in earlier in r12]: a crossing signals a broken mirror symmetry, not lost interference.
+  On r12's own bench a mirror-symmetric mark (the spin of the packet's half x > 0 turned about y before the plate, no
+  field afterwards) leaves the crossing measure ∫dt∫|j_x(0, z, t)|dz at round-off (1.0×10⁻¹⁵ in the tests' geometry,
+  5.0×10⁻¹⁵ in the presets', at 90° and 180°), while r12's mark gives 2.6×10⁻² and 5.4×10⁻³ (reproduced by R-F2 at
+  180°). §0's and §2.2's «while the fringes are gone» holds for a mark applied while the beams are apart (D-R02's runs;
+  the engine test's exact two-part states), not for this half-packet mark: its sharp 0.2λ edge kicks the σ_y components
+  sideways and leaks into the other slit, visibility 0.19 / 0.24 at 180°, more than r12's mark's 0.14 / 0.20 — hence
+  «mirror-symmetric», not «ideal». The like-for-like references keep every trajectory on its side too: the same field
+  in both slits with opposite signs (visibility 0.136 / 0.068) and an exact which-path mark (0.002); conversely a
+  barrier or a well in slit B alone, without spin, makes trajectories cross with the fringes nearly kept (0.89, 0.81).
+* The cause in r12: its field keeps one direction, so σ_y commutes with H (R-F2 finding 1: not «b commutes with H»):
+  the wave is exactly two scalar waves that cross slit B's channel over a barrier +b₀ and through a well −b₀ and leave it
+  changed beyond the turn's phases — in the tests' geometry the well opens the channel's third transverse mode (that
+  component passes slit B with 1.39 times the unmarked probability), in the presets' the barrier lifts it to near cutoff
+  (a third of that component reshaped, leaving 0.85λ later). Thicker plates (a weaker field for the same turn) cut the
+  crossings, 0.026 → 0.0041 for w = λ → 4λ; a single-mode model (turn, phases, amplitudes, delays) gives about half of
+  the crossing measure (0.4 in the presets'), the rest attributed, by elimination, to the transverse shape. r12's
+  observer uses the same coupling on the detector's states: the same cause.
+* §2.2 (vi)'s «Holland's spin term … vanishes on the axis too» for «every rotation about an axis ⊥ to the incoming spin»
+  [error in earlier, minor]: with U = u·σ the map that swaps the two marks, Holland's term vanishes on the axis only if
+  u_y = 0, i.e. for turns about y (the axis along the slits); after a turn about x (real overlap cos(θ/2)) the
+  Bohm–Schiller–Tiomno trajectories stay on their side (≤ 8×10⁻¹⁶) but Holland's cross (measure 0.071 at 90°, 0.059 at
+  180°; reproduced by R-F2). r12's field and D-R02's runs turn about y: their numbers stand.
+* §2.2 (vi)'s «r12's in-channel mark, whose down share just behind slit B is 0.87 at 180°», refined [useful,
+  hypothesis: not reproduced by R-F2]: behind slit B alone the turn is 206° at a nominal 180° (103° at 90°) in the
+  presets' geometry and the transmitted spin's Bloch vector is 0.66 long: spin and the channel's transverse mode are
+  entangled, which favours `STATUS.md` V26's candidate «higher transverse modes».
+* For §2.8 (R02 with R08, RB3): the premise «the share of trajectories that cross the symmetry axis vs the mark angle» is void for a
+  mirror-symmetric mark; report the crossing measure at a stated horizon with its controls (the mirror-symmetric mark,
+  the symmetric field, the field's length), the guidance law and the turn axis, and decompose in-channel marks by the
+  field's direction. Optional for r12: its check `no_crossing` also at half-integer Φ/Φ₀ (its `ab` run: 0 of 600 cross
+  at Φ₀/2, 6 at Φ₀/4; R-F2).
+
+**For R01's world** (F1, E) [neutral]: compare the routes, or C1's second route (no absorbers), only while the wave is
+off the window's faces; start packets with their tail out of the post (r01_verify's z₀ = −10λ, σ 1.5λ leaves
+6×10⁻¹⁰ of the probability inside the 4E₀ post, released at about 5E₀); the screen's current needs the finite-difference
+order 32 at λ/5 (order 8 errs 0.7 %); pass the drive and its start time to Bohm's guidance, not a driven operator's
+`H` (now refused); one `DrivenHamiltonian` per grid (the companion run needs its own).
+
+**The numbers that replace the design's.**
+
+| where | design | now | tag |
+|---|---|---|---|
+| §1.5 C1, dt order | ratios 4.02, 4.00, 4.01 (prototype) | 4.00, 4.01 (r01's tube in a post, a flux ramp with a sin² potential pulse, λ/5: 4.17×10⁻⁴, 1.04×10⁻⁴, 2.60×10⁻⁵) | [neutral] |
+| §1.5 C1, gauge invariance | 1.9×10⁻⁵ → 4.8×10⁻⁶ → 1.2×10⁻⁶ | 1.84×10⁻⁵, 4.61×10⁻⁶, 1.15×10⁻⁶ (ratios 4.00, 4.00; the gauge term itself 0.60) | [neutral] |
+| §1.5 C1, the Chebyshev midpoint route | 1.70×10⁻⁴ («the static tube's own two-route difference») | with the wave off the faces, agreement at dt²: 2.48×10⁻⁴, 6.18×10⁻⁵, 1.54×10⁻⁵ for E₀dt 0.16, 0.08, 0.04 (ratios 4.02, 4.01) | [error in earlier] |
+| §1.5 C1, a switch on a step boundary vs `rebuild` | 4.6×10⁻¹⁵ | bit for bit | [useful] |
+| §1.5 C2, the current with A(t) | «in the prototype» | a line's flux = the probability absorbed behind it to 3.6×10⁻⁸ (order 32; a flux quantum ramped on beside the line); the canonical current misses 2.1×10⁻², the static A's 1.4×10⁻² | [useful] |
+| §1.5 R01-E3, Bohm with A(t) | «not prototyped» | closed form (uniform A = 1.5 sin 3t) 4.6×10⁻⁶, 1.06×10⁻⁶ at dt 0.01, 0.005 (A frozen at the interval's start: 4.3×10⁻³, 2.1×10⁻³, first order); equivariance with a quantum ramped on during the passage: KS 0.013, 0.021 (< 0.056), ⟨x⟩ −0.276 against the wave's −0.291 (−0.140 without A); a switch inside an interval as above | [useful] |
+| §1.5 cost of a changing flux | one or two exponentials per step, ~10 % of a step | +3.5 % per step while the flux changes, +14 % with a potential too (one core, λ/5, r01's grid of 1.9×10⁵ points: 202.5 and 222.9 ns per point and step against 195.6 for today's static tube); the screen's current with A(t) +1.6 % of a step per call; Bohm with A(t) +2 % | [useful] |
+| §1.6 the step's part of F | 8×10⁻⁴ (the switch rounded to the step) | none (a knot splits the step) | [useful] |
+| §1.3, §1.4 item 1 | d/(πD), d/(πz) | d/(2πD), d/(2πz) (the numbers, 4.258×10⁻⁵, unchanged) | [error in earlier] |
+| §1.8 (a) | the routes differ by 1.70×10⁻⁴ for a static tube, cause unknown | the window's faces; off them the routes agree to the dt² error plus 4.4×10⁻⁶ | [error in earlier] |
+| §1.8, the TDSE − LI departure | 0.042, 0.012, 0.0016 at d = 4, 8, 16λ, not yet attributed | unchanged; stated in `theories.approx.ab_line_integral`'s conflict as not yet attributed (`STATUS.md` V57 (f)) | [neutral] |
+| §4 C4 | «1.1 × the slowest member's time to norm < tol» | t_end = t_start + 1.1 (max t_tol − t_start) from the family's start | [useful] |
+| §0 item 2 (ii), the crossing measure of a real-overlap mark | ≤ 2×10⁻¹⁵ (D-R02's bench) | on r12's bench ≤ 10⁻¹⁴ (1.0×10⁻¹⁵ tests', 5.0×10⁻¹⁵ presets'); r12's mark 2.6×10⁻², 5.4×10⁻³ | [useful] |
+
+**Tests** (P-E1's heavy run on the processed tree, Docker, CPU): `lfphys/tests` 3834 passed, 23 skipped; r12's and r13's
+tests 47 passed, 2 skipped; r12's own runs (presets `ab`, `mark90`, `narrow`) with HEAD's engine and with the new one:
+all 18 arrays bit for bit equal — the static paths are unchanged [useful]. r12's suite after P-F2: 29 passed, 1 skipped
+(the GPU comparison). The engine's files are in every world's code hash, so these edits re-key every world's recordings
+and atlases (`visualizations/RULES.md` §9) without changing what they show, except r12's new help line.
+
+---
+
 ## Appendix A. Computations (`explore_RB1_2026-12-14/`; every script has the SPDX lines and `--help`)
 
 | script (step) | outputs | what | CPU |

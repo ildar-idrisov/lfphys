@@ -1,0 +1,42 @@
+{
+ "geometry": "small",
+ "grid": [
+  215,
+  234
+ ],
+ "h": 0.2,
+ "dt": 0.005066059182116889,
+ "t_test": 3.580986219567645,
+ "t_full": 9.788029000151564,
+ "b0_over_E0": {
+  "90.0": 0.2338671825144555,
+  "180.0": 0.4570908367885628
+ },
+ "runs": {},
+ "bohm_ab_flux_0.5_600_seed1": {
+  "crossed": 0,
+  "from_A": 0,
+  "from_B": 0,
+  "through_slits": 178,
+  "checks": [
+   "ab_phase",
+   "absorbers",
+   "bohm_accuracy",
+   "bohm_born",
+   "bohm_fraction",
+   "bohm_y",
+   "bohm_y_motion",
+   "flux_absorbed",
+   "grid_k",
+   "grid_wall",
+   "norm",
+   "numerics",
+   "ref_kirchhoff",
+   "ref_paraxial",
+   "screen_y",
+   "symmetry_ab",
+   "visibility"
+  ],
+  "seconds": 55.9
+ }
+}

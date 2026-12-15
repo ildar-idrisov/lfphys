@@ -10,6 +10,17 @@ over the components); Holland's version adds the divergence-free spin term (hbar
 which gives other trajectories with the same distribution (``lfphys.core.quantum.schrodinger_nd.Grid.current``
 computes that term on request).
 
+With a vector potential that changes in time (``schrodinger_nd.DrivenHamiltonian``, RB1 design R01-E3) the guidance is
+(hbar grad S - q A(r, t))/m with A at the time of every evaluation: ``velocity_nd`` takes the time ``t``,
+``advance_ensemble`` the interval's start ``t0``, and each Runge-Kutta stage uses A at its own time t0 + f h (the
+wave between its three snapshots is interpolated in time as before). No Runge-Kutta sub-step straddles a knot of the
+drive (a switch's jump of the velocity by -q dA/m, a ramp's kink): a sub-step that would reach one ends there, its last
+stages take A just before it and the next sub-step starts with A at it (right-continuous, as the wave's step), so the
+error control sees a smooth right-hand side on every sub-step (review R-E1, E1-3). So a flux switched while the
+particles fly re-routes them through the induced field's kick -q dA, which the canonical part alone does not carry. A
+driven operator's ``H`` (the drive frozen at one time) is refused for an interval while the drive changes (code
+``quantum.frozen_drive``): it would guide the whole interval with one A.
+
 The trajectories reproduce the Born-rule distribution when started |Psi|^2-distributed (equivariance), so they add
 no new prediction for position measurements: an interpretation, not a different theory. For photons the same field
 lines are the average photon trajectories measured by weak measurement (Kocsis et al., Science 332, 1170 (2011)).
@@ -21,6 +32,7 @@ import numpy as np
 
 from ...core.quantum import schrodinger_nd as SND
 from ..approx.paraxial import current, slit_amplitudes
+from lfphys.codes import coded
 from lfphys.i18n import T
 
 ABOUT = {
@@ -120,18 +132,42 @@ def quantile_positions(x, rho, absorbed_left: float, q):
 
 
 # --- time-dependent waves in 2-D and 3-D (plan P6, P14.4) -------------------------------------------------------------
-def velocity_nd(grid, psi, X, H=None, order: int = 8, xp=None):
+def _A_points(H, X, t):
+    """A at points X (N, ndim): a static Hamiltonian's (None without A), a ``DrivenHamiltonian``'s at time t (a number
+    or one per point; needed)."""
+    if isinstance(H, SND.DrivenHamiltonian):
+        if t is None:
+            raise ValueError(T("a Hamiltonian that changes in time needs the time t"))
+        return H.A_at(X, t)
+    return None if H.A is None else H.A.at(X)
+
+
+def _refuse_frozen(H):
+    """A driven operator's ``H`` is its drive frozen at one time (it carries ``drive``): refused for an interval while
+    the drive changes in time (review R-E1, E1-5)."""
+    drive = getattr(H, "drive", None)
+    if isinstance(drive, SND.DrivenHamiltonian) and drive.time_dependent:
+        raise coded(ValueError(T("Bohm's guidance over an interval needs the driven Hamiltonian itself and the "
+                                 "interval's start, advance_ensemble(…, D, t0=…): this Hamiltonian is the drive frozen "
+                                 "at one time (a driven SplitOperator's H), while A changes in time")),
+                    "quantum.frozen_drive")
+
+
+def velocity_nd(grid, psi, X, H=None, order: int = 8, xp=None, t=None):
     """The guidance velocity at points X (N, ndim) of a wave psi on a ``schrodinger_nd.Grid`` (spinors (2, *shape):
     summed over the components): v = (hbar/m) Im(psi^dag grad psi) / (psi^dag psi) - (q/m) A, with psi and its
-    gradient interpolated from the grid (``schrodinger_nd.sample``, Lagrange through ``order`` samples per axis).
-    Returns (v (N, ndim), rho (N,)) as NumPy arrays; where rho = 0 (a node) v is 0."""
+    gradient interpolated from the grid (``schrodinger_nd.sample``, Lagrange through ``order`` samples per axis); a
+    ``DrivenHamiltonian``'s A at time ``t``. Returns (v (N, ndim), rho (N,)) as NumPy arrays; where rho = 0 (a node) v
+    is 0."""
     xp = xp or np
     vals, grads = (np.asarray(SND.backend.to_numpy(a)) for a in SND.sample(grid, psi, X, order, xp, host_ok=True))
     num = np.imag(np.sum(np.conj(vals)[:, None, :] * grads, axis=0))  # (ndim, N)
     den = np.sum(vals.real**2 + vals.imag**2, axis=0)
     v = np.where(den > 0, grid.hbar / grid.m * num / np.where(den > 0, den, 1.0), 0.0).T
-    if H is not None and H.A is not None:
-        v = v - H.q / grid.m * H.A.at(X)
+    if H is not None:
+        A = _A_points(H, X, t)
+        if A is not None:
+            v = v - H.q / grid.m * A
     return v, den
 
 
@@ -296,7 +332,7 @@ def carriers(grid, psi, X):
 
 def advance_ensemble(grid, snaps, X, h: float, H=None, order: int = 8, xp=None, rtol: float = 1e-5,
                      atol: float | None = None, max_disp: float | None = None, max_sub: int = 4096,
-                     demodulate: bool = True):
+                     demodulate: bool = True, t0: float | None = None):
     """Advance trajectories X (N, ndim) over h in a wave known at three times (``snaps``: psi at t, t + h/2, t + h; in
     between, psi and grad psi at a particle are quadratic in time through them, exact at the snapshots), with error
     control per particle: Dormand-Prince 5(4) steps, each accepted when its error estimate is at most
@@ -310,8 +346,16 @@ def advance_ensemble(grid, snaps, X, h: float, H=None, order: int = 8, xp=None, 
     errs by its remainder at the wave's local k d — 1e-3 of the velocity at k d = 1, 0.13 at k d = 2 (review B6-Q1).
     With ``demodulate`` each point is interpolated with the carrier of its local wavevector at the interval's start
     (``carriers``): exact on the samples, the remainder then set by the local spread of wavenumbers, not by k d
-    (measured on free packets: the trajectories' error stays at the integrator's tolerance up to k d = 2.8). Returns
-    (X_new, steps taken (N,))."""
+    (measured on free packets: the trajectories' error stays at the integrator's tolerance up to k d = 2.8). A
+    ``DrivenHamiltonian`` ``H`` needs ``t0``, the time of the first snapshot: every stage takes A at its own time
+    t0 + f h (RB1 R01-E3), and no sub-step straddles a knot of the drive inside the interval: a sub-step that would
+    reach one ends there (its stages at the end take A just before it), the next starts with A at it (review R-E1,
+    E1-3). A driven operator's ``H`` (the drive at one time) is refused while the drive changes
+    (``quantum.frozen_drive``): pass the drive and ``t0``. Returns (X_new, steps taken (N,))."""
+    driven = isinstance(H, SND.DrivenHamiltonian)
+    if driven and t0 is None:
+        raise ValueError(T("a Hamiltonian that changes in time needs the time t"))
+    _refuse_frozen(H)
     xp = xp or np
     X = np.array(X, float)
     N = len(X)
@@ -321,16 +365,19 @@ def advance_ensemble(grid, snaps, X, h: float, H=None, order: int = 8, xp=None, 
     nc = 1 if snaps[0].ndim == grid.ndim else snaps[0].shape[0]
     stack = xp.concatenate([sn if sn.ndim == grid.ndim + 1 else sn[None] for sn in snaps])
 
-    def combine(vals, grads, f, Z):
-        """The guidance velocity from psi, grad psi of the three snapshots at the fractions f (per point) of h."""
+    def combine(vals, grads, f, Z, tA=None):
+        """The guidance velocity from psi, grad psi of the three snapshots at the fractions f (per point) of h; a
+        driven A at the times ``tA`` (default t0 + f h)."""
         w = (2 * (f - 0.5) * (f - 1.0), -4 * f * (f - 1.0), 2 * f * (f - 0.5))  # Lagrange on 0, 1/2, 1
         v = sum(w[k] * vals[k * nc:(k + 1) * nc] for k in range(3))
         g = sum(w[k][None, :] * grads[k * nc:(k + 1) * nc] for k in range(3))
         num = np.imag(np.sum(np.conj(v)[:, None, :] * g, axis=0))
         den = np.sum(v.real**2 + v.imag**2, axis=0)
         out = np.where(den > 0, grid.hbar / grid.m * num / np.where(den > 0, den, 1.0), 0.0).T
-        if H is not None and H.A is not None:
-            out = out - H.q / grid.m * H.A.at(Z)
+        if H is not None:
+            A = _A_points(H, Z, tA if tA is not None else (None if t0 is None else t0 + f * h))
+            if A is not None:
+                out = out - H.q / grid.m * A
         return out
 
     def raw(Z, rows=None, kc=None):
@@ -342,11 +389,11 @@ def advance_ensemble(grid, snaps, X, h: float, H=None, order: int = 8, xp=None, 
                                                                              carrier=kc))
         return patches.sample(rows, Z, kc)
 
-    def vel(Z, f, rows=None, kc=None):
+    def vel(Z, f, rows=None, kc=None, tA=None):
         if not len(Z):
             return np.zeros((0, grid.ndim))
         vals, grads = raw(Z, rows, kc)
-        return combine(vals, grads, f, Z)
+        return combine(vals, grads, f, Z, tA)
 
     patches = _Patches(grid, stack, order)
     s = np.zeros(N)                      # the fraction of h done
@@ -358,26 +405,51 @@ def advance_ensemble(grid, snaps, X, h: float, H=None, order: int = 8, xp=None, 
     hs = np.minimum(1.0, max_disp / np.maximum(sp * h, 1e-300))  # the first try: the whole step if slow enough
     steps = np.zeros(N, int)
     hmin = 1.0 / max_sub
+    # the drive's knots inside the interval (times kt, fractions kf of h): no sub-step straddles one
+    kt = np.array([k for k in H.knots if t0 < k < t0 + h], float) if driven else np.zeros(0)
+    kf = (kt - t0) / h
+    nk = len(kt)
+    nxt = np.zeros(N, np.int64)          # each particle's next knot not yet passed
     act = np.arange(N)
     while len(act):
         # once few particles are left (those near nodes, which take many small steps), their surroundings are copied
         # to the host once and they are stepped there: one device call instead of six per step
         rows = patches.ensure(act, X[act]) if len(act) <= PATCH_MAX else None
+        kc = None if kap is None else kap[act]
         Xa, sa, ha, K = X[act], s[act], np.minimum(hs[act], 1.0 - s[act]), [k1[act]]
+        h_try, clip = ha, None
+        if nk:  # a sub-step that would reach the next knot ends at it
+            na = np.minimum(nxt[act], nk - 1)
+            clip = (nxt[act] < nk) & (sa + ha >= kf[na])
+            ha = np.where(clip, kf[na] - sa, ha)
+        t_left = None
+        if driven:  # the stages at a sub-step's end (c = 1) take A just before it: a knot there acts after the sub-step
+            t_end = t0 + (sa + ha) * h if clip is None else np.where(clip, kt[na], t0 + (sa + ha) * h)
+            t_left = np.nextafter(t_end, -np.inf)
         for i in range(1, 7):
             Y = Xa + h * ha[:, None] * sum(_DP_A[i][j] * K[j] for j in range(i))
-            K.append(vel(Y, sa + _DP_C[i] * ha, rows, None if kap is None else kap[act]))
+            K.append(vel(Y, sa + _DP_C[i] * ha, rows, kc, t_left if (driven and _DP_C[i] == 1.0) else None))
         Y5 = Xa + h * ha[:, None] * sum(_DP_B5[j] * K[j] for j in range(7))
         err = np.linalg.norm(h * ha[:, None] * sum(_DP_E[j] * K[j] for j in range(7)), axis=1)
         disp = np.linalg.norm(Y5 - Xa, axis=1)
         tol = atol + rtol * disp
         ok = ((err <= tol) & (disp <= max_disp)) | (ha <= hmin * (1 + 1e-9))
         acc = act[ok]
-        X[acc], s[acc], k1[acc] = Y5[ok], sa[ok] + ha[ok], K[6][ok]  # FSAL: the last stage is at the new point
+        s_new = sa + ha if clip is None else np.where(clip, kf[na], sa + ha)
+        X[acc], s[acc], k1[acc] = Y5[ok], s_new[ok], K[6][ok]  # FSAL: the last stage is at the new point
         steps[acc] += 1
+        if clip is not None and np.any(ok & clip):
+            # past a knot: the next sub-step's first stage at the knot itself (right-continuous, A after it)
+            ids = act[ok & clip]
+            nxt[ids] += 1
+            r2 = None if rows is None else patches.ensure(ids, X[ids])
+            k1[ids] = vel(X[ids], s[ids], r2, None if kap is None else kap[ids], kt[nxt[ids] - 1])
         fac = np.clip(0.9 * (tol / np.maximum(err, 1e-300)) ** 0.2, 0.2, 5.0)
         fac = np.minimum(fac, np.where(disp > 0, max_disp / np.maximum(disp, 1e-300), 5.0))
-        hs[act] = np.maximum(hmin, ha * fac)
+        nh = ha * fac
+        if clip is not None:  # a sub-step cut short by a knot does not shrink the next one
+            nh = np.where(clip & ok, np.maximum(nh, h_try), nh)
+        hs[act] = np.maximum(hmin, nh)
         act = act[(s[act] < 1.0 - 1e-12)]
     return X, steps
 

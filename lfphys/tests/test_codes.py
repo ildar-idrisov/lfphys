@@ -59,6 +59,8 @@ FROZEN = {
     "hysteresis.no_convergence",  # EX4 E-K (theories.models.iron_core)
     "magnetostatics.bad_input", "magnetostatics.grid_too_large", "magnetostatics.no_convergence",  # EX4 E-B
     "circuit.event_cascade", "circuit.periodic_held_state",  # EX4 E-H (theories.approx.circuits)
+    "quantum.bad_profile",  # RB1 E (core.quantum.schrodinger_nd: time profiles)
+    "quantum.frozen_drive", "quantum.state_mismatch",  # RB1 P-E1 (review R-E1: E1-5, E1-8)
 }
 
 
@@ -258,3 +260,36 @@ def test_beam_and_detector_codes():
     _raises("bell_stats.bad_modes", BS.pair_pgf, 0.5, 1e-3, "poisson", 2.0)
     import numpy as np
     _raises("bell_stats.bad_modes", PD.thermal_numbers, 1e-3, -1.0, 4, np.random.default_rng(1))
+
+
+def test_time_profile_codes():
+    """RB1 E: a driven Hamiltonian's time profiles refuse what they cannot evaluate (core.quantum.schrodinger_nd)."""
+    from lfphys.core.quantum import schrodinger_nd as S
+    _raises("quantum.bad_profile", S.ramp, 0.0, -1.0)
+    _raises("quantum.bad_profile", S.pulse, 0.0, 0.0)
+    _raises("quantum.bad_profile", S.Pulse, 0.0, 1.0, 1.0, "square")
+    _raises("quantum.bad_profile", S.switch, float("nan"))
+    _raises("quantum.bad_profile", S.sinusoid, 1.0, float("inf"))
+    assert S.ramp(0.0, 0.0)(0.0) == 1.0 and S.ramp(0.0, 0.0)(-1e-300) == 0.0  # zero duration: the switch
+
+
+def test_frozen_drive_and_state_mismatch_codes():
+    """RB1 P-E1 (review R-E1, E1-5 and E1-8): the guidance over an interval refuses a driven operator's ``H`` (the drive
+    frozen at one time) while the drive changes, and a saved operator state refuses an operator of another frame."""
+    import numpy as np
+
+    from lfphys.core.quantum import schrodinger_nd as S
+    from lfphys.theories.interpretations import bohm
+    g = S.Grid((32, 32), 0.3)
+    tube = S.flux_tube(2 * math.pi, (0.0, 0.0), 0.6)
+    op = S.SplitOperator(S.DrivenHamiltonian(S.Hamiltonian(g), A_terms=[(tube, S.switch(0.05, 0.0, 0.5))]), 0.01,
+                         force_cpu=True, why="test")
+    a = op.put(g.gaussian((0.0, -3.0), (0.0, 2.0), (1.0, 1.0)))
+    b = op.step(a, 1)
+    c = op.step(b, 1)
+    X = np.array([[1.0, -3.0], [-1.0, -2.5]])
+    _raises("quantum.frozen_drive", bohm.advance_ensemble, g, (a, b, c), X, 0.02, op.H)
+    _raises("quantum.frozen_drive", bohm.advance_ensemble, g, (a, b, c), X, 0.02, op.H, t0=0.0)
+    other = S.SplitOperator(S.Hamiltonian(g), 0.02, force_cpu=True, why="test")
+    e = _raises("quantum.state_mismatch", other.set_state, op.state())
+    assert data_of(e)["keys"] == ["dt"]

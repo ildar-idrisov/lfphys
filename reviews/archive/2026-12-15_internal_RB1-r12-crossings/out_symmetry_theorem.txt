@@ -1,0 +1,24 @@
+engine test: two parts, turn 0 about [0, 1, 0]: C_BST 8.000e-16 (spectral 1.041e-15), C_Holland 8.000e-16, asym 2.01e-14
+engine test: two parts, turn 60 about [0, 1, 0]: C_BST 7.608e-16 (spectral 9.755e-16), C_Holland 1.136e-15, asym 1.98e-14
+engine test: two parts, turn 180 about [0, 1, 0]: C_BST 4.857e-16 (spectral 5.832e-16), C_Holland 1.472e-15, asym 1.59e-14
+engine test: two parts, turn 90 about [1, 0, 0]: C_BST 6.473e-16 (spectral 8.409e-16), C_Holland 7.073e-02, asym 1.53e-14
+engine test: two parts, turn 180 about [1, 0, 0]: C_BST 4.858e-16 (spectral 5.831e-16), C_Holland 5.875e-02, asym 1.59e-14
+engine test: two parts, turn 130 about [0.765, 0.644, 0.0]: C_BST 5.375e-16 (spectral 6.999e-16), C_Holland 5.784e-02, asym 1.41e-14
+engine test control: 180 about (0,1,1) (overlap -i/sqrt2): C_BST 2.930e-02 (spectral 2.931e-02), C_Holland 3.977e-02, asym 5.79e-01
+engine test control: 180 about y, w_B 0.8: C_BST 1.062e-02 (spectral 1.062e-02), C_Holland 1.062e-02, asym 3.60e-01
+tanh mark of the whole state, 90 about y: C_BST 5.876e-16 (spectral 8.135e-16), C_Holland 1.352e-15, asym 1.49e-14
+tanh mark of the whole state, 90 about x: C_BST 5.877e-16 (spectral 8.135e-16), C_Holland 7.068e-02, asym 1.49e-14
+tanh mark of the whole state, 120 about y: C_BST 5.330e-16 (spectral 7.108e-16), C_Holland 1.479e-15, asym 1.46e-14
+tanh mark of the whole state, 120 about x: C_BST 5.330e-16 (spectral 7.109e-16), C_Holland 7.610e-02, asym 1.46e-14
+real overlap (90 about y), obstacle moved by +0.1 in x: C_BST 1.112e-02 (spectral 1.112e-02), C_Holland 1.110e-02, asym 3.14e-01
+real overlap (90 about y), part B sigma_x 0.7 (equal weight, other shape): C_BST 6.554e-03 (spectral 6.554e-03), C_Holland 9.879e-03, asym 1.43e-01
+90 about y, part B's mark times e^{i 0.3} (complex overlap): C_BST 8.637e-03 (spectral 8.638e-03), C_Holland 1.690e-02, asym 1.86e-01
+no mark, part B times -1 (overlap -1, real: a half flux quantum): C_BST 8.306e-16 (spectral 8.307e-16), C_Holland 8.306e-16, asym 1.61e-14
+no mark, part B times i (overlap i: a quarter quantum): C_BST 4.144e-02 (spectral 4.144e-02), C_Holland 4.144e-02, asym 7.88e-01
+field b_y odd in x (symmetry (x->-x) x sigma_z), spin up: C_BST 9.157e-16 (spectral 9.963e-16), C_Holland 1.035e-15, asym 1.26e-14
+field b_x odd in x (symmetry (x->-x) x sigma_z), spin up: C_BST 9.073e-16 (spectral 9.845e-16), C_Holland 1.055e-15, asym 1.39e-14
+field b_y only at x > 0 (no mirror symmetry, as r12's field in slit B): C_BST 1.764e-02 (spectral 1.769e-02), C_Holland 3.339e-02, asym 4.71e-01
+
+real	0m11.303s
+user	0m0.012s
+sys	0m0.010s

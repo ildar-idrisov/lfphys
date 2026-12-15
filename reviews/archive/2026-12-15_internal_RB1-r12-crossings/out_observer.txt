@@ -1,0 +1,1 @@
+world's observer run, 600 Bohm, seed 1: {'crossed': 12, 'from_A': 0, 'from_B': 12, 'through_slits': 188, 'visibility_check': 0.13937009891807486, 'seconds': 59.9}

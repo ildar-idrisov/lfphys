@@ -518,7 +518,7 @@ shows them greyed out.
 * **Tests.** About 1,600 test functions: each engine function against a closed form or a second method, with
   certified interval references (Arb ball arithmetic) for key quantities; each visualization and the server.
 * **Reviews.** New physics is reviewed by a reviewer other than its author, and each finding is answered in a
-  response: fixed, rejected with a reason, or deferred to `STATUS.md`. The 42 processed reviews so far are internal
+  response: fixed, rejected with a reason, or deferred to `STATUS.md`. The 54 processed reviews so far are internal
   (run within the project) and are kept with their responses in [`reviews/archive/`](reviews/archive/).
 * **Third-party libraries, for comparison only.** 2,961 comparisons with CRunDec (rundec), KerrGeoPy, tmm, QuTiP,
   Astropy and miepython: no failures, 19 known disagreements recorded with their numbers

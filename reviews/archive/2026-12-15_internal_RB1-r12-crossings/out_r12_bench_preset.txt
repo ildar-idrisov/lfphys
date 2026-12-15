@@ -1,0 +1,8 @@
+2026-12-15T15:09:33+02:00 gate open
+r12_mark180: C(t_test) fd 5.2173e-03 sp 0.0000e+00 | C(full) fd 5.3586e-03 sp 0.0000e+00 N +1.635e-05 (L->R 2.687e-03, R->L 2.671e-03) C_H 5.4990e-03 V_F 0.1997 screen 0.1752 left 3.4e-10 [590.2 s]
+ideal180_half_packet: C(t_test) fd 4.5895e-15 sp 0.0000e+00 | C(full) fd 5.0120e-15 sp 0.0000e+00 N +1.863e-15 (L->R 3.437e-15, R->L 1.575e-15) C_H 5.5675e-15 V_F 0.2400 screen 0.2307 left 3.4e-10 [588.2 s]
+symmetric_field_180: C(t_test) fd 3.2142e-15 sp 0.0000e+00 | C(full) fd 3.5167e-15 sp 0.0000e+00 N -1.312e-15 (L->R 1.102e-15, R->L 2.414e-15) C_H 3.6430e-15 V_F 0.0685 screen 0.1759 left 3.2e-10 [578.5 s]
+
+real	42m6.307s
+user	0m0.068s
+sys	0m0.046s

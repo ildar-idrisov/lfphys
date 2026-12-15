@@ -1,0 +1,1 @@
+world's 'ab' run, flux 0.25, 600 Bohm, seed 1: {'crossed': 6, 'from_A': 0, 'from_B': 6, 'through_slits': 178, 'checks': ['ab_phase', 'absorbers', 'bohm_accuracy', 'bohm_born', 'bohm_fraction', 'bohm_y', 'bohm_y_motion', 'flux_absorbed', 'grid_k', 'grid_wall', 'norm', 'numerics', 'ref_kirchhoff', 'ref_paraxial', 'screen_y', 'visibility'], 'seconds': 54.2}

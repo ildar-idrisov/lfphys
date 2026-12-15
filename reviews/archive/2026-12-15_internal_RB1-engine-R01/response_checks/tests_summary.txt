@@ -1,0 +1,5 @@
+# P-E1, 2026-12-15, Docker lfphys-viz (CPU), cpuset 8-11, under the heavy lock 15:44:57-16:43:10; snapshot = HEAD 63f6e46 + every uncommitted file of 15:10 except the world r01 being built and news.json
+## lfphys/tests
+3834 passed, 23 skipped, 4 warnings in 2350.14s (0:39:10)
+## visualizations r12_double_slit_2d/tests r13_arrival_times_2d/tests
+47 passed, 2 skipped in 893.04s (0:14:53)

@@ -1,0 +1,19 @@
+unmarked: C(t_test) fd 6.9502e-16 sp 8.1957e-16 | C(full) fd 8.1980e-16 sp 9.6927e-16 N -8.509e-17 (L->R 3.674e-16, R->L 4.524e-16) C_H 0.0000e+00 V_F 0.8747 screen 0.2766 left 1.6e-08 [6.3 s]
+r12_mark180: C(t_test) fd 2.5723e-02 sp 2.5740e-02 | C(full) fd 2.6179e-02 sp 2.6196e-02 N -2.259e-02 (L->R 1.794e-03, R->L 2.439e-02) C_H 2.5892e-02 V_F 0.1395 screen 0.2979 left 3.3e-07 [14.7 s]
+r12_mark180_sigma_y_pair: C(t_test) fd 2.5723e-02 sp 2.5740e-02 | C(full) fd 2.6179e-02 sp 2.6196e-02 N -2.259e-02 (L->R 1.794e-03, R->L 2.439e-02) C_H 0.0000e+00 V_F 0.1395 screen 0.2979 left 3.3e-07 [12.6 s]
+r12_mark90: C(t_test) fd 1.1264e-02 sp 1.1272e-02 | C(full) fd 1.1879e-02 sp 1.1888e-02 N -8.555e-03 (L->R 1.662e-03, R->L 1.022e-02) C_H 1.1817e-02 V_F 0.5597 screen 0.2917 left 3.1e-08 [14.8 s]
+ideal180_half_packet: C(t_test) fd 8.5554e-16 sp 8.7473e-16 | C(full) fd 9.7573e-16 sp 1.0028e-15 N -8.949e-16 (L->R 4.040e-17, R->L 9.353e-16) C_H 1.1853e-15 V_F 0.1902 screen 0.3457 left 1.5e-08 [15.6 s]
+ideal90_half_packet: C(t_test) fd 6.4134e-16 sp 7.2104e-16 | C(full) fd 7.5952e-16 sp 8.5713e-16 N -3.562e-16 (L->R 2.016e-16, R->L 5.579e-16) C_H 1.0787e-15 V_F 0.5068 screen 0.2972 left 1.6e-08 [14.9 s]
+ideal_one_slit_pair: C(t_test) fd 3.1635e-16 sp 3.5353e-16 | C(full) fd 3.5557e-16 sp 4.0011e-16 N +1.285e-16 (L->R 2.420e-16, R->L 1.135e-16) C_H 0.0000e+00 V_F 0.0022 screen 0.1383 left 1.9e-08 [12.6 s]
+symmetric_field_180: C(t_test) fd 6.3821e-16 sp 7.1939e-16 | C(full) fd 7.4457e-16 sp 8.4077e-16 N +7.262e-17 (L->R 4.086e-16, R->L 3.360e-16) C_H 8.7509e-16 V_F 0.1360 screen 0.3071 left 4.5e-08 [15.2 s]
+scalar_barrier_B: C(t_test) fd 1.6356e-02 sp 1.6356e-02 | C(full) fd 1.7801e-02 sp 1.7801e-02 N -1.736e-02 (L->R 2.204e-04, R->L 1.758e-02) C_H 0.0000e+00 V_F 0.8900 screen 0.2764 left 1.7e-08 [6.6 s]
+scalar_well_B: C(t_test) fd 4.6510e-02 sp 4.6543e-02 | C(full) fd 4.8296e-02 sp 4.8330e-02 N -2.782e-02 (L->R 1.024e-02, R->L 3.806e-02) C_H 0.0000e+00 V_F 0.8066 screen 0.3193 left 6.4e-07 [6.7 s]
+slit B alone (A closed), through z_M: P0 0.13884, P+/P0 0.9972, P-/P0 1.3949
+channel modes (slit B, z = 0, 180 deg) unmarked: 0.162, 0.571, 1.135, 1.184, 1.798, 2.510
+channel modes (slit B, z = 0, 180 deg) barrier +b0: 0.606, 1.000, 1.184, 1.543, 2.178, 2.849
+channel modes (slit B, z = 0, 180 deg) well -b0: -0.283, 0.140, 0.723, 1.184, 1.412, 2.159
+world's mark180 run, 600 Bohm, seed 1: {'crossed': 12, 'from_A': 0, 'from_B': 12, 'through_slits': 188, 'visibility_check': 0.13937009891807486, 'seconds': 59.3}
+
+real	3m18.084s
+user	0m0.012s
+sys	0m0.010s

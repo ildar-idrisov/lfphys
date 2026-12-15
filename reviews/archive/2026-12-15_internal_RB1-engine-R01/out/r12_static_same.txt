@@ -1,0 +1,31 @@
+ab tau 7.092 done True norm 8.037247923915872e-05
+mark90 tau 6.991 done False norm 0.0009229060951591755
+narrow tau 6.991 done False norm 0.00016169188470906203
+saved /rev/out/r12_head.npz
+ab tau 7.092 done True norm 8.037247923915872e-05
+mark90 tau 6.991 done False norm 0.0009229060951591755
+narrow tau 6.991 done False norm 0.00016169188470906203
+saved /rev/out/r12_new.npz
+ab_X                         shape (300, 2)       bit-identical: True
+ab_absorbed                  shape (215, 234)     bit-identical: True
+ab_checks                    shape ()             bit-identical: True
+ab_flux                      shape (215,)         bit-identical: True
+ab_psi                       shape (215, 234)     bit-identical: True
+ab_t                         shape (2,)           bit-identical: True
+mark90_X                     shape (300, 2)       bit-identical: True
+mark90_absorbed              shape (215, 234)     bit-identical: True
+mark90_checks                shape ()             bit-identical: True
+mark90_flux                  shape (215,)         bit-identical: True
+mark90_psi                   shape (2, 215, 234)  bit-identical: True
+mark90_t                     shape (2,)           bit-identical: True
+narrow_X                     shape (300, 2)       bit-identical: True
+narrow_absorbed              shape (215, 234)     bit-identical: True
+narrow_checks                shape ()             bit-identical: True
+narrow_flux                  shape (215,)         bit-identical: True
+narrow_psi                   shape (215, 234)     bit-identical: True
+narrow_t                     shape (2,)           bit-identical: True
+ALL BIT-IDENTICAL: True
+
+real	15m47.070s
+user	0m0.041s
+sys	0m0.041s

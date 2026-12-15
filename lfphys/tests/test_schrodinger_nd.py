@@ -316,6 +316,104 @@ def test_aharonov_bohm_flux_quantum_changes_nothing():
     assert np.max(np.abs(dh - d0)) / d0.max() > 0.01
 
 
+E0_AB = 2 * math.pi**2  # the packets' energy hbar^2 k0^2 / 2m at k0 = 2 pi (lambda = 1): the post is 4 E0 high
+
+
+def _ab_post(n, z0=-8.0, flux=math.pi):
+    """Half a flux quantum (2 pi = one quantum with hbar = q = 1) in a tube of radius 0.25 inside a hard post (radius 1,
+    4 E0, edges 0.2) at the origin; a packet (sigma 1, k0 = 2 pi along y) started at (0, z0) with its gauge factor, its
+    tail in the post 2e-13; an n x n grid at lambda/5 (window +-n/10)."""
+    g = S.Grid((n, n), 0.2)
+    X, Y = g.mesh()
+    V = 4 * E0_AB * 0.5 * (1 + np.tanh((1.0 - np.sqrt(X**2 + Y**2)) / 0.2))
+    A = S.flux_tube(flux, (0.0, 0.0), 0.25)
+    psi0 = g.gaussian((0.0, z0), (0.0, 2 * math.pi), (1.0, 1.0)) * np.exp(1j * A.gauge(g, (0.0, z0)))
+    return g, S.Hamiltonian(g, V=V, A=A), psi0
+
+
+class _GaugePhaseKinetic(S.Hamiltonian):
+    """The split operator's own spatial operator: sum_i G_i^+ (p_i^2 / 2m) G_i with its gauge phases
+    G_i = exp(-i q chi_i / hbar), by spectral derivatives (the split operator is its exact exponential per axis)."""
+
+    def kinetic(self, p):
+        g = self.grid
+        out = np.zeros_like(p, dtype=complex)
+        for i, chi in enumerate(self.chi()):
+            G = np.exp(-1j * self.q * chi / g.hbar)
+            shape = [1] * (g.ndim + 1)
+            shape[i + 1] = -1
+            k2 = (g.k[i] ** 2).reshape(shape)
+            out += np.conj(G) * np.fft.ifft(g.hbar**2 * k2 * np.fft.fft(G * p, axis=i + 1), axis=i + 1)
+        return out / (2 * g.m)
+
+
+def _ab_post_runs(n, T, steps):
+    g, H, psi0 = _ab_post(n)
+    cheb = S.chebyshev(H, psi0, T, tol=1e-12)
+    own = S.chebyshev(_GaugePhaseKinetic(g, V=H.V, A=H.A), psi0, T, tol=1e-12)
+    splits = [_run(_cpu(H, T / m), psi0, m) for m in steps]
+    return g, H, cheb, own, splits
+
+
+def _dist(g, a, b):
+    return math.sqrt(g.norm(a - b))
+
+
+def test_aharonov_bohm_tube_in_a_post_split_converges_to_chebyshev():
+    """r01's static tube in a post (STATUS V57 (b)), reduced: while the wave stays off the window's faces (here 2e-13 of
+    it within one wavelength of them) the split operator converges to the Chebyshev route at second order in dt, the
+    flux adding no time error of its own (the 1-D steps are exact, their commutator ~ B is zero where the wave is). It
+    converges exactly to the Chebyshev expansion of its own spatial operator (sum G^+ p^2 G / 2m); that operator and the
+    Chebyshev route's (p - qA)^2 differ by 8.1e-6 here, a discretisation difference at the post's steep wall (its
+    evanescent wave decays over 0.09 lambda, under the step): measured 7.3e-7 at lambda/10 and 9.8e-7 with the wall's
+    edges 0.4 instead of 0.2 (measured 2026-12-15)."""
+    T = 1.8
+    steps = [int(round(T * E0_AB / e)) for e in (0.04, 0.02, 0.01)]  # E0 dt = 0.04, 0.02, 0.01
+    g, H, cheb, own, splits = _ab_post_runs(160, T, steps)
+    X, Y = g.mesh(sparse=False)
+    assert g.norm(np.where((np.abs(X) > 15) | (np.abs(Y) > 15), cheb, 0)) < 1e-10  # off the faces
+    e_own = [_dist(g, s, own) for s in splits]
+    assert all(3.6 < a / b < 4.4 for a, b in zip(e_own, e_own[1:])), e_own  # measured 1.43e-4, 3.57e-5, 8.94e-6
+    assert e_own[-1] < 1.5e-5, e_own
+    assert _dist(g, own, cheb) < 3e-5                                       # measured 8.1e-6
+    assert _dist(g, splits[-1], cheb) < 3e-5                                # measured 1.22e-5
+    assert abs(g.norm(cheb) - 1) < 1e-10 and abs(g.norm(splits[-1]) - 1) < 1e-10
+
+
+def test_the_routes_close_the_periodic_window_differently():
+    """Why r01_verify's two routes differed by 1.7e-4 for a static tube in a post (STATUS V57 (b)): when the line
+    integral of A across the window does not vanish (a flux tube, a uniform field), the split operator's gauge phases
+    chi_i jump where the window wraps (every grid line closes with no line integral: the flux returns at the faces),
+    while the Chebyshev route keeps A periodic (every grid line keeps its line integral as a holonomy). On a packet away
+    from the faces the two spatial operators agree to ~3e-8; on one across a face they differ by O(1). A wave whose tail
+    reaches the faces (the same set-up in a window +-12.8, 2.6e-8 of the probability within one wavelength of them at
+    the end) makes the routes differ by a dt-independent amount far above the split's time error, which still falls at
+    second order against its own operator; and neither is the open plane: against the Chebyshev route in a window twice
+    as wide both err by the same amount (6.8e-4 and 6.7e-4). So psi must vanish at the faces (absorbers, or a window
+    the wave does not reach while it is compared)."""
+    g, H, _ = _ab_post(128)
+    own_H = _GaugePhaseKinetic(g, V=H.V, A=H.A)
+    half = 0.5 * g.shape[0] * g.d[0]
+
+    def op_diff(c):
+        p = g.gaussian(c, (0.0, 2 * math.pi), (0.7, 0.7))
+        a = H.apply(p)
+        return _dist(g, own_H.apply(p), a) / math.sqrt(g.norm(a))
+    assert op_diff((0.0, -5.0)) < 1e-6 and op_diff((3.0, 4.0)) < 1e-6        # measured 2.1e-8, 3.5e-8
+    assert op_diff((1.5, -half)) > 0.2 and op_diff((-half, 1.5)) > 0.2      # measured 0.50, 0.45
+    T = 1.8
+    steps = [int(round(T * E0_AB / e)) for e in (0.02, 0.01)]
+    g, H, cheb, own, splits = _ab_post_runs(128, T, steps)
+    d_cheb = [_dist(g, s, cheb) for s in splits]
+    d_own = [_dist(g, s, own) for s in splits]
+    assert d_cheb[1] > 2e-4 and abs(d_cheb[0] / d_cheb[1] - 1) < 0.05, d_cheb  # measured 3.67e-4, 3.66e-4
+    assert 3.6 < d_own[0] / d_own[1] < 4.4 and d_own[1] < 1.5e-5, d_own       # measured 3.57e-5, 8.94e-6
+    gR, HR, pR = _ab_post(256)
+    ref = S.chebyshev(HR, pR, T, tol=1e-12)[64:192, 64:192]                    # the open plane, cut to +-12.8
+    e_cheb, e_split = _dist(g, cheb, ref), _dist(g, splits[-1], ref)
+    assert e_cheb > 3e-4 and e_split > 3e-4 and abs(e_cheb / e_split - 1) < 0.1, (e_cheb, e_split)
+
+
 # --- interpolation, current, flux -------------------------------------------------------------------------------------
 def test_sample_values_and_gradients():
     """Lagrange interpolation of degree 8 through the 9 samples around the nearest one: the remainder is

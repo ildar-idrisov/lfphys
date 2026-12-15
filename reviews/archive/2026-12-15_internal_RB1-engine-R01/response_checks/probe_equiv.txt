@@ -1,0 +1,4 @@
+# before P-E1 (the engine as reviewed, pe1/orig):
+KS 0.0135 0.0212 (limit 0.0563); <x> ensemble -0.2759, wave -0.2910; guidance 18.3 s, sub-steps 218220, intervals 158
+# after P-E1:
+KS 0.0135 0.0212 (limit 0.0563); <x> ensemble -0.2759, wave -0.2910; guidance 17.9 s, sub-steps 220515, intervals 158

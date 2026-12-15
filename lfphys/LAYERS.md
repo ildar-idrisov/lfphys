@@ -204,6 +204,22 @@ New refusal codes (`lfphys/codes.py`, frozen in `tests/test_codes.py`): `hystere
 air and its correlations, the E91, the parts). The fit and digitisation scripts with their outputs are in
 `sources/explore_EX4_2026-12-07/` (`ek_*`, `ecell_*`, `ew_*`, `ed4_*`, `ex4_transcriptions_check.py`).
 
+**Added for RB1 (2026-12-15; design `sources/explore_RB1_2026-12-14_design.md` §1.5, §4 with its §6 notes after the
+implementation, step E and the processing P-E1 of review R-E1), by layer (each layer and kind as the module's `ABOUT`
+declares it).** C1's spin coupling b(r, t) and C2's spin-resolved records belong to R02 and wait for it (with R08, RB3).
+
+| module | layer, kind | what it adds | why in this layer |
+|---|---|---|---|
+| `core.quantum.schrodinger_nd` (extended) | core, law | potentials that change in time (C1, R01's part): `DrivenHamiltonian` A(r, t) = A₀ + Σ s_k(t) A_k, V(r, t) = V₀ + Σ u_k(t) V_k with closed-form `Profile`s (constant, switch, linear ramp, sin² rise, rectangular or sin² pulse, sinusoid; sums and multiples; a ramp of zero duration is the switch); the split operator steps it by the exponential midpoint (the gauge phases and the potential at each step's midpoint, rebuilt only while a profile changes; a profile's knot inside a step splits it there, so a switch acts at its exact time; a switch on a step boundary equals `rebuild` bit for bit) and keeps its time; `chebyshev_midpoint` the second route; the current with A at its time (`Grid.current`, `plane_flux`, `SplitOperator.flux`: C2); `state`/`set_state` resume a run bit for bit, checked against the operator's frame (grid, dt, scalar or spinor, record), not its schedule, so a run may branch from another's state | the same Schrödinger equation with given potentials of time; the fields they imply are the model's (a thin solenoid's induced field quasistatic: no retardation, no radiation), stated in `validity` |
+| `core.quantum.run_family` (new) | core, numerics | C4: one end time for a family of differenced runs — from the family's start (the earliest member's: a declared `t_start`, its operator's clock, or its time on entry), 1.1 × the slowest member's time to norm < tol, two passes, a resume bit-identical to the uninterrupted run (`common_end`, `WaveRun`) — and each run's leftover against the effect's scale (`check_leftover`) | numerics of the core's integrator, no physics (as `core.numerics`) |
+| `theories.interpretations.bohm` (extended) | theories, interpretation | the guidance with A(r, t) at every Runge–Kutta stage's own time (`velocity_nd(…, t)`, `advance_ensemble(…, t0)`; R01-E3); no sub-step straddles a knot of the drive; a driven operator's `H`, frozen at one time, is refused for an interval | as before |
+| `theories.approx.ab_line_integral` (new) | theories, approximation | R01-E4: the first-order line integral of A along the paths for any flux schedule (straight paths through the flight: the Lorentzian of half-width d/2v; r12's bench paths; any polyline with an incoming ray), from the particle's emission time on (a change before it is a static flux for the flight), the arrival-time mixture (F, V/V₀), the four literal readings of the published formulas (`READINGS`, each with its citation) | the first order of the exact time-dependent Schrödinger equation along classical paths (its conflict: `core.quantum.schrodinger_nd`) |
+
+New refusal codes (`lfphys/codes.py`, frozen in `tests/test_codes.py`): `quantum.bad_profile` (step E),
+`quantum.frozen_drive`, `quantum.state_mismatch` (P-E1). Step F1 changed only `core.quantum.schrodinger_nd`'s
+docstrings (how its two routes close a periodic window when the line integral of A across it does not vanish:
+`../STATUS.md` V57 (b)); no layer or law changed.
+
 ## 4. Licence and third-party code (owner, 2026-10-24; `../AGENTS.md` §3 rule 8)
 
 The engine is licensed by its author (the lfphys Research Licence 1.0, text of 14 November 2026, for code —

@@ -1,0 +1,2 @@
+scalar: wave bit-identical True (max |diff| 0.0e+00); absorbed record max |diff| 6.2e-25; steps split 2; norm + absorbed - 1 = -2.4e-14
+spinor: wave bit-identical True (max |diff| 0.0e+00); absorbed record max |diff| 6.2e-25; steps split 2; norm + absorbed - 1 = -2.3e-14

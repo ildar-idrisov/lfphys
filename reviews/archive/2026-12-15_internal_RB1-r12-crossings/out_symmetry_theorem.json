@@ -1,0 +1,122 @@
+{
+ "engine test: two parts, turn 0 about [0, 1, 0]": {
+  "C_BST": 8.000053979668508e-16,
+  "C_BST_spectral": 1.0406426248702687e-15,
+  "C_Holland": 8.000053979668508e-16,
+  "asym": 2.012954891624357e-14
+ },
+ "engine test: two parts, turn 60 about [0, 1, 0]": {
+  "C_BST": 7.608382716925532e-16,
+  "C_BST_spectral": 9.754621445419989e-16,
+  "C_Holland": 1.1360982300625184e-15,
+  "asym": 1.9841509691029673e-14
+ },
+ "engine test: two parts, turn 180 about [0, 1, 0]": {
+  "C_BST": 4.857356113694108e-16,
+  "C_BST_spectral": 5.832026751872353e-16,
+  "C_Holland": 1.4717195675250192e-15,
+  "asym": 1.5886726456925864e-14
+ },
+ "engine test: two parts, turn 90 about [1, 0, 0]": {
+  "C_BST": 6.473046199280866e-16,
+  "C_BST_spectral": 8.408833377330673e-16,
+  "C_Holland": 0.07072527843025171,
+  "asym": 1.528668661368347e-14
+ },
+ "engine test: two parts, turn 180 about [1, 0, 0]": {
+  "C_BST": 4.858181961026108e-16,
+  "C_BST_spectral": 5.831406988887157e-16,
+  "C_Holland": 0.0587509037760473,
+  "asym": 1.5886726456925864e-14
+ },
+ "engine test: two parts, turn 130 about [0.765, 0.644, 0.0]": {
+  "C_BST": 5.374648574527067e-16,
+  "C_BST_spectral": 6.999260296749218e-16,
+  "C_Holland": 0.05784176044182742,
+  "asym": 1.4132888914040009e-14
+ },
+ "engine test control: 180 about (0,1,1) (overlap -i/sqrt2)": {
+  "C_BST": 0.029304310434507076,
+  "C_BST_spectral": 0.029305685051918818,
+  "C_Holland": 0.03976709595430309,
+  "asym": 0.578754112139454
+ },
+ "engine test control: 180 about y, w_B 0.8": {
+  "C_BST": 0.010615225039836484,
+  "C_BST_spectral": 0.010615021322666838,
+  "C_Holland": 0.010615225039836513,
+  "asym": 0.3599999998675602
+ },
+ "tanh mark of the whole state, 90 about y": {
+  "C_BST": 5.876421855169747e-16,
+  "C_BST_spectral": 8.134975138882023e-16,
+  "C_Holland": 1.3516488432548214e-15,
+  "asym": 1.490419031136448e-14
+ },
+ "tanh mark of the whole state, 90 about x": {
+  "C_BST": 5.876515604963954e-16,
+  "C_BST_spectral": 8.135021617087425e-16,
+  "C_Holland": 0.07067572058692308,
+  "asym": 1.490419031136448e-14
+ },
+ "tanh mark of the whole state, 120 about y": {
+  "C_BST": 5.329738899910617e-16,
+  "C_BST_spectral": 7.108350129303433e-16,
+  "C_Holland": 1.4786461479536309e-15,
+  "asym": 1.460198705482253e-14
+ },
+ "tanh mark of the whole state, 120 about x": {
+  "C_BST": 5.329991559155727e-16,
+  "C_BST_spectral": 7.1093341864561e-16,
+  "C_Holland": 0.0760969598596373,
+  "asym": 1.460198705482253e-14
+ },
+ "real overlap (90 about y), obstacle moved by +0.1 in x": {
+  "C_BST": 0.011115354308433899,
+  "C_BST_spectral": 0.01111581869923217,
+  "C_Holland": 0.011101344922599779,
+  "asym": 0.31372569873057116
+ },
+ "real overlap (90 about y), part B sigma_x 0.7 (equal weight, other shape)": {
+  "C_BST": 0.006553814165040617,
+  "C_BST_spectral": 0.006553586267001112,
+  "C_Holland": 0.009878726551757599,
+  "asym": 0.14311856619704189
+ },
+ "90 about y, part B's mark times e^{i 0.3} (complex overlap)": {
+  "C_BST": 0.008637458932681842,
+  "C_BST_spectral": 0.008637864101794044,
+  "C_Holland": 0.01689596656256442,
+  "asym": 0.18556519240292865
+ },
+ "no mark, part B times -1 (overlap -1, real: a half flux quantum)": {
+  "C_BST": 8.306348240635777e-16,
+  "C_BST_spectral": 8.306734391303895e-16,
+  "C_Holland": 8.306348240635777e-16,
+  "asym": 1.611316849021686e-14
+ },
+ "no mark, part B times i (overlap i: a quarter quantum)": {
+  "C_BST": 0.04144255325247209,
+  "C_BST_spectral": 0.04144449725505883,
+  "C_Holland": 0.04144255325247209,
+  "asym": 0.7882515558621231
+ },
+ "field b_y odd in x (symmetry (x->-x) x sigma_z), spin up": {
+  "C_BST": 9.156564391879373e-16,
+  "C_BST_spectral": 9.962767830919025e-16,
+  "C_Holland": 1.0345888543548756e-15,
+  "asym": 1.2572479552521274e-14
+ },
+ "field b_x odd in x (symmetry (x->-x) x sigma_z), spin up": {
+  "C_BST": 9.073352417903375e-16,
+  "C_BST_spectral": 9.84500795966177e-16,
+  "C_Holland": 1.0547094316285322e-15,
+  "asym": 1.3901422129972149e-14
+ },
+ "field b_y only at x > 0 (no mirror symmetry, as r12's field in slit B)": {
+  "C_BST": 0.0176409633458856,
+  "C_BST_spectral": 0.017686882337710732,
+  "C_Holland": 0.0333918624836757,
+  "asym": 0.47110082814144705
+ }
+}

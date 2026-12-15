@@ -4,8 +4,11 @@
 checks (norm, time step, flux into the screen against the absorbed probability, Bohm hits against the computed
 pattern, symmetry, no trajectory across the axis); nothing reaches the screen before the wave can; a slit closed after
 the packet has passed changes almost nothing, closed before it the pattern changes; the half flux quantum gives a
-symmetric pattern with the fringes moved by half a period; a path mark lets trajectories cross the axis; refusals
-leave the world as it was; GPU = CPU. The geometry of these tests is small (the presets take ~1 min on GPU 0)."""
+symmetric pattern with the fringes moved by half a period; the path mark lets trajectories cross the axis, through
+what its field in slit B does to the waves' spatial parts (a mirror-symmetric mark -- the spin of the packet's half
+x > 0 turned before the plate -- lets none cross, nor does the same field in both slits with opposite signs);
+refusals leave the world as it was; GPU = CPU. The geometry of these tests is small (the presets take ~1 min on
+GPU 0)."""
 
 import math
 import sys
@@ -18,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
 from harness import Harness  # noqa: E402
 
 from lfphys.core import backend  # noqa: E402
+from lfphys.core.quantum import schrodinger_nd as S  # noqa: E402
 from lfphys.i18n import english, is_t  # noqa: E402
 from r12_double_slit_2d.engine import apparatus as AP  # noqa: E402
 from r12_double_slit_2d.viz import SCHEMA  # noqa: E402
@@ -168,18 +172,71 @@ def test_half_flux_quantum_moves_the_fringes_by_half_a_period():
 
 
 def test_path_mark_lets_trajectories_cross_the_axis():
-    """With the spin in slit B turned by 180 degrees the two parts of the wave no longer interfere and the guidance
-    no longer keeps the trajectories on their side: some cross the axis; the checks still pass."""
+    """With the spin in slit B turned by 180 degrees the fringes almost fade and some trajectories cross the axis
+    (a few per cent of the particles, nearly all from slit B); the checks still pass. Not because the parts no longer
+    interfere: a mirror-symmetric mark keeps every trajectory on its side (the next test). The crossings come from
+    what r12's field in slit B's channel does to the waves' spatial parts (STATUS V57 (c))."""
     h = run_out(Harness(V, "mark180", {**SMALL, "n_bohm": 600}))
     assert not failed(h), failed(h)
     assert h.of("result")[-1]["bohm"]["crossed_axis"] > 0
     assert h.checks()["visibility"]["value"] < 0.5
 
 
+def _axis_crossings(sim, b, psi0, t_end):
+    """C = int dt int |j_x(0, z, t)| dz over the axis behind the plate (w/2 < z < L): the mean number of axis
+    crossings per Bohm particle (the norm is 1; the current of Bohm, Schiller & Tiomno), for r12's plate, absorbers
+    and time step with the spin coupling b, from the spinor psi0 to t_end."""
+    g, H0 = sim.g, sim.prop.H
+    pr = S.SplitOperator(S.Hamiltonian(g, V=H0.V, W=H0.W, b=b), sim.dt, force_cpu=True, why="test")
+    i0 = int(np.argmin(np.abs(g.axes[0])))
+    z = g.axes[1]
+    m = (z > 0.5 * sim.geo.w) & (z < sim.zL)
+    psi, c = np.asarray(psi0, complex), 0.0
+    for _ in range(int(round(t_end / sim.dt))):
+        psi = pr.step(psi, 1)
+        c += float(np.sum(np.abs(g.flux(psi, 0, i0)[m]))) * g.d[1] * sim.dt
+    return c
+
+
+def test_a_mirror_symmetric_mark_lets_no_trajectory_cross_and_the_field_in_slit_b_does():
+    """Why trajectories cross under r12's mark (STATUS V57 (c)), on r12's bench (the tests' geometry), by the crossing
+    measure of the wave until the packet's centre reaches the screen:
+    * a mirror-symmetric 180-degree mark -- the spin of the packet's half x > 0 turned about y to spin down before the
+      plate (a tanh edge across x = 0), no field afterwards: the wave at -x is the mirror image of the wave at x up to
+      one spin rotation, so the density stays even and j_x(0, z, t) = 0 (round-off). Not a gentle mark: its edge
+      kicks the two sigma_y components sideways and leaves more interference (visibility 0.19) than r12's mark (0.14);
+    * r12's mark, the field b0 e_y in slit B's channel: ~0.026 crossings per particle -- the field keeps one
+      direction, so sigma_y commutes with H, and the wave's two sigma_y components cross the channel over a barrier
+      +b0 and through a well -b0, which change their transmitted waves by more than the turn's opposite phases, so
+      slit B's wave is no longer the mirror image of slit A's;
+    * the same field in both slits with opposite signs, a turn by 90 degrees each (the paths' marks orthogonal, the
+      same side effects in both channels; visibility 0.136, as low as r12's mark's): round-off again.
+    The crossings come from the field's asymmetric action on the waves' spatial parts, not from the lost
+    interference."""
+    h = Harness(V, "mark180", SMALL)
+    s = h.sim
+    g, geo = s.g, s.geo
+    b = np.asarray(s.prop.H.b)
+    phi = s._packet(s.prop.H, g)[0]
+    X, _ = g.mesh()
+    f = np.broadcast_to(0.5 * (1 + np.tanh(X / geo.edge)), g.shape)  # f(-x) = 1 - f(x)
+    t_end = (geo.L - geo.z_src) / AP.V0_SPEED
+    up = np.stack([phi, np.zeros_like(phi)])
+    mirror = np.stack([np.cos(0.5 * math.pi * f) * phi, np.sin(0.5 * math.pi * f) * phi])
+    both = np.zeros_like(b)
+    both[1] = s.mark_cal.coupling(0.5 * math.pi) * (np.asarray(geo.slit_channel(g, 1)) - geo.slit_channel(g, 0))
+    c_mirror = _axis_crossings(s, np.zeros_like(b), mirror, t_end)
+    c_r12 = _axis_crossings(s, b, up, t_end)
+    c_both = _axis_crossings(s, both, up, t_end)
+    assert c_mirror < 1e-10 and c_both < 1e-10, (c_mirror, c_both)
+    assert c_r12 > 1e-2, c_r12
+
+
 def test_observer_at_slit_b_marks_the_path_of_a_particle_without_spin():
     """The which-path detector at slit B (Englert's two-level model) works for any particle: with theta = 180 degrees
-    the fringes go (He-4 has no spin in the engine); the observer is drawn in 3-D, more opaque the more the path is
-    marked, and follows a live change of theta."""
+    the fringes go (He-4 has no spin in the engine) and trajectories cross the axis, as under the spin's field: the
+    same coupling acts on the particle's wave in slit B (STATUS V57 (c)); the observer is drawn in 3-D, more opaque
+    the more the path is marked, and follows a live change of theta."""
     h = run_out(Harness(V, "observer", {**SMALL, "n_bohm": 600}))
     assert not failed(h), failed(h)
     hd = h.of("header")[-1]
