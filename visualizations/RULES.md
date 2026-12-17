@@ -1907,7 +1907,7 @@ and `lab.fine` 2 points 13 kB. A live point of S36 takes 116 s of CPU on average
 Measured on 2026-12-15 by RB1's processing step P-W (the rebuild after review R-W, a private build, Docker, CPU,
 i9-9900K cores 0–3, --jobs 4, the default point in the pool): **r01** 2.79 MB (design 7.5: recordings 0.90, 0.82, 0.84
 MB; atlases 0.10, 0.02, 0.10 MB), 6.57 h of CPU, 2.39 h of wall (the design ~1.2 h; step W's first build, with the
-default point before the pool, 2.9 h; «Switch time» 76 min, bound by its σz = 10λ points).
+default point before the pool, 2.9 h; «Switch time» 76 min, bound by its σz = 10λ points); on CI (the push run of 2026-12-16) r01's record step took 124 min of the job's 340.
 
 **Making them.** `site/record.py --world <id>` (or `--stale`, `--all`) records a world's recordings, then builds its
 atlases; `site/atlas.py --world <id> [--atlas <id>]` builds only the atlases. Locally as in §9 (Docker, CPU,

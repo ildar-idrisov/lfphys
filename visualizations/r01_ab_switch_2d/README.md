@@ -338,7 +338,7 @@ their points one after the other); four such runs at once on four cores are each
 again (the same numbers; shared between the screens it would cost the «8λ» choice beside the real curves). On GitHub's
 runner of the CI run of 2026-12-15 (a push of 019b876) the same code ran at 0.9–1.5 times the local time (CPU of the
 same atlases and recordings), on the slowest runner seen (`../../STATUS.md` V55) at about 2 times: r01's record job
-then needs about 2.5–3.6 h, and about 4.8 h on the slowest runner, against the job's 340 min (`../../STATUS.md` V57).
+then needs about 2.5–3.6 h, and about 4.8 h on the slowest runner, against the job's 340 min (`../../STATUS.md` V57). Measured on CI on 2026-12-16 (a push of a71cd75): 124 min of the record step, 0.86 times the local time.
 A point takes 12–75 min of one CPU, so the sliders are selects: no value between the grid's points is computed live.
 The run in time (▶ Compute live) runs on the CPU on every server (the driven operator's GPU path is not verified on a
 GPU).

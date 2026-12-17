@@ -1061,7 +1061,7 @@ scaled family at d ∈ {4, 8}λ (σz 2.5λ, Φ₀/4), and its d = 8λ point is �
   d/λ grows (an extrapolation).
 * [weakens] **Cost**: 6.57 h of CPU, 2.39 h of wall at --jobs 4 here (§1.7: ~1.2 h): a point is 13 runs + 4
   companions, the companions at +72 %, the packet 4.5 d away; on CI ~2.5–3.6 h on the
-  push run's runner, ~4.8 h on the slowest seen, against the record job's 340 min. Size 2.79 MB (§1.7: ~7.5).
+  push run's runner, ~4.8 h on the slowest seen, against the record job's 340 min; measured on CI (push run 49668654829 of 2026-12-16): the record step 123.6 min, 0.86 times this host's wall [useful]. Size 2.79 MB (§1.7: ~7.5).
 
 ---
 
