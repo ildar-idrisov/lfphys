@@ -248,6 +248,12 @@ follow the design's defaults), each with the integrator's recommendation, the ow
 
 > согласен со всеми рекомендациями
 
+On 2026-12-17, after R01 was deployed (`STATUS.md` V57 (h)) and the next steps were listed as waiting for the owner's
+go (R03 after its far-field floor is explained; R02 with R08; a CI step for r14's built-atlas tests; R01's option C
+only on a timeout), the owner answered on 2026-12-19:
+
+> продолжай делать все по плану без остановок, у тебя есть 3 дня, если будут проблемы, то принимай решения сам
+
 ## 2. Layout
 
 | path | content |

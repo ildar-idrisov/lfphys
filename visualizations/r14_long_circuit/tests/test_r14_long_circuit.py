@@ -16,15 +16,19 @@ Slow (``LFVIZ_R14_SLOW=1``): the light-second copper loop with the lamp, 1 ns to
 table to 10⁴ s, the lamp's energy and warming; the field run (53 ns, the engine's FDTD), every check ✓ (Poynting's
 theorem on the box round the lamp, the causality and the grid's precursor among them) and the Watch captions' numbers
 against it. With ``LFVIZ_R14_ATLAS=<a recordings folder>`` (a private build of ``site/record.py --world
-r14_long_circuit``, or CI's record step) the circuit atlas's copper-and-lamp point is decoded and the same README
-numbers asserted, and the captions against the built recording."""
+r14_long_circuit``, or CI's record job) the files of the keys this code expects (``index.json`` and
+``sitelib.planned_world``; a missing or stale one fails, as r01's: review R-W, W-4, ``STATUS.md`` V57 (i)): the circuit
+atlas's copper-and-lamp point is decoded and the same README numbers asserted, and the captions against the built
+recording."""
 
 from __future__ import annotations
 
 import gzip
+import importlib.util
 import json
 import math
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -317,12 +321,40 @@ def _read(path: Path):
     return [m for _off, m in protocol.iter_stream(data, len(protocol.MAGIC))]
 
 
+def _sitelib():
+    """``site/sitelib.py`` (the keys this code expects: ``planned_world``), loaded by its path as the framework's tests do."""
+    if "lfsite_sitelib" in sys.modules:
+        return sys.modules["lfsite_sitelib"]
+    spec = importlib.util.spec_from_file_location("lfsite_sitelib", registry.ROOT / "site" / "sitelib.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.fixture(scope="module")
+def built():
+    """The build's index and the keys this code expects (the files of those keys, not the last name in glob order; a
+    key missing from the build fails the test, it does not skip: review R-W, W-4)."""
+    idx = json.loads((Path(ATLAS_DIR) / V / "index.json").read_text(encoding="utf-8"))
+    plan = _sitelib().planned_world(V)
+    want = _sitelib().expected(plan)
+    have_r = {r["id"]: r for r in idx.get("recordings") or []}
+    have_a = {a["id"]: a for a in idx.get("atlases") or []}
+    stale = [rid for rid, key in want["recordings"].items() if (have_r.get(rid) or {}).get("key") != key] + \
+        [aid for aid, key in want["atlases"].items() if (have_a.get(aid) or {}).get("key") != key]
+    assert not stale, f"the build at {ATLAS_DIR} has no current file of {stale} (code {want['code_hash']})"
+    return {"recordings": have_r, "atlases": have_a}
+
+
 @pytest.mark.skipif(not ATLAS_DIR, reason="LFVIZ_R14_ATLAS=<recordings folder of a private build>")
-def test_built_history_atlas_reproduces_the_readme():
+def test_built_history_atlas_reproduces_the_readme(built):
     """The circuit atlas's first point (copper, the lamp) as built: every check and the README's table, energy and
-    warming (review EX3-lines T1: run it after the record step, e.g. CI's, with LFVIZ_R14_ATLAS=<its recordings>)."""
-    folder = Path(ATLAS_DIR) / V / "atlas" / "circuit"
-    man = json.loads(sorted(folder.glob("atlas.*.json"))[-1].read_text(encoding="utf-8"))
+    warming (review EX3-lines T1: run after the record step, CI's record job runs it with LFVIZ_R14_ATLAS=<its
+    recordings>)."""
+    man_file = Path(ATLAS_DIR) / V / built["atlases"]["circuit"]["file"]
+    folder = man_file.parent
+    man = json.loads(man_file.read_text(encoding="utf-8"))
     names = [c["param"] for c in man["controls"]]
     first = [c["values"][0] for c in man["controls"]]
     assert names == ["wire_kind", "load_kind"] and first == ["copper", "lamp"]
@@ -334,11 +366,8 @@ def test_built_history_atlas_reproduces_the_readme():
 
 
 @pytest.mark.skipif(not ATLAS_DIR, reason="LFVIZ_R14_ATLAS=<recordings folder of a private build>")
-def test_built_recording_captions():
-    folder = Path(ATLAS_DIR) / V
-    rec = sorted(folder.glob("field.*.lfrec.gz"))
-    assert rec, "no field recording"
-    msgs = [protocol.decode(m)[0] for m in _read(rec[-1])]
+def test_built_recording_captions(built):
+    msgs = [protocol.decode(m)[0] for m in _read(Path(ATLAS_DIR) / V / built["recordings"]["field"]["file"])]
     assert_checks_pass(msgs)
     samples = [m for m in msgs if m.get("type") == "sample"]
     assert_captions_match(field_numbers(samples, checks_of(msgs)))

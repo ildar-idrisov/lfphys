@@ -217,12 +217,20 @@ jobs:
           docker run --rm --name "lf-rec-$WORLD" --memory=12g -e LFPHYS_NO_GPU=1 \
             -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/lf:ro" -v "$PWD/rec:/rec" -w /lf/visualizations "$IMAGE" \
             python3 site/record.py --world "$WORLD" --out /rec --worker-mem-gb 10 --jobs 4
-      - name: The built world's own tests of its recordings and atlases (r01; seconds)
-        if: matrix.world == 'r01_ab_switch_2d' && steps.record.outcome == 'success'
+      # A world whose tests read its built files (``-k built``: the files of the keys the code expects, a missing or stale
+      # one fails; review R-W, W-4; STATUS V57 (i)) runs them on what this job recorded; its env var names the folder.
+      - name: The built world's own tests of its recordings and atlases (r01, r14; seconds)
+        if: (matrix.world == 'r01_ab_switch_2d' || matrix.world == 'r14_long_circuit') && steps.record.outcome == 'success'
+        env:
+          WORLD: ${{ matrix.world }}
         run: |
-          docker run --rm --memory=4g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 -e LFVIZ_R01_ATLAS=/rec \
+          case "$WORLD" in
+            r01_ab_switch_2d) VAR=LFVIZ_R01_ATLAS ;;
+            r14_long_circuit) VAR=LFVIZ_R14_ATLAS ;;
+          esac
+          docker run --rm --memory=4g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 -e "$VAR=/rec" \
             -v "$PWD:/lf:ro" -v "$PWD/rec:/rec:ro" -w /lf/visualizations "$IMAGE" \
-            python3 -m pytest -q -p no:cacheprovider -k built r01_ab_switch_2d/tests
+            python3 -m pytest -q -p no:cacheprovider -k built "$WORLD/tests"
       - name: Keep the recordings under their key (also after a forced re-record)
         if: matrix.world != '' && steps.record.outcome == 'success'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4.3.0

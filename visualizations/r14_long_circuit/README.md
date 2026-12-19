@@ -223,7 +223,10 @@ the two-wire light-second loop with copper's frequency-dependent impedance (`STA
   fractions at 10 and 100 ns); the table above from 10 ns to 1 s to every printed digit (about 15 s); the energy
   integral exact for power laws. With `LFVIZ_R14_SLOW=1`: the whole copper history against the whole table, the energy
   and the warming, and the field run against the Watch captions with every check. With `LFVIZ_R14_ATLAS=<a recordings
-  folder>`: the built circuit atlas's copper point against the same numbers, and the built recording's captions.
+  folder>`: the files of the keys this code expects (`index.json` against `site/sitelib.planned_world`; a missing or
+  stale key fails, it does not skip), the built circuit atlas's copper point against the same numbers, and the built
+  recording's captions; CI's record job runs this group on what it recorded (`pytest -k built` with
+  `LFVIZ_R14_ATLAS`).
 - `tests/r14_screens.mjs`: every screen in a browser (EN and RU, 1280×800 and 390×844): the captions clear of the
   panels, every label inside the canvas and apart, every Explore point at three times, the phone layout, no horizontal
   scroll, no page error.
