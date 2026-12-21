@@ -1,0 +1,138 @@
+== 1 constants against the repository's
+  GM_EARTH         repo      398600400000000.0  typed      398600400000000.0  ok
+  R_eq             repo              6378137.0  typed              6378137.0  ok
+  OMEGA_EARTH      repo           7.292115e-05  typed           7.292115e-05  ok
+  sidereal day     repo            86164.09054  typed            86164.09054  ok
+  GM Moon (JPL)    repo        4902800000000.0  typed        4902800000000.0  ok
+  GM Jupiter       repo        1.266865319e+17  typed        1.266865319e+17  ok
+  Io a             repo            421800000.0  typed            421800000.0  ok
+  Io e             repo                  0.004  typed                  0.004  ok
+  Io GM            repo        5959915470000.0  typed        5959915470000.0  ok
+  Io T_NASA        repo               1.769138  typed               1.769138  ok
+  Europa a         repo            671100000.0  typed            671100000.0  ok
+  Europa e         repo                  0.009  typed                  0.009  ok
+  Europa GM        repo        3202712100000.0  typed        3202712100000.0  ok
+  Europa T_NASA    repo               3.551181  typed               3.551181  ok
+  Ganymede a       repo           1070400000.0  typed           1070400000.0  ok
+  Ganymede e       repo                  0.001  typed                  0.001  ok
+  Ganymede GM      repo        9887832750000.0  typed        9887832750000.0  ok
+  Ganymede T_NASA  repo               7.154553  typed               7.154553  ok
+  Callisto a       repo           1882700000.0  typed           1882700000.0  ok
+  Callisto e       repo                  0.007  typed                  0.007  ok
+  Callisto GM      repo        7179283400000.0  typed        7179283400000.0  ok
+  Callisto T_NASA  repo              16.689017  typed              16.689017  ok
+  2 pi/OMEGA = 86164.1006 s against JPL's mean sidereal day 86164.09054 s: +0.0101 s
+== 2 generic launches: newton.launch (conic, rotating frame change) against method I (Radau, inertial); 200 random cases + named ones
+  compared 195 (refused by the engine 15), landed 177, kind mismatches 0
+  worst: time rel 4.74e-11; landing lat 1.24e-10 deg; lon*cos(lat) 1.14e-09 deg; east angle*cos(lat) 2.00e-11 rad; impact speed rel 3.99e-12; impact angle 2.03e-08 rad
+    worst t: (h, v, lat, az, el, omega) = (8848.0, 7000.0, 0.0, 90.0, 0.0, 7.292115e-05)
+    worst lat: (h, v, lat, az, el, omega) = (0.0, 10098.8, -33.73, 264.9, 0.1, 0.0003)
+    worst lon: (h, v, lat, az, el, omega) = (0.0, 10098.8, -33.73, 264.9, 0.1, 0.0003)
+    worst east: (h, v, lat, az, el, omega) = (0.0, 10098.8, -33.73, 264.9, 0.1, 0.0003)
+    worst speed: (h, v, lat, az, el, omega) = (8848.0, 57.9, 57.18, 286.9, 25.7, 0.0003)
+    worst angle: (h, v, lat, az, el, omega) = (0.0, 3000.0, 0.0, 90.0, 90.0, 7.292115e-05)
+  azimuth 0 from 10 deg N lands at lat 12.4674 (north of 10: True); azimuth 90 lands at lon +2.5054 (east: True)
+== 3 the world's horizontal shots against method K (classical Kepler from the apsis)
+  worst arc           8.04e-14   at ('west', 8.848, 8.0)
+  worst ground_range  5.44e-07   at ('west', 8.848, 8.0)
+  worst period        3.11e-15   at ('east', 400.0, 10.0)
+  worst r_apo         4.93e-15   at ('west', 8.848, 11.5)
+  worst r_peri        7.45e-09   at ('west', 35786.0, 6.5)
+  worst t_end         4.18e-10   at ('east', 400.0, 11.5)
+  worst t_far         4.18e-10   at ('east', 400.0, 11.5)
+  worst t_land        5.07e-13   at ('west', 8.848, 2.0)
+  worst t_over        9.18e-11   at ('west', 8.848, 10.5)
+  play speed (t_end / 8.0 s): slowest x5.32 ('lands', ('pole', 8.848, 0.0)) (t_end 42.5 s); fastest x63160 ('orbit', ('pole', 35786.0, 4.0)) (t_end 5.848 d)
+  longest periods among the orbits: 5.848 d at ('pole', 35786.0, 4.0); 5.411 d at ('west', 8.848, 11.5); 4.429 d at ('west', 35786.0, 7.0)
+  pole  mountain: 0l 2l 4l 6l 6.5l 7l 7.5l 8o 8.5o 9o 9.5o 10o 10.5o 11o 11.5e 12e
+  east  mountain: 0l 2l 4l 6l 6.5l 7l 7.5o 8o 8.5o 9o 9.5o 10o 10.5o 11e 11.5e 12e
+  west  mountain: 0l 2l 4l 6l 6.5l 7l 7.5l 8l 8.5o 9o 9.5o 10o 10.5o 11o 11.5o 12e
+  Lab part 1 grid (mountain; pole, east; 7.9-9.7 km/s): Flight against K
+   worst period 6.7e-16, worst t_over 6.6e-11, worst r_apo 1.1e-15
+== 4 the README's and the captions' numbers by method K (no repository code)
+  Watch «cannon» (pole, 8.848 km):
+      4.0 km/s: lands 197.27 km after 49.34 s (arc 1.7721 deg)
+      7.0 km/s: lands 642.51 km after 91.83 s (arc 5.7718 deg)
+      7.8 km/s: lands 2102.05 km after 269.62 s (arc 18.8830 deg)
+      7.9 km/s: orbit, T 84.669 min, highest 9.211 km, lowest 8.848 km; vc here 7899.8877 m/s
+      9.0 km/s: orbit, T 143.916 min, highest 5428.976 km, lowest 8.848 km; vc here 7899.8877 m/s
+     11.2 km/s: escape, v_inf 789.65 m/s; v_esc here 11172.13 m/s
+  Equator: ground speed at the mountain top 465.746 m/s (sea level 465.101)
+    7.6 km/s east: inertial 8.0657 km/s, orbit (perigee 8.85 km)
+    7.6 km/s west: inertial 7.1343 km/s, lands 752.91 km (ground) after 99.1 s; inertial arc 706.81 km
+  GEO tower (east, 0 km/s): speed 3074.66 m/s, T 23.9344 h (-0.412 s vs JPL day, -0.422 s vs 2pi/omega); synchronous radius 42164.171 km by omega, 42164.168 km by JPL's day; tower top 42164.137 km; max distance from the tower top over one turn 1.299 km; e 2.452e-06
+  GEO tower at the pole, 0 km/s: radial fall 4.120 h
+  thresholds pole : circular 7.8999 km/s, escape 11.1721 km/s (relative to the ground)
+  thresholds east : circular 7.4341 km/s, escape 10.7064 km/s (relative to the ground)
+  thresholds west : circular 8.3656 km/s, escape 11.6379 km/s (relative to the ground)
+  Lab 1: 4 pi^2/GM = 27.5118 min^2/(10^3 km)^3
+    pole: star clock slope 27.5118 (-2.2e-16); mountain clock 27.5118 (-0.00 %, each T^2 +0.00 .. +0.00 %); r_far^3 8.9434 (-67.49 %)
+    east: star clock slope 27.5118 (+2.2e-15); mountain clock 32.4583 (+17.98 %, each T^2 +11.57 .. +21.13 %); r_far^3 6.4709 (-76.48 %)
+  Lab 2: 4 pi^2/GM_E = 0.0076422 h^2/(10^3 km)^3
+    iss: T 92.970 min = 1.54951 h, v 7.6573 km/s
+    hubble: T 95.236 min = 1.58727 h, v 7.5961 km/s
+    geo: T 1436.067 min = 23.93444 h, v 3.0747 km/s
+    Moon: T 27.28461 d (-0.1358 % vs NASA 27.3217); T with GM_E alone 27.45190 d; its point below the line by 1.2151 %; GM_M/GM_E 1.2300 %
+    Moon with the Sun's mean tidal term GM(1 - m^2/2): 27.32285 d (+0.0042 %)
+    Io      : two-body T 1.769907 d, NASA 1.769138 d: T/T_NASA - 1 = +0.0435 %; with J2 to first order +0.0117 %; a's rounding (+-50 km) = +-0.0178 % in T; own mass 23.5 ppm
+    Europa  : two-body T 3.552027 d, NASA 3.551181 d: T/T_NASA - 1 = +0.0238 %; with J2 to first order +0.0113 %; a's rounding (+-50 km) = +-0.0112 % in T; own mass 12.6 ppm
+    Ganymede: two-body T 7.154892 d, NASA 7.154553 d: T/T_NASA - 1 = +0.0047 %; with J2 to first order -0.0002 %; a's rounding (+-50 km) = +-0.0070 % in T; own mass 39.0 ppm
+    Callisto: two-body T 16.690152 d, NASA 16.689017 d: T/T_NASA - 1 = +0.0068 %; with J2 to first order +0.0052 %; a's rounding (+-50 km) = +-0.0040 % in T; own mass 28.3 ppm
+    Jupiter's GM from the slope (T read to 0.0001 d): 1.266931e+17 (+5.17e-05 of JPL's)
+  air: pole 7.9 km/s (h 8.848 km): with the speed about the centre 7900.0 m/s -> 4891 g, half in 0.165 s; with the speed through the air (the ground speed) 7900.0 m/s -> 4891 g
+  air: east 7 km/s (h 8.848 km): with the speed about the centre 7465.7 m/s -> 4368 g, half in 0.174 s; with the speed through the air (the ground speed) 7000.0 m/s -> 3840 g
+  air: west 7 km/s (h 8.848 km): with the speed about the centre 6534.3 m/s -> 3346 g, half in 0.199 s; with the speed through the air (the ground speed) 7000.0 m/s -> 3840 g
+  air: east 7.6 km/s (h 8.848 km): with the speed about the centre 8065.7 m/s -> 5098 g, half in 0.161 s; with the speed through the air (the ground speed) 7600.0 m/s -> 4526 g
+  air: west 7.6 km/s (h 8.848 km): with the speed about the centre 7134.3 m/s -> 3989 g, half in 0.182 s; with the speed through the air (the ground speed) 7600.0 m/s -> 4526 g
+  air: east 0 km/s (h 35786 km): with the speed about the centre 3074.7 m/s -> 741 g, half in 0.423 s; with the speed through the air (the ground speed) 0.0 m/s -> 0 g
+== 5 edge cases of newton.launch / conic_flight / integrate_launch
+  speed 0 from the ground, no rotation: ValueError code=newton.no_flight a launch from the surface that goes into the ground at once (radial speed 0 m/s; a horizontal launch needs at 
+  speed 0 from the ground, Earth's rotation (east): ValueError code=newton.no_flight a launch from the surface that goes into the ground at once (radial speed 0 m/s; a horizontal launch needs at 
+  exactly circular from the ground: kind orbit, e 1.192e-16, peri_h -9.313e-10 m
+  circular*(1-1e-15) from the ground: ValueError code=newton.no_flight a launch from the surface that goes into the ground at once (radial speed 0 m/s; a horizontal launch needs at 
+  circular*(1-1e-13) from the ground: ValueError code=newton.no_flight a launch from the surface that goes into the ground at once (radial speed 0 m/s; a horizontal launch needs at 
+  exactly escape, horizontal, mountain: kind escape, e 1.000e+00, peri_h 8.848e+03 m
+  escape*(1-1e-12), horizontal, mountain: kind orbit, e 1.000e+00, peri_h 8.848e+03 m
+  exactly escape at 45 deg, mountain: kind escape, e 1.000e+00, peri_h -3.185e+06 m
+  escape*(1-1e-9) at 45 deg, mountain: kind lands, e 1.000e+00, peri_h -3.185e+06 m, time 2.00801e+16 s, angle 3.14298, ground east angle +3.14298 rad
+  escape*(1-1e-6) at 45 deg, mountain: kind lands, e 1.000e+00, peri_h -3.185e+06 m, time 6.34988e+11 s, angle 3.14298, ground east angle +3.14298 rad
+  below the surface by 1 mm: ValueError code=newton.below_surface the launch point lies 0.001 m below the surface (radius 6.37814e+06 m)
+  vertical down from the mountain: kind lands, e 1.000e+00, peri_h -6.378e+06 m, time 33.5273 s, angle 0, ground east angle +0 rad
+  vertical up from the ground, rotating: kind lands, e 9.968e-01, peri_h -6.367e+06 m, time 679.15 s, angle 0.044801, ground east angle -0.00472335 rad
+  pole, azimuth 0 vs 180 (any direction is south): kind lands, e 2.148e-01, peri_h -2.250e+06 m, time 91.8297 s, angle 0.100736, ground east angle +3.1349 rad
+  pole, azimuth 180: kind lands, e 2.148e-01, peri_h -2.250e+06 m, time 91.8297 s, angle 0.100736, ground east angle -0.00669633 rad
+  integrate_launch exactly circular from the ground: status landed, t 0
+  integrate_launch radius=0 (bad input?): ValueError code=newton.bad_input the body's radius must be finite and in (0, ∞); got 0
+  integrate_launch radius=nan: ValueError code=newton.bad_input the body's radius must be finite and in (0, ∞); got —
+  integrate_launch omega=inf: ValueError code=newton.bad_input the rotation rate must be finite and in (−∞, ∞); got ∞
+  integrate_launch n_out=2.7: status landed, t 91.8297
+  conic_states r=0: ValueError code=newton.bad_input the position must be three finite components
+  conic_flight lands at r slightly > R (h=1e-9 m, horizontal 1 km/s): ValueError code=newton.no_flight a launch from the surface that goes into the ground at once (radial speed 0 m/s; a horizontal launch needs at 
+  launch with 2-day flight at e~1 (escape*(1-1e-4), 60 deg): kind lands, e 9.999e-01, peri_h -4.784e+06 m, time 6.33715e+08 s, angle 2.09405, ground east angle +2.09405 rad
+== 6 grazing landings (a horizontal shot just below the circular speed from a low height): newton.launch and integrate_launch against classical Kepler in mpmath (40 digits)
+  h      1 m, v = (1 - 1e-03) v_c: t    10.1050 s, impact v_r -1.979e-01 m/s; conic time rel -1.0e-07, landing point off 8.36e-03 m, v_r rel 1.0e-07; DOP853 time rel -1.6e-10
+  h      1 m, v = (1 - 1e-04) v_c: t    31.9495 s, impact v_r -6.259e-02 m/s; conic time rel +1.3e-07, landing point off 3.40e-02 m, v_r rel 1.3e-07; DOP853 time rel +2.3e-10
+  h      1 m, v = (1 - 1e-05) v_c: t   101.0905 s, impact v_r -1.976e-02 m/s; conic time rel +3.0e-06, landing point off 2.39e+00 m, v_r rel 3.0e-06; DOP853 time rel -4.6e-06
+  h      1 m, v = (1 - 1e-06) v_c: t   321.5910 s, impact v_r -6.137e-03 m/s; conic time rel -1.1e-04, landing point off 2.76e+02 m, v_r rel 1.2e-04; DOP853 time rel -1.8e-06
+  h      1 m, v = (1 - 1e-07) v_c: t  1091.6210 s, impact v_r -1.544e-03 m/s; conic time rel -4.5e-04, landing point off 3.91e+03 m, v_r rel 2.9e-03; DOP853 time rel +9.4e-06
+  h     10 m, v = (1 - 1e-03) v_c: t    31.9567 s, impact v_r -6.258e-01 m/s; conic time rel +8.2e-10, landing point off 2.07e-04 m, v_r rel 8.2e-10; DOP853 time rel +1.2e-10
+  h     10 m, v = (1 - 1e-04) v_c: t   101.0929 s, impact v_r -1.976e-01 m/s; conic time rel +1.2e-08, landing point off 9.84e-03 m, v_r rel 1.2e-08; DOP853 time rel -4.5e-07
+  h     10 m, v = (1 - 1e-05) v_c: t   321.5921 s, impact v_r -6.137e-02 m/s; conic time rel +4.9e-07, landing point off 1.24e+00 m, v_r rel 5.4e-07; DOP853 time rel -1.9e-07
+  h     10 m, v = (1 - 1e-06) v_c: t  1091.6224 s, impact v_r -1.544e-02 m/s; conic time rel -4.3e-07, landing point off 3.70e+00 m, v_r rel 2.7e-06; DOP853 time rel +4.8e-07
+  h     10 m, v = (1 - 1e-07) v_c: orbit
+  h    100 m, v = (1 - 1e-03) v_c: t   101.1167 s, impact v_r -1.975e+00 m/s; conic time rel +1.8e-09, landing point off 1.41e-03 m, v_r rel 1.8e-09; DOP853 time rel -4.5e-08
+  h    100 m, v = (1 - 1e-04) v_c: t   321.6028 s, impact v_r -6.136e-01 m/s; conic time rel -9.4e-09, landing point off 2.40e-02 m, v_r rel 1.1e-08; DOP853 time rel -1.7e-08
+  h    100 m, v = (1 - 1e-05) v_c: t  1091.6356 s, impact v_r -1.544e-01 m/s; conic time rel +2.6e-09, landing point off 2.21e-02 m, v_r rel 1.6e-08; DOP853 time rel +9.4e-08
+  h    100 m, v = (1 - 1e-06) v_c: orbit
+  h    100 m, v = (1 - 1e-07) v_c: orbit
+  h   1000 m, v = (1 - 1e-03) v_c: t   321.7100 s, impact v_r -6.135e+00 m/s; conic time rel -6.7e-12, landing point off 1.72e-05 m, v_r rel 7.6e-12; DOP853 time rel -1.2e-09
+  h   1000 m, v = (1 - 1e-04) v_c: t  1091.7681 s, impact v_r -1.544e+00 m/s; conic time rel -4.3e-10, landing point off 3.68e-03 m, v_r rel 2.7e-09; DOP853 time rel +8.0e-09
+  h   1000 m, v = (1 - 1e-05) v_c: orbit
+  h   1000 m, v = (1 - 1e-06) v_c: orbit
+  h   1000 m, v = (1 - 1e-07) v_c: orbit
+== 7 JPL's mean-element «P» column (the page: «P | sidereal period») against NASA's periods; values typed from the pages
+  Io      : 1/P_JPL - 1/P_NASA +2.0542e-03/d; -(rate of varpi) +2.0539e-03/d (ratio 1.00014); P_JPL/P_NASA - 1 -0.3621 %; the anomalistic period from NASA's and JPL's precession 1.762733 d
+  Europa  : 1/P_JPL - 1/P_NASA +2.0542e-03/d; -(rate of varpi) +2.0547e-03/d (ratio 0.99978); P_JPL/P_NASA - 1 -0.7242 %; the anomalistic period from NASA's and JPL's precession 3.525457 d
+  Ganymede: 1/P_JPL - 1/P_NASA -2.0217e-05/d; -(rate of varpi) -2.0219e-05/d (ratio 0.99992); P_JPL/P_NASA - 1 +0.0145 %; the anomalistic period from NASA's and JPL's precession 7.155588 d
+  Callisto: 1/P_JPL - 1/P_NASA -5.1087e-06/d; -(rate of varpi) -5.1084e-06/d (ratio 1.00005); P_JPL/P_NASA - 1 +0.0085 %; the anomalistic period from NASA's and JPL's precession 16.690440 d
+  Moon    : 1/P_JPL - 1/P_NASA -4.0188e-07/d; -(rate of varpi) -3.0934e-04/d (ratio 0.00130); P_JPL/P_NASA - 1 +0.0011 %; the anomalistic period from NASA's and JPL's precession 27.554583 d

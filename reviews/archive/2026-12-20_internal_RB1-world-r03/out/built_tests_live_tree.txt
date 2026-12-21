@@ -1,0 +1,16 @@
+
+r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py:297: AssertionError
+=========================== short test summary info ============================
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_end_with_every_check[closing]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_end_with_every_check[width]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_end_with_every_check[wall]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_end_with_every_check[window]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_show_no_far_field_value_below_the_screens_threshold[closing]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_show_no_far_field_value_below_the_screens_threshold[width]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_show_no_far_field_value_below_the_screens_threshold[wall]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_atlases_show_no_far_field_value_below_the_screens_threshold[window]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_closing_atlas_against_the_readme
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_recording_captions[eight]
+ERROR r03_sorkin_plate_2d/tests/test_r03_sorkin_plate_2d.py::test_built_recording_captions[looped]
+22 deselected, 11 errors in 0.55s
+exit 0

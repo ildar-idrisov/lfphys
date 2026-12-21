@@ -1,0 +1,59 @@
+{"check":"en 1280x800 cone at the start: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 cone at the start: the scene and the insets inside the canvas","ok":true,"scene":[16,34,665,680],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 cone at the start: the scene and the insets clear of each other","ok":true,"scene":[16,34,665,680],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 cone at the start: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 cone circling: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 cone circling: the scene and the insets inside the canvas","ok":true,"scene":[16,34,665,680],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 cone circling: the scene and the insets clear of each other","ok":true,"scene":[16,34,665,680],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 cone circling: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 cone: h and r drawn, clear of each other","ok":true,"h":[386.7469195195087,286.2243046084217,460.6102007695087,301.2243046084217],"r":[266.78294769490503,494.13995981745734,338.00951019490503,509.13995981745734]}
+{"check":"en 1280x800 cone: the turn counter drawn","ok":true}
+{"check":"en 1280x800 cone: the light gate's display drawn, clear of the turn counter and the cone's labels","ok":true,"gate":[18,40,170.00390625,55],"turns":[18,22,105.99609375,37]}
+{"check":"en 1280x800 cut landed: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 cut landed: the scene and the insets inside the canvas","ok":true,"scene":[16,34,665,680],"top":[681,8,931,258]}
+{"check":"en 1280x800 cut landed: the scene and the insets clear of each other","ok":true,"scene":[16,34,665,680],"top":[681,8,931,258]}
+{"check":"en 1280x800 cut landed: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 cut: the landing's label drawn","ok":true,"landing":[296.272353991816,483.578364990243,407.987197741816,498.578364990243]}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: the scene and the insets inside the canvas","ok":true,"scene":[16,34,665,674],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 lab: the scene and the insets clear of each other","ok":true,"scene":[16,34,665,674],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 lab: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 lab: the scene and the view from above drawn","ok":true}
+{"check":"en 1280x800 watch: no caption over the scene or the insets","ok":true,"bad":[],"captions":4}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: the scene and the insets inside the canvas","ok":true,"scene":[16,34,665,550.8],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 watch: the scene and the insets clear of each other","ok":true,"scene":[16,34,665,550.8],"top":[681,8,931,258],"graph":[681,266,931,396]}
+{"check":"en 1280x800 watch: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 no page error","ok":true,"errs":[]}
+{"check":"en 390x844 cone at the start: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 cone at the start: the scene and the insets inside the canvas","ok":true,"scene":[6,30,219.671875,261],"top":[287,164,386,263]}
+{"check":"en 390x844 cone at the start: the scene and the insets clear of each other","ok":true,"scene":[6,30,219.671875,261],"top":[287,164,386,263]}
+{"check":"en 390x844 cone at the start: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 cone at the start: the readouts over the corner cover neither the scene nor the view from above","ok":true,"readouts":[223.671875,8,382,159.5625],"scene":[6,30,219.671875,261],"top":[287,164,386,263]}
+{"check":"en 390x844 cone circling: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 cone circling: the scene and the insets inside the canvas","ok":true,"scene":[6,30,181.921875,261],"top":[303,180,386,263]}
+{"check":"en 390x844 cone circling: the scene and the insets clear of each other","ok":true,"scene":[6,30,181.921875,261],"top":[303,180,386,263]}
+{"check":"en 390x844 cone circling: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 cone circling: the readouts over the corner cover neither the scene nor the view from above","ok":true,"readouts":[185.921875,8,382,176.359375],"scene":[6,30,181.921875,261],"top":[303,180,386,263]}
+{"check":"en 390x844 cone: h and r drawn, clear of each other","ok":true,"h":[110.05859375,116.37115095975918,183.921875,131.37115095975918],"r":[52.023264843749985,172.7057312811765,123.24982734374998,187.7057312811765]}
+{"check":"en 390x844 cone: the turn counter drawn","ok":true}
+{"check":"en 390x844 cone: the light gate's display drawn, clear of the turn counter and the cone's labels","ok":true,"gate":[10,40,115.01171875,55],"turns":[10,22,97.99609375,37]}
+{"check":"en 390x844 cut landed: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 cut landed: the scene and the insets inside the canvas","ok":true,"scene":[6,30,164.8125,261],"top":[261,138,386,263]}
+{"check":"en 390x844 cut landed: the scene and the insets clear of each other","ok":true,"scene":[6,30,164.8125,261],"top":[261,138,386,263]}
+{"check":"en 390x844 cut landed: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 cut landed: the readouts over the corner cover neither the scene nor the view from above","ok":true,"readouts":[168.8125,8,382,112.375],"scene":[6,30,164.8125,261],"top":[261,138,386,263]}
+{"check":"en 390x844 cut: the landing's label drawn","ok":true,"landing":[55.09765625,177.98474821265484,166.8125,192.98474821265484]}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: the scene and the insets inside the canvas","ok":true,"scene":[6,30,255,261],"top":[261,138,386,263],"graph":[261,6,386,86]}
+{"check":"en 390x844 lab: the scene and the insets clear of each other","ok":true,"scene":[6,30,255,261],"top":[261,138,386,263],"graph":[261,6,386,86]}
+{"check":"en 390x844 lab: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 lab: the scene and the view from above drawn","ok":true}
+{"check":"en 390x844 lab: the view, a control and «Measure» on the screen together","ok":true,"view":true,"measure":true,"control":true}
+{"check":"en 390x844 watch: no caption over the scene or the insets","ok":true,"bad":[],"captions":4}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: the scene and the insets inside the canvas","ok":true,"scene":[6,30,255,235],"top":[261,112,386,237],"graph":[261,6,386,86]}
+{"check":"en 390x844 watch: the scene and the insets clear of each other","ok":true,"scene":[6,30,255,235],"top":[261,112,386,237],"graph":[261,6,386,86]}
+{"check":"en 390x844 watch: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 no page error","ok":true,"errs":[]}
+all passed

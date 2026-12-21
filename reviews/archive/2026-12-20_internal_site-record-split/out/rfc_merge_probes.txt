@@ -1,0 +1,42 @@
+whole: rc 0
+part recordings: rc 0
+part explore: rc 0
+part throws: rc 0
+part lab.heights: rc 0
+part lab.ticks: rc 0
+probes of site/merge.py (s98_atlas_toy, split=()):
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+- unchanged: WRITTEN; no problem
+- same-size atlas point: WRITTEN (one byte of p1.cdc95bcb.lfpt.gz flipped, its size kept); no problem
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+- same-size atlas base: WRITTEN (one byte of base.6c286857.lfpt.gz flipped (its sha256 is in the manifest)); no problem
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+- atlas part the registry does not ask for: refused (a sixth part, an atlas 'zzz' the registry does not ask for); first problem: s98_atlas_toy: a part of the atlas 'zzz', which the registry does not ask for
+s98_atlas_toy: NOT merged
+- index of another world: refused (a part's index names another world); first problem: part-s98_atlas_toy.throws/s98_atlas_toy: its index is of the world 'u98_site_toy'
+s98_atlas_toy: NOT merged
+- version: refused (the recordings part's version = '0'); first problem: part-s98_atlas_toy.recordings/s98_atlas_toy: made by other code (version '0', now '1.0')
+s98_atlas_toy: NOT merged
+- recorder: refused (the recordings part's recorder = '0'); first problem: part-s98_atlas_toy.recordings/s98_atlas_toy: made by other code (recorder '0', now '2')
+s98_atlas_toy: NOT merged
+- recorder_hash: refused (the recordings part's recorder_hash = '0000000000000000'); first problem: part-s98_atlas_toy.recordings/s98_atlas_toy: made by other code (recorder_hash '0000000000000000', now '588c3480ddaca408')
+- made: WRITTEN (the recordings part's made = '1999-01-01T00:00:00+00:00'); no problem
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+- atlas entry version: WRITTEN (the throws part's atlas entry version = '0' (its key kept)); no problem
+- atlas entry code_hash: WRITTEN (the throws part's atlas entry code_hash = '000000000000' (its key kept)); no problem
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+- atlas entry points: WRITTEN (the throws part's atlas entry points = 999 (its key kept)); no problem
+s98_atlas_toy: NOT merged
+- manifest copy elsewhere: refused (a copy of the manifest under atlas/x/ (a stray)); first problem: part-s98_atlas_toy.throws/s98_atlas_toy: atlas/x/atlas.1ce46625.json is not named by its index
+- file among the parts: WRITTEN (a file beside the part folders); first problem: stray.txt: a file where a part's folder is expected
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+- part.py --part recordings into a folder holding the whole world: rc 0, its index then has 2 recordings and 4 atlases (merge: p1/s98_atlas_toy: not a part (2 recordings and 4 atlases; a part holds the recordings and no atlas, or one atlas and no recording))
+- merge.py with no parts for s98_atlas_toy: rc 1; PROBLEM: s98_atlas_toy: the part of its atlas 'lab.ticks' is missing
+- merge.py --help: rc 0; part.py --help: rc 0
+
+the workflow's names for every matrix entry (STEM, ARTIFACT, cache key, container):
+  44 entries; distinct keys 44, artifacts 44, containers 44; prefix pairs (case-insensitive, with the split worlds' whole keys) []; artifact names with a forbidden character []; container names not valid []; keys with a comma []; longest key 58 chars; part artifacts 18, matching 'rec-*' 26

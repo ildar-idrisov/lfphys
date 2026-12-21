@@ -1,0 +1,8 @@
+...........                                                              [100%]
+============================= slowest 5 durations ==============================
+8.31s setup    tests/test_site_parts.py::test_the_parts_merged_are_the_whole_world_but_for_made_and_cpu
+3.01s call     tests/test_site_parts.py::test_the_matrix_of_this_registry_is_json_with_every_split_world_in_parts
+0.08s call     tests/test_site_parts.py::test_a_part_there_twice_or_a_world_already_whole_fails
+0.08s call     tests/test_site_parts.py::test_a_stale_part_or_one_of_other_code_fails
+0.07s call     tests/test_site_parts.py::test_a_stray_or_changed_file_fails
+11 passed in 11.79s

@@ -11,13 +11,17 @@
   integration and a bound on every history force with a positive kernel below Basset's (``history_bound``).
 * ``earth_frame``: the WGS 84 normal gravity and the Coriolis force of the rotating Earth (a declared force), the
   sideways offset of a planar flight.
+* ``oscillators`` (AB4): a sphere on a thread or a rod (the plane, spherical and conical pendulum) with the buoyancy,
+  the added mass and declared drag laws of the bob and of the suspension, the tension, events and the energy ledger; a
+  helical spring with its own mass (the continuum's modes, a chain of masses as the second method), an initial tension,
+  a maker's max. load, a support driven by an eccentric, disc dampers, the driven steady state by harmonic balance.
 
 A body in a fluid at rest (``Medium``): ``fly`` adds the buoyancy and the added mass.
 
 The quadratic drag with a constant drag coefficient is a model with a fitted parameter and lives outside the core:
-``lfphys.theories.models.drag_quadratic`` (it plugs into ``fly`` as a declared force). Springs, constraints,
-collisions and rigid bodies are later modules of this package (``constraints.py``, ``contact.py``); they will not
-change ``particle``'s interface.
+``lfphys.theories.models.drag_quadratic`` (it plugs into ``fly`` as a declared force). Constraints,
+collisions and rigid bodies on axes are later modules of this package (``constraints.py``, ``contact.py``,
+``rigid.py``); they will not change ``particle``'s interface.
 """
 
 from .particle import (G_STANDARD, Body, Event, Flight, Medium, fly, vacuum_apex_height,  # noqa: F401

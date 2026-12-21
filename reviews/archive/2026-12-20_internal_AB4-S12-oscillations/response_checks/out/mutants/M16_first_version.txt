@@ -1,0 +1,23 @@
+
+==================================== ERRORS ====================================
+_ ERROR collecting visualizations/s12_oscillations/tests/test_s12_oscillations.py _
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:34: in <module>
+    from s12_oscillations import viz as VZ  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+visualizations/s12_oscillations/viz.py:43: in <module>
+    from .engine import kit
+visualizations/s12_oscillations/engine/kit.py:190: in <module>
+    COILS = {sid: _coil(sid) for sid in SPRING_IDS}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+visualizations/s12_oscillations/engine/kit.py:190: in <dictcomp>
+    COILS = {sid: _coil(sid) for sid in SPRING_IDS}
+                  ^^^^^^^^^^
+visualizations/s12_oscillations/engine/kit.py:182: in _coil
+    c = _close_coil_from_hanging(s["k"], s["diameter"], s["hanging"])
+                                                        ^^^^^^^^^^^^
+E   KeyError: 'hanging'
+=========================== short test summary info ============================
+ERROR visualizations/s12_oscillations/tests/test_s12_oscillations.py - KeyErr...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.71s

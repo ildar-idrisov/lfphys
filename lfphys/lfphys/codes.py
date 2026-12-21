@@ -183,6 +183,19 @@ CODES: dict[str, str] = {
                               "time step, of the other kind of wave or with(out) the absorbed record",
     "hydrogen.level": "no Dirac level with these quantum numbers",
     "cornell.box": "the Cornell states need a larger box",
+    # Sorkin's kappa and a line's stationary spectrum (core.quantum.sorkin, core.quantum.line_spectrum; RB1 R03)
+    "sorkin.bad_input": "the closures given to core.quantum.sorkin are malformed: an unknown, repeated or missing "
+                        "closure, arrays of different shapes, non-finite or complex intensities, a centre off the "
+                        "last axis, a floor outside (0, 1), a form that is not Hermitian or not sesquilinear",
+    "sorkin.dark_centre": "the triple pattern at the chosen centre is not above the floor times its row's largest "
+                          "value: Sawant et al.'s kappa = eps / P_ABC(centre) would not be resolved",
+    "line.not_free": "a line recorder's line is not in free space: V, W or A non-zero on it, between it and a target "
+                     "plane, beside its span other than a side layer, or beyond it other than a planar absorbing layer "
+                     "at the window's face",
+    "line.unchecked": "a line recorder's far field or flux at a distance asked before check_free passed for the region "
+                      "it needs (the half-space beyond the line, or the slab up to the target)",
+    "line.face_reflects": "a window face along a line recorder's normal reflects more than the limit the caller gave "
+                          "check_free (max_reflection, normal incidence, at a recorded energy within the band)",
     # QCD (core.qcd.running)
     "qcd.landau_pole": "the running coupling diverges on the way (running.LandauPole)",
     "qcd.rg_failed": "the integration of the renormalisation-group equation failed",
@@ -196,6 +209,15 @@ CODES: dict[str, str] = {
     "mechanics.bad_gravity": "the gravitational acceleration is not > 0",
     "mechanics.no_landing": "the body has not landed within the time limit",
     "mechanics.medium_mismatch": "a declared force is computed for another fluid than the flight's medium",
+    # oscillators (core.mechanics.oscillators, theories.models.drag_cylinder; AB4 E-OSC)
+    "oscillator.bad_input": "a value of an oscillator's set-up is not admissible (non-finite, out of range, a "
+                            "pendulum that floats)",
+    "oscillator.slack": "a pendulum's thread goes slack: its tension falls to zero (a thread cannot push)",
+    "oscillator.max_load": "a spring's end force exceeds the maker's max. load (static, or during a run)",
+    "oscillator.coils_closed": "a close-wound spring's coil closes: its tension falls to the initial tension",
+    "oscillator.spring_slack": "an open-coiled spring's tension falls to zero: hung by its ends it cannot push",
+    "oscillator.no_steady_state": "no driven steady state: without damping the amplitude grows without bound",
+    "drag_cylinder.re_range": "a Reynolds number above the cylinder drag correlation's range (no drag crisis in it)",
     # relativity, kinematics, gravity
     "kinematics.superluminal": "a speed at or above the speed of light",
     "gr.inside_horizon": "a clock, a body or an observer inside a horizon",
@@ -231,6 +253,11 @@ CODES: dict[str, str] = {
     "orbit.turns_back": "a fall to a radius that the body does not reach: it turns back at a turning point on the way",
     "orbit.superluminal": "a local speed at or above c",
     "newton.unbound": "a corpuscle orbit is not bound",
+    "newton.bad_input": "a launch's or an orbit's value is not finite or outside its domain (GM, a radius, a height, a "
+                        "speed, an angle, a rotation rate, a semi-major axis, a period, a time; theories.approx.newton)",
+    "newton.below_surface": "a launch point below the surface of the body (theories.approx.newton)",
+    "newton.no_flight": "a launch from the surface that goes into the ground at once: downward, or horizontal below the "
+                        "circular speed (theories.approx.newton)",
     "nbody.collision": "two bodies (or a field point and a body) at the same point",
     "nbody.body": "a body's mass, radius or vector is not admissible",
     "nbody.refused": "an edit of the bodies refused because it would put two bodies at the same point",

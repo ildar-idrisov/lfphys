@@ -1,0 +1,25 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_the_watch_numbers_are_the_worlds _____________________
+
+    def test_the_watch_numbers_are_the_worlds():
+        """The captions' numbers (viz.WATCH) are the recordings' worlds' own, rounded as the captions show them."""
+        w, _ = _world(PendulumWorld, "decay")
+        c0, c1 = w.cross[0], w.cross[1]
+        W = VZ.WATCH["decay"]
+        assert round(c0[2] - c0[0], 4) == W["T1"] and round(c1[2] - c1[0], 4) == W["T1"]
+        assert round(w.P[0].T_simple, 4) == W["Ts"]
+        assert round(w.P[0].bob.mass / w.P[1].bob.mass) == W["heavier"]
+>       assert round(w._amp(0, 90.0), 1) == W["a_s"] and round(w._amp(1, 90.0), 1) == W["a_w"]
+E       assert (24.8 == 24.8 and 7.8 == 7.9)
+E        +  where 24.8 = round(24.76430323774917, 1)
+E        +    where 24.76430323774917 = _amp(0, 90.0)
+E        +      where _amp = <s12_oscillations.engine.worlds.PendulumWorld object at 0x7f5a49ce4c90>._amp
+E        +  and   7.8 = round(7.830745505510506, 1)
+E        +    where 7.830745505510506 = _amp(1, 90.0)
+E        +      where _amp = <s12_oscillations.engine.worlds.PendulumWorld object at 0x7f5a49ce4c90>._amp
+
+/lf/visualizations/s12_oscillations/tests/test_s12_oscillations.py:352: AssertionError
+=========================== short test summary info ============================
+FAILED ../lf/visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_the_watch_numbers_are_the_worlds
+1 failed, 29 deselected in 8.17s

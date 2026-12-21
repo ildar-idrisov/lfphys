@@ -1,0 +1,12 @@
+# $ python3 /rev/scripts/re3_mutants.py --prefix L
+# (Docker lfphys-viz, CPU, --cpus 4 --cpuset-cpus 12-15 --memory 6g, the repository read-only at /lf; 2026-12-19)
+mutant                             unit tests   what it breaks
+L1_parseval_no_2pi                 PASS (missed)  parseval_flux without its 1/(2 pi hbar)   [28 passed in 5.84s]
+L2_far_field_dF_sign               PASS (missed)  far_field's outgoing part per angle returns the incoming part   [28 passed in 5.61s]
+L3_taper_inverted                  PASS (missed)  the raised-cosine ramp inverted (1 at the ends, 0 at width)   [28 passed in 5.47s]
+L4_recorder_far_field_no_taper     PASS (missed)  LineRecorder.far_field ignores its taper   [28 passed in 5.55s]
+L5_face_layer_any_W                PASS (missed)  check_free accepts any W beyond the line once W starts (no planarity, no monotony)   [28 passed in 5.47s]
+L6_outgoing_kz_min_ignored         PASS (missed)  outgoing splits the grazing components too   [28 passed in 5.47s]
+L7_line_flux_sign                  fail (caught)  line_flux with the wrong sign (the far field's test compares |A|^2 with it)   [1 failed, 23 passed in 2.80s]
+L8_energy_weights_rectangle        PASS (missed)  energy weights by the left rectangle rule   [28 passed in 5.52s]
+exit 0

@@ -1,0 +1,23 @@
+Processing of review RFC: the sentences of GitHub's documentation and of actions/cache that the response and the
+changed comments rest on, checked verbatim on 2026-12-20 (pages fetched with a generic client name, no personal data;
+HTML reduced to text, whitespace collapsed).
+
+https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
+  "You cannot change the contents of an existing cache. Instead, you can create a new cache with a new key."
+  "If there is no hit, it searches for prefix-matches for key, and if there is still no hit, it searches for
+   restore-keys and the version."
+
+https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  jobs.<job_id>.strategy.matrix:
+  "The order of the variables in the matrix determines the order in which the jobs are created. The first variable
+   you define will be the first job that is created in your workflow run."
+  jobs.<job_id>.strategy.max-parallel:
+  "By default, GitHub will maximize the number of jobs run in parallel depending on runner availability."
+  jobs.<job_id>.outputs (a warning, in the context of matrix outputs):
+  "GitHub Actions does not guarantee the order that matrix jobs will run in."
+  -> not cited by the review (RFC-7 says only that max-parallel's section says nothing of order); it makes RFC-7's
+     point stronger: the run order is expressly not guaranteed. The changed texts say so.
+
+https://raw.githubusercontent.com/actions/cache/0057852bfaa89a56745cba8c7296529d2fc39830/src/saveImpl.ts (v4.3.0, the
+pinned SHA): an error while saving is logged with utils.logWarning (l. 75-76), and saveOnlyRun warns
+"Cache save failed." when no cache id was returned (l. 85-88): a save that cannot be made does not fail the step.

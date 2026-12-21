@@ -1,0 +1,18 @@
+M1 exit 1 : 1 failed, 1 passed, 28 deselected in 7.93s
+M2 exit 0 : 2 passed, 28 deselected in 36.44s
+M3 exit 0 : 3 passed, 2 skipped, 25 deselected in 3.29s
+M4 exit 0 : 3 passed, 2 skipped, 25 deselected in 3.21s
+M5 exit 1 : 1 failed, 29 deselected in 8.17s
+M6 exit 0 : 3 passed, 2 skipped, 25 deselected in 2.28s
+M7 exit 0 : 3 passed, 2 skipped, 25 deselected in 2.27s
+M8 exit 0 : 3 passed, 2 skipped, 25 deselected in 3.33s
+M9 exit 0 : 2 passed, 28 deselected in 24.95s
+M10 exit 0 : 1 passed, 29 deselected in 4.95s
+M2 full exit 0 : 21 passed, 9 skipped in 81.49s (0:01:21)
+M3 full exit 0 : 21 passed, 9 skipped in 81.80s (0:01:21)
+M4 full exit 0 : 21 passed, 9 skipped in 82.97s (0:01:22)
+M6 full exit 0 : 21 passed, 9 skipped in 80.97s (0:01:20)
+M7 full exit 0 : 21 passed, 9 skipped in 81.07s (0:01:21)
+M8 full exit 0 : 21 passed, 9 skipped in 80.92s (0:01:20)
+M9 full exit 0 : 21 passed, 9 skipped in 82.34s (0:01:22)
+M10 full exit 0 : 21 passed, 9 skipped in 81.12s (0:01:21)

@@ -1,0 +1,25 @@
+# sha256 of every file reviewed (R-E3, 2026-12-19). Repository files relative to the repository root (HEAD 6f39e5a + the
+# uncommitted working tree); codes.py, test_codes.py and ru.json were reviewed as their diff against HEAD 6f39e5a (whole-file
+# hashes below). The steps' notes outside the repository with absolute paths. Taken at the start, re-checked at the end.
+91f374cc91a8ae823c4a81ee9846211ad3b3aa89727aa9ccf5f9ab3235532674  lfphys/lfphys/core/quantum/sorkin.py
+867a5b98b3ddf1d4bb707e06675a1b96e3c6171b14aa13dfc9f10a4a80553606  lfphys/tests/test_sorkin.py
+8afe070db602e85123be0689141e2240f98ea10fbda01b4c232965f841683578  lfphys/lfphys/core/quantum/line_spectrum.py
+c0c7139c95d2921f96634bb325a88648bf07fdc2217ca527cf7e7da7ed0ff4c0  lfphys/tests/test_line_spectrum.py
+440a7743a24bad25c5906c71b01b3b14856a25171a24308fcbdb82380573044b  lfphys/lfphys/codes.py
+c9fad65eaff941fb584f65f3fd1aed201f91b91a471533514cf7a414211ce7b6  lfphys/tests/test_codes.py
+134d4fd8cc0979353a7c7a661ba18b9a21d5234016ce74c8bb8eef39aa19fae9  lfphys/lfphys/locales/ru.json
+dcd17baeaf993a645829bb35ded41b19770424ee76de30c8e45585cc507e3a2b  lfphys/sources/explore_RB1_2026-12-14/r03_floor_analyse.py
+cef079833d742944ee60c819ca1afcd092e99e2fc10e2190a7fbdad6ce488507  lfphys/sources/explore_RB1_2026-12-14/r03_floor_analyse.txt
+bacc996137f3ea8fb8a6b476174cf36cb25f5b477b97186b06e11dc3cdade56c  lfphys/sources/explore_RB1_2026-12-14/r03_floor_bench.py
+6b71141037c0389cd520ff8f2b005f4e18c92fd6cb4f088e47bfffdaa3594b70  lfphys/sources/explore_RB1_2026-12-14/r03_floor_c3_checks.py
+11ef1b1f9ad619dab34ff89f149ed2ef0d6c773ee2f69fc9ba671c33cfe1f363  lfphys/sources/explore_RB1_2026-12-14/r03_floor_c3_checks.txt
+080dae8ed2eb9d424983860b9e1bde71badf7caf9ff820c24554c05701fabce3  lfphys/sources/explore_RB1_2026-12-14/r03_floor_layers.py
+ffe2191080b9c0328a6ba8f931d830abe908ef41b7cf3194888e49207bd7c25f  lfphys/sources/explore_RB1_2026-12-14/r03_floor_layers.txt
+86f81b9a4532cc677fe26b7323d9b4d662df6490fa5c318b9e2672e26d057324  lfphys/sources/explore_RB1_2026-12-14/r03_floor_parseval.py
+5ee43ca5196d9ab0a31f721d5a9a4b46bf89d776e4084a3ab927928faca6a5ae  lfphys/sources/explore_RB1_2026-12-14/r03_floor_parseval.txt
+fafa1eb5ef8f3db165437e71ace437840df90c17458adb484000ae99b7000b57  lfphys/sources/explore_RB1_2026-12-14/r03_floor_runs.txt
+e97e22a58dbb012c6f6fbc4335cfe5f816d0feccaa688823e0e0bf60d281d8ce  lfphys/sources/explore_RB1_2026-12-14/r03_floor_summary.py
+647e5e5efdde8ad4aadf04dc8ada30a293254113aad79fac685a116f10427736  lfphys/sources/explore_RB1_2026-12-14/r03_floor_summary.txt
+0ebab79777191579a485e0cf4dcbeabb06ed37357bf51cef7f49d07e0bf96ebd  /home/ildar/hdd/projects/i/lfphys-work/rb1/e3/final.md
+6adffc1f9002a83c6964424887ae3d6aa3643d0c3cb8f97e4b41e1004b9f3431  /home/ildar/hdd/projects/i/lfphys-work/rb1/f3/final.md
+77e6f178d8967ba236180137304189b522da5abc49faa14e6a57b3b0b2e23443  /home/ildar/hdd/projects/i/lfphys-work/rb1/f3/api.md

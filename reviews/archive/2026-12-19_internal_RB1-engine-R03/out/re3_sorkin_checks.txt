@@ -1,0 +1,12 @@
+# $ python3 /rev/scripts/re3_sorkin_checks.py
+# (Docker lfphys-viz, CPU, --cpus 4 --cpuset-cpus 12-15 --memory 6g, the repository read-only at /lf; 2026-12-19)
+1. incoherent backgrounds added to affine (ideal-closure) intensities, max |eps| / max P:
+   background set by one aperture (A)        : 5.7e-16
+   background set by two apertures (A, B)    : 3.8e-16
+   background set by each pair (AB, BC, AC)  : 5.7e-16
+   background set by all three (A, B, C)     : 5.7e-02
+2. a Hermitian-symmetric but not sesquilinear form, Q(a, b) = |a| |b|:
+   intensities accepted (equal to |A|^2 to 2.8e-14); decompose(form)['total'] - eps: max 3.29 of max|eps| (no refusal)
+3. the groups from their definitions (explicit ordered sum) against decompose():
+   27 ordered pairs; triple: 0.0e+00, triple_cross: 0.0e+00, looped_pairs: 0.0e+00, pair_pairs: 0.0e+00; total vs eps of the intensities: 3.9e-15
+exit 0

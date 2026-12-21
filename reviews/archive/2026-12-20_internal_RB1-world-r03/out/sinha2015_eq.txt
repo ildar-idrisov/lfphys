@@ -1,0 +1,23 @@
+# arXiv:1412.2198 (Sinha, Vijay & Sinha), PDF fetched with a generic client, sha256 70ece6c7599b42d40aff9c83f31547e2cdb15a72ff1984a87faf75fd17b88e7d, text by pdftotext -layout; lines 207-263:
+that θ  1). Using this we finally find (here all length variables have been rescaled by k)
+                                                            1 sin wθ
+                                                    κ(θ) = √         f (d, w, θ) ,                                             (14)
+                                                          9 2πd w2 θ
+  [... f(d, w, theta) ...]
+                                 2d + w     cos(wθ/2)
+                                                                                                                               (15)
+In deriving the above expression, we have put in an extra factor of 1/4 that arises from inclination factors as argued
+in [7]. One important cross check that this formula satisfies is that κ(θ) becomes zero when w goes to zero. We point
+out that the above result is a very good approximation to κ in the limit when d  w  1 since the term that is
+neglected in eqn.(13) is O(λ3/2 /(2π)3/2 (d − w)3/2 ) after reinstating factors of k.
+   Using this approximate expression we can compare with the results of numerical integration in [7]. This is shown
+in fig.2(a) and fig.2(b). We find that the agreement with the numerics is excellent in the far field regime.
+   Now using the analytic expression, we can derive a bound on κ in the regime kw  1, d  w. By setting the
+trigonometric functions to their maximum value and adjusting all the relative signs to be the same, we find after
+reinstating factors of k
+                                                                            λ3/2
+                                                          |κmax | ≈ 0.03          .                                            (16)
+                                                                           d1/2 w
+                                                                                                                                  5
+In all examples we have numerically verified that this is a strict upper bound. It will be a useful simple formula to
+remember.

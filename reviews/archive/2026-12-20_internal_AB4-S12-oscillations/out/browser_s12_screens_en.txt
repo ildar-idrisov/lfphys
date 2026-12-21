@@ -1,0 +1,43 @@
+{"check":"en 1280x800 watch: no caption covers a bob, the legend, the plot or the mass; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 1280x800 watch amplitudes: no caption covers a bob, the legend, the plot or the mass; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 1280x800 watch resonance: no caption covers a bob, the legend, the plot or the mass; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 1280x800: the tabs in the language","ok":true,"tabs":["▷ Watch","◎ Explore","◎ Explore: Pendulum","◎ Explore: Spring","◎ Explore: Resonance","◎ Pendulum","◎ Spring","◎ Resonance","✎ Lab work"]}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 pendulum: at every computed point (mid and end) the bob, the legend, the energy's rows and the gate inside the bench, the plot inside its box","ok":true,"n":48,"bad":[],"nbad":0}
+{"check":"en 1280x800 pendulum: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 pendulum: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 spring: at every computed point the mass, the ruler and the gate inside the bench, the plot inside its box","ok":true,"n":12,"bad":[]}
+{"check":"en 1280x800 spring: every refused set-up says why","ok":true,"refusedSaid":6}
+{"check":"en 1280x800 spring: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 spring: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 resonance: at every computed point and frequency the bench inside its box, the cycle and the curve inside the plot's, the curve the frequencies up to the one shown","ok":true,"n":10,"bad":[],"nbad":0}
+{"check":"en 1280x800 resonance: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 resonance: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 lab: every part opens and draws its bench (pendulum, pendulum, spring, resonance)","ok":true,"kinds":["pendulum","pendulum","spring","resonance"]}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: no caption covers a bob, the legend, the plot or the mass; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 390x844 watch amplitudes: no caption covers a bob, the legend, the plot or the mass; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 390x844 watch resonance: no caption covers a bob, the legend, the plot or the mass; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 390x844: the tabs in the language","ok":true,"tabs":["▷ Watch","◎ Explore","◎ Pendulum","◎ Spring","◎ Resonance","◎ Pendulum","◎ Spring","◎ Resonance","✎ Lab work"]}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 pendulum: at every computed point (mid and end) the bob, the legend, the energy's rows and the gate inside the bench, the plot inside its box","ok":true,"n":48,"bad":[],"nbad":0}
+{"check":"en 390x844 pendulum: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 pendulum: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 spring: at every computed point the mass, the ruler and the gate inside the bench, the plot inside its box","ok":true,"n":12,"bad":[]}
+{"check":"en 390x844 spring: every refused set-up says why","ok":true,"refusedSaid":6}
+{"check":"en 390x844 spring: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 spring: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 resonance: at every computed point and frequency the bench inside its box, the cycle and the curve inside the plot's, the curve the frequencies up to the one shown","ok":true,"n":10,"bad":[],"nbad":0}
+{"check":"en 390x844 resonance: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 resonance: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 lab: every part opens and draws its bench (pendulum, pendulum, spring, resonance)","ok":true,"kinds":["pendulum","pendulum","spring","resonance"]}
+{"check":"en 390x844 lab (phone): the view, the step's control and «Measure» on the screen together","ok":true,"H":844,"canvas":{"top":98,"bottom":398},"measure":{"top":690.8125,"bottom":734.8125},"ctl":{"top":583.765625,"bottom":682.953125}}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844: no page error","ok":true,"errs":[]}
+all passed
+exit 0

@@ -26,7 +26,11 @@
     "s24_ohms_law": "2026-12-14",
     "s25_connections": "2026-12-14",
     "s27_emf_internal_resistance": "2026-12-14",
-    "r01_ab_switch_2d": "2026-12-17"
+    "r01_ab_switch_2d": "2026-12-17",
+    "r03_sorkin_plate_2d": null,
+    "s11_satellites": null,
+    "s04_circular_motion": null,
+    "s12_oscillations": null
   },
   "known": [
     "p01_gravity",

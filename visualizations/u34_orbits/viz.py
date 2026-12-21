@@ -2371,7 +2371,7 @@ VIZ = {
         {"text": T("Hartle, Gravity: An Introduction to Einstein's General Relativity"), "chapters": "9, 10"},
         {"text": T("Taylor, Wheeler & Bertschinger, Exploring Black Holes"), "chapters": ""},
     ],
-    "related": ["S11", "p01_gravity"],
+    "related": ["S11", "s11_satellites", "p01_gravity"],
     "recordings": [
         {"id": "story", "preset": "story", "seconds": 40, "fps": 20, "speed": None, "seed": 1, "script": STORY_SCRIPT,
          "poster": 18, "captions": STORY_CAPTIONS, "quantize": dict(_Q_TRAIL)},

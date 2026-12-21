@@ -1,0 +1,141 @@
+WARN player/assets/news.json: not public yet (null): s11_satellites; this site's copy dates them 2026-12-20 (the build's day): at the deploy set the deploy's date in the file (site/README.md)
+WARN r01_ab_switch_2d/quantum_switched: missing
+WARN r01_ab_switch_2d/after: missing
+WARN r01_ab_switch_2d/before: missing
+WARN r01_ab_switch_2d/atlas switch: missing
+WARN r01_ab_switch_2d/atlas ramp: missing
+WARN r01_ab_switch_2d/atlas real: missing
+WARN r11_thomas_3d/thomas: missing
+WARN r11_thomas_3d/seam: missing
+WARN r11_thomas_3d/lab: missing
+WARN r12_double_slit_2d/narrow: missing
+WARN r12_double_slit_2d/mark180: missing
+WARN r13_arrival_times_2d/gauss: missing
+WARN r13_arrival_times_2d/near: missing
+WARN r14_long_circuit/field: missing
+WARN r14_long_circuit/atlas circuit: missing
+WARN r14_long_circuit/atlas geometry: missing
+WARN r14_long_circuit/atlas lenz: missing
+WARN s03_projectile/independence: missing
+WARN s03_projectile/air: missing
+WARN s03_projectile/atlas explore: missing
+WARN s03_projectile/atlas lab.heights: missing
+WARN s03_projectile/atlas lab.angles: missing
+WARN s03_projectile/atlas lab.air: missing
+WARN s24_ohms_law/ohm: missing
+WARN s24_ohms_law/warm: missing
+WARN s24_ohms_law/pair: missing
+WARN s24_ohms_law/atlas explore: missing
+WARN s24_ohms_law/atlas lab.iu: missing
+WARN s24_ohms_law/atlas lab.wire: missing
+WARN s24_ohms_law/atlas lab.rheostat: missing
+WARN s25_connections/story: missing
+WARN s25_connections/atlas explore: missing
+WARN s25_connections/atlas lab.series: missing
+WARN s25_connections/atlas lab.parallel: missing
+WARN s25_connections/atlas lab.mixed: missing
+WARN s26_lamp_circuit/warmup: missing
+WARN s26_lamp_circuit/drift: missing
+WARN s26_lamp_circuit/atlas explore: missing
+WARN s26_lamp_circuit/atlas lab.iu: missing
+WARN s26_lamp_circuit/atlas lab.cold_hot: missing
+WARN s26_lamp_circuit/atlas lab.above: missing
+WARN s27_emf_internal_resistance/story: missing
+WARN s27_emf_internal_resistance/atlas explore: missing
+WARN s27_emf_internal_resistance/atlas lab.ui: missing
+WARN s27_emf_internal_resistance/atlas lab.short: missing
+WARN s32_ac_filter/lamp_ac: missing
+WARN s32_ac_filter/half_wave: missing
+WARN s32_ac_filter/smoothed: missing
+WARN s32_ac_filter/atlas explore: missing
+WARN s32_ac_filter/atlas lab.ripple: missing
+WARN s32_ac_filter/atlas lab.tau: missing
+WARN s36_lenses/flash: missing
+WARN s36_lenses/atlas explore: missing
+WARN s36_lenses/atlas eye: missing
+WARN s36_lenses/atlas lab.far: missing
+WARN s36_lenses/atlas lab.glasses: missing
+WARN s46_oscillating_circuit/free: missing
+WARN s46_oscillating_circuit/iron: missing
+WARN s46_oscillating_circuit/transformer: missing
+WARN s46_oscillating_circuit/atlas explore: missing
+WARN s46_oscillating_circuit/atlas resonance: missing
+WARN s46_oscillating_circuit/atlas transformer: missing
+WARN s46_oscillating_circuit/atlas line: missing
+WARN s46_oscillating_circuit/atlas lab.rlc: missing
+WARN s46_oscillating_circuit/atlas lab.period: missing
+WARN s46_oscillating_circuit/atlas lab.ratio: missing
+WARN s46_oscillating_circuit/atlas lab.currents: missing
+WARN u31_light_travel/sun_earth: missing
+WARN u31_light_travel/measure_c: missing
+WARN u31_light_travel/lensing: missing
+WARN u32_double_slit/story: missing
+WARN u32_double_slit/young: missing
+WARN u32_double_slit/eraser: missing
+WARN u32_double_slit/aharonov_bohm: missing
+WARN u32_double_slit/atlas explore: missing
+WARN u33_quantum_1d/tunnel: missing
+WARN u33_quantum_1d/bohm: missing
+WARN u34_orbits/story: missing
+WARN u34_orbits/rosette: missing
+WARN u34_orbits/mercury: missing
+WARN u34_orbits/plunge: missing
+WARN u34_orbits/atlas explore: missing
+WARN u34_orbits/atlas kerr: missing
+WARN u34_orbits/atlas inspiral: missing
+WARN u34_orbits/atlas lab.periods: missing
+WARN u34_orbits/atlas lab.advance: missing
+WARN u34_orbits/atlas lab.dragging: missing
+WARN u34_orbits/atlas lab.inspiral: missing
+WARN u35_optics_bench/story: missing
+WARN u35_optics_bench/tir: missing
+WARN u35_optics_bench/brewster: missing
+WARN u35_optics_bench/spr: missing
+WARN u35_optics_bench/atlas explore: missing
+WARN u35_optics_bench/atlas coatings: missing
+WARN u35_optics_bench/atlas polarisation: missing
+WARN u35_optics_bench/atlas beams: missing
+WARN u35_optics_bench/atlas lab.dark: missing
+WARN u35_optics_bench/atlas lab.malus: missing
+WARN u35_optics_bench/atlas lab.reflection: missing
+WARN u36_qcd/charmonium: missing
+WARN u36_qcd/bottomonium: missing
+WARN u37_bell_test/story: missing
+WARN u37_bell_test/chsh: missing
+WARN u37_bell_test/local_model: missing
+WARN u37_bell_test/scan: missing
+WARN u37_bell_test/atlas explore: missing
+WARN u37_bell_test/atlas lab.correlation: missing
+WARN u37_bell_test/atlas lab.detectors: missing
+WARN u37_bell_test/atlas lab.loophole_free: missing
+WARN u38_wave_3d/double: missing
+WARN u39_fast_observer/terrell: missing
+WARN u39_fast_observer/city: missing
+WARN u40_hydrogen_3d/3dz2: missing
+WARN u40_hydrogen_3d/ring_current: missing
+WARN u40_hydrogen_3d/superposition: missing
+WARN u41_quarkonium_3d/cc_2s: missing
+WARN u41_quarkonium_3d/bb_1s: missing
+WARN u41_quarkonium_3d/superposition: missing
+WARN u42_kerr_shadow/m87: missing
+WARN u42_kerr_shadow/edge_on: missing
+WARN u42_kerr_shadow/whatif: missing
+WARN u43_optical_vortices/lg3: missing
+WARN u43_optical_vortices/tight: missing
+WARN u43_optical_vortices/dove: missing
+WARN u44_mie_scattering/rainbow: missing
+WARN u44_mie_scattering/supernumerary: missing
+WARN u44_mie_scattering/glory: missing
+WARN u45_power_electronics/converter: missing
+WARN u45_power_electronics/atlas transformer: missing
+WARN u45_power_electronics/atlas inverter: missing
+WARN u45_power_electronics/atlas soft: missing
+WARN u45_power_electronics/atlas lab.inductances: missing
+WARN u46_electrons_in_wire/story: missing
+WARN u46_electrons_in_wire/atlas explore: missing
+WARN u46_electrons_in_wire/atlas lab.hall: missing
+# 0 failures, 136 warnings; the site is 14.0 MB
+
+real	0m15.555s
+user	0m0.036s
+sys	0m0.021s

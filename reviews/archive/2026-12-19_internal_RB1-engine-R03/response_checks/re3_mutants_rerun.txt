@@ -1,0 +1,15 @@
+# $ python3 /lf/reviews/2026-12-19_internal_RB1-engine-R03/scripts/re3_mutants.py   (the review's script, unchanged)
+# (Docker lfphys-viz, CPU, LFPHYS_NO_GPU=1, OMP_NUM_THREADS=1, --cpus 4 --cpuset-cpus 12-15 --memory 6g; the processed working tree read-only at /lf; 2026-12-19, before the folder moved to archive/)
+mutant                             unit tests   what it breaks
+S1_groups_swapped                  fail (caught)  the groups 'triple_cross' and 'pair_pairs' exchanged (the world shows the groups)   [1 failed, 12 passed in 1.11s]
+S2_sinha_floor_on_delta            fail (caught)  Sinha's flag relative to max delta instead of max P_ABC   [1 failed, 13 passed in 1.11s]
+S3_quality_lim_per_aperture        fail (caught)  the quality ratios never flagged (division by a slit's near-zero amplitude)   [1 failed, 13 passed in 1.33s]
+L1_parseval_no_2pi                 fail (caught)  parseval_flux without its 1/(2 pi hbar)   [1 failed, 36 passed in 3.95s]
+L2_far_field_dF_sign               fail (caught)  far_field's outgoing part per angle returns the incoming part   [1 failed, 30 passed in 3.27s]
+L3_taper_inverted                  fail (caught)  the raised-cosine ramp inverted (1 at the ends, 0 at width)   [1 failed, 31 passed in 3.35s]
+L4_recorder_far_field_no_taper     fail (caught)  LineRecorder.far_field ignores its taper   [1 failed, 36 passed in 3.49s]
+L5_face_layer_any_W                fail (caught)  check_free accepts any W beyond the line once W starts (no planarity, no monotony)   [1 failed, 34 passed in 4.35s]
+L6_outgoing_kz_min_ignored         fail (caught)  outgoing splits the grazing components too   [1 failed, 29 passed in 4.63s]
+L7_line_flux_sign                  fail (caught)  line_flux with the wrong sign (the far field's test compares |A|^2 with it)   [1 failed, 27 passed in 3.15s]
+L8_energy_weights_rectangle        fail (caught)  energy weights by the left rectangle rule   [1 failed, 32 passed in 3.08s]
+exit 0

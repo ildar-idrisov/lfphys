@@ -1,0 +1,12 @@
+whole: record.py rc 0, 74 s
+part recordings: part.py rc 0, 5 s
+part explore: part.py rc 0, 60 s
+part lab.heights: part.py rc 0, 10 s
+part lab.angles: part.py rc 0, 10 s
+part lab.air: part.py rc 0, 10 s
+merge: rc 0, 2 s
+files: whole 1022, merged 1022; only in whole []; only in merged []
+files with other bytes (index.json aside): []
+index: 10 differences, 10 of them made/cpu_s; the others: []
+merged: 2 recordings, 4 atlases, 7.11 MB; refused points [('explore', 10), ('lab.heights', 0), ('lab.angles', 0), ('lab.air', 0)]
+sitelib status of the merged world: ['present']

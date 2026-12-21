@@ -241,6 +241,13 @@ PLAN = {
     "s46_oscillating_circuit": (None, None, None, False),
     # RB1: no live parameters, no actions, no slice planes
     "r01_ab_switch_2d": (None, None, None, False),
+    "r03_sorkin_plate_2d": (None, None, None, False),
+    # AB4: likewise no live parameters, no actions, no slice planes
+    "s11_satellites": (None, None, None, False),
+    # AB4: likewise
+    "s04_circular_motion": (None, None, None, False),
+    # AB4: likewise no live parameters, no actions, no slice planes
+    "s12_oscillations": (None, None, None, False),
 }
 
 
@@ -407,7 +414,9 @@ def test_shared_buffers_in_a_worlds_state_are_known():
              "u45_power_electronics",
              # r12's pairs on r12's bench (RB1): the absorber ``W`` and the potential ``V`` of the run and its companion
              # are the driven Hamiltonians' ``base`` and the benches' arrays (``sim.rb``, ``sim.rb_c``), all only read
-             "r01_ab_switch_2d"}
+             "r01_ab_switch_2d",
+             # r12's pairs on r12's bench (RB1 R03): the run's and its companion's absorber W and potential V
+             "r03_sorkin_plate_2d"}
     for viz_id in registry.viz_ids():
         sim, run = _world(viz_id, [])
         arrays = []

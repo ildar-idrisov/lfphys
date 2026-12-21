@@ -55,7 +55,7 @@ RATE_KB = {"u31_light_travel": 0.33, "u32_double_slit": 1.6, "u33_quantum_1d": 9
            "u35_optics_bench": 0.28, "u36_qcd": 0.2, "u37_bell_test": 0.075, "u38_wave_3d": 5.0,
            "u39_fast_observer": 10.6, "u40_hydrogen_3d": 0.35, "u41_quarkonium_3d": 0.42, "u42_kerr_shadow": 1.6,
            "u43_optical_vortices": 5.4, "u44_mie_scattering": 4.1, "r11_thomas_3d": 1.3, "r12_double_slit_2d": 8.3,
-           "r13_arrival_times_2d": 8.8, "r01_ab_switch_2d": 2.7,
+           "r13_arrival_times_2d": 8.8, "r01_ab_switch_2d": 2.7, "r03_sorkin_plate_2d": 5.4,
            "s03_projectile": 0.07,  # S03: 46.6 kB gzip for 800 frames of "independence" (2026-11-14), with a margin
            # EX3 (2026-12-04/05, the worlds' private builds; the largest recording's bytes_gz / frames_recorded): s26
            # «drift» 23 440 B / 60, s32 «half_wave» 51 927 B / 150, s36 «flash» 190 977 B / 600, u45 «converter»
@@ -66,7 +66,16 @@ RATE_KB = {"u31_light_travel": 0.33, "u32_double_slit": 1.6, "u33_quantum_1d": 9
            # «warm» 64 366 B / 200, s25 «story» 71 468 B / 270, s27 «story» 115 241 B / 714, s46 «transformer»
            # 45 070 B / 162
            "s24_ohms_law": 0.32, "s25_connections": 0.26, "s27_emf_internal_resistance": 0.17,
-           "s46_oscillating_circuit": 0.28}
+           "s46_oscillating_circuit": 0.28,
+           # AB4 (2026-12-20, the private build after review R-a; the largest rate, bytes_gz / frames_recorded): s11
+           # «equator» 75 246 B / 540 (cannon 127 203 B / 1080)
+           "s11_satellites": 0.15,
+           # AB4 (2026-12-20, the world's private build; the largest recording's bytes_gz / frames_recorded): s04
+           # «wood» 85 981 B / 580
+           "s04_circular_motion": 0.15,
+           # AB4 (2026-12-19, W12's private build; the largest rate, bytes_gz / frames_recorded): s12 «decay» 93 400 B
+           # / 900, with a margin
+           "s12_oscillations": 0.11}
 BASE_KB = {"u38_wave_3d": 6300.0}
 #: the hard limits of the design §4.3 (the site's check fails above them; the targets are 3 MB and 12 MB)
 FILE_LIMIT_KB, WORLD_LIMIT_KB = 10_000.0, 25_000.0

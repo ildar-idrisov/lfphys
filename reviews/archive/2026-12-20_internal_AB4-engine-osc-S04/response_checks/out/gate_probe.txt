@@ -1,0 +1,16 @@
+steel l=0.5 r=0.1: first miss k=None, d_min(1,10,20) mm [0.1, 1.02, 2.01], gate T - lap T max 0.0210 ms, lead 28.32-28.46 ms, cpu 0.9s
+steel l=0.5 r=0.15: first miss k=None, d_min(1,10,20) mm [0.21, 1.99, 3.98], gate T - lap T max 0.0815 ms, lead 17.91-18.69 ms, cpu 0.9s
+steel l=0.5 r=0.2: first miss k=None, d_min(1,10,20) mm [0.35, 3.28, 6.44], gate T - lap T max 0.1828 ms, lead 11.88-13.73 ms, cpu 0.9s
+steel l=0.5 r=0.25: first miss k=None, d_min(1,10,20) mm [0.51, 4.67, 9.19], gate T - lap T max 0.4526 ms, lead 7.10-10.68 ms, cpu 0.9s
+steel l=1.0 r=0.1: first miss k=None, d_min(1,10,20) mm [0.16, 1.54, 3.04], gate T - lap T max 0.0906 ms, lead 39.81-40.55 ms, cpu 0.9s
+steel l=1.0 r=0.15: first miss k=None, d_min(1,10,20) mm [0.3, 2.98, 5.84], gate T - lap T max 0.2979 ms, lead 24.06-26.91 ms, cpu 0.9s
+steel l=1.0 r=0.2: first miss k=None, d_min(1,10,20) mm [0.49, 4.8, 9.32], gate T - lap T max 0.8001 ms, lead 13.18-20.08 ms, cpu 0.9s
+steel l=1.0 r=0.25: first miss k=19, d_min(1,10,20) mm [0.72, 6.94, 13.5], gate T - lap T max 2.2426 ms, lead 4.64-15.96 ms, cpu 0.9s
+wood  l=0.5 r=0.1: first miss k=13, d_min(1,10,20) mm [1.15, 10.54, 19.23], gate T - lap T max 6.4282 ms, lead 6.52-28.47 ms, cpu 0.9s
+wood  l=0.5 r=0.15: first miss k=6, d_min(1,10,20) mm [2.32, 20.06, 36.14], gate T - lap T max 3.7211 ms, lead 10.16-18.52 ms, cpu 0.9s
+wood  l=0.5 r=0.2: first miss k=4, d_min(1,10,20) mm [3.85, 32.03, 55.96], gate T - lap T max 3.9088 ms, lead 7.44-13.22 ms, cpu 0.9s
+wood  l=0.5 r=0.25: first miss k=3, d_min(1,10,20) mm [5.67, 45.13, 78.24], gate T - lap T max 3.6165 ms, lead 6.06-9.68 ms, cpu 0.9s
+wood  l=1.0 r=0.1: first miss k=9, d_min(1,10,20) mm [1.72, 15.31, 27.21], gate T - lap T max 14.2871 ms, lead 6.38-40.48 ms, cpu 0.9s
+wood  l=1.0 r=0.15: first miss k=5, d_min(1,10,20) mm [3.34, 28.54, 49.12], gate T - lap T max 15.2637 ms, lead 2.82-26.25 ms, cpu 0.9s
+wood  l=1.0 r=0.2: first miss k=3, d_min(1,10,20) mm [5.4, 44.56, 74.49], gate T - lap T max 6.9647 ms, lead 11.46-18.42 ms, cpu 0.9s
+wood  l=1.0 r=0.25: first miss k=2, d_min(1,10,20) mm [7.92, 62.78, 102.37], gate T - lap T max nan ms, lead 12.69-12.69 ms, cpu 0.9s

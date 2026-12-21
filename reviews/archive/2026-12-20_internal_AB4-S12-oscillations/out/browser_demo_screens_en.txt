@@ -1,0 +1,720 @@
+{"check":"en s12_oscillations has its screens, recordings and atlases","ok":true}
+{"check":"en 1280x800 tabs","ok":true,"tabs":["▷ Watch","◎ Pendulum","◎ Spring","◎ Resonance","✎ Lab work"],"want":["Watch","Pendulum","Spring","Resonance","Lab work"]}
+{"check":"en 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"3","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"en 1280x800 explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"en 1280x800 explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"2.0313 s"}
+{"check":"en 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"en 1280x800 explore: an overlay toggles (plot)","ok":true}
+{"check":"en 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"en 1280x800 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":0.5,"v":1,"clock":180.3300000003562,"vt":"1 m"}
+{"check":"en 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[27,3,3,15,15,16,28,27,27]}
+{"check":"en 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with "}
+{"check":"en 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 the tab is in the address","ok":true}
+{"check":"en 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 «spring» tabs","ok":true,"tabs":["▷ Watch","◎ Pendulum","◎ Spring","◎ Resonance","✎ Lab work"],"want":["Watch","Pendulum","Spring","Resonance","Lab work"]}
+{"check":"en 1280x800 «spring» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"1","step":"1"}]}
+{"check":"en 1280x800 «spring» explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"en 1280x800 «spring» explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"0.63876 s"}
+{"check":"en 1280x800 «spring» circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 «spring» explore: traces (none declared)","skipped":true}
+{"check":"en 1280x800 «spring» explore: an overlay toggles (plot)","ok":true}
+{"check":"en 1280x800 «spring» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"352_10","playing":false,"pressed":"true"}
+{"check":"en 1280x800 «spring» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":100,"v":200,"clock":20.077699999999943,"vt":"200 g"}
+{"check":"en 1280x800 «spring» explore: a refused point says why and ▶ is off","ok":true,"values":{"pull_cm":2,"mass_g":200,"sp":"352_10"},"ref":"the end force 2.023 N exceeds the spring's max. load 2 N (the maker's sheet) at t = 0 s. What to change: pull it down less, or take a smaller mass: LD prints this spring's max. load as 2 N","want":"the end force 2.023 N exceeds the spring's max. load 2 N (the maker's sheet) at t = 0 s. What to change: pull it down less, or take a smaller mass: LD prints this spring's max. load as 2 N"}
+{"check":"en 1280x800 «spring» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,10,10,8,8]}
+{"check":"en 1280x800 «spring» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 «spring» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with "}
+{"check":"en 1280x800 «spring» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «spring» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «spring» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «spring» explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «spring» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «spring» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «spring» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «spring» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «spring» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «spring» the tab is in the address","ok":true}
+{"check":"en 1280x800 «spring» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 «resonance» tabs","ok":true,"tabs":["▷ Watch","◎ Pendulum","◎ Spring","◎ Resonance","✎ Lab work"],"want":["Watch","Pendulum","Spring","Resonance","Lab work"]}
+{"check":"en 1280x800 «resonance» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"en 1280x800 «resonance» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 «resonance» explore: at every position the slider's label is «Drive's frequency value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 «resonance» explore: the readout of the position follows the slider","ok":true,"label":"Drive's frequency 2.115 Hz","readout":"2.115 Hz"}
+{"check":"en 1280x800 «resonance» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 «resonance» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 1280x800 «resonance» explore: a change of «dr» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1.3048,"i":21,"want":21,"t":1.314}
+{"check":"en 1280x800 «resonance» circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 «resonance» explore: traces (none declared)","skipped":true}
+{"check":"en 1280x800 «resonance» explore: an overlay toggles (plot)","ok":true}
+{"check":"en 1280x800 «resonance» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"10.0","playing":false,"pressed":"true"}
+{"check":"en 1280x800 «resonance» explore: a refused point says why and ▶ is off","ok":true,"values":{"dm":"air","dr":"10.0"},"ref":"a coil of the spring closes at t = 0.01757 s: its tension falls to the initial tension 0.2 N (the coils' contact is not modelled). What to change: by the harmonic balance the end would swing 474 mm near 1.5621 Hz, but every coil of the hanging spring stays open only while the swing is below about 78 mm (the load less the initial tension, over k): take a smaller drive, or the disc in water","want":"a coil of the spring closes at t = 0.01757 s: its tension falls to the initial tension 0.2 N (the coils' contact is not modelled). What to change: by the harmonic balance the end would swing 474 mm near 1.5621 Hz, but every coil of the hanging spring stays open only while the swing is below about 78 mm (the load less the initial tension, over k): take a smaller drive, or the disc in water"}
+{"check":"en 1280x800 «resonance» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,1,1,3,3,1,1,0,1,2,3,3]}
+{"check":"en 1280x800 «resonance» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 «resonance» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 1280x800 «resonance» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «resonance» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «resonance» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «resonance» explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «resonance» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «resonance» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «resonance» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «resonance» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «resonance» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «resonance» the tab is in the address","ok":true}
+{"check":"en 1280x800 «resonance» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"en 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":false,"value":"pendulum","on":true,"text":"◎ Explore: Pendulum","options":[["pendulum","◎ Explore: Pendulum"],["spring","◎ Explore: Spring"],["resonance","◎ Explore: Resonance"]],"exTabs":["watch","pendulum","spring","resonance","lab"],"inBar":false,"screen":"pendulum"}
+{"check":"en 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"pendulum","on":true,"text":"◎ Pendulum","options":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pendulum"}
+{"check":"en 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 F3-1: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 1280x800 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"en 1280x800 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 1280x800 explore (server): an off-grid value (thread_m 0.75) is computed live","ok":true,"cpuPt":12}
+{"check":"en 1280x800 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with the laws\n\n✓ energy balance E_k + E_p + losses = E₀ along the swing\nthe largest deviation along the computed swing, relative to E₀: the work of the bob's drag, the thread's drag, the buoyancy and the a","lp":{"key":"53d88cebd2b66a24","code":"f2e0b3052434","made":"2026-12-20T16:06:36+00:00","source":"computed"}}
+{"check":"en 1280x800 explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «spring» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 1280x800 «spring» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":100,"want":200,"st1":{"v":200,"shown":200,"live":false,"focus":true},"st2":{"v":100,"shown":100,"live":false}}
+{"check":"en 1280x800 «spring» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 1280x800 «spring» explore (server): an off-grid value (mass_g 150) is computed live","ok":true,"cpuPt":3}
+{"check":"en 1280x800 «spring» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with the laws\n\n✓ energy balance of the coil and the mass\nthe largest deviation of the energy in the support's frame along the run, relative to the largest energy: no force does work here but the springs' a","lp":{"key":"430da4eece43df93","code":"f2e0b3052434","made":"2026-12-20T16:07:02+00:00","source":"computed"}}
+{"check":"en 1280x800 «spring» explore (server): a refused point says why","ok":true}
+{"check":"en 1280x800 «spring» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «spring» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «spring» explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «spring» explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «spring» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «spring» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «spring» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «spring» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «spring» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2}
+{"check":"en 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"en 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"en 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 1280x800 watch: the caption as of chapter 0","ok":true,"got":"A steel and a wooden bob of the same size, each on 1 m of thread, are released from 30° side by side.","want":"A steel and a wooden bob of the same size, each on 1 m of thread, are released from 30° side by side."}
+{"check":"en 1280x800 watch: the caption as of chapter 1","ok":true,"got":"Both first periods are 2.0534 s, though the steel bob is 11 times heavier; 2π√(l/g) is 2.0182 s: a wide swing is slower.","want":"Both first periods are 2.0534 s, though the steel bob is 11 times heavier; 2π√(l/g) is 2.0182 s: a wide swing is slower."}
+{"check":"en 1280x800 watch: the caption as of chapter 2","ok":true,"got":"The air takes the light wooden bob's swing much faster; the thread's own drag takes 41 % of the steel bob's loss.","want":"The air takes the light wooden bob's swing much faster; the thread's own drag takes 41 % of the steel bob's loss."}
+{"check":"en 1280x800 watch: the caption as of chapter 3","ok":true,"got":"By 90 s the steel bob swings 24.8°, the wooden one 7.9°: the smaller swing's period, 2.0233 s, is nearer 2π√(l/g).","want":"By 90 s the steel bob swings 24.8°, the wooden one 7.9°: the smaller swing's period, 2.0233 s, is nearer 2π√(l/g)."}
+{"check":"en 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 76.00 s · sped up ×2 · 38.00 s / 44.95 s"}
+{"check":"en 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0.00 s · sped up ×2 · 0.00 s / 44.95 s","world 6.00 s · sped up ×2 · 3.00 s / 44.95 s","world 30.00 s · sped up ×2 · 15.00 s / 44.95 s","world 76.00 s · sped up ×2 · 38.00 s / 44.95 s","world 89.90 s · sped up ×2 · 44.95 s / 44.95 s","world 0.00 s · slow motion ×2 · 0.00 s / 44.95 s"]}
+{"check":"en 1280x800 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"amplitudes","fastId":"resonance","st":{"rec":"resonance","sel":"resonance","story":true}}
+{"check":"en 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"This recording could not be loaded: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"en 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← School\n·\nThe pendulum and the spring: damping, forced oscillations, resonance\n▷ Watch\n◎ Pendulum\n◎ Spring\n◎ Resonance\n✎ Lab work\nHow we know this is right\nEN "}
+{"check":"en 1280x800 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Nothing to measure yet: “Last period (light gate)” has not been reached at this moment"}
+{"check":"en 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":1,"launched":null},"moved":{"v":1.2,"launched":null,"playing":false}}
+{"check":"en 1280x800 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":296.39999997615814,"t":1.0315}}
+{"check":"en 1280x800 lab part 1: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":1.03,"e":0.1},"sw":1.0315}
+{"check":"en 1280x800 lab part 1: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.2: Measured: row 1. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.4: Measured: row 2. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.6: Measured: row 3. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.8: Measured: row 4. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1: Measured: row 5. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1.2: Measured: row 6. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"]}
+{"check":"en 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Row 6 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"}
+{"check":"en 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\tsteel ball 25.4 mm, 67.35 g\t0.2000 ± 0.0005\t25.40 ± 0.05\t5.0 ± 0.5\t—\t—\na column it needs is empty\n\t0.926 ± 0.001\t0.21270 ± 0.00050\t0.46119 ± 0.00054\t0.8575 ± 0.0019\t\t✕"}
+{"check":"en 1280x800 lab part 1: each row shows its set-up (bb) in the table and the CSV (R2-P F7)","ok":true,"head":["№","The bob","L (thread), m"],"wantHead":["The bob"],"bad":[],"csvHead":["The bob","L (thread), m"]}
+{"check":"en 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["The bob","L (thread), m","σ L (thread), m","d (bob), mm"],"bad":[]}
+{"check":"en 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 6 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 5 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","k":6,"n":7}
+{"check":"en 1280x800 lab part 1: law 1's plot (T against sl, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 2.00670 ± 0.00056","res":{"birge":0.25916760104259556,"unit":false,"p":0.9969142051287334},"wantLines":[1]}
+{"check":"en 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 1: the plot is drawn","ok":true,"colours":75}
+{"check":"en 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["steel ball 25.4 mm, 67.35 g","0.2","0.0005","25.4","0.05","5","0.5","","","","","0.926","0.001","0.2127","0.0005006246098625196","0.4611941023040082","0.0005427484660955582","0.8574760000000001","0.0018520005399567249"]}
+{"check":"en 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s steel ball 25.4 mm released from 4.6°: the thread 1.200 m to the knot, l = 1.2127 m to the bob's centre"}]}
+{"check":"en 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"thread_m","top":51,"bottom":139,"H":800,"seen":true},{"what":"bb","top":153,"bottom":229,"H":800,"seen":true},{"what":"theta0","top":243,"bottom":331,"H":800,"seen":true},{"what":"measure","top":397,"bottom":441,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 2: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":32144.899999976158,"t":0.9747000000476838}}
+{"check":"en 1280x800 lab part 2: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.97,"e":0.1},"sw":0.9747000000476838}
+{"check":"en 1280x800 lab part 2: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.25: Measured: row 1. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.5: Measured: row 2. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.75: Measured: row 3. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1: Measured: row 4. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1.5: Measured: row 5. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","2: Measured: row 6. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"]}
+{"check":"en 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Row 6 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"}
+{"check":"en 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\tsteel ball 25.4 mm, 67.35 g\tMoscow, 55.75° N\t0.2500 ± 0.0005\t25.40 ± 0.05\t—\t—\na column it needs is empty\n\t1.029 ± 0.001\t0.26270 ± 0.00050\t1.0588 ± 0.0021\t9.795 ± 0.027\t\t✕"}
+{"check":"en 1280x800 lab part 2: each row shows its set-up (bb, pl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","The bob","Where the bench stands","L (thread), m"],"wantHead":["The bob","Where the bench stands"],"bad":[],"csvHead":["The bob","Where the bench stands","L (thread), m"]}
+{"check":"en 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["The bob","Where the bench stands","L (thread), m","σ L (thread), m"],"bad":[]}
+{"check":"en 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 2: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 6 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 5 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","k":6,"n":7}
+{"check":"en 1280x800 lab part 2: law 1's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.0010 ± 0.0029, b = 4.0261 ± 0.0032","res":{"birge":0.28149535406377757,"unit":false,"p":0.9886933076668473},"wantLines":[1]}
+{"check":"en 1280x800 lab part 2: law 2's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.0010 ± 0.0029, b = 4.0261 ± 0.0032","res":{"birge":0.28149535406377757,"unit":false,"p":0.9886933076668473},"wantLines":[1]}
+{"check":"en 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 2: the plot is drawn","ok":true,"colours":61}
+{"check":"en 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 2: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["steel ball 25.4 mm, 67.35 g","Moscow, 55.75° N","0.25","0.0005","25.4","0.05","","","","","1.029","0.001","0.2627","0.0005006246098625196","1.058841","0.0020580004859085915","9.794653120406839","0.02666127544772635"]}
+{"check":"en 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s steel ball 25.4 mm released from 4.9°: the thread 2.000 m to the knot, l = 2.0127 m to the bob's centre"}]}
+{"check":"en 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"thread_m","top":51,"bottom":138,"H":800,"seen":true},{"what":"bb","top":152,"bottom":229,"H":800,"seen":true},{"what":"pl","top":243,"bottom":302,"H":800,"seen":true},{"what":"measure","top":368,"bottom":412,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 3: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":61610.89999997616,"t":1.0362000000476836}}
+{"check":"en 1280x800 lab part 3: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":1.04,"e":0.1},"sw":1.0362000000476836}
+{"check":"en 1280x800 lab part 3: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["50: Measured: row 1. No time in this row: the stopwatch was not stopped","100: Measured: row 2. No time in this row: the stopwatch was not stopped","150: Measured: row 3. No time in this row: the stopwatch was not stopped","200: Measured: row 4. No time in this row: the stopwatch was not stopped","250: Measured: row 5. No time in this row: the stopwatch was not stopped","300: Measured: row 6. No time in this row: the stopwatch was not stopped"]}
+{"check":"en 1280x800 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Row 6 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped"}
+{"check":"en 1280x800 lab part 3: a reading carries its error","ok":true,"cell":"1\t50\tLD 352 07: 10 N/m, max. 5 N\t50.0 ± 0.1\t10.0 ± 0.1\t0.0340 ± 0.0005\t0.49079 ± 0.00098\t14.43 ± 0.21\t0.459 ± 0.001\t—\t0.05000 ± 0.00010\t0.21068 ± 0.00092\t9.369 ± 0.045\t9.994 ± 0.048\t\t✕"}
+{"check":"en 1280x800 lab part 3: each row shows its set-up (mass_g, sp) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Mass hung","Spring","m, g"],"wantHead":["Mass hung","Spring"],"bad":[],"csvHead":["Mass hung","Spring","m, g"]}
+{"check":"en 1280x800 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Mass hung","Spring","m, g","σ m, g"],"bad":[]}
+{"check":"en 1280x800 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 3: the rows of the plot and the fit chosen by the set-up («sp») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 6 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 5 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","k":6,"n":7}
+{"check":"en 1280x800 lab part 3: law 1's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.1502 ± 0.0044, b = 10.016 ± 0.025","res":{"birge":8.139972066031395e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"en 1280x800 lab part 3: law 2's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.1502 ± 0.0044, b = 10.016 ± 0.025","res":{"birge":8.139972066031395e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"en 1280x800 lab part 3: law 3's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.1502 ± 0.0044, b = 10.016 ± 0.025","res":{"birge":8.139972066031395e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"en 1280x800 lab part 3: law 4's plot (T2 against mk, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.0135 ± 0.0011, b = 3.9455 ± 0.0075","res":{"birge":0.14678446704533016,"unit":false,"p":0.9990978128979725},"wantLines":[1]}
+{"check":"en 1280x800 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 3: the plot is drawn","ok":true,"colours":57}
+{"check":"en 1280x800 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 3: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["50","LD 352 07: 10 N/m, max. 5 N","50","0.1","10","0.1","0.034","0.0005","0.49078549999999993","0.000981571","14.434867647058821","0.21427751758626443","0.459","0.001","","","0.05","0.0001","0.210681","0.0009180010893239725","9.369240131848015","0.04492049126065483","9.993856140637883","0.04781738006346307"]}
+{"check":"en 1280x800 lab part 3: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s the mass pulled down 1.0 cm below its rest position and released; at rest the spring is stretched 27.94 cm"}]}
+{"check":"en 1280x800 lab part 3 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"mass_g","top":51,"bottom":139,"H":800,"seen":true},{"what":"sp","top":153,"bottom":249,"H":800,"seen":true},{"what":"measure","top":315,"bottom":359,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 4: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 lab part 4: at every position the slider's label is «Drive's frequency value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 lab part 4: the readout of the position follows the slider","ok":true,"label":"Drive's frequency 2.115 Hz","readout":"2.115 Hz"}
+{"check":"en 1280x800 lab part 4: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 lab part 4: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 1280x800 lab part 4: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.7932,1.0315,1.1877,1.3048,1.43,1.636,2.1152],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 1280x800 lab part 4: 7 set-ups measured, one row each","ok":true,"rows":13,"before0":7,"n":7,"said":["10.0: Measured: row 8","5.0: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","2.0: Measured: row 9","0.5: Measured: row 10","0.2: Measured: row 11","0.1: Measured: row 12","0.05: Measured: row 13"]}
+{"check":"en 1280x800 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":13,"rows2":13,"m2":"Row 13 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 4: a reading carries its error","ok":true,"cell":"1\t5 mm\ta 5 cm disc in water\t0.7932 ± 0.0001\t8.0 ± 0.5\t5.00\t1.60 ± 0.10\t\t✕"}
+{"check":"en 1280x800 lab part 4: each row shows its set-up (dr, dm) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Drive's amplitude (the eccentric)","Damper","f, Hz"],"wantHead":["Drive's amplitude (the eccentric)","Damper"],"bad":[],"csvHead":["Drive's amplitude (the eccentric)","Damper","f, Hz"]}
+{"check":"en 1280x800 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Drive's amplitude (the eccentric)","Damper","f, Hz","σ f, Hz"],"bad":[]}
+{"check":"en 1280x800 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 4: the rows of the plot and the fit chosen by the set-up («dm») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 13 of 14 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 12 of 14 rows (the set-up chosen above, the rows ticked «in the fit»)","k":13,"n":14}
+{"check":"en 1280x800 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 4: the plot is drawn","ok":true,"colours":58}
+{"check":"en 1280x800 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 4: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"en 1280x800 lab part 4 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"dr","top":51,"bottom":179,"H":800,"seen":true},{"what":"dm","top":193,"bottom":253,"H":800,"seen":true},{"what":"measure","top":273,"bottom":317,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"en 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «pendulum» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · sped up ×3 · 0.00 s / 20.00 s","l2":"world 0.00 s · slow motion ×1.3 · 0.00 s / 20.00 s"}
+{"check":"en 1280x800 explore «pendulum» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":3}
+{"check":"en 1280x800 explore «pendulum» (EX2): the compound control «bb» names its values","ok":true,"names":["steel ball 25.4 mm, 67.35 g","wooden ball 25.4 mm, 6.0 g","LD's ball 346 39: 60 mm, 0.8 kg"]}
+{"check":"en 1280x800 explore «pendulum» (EX2): «bb» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bench":"pendulum","bob":"wood","thread_m":1,"theta0":20,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"bob":"wood"}}
+{"check":"en 1280x800 explore «pendulum» (EX2): the passport names the parameters «bb» set","ok":true,"setNames":["The bob"],"dr":"ome from\n\nComputed by the engine when the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nThread from the pivot to the knot 1 m, Release angle 20°, The bob wooden ball 25.4 mm, 6.0 g (The bob wooden ball 25.4 mm, 6.0 g)\nPoint's index\n28 / 48\nAtlas\npendulum · key a513953c38041135\nCode\nf2e0b3052434\nRandom seed\n1\nThe atlas was built\n2026-12-20 15:12:07 UTC"}
+{"check":"en 1280x800 explore «pendulum» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"amp":"Amplitude 8.862°","T_gate":"Last period (light gate) 2.0240 s (2K(m)/π without air 2.0239 s)","T_mean":"Mean period 2.0279 s (2π√(l/g) 2.0182 s)","n_gate":"Periods counted 29","E_left":"Energy left 19.77 %","lost_bob":"Lost to the bob's drag 44.47 %","lost_thread":"Lost to the thread's drag 35.61 %"}
+{"check":"en 1280x800 explore «pendulum» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «pendulum» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «pendulum» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «pendulum» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «pendulum» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «pendulum» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «pendulum» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «pendulum» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «pendulum» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «pendulum» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «pendulum» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «spring» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · real time · 0.00 s / 20.00 s","l2":"world 0.00 s · slow motion ×4 · 0.00 s / 20.00 s"}
+{"check":"en 1280x800 explore «spring» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":1}
+{"check":"en 1280x800 explore «spring» (EX2): the compound control «sp» names its values","ok":true,"names":["LD 352 10: 3 N/m, max. 2 N","LD 352 07: 10 N/m, max. 5 N","LD 352 08: 25 N/m, max. 5 N"]}
+{"check":"en 1280x800 explore «spring» (EX2): «sp» = \"352_08\" sets {\"spring\":\"352_08\"} in the point shown","ok":true,"params":{"bench":"spring","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_08","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":20},"want":{"spring":"352_08"}}
+{"check":"en 1280x800 explore «spring» (EX2): the passport names the parameters «sp» set","ok":true,"setNames":["Spring"],"dr":": 1\nWhere these data come from\n\nComputed by the engine when the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nSpring LD 352 08: 25 N/m, max. 5 N (Spring LD 352 08: 25 N/m, max. 5 N), Mass hung 100 g, Pulled down by 2 cm\nPoint's index\n14 / 18\nAtlas\nspring · key ff34aa192da84334\nCode\nf2e0b3052434\nRandom seed\n1\nThe atlas was built\n2026-12-20 15:12:34 UTC"}
+{"check":"en 1280x800 explore «spring» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"z":"Height above the rest position 19.98 mm","x_static":"Static stretch 0.03323 m","T_gate":"Last period (light gate) 0.40401 s (the coil's fundamental 0.40399 s)","T_rule":"2π√((m + m_s/3)/k) 0.4040 s","T_ideal":"2π√(m/k) 0.3974 s","F_end":"Force on the spring's end 0.5054 N"}
+{"check":"en 1280x800 explore «spring» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «spring» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «spring» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «spring» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «spring» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «spring» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «spring» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «spring» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «spring» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «spring» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «spring» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «resonance» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 1280x800 explore «resonance» (EX2): the compound control «dr» names its values","ok":true,"names":["10 mm","5 mm","2 mm","0.5 mm","0.2 mm","0.1 mm","0.05 mm"]}
+{"check":"en 1280x800 explore «resonance» (EX2): «dr» = \"2.0\" sets {\"drive_mm\":2} in the point shown","ok":true,"params":{"bench":"resonance","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":2,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"drive_mm":2}}
+{"check":"en 1280x800 explore «resonance» (EX2): the passport names the parameters «dr» set","ok":true,"setNames":["Drive's amplitude (the eccentric)"],"dr":"\nComputed by the engine when the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nDrive's amplitude (the eccentric) 2 mm (Drive's amplitude (the eccentric) 2 mm), Damper a 5 cm disc in water (Damper a 5 cm disc in water)\nPoint's index\n5 / 14\nAtlas\nresonance · key faedb101d4944f6f\nCode\nf2e0b3052434\nRandom seed\n1\nThe atlas was built\n2026-12-20 15:18:12 UTC"}
+{"check":"en 1280x800 explore «resonance» (EX2): the compound control «dm» names its values","ok":true,"names":["a 10 cm disc in air","a 5 cm disc in water"]}
+{"check":"en 1280x800 explore «resonance» (EX2): «dm» = \"air\" sets {\"damper\":\"air\"} in the point shown","ok":true,"params":null,"want":{"damper":"air"}}
+{"check":"en 1280x800 explore «resonance» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"f":"Drive's frequency 0.7932 Hz","X":"End's amplitude 3.1376 mm (harmonic balance 3.1377 mm)","ratio":"Amplitude over the drive's 1.569","lag":"The mass lags the drive by 0.6786°","P":"Motor's mean power 0.001859 mW","KC":"Keulegan–Carpenter number 0.3943","f_peak":"Resonance (harmonic balance) 1.313 Hz","Q":"Q_eff = f / width 6.974"}
+{"check":"en 1280x800 explore «resonance» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «resonance» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «resonance» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «resonance» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «resonance» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «resonance» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «resonance» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «resonance» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «resonance» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «resonance» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «resonance» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"},{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"}]}
+{"check":"en 1280x800 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 1 (EX2): the fit «line0» of T against sl on the counted and computed columns","ok":true,"params":{"b":2.006699531444434},"s":{"b":0.0005570912778289997}}
+{"check":"en 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":4,"evs":[{"mono":true,"text":"0 s steel ball 25.4 mm released from 4.6°: the thread 1.200 m to the knot, l = 1.2127 m to the bob's centre"},{"mono":true,"text":"2.76 s the light gate: period 1 lasted 2.2097 s"},{"mono":true,"text":"4.97 s the light gate: period 2 lasted 2.2097 s"}],"nCk":4,"nEv":13}
+{"check":"en 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"two_pi_sqrt_g","text":"slope of T (gate), s against √l, √m: 2.00548 s/√m; slope of T against √l: 2π/√gthe closed form T = 2π√(l/g) of a point bob in small swings, g = 9.81571 m/s² (WGS 84, Moscow); this bench's bobs swing slower by 147 ppm (steel) to 1,323 ppm (wood) at 1 m, and from 30° by 1.69 %"}],"want":1}
+{"check":"en 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"},{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"}]}
+{"check":"en 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.0010307139257754727,"b":4.026106401283141},"s":{"a":0.002853289574115421,"b":0.003150862976111254}}
+{"check":"en 1280x800 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.0010307139257754727,"b":4.026106401283141},"s":{"a":0.002853289574115421,"b":0.003150862976111254}}
+{"check":"en 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":4,"evs":[{"mono":true,"text":"0 s steel ball 25.4 mm released from 4.9°: the thread 2.000 m to the knot, l = 2.0127 m to the bob's centre"},{"mono":true,"text":"3.56 s the light gate: period 1 lasted 2.8468 s"},{"mono":true,"text":"6.41 s the light gate: period 2 lasted 2.8468 s"}],"nCk":4,"nEv":13}
+{"check":"en 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"four_pi2_g_moscow","text":"slope of T², s² against l = L + d/2, m: 4.02196 s²/m; slope of T² against l: 4π²/g in Moscow, 55.75° Nthe closed form 4π²/g with g = 9.81571 m/s² (WGS 84 at sea level; Nicosia, 35.17° N: 9.79748 m/s²); the bobs' size and the air lengthen the period by 147 ppm (steel) and 297 ppm (LD's ball) at 1 m, a 5° swing by 0.048 %"},{"law":"four_pi2_g_nicosia","text":"slope of T², s² against l = L + d/2, m: 4.02945 s²/m; slope of T² against l: 4π²/g in Nicosia, 35.17° Nthe closed form 4π²/g with g = 9.79748 m/s² (WGS 84 at sea level; Moscow, 55.75° N: 9.81571 m/s²); the bobs' size and the air lengthen the period by 147 ppm (steel) and 297 ppm (LD's ball) at 1 m, a 5° swing by 0.048 %"}],"want":2}
+{"check":"en 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":0.1502404591836739,"b":10.016030612244895},"s":{"a":0.004418330350993031,"b":0.024896381412704185}}
+{"check":"en 1280x800 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":0.1502404591836739,"b":10.016030612244895},"s":{"a":0.004418330350993031,"b":0.024896381412704185}}
+{"check":"en 1280x800 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":0.1502404591836739,"b":10.016030612244895},"s":{"a":0.004418330350993031,"b":0.024896381412704185}}
+{"check":"en 1280x800 lab part 3 (EX2): the fit «line» of T2 against mk on the counted and computed columns","ok":true,"params":{"a":0.013526049515296457,"b":3.9455060805263336},"s":{"a":0.0011369268180317,"b":0.0074897166421031315}}
+{"check":"en 1280x800 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 3 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":5,"evs":[{"mono":true,"text":"0 s the mass pulled down 1.0 cm below its rest position and released; at rest the spring is stretched 27.94 cm"},{"mono":true,"text":"1.92 s the light gate: period 1 lasted 1.0943 s"},{"mono":true,"text":"3.01 s the light gate: period 2 lasted 1.0943 s"}],"nCk":5,"nEv":12}
+{"check":"en 1280x800 lab part 3 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"k_352_10","text":"slope of F = m·g, N against x (stretch), m: 3 N/m; slope of F against x: k of 352 10LD's printed k. With the assumed initial tension F₀ = 0.20 N and own mass m_s = 10 g the line F(x) has the intercept F₀ − m_s·g/2 = 0.151 N: F/x from one load is not k"},{"law":"k_352_07","text":"slope of F = m·g, N against x (stretch), m: 10 N/m; slope of F against x: k of 352 07LD's printed k. With the assumed initial tension F₀ = 0.20 N and own mass m_s = 10 g the line F(x) has the intercept F₀ − m_s·g/2 = 0.151 N: F/x from one load is not k"},{"law":"k_352_08","text":"slope of F = m·g, N against x (stretch), m: 25 N/m; slope of F against x: k of 352 08LD's printed k. With the assumed initial tension F₀ = 0.20 N and own mass m_s = 10 g the line F(x) has the intercept F₀ − m_s·g/2 = 0.151 N: F/x from one load is not k"}],"want":4}
+{"check":"en 1280x800 lab part 3 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 4 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":4,"evs":[],"nCk":4,"nEv":0}
+{"check":"en 1280x800 lab part 4 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"en 1280x800 lab part 4 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"length","values":{"thread_m":1,"bb":"steel","theta0":5},"shown":{"theta0":5,"bb":"steel","thread_m":1}},"want":{"theta0":5,"bb":"steel"}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=grade9&lang=en"}
+{"check":"en 1280x800 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant grade9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=spring9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"spring","values":{"mass_g":100,"sp":"352_07"},"shown":{"sp":"352_07","mass_g":100}},"want":{"sp":"352_07"}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=spring9&lang=en"}
+{"check":"en 1280x800 lab variant spring9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant spring9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant spring9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant spring9: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant spring9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant spring9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant spring9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant spring9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant spring9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"en task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"en task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"en task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Instruments: Metre rule: the thread from the pivot to the knot — division 0.001 m, error ±0.0005 m; Calipers: the bob's diameter — division 0.1 mm, error ±0.05 mm; Protractor at the pivot: the release mark — division 1°, error ±0.5° (the bob, held by hand at a mark, is released within half a divisio"}
+{"check":"en worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[24,24,24,24],"want":24}
+{"check":"en task sheet: no Cyrillic but the programme's own wording","ok":true}
+{"check":"en task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"en worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":6,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet teacher-cont","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet teacher-cont","sheet part","sheet part stack","sheet part stack","sheet part"]}
+{"check":"en worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":6,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"en worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Computed for this bench\n\nThe world's own values for this bench, from its laws: what a measurement done the right way comes to. Everyone sees them in Lab work's drawer «How we know this is right».\n\nThe period and the length\nslope of T (gate), s against √l, √m: 2.00548 s/√m; slope of T against √l: 2π/","nLaws":7}
+{"check":"en worksheet variant grade9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet variant grade9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant grade9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nGrade 9: the period of a pendulum and its length (grade9)\nGrade 9: a spring's stiffness (spring9)\nGrade 11: resonance and damping (resonance11)\nCompu"}
+{"check":"en task sheet variant grade9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: The bob steel ball 25.4 mm, 67.35 g, Release angle 5°"],"miss":[],"head":"Variant: Grade 9: the period of a pendulum and its length"}
+{"check":"en worksheet variant spring9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"en worksheet variant spring9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant spring9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nGrade 9: the period of a pendulum and its length (grade9)\nGrade 9: a spring's stiffness (spring9)\nGrade 11: resonance and damping (resonance11)\nCompu"}
+{"check":"en task sheet variant spring9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: Spring LD 352 07: 10 N/m, max. 5 N"],"miss":[],"head":"Variant: Grade 9: a spring's stiffness"}
+{"check":"en worksheet variant resonance11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet variant resonance11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant resonance11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nGrade 9: the period of a pendulum and its length (grade9)\nGrade 9: a spring's stiffness (spring9)\nGrade 11: resonance and damping (resonance11)\nCompu"}
+{"check":"en task sheet variant resonance11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":[],"miss":[],"head":"Variant: Grade 11: resonance and damping"}
+{"check":"en worksheet: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 tabs","ok":true,"tabs":["▷ Watch","◎ Pendulum","✎ Lab work"],"want":["Watch","Pendulum","Lab work"]}
+{"check":"en 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"3","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"en 390x844 explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"en 390x844 explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"2.0313 s"}
+{"check":"en 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"en 390x844 explore: an overlay toggles (plot)","ok":true}
+{"check":"en 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"en 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":0.5,"v":1,"clock":180.11040000042544,"vt":"1 m"}
+{"check":"en 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[27,3,3,15,15,16,28,27,27]}
+{"check":"en 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with "}
+{"check":"en 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 the tab is in the address","ok":true}
+{"check":"en 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 «spring» tabs","ok":true,"tabs":["▷ Watch","◎ Spring","✎ Lab work"],"want":["Watch","Spring","Lab work"]}
+{"check":"en 390x844 «spring» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"1","step":"1"}]}
+{"check":"en 390x844 «spring» explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"en 390x844 «spring» explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"0.63876 s"}
+{"check":"en 390x844 «spring» circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 «spring» explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 «spring» explore: an overlay toggles (plot)","ok":true}
+{"check":"en 390x844 «spring» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"352_10","playing":false,"pressed":"true"}
+{"check":"en 390x844 «spring» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":100,"v":200,"clock":20.078900000047533,"vt":"200 g"}
+{"check":"en 390x844 «spring» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 «spring» explore: a refused point says why and ▶ is off","ok":true,"values":{"pull_cm":2,"mass_g":200,"sp":"352_10"},"ref":"the end force 2.023 N exceeds the spring's max. load 2 N (the maker's sheet) at t = 0 s. What to change: pull it down less, or take a smaller mass: LD prints this spring's max. load as 2 N","want":"the end force 2.023 N exceeds the spring's max. load 2 N (the maker's sheet) at t = 0 s. What to change: pull it down less, or take a smaller mass: LD prints this spring's max. load as 2 N"}
+{"check":"en 390x844 «spring» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,10,10,8,8]}
+{"check":"en 390x844 «spring» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 «spring» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with "}
+{"check":"en 390x844 «spring» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «spring» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «spring» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «spring» explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «spring» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «spring» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «spring» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «spring» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «spring» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «spring» the tab is in the address","ok":true}
+{"check":"en 390x844 «spring» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 «resonance» tabs","ok":true,"tabs":["▷ Watch","◎ Resonance","✎ Lab work"],"want":["Watch","Resonance","Lab work"]}
+{"check":"en 390x844 «resonance» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"en 390x844 «resonance» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 «resonance» explore: at every position the slider's label is «Drive's frequency value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 «resonance» explore: the readout of the position follows the slider","ok":true,"label":"Drive's frequency 2.115 Hz","readout":"2.115 Hz"}
+{"check":"en 390x844 «resonance» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 «resonance» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 «resonance» explore: a change of «dr» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1.3048,"i":21,"want":21,"t":1.314}
+{"check":"en 390x844 «resonance» circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 «resonance» explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 «resonance» explore: an overlay toggles (plot)","ok":true}
+{"check":"en 390x844 «resonance» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"10.0","playing":false,"pressed":"true"}
+{"check":"en 390x844 «resonance» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 «resonance» explore: a refused point says why and ▶ is off","ok":true,"values":{"dm":"air","dr":"10.0"},"ref":"a coil of the spring closes at t = 0.01757 s: its tension falls to the initial tension 0.2 N (the coils' contact is not modelled). What to change: by the harmonic balance the end would swing 474 mm near 1.5621 Hz, but every coil of the hanging spring stays open only while the swing is below about 78 mm (the load less the initial tension, over k): take a smaller drive, or the disc in water","want":"a coil of the spring closes at t = 0.01757 s: its tension falls to the initial tension 0.2 N (the coils' contact is not modelled). What to change: by the harmonic balance the end would swing 474 mm near 1.5621 Hz, but every coil of the hanging spring stays open only while the swing is below about 78 mm (the load less the initial tension, over k): take a smaller drive, or the disc in water"}
+{"check":"en 390x844 «resonance» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,1,1,3,3,1,1,0,1,2,3,3]}
+{"check":"en 390x844 «resonance» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 «resonance» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 390x844 «resonance» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «resonance» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «resonance» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «resonance» explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «resonance» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «resonance» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «resonance» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «resonance» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «resonance» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «resonance» the tab is in the address","ok":true}
+{"check":"en 390x844 «resonance» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"en 390x844 F3-1: the Explore screens fold into the select at 390 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":true,"value":"pendulum","on":true,"text":"◎ Pendulum","options":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pendulum"}
+{"check":"en 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]],"want":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]]}
+{"check":"en 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"pendulum","on":true,"text":"◎ Pendulum","options":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pendulum"}
+{"check":"en 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"spring","on":true,"text":"◎ Spring","options":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]],"exTabs":["watch","lab"],"inBar":true,"screen":"spring"}
+{"check":"en 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":56.779296875,"box":157}
+{"check":"en 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Explore","options":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"en 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"spring","on":true,"text":"◎ Spring","options":[["pendulum","◎ Pendulum"],["spring","◎ Spring"],["resonance","◎ Resonance"]],"exTabs":["watch","lab"],"inBar":true,"screen":"spring"}
+{"check":"en 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"spring","on":true,"text":"◎ Explore: Spring","options":[["pendulum","◎ Explore: Pendulum"],["spring","◎ Explore: Spring"],["resonance","◎ Explore: Resonance"]],"exTabs":["watch","pendulum","spring","resonance","lab"],"inBar":false,"screen":"spring"}
+{"check":"en 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 F3-1: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"en 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 390x844 explore (server): an off-grid value (thread_m 0.75) is computed live","ok":true,"cpuPt":12}
+{"check":"en 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with the laws\n\n✓ energy balance E_k + E_p + losses = E₀ along the swing\nthe largest deviation along the computed swing, relative to E₀: the work of the bob's drag, the thread's drag, the buoyancy and the a","lp":{"key":"53d88cebd2b66a24","code":"f2e0b3052434","made":"2026-12-20T16:06:36+00:00","source":"cache"}}
+{"check":"en 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «spring» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 390x844 «spring» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":100,"want":200,"st1":{"v":200,"shown":200,"live":false,"focus":true},"st2":{"v":100,"shown":100,"live":false}}
+{"check":"en 390x844 «spring» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 390x844 «spring» explore (server): an off-grid value (mass_g 150) is computed live","ok":true,"cpuPt":3}
+{"check":"en 390x844 «spring» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with the laws\n\n✓ energy balance of the coil and the mass\nthe largest deviation of the energy in the support's frame along the run, relative to the largest energy: no force does work here but the springs' a","lp":{"key":"430da4eece43df93","code":"f2e0b3052434","made":"2026-12-20T16:07:02+00:00","source":"cache"}}
+{"check":"en 390x844 «spring» explore (server): a refused point says why","ok":true}
+{"check":"en 390x844 «spring» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «spring» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «spring» explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «spring» explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «spring» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «spring» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «spring» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «spring» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «spring» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2}
+{"check":"en 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"en 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"en 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 390x844 watch: the caption as of chapter 0","ok":true,"got":"A steel and a wooden bob of the same size, each on 1 m of thread, are released from 30° side by side.","want":"A steel and a wooden bob of the same size, each on 1 m of thread, are released from 30° side by side."}
+{"check":"en 390x844 watch: the caption as of chapter 1","ok":true,"got":"Both first periods are 2.0534 s, though the steel bob is 11 times heavier; 2π√(l/g) is 2.0182 s: a wide swing is slower.","want":"Both first periods are 2.0534 s, though the steel bob is 11 times heavier; 2π√(l/g) is 2.0182 s: a wide swing is slower."}
+{"check":"en 390x844 watch: the caption as of chapter 2","ok":true,"got":"The air takes the light wooden bob's swing much faster; the thread's own drag takes 41 % of the steel bob's loss.","want":"The air takes the light wooden bob's swing much faster; the thread's own drag takes 41 % of the steel bob's loss."}
+{"check":"en 390x844 watch: the caption as of chapter 3","ok":true,"got":"By 90 s the steel bob swings 24.8°, the wooden one 7.9°: the smaller swing's period, 2.0233 s, is nearer 2π√(l/g).","want":"By 90 s the steel bob swings 24.8°, the wooden one 7.9°: the smaller swing's period, 2.0233 s, is nearer 2π√(l/g)."}
+{"check":"en 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 76.00 s · sped up ×2 · 38.00 s / 44.95 s"}
+{"check":"en 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0.00 s · sped up ×2 · 0.00 s / 44.95 s","world 6.00 s · sped up ×2 · 3.00 s / 44.95 s","world 30.00 s · sped up ×2 · 15.00 s / 44.95 s","world 76.00 s · sped up ×2 · 38.00 s / 44.95 s","world 89.90 s · sped up ×2 · 44.95 s / 44.95 s","world 0.00 s · slow motion ×2 · 0.00 s / 44.95 s"]}
+{"check":"en 390x844 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"amplitudes","fastId":"resonance","st":{"rec":"resonance","sel":"resonance","story":true}}
+{"check":"en 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"This recording could not be loaded: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"en 390x844 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Nothing to measure yet: “Last period (light gate)” has not been reached at this moment"}
+{"check":"en 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":1,"launched":null},"moved":{"v":1.2,"launched":null,"playing":false}}
+{"check":"en 390x844 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":316.90000009536743,"t":0.9518999999761582}}
+{"check":"en 390x844 lab part 1: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.95,"e":0.1},"sw":0.9518999999761582}
+{"check":"en 390x844 lab part 1: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.2: Measured: row 1. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.4: Measured: row 2. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.6: Measured: row 3. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.8: Measured: row 4. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1: Measured: row 5. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1.2: Measured: row 6. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"]}
+{"check":"en 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Row 6 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"}
+{"check":"en 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\tsteel ball 25.4 mm, 67.35 g\t0.2000 ± 0.0005\t25.40 ± 0.05\t5.0 ± 0.5\t—\t—\na column it needs is empty\n\t0.926 ± 0.001\t0.21270 ± 0.00050\t0.46119 ± 0.00054\t0.8575 ± 0.0019\t\t✕"}
+{"check":"en 390x844 lab part 1: each row shows its set-up (bb) in the table and the CSV (R2-P F7)","ok":true,"head":["№","The bob","L (thread), m"],"wantHead":["The bob"],"bad":[],"csvHead":["The bob","L (thread), m"]}
+{"check":"en 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["The bob","L (thread), m","σ L (thread), m","d (bob), mm"],"bad":[]}
+{"check":"en 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 1: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 6 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 5 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","k":6,"n":7}
+{"check":"en 390x844 lab part 1: law 1's plot (T against sl, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 2.00670 ± 0.00056","res":{"birge":0.25916760104259556,"unit":false,"p":0.9969142051287334},"wantLines":[1]}
+{"check":"en 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 1: the plot is drawn","ok":true,"colours":74}
+{"check":"en 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["steel ball 25.4 mm, 67.35 g","0.2","0.0005","25.4","0.05","5","0.5","","","","","0.926","0.001","0.2127","0.0005006246098625196","0.4611941023040082","0.0005427484660955582","0.8574760000000001","0.0018520005399567249"]}
+{"check":"en 390x844 lab part 1 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":690.8125,"bottom":734.8125},"bar":{"top":734.8125,"bottom":844},"ctl":{"top":309.765625,"bottom":408.953125},"stop":{"top":690.8125,"bottom":734.8125}}
+{"check":"en 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 2: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":31932.100000023842,"t":0.8363999999761581}}
+{"check":"en 390x844 lab part 2: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.84,"e":0.1},"sw":0.8363999999761581}
+{"check":"en 390x844 lab part 2: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.25: Measured: row 1. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.5: Measured: row 2. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","0.75: Measured: row 3. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1: Measured: row 4. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","1.5: Measured: row 5. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty","2: Measured: row 6. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"]}
+{"check":"en 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Row 6 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped. T = t/10, s is empty: a column it needs is empty"}
+{"check":"en 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\tsteel ball 25.4 mm, 67.35 g\tMoscow, 55.75° N\t0.2500 ± 0.0005\t25.40 ± 0.05\t—\t—\na column it needs is empty\n\t1.029 ± 0.001\t0.26270 ± 0.00050\t1.0588 ± 0.0021\t9.795 ± 0.027\t\t✕"}
+{"check":"en 390x844 lab part 2: each row shows its set-up (bb, pl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","The bob","Where the bench stands","L (thread), m"],"wantHead":["The bob","Where the bench stands"],"bad":[],"csvHead":["The bob","Where the bench stands","L (thread), m"]}
+{"check":"en 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["The bob","Where the bench stands","L (thread), m","σ L (thread), m"],"bad":[]}
+{"check":"en 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 2: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 6 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 5 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","k":6,"n":7}
+{"check":"en 390x844 lab part 2: law 1's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.0010 ± 0.0029, b = 4.0261 ± 0.0032","res":{"birge":0.28149535406377757,"unit":false,"p":0.9886933076668473},"wantLines":[1]}
+{"check":"en 390x844 lab part 2: law 2's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.0010 ± 0.0029, b = 4.0261 ± 0.0032","res":{"birge":0.28149535406377757,"unit":false,"p":0.9886933076668473},"wantLines":[1]}
+{"check":"en 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 2: the plot is drawn","ok":true,"colours":57}
+{"check":"en 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 2: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["steel ball 25.4 mm, 67.35 g","Moscow, 55.75° N","0.25","0.0005","25.4","0.05","","","","","1.029","0.001","0.2627","0.0005006246098625196","1.058841","0.0020580004859085915","9.794653120406839","0.02666127544772635"]}
+{"check":"en 390x844 lab part 2 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":690.8125,"bottom":734.8125},"bar":{"top":734.8125,"bottom":844},"ctl":{"top":309.765625,"bottom":408.953125},"stop":{"top":690.8125,"bottom":734.8125}}
+{"check":"en 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 3: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":60881,"t":0.8341000000238419}}
+{"check":"en 390x844 lab part 3: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.83,"e":0.1},"sw":0.8341000000238419}
+{"check":"en 390x844 lab part 3: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["50: Measured: row 1. No time in this row: the stopwatch was not stopped","100: Measured: row 2. No time in this row: the stopwatch was not stopped","150: Measured: row 3. No time in this row: the stopwatch was not stopped","200: Measured: row 4. No time in this row: the stopwatch was not stopped","250: Measured: row 5. No time in this row: the stopwatch was not stopped","300: Measured: row 6. No time in this row: the stopwatch was not stopped"]}
+{"check":"en 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Row 6 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped"}
+{"check":"en 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\t50\tLD 352 07: 10 N/m, max. 5 N\t50.0 ± 0.1\t10.0 ± 0.1\t0.0340 ± 0.0005\t0.49079 ± 0.00098\t14.43 ± 0.21\t0.459 ± 0.001\t—\t0.05000 ± 0.00010\t0.21068 ± 0.00092\t9.369 ± 0.045\t9.994 ± 0.048\t\t✕"}
+{"check":"en 390x844 lab part 3: each row shows its set-up (mass_g, sp) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Mass hung","Spring","m, g"],"wantHead":["Mass hung","Spring"],"bad":[],"csvHead":["Mass hung","Spring","m, g"]}
+{"check":"en 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Mass hung","Spring","m, g","σ m, g"],"bad":[]}
+{"check":"en 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 3: the rows of the plot and the fit chosen by the set-up («sp») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 6 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 5 of 7 rows (the set-up chosen above, the rows ticked «in the fit»)","k":6,"n":7}
+{"check":"en 390x844 lab part 3: law 1's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.1502 ± 0.0044, b = 10.016 ± 0.025","res":{"birge":8.139972066031395e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"en 390x844 lab part 3: law 2's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.1502 ± 0.0044, b = 10.016 ± 0.025","res":{"birge":8.139972066031395e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"en 390x844 lab part 3: law 3's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.1502 ± 0.0044, b = 10.016 ± 0.025","res":{"birge":8.139972066031395e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"en 390x844 lab part 3: law 4's plot (T2 against mk, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 0.0135 ± 0.0011, b = 3.9455 ± 0.0075","res":{"birge":0.14678446704533016,"unit":false,"p":0.9990978128979725},"wantLines":[1]}
+{"check":"en 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 3: the plot is drawn","ok":true,"colours":53}
+{"check":"en 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 3: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["50","LD 352 07: 10 N/m, max. 5 N","50","0.1","10","0.1","0.034","0.0005","0.49078549999999993","0.000981571","14.434867647058821","0.21427751758626443","0.459","0.001","","","0.05","0.0001","0.210681","0.0009180010893239725","9.369240131848015","0.04492049126065483","9.993856140637883","0.04781738006346307"]}
+{"check":"en 390x844 lab part 3 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":690.8125,"bottom":734.8125},"bar":{"top":734.8125,"bottom":844},"ctl":{"top":309.765625,"bottom":408.953125},"stop":{"top":690.8125,"bottom":734.8125}}
+{"check":"en 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 4: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 lab part 4: at every position the slider's label is «Drive's frequency value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 lab part 4: the readout of the position follows the slider","ok":true,"label":"Drive's frequency 2.115 Hz","readout":"2.115 Hz"}
+{"check":"en 390x844 lab part 4: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 lab part 4: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 lab part 4: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.7932,1.0315,1.1877,1.3048,1.43,1.636,2.1152],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 390x844 lab part 4: 7 set-ups measured, one row each","ok":true,"rows":13,"before0":7,"n":7,"said":["10.0: Measured: row 8","5.0: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","2.0: Measured: row 9","0.5: Measured: row 10","0.2: Measured: row 11","0.1: Measured: row 12","0.05: Measured: row 13"]}
+{"check":"en 390x844 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":13,"rows2":13,"m2":"Row 13 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 4: a reading carries its error","ok":true,"cell":"1\t5 mm\ta 5 cm disc in water\t0.7932 ± 0.0001\t8.0 ± 0.5\t5.00\t1.60 ± 0.10\t\t✕"}
+{"check":"en 390x844 lab part 4: each row shows its set-up (dr, dm) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Drive's amplitude (the eccentric)","Damper","f, Hz"],"wantHead":["Drive's amplitude (the eccentric)","Damper"],"bad":[],"csvHead":["Drive's amplitude (the eccentric)","Damper","f, Hz"]}
+{"check":"en 390x844 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Drive's amplitude (the eccentric)","Damper","f, Hz","σ f, Hz"],"bad":[]}
+{"check":"en 390x844 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 4: the rows of the plot and the fit chosen by the set-up («dm») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 13 of 14 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 12 of 14 rows (the set-up chosen above, the rows ticked «in the fit»)","k":13,"n":14}
+{"check":"en 390x844 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 4: the plot is drawn","ok":true,"colours":61}
+{"check":"en 390x844 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 4 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":300.765625,"bottom":458.359375},"stop":null}
+{"check":"en 390x844 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"en 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «pendulum» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · sped up ×3 · 0.00 s / 20.00 s","l2":"world 0.00 s · slow motion ×1.3 · 0.00 s / 20.00 s"}
+{"check":"en 390x844 explore «pendulum» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":3}
+{"check":"en 390x844 explore «pendulum» (EX2): the compound control «bb» names its values","ok":true,"names":["steel ball 25.4 mm, 67.35 g","wooden ball 25.4 mm, 6.0 g","LD's ball 346 39: 60 mm, 0.8 kg"]}
+{"check":"en 390x844 explore «pendulum» (EX2): «bb» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bench":"pendulum","bob":"wood","thread_m":1,"theta0":20,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"bob":"wood"}}
+{"check":"en 390x844 explore «pendulum» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"amp":"Amplitude 8.862°","T_gate":"Last period (light gate) 2.0240 s (2K(m)/π without air 2.0239 s)","T_mean":"Mean period 2.0279 s (2π√(l/g) 2.0182 s)","n_gate":"Periods counted 29","E_left":"Energy left 19.77 %","lost_bob":"Lost to the bob's drag 44.47 %","lost_thread":"Lost to the thread's drag 35.61 %"}
+{"check":"en 390x844 explore «pendulum» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «pendulum» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «pendulum» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «pendulum» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «pendulum» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «pendulum» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «pendulum» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «pendulum» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «pendulum» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «pendulum» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «pendulum» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «spring» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · real time · 0.00 s / 20.00 s","l2":"world 0.00 s · slow motion ×4 · 0.00 s / 20.00 s"}
+{"check":"en 390x844 explore «spring» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":1}
+{"check":"en 390x844 explore «spring» (EX2): the compound control «sp» names its values","ok":true,"names":["LD 352 10: 3 N/m, max. 2 N","LD 352 07: 10 N/m, max. 5 N","LD 352 08: 25 N/m, max. 5 N"]}
+{"check":"en 390x844 explore «spring» (EX2): «sp» = \"352_08\" sets {\"spring\":\"352_08\"} in the point shown","ok":true,"params":{"bench":"spring","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_08","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":20},"want":{"spring":"352_08"}}
+{"check":"en 390x844 explore «spring» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"z":"Height above the rest position 19.98 mm","x_static":"Static stretch 0.03323 m","T_gate":"Last period (light gate) 0.40401 s (the coil's fundamental 0.40399 s)","T_rule":"2π√((m + m_s/3)/k) 0.4040 s","T_ideal":"2π√(m/k) 0.3974 s","F_end":"Force on the spring's end 0.5054 N"}
+{"check":"en 390x844 explore «spring» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «spring» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «spring» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «spring» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «spring» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «spring» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «spring» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «spring» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «spring» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «spring» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «spring» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «resonance» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «resonance» (EX2): the compound control «dr» names its values","ok":true,"names":["10 mm","5 mm","2 mm","0.5 mm","0.2 mm","0.1 mm","0.05 mm"]}
+{"check":"en 390x844 explore «resonance» (EX2): «dr» = \"2.0\" sets {\"drive_mm\":2} in the point shown","ok":true,"params":{"bench":"resonance","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":2,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"drive_mm":2}}
+{"check":"en 390x844 explore «resonance» (EX2): the compound control «dm» names its values","ok":true,"names":["a 10 cm disc in air","a 5 cm disc in water"]}
+{"check":"en 390x844 explore «resonance» (EX2): «dm» = \"air\" sets {\"damper\":\"air\"} in the point shown","ok":true,"params":null,"want":{"damper":"air"}}
+{"check":"en 390x844 explore «resonance» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"f":"Drive's frequency 0.7932 Hz","X":"End's amplitude 3.1376 mm (harmonic balance 3.1377 mm)","ratio":"Amplitude over the drive's 1.569","lag":"The mass lags the drive by 0.6786°","P":"Motor's mean power 0.001859 mW","KC":"Keulegan–Carpenter number 0.3943","f_peak":"Resonance (harmonic balance) 1.313 Hz","Q":"Q_eff = f / width 6.974"}
+{"check":"en 390x844 explore «resonance» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «resonance» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «resonance» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «resonance» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «resonance» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «resonance» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «resonance» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «resonance» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «resonance» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «resonance» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «resonance» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"},{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"}]}
+{"check":"en 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 1 (EX2): the fit «line0» of T against sl on the counted and computed columns","ok":true,"params":{"b":2.006699531444434},"s":{"b":0.0005570912778289997}}
+{"check":"en 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"},{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"}]}
+{"check":"en 390x844 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.0010307139257754727,"b":4.026106401283141},"s":{"a":0.002853289574115421,"b":0.003150862976111254}}
+{"check":"en 390x844 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.0010307139257754727,"b":4.026106401283141},"s":{"a":0.002853289574115421,"b":0.003150862976111254}}
+{"check":"en 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":0.1502404591836739,"b":10.016030612244895},"s":{"a":0.004418330350993031,"b":0.024896381412704185}}
+{"check":"en 390x844 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":0.1502404591836739,"b":10.016030612244895},"s":{"a":0.004418330350993031,"b":0.024896381412704185}}
+{"check":"en 390x844 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":0.1502404591836739,"b":10.016030612244895},"s":{"a":0.004418330350993031,"b":0.024896381412704185}}
+{"check":"en 390x844 lab part 3 (EX2): the fit «line» of T2 against mk on the counted and computed columns","ok":true,"params":{"a":0.013526049515296457,"b":3.9455060805263336},"s":{"a":0.0011369268180317,"b":0.0074897166421031315}}
+{"check":"en 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"length","values":{"thread_m":1,"bb":"steel","theta0":5},"shown":{"theta0":5,"bb":"steel","thread_m":1}},"want":{"theta0":5,"bb":"steel"}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=grade9&lang=en"}
+{"check":"en 390x844 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant grade9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=spring9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"spring","values":{"mass_g":100,"sp":"352_07"},"shown":{"sp":"352_07","mass_g":100}},"want":{"sp":"352_07"}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=spring9&lang=en"}
+{"check":"en 390x844 lab variant spring9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant spring9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant spring9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant spring9: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant spring9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant spring9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant spring9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant spring9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant spring9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed
+exit 0

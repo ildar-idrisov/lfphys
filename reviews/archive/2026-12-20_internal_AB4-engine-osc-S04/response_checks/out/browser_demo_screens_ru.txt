@@ -1,0 +1,539 @@
+{"check":"ru s04_circular_motion has its screens, recordings and atlases","ok":true}
+{"check":"ru 1280x800 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Конический маятник","◎ Перерезать нить","✎ Лабораторная работа"],"want":["Наблюдение","Конический маятник","Перерезать нить","Лабораторная работа"]}
+{"check":"ru 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"2","step":"1"}]}
+{"check":"ru 1280x800 explore: a readout is «—» before its event","ok":true,"ro":"T_turn","before":"—"}
+{"check":"ru 1280x800 explore: the readout «T_turn» is filled once its event is reached","ok":true,"after":"1,362 с"}
+{"check":"ru 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"ru 1280x800 explore: an overlay toggles (velocity)","ok":true}
+{"check":"ru 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":1,"v":0.5,"clock":90.45699999997659,"vt":"0,5 м"}
+{"check":"ru 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,14,14,15,9,8,8]}
+{"check":"ru 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 the tab is in the address","ok":true}
+{"check":"ru 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «cut» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Конический маятник","◎ Перерезать нить","✎ Лабораторная работа"],"want":["Наблюдение","Конический маятник","Перерезать нить","Лабораторная работа"]}
+{"check":"ru 1280x800 «cut» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"ru 1280x800 «cut» explore: a readout is «—» before its event","ok":true,"ro":"v_cut","before":"—"}
+{"check":"ru 1280x800 «cut» explore: the readout «v_cut» is filled once its event is reached","ok":true,"after":"0,9250 м/с"}
+{"check":"ru 1280x800 «cut» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «cut» explore: earlier shots stay as traces (at most 3)","ok":true,"traces":2}
+{"check":"ru 1280x800 «cut» explore: an overlay toggles (velocity)","ok":true}
+{"check":"ru 1280x800 «cut» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «cut» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":180,"v":270,"clock":3.4977499999761554,"vt":"270°"}
+{"check":"ru 1280x800 «cut» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «cut» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[10,8,8,12,12,13,15,11,11,10,10]}
+{"check":"ru 1280x800 «cut» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «cut» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 4 проверк"}
+{"check":"ru 1280x800 «cut» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «cut» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «cut» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «cut» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «cut» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «cut» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «cut» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «cut» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «cut» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «cut» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «cut» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «cut» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (4 tabs, 2 Explore)","ok":true,"has":true,"shown":false,"value":"cone","on":true,"text":"◎ Исследование: Конический маятник","options":[["cone","◎ Исследование: Конический маятник"],["cut","◎ Исследование: Перерезать нить"]],"exTabs":["watch","cone","cut","lab"],"inBar":false,"screen":"cone"}
+{"check":"ru 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"cone","on":true,"text":"◎ Конический маятник","options":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cone"}
+{"check":"ru 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"ru 1280x800 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 explore (server): an off-grid value (l_m 0.75) is computed live","ok":true,"cpuPt":4}
+{"check":"ru 1280x800 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверки согласуются с законами\n\n≈ формула точечного шарика 2π√(h/g)\nоборот этого маятника по окружности без сопротивления воздуха длится 1,663008 с (по формуле 2π/φ̇ с собственным моментом инерции шарика, а","lp":{"key":"d19e89cf8a51c49e","code":"5770f4f255c5","made":"2026-12-20T15:10:40+00:00","source":"cache"}}
+{"check":"ru 1280x800 explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"measured"}
+{"check":"ru 1280x800 explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Исследование: Конический маятник | ◎ Исследование: Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «cut» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 «cut» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":90,"want":180,"st1":{"v":180,"shown":180,"live":false,"focus":true},"st2":{"v":90,"shown":90,"live":false}}
+{"check":"ru 1280x800 «cut» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 «cut» explore (server): an off-grid value (mark_deg 135) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 1280x800 «cut» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 4 проверки согласуются с законами\n\n≈ формула точечного шарика 2π√(h/g)\nоборот этого маятника по окружности без сопротивления воздуха длится 1,357938 с (по формуле 2π/φ̇ с собственным моментом инерции шарика, а","lp":{"key":"53e14c3c3f134312","code":"5770f4f255c5","made":"2026-12-20T15:11:19+00:00","source":"cache"}}
+{"check":"ru 1280x800 «cut» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «cut» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"measured"}
+{"check":"ru 1280x800 «cut» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Исследование: Конический маятник | ◎ Исследование: Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «cut» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «cut» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «cut» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «cut» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «cut» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «cut» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «cut» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"ru 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"ru 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 1280x800 watch: the caption as of chapter 0","ok":true,"got":"Стальной шарик на нити 0,5 м запущен по окружности радиусом 0,20 м со скоростью установившегося движения по окружности.","want":"Стальной шарик на нити 0,5 м запущен по окружности радиусом 0,20 м со скоростью установившегося движения по окружности."}
+{"check":"ru 1280x800 watch: the caption as of chapter 1","ok":true,"got":"Один оборот: 1,3581 с. Нить тянет шарик к оси: горизонтальная часть натяжения — это центростремительная сила.","want":"Один оборот: 1,3581 с. Нить тянет шарик к оси: горизонтальная часть натяжения — это центростремительная сила."}
+{"check":"ru 1280x800 watch: the caption as of chapter 2","ok":true,"got":"Воздух отнимает у шарика энергию: окружность сужается, шарик опускается ниже и обходит её чуть медленнее.","want":"Воздух отнимает у шарика энергию: окружность сужается, шарик опускается ниже и обходит её чуть медленнее."}
+{"check":"ru 1280x800 watch: the caption as of chapter 3","ok":true,"got":"После 20 оборотов в неподвижном воздухе (воздухе модели): r = 0,1936 м (−3,22 %); на нить пришлось 26 % потерянной энергии.","want":"После 20 оборотов в неподвижном воздухе (воздухе модели): r = 0,1936 м (−3,22 %); на нить пришлось 26 % потерянной энергии."}
+{"check":"ru 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 27,30 с · в реальном времени · 27,30 с / 28,95 с"}
+{"check":"ru 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · в реальном времени · 0,00 с / 28,95 с","мир 1,40 с · в реальном времени · 1,40 с / 28,95 с","мир 14,00 с · в реальном времени · 14,00 с / 28,95 с","мир 27,30 с · в реальном времени · 27,30 с / 28,95 с","мир 28,95 с · в реальном времени · 28,95 с / 28,95 с","мир 0,00 с · замедление ×4 · 0,00 с / 28,95 с"]}
+{"check":"ru 1280x800 watch: a caption's hold (none declared)","skipped":true}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"wood","fastId":"cut","st":{"rec":"cut","sel":"cut","story":true}}
+{"check":"ru 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← Школа\n·\nДвижение по окружности: конический маятник\n▷ Наблюдение\n◎ Конический маятник\n◎ Перерезать нить\n✎ Лабораторная работа\nПочему этому можно верить\nEN | RU"}
+{"check":"ru 1280x800 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Измерять пока нечего: у величины «Световые ворота: последний период их таймера» к этому моменту ещё нет значения"}
+{"check":"ru 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":0.2,"launched":null},"moved":{"v":0.25,"launched":null,"playing":false}}
+{"check":"ru 1280x800 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":1695.2000000476837,"t":2.451}}
+{"check":"ru 1280x800 lab part 1: «Measure» records the stopwatch's reading in «tn»","ok":true,"got":{"v":2.45,"e":0.1},"sw":2.451}
+{"check":"ru 1280x800 lab part 1: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["0.1: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта","0.15: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта","0.2: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта","0.25: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта"]}
+{"check":"ru 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Строка 4 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта"}
+{"check":"ru 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\t0,1\t0,5\tсталь\t0,1000 ± 0,0005\t0,5230 ± 0,0005\t0,490 ± 0,001\t10\t—\t—\nпуст столбец, нужный для расчёта\n\t1,4040 ± 0,0005\t0,06735 ± 0,00001\t—\nпуст столбец, нужный для расчёта\n\t0,13488 ± 0,00068\t0,13492 ± 0,00073\t0,12640 ± 0,00064\t\t✕"}
+{"check":"ru 1280x800 lab part 1: each row shows its set-up (r_m, l_m, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Радиус окружности, м","Длина до центра шарика, м","Шар","r, м"],"wantHead":["Радиус окружности, м","Длина до центра шарика, м","Шар"],"bad":[],"csvHead":["Радиус окружности, м","Длина до центра шарика, м","Шар","r, м"]}
+{"check":"ru 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Радиус окружности, м","Длина до центра шарика, м","Шар","r, м"],"bad":[]}
+{"check":"ru 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («l_m») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 4 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 3 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":4,"n":5}
+{"check":"ru 1280x800 lab part 1: law 1's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023"}
+{"check":"ru 1280x800 lab part 1: law 2's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023"}
+{"check":"ru 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 1: the plot is drawn","ok":true,"colours":103}
+{"check":"ru 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["0,1","0,5","сталь","0,1","0,0005","0,523","0,0005","0,49","0,001","10","0","","","","","1,404","0,0005","0,06735","0,00001","","","0,13488483381087985","0,0006815270346429575","0,13491579489795918","0,0007288839583658293","0,12640294359464627","0,0006437379474729507"]}
+{"check":"ru 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с шарик стартует на окружности r₀ = 0,250 м со скоростью 1,1900 м/с — скоростью установившегося движения этого маятника без сопротивления воздуха"}]}
+{"check":"ru 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"r_m","top":51,"bottom":138,"H":800,"seen":true},{"what":"l_m","top":152,"bottom":239,"H":800,"seen":true},{"what":"ball","top":253,"bottom":313,"H":800,"seen":true},{"what":"n_turns","top":327,"bottom":414,"H":800,"seen":true},{"what":"measure","top":480,"bottom":524,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":3,"before0":0,"n":3,"said":["0.3: Измерено: строка 1","0.5: Измерено: строка 2","1: Измерено: строка 3"]}
+{"check":"ru 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":3,"rows2":3,"m2":"Строка 3 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\t0,3\t0,4\tсталь\t0,1200 ± 0,0005\t0,2750 ± 0,0005\t0,06735 ± 0,00001\t0,28 ± 0,01\t0,72 ± 0,01\t0,2885 ± 0,0013\t\t✕"}
+{"check":"ru 1280x800 lab part 2: each row shows its set-up (l_m, r_rel, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Длина до центра шарика, м","Радиус / длина","Шар","r, м"],"wantHead":["Длина до центра шарика, м","Радиус / длина","Шар"],"bad":[],"csvHead":["Длина до центра шарика, м","Радиус / длина","Шар","r, м"]}
+{"check":"ru 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Длина до центра шарика, м","Радиус / длина","Шар","r, м"],"bad":[]}
+{"check":"ru 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 2: the rows of the plot and the fit chosen by the set-up («r_rel») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 3 из 4 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 2 из 4 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":3,"n":4}
+{"check":"ru 1280x800 lab part 2: law 1's plot (Fp against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,971 ± 0,020","res":{"birge":0.015523229813907628,"unit":false,"p":0.9997590583672431},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,971 ± 0,020"}
+{"check":"ru 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 2: the plot is drawn","ok":true,"colours":85}
+{"check":"ru 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с шарик стартует на окружности r₀ = 0,400 м со скоростью 1,3088 м/с — скоростью установившегося движения этого маятника без сопротивления воздуха"}]}
+{"check":"ru 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"l_m","top":51,"bottom":138,"H":800,"seen":true},{"what":"r_rel","top":152,"bottom":239,"H":800,"seen":true},{"what":"ball","top":253,"bottom":313,"H":800,"seen":true},{"what":"measure","top":333,"bottom":377,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «cone» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «cone» (EX2): the compound control «ball» names its values","ok":true,"names":["сталь","дерево"]}
+{"check":"ru 1280x800 explore «cone» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0,"r_rel":0.4,"n_turns":0,"cut":false,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"ru 1280x800 explore «cone» (EX2): the passport names the parameters «ball» set","ok":true,"setNames":["Шарик"],"dr":"муле)\nФизика этого мира\nСобытия: 1\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nДлина до центра шарика 0,5 м, Радиус / длина 0,4, Шар дерево (Шарик деревянный шарик, 25,4 мм, 6,0 г)\nНомер точки\n9 / 18\nАтлас\ncone · ключ e9cd916d3c825686\nКод\n5770f4f255c5\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 14:59:21 UTC"}
+{"check":"ru 1280x800 explore «cone» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"T_turn":"Оборот T 1,390 с","v":"Скорость v 0,6337 м/с","r":"Радиус r 0,1400 м","h":"Высота h 0,4800 м","tension":"Натяжение 0,06133 Н","F_turn":"m·4π²r/T² 0,017413 Н (m·g·r/h 0,017451 Н)"}
+{"check":"ru 1280x800 explore «cone» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «cone» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «cone» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «cone» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «cone» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «cone» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «cone» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «cone» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «cone» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «cone» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «cone» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «cone» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «cut» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · замедление ×4 · 0,00 с / 2,77 с","l2":"мир 0,00 с · замедление ×16 · 0,00 с / 2,77 с"}
+{"check":"ru 1280x800 explore «cut» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":0.25}
+{"check":"ru 1280x800 explore «cut» (EX2): the compound control «ball» names its values","ok":true,"names":["сталь","дерево"]}
+{"check":"ru 1280x800 explore «cut» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0.2,"r_rel":0,"n_turns":0,"cut":true,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"ru 1280x800 explore «cut» (EX2): the passport names the parameters «ball» set","ok":true,"setNames":["Шарик"],"dr":"10⁻⁴ (по формуле)\nФизика этого мира\nСобытия: 1\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nРадиус окружности 0,2 м, Отметка 90°, Шар дерево (Шарик деревянный шарик, 25,4 мм, 6,0 г)\nНомер точки\n11 / 16\nАтлас\ncut · ключ 3f93a32093316c06\nКод\n5770f4f255c5\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 14:59:27 UTC"}
+{"check":"ru 1280x800 explore «cut» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «cut» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «cut» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «cut» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «cut» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «cut» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «cut» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «cut» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «cut» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «cut» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «cut» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «cut» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «cut» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"},{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"}]}
+{"check":"ru 1280x800 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"ru 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":11,"evs":[{"mono":true,"text":"0 с шарик стартует на окружности r₀ = 0,250 м со скоростью 1,1900 м/с — скоростью установившегося движения этого маятника без сопротивления воздуха"},{"mono":true,"text":"1,31 с шарик перекрывает луч световых ворот (прохождение 1): таймер запускается"},{"mono":true,"text":"1,32 с оборот 1: 1,3202 с (центр шарика снова над отметкой старта); r = 0,2495 м"}],"nCk":11,"nEv":23}
+{"check":"ru 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"slope_point","text":"угловой коэффициент зависимости m·4π²r/T² (световые ворота), Н от m·g·r/h, Н: 1; угловой коэффициент зависимости m·4π²r/T² от m·g·r/hформула для точечного шарика, установившимся образом движущегося по окружности без воздуха: tg θ = r/h и T = 2π√(h/g), поэтому m·4π²r/T² = m·g·r/h и прямая через начало координат имеет угловой коэффициент 1"},{"law":"slope_bench","text":"угловой коэффициент зависимости m·4π²r/T² (световые ворота), Н от m·g·r/h, Н: 0,999672; угловой коэффициент зависимости m·4π²r/T² от m·g·r/hрассчитано движком: первый период световых ворот (второй оборот) на 15 из 16 установок (на остальных шарик при втором прохождении не задевает луч), r — радиус окружности на бумаге, h — высота конуса в момент показания ворот: прямая через начало координат имеет угловой коэффициент 0,99967; отношения для отдельных установок лежат между 0,99089 и 0,99977 (размер шарика, архимедова сила и увлекаемый воздух, сопротивление за обороты)"}],"want":2}
+{"check":"ru 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line0» of Fp against Fh on the counted and computed columns","ok":true,"params":{"b":0.9705052910429225},"s":{"b":0.02008950126378629}}
+{"check":"ru 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":11,"evs":[{"mono":true,"text":"0 с шарик стартует на окружности r₀ = 0,400 м со скоростью 1,3088 м/с — скоростью установившегося движения этого маятника без сопротивления воздуха"},{"mono":true,"text":"1,91 с шарик перекрывает луч световых ворот (прохождение 1): таймер запускается"},{"mono":true,"text":"1,92 с оборот 1: 1,9206 с (центр шарика снова над отметкой старта); r = 0,3983 м"}],"nCk":11,"nEv":25}
+{"check":"ru 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"pull_slope","text":"угловой коэффициент зависимости F при оттягивании вбок, Н от m·g·r/h, Н: 1; угловой коэффициент зависимости силы оттягивания от m·g·r/hформула для шарика, удерживаемого в покое над окружностью: сила оттягивания равна (m − m_air)·g·r/h, поэтому в зависимости от m·g·r/h угловой коэффициент равен 1 − ρ_air/ρ_ball: 0,99985 для стального шарика, 0,99828 для деревянного (архимедова сила воздуха); 1 без воздуха"}],"want":1}
+{"check":"ru 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"steel","n_turns":10},"shown":{"n_turns":10,"ball":"steel","l_m":0.5,"r_m":0.2}},"want":{"ball":"steel","l_m":0.5,"n_turns":10}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=grade9&lang=ru"}
+{"check":"ru 1280x800 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant grade9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant grade9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=light opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"wood","n_turns":10},"shown":{"n_turns":10,"ball":"wood","l_m":0.5,"r_m":0.2}},"want":{"ball":"wood","l_m":0.5,"r_m":0.2}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=light&lang=ru"}
+{"check":"ru 1280x800 lab variant light: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant light: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant light: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant light: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant light: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant light: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant light: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant light: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant light: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant light: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"ru task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"ru task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"ru task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Приборы: Линейка: радиус окружности на бумаге — цена деления 0,001 м, погрешность ±0,0005 м; Линейка: высота точки подвеса над бумагой — цена деления 0,001 м, погрешность ±0,0005 м; Линейка: высота точки подвеса над центром шарика — цена деления 0,001 м, погрешность ±0,001 м (центр движущегося шарик"}
+{"check":"ru worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":3,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[16,16],"want":16}
+{"check":"ru task sheet: no Latin unit or raw id in the Russian text (F7)","ok":true,"sample":""}
+{"check":"ru task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"ru worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":3,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet part stack","sheet part"]}
+{"check":"ru worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"ru worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Рассчитано для этого стенда\n\nСобственные значения мира для этого стенда, по его законам: то, к чему приводит измерение, сделанное правильным путём. Их видит каждый в панели лабораторной работы «Почему этому можно верить».\n\nЦентростремительная сила\nугловой коэффициент зависимости m·4π²r/T² (световые ","nLaws":3}
+{"check":"ru worksheet variant grade9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant grade9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant grade9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n9 класс: период и радиус окружности стального шарика (grade9)\n10 класс: лёгкий шарик сходит со своей окружности (light)\nРассчитано для этого ст"}
+{"check":"ru task sheet variant grade9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Длина до центра шарика 0,5 м, Шар сталь, Засечено оборотов 10"],"miss":[],"head":"Вариант: 9 класс: период и радиус окружности стального шарика"}
+{"check":"ru worksheet variant light: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant light: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant light: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n9 класс: период и радиус окружности стального шарика (grade9)\n10 класс: лёгкий шарик сходит со своей окружности (light)\nРассчитано для этого ст"}
+{"check":"ru task sheet variant light: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Радиус окружности 0,2 м, Длина до центра шарика 0,5 м, Шар дерево"],"miss":[],"head":"Вариант: 10 класс: лёгкий шарик сходит со своей окружности"}
+{"check":"ru worksheet: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Конический маятник","✎ Лабораторная работа"],"want":["Наблюдение","Конический маятник","Лабораторная работа"]}
+{"check":"ru 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"2","step":"1"}]}
+{"check":"ru 390x844 explore: a readout is «—» before its event","ok":true,"ro":"T_turn","before":"—"}
+{"check":"ru 390x844 explore: the readout «T_turn» is filled once its event is reached","ok":true,"after":"1,362 с"}
+{"check":"ru 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"ru 390x844 explore: an overlay toggles (velocity)","ok":true}
+{"check":"ru 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":1,"v":0.5,"clock":90.07320000009821,"vt":"0,5 м"}
+{"check":"ru 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,14,14,15,9,8,8]}
+{"check":"ru 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 the tab is in the address","ok":true}
+{"check":"ru 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «cut» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Перерезать нить","✎ Лабораторная работа"],"want":["Наблюдение","Перерезать нить","Лабораторная работа"]}
+{"check":"ru 390x844 «cut» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"ru 390x844 «cut» explore: a readout is «—» before its event","ok":true,"ro":"v_cut","before":"—"}
+{"check":"ru 390x844 «cut» explore: the readout «v_cut» is filled once its event is reached","ok":true,"after":"0,9250 м/с"}
+{"check":"ru 390x844 «cut» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «cut» explore: earlier shots stay as traces (at most 3)","ok":true,"traces":2}
+{"check":"ru 390x844 «cut» explore: an overlay toggles (velocity)","ok":true}
+{"check":"ru 390x844 «cut» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «cut» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":180,"v":270,"clock":3.442700000017876,"vt":"270°"}
+{"check":"ru 390x844 «cut» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «cut» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «cut» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[10,8,8,12,12,13,15,11,11,10,10]}
+{"check":"ru 390x844 «cut» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «cut» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 4 проверк"}
+{"check":"ru 390x844 «cut» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «cut» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «cut» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «cut» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «cut» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «cut» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «cut» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «cut» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «cut» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «cut» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «cut» the tab is in the address","ok":true}
+{"check":"ru 390x844 «cut» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 390x844 F3-1: the Explore screens fold into the select at 390 px (4 tabs, 2 Explore)","ok":true,"has":true,"shown":true,"value":"cone","on":true,"text":"◎ Конический маятник","options":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cone"}
+{"check":"ru 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]],"want":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]]}
+{"check":"ru 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"cone","on":true,"text":"◎ Конический маятник","options":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cone"}
+{"check":"ru 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"cut","on":true,"text":"◎ Перерезать нить","options":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cut"}
+{"check":"ru 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":129.28125,"box":149}
+{"check":"ru 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Исследование","options":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"ru 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"cut","on":true,"text":"◎ Перерезать нить","options":[["cone","◎ Конический маятник"],["cut","◎ Перерезать нить"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cut"}
+{"check":"ru 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"cut","on":true,"text":"◎ Исследование: Перерезать нить","options":[["cone","◎ Исследование: Конический маятник"],["cut","◎ Исследование: Перерезать нить"]],"exTabs":["watch","cone","cut","lab"],"inBar":false,"screen":"cut"}
+{"check":"ru 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"ru 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 explore (server): an off-grid value (l_m 0.75) is computed live","ok":true,"cpuPt":4}
+{"check":"ru 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверки согласуются с законами\n\n≈ формула точечного шарика 2π√(h/g)\nоборот этого маятника по окружности без сопротивления воздуха длится 1,663008 с (по формуле 2π/φ̇ с собственным моментом инерции шарика, а","lp":{"key":"d19e89cf8a51c49e","code":"5770f4f255c5","made":"2026-12-20T15:10:40+00:00","source":"cache"}}
+{"check":"ru 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «cut» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 «cut» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":90,"want":180,"st1":{"v":180,"shown":180,"live":false,"focus":true},"st2":{"v":90,"shown":90,"live":false}}
+{"check":"ru 390x844 «cut» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 «cut» explore (server): an off-grid value (mark_deg 135) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 390x844 «cut» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 4 проверки согласуются с законами\n\n≈ формула точечного шарика 2π√(h/g)\nоборот этого маятника по окружности без сопротивления воздуха длится 1,357938 с (по формуле 2π/φ̇ с собственным моментом инерции шарика, а","lp":{"key":"53e14c3c3f134312","code":"5770f4f255c5","made":"2026-12-20T15:11:19+00:00","source":"cache"}}
+{"check":"ru 390x844 «cut» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «cut» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «cut» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «cut» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «cut» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «cut» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «cut» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «cut» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «cut» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «cut» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"ru 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":8}
+{"check":"ru 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 390x844 watch: the caption as of chapter 0","ok":true,"got":"Стальной шарик на нити 0,5 м запущен по окружности радиусом 0,20 м со скоростью установившегося движения по окружности.","want":"Стальной шарик на нити 0,5 м запущен по окружности радиусом 0,20 м со скоростью установившегося движения по окружности."}
+{"check":"ru 390x844 watch: the caption as of chapter 1","ok":true,"got":"Один оборот: 1,3581 с. Нить тянет шарик к оси: горизонтальная часть натяжения — это центростремительная сила.","want":"Один оборот: 1,3581 с. Нить тянет шарик к оси: горизонтальная часть натяжения — это центростремительная сила."}
+{"check":"ru 390x844 watch: the caption as of chapter 2","ok":true,"got":"Воздух отнимает у шарика энергию: окружность сужается, шарик опускается ниже и обходит её чуть медленнее.","want":"Воздух отнимает у шарика энергию: окружность сужается, шарик опускается ниже и обходит её чуть медленнее."}
+{"check":"ru 390x844 watch: the caption as of chapter 3","ok":true,"got":"После 20 оборотов в неподвижном воздухе (воздухе модели): r = 0,1936 м (−3,22 %); на нить пришлось 26 % потерянной энергии.","want":"После 20 оборотов в неподвижном воздухе (воздухе модели): r = 0,1936 м (−3,22 %); на нить пришлось 26 % потерянной энергии."}
+{"check":"ru 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 27,30 с · в реальном времени · 27,30 с / 28,95 с"}
+{"check":"ru 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · в реальном времени · 0,00 с / 28,95 с","мир 1,40 с · в реальном времени · 1,40 с / 28,95 с","мир 14,00 с · в реальном времени · 14,00 с / 28,95 с","мир 27,30 с · в реальном времени · 27,30 с / 28,95 с","мир 28,95 с · в реальном времени · 28,95 с / 28,95 с","мир 0,00 с · замедление ×4 · 0,00 с / 28,95 с"]}
+{"check":"ru 390x844 watch: a caption's hold (none declared)","skipped":true}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"wood","fastId":"cut","st":{"rec":"cut","sel":"cut","story":true}}
+{"check":"ru 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 390x844 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Измерять пока нечего: у величины «Световые ворота: последний период их таймера» к этому моменту ещё нет значения"}
+{"check":"ru 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":0.2,"launched":null},"moved":{"v":0.25,"launched":null,"playing":false}}
+{"check":"ru 390x844 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":1622.5,"t":2.284799999952316}}
+{"check":"ru 390x844 lab part 1: «Measure» records the stopwatch's reading in «tn»","ok":true,"got":{"v":2.28,"e":0.1},"sw":2.284799999952316}
+{"check":"ru 390x844 lab part 1: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["0.1: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта","0.15: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта","0.2: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта","0.25: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта"]}
+{"check":"ru 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Строка 4 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен. T = t / n, с — пусто: пуст столбец, нужный для расчёта. m·4π²r/T² (секундомер), Н — пусто: пуст столбец, нужный для расчёта"}
+{"check":"ru 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\t0,1\t0,5\tсталь\t0,1000 ± 0,0005\t0,5230 ± 0,0005\t0,490 ± 0,001\t10\t—\t—\nпуст столбец, нужный для расчёта\n\t1,4040 ± 0,0005\t0,06735 ± 0,00001\t—\nпуст столбец, нужный для расчёта\n\t0,13488 ± 0,00068\t0,13492 ± 0,00073\t0,12640 ± 0,00064\t\t✕"}
+{"check":"ru 390x844 lab part 1: each row shows its set-up (r_m, l_m, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Радиус окружности, м","Длина до центра шарика, м","Шар","r, м"],"wantHead":["Радиус окружности, м","Длина до центра шарика, м","Шар"],"bad":[],"csvHead":["Радиус окружности, м","Длина до центра шарика, м","Шар","r, м"]}
+{"check":"ru 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Радиус окружности, м","Длина до центра шарика, м","Шар","r, м"],"bad":[]}
+{"check":"ru 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 1: the rows of the plot and the fit chosen by the set-up («l_m») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 4 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 3 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":4,"n":5}
+{"check":"ru 390x844 lab part 1: law 1's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023"}
+{"check":"ru 390x844 lab part 1: law 2's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0004 ± 0,0023"}
+{"check":"ru 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 1: the plot is drawn","ok":true,"colours":75}
+{"check":"ru 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["0,1","0,5","сталь","0,1","0,0005","0,523","0,0005","0,49","0,001","10","0","","","","","1,404","0,0005","0,06735","0,00001","","","0,13488483381087985","0,0006815270346429575","0,13491579489795918","0,0007288839583658293","0,12640294359464627","0,0006437379474729507"]}
+{"check":"ru 390x844 lab part 1 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":267.125},"measure":{"top":640.8125,"bottom":684.8125},"bar":{"top":684.8125,"bottom":844},"ctl":{"top":268.765625,"bottom":367.953125},"stop":{"top":640.8125,"bottom":684.8125}}
+{"check":"ru 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":3,"before0":0,"n":3,"said":["0.3: Измерено: строка 1","0.5: Измерено: строка 2","1: Измерено: строка 3"]}
+{"check":"ru 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":3,"rows2":3,"m2":"Строка 3 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\t0,3\t0,4\tсталь\t0,1200 ± 0,0005\t0,2750 ± 0,0005\t0,06735 ± 0,00001\t0,28 ± 0,01\t0,72 ± 0,01\t0,2885 ± 0,0013\t\t✕"}
+{"check":"ru 390x844 lab part 2: each row shows its set-up (l_m, r_rel, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Длина до центра шарика, м","Радиус / длина","Шар","r, м"],"wantHead":["Длина до центра шарика, м","Радиус / длина","Шар"],"bad":[],"csvHead":["Длина до центра шарика, м","Радиус / длина","Шар","r, м"]}
+{"check":"ru 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Длина до центра шарика, м","Радиус / длина","Шар","r, м"],"bad":[]}
+{"check":"ru 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 2: the rows of the plot and the fit chosen by the set-up («r_rel») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 3 из 4 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 2 из 4 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":3,"n":4}
+{"check":"ru 390x844 lab part 2: law 1's plot (Fp against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,971 ± 0,020","res":{"birge":0.015523229813907628,"unit":false,"p":0.9997590583672431},"wantLines":[1]}
+{"check":"ru 390x844 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,971 ± 0,020"}
+{"check":"ru 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 2: the plot is drawn","ok":true,"colours":70}
+{"check":"ru 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":267.125},"measure":{"top":640.8125,"bottom":684.8125},"bar":{"top":684.8125,"bottom":844},"ctl":{"top":269.359375,"bottom":368.546875},"stop":null}
+{"check":"ru 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «cone» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «cone» (EX2): the compound control «ball» names its values","ok":true,"names":["сталь","дерево"]}
+{"check":"ru 390x844 explore «cone» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0,"r_rel":0.4,"n_turns":0,"cut":false,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"ru 390x844 explore «cone» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"T_turn":"Оборот T 1,390 с","v":"Скорость v 0,6337 м/с","r":"Радиус r 0,1400 м","h":"Высота h 0,4800 м","tension":"Натяжение 0,06133 Н","F_turn":"m·4π²r/T² 0,017413 Н (m·g·r/h 0,017451 Н)"}
+{"check":"ru 390x844 explore «cone» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «cone» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «cone» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «cone» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «cone» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «cone» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «cone» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «cone» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «cone» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «cone» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «cone» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «cone» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «cut» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · замедление ×4 · 0,00 с / 2,77 с","l2":"мир 0,00 с · замедление ×16 · 0,00 с / 2,77 с"}
+{"check":"ru 390x844 explore «cut» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":0.25}
+{"check":"ru 390x844 explore «cut» (EX2): the compound control «ball» names its values","ok":true,"names":["сталь","дерево"]}
+{"check":"ru 390x844 explore «cut» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0.2,"r_rel":0,"n_turns":0,"cut":true,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"ru 390x844 explore «cut» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 390x844 explore «cut» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «cut» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «cut» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «cut» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «cut» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «cut» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «cut» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «cut» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «cut» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «cut» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «cut» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «cut» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"},{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"}]}
+{"check":"ru 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"ru 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 2 (EX2): the fit «line0» of Fp against Fh on the counted and computed columns","ok":true,"params":{"b":0.9705052910429225},"s":{"b":0.02008950126378629}}
+{"check":"ru 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"steel","n_turns":10},"shown":{"n_turns":10,"ball":"steel","l_m":0.5,"r_m":0.2}},"want":{"ball":"steel","l_m":0.5,"n_turns":10}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=grade9&lang=ru"}
+{"check":"ru 390x844 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant grade9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant grade9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=light opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"wood","n_turns":10},"shown":{"n_turns":10,"ball":"wood","l_m":0.5,"r_m":0.2}},"want":{"ball":"wood","l_m":0.5,"r_m":0.2}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=light&lang=ru"}
+{"check":"ru 390x844 lab variant light: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant light: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant light: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Конический маятник | ◎ Перерезать нить | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant light: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant light: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant light: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant light: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant light: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant light: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant light: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

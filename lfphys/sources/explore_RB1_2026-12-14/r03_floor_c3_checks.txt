@@ -1,0 +1,7 @@
+1. packet plane in x, 41 energies 0.6..1.6 E0: max|F - closed form| = 1.51e-14 of the peak; normal derivative (order 16, h = 1/16) 1.95e-12
+2. 2-D Gaussian (sigma 2, 2), 5 energies 0.7..1.4 E0: max|F - closed form| = 1.11e-13 of the peak; derivative 1.87e-11
+3. periodic window: dz 0.7 then 1.9 against 2.6: 1.39e-15; an evanescent component (q = 1.250 k) after 1.3: 5.77e-15 (its size exp(-1.3 |k_z|) = 2.19e-03)
+4. int |A|^2 dtheta against the stationary flux 3 lambda beyond: relative 2.21e-13; this module's propagation against core.optics.angular_spectrum: 2.23e-16
+5. outgoing part of six outgoing + six returning plane waves: 2.85e-15
+6. centred difference of order 16 at h = 1/8: relative error of d/dz e^(ikz) at k/k0 = 0.8, 1, 1.2: 2.1e-09, 6.6e-08, 1.0e-06
+6. centred difference of order 16 at h = 1/16: relative error of d/dz e^(ikz) at k/k0 = 0.8, 1, 1.2: 3.9e-14, 1.3e-12, 2.4e-11

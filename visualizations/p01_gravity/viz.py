@@ -2655,7 +2655,7 @@ VIZ = {
     "audience": "playground",
     "ui": "full",
     "teaser": T("Build a system of stars, planets and black holes and watch gravity move it."),
-    "related": ["u34_orbits", "S11"],
+    "related": ["u34_orbits", "S11", "s11_satellites"],
     "kind": "playground",
     "section": "astrophysics",
 }

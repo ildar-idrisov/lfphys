@@ -1,0 +1,12 @@
+..............sssssss                                                    [100%]
+============================= slowest 5 durations ==============================
+93.13s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_every_point_ends_with_every_check[explore]
+18.15s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_lab_kepler_ways
+9.75s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_the_earths_rotation_decides_the_outcome_per_site
+4.97s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_the_bench_is_a_bench_with_a_task_sheet
+2.51s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_lab_real_satellites_ways
+14 passed, 7 skipped in 136.15s (0:02:16)
+
+real	2m22.315s
+user	0m0.024s
+sys	0m0.034s

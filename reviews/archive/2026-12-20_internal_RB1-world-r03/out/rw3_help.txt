@@ -1,0 +1,11 @@
+r03_w_floor.py --help: exit 0
+r03_w_repro.py --help: exit 0
+r03_w_sets.py --help: exit 0
+rw3_blobs.py --help: exit 0
+rw3_dump_build.py --help: exit 0
+rw3_hard.py --help: exit 0
+rw3_mutants.py --help: exit 0
+rw3_readme_numbers.py --help: exit 0
+rw3_runs.py --help: exit 0
+rw3_watch.py --help: exit 0
+exit 0

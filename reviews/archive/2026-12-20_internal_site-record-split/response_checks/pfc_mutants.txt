@@ -1,0 +1,177 @@
+s98_atlas_toy/story: 6 s × 10 fps, preset story
+  60 frames, cpu 0 s, stride 1: 0.05 MB, gzip 0.01 MB
+s98_atlas_toy/field: 2 s × 10 fps, preset field
+  20 frames, cpu 0 s, stride 1: 0.02 MB, gzip 0.00 MB
+s98_atlas_toy/explore: 6 points (2 × 3), default p3
+s98_atlas_toy/explore: 5 points, 1 refused, 17 kB gzip (largest point 3.8 kB), cpu 0.0 s
+s98_atlas_toy/throws: 6 points (3 × 2), default p3
+s98_atlas_toy/throws: 6 points, 0 refused, 18 kB gzip (largest point 3.0 kB), cpu 0.0 s
+s98_atlas_toy/lab.heights: 5 points (5), default p2
+s98_atlas_toy/lab.heights: 5 points, 0 refused, 19 kB gzip (largest point 4.5 kB), cpu 0.0 s
+s98_atlas_toy/lab.ticks: 4 points (4), default p1
+s98_atlas_toy/lab.ticks: 4 points, 0 refused, 13 kB gzip (largest point 3.8 kB), cpu 0.0 s
+s98_atlas_toy: done in 0 s: story 0.01 MB, field 0.00 MB, explore 0.02 MB, throws 0.02 MB, lab.heights 0.02 MB, lab.ticks 0.01 MB
+s98_atlas_toy/story: 6 s × 10 fps, preset story
+  60 frames, cpu 0 s, stride 1: 0.05 MB, gzip 0.01 MB
+s98_atlas_toy/field: 2 s × 10 fps, preset field
+  20 frames, cpu 0 s, stride 1: 0.02 MB, gzip 0.00 MB
+s98_atlas_toy: done in 0 s: story 0.01 MB, field 0.00 MB
+s98_atlas_toy/explore: 6 points (2 × 3), default p3
+s98_atlas_toy/explore: 5 points, 1 refused, 17 kB gzip (largest point 3.8 kB), cpu 0.0 s
+s98_atlas_toy/throws: 6 points (3 × 2), default p3
+s98_atlas_toy/throws: 6 points, 0 refused, 18 kB gzip (largest point 3.0 kB), cpu 0.0 s
+s98_atlas_toy/lab.heights: 5 points (5), default p2
+s98_atlas_toy/lab.heights: 5 points, 0 refused, 19 kB gzip (largest point 4.5 kB), cpu 0.0 s
+s98_atlas_toy/lab.ticks: 4 points (4), default p1
+s98_atlas_toy/lab.ticks: 4 points, 0 refused, 13 kB gzip (largest point 3.8 kB), cpu 0.0 s
+s98_atlas_toy: /lf/rfc_scratch/test_a_part_is_not_wulpzx25n/rec/s98_atlas_toy already holds an index.json; a part is written into a folder without one
+s98_atlas_toy: /lf/rfc_scratch/test_a_part_is_not_wulpzx25n/rec/s98_atlas_toy already holds an index.json; a part is written into a folder without one
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: no part 'no_such_atlas': 'recordings' or one of its atlases ['explore', 'throws', 'lab.heights', 'lab.ticks']
+no such world: 'no_such_world'
+unmutated: 0 failed [] (33 s)
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+N1   caught    merge.py  an atlas part's files not checked for their content (size only, as before RFC-3) (1 s)  [first failure: test_a_changed_file_of_the_same_size_fails: AssertionError: []]
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+N2   caught    merge.py  the 8 hex digits of the sha256 in the atlas files' names not compared (1 s)  [first failure: test_a_changed_file_of_the_same_size_fails: AssertionError: []]
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+N3   caught    merge.py  the base's and the pool's full sha256 in the manifest not compared (1 s)  [first failure: test_a_changed_file_of_the_same_size_fails: AssertionError: []]
+s98_atlas_toy/story: 6 s × 10 fps, preset story
+  60 frames, cpu 0 s, stride 1: 0.05 MB, gzip 0.01 MB
+s98_atlas_toy/field: 2 s × 10 fps, preset field
+  20 frames, cpu 0 s, stride 1: 0.02 MB, gzip 0.00 MB
+s98_atlas_toy: done in 0 s: story 0.01 MB, field 0.00 MB, explore 0.02 MB, throws 0.02 MB, lab.heights 0.02 MB, lab.ticks 0.01 MB
+s98_atlas_toy: no part 'no_such_atlas': 'recordings' or one of its atlases ['explore', 'throws', 'lab.heights', 'lab.ticks']
+no such world: 'no_such_world'
+N4   caught    part.py   a part written into a folder that holds the world (RFC-11) (13 s)  [first failure: test_a_part_is_not_written_into_a_folder_holding_the_world: AssertionError: AssertionError]
+N5   caught    plan.py   a part's key without part.py's hash (RFC-1) (2 s)  [first failure: test_a_split_world_is_one_entry_per_part_with_its_key_and_the_longest_go_first: AssertionError: AssertionError]
+N6   caught    plan.py   a forced re-record not passed to the parts (the reviewer's L5 on its changed line) (2 s)  [first failure: test_a_split_world_is_one_entry_per_part_with_its_key_and_the_longest_go_first: AssertionError: AssertionError]
+N7   caught    plan.py   a MINUTES key naming no entry not reported (RFC-6) (2 s)  [first failure: test_minutes_name_only_entries_and_every_part: AssertionError: AssertionError]
+N8   caught    plan.py   a split world's part without a MINUTES value not reported (RFC-6) (2 s)  [first failure: test_minutes_name_only_entries_and_every_part: AssertionError: AssertionError]
+N9   caught    plan.py   the part key's hash over no file (RFC-1) (2 s)  [first failure: test_a_parts_key_covers_part_py_and_a_whole_worlds_key_does_not: AssertionError: AssertionError]
+N10  caught    plan.py   the part key's hash over another file (RFC-1) (2 s)  [first failure: test_a_parts_key_covers_part_py_and_a_whole_worlds_key_does_not: AssertionError: AssertionError]
+s98_atlas_toy: /lf/rfc_scratch/test_a_part_is_not_w__qojw8w/rec/s98_atlas_toy already holds an index.json; a part is written into a folder without one
+s98_atlas_toy: /lf/rfc_scratch/test_a_part_is_not_w__qojw8w/rec/s98_atlas_toy already holds an index.json; a part is written into a folder without one
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: NOT merged
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: merged: 2 recordings, 4 atlases
+s98_atlas_toy: no part 'no_such_atlas': 'recordings' or one of its atlases ['explore', 'throws', 'lab.heights', 'lab.ticks']
+no such world: 'no_such_world'
+10 of 10 caught; after restoring every file: 0 failed; total 74 s

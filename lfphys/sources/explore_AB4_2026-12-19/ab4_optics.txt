@@ -1,0 +1,101 @@
+AB4 design 2026-12-19: ab4_optics.py (numpy 2.4.6 )
+====================================================================================================
+(R) S34: mirror coatings (Fresnel with the engine's complex indices)
+   aluminium (Rakic): 450 nm: R(0) 92.21 %, 45 deg s 94.47 p 89.24 mean 91.86 %; 550 nm: R(0) 91.57 %, 45 deg s 93.99 p 88.35 mean 91.17 %; 650 nm: R(0) 90.57 %, 45 deg s 93.26 p 86.97 mean 90.12 %
+   silver (Johnson & Christy): 450 nm: R(0) 98.02 %, 45 deg s 98.65 p 97.31 mean 97.98 %; 550 nm: R(0) 98.30 %, 45 deg s 98.81 p 97.64 mean 98.23 %; 650 nm: R(0) 98.98 %, 45 deg s 99.28 p 98.57 mean 98.93 %
+   gold (Johnson & Christy): 450 nm: R(0) 40.83 %, 45 deg s 53.97 p 29.13 mean 41.55 %; 550 nm: R(0) 79.23 %, 45 deg s 85.33 p 72.81 mean 79.07 %; 650 nm: R(0) 95.87 %, 45 deg s 97.11 p 94.31 mean 95.71 %
+   a back-silvered N-BK7 plate (stand-in glass), 4 mm, 45 deg, 550 nm, unpolarised: front surface 5.28 %, through the glass from the silver 87.62 %, the next ghost 4.195 %; front/main 0.0603; the beams 2.977 mm apart (2 t tan(theta_t) cos(theta_i)); silver behind glass R_s 97.95 %, R_p 97.32 %
+      plate 2 mm: the images 1.488 mm apart at 45 deg; at 10 deg 0.453 mm
+      plate 3 mm: the images 2.232 mm apart at 45 deg; at 10 deg 0.680 mm
+      plate 6 mm: the images 4.465 mm apart at 45 deg; at 10 deg 1.360 mm
+====================================================================================================
+(M) S34: a concave mirror R = -200 mm (the centre toward the light), clear diameter 50.8 mm, ideal reflector
+   sphere: h (mm) | focus shift toward the mirror (mm), exact rays | closed form
+        0.5 | 0.000312501 | 0.000312501  (diff 0.0e+00)
+        5.0 | 0.031264656 | 0.031264656  (diff 1.4e-14)
+       10.0 | 0.125234864 | 0.125234864  (diff 0.0e+00)
+       15.0 | 0.282442113 | 0.282442113  (diff 1.4e-14)
+       20.0 | 0.503781526 | 0.503781526  (diff 1.4e-14)
+       25.0 | 0.790526136 | 0.790526136  (diff 0.0e+00)
+       25.4 | 0.816338423 | 0.816338423  (diff 0.0e+00)
+   sphere: RMS spot at the paraxial focus 105.47 um, at the best plane 35.097 um (+0.5448 mm from the paraxial focus); Airy radius 1.32 um at 550 nm
+   paraboloid: the focus shift at h = 25.4 mm 0.00e+00 mm, at 10 mm 0.00e+00 mm (perfect on axis)
+   paraboloid: RMS spot at the paraxial focus 0.00 um, at the best plane 0.000 um (+0.0000 mm from the paraxial focus); Airy radius 1.32 um at 550 nm
+   field  5.0 deg: tangential focus 99.6195 mm (Coddington f cos a = 99.6195), sagittal 100.3820 mm (f / cos a = 100.3820); astigmatic difference 0.7625 mm
+   field 10.0 deg: tangential focus 98.4808 mm (Coddington f cos a = 98.4808), sagittal 101.5427 mm (f / cos a = 101.5427); astigmatic difference 3.0619 mm
+   field 20.0 deg: tangential focus 93.9693 mm (Coddington f cos a = 93.9693), sagittal 106.4178 mm (f / cos a = 106.4178); astigmatic difference 12.4485 mm
+====================================================================================================
+(P) S37: a 60-degree prism (the engine's glasses, n relative to air)
+   sio2_malitson  : n_d 1.45846; delta_min(d) 33.644 deg (closed form = trace to 1.1e-16 rad); at d's minimum: h-r spread 1.218 deg (21.3 mm at 1 m), F-C 0.567 deg; max |closed - trace| 2.2e-16 rad; d(delta)/d(lambda) at d 2.95 mdeg/nm; a 1 mm slit at 1 m spans 19.4 nm
+      deviations (deg) at d's minimum-deviation incidence: h 34.585, g 34.337, F 34.036, e 33.779, d 33.644, C 33.469, r 33.367
+   schott_n_bk7   : n_d 1.51680; delta_min(d) 38.647 deg (closed form = trace to 3.3e-16 rad); at d's minimum: h-r spread 1.537 deg (26.8 mm at 1 m), F-C 0.710 deg; max |closed - trace| 5.6e-16 rad; d(delta)/d(lambda) at d 3.67 mdeg/nm; a 1 mm slit at 1 m spans 15.6 nm
+      deviations (deg) at d's minimum-deviation incidence: h 39.841, g 39.523, F 39.139, e 38.816, d 38.647, C 38.429, r 38.304
+   schott_n_f2    : n_d 1.62005; delta_min(d) 48.197 deg (closed form = trace to 5.6e-16 rad); at d's minimum: h-r spread 3.873 deg (67.7 mm at 1 m), F-C 1.676 deg; max |closed - trace| 5.6e-16 rad; d(delta)/d(lambda) at d 8.42 mdeg/nm; a 1 mm slit at 1 m spans 6.8 nm
+      deviations (deg) at d's minimum-deviation incidence: h 51.318, g 50.405, F 49.388, e 48.592, d 48.197, C 47.712, r 47.445
+   schott_n_sf11  : n_d 1.78472; delta_min(d) 66.343 deg (closed form = trace to 4.4e-16 rad); at d's minimum: h-r spread 10.249 deg (180.8 mm at 1 m), F-C 4.001 deg; max |closed - trace| 6.7e-16 rad; d(delta)/d(lambda) at d 19.41 mdeg/nm; a 1 mm slit at 1 m spans 3.0 nm
+      deviations (deg) at d's minimum-deviation incidence: h 74.920, g 72.050, F 69.251, e 67.271, d 66.343, C 65.250, r 64.671
+   schott_n_sf66  : no symmetric passage at h (n sin(A/2) >= 1: total reflection at the second face); n_h 2.00920
+   schott_n_sf66  : n_d 1.92286; delta_min(d) 88.070 deg (closed form = trace to 2.4e-15 rad); at d's minimum: g-r spread nan deg (nan mm at 1 m), F-C 11.639 deg; max |closed - trace| nan rad; d(delta)/d(lambda) at d 45.62 mdeg/nm; a 1 mm slit at 1 m spans 1.3 nm
+      deviations (deg) at d's minimum-deviation incidence: g nan, F 97.287, e 90.393, d 88.070, C 85.647, r 84.462
+====================================================================================================
+(B) S37: the rainbow (water at 20 C by IAPWS R9-97; Descartes' rays of theories.approx.rainbow)
+   400 nm: n 1.34356; primary at 40.567 deg from the antisolar point (scattering angle 139.433), secondary at 53.621 deg
+   450 nm: n 1.33961; primary at 41.127 deg from the antisolar point (scattering angle 138.873), secondary at 52.608 deg
+   500 nm: n 1.33679; primary at 41.530 deg from the antisolar point (scattering angle 138.470), secondary at 51.880 deg
+   550 nm: n 1.33468; primary at 41.834 deg from the antisolar point (scattering angle 138.166), secondary at 51.331 deg
+   600 nm: n 1.33302; primary at 42.075 deg from the antisolar point (scattering angle 137.925), secondary at 50.897 deg
+   650 nm: n 1.33167; primary at 42.272 deg from the antisolar point (scattering angle 137.728), secondary at 50.541 deg
+   700 nm: n 1.33052; primary at 42.440 deg from the antisolar point (scattering angle 137.560), secondary at 50.238 deg
+   the primary bow 400-700 nm spans 1.873 deg, the secondary 3.382 deg (point rays; the Sun's 0.53 deg disc widens each colour); Alexander's band at 550 nm 9.497 deg wide
+-- a round flask: water sphere Ri = 40 mm inside a glass wall to Ro = 41.5 mm, glass n = 1.473 (constant, *estimate*); the primary bow's angle from the antisolar direction
+   450 nm: drop 41.127 deg; flask, reflected at water-glass 45.352 deg, at glass-air 42.181 deg (wall -> 0: 41.127); unpolarised R at the bow ray: water-glass 0.340 %, glass-air 8.89 %
+   550 nm: drop 41.834 deg; flask, reflected at water-glass 46.132 deg, at glass-air 42.946 deg (wall -> 0: 41.834); unpolarised R at the bow ray: water-glass 0.371 %, glass-air 9.05 %
+   650 nm: drop 42.272 deg; flask, reflected at water-glass 46.615 deg, at glass-air 43.420 deg (wall -> 0: 42.272); unpolarised R at the bow ray: water-glass 0.390 %, glass-air 9.15 %
+====================================================================================================
+(T) S38: a water (soap) film in air, normal incidence: reflectance and the reflected colour
+   d =     5 nm: R(550)  0.05 %, luminous R (6504 K)  0.05 %; colour 6504 K #05070b, 2856 K #090603
+   d =    10 nm: R(550)  0.20 %, luminous R (6504 K)  0.20 %; colour 6504 K #12161e, 2856 K #1b130b
+   d =    20 nm: R(550)  0.77 %, luminous R (6504 K)  0.76 %; colour 6504 K #29303e, 2856 K #392c1d
+   d =    50 nm: R(550)  3.93 %, luminous R (6504 K)  3.88 %; colour 6504 K #5d677b, 2856 K #7b603f
+   d =   100 nm: R(550)  7.88 %, luminous R (6504 K)  7.77 %; colour 6504 K #858684, 2856 K #ac7c41
+   d =   150 nm: R(550)  4.65 %, luminous R (6504 K)  4.73 %; colour 6504 K #876b29, 2856 K #a96200
+   d =   200 nm: R(550)  0.07 %, luminous R (6504 K)  0.53 %; colour 6504 K #4e0062, 2856 K #5e0131
+   d =   250 nm: R(550)  3.20 %, luminous R (6504 K)  3.07 %; colour 6504 K #006496, 2856 K #195e54
+   d =   300 nm: R(550)  7.75 %, luminous R (6504 K)  6.90 %; colour 6504 K #6a8958, 2856 K #917d25
+   d =   350 nm: R(550)  5.34 %, luminous R (6504 K)  5.25 %; colour 6504 K #996a2a, 2856 K #b96400
+   d =   400 nm: R(550)  0.29 %, luminous R (6504 K)  1.75 %; colour 6504 K #7f048d, 2856 K #99184a
+   d =   450 nm: R(550)  2.49 %, luminous R (6504 K)  2.73 %; colour 6504 K #006781, 2856 K #00594b
+   d =   500 nm: R(550)  7.51 %, luminous R (6504 K)  5.66 %; colour 6504 K #378732, 2856 K #5f7d00
+   d =   600 nm: R(550)  0.63 %, luminous R (6504 K)  2.95 %; colour 6504 K #923688, 2856 K #b33349
+   d =   800 nm: R(550)  1.10 %, luminous R (6504 K)  3.72 %; colour 6504 K #91516c, 2856 K #b24939
+   d =  1000 nm: R(550)  1.66 %, luminous R (6504 K)  4.01 %; colour 6504 K #835e62, 2856 K #9f592f
+   d =  1500 nm: R(550)  4.84 %, luminous R (6504 K)  4.09 %; colour 6504 K #6f676b, 2856 K #925c34
+   d =  3000 nm: R(550)  7.63 %, luminous R (6504 K)  4.03 %; colour 6504 K #69676b, 2856 K #896033
+====================================================================================================
+(G) S38: Young's slits and gratings
+   double slit lambda 632.8 nm, d 0.25 mm, L 1.0 m: fringe spacing 2.531 mm
+   double slit lambda 632.8 nm, d 0.25 mm, L 2.0 m: fringe spacing 5.062 mm
+   double slit lambda 632.8 nm, d 0.5 mm, L 1.0 m: fringe spacing 1.266 mm
+   double slit lambda 632.8 nm, d 0.5 mm, L 2.0 m: fringe spacing 2.531 mm
+   double slit lambda 650.0 nm, d 0.25 mm, L 1.0 m: fringe spacing 2.600 mm
+   double slit lambda 650.0 nm, d 0.25 mm, L 2.0 m: fringe spacing 5.200 mm
+   double slit lambda 650.0 nm, d 0.5 mm, L 1.0 m: fringe spacing 1.300 mm
+   double slit lambda 650.0 nm, d 0.5 mm, L 2.0 m: fringe spacing 2.600 mm
+   100 lines/mm at 632.8 nm (lambda/d 0.063): k=1: 3.628 deg, x 63.4 mm at 1 m, lambda by x/L 634.1 nm (+0.20 %); k=2: 7.271 deg, x 127.6 mm at 1 m, lambda by x/L 637.9 nm (+0.81 %); k=3: 10.943 deg, x 193.4 mm at 1 m, lambda by x/L 644.5 nm (+1.85 %); k=4: 14.662 deg, x 261.6 mm at 1 m, lambda by x/L 654.1 nm (+3.37 %); k=5: 18.445 deg, x 333.5 mm at 1 m, lambda by x/L 667.1 nm (+5.42 %); k=6: 22.314 deg, x 410.4 mm at 1 m, lambda by x/L 684.0 nm (+8.09 %); k=7: 26.293 deg, x 494.1 mm at 1 m, lambda by x/L 705.8 nm (+11.54 %); k=8: 30.414 deg, x 587.0 mm at 1 m, lambda by x/L 733.8 nm (+15.96 %); k=9: 34.717 deg, x 692.9 mm at 1 m, lambda by x/L 769.9 nm (+21.66 %); k=10: 39.257 deg, x 817.2 mm at 1 m, lambda by x/L 817.2 nm (+29.15 %); k=11: 44.113 deg, x 969.5 mm at 1 m, lambda by x/L 881.4 nm (+39.28 %); k=12: 49.408 deg, x 1167.0 mm at 1 m, lambda by x/L 972.5 nm (+53.69 %); k=13: 55.350 deg, x 1446.9 mm at 1 m, lambda by x/L 1113.0 nm (+75.88 %); k=14: 62.365 deg, x 1910.0 mm at 1 m, lambda by x/L 1364.3 nm (+115.59 %); k=15: 71.659 deg, x 3016.5 mm at 1 m, lambda by x/L 2011.0 nm (+217.79 %)
+   300 lines/mm at 632.8 nm (lambda/d 0.190): k=1: 10.943 deg, x 193.4 mm at 1 m, lambda by x/L 644.5 nm (+1.85 %); k=2: 22.314 deg, x 410.4 mm at 1 m, lambda by x/L 684.0 nm (+8.09 %); k=3: 34.717 deg, x 692.9 mm at 1 m, lambda by x/L 769.9 nm (+21.66 %); k=4: 49.408 deg, x 1167.0 mm at 1 m, lambda by x/L 972.5 nm (+53.69 %); k=5: 71.659 deg, x 3016.5 mm at 1 m, lambda by x/L 2011.0 nm (+217.79 %)
+   600 lines/mm at 632.8 nm (lambda/d 0.380): k=1: 22.314 deg, x 410.4 mm at 1 m, lambda by x/L 684.0 nm (+8.09 %); k=2: 49.408 deg, x 1167.0 mm at 1 m, lambda by x/L 972.5 nm (+53.69 %)
+   300 lines/mm, white light 400-700 nm: order 1 6.89-12.12 deg; order 2 13.89-24.83 deg; order 3 from 21.10 deg (orders 2 and 3 overlap: True)
+   600 lines/mm, white light 400-700 nm: order 1 13.89-24.83 deg; order 2 28.69-57.14 deg; order 3 from 46.05 deg (orders 2 and 3 overlap: True)
+   scalar efficiencies (closed forms): an amplitude grating of open fraction q: eta_m = q^2 sinc^2(m q); a sinusoidal phase grating of phase amplitude phi: eta_m = J_m(phi)^2
+     q = 0.5: eta_0 0.2500, eta_1 0.1013, eta_2 0.0000, eta_3 0.0113
+     q = 0.3: eta_0 0.0900, eta_1 0.0663, eta_2 0.0229, eta_3 0.0011
+     phi = 1.0: eta_0 0.5855, eta_1 0.1936, eta_2 0.0132, eta_3 0.0004
+     phi = 1.435: eta_0 0.3001, eta_1 0.3003, eta_2 0.0466, eta_3 0.0029
+     phi = 2.405: eta_0 0.0000, eta_1 0.2695, eta_2 0.1864, eta_3 0.0396
+====================================================================================================
+(Z) S38: polarisers (Jones matrices of core.optics.polarization) and Brewster's angle
+   ideal: one polariser 0.5000; two: 0 deg 0.50000 (closed 0.50000); 30 deg 0.37500 (closed 0.37500); 45 deg 0.25000 (closed 0.25000); 60 deg 0.12500 (closed 0.12500); 90 deg 0.00000 (closed 0.00000); crossed then a third at 45 deg between them: 0.12500 (without it 0.000000)
+   an H-sheet's typical k1, k2 (*estimate*): one polariser 0.3806; two: 0 deg 0.28880 (closed 0.28880); 30 deg 0.21683 (closed 0.21683); 45 deg 0.14486 (closed 0.14486); 60 deg 0.07288 (closed 0.07288); 90 deg 0.00091 (closed 0.00091); crossed then a third at 45 deg between them: 0.05079 (without it 0.000912)
+   N-BK7 at 450 nm: Brewster 56.751 deg, R_s 15.903 %, R_p 4.4e-33; at 50 deg the reflected light's degree of polarisation 0.9359
+   N-BK7 at 550 nm: Brewster 56.634 deg, R_s 15.604 %, R_p 0.0e+00; at 50 deg the reflected light's degree of polarisation 0.9379
+   N-BK7 at 650 nm: Brewster 56.564 deg, R_s 15.429 %, R_p 4.4e-33; at 50 deg the reflected light's degree of polarisation 0.9390

@@ -1,0 +1,46 @@
+{"check":"ru 1280x800 watch: every caption (4) is shown clear of the panels","ok":true,"bad":[]}
+{"check":"ru 1280x800 watch: every label inside the canvas and clear of the others","ok":false,"lab":[{"k":3,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.2221e-10,"thr":0.000013},{"name":"pair_pairs","v":4.9211e-7,"thr":0.000013}],"n":51}}]}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"sw":1280}
+{"check":"ru 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 closing: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"wallkind":"r25","how":"plug"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.6309e-10,"thr":0.000017},{"name":"triple_cross","v":-0.000006972,"thr":0.000017},{"name":"pair_pairs","v":0.000002627,"thr":0.000017}],"n":83}},{"v":{"wallkind":"r25","how":"plug"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"kf0","v":-0.0000145079,"thr":0.000017},{"name":"eps0","v":-0.0000145079,"thr":0.000017},{"name":"triple","v":1.2221e-10,"thr":0.000017}],"n":85}}]}
+{"check":"ru 1280x800 closing: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 1280x800 closing: no horizontal scroll","ok":true,"sw":1280}
+{"check":"ru 1280x800 closing: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 width: at all 7 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"size":"0.5"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":2.0203e-8,"thr":0.000097},{"name":"pair_pairs","v":0.000096605,"thr":0.000097}],"n":72}},{"v":{"size":"0.5"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.8541e-9,"thr":0.000097},{"name":"triple_cross","v":-0.000066675,"thr":0.000097},{"name":"pair_pairs","v":0.000013084,"thr":0.000097}],"n":72}}]}
+{"check":"ru 1280x800 width: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 1280x800 width: no horizontal scroll","ok":true,"sw":1280}
+{"check":"ru 1280x800 width: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 wall: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"height":"1.5","thick":"0.8"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.3745e-10,"thr":0.000021},{"name":"triple_cross","v":-0.000003572,"thr":0.000021},{"name":"pair_pairs","v":0.0000018545,"thr":0.000021}],"n":76}},{"v":{"height":"1.5","thick":"0.8"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.004e-10,"thr":0.000021},{"name":"triple_cross","v":0.00001997,"thr":0.000021},{"name":"pair_pairs","v":4.6564e-7,"thr":0.000021}],"n":78}}]}
+{"check":"ru 1280x800 wall: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 1280x800 wall: no horizontal scroll","ok":true,"sw":1280}
+{"check":"ru 1280x800 wall: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 window: at all 21 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"vb":"0","awin":"0.5"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":2.3454e-8,"thr":0.000077},{"name":"pair_pairs","v":0.000049513,"thr":0.000077}],"n":82}},{"v":{"vb":"0","awin":"0.5"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.1766e-8,"thr":0.000077},{"name":"pair_pairs","v":0.0000067383,"thr":0.000077}],"n":82}}]}
+{"check":"ru 1280x800 window: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 1280x800 window: no horizontal scroll","ok":true,"sw":1280}
+{"check":"ru 1280x800 window: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch: every caption (4) is shown clear of the panels","ok":true,"bad":[]}
+{"check":"ru 390x844 watch: every label inside the canvas and clear of the others","ok":false,"lab":[{"k":3,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.2221e-10,"thr":0.000013},{"name":"pair_pairs","v":4.9211e-7,"thr":0.000013}],"n":41}}]}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 closing: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"wallkind":"r25","how":"plug"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.6309e-10,"thr":0.000017},{"name":"triple_cross","v":-0.000006972,"thr":0.000017},{"name":"pair_pairs","v":0.000002627,"thr":0.000017}],"n":51}},{"v":{"wallkind":"r25","how":"plug"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"kf0","v":-0.0000145079,"thr":0.000017},{"name":"eps0","v":-0.0000145079,"thr":0.000017},{"name":"triple","v":1.2221e-10,"thr":0.000017}],"n":51}}]}
+{"check":"ru 390x844 closing: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 390x844 closing: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":67,"bottom":547},"stage":{"top":67,"bottom":664},"ctl":{"top":676,"bottom":752.78125},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"ru 390x844 closing: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 closing: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 width: at all 7 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"size":"0.5"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":2.0203e-8,"thr":0.000097},{"name":"pair_pairs","v":0.000096605,"thr":0.000097}],"n":47}},{"v":{"size":"0.5"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.8541e-9,"thr":0.000097},{"name":"triple_cross","v":-0.000066675,"thr":0.000097},{"name":"pair_pairs","v":0.000013084,"thr":0.000097}],"n":47}}]}
+{"check":"ru 390x844 width: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 390x844 width: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":1,"bottom":481},"stage":{"top":1,"bottom":583},"ctl":{"top":595,"bottom":752.59375},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"ru 390x844 width: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 width: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 wall: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"height":"1.5","thick":"0.8"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.3745e-10,"thr":0.000021},{"name":"triple_cross","v":-0.000003572,"thr":0.000021},{"name":"pair_pairs","v":0.0000018545,"thr":0.000021}],"n":48}},{"v":{"height":"1.5","thick":"0.8"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.004e-10,"thr":0.000021},{"name":"triple_cross","v":0.00001997,"thr":0.000021},{"name":"pair_pairs","v":4.6564e-7,"thr":0.000021}],"n":48}}]}
+{"check":"ru 390x844 wall: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 390x844 wall: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":89,"bottom":569},"stage":{"top":89,"bottom":671},"ctl":{"top":683,"bottom":752.59375},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"ru 390x844 wall: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 wall: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 window: at all 21 points and three positions each the labels are inside and apart, the panels inside","ok":false,"bad":[{"v":{"vb":"0","awin":"0.5"},"f":0,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":2.3454e-8,"thr":0.000077},{"name":"pair_pairs","v":0.000049513,"thr":0.000077}],"n":49}},{"v":{"vb":"0","awin":"0.5"},"f":0.5,"lo":{"ok":false,"out":[],"lap":[],"cut":[],"below":[{"name":"triple","v":1.1766e-8,"thr":0.000077},{"name":"pair_pairs","v":0.0000067383,"thr":0.000077}],"n":49}}]}
+{"check":"ru 390x844 window: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"ru 390x844 window: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":0,"bottom":480},"stage":{"top":0,"bottom":597},"ctl":{"top":601,"bottom":758.59375},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"ru 390x844 window: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 window: no page error","ok":true,"errs":[]}
+10 failed
+exit 1

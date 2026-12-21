@@ -1,0 +1,33 @@
+amplitude reflection |r| of an absorbing face at normal incidence; E/E0 = 0.6 0.8 0.9 1 1.1 1.2 1.4
+prototype S1, low (quadratic, 6 lambda, 2 E0):
+   transfer matrices sqrt(R): 4.88e-04 2.75e-04 2.17e-04 1.76e-04 1.45e-04 1.22e-04 8.97e-05
+   run, |a-/a+| on a line:    5.14e-04 2.74e-04 2.17e-04 1.76e-04 1.45e-04 1.22e-04 8.79e-05   (norm left 9.5e-12)
+   Born, face term:           4.89e-04 2.75e-04 2.17e-04 1.76e-04 1.45e-04 1.22e-04 8.97e-05
+prototype S1, high (quadratic, ~7 lambda, 2 E0):
+   transfer matrices sqrt(R): 3.59e-04 2.02e-04 1.60e-04 1.29e-04 1.07e-04 8.97e-05 6.59e-05
+   run, |a-/a+| on a line:    3.32e-04 2.02e-04 1.60e-04 1.29e-04 1.07e-04 8.95e-05 6.62e-05   (norm left 4.4e-13)
+   Born, face term:           3.59e-04 2.02e-04 1.60e-04 1.29e-04 1.07e-04 8.97e-05 6.59e-05
+F3 (power 4, 8 lambda, 4 E0):
+   transfer matrices sqrt(R): 1.10e-06 4.59e-07 3.22e-07 2.35e-07 1.77e-07 1.36e-07 8.56e-08
+   run, |a-/a+| on a line:    2.89e-05 4.65e-07 3.33e-07 2.28e-07 1.80e-07 1.69e-07 1.55e-06   (norm left 1.0e-18)
+   Born, face term:           1.09e-06 4.59e-07 3.22e-07 2.35e-07 1.77e-07 1.36e-07 8.56e-08
+F3 variant (power 4, 10 lambda, 4 E0):
+   transfer matrices sqrt(R): 4.46e-07 1.88e-07 1.32e-07 9.62e-08 7.23e-08 5.57e-08 3.51e-08
+   run, |a-/a+| on a line:    2.97e-05 1.66e-07 1.43e-07 8.94e-08 6.21e-08 5.17e-08 1.57e-06   (norm left 1.5e-17)
+   Born, face term:           4.46e-07 1.88e-07 1.32e-07 9.62e-08 7.23e-08 5.57e-08 3.51e-08
+F3 variant (power 6, 8 lambda, 4 E0):
+   transfer matrices sqrt(R): 1.54e-06 9.23e-08 2.51e-08 6.45e-09 1.56e-09 8.47e-10 4.62e-10
+   run, |a-/a+| on a line:    2.90e-05 1.33e-07 2.38e-08 4.50e-09 1.03e-08 3.48e-08 1.60e-06   (norm left 2.2e-16)
+   Born, face term:           5.38e-09 1.70e-09 1.06e-09 6.97e-10 4.76e-10 3.36e-10 1.82e-10
+F3 variant (power 4, 8 lambda, 2 E0):
+   transfer matrices sqrt(R): 5.40e-07 2.28e-07 1.61e-07 1.23e-07 8.80e-08 5.37e-08 6.05e-08
+   run, |a-/a+| on a line:    2.94e-05 2.39e-07 1.70e-07 1.14e-07 8.46e-08 9.70e-08 1.57e-06   (norm left 3.6e-18)
+   Born, face term:           5.44e-07 2.29e-07 1.61e-07 1.17e-07 8.83e-08 6.80e-08 4.28e-08
+oblique incidence (layer_reflection, sqrt(R)) at E0, theta from the layer's normal:
+   theta/deg:        0       30       45       60       65       70       75       80
+   prototype S1, low (quadratic, 6 lambda,  1.8e-04  3.1e-04  7.0e-04  2.6e-03  5.4e-03  4.3e-02  1.4e-01  3.2e-01
+   prototype S1, high (quadratic, ~7 lambda 1.3e-04  2.3e-04  5.2e-04  2.2e-03  2.0e-03  2.5e-02  1.1e-01  2.9e-01
+   F3 (power 4, 8 lambda, 4 E0)             2.3e-07  5.5e-07  1.3e-06  2.2e-04  1.4e-03  8.6e-03  4.3e-02  1.7e-01
+   F3 variant (power 4, 10 lambda, 4 E0)    9.6e-08  2.3e-07  7.8e-07  3.3e-05  2.9e-04  2.6e-03  1.9e-02  1.2e-01
+   F3 variant (power 6, 8 lambda, 4 E0)     6.4e-09  1.8e-07  7.1e-06  5.7e-04  2.6e-03  1.1e-02  4.4e-02  1.6e-01
+   F3 variant (power 4, 8 lambda, 2 E0)     1.2e-07  2.8e-07  8.9e-07  5.0e-05  4.4e-04  3.5e-03  2.4e-02  1.3e-01

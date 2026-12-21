@@ -1,0 +1,5 @@
+plan_matrix_stale.json: 1 line(s) of JSON, 44 entries (18 parts), force [False], artifact names unique True, cache keys that are a prefix of another 0, longest cache key 67, part key suffixes ['18edc19d']
+  against the reviewed matrix: same entries True, same order True, whole worlds differing (force aside) [], every part's key = the reviewed key + '.<part hash>' True
+plan_matrix_all.json: 1 line(s) of JSON, 44 entries (18 parts), force [True], artifact names unique True, cache keys that are a prefix of another 0, longest cache key 67, part key suffixes ['18edc19d']
+  against the reviewed matrix: same entries True, same order True, whole worlds differing (force aside) [], every part's key = the reviewed key + '.<part hash>' True
+OK

@@ -1,0 +1,18 @@
+M1	engine/kit.py	the coil's own mass 20 % heavier (the review's 10 → 12 g)
+M2	engine/kit.py	an initial tension of 0.01 N (the review's 0.20 → 0.19 N)
+M3	engine/worlds.py	the strobe's support displacement subtracted again (E-1's error)
+M4	engine/worlds.py	the power balance's tolerance made vacuous
+M5	engine/kit.py	the thread 0.30 → 0.32 mm
+M6	engine/kit.py	the sweep's span 0.6–1.6 → 0.7–1.4
+M7	engine/kit.py	Q_eff 5 % high
+M8	engine/worlds.py	the screen's lag readout 10° low
+M9	engine/worlds.py	the release's setting error biased upwards
+M10	viz.py	lab part 1 stopped at the 10th period
+M11	engine/kit.py	the thread massless again (S-1)
+M12	engine/worlds.py	the ruler reads from the closed coil, not from the unloaded spring's end (S-2)
+M13	engine/worlds.py	the plates' window around a point's KC (S-4)
+M14	engine/worlds.py	the refusal's time from the HB start again, not from rest (N-2)
+M15	engine/worlds.py	the power readout the motor's again (N-1)
+M16	engine/kit.py	every spring close-wound to the engine (352 10's open coil lost; S-2: its photograph)
+M17	engine/worlds.py	the tank's walls' estimate (S-5)
+M18	engine/kit.py	LD's measured unloaded length of 352 07 off by 2 mm (S-2)

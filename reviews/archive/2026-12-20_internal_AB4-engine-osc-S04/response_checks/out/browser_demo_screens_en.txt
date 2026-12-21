@@ -1,0 +1,509 @@
+{"check":"en s04_circular_motion has its screens, recordings and atlases","ok":true}
+{"check":"en 1280x800 tabs","ok":true,"tabs":["▷ Watch","◎ Conical pendulum","◎ Cut the thread","✎ Lab work"],"want":["Watch","Conical pendulum","Cut the thread","Lab work"]}
+{"check":"en 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"2","step":"1"}]}
+{"check":"en 1280x800 explore: a readout is «—» before its event","ok":true,"ro":"T_turn","before":"—"}
+{"check":"en 1280x800 explore: the readout «T_turn» is filled once its event is reached","ok":true,"after":"1.362 s"}
+{"check":"en 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"en 1280x800 explore: an overlay toggles (velocity)","ok":true}
+{"check":"en 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"en 1280x800 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":1,"v":0.5,"clock":90.48619999985777,"vt":"0.5 m"}
+{"check":"en 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,14,14,15,9,8,8]}
+{"check":"en 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 the tab is in the address","ok":true}
+{"check":"en 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 «cut» tabs","ok":true,"tabs":["▷ Watch","◎ Conical pendulum","◎ Cut the thread","✎ Lab work"],"want":["Watch","Conical pendulum","Cut the thread","Lab work"]}
+{"check":"en 1280x800 «cut» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"en 1280x800 «cut» explore: a readout is «—» before its event","ok":true,"ro":"v_cut","before":"—"}
+{"check":"en 1280x800 «cut» explore: the readout «v_cut» is filled once its event is reached","ok":true,"after":"0.9250 m/s"}
+{"check":"en 1280x800 «cut» circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 «cut» explore: earlier shots stay as traces (at most 3)","ok":true,"traces":2}
+{"check":"en 1280x800 «cut» explore: an overlay toggles (velocity)","ok":true}
+{"check":"en 1280x800 «cut» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"en 1280x800 «cut» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":180,"v":270,"clock":3.490949999988077,"vt":"270°"}
+{"check":"en 1280x800 «cut» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 1280x800 «cut» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[10,8,8,12,12,13,15,11,11,10,10]}
+{"check":"en 1280x800 «cut» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 «cut» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with "}
+{"check":"en 1280x800 «cut» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «cut» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «cut» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «cut» explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «cut» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «cut» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «cut» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «cut» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «cut» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «cut» the tab is in the address","ok":true}
+{"check":"en 1280x800 «cut» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"en 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (4 tabs, 2 Explore)","ok":true,"has":true,"shown":false,"value":"cone","on":true,"text":"◎ Explore: Conical pendulum","options":[["cone","◎ Explore: Conical pendulum"],["cut","◎ Explore: Cut the thread"]],"exTabs":["watch","cone","cut","lab"],"inBar":false,"screen":"cone"}
+{"check":"en 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"cone","on":true,"text":"◎ Conical pendulum","options":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cone"}
+{"check":"en 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 F3-1: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 1280x800 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"en 1280x800 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 1280x800 explore (server): an off-grid value (l_m 0.75) is computed live","ok":true,"cpuPt":4}
+{"check":"en 1280x800 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with the laws\n\n≈ the point ball's formula 2π√(h/g)\nthis pendulum's circle without air drag takes 1.663008 s a turn (closed form 2π/φ̇ with the ball's own moment of inertia, the air's buoyancy and the air i","lp":{"key":"d19e89cf8a51c49e","code":"5770f4f255c5","made":"2026-12-20T15:10:40+00:00","source":"computed"}}
+{"check":"en 1280x800 explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «cut» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 1280x800 «cut» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":90,"want":180,"st1":{"v":180,"shown":180,"live":false,"focus":true},"st2":{"v":90,"shown":90,"live":false}}
+{"check":"en 1280x800 «cut» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 1280x800 «cut» explore (server): an off-grid value (mark_deg 135) is computed live","ok":true,"cpuPt":0}
+{"check":"en 1280x800 «cut» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with the laws\n\n≈ the point ball's formula 2π√(h/g)\nthis pendulum's circle without air drag takes 1.357938 s a turn (closed form 2π/φ̇ with the ball's own moment of inertia, the air's buoyancy and the air i","lp":{"key":"53e14c3c3f134312","code":"5770f4f255c5","made":"2026-12-20T15:11:19+00:00","source":"computed"}}
+{"check":"en 1280x800 «cut» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «cut» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «cut» explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «cut» explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «cut» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «cut» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «cut» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «cut» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «cut» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"en 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"en 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"en 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 1280x800 watch: the caption as of chapter 0","ok":true,"got":"A steel ball on a thread of 0.5 m is started on a circle of 0.20 m at the speed of a steady circle.","want":"A steel ball on a thread of 0.5 m is started on a circle of 0.20 m at the speed of a steady circle."}
+{"check":"en 1280x800 watch: the caption as of chapter 1","ok":true,"got":"One turn: 1.3581 s. Its thread pulls it towards the axis: the tension's horizontal part is the centripetal force.","want":"One turn: 1.3581 s. Its thread pulls it towards the axis: the tension's horizontal part is the centripetal force."}
+{"check":"en 1280x800 watch: the caption as of chapter 2","ok":true,"got":"The air takes the ball's energy: the circle shrinks, the ball sinks lower and turns a little slower.","want":"The air takes the ball's energy: the circle shrinks, the ball sinks lower and turns a little slower."}
+{"check":"en 1280x800 watch: the caption as of chapter 3","ok":true,"got":"After 20 turns in still air (the model's): r = 0.1936 m (−3.22 %); the thread took 26 % of the energy lost.","want":"After 20 turns in still air (the model's): r = 0.1936 m (−3.22 %); the thread took 26 % of the energy lost."}
+{"check":"en 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 27.30 s · real time · 27.30 s / 28.95 s"}
+{"check":"en 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0.00 s · real time · 0.00 s / 28.95 s","world 1.40 s · real time · 1.40 s / 28.95 s","world 14.00 s · real time · 14.00 s / 28.95 s","world 27.30 s · real time · 27.30 s / 28.95 s","world 28.95 s · real time · 28.95 s / 28.95 s","world 0.00 s · slow motion ×4 · 0.00 s / 28.95 s"]}
+{"check":"en 1280x800 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"wood","fastId":"cut","st":{"rec":"cut","sel":"cut","story":true}}
+{"check":"en 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"This recording could not be loaded: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"en 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← School\n·\nMotion in a circle: the conical pendulum\n▷ Watch\n◎ Conical pendulum\n◎ Cut the thread\n✎ Lab work\nHow we know this is right\nEN | RU\n◐\n?\n1\n2\nPart 1 of 2"}
+{"check":"en 1280x800 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Nothing to measure yet: “Light gate: its timer's last period” has not been reached at this moment"}
+{"check":"en 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":0.2,"launched":null},"moved":{"v":0.25,"launched":null,"playing":false}}
+{"check":"en 1280x800 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":1441.2999999523163,"t":2.938}}
+{"check":"en 1280x800 lab part 1: «Measure» records the stopwatch's reading in «tn»","ok":true,"got":{"v":2.94,"e":0.1},"sw":2.938}
+{"check":"en 1280x800 lab part 1: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["0.1: Measured: row 1. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty","0.15: Measured: row 2. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty","0.2: Measured: row 3. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty","0.25: Measured: row 4. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty"]}
+{"check":"en 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Row 4 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty"}
+{"check":"en 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\t0.1\t0.5\tsteel\t0.1000 ± 0.0005\t0.5230 ± 0.0005\t0.490 ± 0.001\t10\t—\t—\na column it needs is empty\n\t1.4040 ± 0.0005\t0.06735 ± 0.00001\t—\na column it needs is empty\n\t0.13488 ± 0.00068\t0.13492 ± 0.00073\t0.12640 ± 0.00064\t\t✕"}
+{"check":"en 1280x800 lab part 1: each row shows its set-up (r_m, l_m, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Radius of the circle, m","Length to the ball's centre, m","Ball","r, m"],"wantHead":["Radius of the circle, m","Length to the ball's centre, m","Ball"],"bad":[],"csvHead":["Radius of the circle, m","Length to the ball's centre, m","Ball","r, m"]}
+{"check":"en 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Radius of the circle, m","Length to the ball's centre, m","Ball","r, m"],"bad":[]}
+{"check":"en 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («l_m») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 4 of 5 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 3 of 5 rows (the set-up chosen above, the rows ticked «in the fit»)","k":4,"n":5}
+{"check":"en 1280x800 lab part 1: law 1's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 1.0004 ± 0.0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"en 1280x800 lab part 1: law 2's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 1.0004 ± 0.0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"en 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 1: the plot is drawn","ok":true,"colours":84}
+{"check":"en 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["0.1","0.5","steel","0.1","0.0005","0.523","0.0005","0.49","0.001","10","0","","","","","1.404","0.0005","0.06735","0.00001","","","0.13488483381087985","0.0006815270346429575","0.13491579489795918","0.0007288839583658293","0.12640294359464627","0.0006437379474729507"]}
+{"check":"en 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s the ball starts on the circle r₀ = 0.250 m at 1.1900 m/s: the steady speed of this pendulum without air drag"}]}
+{"check":"en 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"r_m","top":51,"bottom":138,"H":800,"seen":true},{"what":"l_m","top":152,"bottom":239,"H":800,"seen":true},{"what":"ball","top":253,"bottom":313,"H":800,"seen":true},{"what":"n_turns","top":327,"bottom":414,"H":800,"seen":true},{"what":"measure","top":480,"bottom":524,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":3,"before0":0,"n":3,"said":["0.3: Measured: row 1","0.5: Measured: row 2","1: Measured: row 3"]}
+{"check":"en 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":3,"rows2":3,"m2":"Row 3 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\t0.3\t0.4\tsteel\t0.1200 ± 0.0005\t0.2750 ± 0.0005\t0.06735 ± 0.00001\t0.28 ± 0.01\t0.72 ± 0.01\t0.2885 ± 0.0013\t\t✕"}
+{"check":"en 1280x800 lab part 2: each row shows its set-up (l_m, r_rel, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Length to the ball's centre, m","Radius / length","Ball","r, m"],"wantHead":["Length to the ball's centre, m","Radius / length","Ball"],"bad":[],"csvHead":["Length to the ball's centre, m","Radius / length","Ball","r, m"]}
+{"check":"en 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Length to the ball's centre, m","Radius / length","Ball","r, m"],"bad":[]}
+{"check":"en 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 2: the rows of the plot and the fit chosen by the set-up («r_rel») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 3 of 4 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 2 of 4 rows (the set-up chosen above, the rows ticked «in the fit»)","k":3,"n":4}
+{"check":"en 1280x800 lab part 2: law 1's plot (Fp against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 0.971 ± 0.020","res":{"birge":0.015523229813907628,"unit":false,"p":0.9997590583672431},"wantLines":[1]}
+{"check":"en 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 2: the plot is drawn","ok":true,"colours":77}
+{"check":"en 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s the ball starts on the circle r₀ = 0.400 m at 1.3088 m/s: the steady speed of this pendulum without air drag"}]}
+{"check":"en 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"l_m","top":51,"bottom":138,"H":800,"seen":true},{"what":"r_rel","top":152,"bottom":239,"H":800,"seen":true},{"what":"ball","top":253,"bottom":313,"H":800,"seen":true},{"what":"measure","top":333,"bottom":377,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"en 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «cone» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 1280x800 explore «cone» (EX2): the compound control «ball» names its values","ok":true,"names":["steel","wood"]}
+{"check":"en 1280x800 explore «cone» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0,"r_rel":0.4,"n_turns":0,"cut":false,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"en 1280x800 explore «cone» (EX2): the passport names the parameters «ball» set","ok":true,"setNames":["The ball"],"dr":"d\nEvents: 1\nWhere these data come from\n\nComputed by the engine when the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nLength to the ball's centre 0.5 m, Radius / length 0.4, Ball wood (The ball wooden ball, 25.4 mm, 6.0 g)\nPoint's index\n9 / 18\nAtlas\ncone · key e9cd916d3c825686\nCode\n5770f4f255c5\nRandom seed\n1\nThe atlas was built\n2026-12-20 14:59:21 UTC"}
+{"check":"en 1280x800 explore «cone» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"T_turn":"Turn T 1.390 s","v":"Speed v 0.6337 m/s","r":"Radius r 0.1400 m","h":"Height h 0.4800 m","tension":"Tension 0.06133 N","F_turn":"m·4π²r/T² 0.017413 N (m·g·r/h 0.017451 N)"}
+{"check":"en 1280x800 explore «cone» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «cone» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «cone» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «cone» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «cone» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «cone» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «cone» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «cone» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «cone» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «cone» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «cone» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «cut» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · slow motion ×4 · 0.00 s / 2.77 s","l2":"world 0.00 s · slow motion ×16 · 0.00 s / 2.77 s"}
+{"check":"en 1280x800 explore «cut» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":0.25}
+{"check":"en 1280x800 explore «cut» (EX2): the compound control «ball» names its values","ok":true,"names":["steel","wood"]}
+{"check":"en 1280x800 explore «cut» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0.2,"r_rel":0,"n_turns":0,"cut":true,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"en 1280x800 explore «cut» (EX2): the passport names the parameters «ball» set","ok":true,"setNames":["The ball"],"dr":"ysics of this world\nEvents: 1\nWhere these data come from\n\nComputed by the engine when the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nRadius of the circle 0.2 m, Mark 90°, Ball wood (The ball wooden ball, 25.4 mm, 6.0 g)\nPoint's index\n11 / 16\nAtlas\ncut · key 3f93a32093316c06\nCode\n5770f4f255c5\nRandom seed\n1\nThe atlas was built\n2026-12-20 14:59:27 UTC"}
+{"check":"en 1280x800 explore «cut» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"en 1280x800 explore «cut» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «cut» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «cut» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «cut» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «cut» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «cut» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «cut» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «cut» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «cut» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «cut» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «cut» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"},{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"}]}
+{"check":"en 1280x800 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"en 1280x800 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"en 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":11,"evs":[{"mono":true,"text":"0 s the ball starts on the circle r₀ = 0.250 m at 1.1900 m/s: the steady speed of this pendulum without air drag"},{"mono":true,"text":"1.31 s the ball interrupts the light gate's beam (pass 1): the timer starts"},{"mono":true,"text":"1.32 s turn 1: 1.3202 s (the ball's centre back over the start's mark); r = 0.2495 m"}],"nCk":11,"nEv":23}
+{"check":"en 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"slope_point","text":"slope of m·4π²r/T² (light gate), N against m·g·r/h, N: 1; slope of m·4π²r/T² against m·g·r/hthe formula of a point ball circling steadily without air: tan θ = r/h and T = 2π√(h/g), so m·4π²r/T² = m·g·r/h and the line through the origin has the slope 1"},{"law":"slope_bench","text":"slope of m·4π²r/T² (light gate), N against m·g·r/h, N: 0.999672; slope of m·4π²r/T² against m·g·r/hcomputed by the engine: the light gate's first period (the second turn) on 15 of the 16 set-ups (on the others the ball's second pass misses the beam), with r the paper circle's radius and h the cone's height when the gate reads: the line through the origin has the slope 0.99967; the set-ups' own ratios lie between 0.99089 and 0.99977 (the ball's size, the air's buoyancy and the air it carries along, the drag during the turns)"}],"want":2}
+{"check":"en 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 2 (EX2): the fit «line0» of Fp against Fh on the counted and computed columns","ok":true,"params":{"b":0.9705052910429225},"s":{"b":0.02008950126378629}}
+{"check":"en 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":11,"evs":[{"mono":true,"text":"0 s the ball starts on the circle r₀ = 0.400 m at 1.3088 m/s: the steady speed of this pendulum without air drag"},{"mono":true,"text":"1.91 s the ball interrupts the light gate's beam (pass 1): the timer starts"},{"mono":true,"text":"1.92 s turn 1: 1.9206 s (the ball's centre back over the start's mark); r = 0.3983 m"}],"nCk":11,"nEv":25}
+{"check":"en 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"pull_slope","text":"slope of F, pulling sideways, N against m·g·r/h, N: 1; slope of the pull against m·g·r/hthe formula of the ball held at rest on the circle: the pull is (m − m_air)·g·r/h, so against m·g·r/h the slope is 1 − ρ_air/ρ_ball: 0.99985 for the steel ball, 0.99828 for the wooden one (the air's buoyancy); 1 without air"}],"want":1}
+{"check":"en 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"steel","n_turns":10},"shown":{"n_turns":10,"ball":"steel","l_m":0.5,"r_m":0.2}},"want":{"ball":"steel","l_m":0.5,"n_turns":10}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=grade9&lang=en"}
+{"check":"en 1280x800 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant grade9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=light opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"wood","n_turns":10},"shown":{"n_turns":10,"ball":"wood","l_m":0.5,"r_m":0.2}},"want":{"ball":"wood","l_m":0.5,"r_m":0.2}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=light&lang=en"}
+{"check":"en 1280x800 lab variant light: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant light: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant light: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant light: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant light: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant light: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant light: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant light: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant light: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"en task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"en task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"en task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Instruments: Ruler: the paper circle's radius — division 0.001 m, error ±0.0005 m; Ruler: the pivot above the paper — division 0.001 m, error ±0.0005 m; Ruler: the pivot above the ball's centre — division 0.001 m, error ±0.001 m (the centre of a moving ball sighted against the ruler: about one divis"}
+{"check":"en worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":3,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[16,16],"want":16}
+{"check":"en task sheet: no Cyrillic but the programme's own wording","ok":true}
+{"check":"en task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"en worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":3,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet part stack","sheet part"]}
+{"check":"en worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"en worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Computed for this bench\n\nThe world's own values for this bench, from its laws: what a measurement done the right way comes to. Everyone sees them in Lab work's drawer «How we know this is right».\n\nCentripetal force\nslope of m·4π²r/T² (light gate), N against m·g·r/h, N: 1; slope of m·4π²r/T² against ","nLaws":3}
+{"check":"en worksheet variant grade9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"en worksheet variant grade9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant grade9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nGrade 9: the period and the radius of a steel ball's circle (grade9)\nGrade 10: the light ball loses its circle (light)\nComputed for this bench\nRestor"}
+{"check":"en task sheet variant grade9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: Length to the ball's centre 0.5 m, Ball steel, Turns timed 10"],"miss":[],"head":"Variant: Grade 9: the period and the radius of a steel ball's circle"}
+{"check":"en worksheet variant light: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"en worksheet variant light: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant light: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nGrade 9: the period and the radius of a steel ball's circle (grade9)\nGrade 10: the light ball loses its circle (light)\nComputed for this bench\nRestor"}
+{"check":"en task sheet variant light: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: Radius of the circle 0.2 m, Length to the ball's centre 0.5 m, Ball wood"],"miss":[],"head":"Variant: Grade 10: the light ball loses its circle"}
+{"check":"en worksheet: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 tabs","ok":true,"tabs":["▷ Watch","◎ Conical pendulum","✎ Lab work"],"want":["Watch","Conical pendulum","Lab work"]}
+{"check":"en 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"2","step":"1"}]}
+{"check":"en 390x844 explore: a readout is «—» before its event","ok":true,"ro":"T_turn","before":"—"}
+{"check":"en 390x844 explore: the readout «T_turn» is filled once its event is reached","ok":true,"after":"1.362 s"}
+{"check":"en 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"en 390x844 explore: an overlay toggles (velocity)","ok":true}
+{"check":"en 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"en 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":1,"v":0.5,"clock":90.12840000014619,"vt":"0.5 m"}
+{"check":"en 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,14,14,15,9,8,8]}
+{"check":"en 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 the tab is in the address","ok":true}
+{"check":"en 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 «cut» tabs","ok":true,"tabs":["▷ Watch","◎ Cut the thread","✎ Lab work"],"want":["Watch","Cut the thread","Lab work"]}
+{"check":"en 390x844 «cut» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"en 390x844 «cut» explore: a readout is «—» before its event","ok":true,"ro":"v_cut","before":"—"}
+{"check":"en 390x844 «cut» explore: the readout «v_cut» is filled once its event is reached","ok":true,"after":"0.9250 m/s"}
+{"check":"en 390x844 «cut» circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 «cut» explore: earlier shots stay as traces (at most 3)","ok":true,"traces":2}
+{"check":"en 390x844 «cut» explore: an overlay toggles (velocity)","ok":true}
+{"check":"en 390x844 «cut» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"en 390x844 «cut» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":180,"v":270,"clock":3.4681249999880706,"vt":"270°"}
+{"check":"en 390x844 «cut» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 «cut» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 «cut» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[10,8,8,12,12,13,15,11,11,10,10]}
+{"check":"en 390x844 «cut» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 «cut» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with "}
+{"check":"en 390x844 «cut» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «cut» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «cut» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «cut» explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «cut» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «cut» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «cut» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «cut» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «cut» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «cut» the tab is in the address","ok":true}
+{"check":"en 390x844 «cut» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"en 390x844 F3-1: the Explore screens fold into the select at 390 px (4 tabs, 2 Explore)","ok":true,"has":true,"shown":true,"value":"cone","on":true,"text":"◎ Conical pendulum","options":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cone"}
+{"check":"en 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]],"want":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]]}
+{"check":"en 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"cone","on":true,"text":"◎ Conical pendulum","options":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cone"}
+{"check":"en 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"cut","on":true,"text":"◎ Cut the thread","options":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cut"}
+{"check":"en 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":105.970703125,"box":157}
+{"check":"en 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Explore","options":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"en 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"cut","on":true,"text":"◎ Cut the thread","options":[["cone","◎ Conical pendulum"],["cut","◎ Cut the thread"]],"exTabs":["watch","lab"],"inBar":true,"screen":"cut"}
+{"check":"en 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"cut","on":true,"text":"◎ Explore: Cut the thread","options":[["cone","◎ Explore: Conical pendulum"],["cut","◎ Explore: Cut the thread"]],"exTabs":["watch","cone","cut","lab"],"inBar":false,"screen":"cut"}
+{"check":"en 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 F3-1: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"en 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 390x844 explore (server): an off-grid value (l_m 0.75) is computed live","ok":true,"cpuPt":4}
+{"check":"en 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with the laws\n\n≈ the point ball's formula 2π√(h/g)\nthis pendulum's circle without air drag takes 1.663008 s a turn (closed form 2π/φ̇ with the ball's own moment of inertia, the air's buoyancy and the air i","lp":{"key":"d19e89cf8a51c49e","code":"5770f4f255c5","made":"2026-12-20T15:10:40+00:00","source":"cache"}}
+{"check":"en 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «cut» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 390x844 «cut» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":90,"want":180,"st1":{"v":180,"shown":180,"live":false,"focus":true},"st2":{"v":90,"shown":90,"live":false}}
+{"check":"en 390x844 «cut» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 390x844 «cut» explore (server): an off-grid value (mark_deg 135) is computed live","ok":true,"cpuPt":0}
+{"check":"en 390x844 «cut» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with the laws\n\n≈ the point ball's formula 2π√(h/g)\nthis pendulum's circle without air drag takes 1.357938 s a turn (closed form 2π/φ̇ with the ball's own moment of inertia, the air's buoyancy and the air i","lp":{"key":"53e14c3c3f134312","code":"5770f4f255c5","made":"2026-12-20T15:11:19+00:00","source":"cache"}}
+{"check":"en 390x844 «cut» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «cut» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «cut» explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «cut» explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «cut» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «cut» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «cut» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «cut» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «cut» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"en 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":8}
+{"check":"en 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"en 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 390x844 watch: the caption as of chapter 0","ok":true,"got":"A steel ball on a thread of 0.5 m is started on a circle of 0.20 m at the speed of a steady circle.","want":"A steel ball on a thread of 0.5 m is started on a circle of 0.20 m at the speed of a steady circle."}
+{"check":"en 390x844 watch: the caption as of chapter 1","ok":true,"got":"One turn: 1.3581 s. Its thread pulls it towards the axis: the tension's horizontal part is the centripetal force.","want":"One turn: 1.3581 s. Its thread pulls it towards the axis: the tension's horizontal part is the centripetal force."}
+{"check":"en 390x844 watch: the caption as of chapter 2","ok":true,"got":"The air takes the ball's energy: the circle shrinks, the ball sinks lower and turns a little slower.","want":"The air takes the ball's energy: the circle shrinks, the ball sinks lower and turns a little slower."}
+{"check":"en 390x844 watch: the caption as of chapter 3","ok":true,"got":"After 20 turns in still air (the model's): r = 0.1936 m (−3.22 %); the thread took 26 % of the energy lost.","want":"After 20 turns in still air (the model's): r = 0.1936 m (−3.22 %); the thread took 26 % of the energy lost."}
+{"check":"en 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 27.30 s · real time · 27.30 s / 28.95 s"}
+{"check":"en 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0.00 s · real time · 0.00 s / 28.95 s","world 1.40 s · real time · 1.40 s / 28.95 s","world 14.00 s · real time · 14.00 s / 28.95 s","world 27.30 s · real time · 27.30 s / 28.95 s","world 28.95 s · real time · 28.95 s / 28.95 s","world 0.00 s · slow motion ×4 · 0.00 s / 28.95 s"]}
+{"check":"en 390x844 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"wood","fastId":"cut","st":{"rec":"cut","sel":"cut","story":true}}
+{"check":"en 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"This recording could not be loaded: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"en 390x844 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Nothing to measure yet: “Light gate: its timer's last period” has not been reached at this moment"}
+{"check":"en 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":0.2,"launched":null},"moved":{"v":0.25,"launched":null,"playing":false}}
+{"check":"en 390x844 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"The stopwatch is running: stop it first (⏱ Stop); a hand stopwatch times the real flight, which cannot be paused","sw":{"running":false,"stopped":true,"t0":1479.3000000715256,"t":1.7730999999046326}}
+{"check":"en 390x844 lab part 1: «Measure» records the stopwatch's reading in «tn»","ok":true,"got":{"v":1.77,"e":0.1},"sw":1.7730999999046326}
+{"check":"en 390x844 lab part 1: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["0.1: Measured: row 1. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty","0.15: Measured: row 2. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty","0.2: Measured: row 3. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty","0.25: Measured: row 4. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty"]}
+{"check":"en 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Row 4 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point. No time in this row: the stopwatch was not stopped. T = t / n, s is empty: a column it needs is empty. m·4π²r/T² (stopwatch), N is empty: a column it needs is empty"}
+{"check":"en 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\t0.1\t0.5\tsteel\t0.1000 ± 0.0005\t0.5230 ± 0.0005\t0.490 ± 0.001\t10\t—\t—\na column it needs is empty\n\t1.4040 ± 0.0005\t0.06735 ± 0.00001\t—\na column it needs is empty\n\t0.13488 ± 0.00068\t0.13492 ± 0.00073\t0.12640 ± 0.00064\t\t✕"}
+{"check":"en 390x844 lab part 1: each row shows its set-up (r_m, l_m, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Radius of the circle, m","Length to the ball's centre, m","Ball","r, m"],"wantHead":["Radius of the circle, m","Length to the ball's centre, m","Ball"],"bad":[],"csvHead":["Radius of the circle, m","Length to the ball's centre, m","Ball","r, m"]}
+{"check":"en 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Radius of the circle, m","Length to the ball's centre, m","Ball","r, m"],"bad":[]}
+{"check":"en 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 1: the rows of the plot and the fit chosen by the set-up («l_m») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 4 of 5 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 3 of 5 rows (the set-up chosen above, the rows ticked «in the fit»)","k":4,"n":5}
+{"check":"en 390x844 lab part 1: law 1's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 1.0004 ± 0.0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"en 390x844 lab part 1: law 2's plot (Fg against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 1.0004 ± 0.0023","res":{"birge":0.06674666894631735,"unit":false,"p":0.9995906933560074},"wantLines":[1]}
+{"check":"en 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 1: the plot is drawn","ok":true,"colours":71}
+{"check":"en 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["0.1","0.5","steel","0.1","0.0005","0.523","0.0005","0.49","0.001","10","0","","","","","1.404","0.0005","0.06735","0.00001","","","0.13488483381087985","0.0006815270346429575","0.13491579489795918","0.0007288839583658293","0.12640294359464627","0.0006437379474729507"]}
+{"check":"en 390x844 lab part 1 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":267.125},"measure":{"top":690.8125,"bottom":734.8125},"bar":{"top":734.8125,"bottom":844},"ctl":{"top":268.890625,"bottom":368.078125},"stop":{"top":690.8125,"bottom":734.8125}}
+{"check":"en 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":3,"before0":0,"n":3,"said":["0.3: Measured: row 1","0.5: Measured: row 2","1: Measured: row 3"]}
+{"check":"en 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":3,"rows2":3,"m2":"Row 3 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\t0.3\t0.4\tsteel\t0.1200 ± 0.0005\t0.2750 ± 0.0005\t0.06735 ± 0.00001\t0.28 ± 0.01\t0.72 ± 0.01\t0.2885 ± 0.0013\t\t✕"}
+{"check":"en 390x844 lab part 2: each row shows its set-up (l_m, r_rel, ball) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Length to the ball's centre, m","Radius / length","Ball","r, m"],"wantHead":["Length to the ball's centre, m","Radius / length","Ball"],"bad":[],"csvHead":["Length to the ball's centre, m","Radius / length","Ball","r, m"]}
+{"check":"en 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Length to the ball's centre, m","Radius / length","Ball","r, m"],"bad":[]}
+{"check":"en 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 2: the rows of the plot and the fit chosen by the set-up («r_rel») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 3 of 4 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 2 of 4 rows (the set-up chosen above, the rows ticked «in the fit»)","k":3,"n":4}
+{"check":"en 390x844 lab part 2: law 1's plot (Fp against Fh, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 0.971 ± 0.020","res":{"birge":0.015523229813907628,"unit":false,"p":0.9997590583672431},"wantLines":[1]}
+{"check":"en 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 2: the plot is drawn","ok":true,"colours":64}
+{"check":"en 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":267.125},"measure":{"top":690.8125,"bottom":734.8125},"bar":{"top":734.8125,"bottom":844},"ctl":{"top":268.890625,"bottom":368.078125},"stop":null}
+{"check":"en 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"en 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «cone» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «cone» (EX2): the compound control «ball» names its values","ok":true,"names":["steel","wood"]}
+{"check":"en 390x844 explore «cone» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0,"r_rel":0.4,"n_turns":0,"cut":false,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"en 390x844 explore «cone» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"T_turn":"Turn T 1.390 s","v":"Speed v 0.6337 m/s","r":"Radius r 0.1400 m","h":"Height h 0.4800 m","tension":"Tension 0.06133 N","F_turn":"m·4π²r/T² 0.017413 N (m·g·r/h 0.017451 N)"}
+{"check":"en 390x844 explore «cone» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «cone» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «cone» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «cone» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «cone» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «cone» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «cone» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «cone» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «cone» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «cone» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «cone» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «cut» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · slow motion ×4 · 0.00 s / 2.77 s","l2":"world 0.00 s · slow motion ×16 · 0.00 s / 2.77 s"}
+{"check":"en 390x844 explore «cut» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":0.25}
+{"check":"en 390x844 explore «cut» (EX2): the compound control «ball» names its values","ok":true,"names":["steel","wood"]}
+{"check":"en 390x844 explore «cut» (EX2): «ball» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bob":"wood","l_m":0.5,"r_m":0.2,"r_rel":0,"n_turns":0,"cut":true,"mark_deg":90},"want":{"bob":"wood"}}
+{"check":"en 390x844 explore «cut» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"en 390x844 explore «cut» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «cut» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «cut» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «cut» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «cut» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «cut» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «cut» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «cut» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «cut» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «cut» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «cut» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"},{"text":"—\na column it needs is empty","undef":true,"why":"a column it needs is empty"}]}
+{"check":"en 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"en 390x844 lab part 1 (EX2): the fit «line0» of Fg against Fh on the counted and computed columns","ok":true,"params":{"b":1.0003528003393989},"s":{"b":0.0023364837604864953}}
+{"check":"en 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 2 (EX2): the fit «line0» of Fp against Fh on the counted and computed columns","ok":true,"params":{"b":0.9705052910429225},"s":{"b":0.02008950126378629}}
+{"check":"en 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"steel","n_turns":10},"shown":{"n_turns":10,"ball":"steel","l_m":0.5,"r_m":0.2}},"want":{"ball":"steel","l_m":0.5,"n_turns":10}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=grade9&lang=en"}
+{"check":"en 390x844 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant grade9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=light opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"force","values":{"r_m":0.2,"l_m":0.5,"ball":"wood","n_turns":10},"shown":{"n_turns":10,"ball":"wood","l_m":0.5,"r_m":0.2}},"want":{"ball":"wood","l_m":0.5,"r_m":0.2}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s04_circular_motion&variant=light&lang=en"}
+{"check":"en 390x844 lab variant light: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant light: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant light: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant light: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant light: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant light: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant light: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant light: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant light: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

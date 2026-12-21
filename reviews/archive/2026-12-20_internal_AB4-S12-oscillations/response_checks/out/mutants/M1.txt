@@ -1,0 +1,22 @@
+............F
+=================================== FAILURES ===================================
+_____ test_the_air_disc_refuses_the_drives_that_close_the_coils[0.5-94.97] _____
+
+drive = 0.5, t_close = 94.97
+
+    @pytest.mark.parametrize("drive,t_close", [(0.5, 94.97), (2.0, 12.0), (5.0, 4.739), (10.0, 2.734)])
+    def test_the_air_disc_refuses_the_drives_that_close_the_coils(drive, t_close):
+        """The integrator's decision on E-OSC's open item 1: a disc in air at 0.5–10 mm would swing the end past the
+        coils' closing; the bench refuses with the engine's own message at the bench's time — the motor started at the
+        resonance with the mass at rest (review R-S12, N-2) — and says the harmonic balance's peak and the plates' band."""
+        with pytest.raises(headless.PointRefused) as e:
+            _world(ResonanceWorld, "resonance", damper="air", drive_mm=drive)
+        msg, hint = str(e.value.text), str(e.value.hint)
+>       assert f"closes at t = {t_close:.4g} s" in msg
+E       assert 'closes at t = 94.97 s' in "a coil of the spring closes at t = 100.4 s: its tension falls to the initial tension 0 N (the coils' contact is not modelled)"
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:218: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_the_air_disc_refuses_the_drives_that_close_the_coils[0.5-94.97]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 12 passed in 8.91s

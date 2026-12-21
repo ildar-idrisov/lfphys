@@ -1,0 +1,24 @@
+.....................F
+=================================== FAILURES ===================================
+______________________ test_ways_of_the_period_and_length ______________________
+
+built = None
+
+    def test_ways_of_the_period_and_length(built):
+        """Ways 0–4 and 7 on part 1's points (steel, 1.0 m of thread to the knot), read as the instruments read: the gate's
+        last period (its twelfth: part 1 stops there) to 1 ms, the calipers to 0.1 mm. README §1: way 1 −1.3 %, way 2
+        +1.2 %, way 0 −0.08 %, way 3 the period +1.5 % and g −3.0 % (2K(m)/π at the release: +1.69 % and −3.3 %), way 4
+        +23 %, way 7 the gate reads the wooden bob's period as the steel bob's (+0.011 % by the run)."""
+        g = kit.g_at("moscow")
+>       assert SPECS["lab.length"]["stop"]["events"] == {"period": 12}
+E       AssertionError: assert {'period': 10} == {'period': 12}
+E         
+E         Differing items:
+E         {'period': 10} != {'period': 12}
+E         Use -v to get more diff
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:399: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_ways_of_the_period_and_length
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 21 passed in 13.85s

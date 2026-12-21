@@ -1,0 +1,35 @@
+=== s97_axis_toy
+whole: record.py rc 0, 4 s
+part recordings: part.py rc 0, 2 s
+part explore: part.py rc 0, 4 s
+part lab.fine: part.py rc 0, 4 s
+merge: rc 0, 0 s
+files: whole 13, merged 13; only in whole []; only in merged []
+files with other bytes (index.json aside): []
+index: 4 differences, 4 of them made/cpu_s; the others: []
+merged: 1 recordings, 2 atlases, 0.05 MB; refused points [('explore', 0), ('lab.fine', 0)]
+sitelib status of the merged world: ['present']
+rc=0
+=== s96_circuit_toy
+whole: record.py rc 0, 8 s
+part recordings: part.py rc 0, 3 s
+part explore: part.py rc 0, 9 s
+merge: rc 0, 0 s
+files: whole 12, merged 12; only in whole []; only in merged []
+files with other bytes (index.json aside): []
+index: 3 differences, 3 of them made/cpu_s; the others: []
+merged: 1 recordings, 1 atlases, 0.28 MB; refused points [('explore', 0)]
+sitelib status of the merged world: ['present']
+rc=0
+=== u96_lab_toy
+whole: record.py rc 0, 4 s
+part recordings: part.py rc 0, 2 s
+part explore: part.py rc 0, 3 s
+part lab.counts: part.py rc 0, 4 s
+merge: rc 0, 0 s
+files: whole 15, merged 15; only in whole []; only in merged []
+files with other bytes (index.json aside): []
+index: 4 differences, 4 of them made/cpu_s; the others: []
+merged: 1 recordings, 2 atlases, 0.03 MB; refused points [('explore', 0), ('lab.counts', 0)]
+sitelib status of the merged world: ['present']
+rc=0

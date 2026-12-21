@@ -1,0 +1,422 @@
+{"check":"en s11_satellites has its screens, recordings and atlases","ok":true}
+{"check":"en 1280x800 tabs","ok":true,"tabs":["▷ Watch","◎ Explore","✎ Lab work"],"want":["Watch","Explore","Lab work"]}
+{"check":"en 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"15","step":"1"}]}
+{"check":"en 1280x800 explore: a readout is «—» before its event","ok":true,"ro":"range","before":"—"}
+{"check":"en 1280x800 explore: the readout «range» is filled once its event is reached","ok":true,"after":"642.5 km"}
+{"check":"en 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 explore: earlier shots stay as traces (at most 3)","ok":true,"traces":2}
+{"check":"en 1280x800 explore: an overlay toggles (ground)","ok":true}
+{"check":"en 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"east","playing":false,"pressed":"true"}
+{"check":"en 1280x800 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":2,"v":4,"clock":179.62610656520644,"vt":"4 km/s"}
+{"check":"en 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[5,0,0,1,1,49,50,2,2,5,5]}
+{"check":"en 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with "}
+{"check":"en 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 the tab is in the address","ok":true}
+{"check":"en 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 1280x800 F3-1: the fold of the Explore screens (the world has fewer than two)","skipped":true}
+{"check":"en 1280x800 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 1280x800 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":2,"want":4,"st1":{"v":4,"shown":4,"live":false,"focus":true},"st2":{"v":2,"shown":2,"live":false}}
+{"check":"en 1280x800 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 1280x800 explore (server): an off-grid value (v_kms 3) is computed live","ok":true,"cpuPt":1}
+{"check":"en 1280x800 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with the laws\n\n≈ the ball's speed about the Earth's centre against the circular speed √(GM/r)\nfaster than the circular speed, the start is the lowest point of the path; slower, the highest; the escape spee","lp":{"key":"0a14e7a40051d062","code":"7c8a903022b0","made":"2026-12-20T08:08:44+00:00","source":"cache"}}
+{"check":"en 1280x800 explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":3}
+{"check":"en 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"en 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":6}
+{"check":"en 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 1280x800 watch: the caption as of chapter 0","ok":true,"got":"Newton's cannon on a mountain 8.848 km high at the North Pole, where the ground does not move; no air. Fired horizontally at 4 km/s, the ball lands 197 km away after 49 s.","want":"Newton's cannon on a mountain 8.848 km high at the North Pole, where the ground does not move; no air. Fired horizontally at 4 km/s, the ball lands 197 km away after 49 s."}
+{"check":"en 1280x800 watch: the caption as of chapter 1","ok":true,"got":"7 km/s: the ball flies 642.5 km before the curved ground meets it.","want":"7 km/s: the ball flies 642.5 km before the curved ground meets it."}
+{"check":"en 1280x800 watch: the caption as of chapter 2","ok":true,"got":"7.8 km/s: 2,102 km. The ground curves away from the ball almost as fast as it falls.","want":"7.8 km/s: 2,102 km. The ground curves away from the ball almost as fast as it falls."}
+{"check":"en 1280x800 watch: the caption as of chapter 3","ok":true,"got":"7.9 km/s, just above the circular speed √(GM/r) = 7.90 km/s here: the ball falls round the Earth and never lands. One turn takes 84.7 min.","want":"7.9 km/s, just above the circular speed √(GM/r) = 7.90 km/s here: the ball falls round the Earth and never lands. One turn takes 84.7 min."}
+{"check":"en 1280x800 watch: the caption as of chapter 4","ok":true,"got":"9 km/s: an ellipse. Its farthest point is 5,429 km above the ground; one turn takes 144 min.","want":"9 km/s: an ellipse. Its farthest point is 5,429 km above the ground; one turn takes 144 min."}
+{"check":"en 1280x800 watch: the caption as of chapter 5","ok":true,"got":"11.2 km/s, above the escape speed 11.17 km/s here: the ball leaves the Earth for good.","want":"11.2 km/s, above the escape speed 11.17 km/s here: the ball leaves the Earth for good."}
+{"check":"en 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 0.00 s · sped up ×334 · 45.00 s / 53.95 s"}
+{"check":"en 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0.00 s · sped up ×6.2 · 0.00 s / 53.95 s","world 0.00 s · sped up ×11 · 9.00 s / 53.95 s","world 0.00 s · sped up ×34 · 18.00 s / 53.95 s","world 0.00 s · sped up ×635 · 27.00 s / 53.95 s","world 0.00 s · sped up ×1,079 · 36.00 s / 53.95 s","world 0.00 s · sped up ×334 · 45.00 s / 53.95 s"]}
+{"check":"en 1280x800 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"equator","fastId":"cannon","st":{"rec":"cannon","sel":"cannon","story":true}}
+{"check":"en 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"This recording could not be loaded: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"en 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← School\n·\nGravitation and satellites: Newton's cannon and the first cosmic velocity\n▷ Watch\n◎ Explore\n✎ Lab work\nHow we know this is right\nEN | RU\n◐\n?\n1\n2\n3\nPa"}
+{"check":"en 1280x800 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Nothing to measure yet: “Star clock: the first full turn” has not been reached at this moment"}
+{"check":"en 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 1: 2 set-ups measured, one row each","ok":true,"rows":2,"before0":0,"n":2,"said":["pole: Measured: row 1","east: Measured: row 2"]}
+{"check":"en 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":2,"rows2":2,"m2":"Row 2 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\tNorth Pole\t8.5\t109.520 ± 0.005\t109.520 ± 0.005\t6.3870 ± 0.0005\t8.7790 ± 0.0005\t7.58300 ± 0.00035\t11,994.6 ± 1.1\t436.037 ± 0.061\t11,994.6 ± 1.1\t676.60 ± 0.12\t\t✕"}
+{"check":"en 1280x800 lab part 1: each row shows its set-up (where, v_kms) in the table and the CSV (R2-P F7)","ok":true,"head":["№","The cannon","Speed, km/s","T, min"],"wantHead":["The cannon","Speed, km/s"],"bad":[],"csvHead":["The cannon","Speed, km/s","T, min"]}
+{"check":"en 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["The cannon","Speed, km/s","T, min","σ T, min"],"bad":[]}
+{"check":"en 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («v_kms») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 2 of 3 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 1 of 3 rows (the set-up chosen above, the rows ticked «in the fit»)","k":2,"n":3}
+{"check":"en 1280x800 lab part 1: law 1's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 27.5114 ± 0.0029","res":{"birge":0.8744961745509464,"unit":false,"p":0.38184810259190605},"wantLines":[1]}
+{"check":"en 1280x800 lab part 1: law 2's plot (Tm2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 29.4542 ± 0.0031","res":{"birge":509.9335273185323,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 1280x800 lab part 1: law 3's plot (T2 against r23, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 14.7687 ± 0.0018","res":{"birge":1330.0380573213217,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 1: the plot is drawn","ok":true,"colours":92}
+{"check":"en 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s the cannon fires 8.50 km/s at the equator, toward the east; the ground there moves 465.7 m/s eastward, so the ball flies at 8.9657 km/s about the Earth's centre; the circular speed here is 7.8999 km/s"},{"mono":true,"text":"0 s the start is the nearest point to the centre: 8.85 km above the ground, 6,387.0 km from the centre"}]}
+{"check":"en 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"where","top":51,"bottom":110,"H":800,"seen":true},{"what":"v_kms","top":124,"bottom":212,"H":800,"seen":true},{"what":"measure","top":232,"bottom":276,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 2: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["iss: Measured: row 1","hubble: Measured: row 2","geo: Measured: row 3","moon: Measured: row 4"]}
+{"check":"en 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Row 4 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\t420 km (ISS-like)\t1.54950 ± 0.00005\t6.7980 ± 0.0005\t6.7980 ± 0.0005\t7.6570 ± 0.0005\t6.79800 ± 0.00035\t2.40095 ± 0.00015\t314.155 ± 0.049\t7.65715 ± 0.00047\t\t✕"}
+{"check":"en 1280x800 lab part 2: each row shows its set-up (sat) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Satellite","T, h"],"wantHead":["Satellite"],"bad":[],"csvHead":["Satellite","T, h"]}
+{"check":"en 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Satellite","T, h","σ T, h","r_near, 10³ km"],"bad":[]}
+{"check":"en 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 2: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 1280x800 lab part 2: law 1's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 0.007550460 ± 0.000000021","res":{"birge":283.20290861782763,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 1280x800 lab part 2: law 2's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 0.007550460 ± 0.000000021","res":{"birge":283.20290861782763,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 2: the plot is drawn","ok":true,"colours":105}
+{"check":"en 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s the Moon: 356,918.0 km above the Earth at its nearest point, 1.0824 km/s about the centre"},{"mono":true,"text":"0 s the start is the nearest point to the centre: 356,918.00 km above the ground, 363,296.0 km from the centre"},{"mono":true,"text":"1,180,000 s the farthest point: 399,125.0 km above the ground, 405,504.0 km from the centre, 0.9698 km/s"}]}
+{"check":"en 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"sat","top":51,"bottom":147,"H":800,"seen":true},{"what":"measure","top":167,"bottom":211,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 3: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["io: Measured: row 1","europa: Measured: row 2","ganymede: Measured: row 3","callisto: Measured: row 4"]}
+{"check":"en 1280x800 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Row 4 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 3: a reading carries its error","ok":true,"cell":"1\tIo\t1.76990 ± 0.00005\t0.42010 ± 0.00005\t0.42350 ± 0.00005\t0.421800 ± 0.000035\t3.13255 ± 0.00018\t0.075045 ± 0.000019\t\t✕"}
+{"check":"en 1280x800 lab part 3: each row shows its set-up (moon) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Moon","T, d"],"wantHead":["Moon"],"bad":[],"csvHead":["Moon","T, d"]}
+{"check":"en 1280x800 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Moon","T, d","σ T, d","r_near, 10⁶ km"],"bad":[]}
+{"check":"en 1280x800 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 3: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 1280x800 lab part 3: law 1's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 41.7421 ± 0.0019","res":{"birge":0.11098890141938787,"unit":false,"p":0.9981313431870279},"wantLines":[1]}
+{"check":"en 1280x800 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 3: the plot is drawn","ok":true,"colours":65}
+{"check":"en 1280x800 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 3: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 s Callisto (Jupiter): 1,798,030.0 km above Jupiter at its nearest point, 8.2609 km/s about the centre"},{"mono":true,"text":"0 s the start is the nearest point to the centre: 1,798,030.00 km above the ground, 1,869,520.0 km from the centre"},{"mono":true,"text":"721,000 s the farthest point: 1,824,390.0 km above the ground, 1,895,880.0 km from the centre, 8.1461 km/s"}]}
+{"check":"en 1280x800 lab part 3 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"moon","top":51,"bottom":128,"H":800,"seen":true},{"what":"measure","top":148,"bottom":192,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"en 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «explore» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · sped up ×11 · 0.00 s / 8.04 s","l2":"world 0.00 s · sped up ×2.9 · 0.00 s / 8.04 s"}
+{"check":"en 1280x800 explore «explore» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":11.478709618625718,"want":"world"}
+{"check":"en 1280x800 explore «explore» (EX2): the compound control «where» names its values","ok":true,"names":["North Pole","equator, east","equator, west"]}
+{"check":"en 1280x800 explore «explore» (EX2): «where» = \"east\" sets {\"site\":\"east\"} in the point shown","ok":true,"params":{"what":"cannon","site":"east","height_km":8.848,"v_kms":7},"want":{"site":"east"}}
+{"check":"en 1280x800 explore «explore» (EX2): the passport names the parameters «where» set","ok":true,"setNames":["Where the cannon stands"],"dr":"uilt: every slider position is such a point; nothing between them is drawn.\n\nPoint\nThe cannon equator, east (Where the cannon stands at the equator, toward the east), The cannon stands on a mountain 8.848 km (Height of the mountain or tower 8.848 km), Speed 7 km/s\nPoint's index\n53 / 144\nAtlas\nexplore · key 2a3dcf5762d44740\nCode\n7c8a903022b0\nRandom seed\n1\nThe atlas was built\n2026-12-20 07:55:58 UTC"}
+{"check":"en 1280x800 explore «explore» (EX2): the compound control «tower» names its values","ok":true,"names":["a mountain 8.848 km","a tower 400 km","a tower 35 786 km"]}
+{"check":"en 1280x800 explore «explore» (EX2): «tower» = \"tower400\" sets {\"height_km\":400} in the point shown","ok":true,"params":{"what":"cannon","site":"east","height_km":400,"v_kms":7},"want":{"height_km":400}}
+{"check":"en 1280x800 explore «explore» (EX2): the passport names the parameters «tower» set","ok":true,"setNames":["Height of the mountain or tower"],"dr":"e was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nThe cannon equator, east (Where the cannon stands at the equator, toward the east), The cannon stands on a tower 400 km (Height of the mountain or tower 400 km), Speed 7 km/s\nPoint's index\n69 / 144\nAtlas\nexplore · key 2a3dcf5762d44740\nCode\n7c8a903022b0\nRandom seed\n1\nThe atlas was built\n2026-12-20 07:55:58 UTC"}
+{"check":"en 1280x800 explore «explore» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"v":"Speed about the centre 0.46510 km/s (circular here 7.9054 km/s)","h":"Height 0.000 km","range":"Along the ground 11,416 km","period":"One turn landed","ecc":"Eccentricity 0.04494"}
+{"check":"en 1280x800 explore «explore» (EX2): the point stops after_s after the first counted event kind (F2)","ok":true,"out":{"landing":[1649.916693673433]},"tEnd":1658.5100097863237,"dt":8.593316112882464,"stopT":1649.916693673433,"own":true,"lo":1658.510008136399,"hi":1667.1033275491145}
+{"check":"en 1280x800 explore «explore» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «explore» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «explore» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «explore» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «explore» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «explore» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «explore» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «explore» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «explore» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «explore» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 1 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":27.51139602132063},"s":{"b":0.0029254828231423616}}
+{"check":"en 1280x800 lab part 1 (EX2): the fit «line0» of Tm2 against a3 on the counted and computed columns","ok":true,"params":{"b":29.45418585282164},"s":{"b":0.003102446555114243}}
+{"check":"en 1280x800 lab part 1 (EX2): the fit «line0» of T2 against r23 on the counted and computed columns","ok":true,"params":{"b":14.768749903389308},"s":{"b":0.00175980824238343}}
+{"check":"en 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":7,"evs":[{"mono":true,"text":"0 s the cannon fires 8.50 km/s at the equator, toward the east; the ground there moves 465.7 m/s eastward, so the ball flies at 8.9657 km/s about the Earth's centre; the circular speed here is 7.8999 km/s"},{"mono":true,"text":"0 s the start is the nearest point to the centre: 8.85 km above the ground, 6,387.0 km from the centre"},{"mono":true,"text":"4,230 s the farthest point: 5,177.0 km above the ground, 11,555.1 km from the centre, 4.9557 km/s"}],"nCk":7,"nEv":5}
+{"check":"en 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"kepler_min","text":"slope of T², min² against a³, (10³ km)³: 27.5118 min²/(10³ km)³; T²/a³ = 4π²/GMKepler's third law, T² = (4π²/GM)·a³, with the Earth's GM = 3.9860040·10¹⁴ m³/s² (IAU): every orbit of the cannon, whatever its shape and site, lies on this line when T is timed against the stars and a is the semi-major axis"},{"law":"mountain_east","text":"slope of T² by the mountain clock, min² against a³, (10³ km)³: 32.4583 min²/(10³ km)³; T²/a³ by the mountain clock, at the equatorcomputed by the engine: at the equator the ball comes over the mountain again later than it turns once, since the mountain has moved east meanwhile; the line through the origin over the 10 eastward orbits with the mountain clock has the slope 32.458, +18.0 % from 4π²/GM = 27.512"},{"law":"far_only","text":"slope of T², min² against r_far³, (10³ km)³: 8.94343 min²/(10³ km)³; T²/r_far³computed by the engine: the farthest distance in place of the semi-major axis; over the 10 orbits from the pole, T² against r_far³ is no straight line, and the line through the origin has the slope 8.943, −67.5 % from 4π²/GM"}],"want":3}
+{"check":"en 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 2 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":0.007550459842034625},"s":{"b":2.0738733100853515e-8}}
+{"check":"en 1280x800 lab part 2 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":0.007550459842034625},"s":{"b":2.0738733100853515e-8}}
+{"check":"en 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":6,"evs":[{"mono":true,"text":"0 s the Moon: 356,918.0 km above the Earth at its nearest point, 1.0824 km/s about the centre"},{"mono":true,"text":"0 s the start is the nearest point to the centre: 356,918.00 km above the ground, 363,296.0 km from the centre"},{"mono":true,"text":"1,180,000 s the farthest point: 399,125.0 km above the ground, 405,504.0 km from the centre, 0.9698 km/s"}],"nCk":6,"nEv":4}
+{"check":"en 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"kepler_h","text":"slope of T², h² against a³, (10³ km)³: 0.00764218 h²/(10³ km)³; T²/a³ = 4π²/GMKepler's third law with the Earth's GM = 3.9860040·10¹⁴ m³/s² (IAU), for satellites whose own mass is negligible; the first cosmic velocity at the ground, √(GM/R), is 7,905.37 m/s at the equatorial radius"},{"law":"moon","text":"slope of T², h² against a³, (10³ km)³: 0.00754932 h²/(10³ km)³; T²/a³ of the Mooncomputed by the engine: the Moon's own mass is 1.23 % of the Earth's, so its T²/a³ = 4π²/G(M + m) is 1.22 % below the artificial satellites' line; its period 27.2846 d against NASA's 27.3217 d"}],"want":2}
+{"check":"en 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 3 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":41.742091347343596},"s":{"b":0.0019351955299223074}}
+{"check":"en 1280x800 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 3 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":6,"evs":[{"mono":true,"text":"0 s Callisto (Jupiter): 1,798,030.0 km above Jupiter at its nearest point, 8.2609 km/s about the centre"},{"mono":true,"text":"0 s the start is the nearest point to the centre: 1,798,030.00 km above the ground, 1,869,520.0 km from the centre"},{"mono":true,"text":"721,000 s the farthest point: 1,824,390.0 km above the ground, 1,895,880.0 km from the centre, 8.1461 km/s"}],"nCk":6,"nEv":4}
+{"check":"en 1280x800 lab part 3 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"kepler_d","text":"slope of T², d² against a³, (10⁶ km)³: 41.7447 d²/(10⁶ km)³; T²/a³ = 4π²/GMKepler's third law with Jupiter's GM = 1.2668653·10¹⁷ m³/s² (JPL, JUP365); each moon's own mass shortens its period by 13–39 millionths: Io 0.4, Europa 0.4, Ganymede 2.8 and Callisto 4.7 divisions of the star clock (0.0001 d); the line through the four moons' periods with their own masses gives Jupiter's GM +5.7·10⁻⁵ of itself"}],"want":1}
+{"check":"en 1280x800 lab part 3 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"earth","values":{"sat":"iss"},"shown":{"sat":"iss"}},"want":{"sat":"iss"}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s11_satellites&variant=grade9&lang=en"}
+{"check":"en 1280x800 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant grade9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=kepler_pole opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"kepler","values":{"where":"pole","v_kms":8.5},"shown":{"v_kms":8.5,"where":"pole"}},"want":{"where":"pole"}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s11_satellites&variant=kepler_pole&lang=en"}
+{"check":"en 1280x800 lab variant kepler_pole: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant kepler_pole: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant kepler_pole: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant kepler_pole: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant kepler_pole: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant kepler_pole: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant kepler_pole: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant kepler_pole: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant kepler_pole: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"en task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"en task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"en task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Instruments: Star clock, latched at the first full turn — division 0.01 min, error ±0.005 min; Mountain clock, latched when the ball is first over the mountain again — division 0.01 min, error ±0.005 min; Distance scale at the nearest point — division 0.001 10³ km, error ±0.0005 10³ km; Distance sca"}
+{"check":"en worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[10,10,10],"want":10}
+{"check":"en task sheet: no Cyrillic but the programme's own wording","ok":true}
+{"check":"en task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"en worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet part stack","sheet part","sheet part"]}
+{"check":"en worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"en worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Computed for this bench\n\nThe world's own values for this bench, from its laws: what a measurement done the right way comes to. Everyone sees them in Lab work's drawer «How we know this is right».\n\nKepler's third law from the cannon's orbits\nslope of T², min² against a³, (10³ km)³: 27.5118 min²/(10³ ","nLaws":6}
+{"check":"en worksheet variant grade9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet variant grade9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant grade9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nGrade 9: the first cosmic velocity (grade9)\nGrade 10: Kepler's third law at the North Pole (kepler_pole)\nComputed for this bench\nRestore the original"}
+{"check":"en task sheet variant grade9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: Satellite 420 km (ISS-like)"],"miss":[],"head":"Variant: Grade 9: the first cosmic velocity"}
+{"check":"en worksheet variant kepler_pole: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"en worksheet variant kepler_pole: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant kepler_pole: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nGrade 9: the first cosmic velocity (grade9)\nGrade 10: Kepler's third law at the North Pole (kepler_pole)\nComputed for this bench\nRestore the original"}
+{"check":"en task sheet variant kepler_pole: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: The cannon North Pole"],"miss":[],"head":"Variant: Grade 10: Kepler's third law at the North Pole"}
+{"check":"en worksheet: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 tabs","ok":true,"tabs":["▷ Watch","◎ Explore","✎ Lab work"],"want":["Watch","Explore","Lab work"]}
+{"check":"en 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"15","step":"1"}]}
+{"check":"en 390x844 explore: a readout is «—» before its event","ok":true,"ro":"range","before":"—"}
+{"check":"en 390x844 explore: the readout «range» is filled once its event is reached","ok":true,"after":"642.5 km"}
+{"check":"en 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 explore: earlier shots stay as traces (at most 3)","ok":true,"traces":2}
+{"check":"en 390x844 explore: an overlay toggles (ground)","ok":true}
+{"check":"en 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"east","playing":false,"pressed":"true"}
+{"check":"en 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":2,"v":4,"clock":179.65615658492825,"vt":"4 km/s"}
+{"check":"en 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[5,0,0,1,1,49,50,2,2,5,5]}
+{"check":"en 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with "}
+{"check":"en 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 the tab is in the address","ok":true}
+{"check":"en 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 390x844 F3-1: the fold of the Explore screens (the world has fewer than two)","skipped":true}
+{"check":"en 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":2,"want":4,"st1":{"v":4,"shown":4,"live":false,"focus":true},"st2":{"v":2,"shown":2,"live":false}}
+{"check":"en 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 390x844 explore (server): an off-grid value (v_kms 3) is computed live","ok":true,"cpuPt":1}
+{"check":"en 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 4 checks agree with the laws\n\n≈ the ball's speed about the Earth's centre against the circular speed √(GM/r)\nfaster than the circular speed, the start is the lowest point of the path; slower, the highest; the escape spee","lp":{"key":"0a14e7a40051d062","code":"7c8a903022b0","made":"2026-12-20T08:08:44+00:00","source":"cache"}}
+{"check":"en 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":3}
+{"check":"en 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"en 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":6}
+{"check":"en 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 390x844 watch: the caption as of chapter 0","ok":true,"got":"Newton's cannon on a mountain 8.848 km high at the North Pole, where the ground does not move; no air. Fired horizontally at 4 km/s, the ball lands 197 km away after 49 s.","want":"Newton's cannon on a mountain 8.848 km high at the North Pole, where the ground does not move; no air. Fired horizontally at 4 km/s, the ball lands 197 km away after 49 s."}
+{"check":"en 390x844 watch: the caption as of chapter 1","ok":true,"got":"7 km/s: the ball flies 642.5 km before the curved ground meets it.","want":"7 km/s: the ball flies 642.5 km before the curved ground meets it."}
+{"check":"en 390x844 watch: the caption as of chapter 2","ok":true,"got":"7.8 km/s: 2,102 km. The ground curves away from the ball almost as fast as it falls.","want":"7.8 km/s: 2,102 km. The ground curves away from the ball almost as fast as it falls."}
+{"check":"en 390x844 watch: the caption as of chapter 3","ok":true,"got":"7.9 km/s, just above the circular speed √(GM/r) = 7.90 km/s here: the ball falls round the Earth and never lands. One turn takes 84.7 min.","want":"7.9 km/s, just above the circular speed √(GM/r) = 7.90 km/s here: the ball falls round the Earth and never lands. One turn takes 84.7 min."}
+{"check":"en 390x844 watch: the caption as of chapter 4","ok":true,"got":"9 km/s: an ellipse. Its farthest point is 5,429 km above the ground; one turn takes 144 min.","want":"9 km/s: an ellipse. Its farthest point is 5,429 km above the ground; one turn takes 144 min."}
+{"check":"en 390x844 watch: the caption as of chapter 5","ok":true,"got":"11.2 km/s, above the escape speed 11.17 km/s here: the ball leaves the Earth for good.","want":"11.2 km/s, above the escape speed 11.17 km/s here: the ball leaves the Earth for good."}
+{"check":"en 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 0.00 s · sped up ×334 · 45.00 s / 53.95 s"}
+{"check":"en 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0.00 s · sped up ×6.2 · 0.00 s / 53.95 s","world 0.00 s · sped up ×11 · 9.00 s / 53.95 s","world 0.00 s · sped up ×34 · 18.00 s / 53.95 s","world 0.00 s · sped up ×635 · 27.00 s / 53.95 s","world 0.00 s · sped up ×1,079 · 36.00 s / 53.95 s","world 0.00 s · sped up ×334 · 45.00 s / 53.95 s"]}
+{"check":"en 390x844 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"equator","fastId":"cannon","st":{"rec":"cannon","sel":"cannon","story":true}}
+{"check":"en 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"This recording could not be loaded: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"en 390x844 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Nothing to measure yet: “Star clock: the first full turn” has not been reached at this moment"}
+{"check":"en 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 1: 2 set-ups measured, one row each","ok":true,"rows":2,"before0":0,"n":2,"said":["pole: Measured: row 1","east: Measured: row 2"]}
+{"check":"en 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":2,"rows2":2,"m2":"Row 2 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\tNorth Pole\t8.5\t109.520 ± 0.005\t109.520 ± 0.005\t6.3870 ± 0.0005\t8.7790 ± 0.0005\t7.58300 ± 0.00035\t11,994.6 ± 1.1\t436.037 ± 0.061\t11,994.6 ± 1.1\t676.60 ± 0.12\t\t✕"}
+{"check":"en 390x844 lab part 1: each row shows its set-up (where, v_kms) in the table and the CSV (R2-P F7)","ok":true,"head":["№","The cannon","Speed, km/s","T, min"],"wantHead":["The cannon","Speed, km/s"],"bad":[],"csvHead":["The cannon","Speed, km/s","T, min"]}
+{"check":"en 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["The cannon","Speed, km/s","T, min","σ T, min"],"bad":[]}
+{"check":"en 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 1: the rows of the plot and the fit chosen by the set-up («v_kms») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 2 of 3 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 1 of 3 rows (the set-up chosen above, the rows ticked «in the fit»)","k":2,"n":3}
+{"check":"en 390x844 lab part 1: law 1's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 27.5114 ± 0.0029","res":{"birge":0.8744961745509464,"unit":false,"p":0.38184810259190605},"wantLines":[1]}
+{"check":"en 390x844 lab part 1: law 2's plot (Tm2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 29.4542 ± 0.0031","res":{"birge":509.9335273185323,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 390x844 lab part 1: law 3's plot (T2 against r23, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 14.7687 ± 0.0018","res":{"birge":1330.0380573213217,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 1: the plot is drawn","ok":true,"colours":70}
+{"check":"en 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 1 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":267.125},"measure":{"top":616.625,"bottom":660.625},"bar":{"top":660.625,"bottom":844},"ctl":{"top":268.875,"bottom":338.46875},"stop":null}
+{"check":"en 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 2: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["iss: Measured: row 1","hubble: Measured: row 2","geo: Measured: row 3","moon: Measured: row 4"]}
+{"check":"en 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Row 4 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\t420 km (ISS-like)\t1.54950 ± 0.00005\t6.7980 ± 0.0005\t6.7980 ± 0.0005\t7.6570 ± 0.0005\t6.79800 ± 0.00035\t2.40095 ± 0.00015\t314.155 ± 0.049\t7.65715 ± 0.00047\t\t✕"}
+{"check":"en 390x844 lab part 2: each row shows its set-up (sat) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Satellite","T, h"],"wantHead":["Satellite"],"bad":[],"csvHead":["Satellite","T, h"]}
+{"check":"en 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Satellite","T, h","σ T, h","r_near, 10³ km"],"bad":[]}
+{"check":"en 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 2: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 390x844 lab part 2: law 1's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 0.007550460 ± 0.000000021","res":{"birge":283.20290861782763,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 390x844 lab part 2: law 2's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 0.007550460 ± 0.000000021","res":{"birge":283.20290861782763,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 2: the plot is drawn","ok":true,"colours":51}
+{"check":"en 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":267.125},"measure":{"top":578.84375,"bottom":622.84375},"bar":{"top":660.625,"bottom":844},"ctl":{"top":371.890625,"bottom":468.265625},"stop":null}
+{"check":"en 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 3: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["io: Measured: row 1","europa: Measured: row 2","ganymede: Measured: row 3","callisto: Measured: row 4"]}
+{"check":"en 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Row 4 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\tIo\t1.76990 ± 0.00005\t0.42010 ± 0.00005\t0.42350 ± 0.00005\t0.421800 ± 0.000035\t3.13255 ± 0.00018\t0.075045 ± 0.000019\t\t✕"}
+{"check":"en 390x844 lab part 3: each row shows its set-up (moon) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Moon","T, d"],"wantHead":["Moon"],"bad":[],"csvHead":["Moon","T, d"]}
+{"check":"en 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Moon","T, d","σ T, d","r_near, 10⁶ km"],"bad":[]}
+{"check":"en 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 3: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 390x844 lab part 3: law 1's plot (T2 against a3, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 41.7421 ± 0.0019","res":{"birge":0.11098890141938787,"unit":false,"p":0.9981313431870279},"wantLines":[1]}
+{"check":"en 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 3: the plot is drawn","ok":true,"colours":56}
+{"check":"en 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 3 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":267.125},"measure":{"top":578.84375,"bottom":622.84375},"bar":{"top":660.625,"bottom":844},"ctl":{"top":385.296875,"bottom":454.890625},"stop":null}
+{"check":"en 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"en 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «explore» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"world 0.00 s · sped up ×11 · 0.00 s / 8.04 s","l2":"world 0.00 s · sped up ×2.9 · 0.00 s / 8.04 s"}
+{"check":"en 390x844 explore «explore» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":11.478709618625718,"want":"world"}
+{"check":"en 390x844 explore «explore» (EX2): the compound control «where» names its values","ok":true,"names":["North Pole","equator, east","equator, west"]}
+{"check":"en 390x844 explore «explore» (EX2): «where» = \"east\" sets {\"site\":\"east\"} in the point shown","ok":true,"params":{"what":"cannon","site":"east","height_km":8.848,"v_kms":7},"want":{"site":"east"}}
+{"check":"en 390x844 explore «explore» (EX2): the compound control «tower» names its values","ok":true,"names":["a mountain 8.848 km","a tower 400 km","a tower 35 786 km"]}
+{"check":"en 390x844 explore «explore» (EX2): «tower» = \"tower400\" sets {\"height_km\":400} in the point shown","ok":true,"params":{"what":"cannon","site":"east","height_km":400,"v_kms":7},"want":{"height_km":400}}
+{"check":"en 390x844 explore «explore» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"v":"Speed about the centre 0.46510 km/s (circular here 7.9054 km/s)","h":"Height 0.000 km","range":"Along the ground 11,416 km","period":"One turn landed","ecc":"Eccentricity 0.04494"}
+{"check":"en 390x844 explore «explore» (EX2): the point stops after_s after the first counted event kind (F2)","ok":true,"out":{"landing":[1649.916693673433]},"tEnd":1658.5100097863237,"dt":8.593316112882464,"stopT":1649.916693673433,"own":true,"lo":1658.510008136399,"hi":1667.1033275491145}
+{"check":"en 390x844 explore «explore» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «explore» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «explore» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 explore «explore» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «explore» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «explore» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «explore» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «explore» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «explore» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «explore» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 1 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":27.51139602132063},"s":{"b":0.0029254828231423616}}
+{"check":"en 390x844 lab part 1 (EX2): the fit «line0» of Tm2 against a3 on the counted and computed columns","ok":true,"params":{"b":29.45418585282164},"s":{"b":0.003102446555114243}}
+{"check":"en 390x844 lab part 1 (EX2): the fit «line0» of T2 against r23 on the counted and computed columns","ok":true,"params":{"b":14.768749903389308},"s":{"b":0.00175980824238343}}
+{"check":"en 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 2 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":0.007550459842034625},"s":{"b":2.0738733100853515e-8}}
+{"check":"en 390x844 lab part 2 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":0.007550459842034625},"s":{"b":2.0738733100853515e-8}}
+{"check":"en 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 3 (EX2): the fit «line0» of T2 against a3 on the counted and computed columns","ok":true,"params":{"b":41.742091347343596},"s":{"b":0.0019351955299223074}}
+{"check":"en 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"earth","values":{"sat":"iss"},"shown":{"sat":"iss"}},"want":{"sat":"iss"}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s11_satellites&variant=grade9&lang=en"}
+{"check":"en 390x844 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 lab variant grade9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=kepler_pole opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"kepler","values":{"where":"pole","v_kms":8.5},"shown":{"v_kms":8.5,"where":"pole"}},"want":{"where":"pole"}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s11_satellites&variant=kepler_pole&lang=en"}
+{"check":"en 390x844 lab variant kepler_pole: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant kepler_pole: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 390x844 lab variant kepler_pole: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant kepler_pole: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant kepler_pole: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant kepler_pole: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant kepler_pole: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant kepler_pole: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant kepler_pole: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

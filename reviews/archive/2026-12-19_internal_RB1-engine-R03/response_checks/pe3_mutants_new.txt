@@ -1,0 +1,15 @@
+# $ python3 /rc/pe3_mutants_new.py
+# (Docker lfphys-viz, CPU, LFPHYS_NO_GPU=1, OMP_NUM_THREADS=1, --cpus 4 --cpuset-cpus 12-15 --memory 6g; the processed working tree read-only at /lf; 2026-12-19, before the folder moved to archive/)
+mutant                             unit tests   what it breaks
+N1_beside_span_W_unchecked         fail (caught)  check_free no longer looks at W beside the span   [1 failed, 34 passed in 2.93s]
+N2_V_on_span_only                  fail (caught)  V and A checked on the span only (E3-4 (a) again)   [1 failed, 34 passed in 3.01s]
+N3_unchecked_allowed               fail (caught)  the derived quantities do not need the check (E3-4 (b) again)   [1 failed, 36 passed in 3.13s]
+N4_target_limit_ignored            fail (caught)  a check up to a target plane passes the far field and fluxes beyond it   [1 failed, 36 passed in 3.09s]
+N5_face_phase_sign                 fail (caught)  the sampled layer's reflection with the phase conjugated   [1 failed, 35 passed in 2.96s]
+N6_band_ignored                    fail (caught)  max_reflection applied at every recorded energy, the band ignored   [1 failed, 35 passed in 3.00s]
+N7_behind_reversed                 fail (caught)  the face behind the scatterer read from the wrong side   [1 failed, 35 passed in 3.09s]
+N8_form_unchecked                  fail (caught)  a form that is not sesquilinear accepted (E3-7 again)   [1 failed, 15 passed in 0.66s]
+N9_restore_count                   fail (caught)  a saved line run with another number of records restored silently (E3-10 (c))   [1 failed, 38 passed in 4.29s]
+N10_pad_default                    fail (caught)  the default zero padding back to 2   [1 failed, 39 passed in 4.29s]
+N11_uniform_x                      fail (caught)  far_field on positions that are not uniform (E3-10 (d))   [1 failed, 30 passed in 2.91s]
+exit 0

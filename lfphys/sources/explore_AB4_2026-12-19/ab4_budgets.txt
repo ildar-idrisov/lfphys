@@ -1,0 +1,66 @@
+AB4 design 2026-12-19: ab4_budgets.py
+   measured s03_projectile:explore      :     7.1 kB/point,     0.07 s CPU/point (940 points)
+   measured s36_lenses:explore          :    42.0 kB/point,   297.31 s CPU/point (108 points)
+   measured s36_lenses:lab.far          :    13.7 kB/point,   306.67 s CPU/point (12 points)
+   measured u34_orbits:explore          :    79.8 kB/point,     0.23 s CPU/point (35 points)
+   measured u34_orbits:lab.periods      :    38.2 kB/point,     0.13 s CPU/point (18 points)
+   measured u35_optics_bench:explore    :     9.9 kB/point,     0.10 s CPU/point (456 points)
+   measured u35_optics_bench:lab.malus  :     7.0 kB/point,     0.07 s CPU/point (114 points)
+   measured u35_optics_bench:coatings   :    14.1 kB/point,     0.28 s CPU/point (91 points)
+   measured u32_double_slit:explore     :   106.1 kB/point,     2.48 s CPU/point (48 points)
+   measured s32_ac_filter:explore       :    13.0 kB/point,    44.33 s CPU/point (90 points)
+   measured s32_ac_filter:lab.tau       :    42.4 kB/point,    12.72 s CPU/point (72 points)
+   timed here: one S12 pendulum point (60 s, drag) 0.82 s CPU; one resonance frame (400 periods) 2.35 s
+-- per atlas: world | atlas | points | kB/point | MB | CPU s/point | CPU h | basis
+   s12 | explore pendulum                     |   48 |    13.5 |   0.65 |     0.82 |  0.011 | S27 Explore (60 s series) x1.5 (angle, energy, drag); CPU timed
+   s12 | explore spring                       |   18 |     9.0 |   0.16 |     0.82 |  0.004 | as the pendulum
+   s12 | explore resonance (41 frequencies)   |    9 |    61.5 |   0.55 |    96.49 |  0.241 | 41 frames of ~1.5 kB; CPU 41 timed frames
+   s12 | lab T(l), g                          |   72 |     7.1 |   0.51 |     0.82 |  0.016 | s03 Explore rate
+   s12 | lab spring k                         |   36 |     7.1 |   0.25 |     0.82 |  0.008 | s03 Explore rate
+   s12 | recordings (3)                       |    1 |   400.0 |   0.40 |    30.00 |  0.008 | u34's story 317 kB / 800 frames: ~0.4 MB
+   s04 | explore conical                      |   18 |    13.5 |   0.24 |     2.45 |  0.012 | a 3-D path, 30 s; CPU 3x the pendulum
+   s04 | explore cut thread                   |   16 |     7.1 |   0.11 |     0.50 |  0.002 | a projectile (s03)
+   s04 | lab F = m v^2 / r                    |   32 |     9.0 |   0.29 |     2.45 |  0.022 | readouts only
+   s04 | recordings (2)                       |    1 |   150.0 |   0.15 |    10.00 |  0.003 | s03's recordings 20-44 kB, two
+   s11 | explore cannon                       |   72 |    39.9 |   2.87 |     0.50 |  0.010 | u34 Explore x0.5 (one body, Newtonian)
+   s11 | lab Kepler III                       |   18 |    38.2 |   0.69 |     0.20 |  0.001 | u34 lab.periods
+   s11 | lab real satellites                  |   12 |     5.0 |   0.06 |     0.10 |  0.000 | a table of computed orbits
+   s11 | recordings (2)                       |    1 |   600.0 |   0.60 |    10.00 |  0.003 | u34 story + mercury
+   s34 | explore disc (reflection)            |   27 |     9.9 |   0.27 |     1.00 |  0.007 | u35 Explore
+   s34 | explore plane-mirror image           |   12 |    21.0 |   0.25 |   148.66 |  0.496 | S36 strip x0.5 (fewer planes)
+   s34 | explore concave mirror (strip)       |   30 |    42.0 |   1.26 |   297.31 |  2.478 | S36 Explore «Lens and screen»
+   s34 | lab reflection + image + f           |   40 |     7.0 |   0.28 |   153.33 |  1.704 | u35 lab rate; f part like S36 lab.far
+   s34 | recordings (2)                       |    1 |   400.0 |   0.40 |   300.00 |  0.083 | S36 flash 191 kB, 119 s
+   s37 | explore prism                        |   50 |    15.0 |   0.75 |     2.00 |  0.028 | a spectrum image 64x16 rgb6 + rays (estimate)
+   s37 | explore colour and filters           |   20 |    10.0 |   0.20 |     1.00 |  0.006 | small images (estimate)
+   s37 | explore rainbow                      |   12 |    20.0 |   0.24 |     5.00 |  0.017 | angles, ray paths, a sky strip (estimate)
+   s37 | lab dispersion                       |   40 |     8.0 |   0.32 |     1.00 |  0.011 | readouts (estimate)
+   s37 | recordings (2)                       |    1 |   300.0 |   0.30 |    60.00 |  0.017 | estimate
+   s38 | explore slits                        |   36 |    20.0 |   0.72 |     5.00 |  0.050 | a screen strip 256 rgb6 + profile (estimate)
+   s38 | explore gratings                     |   24 |    15.0 |   0.36 |   120.00 |  0.800 | orders and efficiencies; RCWA per wavelength (estimate)
+   s38 | explore soap film (axis)             |    4 |    60.0 |   0.24 |    20.00 |  0.022 | an axis over thickness (estimate)
+   s38 | explore polarisers                   |   12 |     7.0 |   0.08 |     0.20 |  0.001 | u35 lab.malus
+   s38 | lab wavelength, Young, Malus         |   80 |     8.0 |   0.64 |     2.00 |  0.044 | readouts (estimate)
+   s38 | recordings (2)                       |    1 |   300.0 |   0.30 |    30.00 |  0.008 | estimate
+   s31 | explore magnet and coil              |   60 |    13.0 |   0.78 |    20.00 |  0.333 | s32 Explore rate (scope traces); CPU a circuit transient + table lookups
+   s31 | explore Lenz rings                   |    8 |    15.0 |   0.12 |    30.00 |  0.067 | estimate
+   s31 | explore pipe                         |    8 |    10.0 |   0.08 |    60.00 |  0.133 | a 2-D axisymmetric eddy integral per step (estimate)
+   s31 | explore generator                    |   18 |    13.0 |   0.23 |    20.00 |  0.100 | s32 Explore rate
+   s31 | lab induction                        |   60 |     8.0 |   0.48 |    20.00 |  0.333 | readouts (estimate)
+   s31 | linkage tables (once)                |    1 |     0.0 |   0.00 |   390.00 |  0.108 | ab4_induction.py: three coils' tables in ~6.5 min
+   s31 | recordings (2)                       |    1 |   200.0 |   0.20 |    60.00 |  0.017 | estimate
+   s08 | explore lever                        |   30 |     5.0 |   0.15 |     0.50 |  0.004 | static readouts (estimate)
+   s08 | explore pulleys                      |   24 |     5.0 |   0.12 |     0.50 |  0.003 | estimate
+   s08 | explore incline (time)               |   24 |     9.0 |   0.22 |     2.00 |  0.013 | a 10 s series with stick-slip events (estimate)
+   s08 | labs (3)                             |  120 |     4.0 |   0.48 |     0.50 |  0.017 | readouts (estimate)
+   s08 | recordings (1)                       |    1 |   150.0 |   0.15 |    10.00 |  0.003 | estimate
+-- per world (the 12 MB target per world; the CI wall at --jobs 4, x1 and x2 of this host)
+   s12:  2.53 MB (largest atlas 0.65 MB);  0.289 h CPU; CI wall    4.3 -    8.7 min of 340
+   s04:  0.80 MB (largest atlas 0.29 MB);  0.039 h CPU; CI wall    0.6 -    1.2 min of 340
+   s11:  4.22 MB (largest atlas 2.87 MB);  0.014 h CPU; CI wall    0.2 -    0.4 min of 340
+   s34:  2.46 MB (largest atlas 1.26 MB);  4.768 h CPU; CI wall   71.5 -  143.0 min of 340
+   s37:  1.81 MB (largest atlas 0.75 MB);  0.078 h CPU; CI wall    1.2 -    2.3 min of 340
+   s38:  2.34 MB (largest atlas 0.72 MB);  0.926 h CPU; CI wall   13.9 -   27.8 min of 340
+   s31:  1.89 MB (largest atlas 0.78 MB);  1.092 h CPU; CI wall   16.4 -   32.8 min of 340
+   s08:  1.12 MB (largest atlas 0.48 MB);  0.040 h CPU; CI wall    0.6 -    1.2 min of 340
+   all eight: 17.2 MB, 7.25 h CPU

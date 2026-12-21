@@ -73,6 +73,10 @@ C_d constant and no other force it is the hodograph (tests: against it, and agai
 **Vertical motion** (closed forms): up, v(t) = v_t tan(atan(v0/v_t) - g t / v_t), the top at t = (v_t/g) atan(v0/v_t),
 h_up = (v_t^2 / 2g) ln(1 + v0^2/v_t^2); down from rest, v(t) = v_t tanh(g t / v_t), the distance (v_t^2/g) ln cosh(g t
 / v_t); v_t = sqrt(g / k).
+
+**The drag alone** (``coast``; AB4, s11's estimate of a cannonball in the air): with no other force dv/dt = -k v^2,
+v(t) = v0 / (1 + k v0 t), the distance ln(1 + k v0 t)/k; the speed halves at 1/(k v0); v0 is the speed relative to the
+fluid (zero drag at rest relative to it). Tested against Radau IIA on the declared force.
 """
 
 from __future__ import annotations
@@ -96,8 +100,9 @@ ABOUT = {
                    "the range of the constant C_d, the measured drag curve's C_d for comparison; the second method: "
                    "the exact first integral of the hodograph with the time and the coordinates as quadratures (the "
                    "landing time, the range and the apex without integrating in time); the closed forms of vertical "
-                   "motion; the second model: the same force with C_d(Re) from the measured drag curve of a smooth "
-                   "sphere (Morrison 2016, 0 < Re ≤ 10⁶) at the body's Reynolds number along the path; the second "
+                   "motion and of a motion under the drag alone; the second model: the same force with C_d(Re) "
+                   "from the measured drag curve of a smooth sphere (Morrison 2016, 0 < Re ≤ 10⁶) at the body's "
+                   "Reynolds number along the path; the second "
                    "method for the real forces: the flight's equations in its velocity's angle with C_d(Re) or "
                    "C_d(Re, S), the buoyancy, the added mass and forces normal to the velocity (the Magnus force, the "
                    "Coriolis force's planar part)."),
@@ -281,6 +286,21 @@ def fall_time(H: float, k: float, g: float = G_STANDARD) -> float:
     """The time to fall H from rest: (v_t / g) arccosh(exp(g H / v_t^2))."""
     vt = math.sqrt(g / k)
     return (vt / g) * math.acosh(math.exp(g * H / (vt * vt)))
+
+
+def coast(t, v0: float, k: float) -> dict:
+    """The drag alone (no gravity and no other force: e.g. the first moments of a shot far faster than its terminal
+    speed, while the drag is far larger than the weight), at the speed v0 >= 0 relative to the fluid: dv/dt = -k v^2
+    along the motion, so v(t) = v0 / (1 + k v0 t), the distance ln(1 + k v0 t) / k and the deceleration k v(t)^2
+    (m/s^2); the speed halves at t_half = 1/(k v0) (infinite at v0 = 0: at rest relative to the fluid the drag is
+    zero). k = rho C_d A / (2 m) (``QuadraticDrag.k``). Returns dict(v, x, decel, t_half)."""
+    if not (math.isfinite(v0) and v0 >= 0 and math.isfinite(k) and k > 0):
+        raise ValueError(T("the speed must be ≥ 0 and the drag's rate k > 0 (given {v} m/s, {k} 1/m)", v=float(v0),
+                           k=float(k)))
+    t = np.asarray(t, float)
+    u = 1.0 + k * v0 * t
+    v = v0 / u
+    return {"v": v, "x": np.log(u) / k, "decel": k * v * v, "t_half": 1.0 / (k * v0) if v0 > 0 else math.inf}
 
 
 # --- the second method: the hodograph quadrature ---------------------------------------------------------------------

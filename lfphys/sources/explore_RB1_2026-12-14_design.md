@@ -1063,6 +1063,91 @@ scaled family at d ∈ {4, 8}λ (σz 2.5λ, Φ₀/4), and its d = 8λ point is �
   companions, the companions at +72 %, the packet 4.5 d away; on CI ~2.5–3.6 h on the
   push run's runner, ~4.8 h on the slowest seen, against the record job's 340 min; measured on CI (push run 49668654829 of 2026-12-16): the record step 123.6 min, 0.86 times this host's wall [useful]. Size 2.79 MB (§1.7: ~7.5).
 
+**R03's engine: C3 and the far-field floor (2026-12-19)** (step F3; scripts and outputs `explore_RB1_2026-12-14/
+r03_floor_*`; every number a hypothesis until reproduced). C3 is `core.quantum.line_spectrum` (§4's row as designed;
+no hook in `schrodinger_nd`). Its checks: a free packet's F_E against the closed form 1.5×10⁻¹⁴ (plane in x) and
+1.1×10⁻¹³ (2-D Gaussian, one quadrature); composition 1.4×10⁻¹⁵; the far field's normalisation 2.2×10⁻¹³; against
+`core.optics.angular_spectrum` 2.2×10⁻¹⁶; Parseval on S1 2.9×10⁻⁵ of the peak, total 2.5×10⁻⁷ (§3.2: 2.5×10⁻⁴, 10⁻⁶),
+limited by the padded angular spectrum's wrap of the plate's near-grazing waves (3.5×10⁻⁶ at pad 64) and, at
+7.9×10⁻⁷, by the packet's tail on the line at t = 0 (7×10⁻¹² when it starts clear) [useful].
+* [error in earlier] §3.2's far-field floor ("~1×10⁻⁵–2×10⁻⁵ … unexplained", candidates "grazing reflection of the
+  side absorbers, the line's taper") is the **normal-incidence reflection of the z absorbing faces**, 1.8×10⁻⁴ in
+  amplitude at E0 (quadratic layer, 2 E0, 6λ), returning to the closure-dependent plate; the h-scatter was the faces
+  moving with the grid's rounded ends. The side layers (X 24 → 32: 3×10⁻⁸ in §3.2; x faces 1–4 E0: ≤ 2×10⁻⁸ here) and the
+  taper (≤ 3×10⁻⁷) were not it.
+* [useful] With faces W0 (s/w)⁴ over 8λ at 4 E0, κ_far(0, E0) = −1.45×10⁻⁵ (spread 1.2×10⁻⁷ over h 1/8 … 1/16, faces moved,
+  z and x layers, window, run length); resolution ≤ 5×10⁻⁷ over |θ| ≤ 30°, E 0.9–1.1 E0; the world's threshold
+  5×10⁻⁶ with these faces (the §4 fallback 10⁻⁴ with the old ones) — corrected by the note «R03's far field: the time step
+  and the full resolution» below [error in earlier]. κ_far(0, E) swings −1.17×10⁻³ … +7.5×10⁻⁴ over
+  0.8–1.2 E0: E0 is a zero crossing — show κ_far against E.
+* [neutral] §3.2's near field κ_near(0) = −3.1866×10⁻⁴ becomes −3.18396×10⁻⁴ with smooth faces and the packet
+  started clear (within §3.2's budget 5×10⁻⁷); the packet's waist position is physics (5λ: 7×10⁻⁷ near, 1.8×10⁻⁶ far).
+* [weakens] §3.3's far-field values (W1, T1, A) were made with the old faces (error up to 7×10⁻⁵): recompute before
+  showing them; set A's fit in particular.
+* [useful] The distance route (κ at L from the stored lines, §3.6) needs the angular spectrum padded ≥ 64×: the padded
+  sum folds the plate's near-grazing waves back (pad 4: κ off by up to 4.4×10⁻⁵ at L = 8; pad 64: ≤ 4×10⁻⁷).
+
+**R03-E1, `core.quantum.sorkin` (step E3, 2026-12-19).** Built as §3.5 with these additions: the decomposition is
+stated for any sesquilinear Hermitian form Q (a caller's form is checked since P-E3) (|A|², a current through a plane, a fluence summed over time), so a near-field ε
+decomposes too; the Möbius inversion and the inclusion–exclusion term work for any number of apertures (the tests use
+one to four); the closures' quality adds |c_ABC|/|c_j| to the leak |c₀|/|c_j| and the scattering |c_jk|/|c_j|; a
+quotient whose denominator is not above 10⁻⁶ of its row's scale (or the caller's floor) is NaN, and a dark centre for
+Sawant's κ is refused (`sorkin.dark_centre`). Sinha et al. 2010's κ is ε/δ with δ = |I_AB| + |I_BC| + |I_CA| and
+I_jk = p_jk − p_j − p_k + p_0 (Eq. 6; their Eq. 2 omits p_0), point by point; Sawant et al.'s κ = ε/I_max with I_max
+the triple pattern's central maximum (both read in the arXiv texts). The identity: ε = Σ_{T∪U=ABC} Q(c_T, c_U)
+(27 ordered pairs, 14 terms: |c_ABC|², 2 Re Q(c_ABC, Σ_{U≠ABC} c_U), the looped pairs 2 Re[Q(c_A, c_BC) + Q(c_B,
+c_AC) + Q(c_C, c_AB)] — §3.2's «looped-pair terms» —, and 2 Re[Q(c_AB, c_AC) + Q(c_AB, c_BC) + Q(c_AC, c_BC)]); a leak
+c₀ enters ε only through 2 Re Q(c₀, c_ABC). Run on D-R03's stored lines the module reproduces `r03_conv_S1.txt`'s
+connected amplitudes, ε(0) and looped-pair term and `r03_table_W1.txt`'s κ_near(0), κ_far(0), pair/ε, c₀/c_A and
+|c_AC|/|c_A| for plug and front1 to their printed digits [useful]. On front1 at θ = 0 |c_ABC|/|c_A| = 0.31, as large
+as |c_AB|/|c_A| = 0.30, and the terms of c_ABC (with c₀ −2.86×10⁻², with c_B −1.97×10⁻², with c_AB, c_BC −1.75×10⁻²
+each, units of |A_ABC(0)|²) are as large as the looped pairs (+2.86×10⁻² each): §3.3's «what makes κ ~ 10⁻²–10⁻¹ is
+that the mask scatters a closed slit's surroundings into the open neighbours» holds, and the three-aperture connected
+amplitude carries as much of it [useful, hypothesis: one run set]. The decomposition reproduces ε to 6.6×10⁻¹⁶ of the
+peak for random amplitudes; D-R03b's leaky-closure check (≤ 3×10⁻¹³) is a test (3.7×10⁻¹⁵ measured).
+
+**R03-E1: incoherent backgrounds (review R-E3, E3-6; 2026-12-19)** [error in earlier]. §3.4 (3) says «incoherent
+backgrounds per aperture cancel exactly, one depending on two apertures would not and is not modelled». It does
+cancel: ε is the third-order inclusion–exclusion sum over the eight closures, and an intensity added in every closure
+that depends on the states of at most two of the three apertures (a constant, one aperture's state, a pair's states,
+or sums of such) drops out exactly — grouping the closures by their intersection with that pair gives ± pairs that
+differ only in the third aperture's state. Only a background that depends on all three apertures jointly survives, as
+its own third-order term. A background that depends on both j and k changes I_jk, and so Sinha et al.'s δ; any
+background changes Sawant et al.'s normaliser P_ABC(centre). Checked: `core.quantum.sorkin`'s
+`test_incoherent_backgrounds_of_at_most_two_apertures_cancel` (ε ≤ 10⁻¹³ of the peak for one-aperture, one-pair,
+all-pairs and mixed backgrounds; a three-aperture one gives its own third-order term) and review R-E3's script
+(3.8×10⁻¹⁶ for a two-aperture background, 5.7×10⁻² for a three-aperture one). R03's world states the corrected
+sentence.
+
+**R03's far field: the time step and the full resolution (review R-E3, E3-2; P-E3, 2026-12-19)** [error in earlier:
+F3's note above, «resolution ≤ 5×10⁻⁷ over |θ| ≤ 30°, E 0.9–1.1 E0; the world's threshold 5×10⁻⁶»]. F3's decision
+set did not vary the time step. Eight-closure families of S1 (F3's G0: λ/8, smooth faces) at E₀Δt = 0.2, 0.1, 0.05,
+0.025, 0.0125 (`r03_pe3_runs.*`): the far field's error is second order (p = 1.97–2.00); at E₀Δt = 0.1 it is
+3.8×10⁻⁶ over |θ| ≤ 30° and 5.3×10⁻⁷ at θ = 0 (E 0.8–1.2 E₀); the near field moves by 4×10⁻⁸. Summed with the line's
+truncation (span ±18λ, taper 4λ: 1.2×10⁻⁶ over |θ| ≤ 30°, growing to 7.1×10⁻⁶ at 60°, measured at a fixed window),
+the grid, the faces, the run's length, the side layers and the packet's start: S1's far-field resolution at
+E₀Δt = 0.1 is 1.3×10⁻⁶ at θ = 0, 5.7×10⁻⁶ over |θ| ≤ 30°, 1.2×10⁻⁵ out to 60° (`r03_pe3_resolution.txt`); with a
+10× margin the world shows κ_far(0, E) from 1.3×10⁻⁵ and the largest |κ_far| over |θ| ≤ 30° from 5.7×10⁻⁵. At one
+energy the far field is far more sensitive to the time step than the energy-integrated near field (as to the faces).
+The distance route's zero padding: 64 by default now (pad 2 erred 8.6×10⁻⁵ in κ at L = 8; pad 64 3.8×10⁻⁷).
+
+**R03 (step W3, 2026-12-19/20; review R-W3 processed 2026-12-21).** Built as §3.8 with the owner's defaults; deviations,
+each with its reason: (1) the far field's floor: §3.8 item 5's «no far-field κ below 10⁻⁴ until E2 explains the floor»
+is replaced by F3's cause (the window's faces) and measured resolutions — thresholds per screen and per closure, ten
+times the resolution measured at each screen's points of the largest κ and the longest ringing (`r03_w_floor2.py`:
+S1 1.3×10⁻⁵ / 5.7×10⁻⁵; the masks 5.6×10⁻³–2.5×10⁻²; the window 2.3×10⁻⁴ / 3.7×10⁻⁴), applied to every far-field value
+the world shows; [error in earlier] F3's «≤ 5×10⁻⁷» and threshold 5×10⁻⁶ left the time step out (R-E3, E3-2), and the
+first build's one point per screen did not bound the screen (R-W3, W3-6). (2) §3.4 (3) on incoherent backgrounds is
+corrected (R-E3, E3-6). (3) The masks' closures ring (t_end 24–41 against 12.7–14.5 for plugs) and their time step's,
+grid's and line's errors are the world's largest: the companion runs go with the masks as well as the own plug. (4) The
+far-field line sits max(1.5 λ, 2.8 edges) behind a slab and 3.8 w + 0.5 λ behind a light sheet's middle. (5) «Slit
+width»'s companion only at a = λ, «Wall»'s at V₀ = 2.5 E₀, «Window»'s at V_B = 1 E₀ (cost). (6) T1's convergence check done
+(`r03_w_t1conv.txt`; the window stays a screen). (7) The hard-wall record at λ/16 (`r03_w_hardwall.txt`): κ does not
+settle by 20 E₀ [weakens]; the time step's share there 2.2 % of κ_near(0) (R-W3, W3-14). (8) §3.3's T1 table holds with
+smooth faces to two digits [useful]. (9) [error in earlier] §3.5's «κ normalised at the centre» is Sawant et al.'s only
+where the centre is the triple pattern's central maximum; the world takes the central fringe's peak
+(`sorkin.central_maximum`; R-W3, W3-2): 5 of the 52 screens are dark at x = 0.
+
 ---
 
 ## Appendix A. Computations (`explore_RB1_2026-12-14/`; every script has the SPDX lines and `--help`)
@@ -1088,6 +1173,18 @@ scaled family at d ∈ {4, 8}λ (σz 2.5λ, Φ₀/4), and its d = 8λ point is �
 | `check_energy_parseval.py` | `check_energy_parseval.txt` | C3's second route (Parseval) | ~1 min |
 | `species_floor.py` | `species_floor.txt`, `species_floor_4min.txt` | real-size cost per species and the largest a/λ per budget | seconds |
 | `kappa_distance.py` | — | κ against L from a stored run (C3's prototype) | seconds |
+| `r03_floor_bench.py` (F3) | runs (`.npz`, `.json`; not kept; their commands in `r03_floor_runs.txt`) | the far-field floor's bench: S1 built as `kappa_tdse.py` builds it, every knob (faces, layers, window, grid, run length, line) one at a time | per run in its `.json` |
+| `r03_floor_analyse.py`, `r03_floor_summary.py` (F3) | `r03_floor_analyse.txt`, `r03_floor_summary.txt` | κ_near(0), κ_far(θ, E) of the saved runs against a reference, one change at a time | seconds |
+| `r03_floor_layers.py` (F3) | `r03_floor_layers.txt` | the absorbing faces' amplitude reflection (Born estimate, transfer matrices, `layer_reflection`) for the quadratic and the power-4 layers | seconds |
+| `r03_floor_parseval.py` (F3) | `r03_floor_parseval.txt` | C3's Parseval route on one S1 closure and what limits it | one closure run |
+| `r03_floor_c3_checks.py` (F3) | `r03_floor_c3_checks.txt` | the achieved errors of `test_line_spectrum.py`'s checks | as the tests |
+| `r03_pe3_runs.py` (P-E3) | `r03_pe3_runs.txt` (runs not kept) | eight-closure families of S1: the time step (four halvings), the line's span at a fixed window, the faces, the grid, over 0.6–1.4 E₀ | a closure 22.7 s on 4 CPUs at E₀Δt 0.1, 82 s at 0.025 |
+| `r03_pe3_resolution.py` (P-E3) | `r03_pe3_resolution.txt` | S1's far-field resolution, contribution by contribution, and the threshold with a 10× margin | seconds |
+| `r03_pe3_pad.py` (P-E3) | `r03_pe3_pad.txt` | the angular spectrum's zero padding for κ at a distance from a line | from the stored family |
+| `r03_w_repro.py` (W3) | `r03_w_repro.txt` | D-R03's S1 and F3's far field reproduced on the world's bench | one family |
+| `r03_w_sets.py` (W3) | `r03_w_t1conv.txt`, `r03_w_hardwall.txt` | T1's convergence; the hard-wall record at λ/16, 5–20 E₀ | sets of CPU-hours |
+| `r03_w_floor.py` (W3; superseded by `r03_w_floor2.py`) | `r03_w_floor.txt` | the far-field floor at one point per screen | 17.9 CPU-h |
+| `r03_w_floor2.py` (PW3) | `r03_w_floor2.txt` | the far-field thresholds at every screen's bounding points (22 points, 76 runs) | in its output |
 | `rb1_quotes_check.py` (integrator) | `rb1_quotes_check.txt` | every «…» of this document searched in the three steps' downloaded texts (kept outside the repository) and the repository texts it quotes | seconds |
 
 Numbers in this document that come from a dated step log, not from a kept script output: the pre-registered a ≤ 2λ

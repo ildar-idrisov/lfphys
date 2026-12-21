@@ -1,0 +1,14 @@
+..............................                                           [100%]
+============================= slowest 10 durations =============================
+13.91s call     test_s12_oscillations.py::test_the_watch_numbers_are_the_worlds
+1.68s call     test_s12_oscillations.py::test_the_spring_world_s_coil_and_gate
+1.10s call     test_s12_oscillations.py::test_a_steady_state_frame_against_its_second_method
+1.02s call     test_s12_oscillations.py::test_the_pendulum_world_s_gate_is_the_engine_s_crossings
+0.94s call     test_s12_oscillations.py::test_the_driven_world_builds_up_to_the_harmonic_balance
+0.37s call     test_s12_oscillations.py::test_the_resonance_s_sharpness_is_the_damping_s
+0.28s call     test_s12_oscillations.py::test_built_atlases_end_with_every_check[pendulum]
+0.17s call     test_s12_oscillations.py::test_the_sweep_resolves_both_peaks
+0.10s call     test_s12_oscillations.py::test_built_atlases_end_with_every_check[lab.g]
+0.09s call     test_s12_oscillations.py::test_built_atlases_end_with_every_check[lab.length]
+30 passed in 20.80s
+exit 0

@@ -1,0 +1,47 @@
+# rw3_mutants.py (review R-W3; Docker lfphys-viz, CPU, 6 processes); wall 2574 s
+# a mutant is caught when a test of the world's fast tests fails (no built atlas)
+M0   no mutation no mutation (the copy's tests must pass)
+     36 passed, 11 skipped in 806.30s (0:13:26)  (807 s)
+M1   CAUGHT      the far field's κ normalised at θ = 2° instead of 0
+     2 failed, 34 passed, 11 skipped in 841.48s (0:14:01)  (843 s); failed: test_the_far_field_from_the_raw_line_spectra, test_the_tiny_familys_numbers_are_pinned
+M2   CAUGHT      the screen's κ normalised at x = 1 λ instead of 0
+     3 failed, 33 passed, 11 skipped in 783.58s (0:13:03)  (785 s); failed: test_the_distance_route_meets_the_screen, test_the_screens_kappa_from_the_raw_fluxes, test_the_tiny_familys_numbers_are_pinned
+M3   CAUGHT      the mirror-symmetry check cannot fail
+     1 failed, 35 passed, 11 skipped in 850.03s (0:14:10)  (851 s); failed: test_the_mirror_check_sees_a_broken_mirror
+M4   CAUGHT      κ_far(0) shown down to a hundredth of the threshold
+     2 failed, 34 passed, 11 skipped in 731.95s (0:12:11)  (733 s); failed: test_nothing_below_a_threshold_is_a_value, test_the_far_field_from_the_raw_line_spectra
+M5   CAUGHT      a mask of half the wall's height
+     1 failed, 35 passed, 11 skipped in 797.50s (0:13:17)  (799 s); failed: test_the_closures_heights_are_the_readmes
+M6   CAUGHT      the absorbing plug ten times weaker
+     1 failed, 35 passed, 11 skipped in 835.62s (0:13:55)  (837 s); failed: test_the_closures_heights_are_the_readmes
+M7   CAUGHT      the stationary images at −E (phase sign)
+     2 failed, 34 passed, 11 skipped in 808.08s (0:13:28)  (809 s); failed: test_the_stationary_recorder_integrates_the_wave_at_plus_e, test_the_tiny_familys_numbers_are_pinned
+M8   CAUGHT      the energy-integrated far field without its energy weights
+     2 failed, 34 passed, 11 skipped in 725.46s (0:12:05)  (727 s); failed: test_the_far_field_from_the_raw_line_spectra, test_the_tiny_familys_numbers_are_pinned
+M9   CAUGHT      κ against the distance propagated λ/2 too far
+     2 failed, 34 passed, 11 skipped in 772.22s (0:12:52)  (774 s); failed: test_the_distance_route_meets_the_screen, test_the_tiny_familys_numbers_are_pinned
+M10  CAUGHT      the leftover check cannot fail
+     1 failed, 35 passed, 11 skipped in 802.73s (0:13:22)  (804 s); failed: test_the_leftover_check_fails_a_family_ended_too_early
+M11  CAUGHT      the common end at the slowest run's time
+     2 failed, 34 passed, 11 skipped in 712.82s (0:11:52)  (715 s); failed: test_a_family_ends_at_one_time_with_every_check, test_the_tiny_familys_numbers_are_pinned
+M12  CAUGHT      the window at half its height
+     1 failed, 35 passed, 11 skipped in 657.97s (0:10:57)  (659 s); failed: test_the_closures_heights_are_the_readmes
+M13  CAUGHT      the companion's error at x = 0 zero
+     2 failed, 34 passed, 11 skipped in 683.92s (0:11:23)  (686 s); failed: test_the_companions_error_at_the_centre, test_the_tiny_familys_numbers_are_pinned
+M14  CAUGHT      the window's faces back to the reflecting quadratic ones
+     3 failed, 23 passed, 11 skipped, 10 errors in 189.10s (0:03:09)  (190 s); failed: test_a_light_sheets_line_lies_beyond_its_tail, test_a_line_inside_a_back_mask_is_refused, test_the_leftover_check_fails_a_family_ended_too_early; errors: test_a_family_ends_at_one_time_with_every_check, test_nothing_below_a_threshold_is_a_value, test_the_companions_check_fails_above_five_percent, test_the_companions_error_at_the_centre, test_the_distance_route_meets_the_screen, test_the_far_field_from_the_raw_line_spectra, test_the_largest_far_field_kappa_is_taken_over_thirty_degrees, test_the_run_and_the_family_compute_the_same_kappa, test_the_screens_kappa_from_the_raw_fluxes, test_the_tiny_familys_numbers_are_pinned
+M15  CAUGHT      the light sheet's far-field line inside the sheet's tail
+     1 failed, 35 passed, 11 skipped in 701.58s (0:11:41)  (703 s); failed: test_a_light_sheets_line_lies_beyond_its_tail
+M16  CAUGHT      the shown connected amplitudes divided by |A_ABC|² instead of |A_ABC|
+     3 failed, 33 passed, 11 skipped in 642.60s (0:10:42)  (644 s); failed: test_nothing_below_a_threshold_is_a_value, test_the_far_field_from_the_raw_line_spectra, test_the_tiny_familys_numbers_are_pinned
+M17  CAUGHT      the κ_far(0, E) curve and the faces' check over 0.95–1.05 only
+     1 failed, 35 passed, 11 skipped in 638.59s (0:10:38)  (640 s); failed: test_the_far_field_curve_spans_the_designs_band
+M18  CAUGHT      the largest |κ_far| over |θ| ≤ 60° instead of 30°
+     1 failed, 35 passed, 11 skipped in 603.68s (0:10:03)  (604 s); failed: test_the_largest_far_field_kappa_is_taken_over_thirty_degrees
+M19  CAUGHT      the packet started overlapping the plate
+     3 failed, 33 passed, 11 skipped in 324.79s (0:05:24)  (325 s); failed: test_a_family_ends_at_one_time_with_every_check, test_the_run_and_the_family_compute_the_same_kappa, test_the_tiny_familys_numbers_are_pinned
+M20  CAUGHT      the companion's 5 % target a 500 % one
+     1 failed, 35 passed, 11 skipped in 331.60s (0:05:31)  (332 s); failed: test_the_companions_check_fails_above_five_percent
+M21  CAUGHT      the other plug / a plug of its own V and W missing in slit C
+     4 failed, 32 passed, 11 skipped in 321.84s (0:05:21)  (323 s); failed: test_the_closures_heights_are_the_readmes, test_the_eight_configurations_differ_only_inside_the_closed_apertures[kw1], test_the_eight_configurations_differ_only_inside_the_closed_apertures[kw2], test_the_eight_configurations_differ_only_inside_the_closed_apertures[kw3]
+exit 0

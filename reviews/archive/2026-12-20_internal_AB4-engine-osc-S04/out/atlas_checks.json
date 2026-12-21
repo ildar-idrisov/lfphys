@@ -1,0 +1,565 @@
+{
+ "checks": {
+  "circle.point": {
+   "min": 0.00014731166737532144,
+   "max": 0.001650014523935293,
+   "n": 82
+  },
+  "circle.earth": {
+   "min": 9.42961303294454e-06,
+   "max": 1.921613400999436e-05,
+   "n": 82
+  },
+  "circle.attach": {
+   "min": 1.6258392432355606e-07,
+   "max": 5.899540404419312e-06,
+   "n": 82
+  },
+  "circle.added_mass": {
+   "min": 2.9471225186039618e-05,
+   "max": 0.0004716317275836879,
+   "n": 82
+  },
+  "circle.free_turn": {
+   "min": -1.4117032681396799e-12,
+   "max": 3.2680959923261375e-12,
+   "n": 70
+  },
+  "circle.ledger": {
+   "min": 6.797847204605309e-11,
+   "max": 2.275885602559333e-10,
+   "n": 890
+  },
+  "circle.losses": {
+   "min": 0.009317988617842846,
+   "max": 47.75469198143008,
+   "n": 890
+  },
+  "circle.first": {
+   "min": 3.959702191439425e-06,
+   "max": 0.008559437208931708,
+   "n": 70
+  },
+  "circle.re_ball": {
+   "min": 529.0305070370719,
+   "max": 3544.1029397582056,
+   "n": 70
+  },
+  "circle.re_thread": {
+   "min": 1.5370064129814024e-10,
+   "max": 2.0630644099581914e-06,
+   "n": 70
+  },
+  "circle.history": {
+   "min": 0.37872722959492044,
+   "max": 2.883485622184034,
+   "n": 50
+  },
+  "cut.line": {
+   "min": 9.571472303973594e-19,
+   "max": 3.436920886779049e-17,
+   "n": 16
+  },
+  "cut.T": {
+   "min": -5.20557720912559e-13,
+   "max": 8.833481111637652e-13,
+   "n": 16
+  },
+  "cut.L": {
+   "min": -5.446610352229791e-13,
+   "max": 4.727666686911763e-15,
+   "n": 16
+  },
+  "cut.energy": {
+   "min": 2.121849129789701e-12,
+   "max": 5.20062321115455e-12,
+   "n": 16
+  },
+  "cut.tangent": {
+   "min": -0.33360633979845056,
+   "max": -4.01615248878914e-05,
+   "n": 16
+  }
+ },
+ "lab_gate": [
+  {
+   "l_m": 0.5,
+   "r_m": 0.1,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.021233491757532974,
+   "inward_mm": 0.10384072104920039,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.1,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 0.20770835806627197,
+   "inward_mm": 1.0227669816448155,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.1,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 0.4057322813736386,
+   "inward_mm": 2.008428057860237,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.1,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 0.23411710474463554,
+   "inward_mm": 1.153625211470985,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.1,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 2.0346399130212744,
+   "inward_mm": 10.543998665691834,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.1,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 3.534961191496211,
+   "inward_mm": 19.22864680857661,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.15,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.06592887131762204,
+   "inward_mm": 0.2097994044260032,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.15,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 0.6221205496521609,
+   "inward_mm": 1.992741858978464,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.15,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 1.2345788657276424,
+   "inward_mm": 3.9836881873974717,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.15,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 0.7242993228327999,
+   "inward_mm": 2.322857050431643,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.15,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 5.85198277104454,
+   "inward_mm": 20.06417272182623,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.15,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 9.894602160513077,
+   "inward_mm": 36.14373686701691,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.2,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.152141667785044,
+   "inward_mm": 0.34903269937663906,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.2,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 1.417996555994283,
+   "inward_mm": 3.281048368768691,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.2,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 2.7559223999738536,
+   "inward_mm": 6.437265558762978,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.2,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 1.6624340385661407,
+   "inward_mm": 3.853212389383742,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.2,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 12.682778221354162,
+   "inward_mm": 32.02631110579279,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.2,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 20.546216673889727,
+   "inward_mm": 55.96213991274318,
+   "beam_missed": true
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.2965526957956488,
+   "inward_mm": 0.5143460472904204,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 2.661235146430685,
+   "inward_mm": 4.667119541583359,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 5.177277048356521,
+   "inward_mm": 9.189817461219468,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 3.2242499786893086,
+   "inward_mm": 5.669642751273046,
+   "beam_missed": false
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 23.088212682297492,
+   "inward_mm": 45.12941292031383,
+   "beam_missed": true
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 36.55884639222096,
+   "inward_mm": 78.23689913483071,
+   "beam_missed": true
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.1,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.01567181365103032,
+   "inward_mm": 0.15568578332343652,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.1,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 0.1535412274925596,
+   "inward_mm": 1.539311941972779,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.1,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 0.30086672704165984,
+   "inward_mm": 3.0398735794905374,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.1,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 0.17173034332307324,
+   "inward_mm": 1.7233227346345608,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.1,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 1.420039901565473,
+   "inward_mm": 15.311076823421962,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.1,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 2.3601048506635136,
+   "inward_mm": 27.212950546435493,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.15,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.04586936428629951,
+   "inward_mm": 0.302670353128226,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.15,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 0.44713458787626337,
+   "inward_mm": 2.9774096937400243,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.15,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 0.8683140103669107,
+   "inward_mm": 5.839465790833137,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.15,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 0.5003184275160777,
+   "inward_mm": 3.335664063082028,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.15,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 3.9106194677042128,
+   "inward_mm": 28.542390023161683,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.15,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 6.212312750018878,
+   "inward_mm": 49.117160591279365,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.2,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.10038276618740127,
+   "inward_mm": 0.49241863776636197,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.2,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 0.9674313217129527,
+   "inward_mm": 4.799364922303928,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.2,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 1.8565386938478312,
+   "inward_mm": 9.320977539684833,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.2,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 1.0875803257056615,
+   "inward_mm": 5.404013340122998,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.2,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 8.04946701265119,
+   "inward_mm": 44.560201776892214,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.2,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 12.295960594984612,
+   "inward_mm": 74.48609582527737,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "steel",
+   "n_turns": 1,
+   "sink_mm": 0.18674520583505938,
+   "inward_mm": 0.7242382698460781,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "steel",
+   "n_turns": 10,
+   "sink_mm": 1.7647754010481354,
+   "inward_mm": 6.937284615415596,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "steel",
+   "n_turns": 20,
+   "sink_mm": 3.384653094377743,
+   "inward_mm": 13.495745028521606,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 1,
+   "sink_mm": 2.0094389310206795,
+   "inward_mm": 7.9157763775011825,
+   "beam_missed": false
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 14.072122401577513,
+   "inward_mm": 62.77954350913404,
+   "beam_missed": true
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 20.79750546029835,
+   "inward_mm": 102.37432498319599,
+   "beam_missed": true
+  }
+ ],
+ "lab_gate_missed": [
+  {
+   "l_m": 0.5,
+   "r_m": 0.2,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 20.546216673889727,
+   "inward_mm": 55.96213991274318,
+   "beam_missed": true
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 23.088212682297492,
+   "inward_mm": 45.12941292031383,
+   "beam_missed": true
+  },
+  {
+   "l_m": 0.5,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 36.55884639222096,
+   "inward_mm": 78.23689913483071,
+   "beam_missed": true
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 10,
+   "sink_mm": 14.072122401577513,
+   "inward_mm": 62.77954350913404,
+   "beam_missed": true
+  },
+  {
+   "l_m": 1.0,
+   "r_m": 0.25,
+   "ball": "wood",
+   "n_turns": 20,
+   "sink_mm": 20.79750546029835,
+   "inward_mm": 102.37432498319599,
+   "beam_missed": true
+  }
+ ]
+}

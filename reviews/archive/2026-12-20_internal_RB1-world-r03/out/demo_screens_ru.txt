@@ -1,0 +1,460 @@
+{"check":"ru r03_sorkin_plate_2d has its screens, recordings and atlases","ok":true}
+{"check":"ru 1280x800 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Как закрыть щель","◎ Ширина щели","◎ Стенка","◎ Окно в световом листе"],"want":["Наблюдение","Как закрыть щель","Ширина щели","Стенка","Окно в световом листе"]}
+{"check":"ru 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 7 positions, named for positions (F-L1)","ok":true,"n":7,"max":6,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 explore: a change of «wallkind» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":3,"want":3,"t":1}
+{"check":"ru 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"r5","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[0,4,4,0,0,4,0,0]}
+{"check":"ru 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 the tab is in the address","ok":true}
+{"check":"ru 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «width» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Как закрыть щель","◎ Ширина щели","◎ Стенка","◎ Окно в световом листе"],"want":["Наблюдение","Как закрыть щель","Ширина щели","Стенка","Окно в световом листе"]}
+{"check":"ru 1280x800 «width» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 «width» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 13 positions, named for positions (F-L1)","ok":true,"n":13,"max":12,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 «width» explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 «width» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 «width» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 «width» explore: a change of «size» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":6,"want":6,"t":1}
+{"check":"ru 1280x800 «width» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «width» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «width» explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 1280x800 «width» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"0.5","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «width» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «width» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[2,0,0,2,2,0,2,2]}
+{"check":"ru 1280x800 «width» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «width» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 1280x800 «width» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «width» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «width» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 «width» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «width» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «width» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «width» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «width» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «width» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «width» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «width» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «width» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «wall» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Как закрыть щель","◎ Ширина щели","◎ Стенка","◎ Окно в световом листе"],"want":["Наблюдение","Как закрыть щель","Ширина щели","Стенка","Окно в световом листе"]}
+{"check":"ru 1280x800 «wall» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 «wall» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 7 positions, named for positions (F-L1)","ok":true,"n":7,"max":6,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 «wall» explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 «wall» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 «wall» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 «wall» explore: a change of «height» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":3,"want":3,"t":1}
+{"check":"ru 1280x800 «wall» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «wall» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «wall» explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 1280x800 «wall» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"1.5","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «wall» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «wall» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[4,1,1,4,4,1,4,4]}
+{"check":"ru 1280x800 «wall» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «wall» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 1280x800 «wall» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «wall» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «wall» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 «wall» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «wall» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «wall» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «wall» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «wall» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «wall» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «wall» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «wall» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «wall» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «window» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Как закрыть щель","◎ Ширина щели","◎ Стенка","◎ Окно в световом листе"],"want":["Наблюдение","Как закрыть щель","Ширина щели","Стенка","Окно в световом листе"]}
+{"check":"ru 1280x800 «window» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 «window» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 7 positions, named for positions (F-L1)","ok":true,"n":7,"max":6,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 «window» explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 «window» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 «window» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 «window» explore: a change of «vb» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":3,"want":3,"t":1}
+{"check":"ru 1280x800 «window» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «window» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «window» explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 1280x800 «window» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"0","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «window» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «window» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[7,1,1,7,7,1,7,7]}
+{"check":"ru 1280x800 «window» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «window» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 1280x800 «window» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «window» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «window» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 «window» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «window» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «window» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «window» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «window» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «window» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «window» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «window» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «window» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (5 tabs, 4 Explore)","ok":true,"has":true,"shown":false,"value":"closing","on":true,"text":"◎ Исследование: Как закрыть щель","options":[["closing","◎ Исследование: Как закрыть щель"],["width","◎ Исследование: Ширина щели"],["wall","◎ Исследование: Стенка"],["window","◎ Исследование: Окно в световом листе"]],"exTabs":["watch","closing","width","wall","window"],"inBar":false,"screen":"closing"}
+{"check":"ru 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"closing","on":true,"text":"◎ Как закрыть щель","options":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]],"exTabs":["watch"],"inBar":true,"screen":"closing"}
+{"check":"ru 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":3,"btn":"❚❚"},"hold0":4}
+{"check":"ru 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":3}
+{"check":"ru 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 1280x800 watch: the caption as of chapter 0","ok":true,"got":"Один пакет, восемь пластин: те же три щели, открыта каждая комбинация, остальные закрыты пробками из материала самой стенки. Каждая считается по точному уравнению Шрёдингера; у всех одна сетка и один конец.","want":"Один пакет, восемь пластин: те же три щели, открыта каждая комбинация, остальные закрыты пробками из материала самой стенки. Каждая считается по точному уравнению Шрёдингера; у всех одна сетка и один конец."}
+{"check":"ru 1280x800 watch: the caption as of chapter 1","ok":true,"got":"У пластины восемь волн расходятся: закрытая щель отражает; то, что прошло открытую щель, расходится к соседям.","want":"У пластины восемь волн расходятся: закрытая щель отражает; то, что прошло открытую щель, расходится к соседям."}
+{"check":"ru 1280x800 watch: the caption as of chapter 2","ok":true,"got":"На экране накапливается ε = P_ABC − P_AB − P_BC − P_AC + P_A + P_B + P_C − P_0: при идеальных закрытиях оно было бы равно нулю.","want":"На экране накапливается ε = P_ABC − P_AB − P_BC − P_AC + P_A + P_B + P_C − P_0: при идеальных закрытиях оно было бы равно нулю."}
+{"check":"ru 1280x800 watch: the caption as of chapter 3","ok":true,"got":"κ = ε / P_ABC(0) = −0,000318 в центре (контрольные запуски: ±2·10⁻⁷): порог, который эта пластина задаёт тесту правила Борна, — из одного точного волнового уравнения и правила Борна.","want":"κ = ε / P_ABC(0) = −0,000318 в центре (контрольные запуски: ±2·10⁻⁷): порог, который эта пластина задаёт тесту правила Борна, — из одного точного волнового уравнения и правила Борна."}
+{"check":"ru 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 15,08 mλ²/ħ · замедление ×1,8 · 27,50 с / 31,90 с"}
+{"check":"ru 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0 mλ²/ħ · замедление ×1,8 · 0,00 с / 31,90 с","мир 3,016 mλ²/ħ · замедление ×1,8 · 5,50 с / 31,90 с","мир 6,033 mλ²/ħ · замедление ×1,8 · 11,00 с / 31,90 с","мир 15,08 mλ²/ħ · замедление ×1,8 · 27,50 с / 31,90 с","мир 17,49 mλ²/ħ · замедление ×1,8 · 31,90 с / 31,90 с","мир 0 mλ²/ħ · замедление ×7,3 · 0,00 с / 31,90 с"]}
+{"check":"ru 1280x800 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":55,"after":{"k":58,"playing":true,"btn":"❚❚"},"at":55,"hold":3}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"looped","fastId":"eight","st":{"rec":"eight","sel":"eight","story":true}}
+{"check":"ru 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 1280x800 lab work (the world has no Lab work screen)","skipped":true}
+{"check":"ru 1280x800 explore «closing» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «closing» (EX2): the compound control «wallkind» names its values","ok":true,"names":["отражающая 2,5 E₀","отражающая 5 E₀","чёрная 2 E₀"]}
+{"check":"ru 1280x800 explore «closing» (EX2): «wallkind» = \"r5\" sets {\"wall\":\"reflecting\",\"V0\":5,\"Ww\":2} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":1.6,"edge":0.5,"wall":"reflecting","V0":5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000017,"res_far":0.000057,"companion":true,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"wall":"reflecting","V0":5,"Ww":2}}
+{"check":"ru 1280x800 explore «closing» (EX2): the passport names the parameters «wallkind» set","ok":true,"setNames":["Стенка","Высота стенки V₀, в E₀","Поглощение чёрной стенки W, в E₀"],"dr":"Высота стенки V₀, в E₀ 5 E₀, Поглощение чёрной стенки W, в E₀ 2 E₀), Как закрыть щель своя пробка (Как закрыта щель пробка из материала самой стенки, Контрольные запуски (погрешность κ) вкл, Порог дальнего поля при θ = 0 1,7·10⁻⁵, Порог дальнего поля при |θ| ≤ 30° 5,7·10⁻⁵)\nНомер точки\n4 / 12\nАтлас\nclosing · ключ 8b39256f99dbcc5e\nКод\n9482391fa098\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 10:36:18 UTC"}
+{"check":"ru 1280x800 explore «closing» (EX2): the compound control «how» names its values","ok":true,"names":["своя пробка","другая пробка","маска в 1 λ перед","маска в 1 λ за"]}
+{"check":"ru 1280x800 explore «closing» (EX2): «how» = \"other\" sets {\"closure\":\"other\",\"companion\":false,\"res_far0\":0.000026,\"res_far\":0.00012} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":1.6,"edge":0.5,"wall":"reflecting","V0":5,"Ww":2,"closure":"other","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000026,"res_far":0.00012,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"closure":"other","companion":false,"res_far0":0.000026,"res_far":0.00012}}
+{"check":"ru 1280x800 explore «closing» (EX2): the passport names the parameters «how» set","ok":true,"setNames":["Как закрыта щель","Контрольные запуски (погрешность κ)","Порог дальнего поля при θ = 0","Порог дальнего поля при |θ| ≤ 30°"],"dr":"W, в E₀ 2 E₀), Как закрыть щель другая пробка (Как закрыта щель пробка из другого материала (поглощающая в отражающей стенке, отражающая — в чёрной), Контрольные запуски (погрешность κ) выкл, Порог дальнего поля при θ = 0 2,6·10⁻⁵, Порог дальнего поля при |θ| ≤ 30° 0,00012)\nНомер точки\n5 / 12\nАтлас\nclosing · ключ 8b39256f99dbcc5e\nКод\n9482391fa098\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 10:36:18 UTC"}
+{"check":"ru 1280x800 explore «closing» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «closing» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «closing» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «closing» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «closing» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «closing» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 explore «closing» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «closing» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «closing» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «closing» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «closing» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «closing» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «closing» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «width» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «width» (EX2): the compound control «size» names its values","ok":true,"names":["0,5 λ","0,75 λ","1 λ","1,25 λ","1,5 λ","1,75 λ","2 λ"]}
+{"check":"ru 1280x800 explore «width» (EX2): «size» = \"1.25\" sets {\"a\":1.25,\"d\":5.5,\"w\":2,\"sigma_x\":6.6,\"L\":11,\"x_free\":14.75,\"companion\":false} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1.25,"aB":0,"d":5.5,"w":2,"edge":0.5,"wall":"reflecting","V0":2.5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":11,"x_free":14.75,"sigma_x":6.6,"sigma_z":0.6,"grid":"8","res_far0":0.000097,"res_far":0.00011,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"a":1.25,"d":5.5,"w":2,"sigma_x":6.6,"L":11,"x_free":14.75,"companion":false}}
+{"check":"ru 1280x800 explore «width» (EX2): the passport names the parameters «size» set","ok":true,"setNames":["Ширина щелей A и C a, λ","Расстояние между соседними отверстиями d, λ","Толщина стенки w (у светового листа — его радиус по уровню 1/e²), λ","Пакет: ширина вдоль x σx, λ","Расстояние до экрана L, λ","Полуширина экрана и линии дальнего поля, λ","Контрольные запуски (погрешность κ)"],"dr":"ние между соседними отверстиями d, λ 5,5 λ, Толщина стенки w (у светового листа — его радиус по уровню 1/e²), λ 2 λ, Пакет: ширина вдоль x σx, λ 6,6 λ, Расстояние до экрана L, λ 11 λ, Полуширина экрана и линии дальнего поля, λ 14,75 λ, Контрольные запуски (погрешность κ) выкл)\nНомер точки\n3 / 7\nАтлас\nwidth · ключ 99d5e71a6dba49c9\nКод\n9482391fa098\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 10:52:03 UTC"}
+{"check":"ru 1280x800 explore «width» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «width» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «width» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «width» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «width» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «width» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 explore «width» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «width» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «width» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «width» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «width» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «width» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «width» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «wall» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «wall» (EX2): the compound control «height» names its values","ok":true,"names":["1,5 E₀","2,5 E₀","3,5 E₀","5 E₀"]}
+{"check":"ru 1280x800 explore «wall» (EX2): «height» = \"3.5\" sets {\"V0\":3.5,\"companion\":false} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":1.6,"edge":0.5,"wall":"reflecting","V0":3.5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000021,"res_far":0.000057,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"V0":3.5,"companion":false}}
+{"check":"ru 1280x800 explore «wall» (EX2): the passport names the parameters «height» set","ok":true,"setNames":["Высота стенки V₀, в E₀","Контрольные запуски (погрешность κ)"],"dr":"е положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nВысота стенки V₀ 3,5 E₀ (Высота стенки V₀, в E₀ 3,5 E₀, Контрольные запуски (погрешность κ) выкл), Толщина стенки w 1,6 λ (Толщина стенки w (у светового листа — его радиус по уровню 1/e²), λ 1,6 λ)\nНомер точки\n7 / 12\nАтлас\nwall · ключ 12f6eae7a60c862d\nКод\n9482391fa098\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 11:22:43 UTC"}
+{"check":"ru 1280x800 explore «wall» (EX2): the compound control «thick» names its values","ok":true,"names":["0,8 λ","1,6 λ","3,2 λ"]}
+{"check":"ru 1280x800 explore «wall» (EX2): «thick» = \"3.2\" sets {\"w\":3.2} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":3.2,"edge":0.5,"wall":"reflecting","V0":3.5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000021,"res_far":0.000057,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"w":3.2}}
+{"check":"ru 1280x800 explore «wall» (EX2): the passport names the parameters «thick» set","ok":true,"setNames":["Толщина стенки w (у светового листа — его радиус по уровню 1/e²), λ"],"dr":"е положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nВысота стенки V₀ 3,5 E₀ (Высота стенки V₀, в E₀ 3,5 E₀, Контрольные запуски (погрешность κ) выкл), Толщина стенки w 3,2 λ (Толщина стенки w (у светового листа — его радиус по уровню 1/e²), λ 3,2 λ)\nНомер точки\n8 / 12\nАтлас\nwall · ключ 12f6eae7a60c862d\nКод\n9482391fa098\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 11:22:43 UTC"}
+{"check":"ru 1280x800 explore «wall» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «wall» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «wall» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «wall» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «wall» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «wall» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 explore «wall» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «wall» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «wall» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «wall» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «wall» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «wall» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «wall» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «window» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «window» (EX2): the compound control «vb» names its values","ok":true,"names":["0 (отверстие)","0,6 E₀","1 E₀","1,5 E₀","2 E₀","3 E₀","4,5 E₀"]}
+{"check":"ru 1280x800 explore «window» (EX2): «vb» = \"1.5\" sets {\"window_V\":1.5,\"companion\":false} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":1,"d":2,"w":0.5,"edge":0.4,"wall":"sheet","V0":6,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":true,"window_V":1.5,"L":6,"x_free":11,"sigma_x":3,"sigma_z":2,"grid":"10","res_far0":0.000077,"res_far":0.000091,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"window_V":1.5,"companion":false}}
+{"check":"ru 1280x800 explore «window» (EX2): the passport names the parameters «vb» set","ok":true,"setNames":["Высота окна V_B, в E₀","Контрольные запуски (погрешность κ)"],"dr":"но движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nВысота окна V_B 1,5 E₀ (Высота окна V_B, в E₀ 1,5 E₀, Контрольные запуски (погрешность κ) выкл), Ширина окна 1 λ (Ширина среднего отверстия B, λ (0: как a) 1 λ)\nНомер точки\n10 / 21\nАтлас\nwindow · ключ dd0ad0ce020b965f\nКод\n9482391fa098\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 11:55:06 UTC"}
+{"check":"ru 1280x800 explore «window» (EX2): the compound control «awin» names its values","ok":true,"names":["0,5 λ","1 λ","2 λ"]}
+{"check":"ru 1280x800 explore «window» (EX2): «awin» = \"2\" sets {\"aB\":2} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":2,"d":2,"w":0.5,"edge":0.4,"wall":"sheet","V0":6,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":true,"window_V":1.5,"L":6,"x_free":11,"sigma_x":3,"sigma_z":2,"grid":"10","res_far0":0.000077,"res_far":0.000091,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"aB":2}}
+{"check":"ru 1280x800 explore «window» (EX2): the passport names the parameters «awin» set","ok":true,"setNames":["Ширина среднего отверстия B, λ (0: как a)"],"dr":"но движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nВысота окна V_B 1,5 E₀ (Высота окна V_B, в E₀ 1,5 E₀, Контрольные запуски (погрешность κ) выкл), Ширина окна 2 λ (Ширина среднего отверстия B, λ (0: как a) 2 λ)\nНомер точки\n11 / 21\nАтлас\nwindow · ключ dd0ad0ce020b965f\nКод\n9482391fa098\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-20 11:55:06 UTC"}
+{"check":"ru 1280x800 explore «window» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «window» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «window» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «window» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «window» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «window» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 1280x800 explore «window» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «window» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «window» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «window» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «window» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «window» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «window» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Как закрыть щель"],"want":["Наблюдение","Как закрыть щель"]}
+{"check":"ru 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 7 positions, named for positions (F-L1)","ok":true,"n":7,"max":6,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 explore: a change of «wallkind» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":3,"want":3,"t":1}
+{"check":"ru 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"r5","playing":false,"pressed":"true"}
+{"check":"ru 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[0,4,4,0,0,4,0,0]}
+{"check":"ru 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 the tab is in the address","ok":true}
+{"check":"ru 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «width» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Ширина щели"],"want":["Наблюдение","Ширина щели"]}
+{"check":"ru 390x844 «width» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 «width» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 13 positions, named for positions (F-L1)","ok":true,"n":13,"max":12,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «width» explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «width» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «width» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 «width» explore: a change of «size» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":6,"want":6,"t":1}
+{"check":"ru 390x844 «width» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «width» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «width» explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 390x844 «width» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"0.5","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «width» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «width» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «width» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[2,0,0,2,2,0,2,2]}
+{"check":"ru 390x844 «width» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «width» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 390x844 «width» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «width» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «width» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 «width» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «width» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «width» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «width» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «width» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «width» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «width» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «width» the tab is in the address","ok":true}
+{"check":"ru 390x844 «width» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «wall» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Стенка"],"want":["Наблюдение","Стенка"]}
+{"check":"ru 390x844 «wall» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 «wall» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 7 positions, named for positions (F-L1)","ok":true,"n":7,"max":6,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «wall» explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «wall» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «wall» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 «wall» explore: a change of «height» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":3,"want":3,"t":1}
+{"check":"ru 390x844 «wall» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «wall» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «wall» explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 390x844 «wall» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"1.5","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «wall» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «wall» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «wall» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[4,1,1,4,4,1,4,4]}
+{"check":"ru 390x844 «wall» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «wall» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 390x844 «wall» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «wall» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «wall» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 «wall» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «wall» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «wall» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «wall» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «wall» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «wall» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «wall» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «wall» the tab is in the address","ok":true}
+{"check":"ru 390x844 «wall» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «window» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Окно в световом листе"],"want":["Наблюдение","Окно в световом листе"]}
+{"check":"ru 390x844 «window» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 «window» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 7 positions, named for positions (F-L1)","ok":true,"n":7,"max":6,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «window» explore: at every position the slider's label is «Энергия E/E₀ value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «window» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «window» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 «window» explore: a change of «vb» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1,"i":3,"want":3,"t":1}
+{"check":"ru 390x844 «window» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «window» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «window» explore: an overlay toggles (comp)","ok":true}
+{"check":"ru 390x844 «window» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"0","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «window» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «window» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «window» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[7,1,1,7,7,1,7,7]}
+{"check":"ru 390x844 «window» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «window» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 8 проверо"}
+{"check":"ru 390x844 «window» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «window» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «window» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 «window» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «window» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «window» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «window» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «window» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «window» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «window» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «window» the tab is in the address","ok":true}
+{"check":"ru 390x844 «window» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 390x844 F3-1: the Explore screens fold into the select at 390 px (5 tabs, 4 Explore)","ok":true,"has":true,"shown":true,"value":"closing","on":true,"text":"◎ Как закрыть щель","options":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]],"exTabs":["watch"],"inBar":true,"screen":"closing"}
+{"check":"ru 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]],"want":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]]}
+{"check":"ru 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"closing","on":true,"text":"◎ Как закрыть щель","options":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]],"exTabs":["watch"],"inBar":true,"screen":"closing"}
+{"check":"ru 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"width","on":true,"text":"◎ Ширина щели","options":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]],"exTabs":["watch"],"inBar":true,"screen":"width"}
+{"check":"ru 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":111.220703125,"box":221}
+{"check":"ru 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Исследование","options":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]],"exTabs":["watch"],"inBar":true,"screen":"watch"}
+{"check":"ru 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"width","on":true,"text":"◎ Ширина щели","options":[["closing","◎ Как закрыть щель"],["width","◎ Ширина щели"],["wall","◎ Стенка"],["window","◎ Окно в световом листе"]],"exTabs":["watch"],"inBar":true,"screen":"width"}
+{"check":"ru 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"width","on":true,"text":"◎ Исследование: Ширина щели","options":[["closing","◎ Исследование: Как закрыть щель"],["width","◎ Исследование: Ширина щели"],["wall","◎ Исследование: Стенка"],["window","◎ Исследование: Окно в световом листе"]],"exTabs":["watch","closing","width","wall","window"],"inBar":false,"screen":"width"}
+{"check":"ru 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":3,"btn":"❚❚"},"hold0":4}
+{"check":"ru 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":3}
+{"check":"ru 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 390x844 watch: the caption as of chapter 0","ok":true,"got":"Один пакет, восемь пластин: те же три щели, открыта каждая комбинация, остальные закрыты пробками из материала самой стенки. Каждая считается по точному уравнению Шрёдингера; у всех одна сетка и один конец.","want":"Один пакет, восемь пластин: те же три щели, открыта каждая комбинация, остальные закрыты пробками из материала самой стенки. Каждая считается по точному уравнению Шрёдингера; у всех одна сетка и один конец."}
+{"check":"ru 390x844 watch: the caption as of chapter 1","ok":true,"got":"У пластины восемь волн расходятся: закрытая щель отражает; то, что прошло открытую щель, расходится к соседям.","want":"У пластины восемь волн расходятся: закрытая щель отражает; то, что прошло открытую щель, расходится к соседям."}
+{"check":"ru 390x844 watch: the caption as of chapter 2","ok":true,"got":"На экране накапливается ε = P_ABC − P_AB − P_BC − P_AC + P_A + P_B + P_C − P_0: при идеальных закрытиях оно было бы равно нулю.","want":"На экране накапливается ε = P_ABC − P_AB − P_BC − P_AC + P_A + P_B + P_C − P_0: при идеальных закрытиях оно было бы равно нулю."}
+{"check":"ru 390x844 watch: the caption as of chapter 3","ok":true,"got":"κ = ε / P_ABC(0) = −0,000318 в центре (контрольные запуски: ±2·10⁻⁷): порог, который эта пластина задаёт тесту правила Борна, — из одного точного волнового уравнения и правила Борна.","want":"κ = ε / P_ABC(0) = −0,000318 в центре (контрольные запуски: ±2·10⁻⁷): порог, который эта пластина задаёт тесту правила Борна, — из одного точного волнового уравнения и правила Борна."}
+{"check":"ru 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 15,08 mλ²/ħ · замедление ×1,8 · 27,50 с / 31,90 с"}
+{"check":"ru 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0 mλ²/ħ · замедление ×1,8 · 0,00 с / 31,90 с","мир 3,016 mλ²/ħ · замедление ×1,8 · 5,50 с / 31,90 с","мир 6,033 mλ²/ħ · замедление ×1,8 · 11,00 с / 31,90 с","мир 15,08 mλ²/ħ · замедление ×1,8 · 27,50 с / 31,90 с","мир 17,49 mλ²/ħ · замедление ×1,8 · 31,90 с / 31,90 с","мир 0 mλ²/ħ · замедление ×7,3 · 0,00 с / 31,90 с"]}
+{"check":"ru 390x844 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":55,"after":{"k":58,"playing":true,"btn":"❚❚"},"at":55,"hold":3}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"looped","fastId":"eight","st":{"rec":"eight","sel":"eight","story":true}}
+{"check":"ru 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 390x844 lab work (the world has no Lab work screen)","skipped":true}
+{"check":"ru 390x844 explore «closing» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «closing» (EX2): the compound control «wallkind» names its values","ok":true,"names":["отражающая 2,5 E₀","отражающая 5 E₀","чёрная 2 E₀"]}
+{"check":"ru 390x844 explore «closing» (EX2): «wallkind» = \"r5\" sets {\"wall\":\"reflecting\",\"V0\":5,\"Ww\":2} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":1.6,"edge":0.5,"wall":"reflecting","V0":5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000017,"res_far":0.000057,"companion":true,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"wall":"reflecting","V0":5,"Ww":2}}
+{"check":"ru 390x844 explore «closing» (EX2): the compound control «how» names its values","ok":true,"names":["своя пробка","другая пробка","маска в 1 λ перед","маска в 1 λ за"]}
+{"check":"ru 390x844 explore «closing» (EX2): «how» = \"other\" sets {\"closure\":\"other\",\"companion\":false,\"res_far0\":0.000026,\"res_far\":0.00012} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":1.6,"edge":0.5,"wall":"reflecting","V0":5,"Ww":2,"closure":"other","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000026,"res_far":0.00012,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"closure":"other","companion":false,"res_far0":0.000026,"res_far":0.00012}}
+{"check":"ru 390x844 explore «closing» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 390x844 explore «closing» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «closing» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «closing» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «closing» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «closing» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 explore «closing» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «closing» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «closing» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «closing» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «closing» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «closing» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «closing» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «width» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «width» (EX2): the compound control «size» names its values","ok":true,"names":["0,5 λ","0,75 λ","1 λ","1,25 λ","1,5 λ","1,75 λ","2 λ"]}
+{"check":"ru 390x844 explore «width» (EX2): «size» = \"1.25\" sets {\"a\":1.25,\"d\":5.5,\"w\":2,\"sigma_x\":6.6,\"L\":11,\"x_free\":14.75,\"companion\":false} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1.25,"aB":0,"d":5.5,"w":2,"edge":0.5,"wall":"reflecting","V0":2.5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":11,"x_free":14.75,"sigma_x":6.6,"sigma_z":0.6,"grid":"8","res_far0":0.000097,"res_far":0.00011,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"a":1.25,"d":5.5,"w":2,"sigma_x":6.6,"L":11,"x_free":14.75,"companion":false}}
+{"check":"ru 390x844 explore «width» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 390x844 explore «width» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «width» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «width» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «width» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «width» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 explore «width» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «width» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «width» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «width» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «width» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «width» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «width» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «wall» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «wall» (EX2): the compound control «height» names its values","ok":true,"names":["1,5 E₀","2,5 E₀","3,5 E₀","5 E₀"]}
+{"check":"ru 390x844 explore «wall» (EX2): «height» = \"3.5\" sets {\"V0\":3.5,\"companion\":false} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":1.6,"edge":0.5,"wall":"reflecting","V0":3.5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000021,"res_far":0.000057,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"V0":3.5,"companion":false}}
+{"check":"ru 390x844 explore «wall» (EX2): the compound control «thick» names its values","ok":true,"names":["0,8 λ","1,6 λ","3,2 λ"]}
+{"check":"ru 390x844 explore «wall» (EX2): «thick» = \"3.2\" sets {\"w\":3.2} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":0,"d":4.4,"w":3.2,"edge":0.5,"wall":"reflecting","V0":3.5,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":false,"window_V":1,"L":8,"x_free":18,"sigma_x":5,"sigma_z":2,"grid":"8","res_far0":0.000021,"res_far":0.000057,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"w":3.2}}
+{"check":"ru 390x844 explore «wall» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 390x844 explore «wall» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «wall» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «wall» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «wall» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «wall» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 explore «wall» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «wall» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «wall» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «wall» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «wall» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «wall» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «wall» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «window» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «window» (EX2): the compound control «vb» names its values","ok":true,"names":["0 (отверстие)","0,6 E₀","1 E₀","1,5 E₀","2 E₀","3 E₀","4,5 E₀"]}
+{"check":"ru 390x844 explore «window» (EX2): «vb» = \"1.5\" sets {\"window_V\":1.5,\"companion\":false} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":1,"d":2,"w":0.5,"edge":0.4,"wall":"sheet","V0":6,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":true,"window_V":1.5,"L":6,"x_free":11,"sigma_x":3,"sigma_z":2,"grid":"10","res_far0":0.000077,"res_far":0.000091,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"window_V":1.5,"companion":false}}
+{"check":"ru 390x844 explore «window» (EX2): the compound control «awin» names its values","ok":true,"names":["0,5 λ","1 λ","2 λ"]}
+{"check":"ru 390x844 explore «window» (EX2): «awin» = \"2\" sets {\"aB\":2} in the point shown","ok":true,"params":{"mode":"family","show":"eight","a":1,"aB":2,"d":2,"w":0.5,"edge":0.4,"wall":"sheet","V0":6,"Ww":2,"closure":"plug","plug_V":0,"plug_W":2,"mask_gap":1,"mask_t":1,"mask_over":0.5,"window":true,"window_V":1.5,"L":6,"x_free":11,"sigma_x":3,"sigma_z":2,"grid":"10","res_far0":0.000077,"res_far":0.000091,"companion":false,"n_bohm":300,"n_tracks":40,"sigma_y":3},"want":{"aB":2}}
+{"check":"ru 390x844 explore «window» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 390x844 explore «window» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «window» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «window» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «window» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «window» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Как закрыть щель | ◎ Ширина щели | ◎ Стенка | ◎ Окно в световом листе"}
+{"check":"ru 390x844 explore «window» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «window» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «window» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «window» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «window» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «window» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «window» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+all passed
+exit 0

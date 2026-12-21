@@ -1142,7 +1142,10 @@ for (const [W, H] of SIZES) {
         await page.locator(".dm-screen:not([hidden]) .dm-sw-btn").click();
         const sw = await page.evaluate(() => window.__lfLab.step().sw);
         check(`${tagS}: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)`, refusedPause.length > 10 && stillPlaying && sw && sw.stopped && sw.t >= 0.7, { refusedPause, sw });
-        await LB("!window.__lfLab.state.playing", 20000);
+        // a step with a manual stopwatch plays in real time: as long as its point (S12's pendulums: ten periods and more,
+        // 11–28 s), not 20 s at most (AB4 W12)
+        const playS = await page.evaluate(() => { const s = window.__lfLab.step(); return s && s.cur && s.cur.pt ? s.cur.pt.tEnd || 0 : 0; });
+        await LB("!window.__lfLab.state.playing", Math.max(20000, 1500 * playS + 10000));
         // its reading goes into its column (review EX1-worlds F6); a row measured without it leaves the cell empty
         const swCol = st.columns.find((c) => c.from && (lab.instruments[c.from] || {}).manual);
         if (swCol) {

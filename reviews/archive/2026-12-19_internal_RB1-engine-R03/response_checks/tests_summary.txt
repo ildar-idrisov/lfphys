@@ -1,0 +1,24 @@
+# Tests of the processed tree (Docker lfphys-viz, CPU, --cpus 4 --cpuset-cpus 12-15; 2026-12-19)
+#
+# 1. The engine's whole suite, under the host's heavy lock 21:52:40-22:39:47 (--memory 8g), on a snapshot: HEAD 6f39e5a + the
+#    R03 engine files as of 21:48:40 (sha256 below); after it only docstrings changed in line_spectrum.py and
+#    test_line_spectrum.py (the code without docstrings compared identical by its syntax tree)
+# $ python3 -m pytest -q -p no:cacheprovider /lf/lfphys/tests
+#   fb55051f18490cda0523cd9393df984da0c11439cf420f339694f0686fb7954d  lfphys/lfphys/codes.py
+#   4ded64a9db4adab9049a25e9d735bd0ea4fbe0e92e2be559868dc7c3b31597ac  lfphys/lfphys/locales/ru.json
+#   801d8cbb5d5d88a45576bbdc735eb11d7e9be00321938487b8dac8a76c97e285  lfphys/tests/test_codes.py
+#   c6e7329a4486cc2db3f54abaf9a2efc230ef9407961e6d3e492b2ea31ca65915  lfphys/lfphys/core/quantum/line_spectrum.py
+#   d208245b02b41325708b53d54bf2fd1cbdce020f4d1b0d42ab8ee81f3b8f4606  lfphys/lfphys/core/quantum/sorkin.py
+#   e9ce6ba67d21e8c84c6389a651e7d17663312f1bda3bce5b59ed38a42c2102d9  lfphys/tests/test_line_spectrum.py
+#   cf58ee7a316b4153126f64456ef6e5fb96e5f2df49835232762613d750befc51  lfphys/tests/test_sorkin.py
+3885 passed, 23 skipped, 4 warnings in 2823.49s (0:47:03)
+#
+# 2. The related tests on the final working tree (live, read-only)
+# $ python3 -m pytest -q -p no:cacheprovider test_line_spectrum.py test_sorkin.py test_codes.py test_i18n_engine.py test_layers.py test_boundary.py test_licences.py test_run_family.py
+543 passed in 77.07s (0:01:17)
+#
+# 3. The world's tests touched by the change (live tree, read-only): test_r03_sorkin_plate_2d.py -k 'null_test or back_mask'
+1 failed, 1 passed, 27 deselected in 47.66s
+#    the null test fails with line.unchecked (it builds recorders without check_free); with rec.check_free(H) added
+#    after its LineRecorder (a patched copy outside the repository; for step W3):
+1 passed, 28 deselected in 53.25s

@@ -1,0 +1,53 @@
+ 4.272 width    {'size': '2'}                            t_end  44.136 est  10.331 plug
+ 3.780 closing  {'wallkind': 'r25', 'how': 'back'}       t_end  41.461 est  10.969 back
+ 3.571 width    {'size': '1.75'}                         t_end  33.993 est   9.519 plug
+ 3.357 closing  {'wallkind': 'r25', 'how': 'front'}      t_end  37.894 est  11.287 front
+ 3.214 wall     {'height': '2.5', 'thick': '3.2'}        t_end  35.665 est  11.096 plug
+ 3.174 wall     {'height': '1.5', 'thick': '3.2'}        t_end  35.219 est  11.096 plug
+ 2.854 width    {'size': '1.5'}                          t_end  24.854 est   8.707 plug
+ 2.549 width    {'size': '0.5'}                          t_end  15.381 est   6.034 plug
+ 2.442 width    {'size': '1.25'}                         t_end  19.281 est   7.896 plug
+ 2.423 width    {'size': '1'}                            t_end  17.164 est   7.084 plug
+ 2.402 width    {'size': '0.75'}                         t_end  15.604 est   6.495 plug
+ 2.390 closing  {'wallkind': 'r5', 'how': 'front'}       t_end  26.972 est  11.287 front
+ 2.360 wall     {'height': '3.5', 'thick': '3.2'}        t_end  26.192 est  11.096 plug
+ 2.195 closing  {'wallkind': 'r5', 'how': 'back'}        t_end  24.074 est  10.969 back
+ 1.550 window   {'vb': '1', 'awin': '2'}                 t_end  12.929 est   8.343 plug
+ 1.523 window   {'vb': '0', 'awin': '2'}                 t_end  12.706 est   8.343 plug
+ 1.523 window   {'vb': '0.6', 'awin': '1'}               t_end  12.706 est   8.343 plug
+ 1.523 window   {'vb': '0.6', 'awin': '2'}               t_end  12.706 est   8.343 plug
+ 1.523 window   {'vb': '1', 'awin': '0.5'}               t_end  12.706 est   8.343 plug
+ 1.523 window   {'vb': '1', 'awin': '1'}                 t_end  12.706 est   8.343 plug
+ 1.510 window   {'vb': '1.5', 'awin': '2'}               t_end  12.594 est   8.343 plug
+ 1.496 window   {'vb': '0', 'awin': '0.5'}               t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '0', 'awin': '1'}                 t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '0.6', 'awin': '0.5'}             t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '1.5', 'awin': '0.5'}             t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '1.5', 'awin': '1'}               t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '2', 'awin': '0.5'}               t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '2', 'awin': '1'}                 t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '2', 'awin': '2'}                 t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '3', 'awin': '0.5'}               t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '3', 'awin': '1'}                 t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '3', 'awin': '2'}                 t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '4.5', 'awin': '0.5'}             t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '4.5', 'awin': '1'}               t_end  12.483 est   8.343 plug
+ 1.496 window   {'vb': '4.5', 'awin': '2'}               t_end  12.483 est   8.343 plug
+ 1.402 wall     {'height': '1.5', 'thick': '1.6'}        t_end  15.381 est  10.969 plug
+ 1.326 wall     {'height': '5', 'thick': '3.2'}          t_end  14.712 est  11.096 plug
+ 1.321 closing  {'wallkind': 'r25', 'how': 'plug'}       t_end  14.489 est  10.969 plug
+ 1.321 closing  {'wallkind': 'r25', 'how': 'other'}      t_end  14.489 est  10.969 other
+ 1.321 wall     {'height': '2.5', 'thick': '1.6'}        t_end  14.489 est  10.969 plug
+ 1.247 wall     {'height': '2.5', 'thick': '0.8'}        t_end  13.597 est  10.905 plug
+ 1.240 closing  {'wallkind': 'r5', 'how': 'plug'}        t_end  13.597 est  10.969 plug
+ 1.240 closing  {'wallkind': 'r5', 'how': 'other'}       t_end  13.597 est  10.969 other
+ 1.240 wall     {'height': '5', 'thick': '1.6'}          t_end  13.597 est  10.969 plug
+ 1.237 wall     {'height': '1.5', 'thick': '0.8'}        t_end  13.486 est  10.905 plug
+ 1.237 wall     {'height': '3.5', 'thick': '0.8'}        t_end  13.486 est  10.905 plug
+ 1.226 wall     {'height': '5', 'thick': '0.8'}          t_end  13.374 est  10.905 plug
+ 1.219 wall     {'height': '3.5', 'thick': '1.6'}        t_end  13.374 est  10.969 plug
+ 1.209 closing  {'wallkind': 'black', 'how': 'other'}    t_end  13.263 est  10.969 other
+ 1.205 closing  {'wallkind': 'black', 'how': 'front'}    t_end  13.597 est  11.287 front
+ 1.179 closing  {'wallkind': 'black', 'how': 'back'}     t_end  12.929 est  10.969 back
+ 1.158 closing  {'wallkind': 'black', 'how': 'plug'}     t_end  12.706 est  10.969 plug
+exit 0

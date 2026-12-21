@@ -1,0 +1,155 @@
+-- ground, pole, 8.0 km/s (above circular at R): {'site': 'pole', 'height_km': 0.0, 'v_kms': 8.0}
+   kind orbit; inertial speed 8000.000 m/s; circular 7905.365; t_end 5258.16 s; t_over 5258.161345460115
+   t=0            circ       info  value=8.0 ref=7.90537
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=5020.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 8.000 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 5015 g and lose half its speed in 0.163 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=5258.16      second     ok    value=1.0965884786597543e-11 ref=None
+   t=5258.16      energy     ok    value=2.9904478891132315e-15 ref=None
+   t=5258.16      plane      ok    value=3.559901953446616e-18 ref=None
+-- ground, pole, 7.9054 km/s (circular at R to 4 digits): {'site': 'pole', 'height_km': 0.0, 'v_kms': 7.9054}
+   kind orbit; inertial speed 7905.400 m/s; circular 7905.365; t_end 5069.41 s; t_over 5069.410811391453
+   t=0            circ       info  value=7.9054 ref=7.90537
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=4900.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 7.905 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 4898 g and lose half its speed in 0.165 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=5069.41      second     ok    value=5.942453070785681e-12 ref=None
+   t=5069.41      energy     ok    value=2.8612609787680266e-15 ref=None
+   t=5069.41      plane      ok    value=3.6025030663342434e-18 ref=None
+-- ground, east, 7.6 km/s (inertial 8.07): {'site': 'east', 'height_km': 0.0, 'v_kms': 7.6}
+   kind orbit; inertial speed 8065.101 m/s; circular 7905.365; t_end 5727.41 s; t_over 5727.41000051392
+   t=0            frame      ok    value=465.10108489755 ref=465.10113940069317
+   t=0            circ       info  value=8.0651 ref=7.90537
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=4530.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 7.600 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 4526 g and lose half its speed in 0.171 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=5396.37      second     ok    value=1.0482464922281475e-11 ref=None
+   t=5396.37      energy     ok    value=3.636185827184367e-15 ref=None
+   t=5396.37      plane      ok    value=3.531054993861779e-18 ref=None
+-- ground, pole, 11.0 km/s: {'site': 'pole', 'height_km': 0.0, 'v_kms': 11.0}
+   kind orbit; inertial speed 11000.000 m/s; circular 7905.365; t_end 314285 s; t_over 314284.7950228661
+   t=0            circ       info  value=11.0 ref=7.90537
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=9480.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 11.000 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 9482 g and lose half its speed in 0.118 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=314285       second     ok    value=1.7827643459829327e-08 ref=None
+   t=314285       energy     ok    value=1.0896635560808234e-13 ref=None
+   t=314285       plane      ok    value=2.5889904736844063e-18 ref=None
+-- ground, pole, 12.0 km/s (escape): {'site': 'pole', 'height_km': 0.0, 'v_kms': 12.0}
+   kind escape; inertial speed 12000.000 m/s; circular 7905.365; t_end 2246.34 s; t_over None
+   t=0            circ       info  value=12.0 ref=7.90537
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=11300.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 12.000 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 11285 g and lose half its speed in 0.108 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=2246.34      second     ok    value=4.5419225072528946e-13 ref=None
+   t=2246.34      energy     ok    value=5.980895778226464e-16 ref=None
+   t=2246.34      plane      ok    value=2.3732594272599453e-18 ref=None
+-- 1 m high, pole, 7.9 km/s (below circular): {'site': 'pole', 'height_km': 0.001, 'v_kms': 7.9}
+   kind lands; inertial speed 7900.000 m/s; circular 7905.365; t_end 12.2657 s; t_over None
+   t=0            circ       info  value=7.9 ref=7.90536
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=4890.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 7.900 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 4891 g and lose half its speed in 0.165 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=12.2657      land_t     ok    value=12.265683493937548 ref=12.265683493504035
+   t=12.2657      land_at    ok    value=3.076524728974052e-11 ref=None
+   t=12.2657      energy     ok    value=3.028301185067499e-16 ref=None
+   t=12.2657      plane      ok    value=5.476580274642829e-20 ref=None
+-- 1 m high, pole, 7.91 km/s: {'site': 'pole', 'height_km': 0.001, 'v_kms': 7.91}
+   kind orbit; inertial speed 7910.000 m/s; circular 7905.365; t_end 5078.28 s; t_over 5078.2782090472065
+   t=0            circ       info  value=7.91 ref=7.90536
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=4900.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 7.910 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 4903 g and lose half its speed in 0.165 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=5078.28      second     ok    value=6.189164995249095e-12 ref=None
+   t=5078.28      energy     ok    value=3.2189191057940958e-15 ref=None
+   t=5078.28      plane      ok    value=3.600398714726456e-18 ref=None
+-- GEO tower, east, 0 km/s: {'site': 'east', 'height_km': 35786.0, 'v_kms': 0.0}
+   kind orbit; inertial speed 3074.657 m/s; circular 3074.661; t_end 86163.7 s; t_over None
+   t=0            frame      ok    value=3074.65735879755 ref=3074.657719103074
+   t=0            circ       info  value=3.07466 ref=3.07466
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=0.0 ref=None
+      note: the ball starts at rest relative to the air, which turns with the ground: no drag at the start (let go at sea level, a 10 kg iron ball, 13.4 cm across, would fall at most at the terminal speed √(g/k) = 113 m/s; the engine's quadratic drag law, a drag coefficient of 0.9 assumed)
+   t=86163.7      second     ok    value=8.261368952869738e-13 ref=None
+   t=86163.7      energy     ok    value=2.364377715262489e-15 ref=None
+   t=86163.7      plane      ok    value=6.123233995663159e-17 ref=None
+-- GEO tower, west, 0 km/s: {'site': 'west', 'height_km': 35786.0, 'v_kms': 0.0}
+   kind orbit; inertial speed 3074.657 m/s; circular 3074.661; t_end 86163.7 s; t_over None
+   t=0            frame      ok    value=3074.65735879755 ref=3074.657719103074
+   t=0            circ       info  value=3.07466 ref=3.07466
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=0.0 ref=None
+      note: the ball starts at rest relative to the air, which turns with the ground: no drag at the start (let go at sea level, a 10 kg iron ball, 13.4 cm across, would fall at most at the terminal speed √(g/k) = 113 m/s; the engine's quadratic drag law, a drag coefficient of 0.9 assumed)
+   t=86163.7      second     ok    value=8.261368952869738e-13 ref=None
+   t=86163.7      energy     ok    value=2.364377715262489e-15 ref=None
+   t=86163.7      plane      ok    value=1.8369701986989473e-16 ref=None
+-- tower 100 000 km, west, 0.1 km/s: {'site': 'west', 'height_km': 100000.0, 'v_kms': 0.1}
+   kind escape; inertial speed 7657.216 m/s; circular 1935.721; t_end 16097 s; t_over None
+   t=0            frame      ok    value=7757.21608489755 ref=7757.216993931462
+   t=0            circ       info  value=7.65722 ref=1.93572
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=0.784 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 0.100 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 1 g and lose half its speed in 13.012 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=16097        second     ok    value=1.9257257929292594e-13 ref=None
+   t=16097        energy     ok    value=2.9826069547437917e-15 ref=None
+   t=16097        plane      ok    value=1.5689594741672894e-16 ref=None
+-- mountain, west, 0.4657 km/s (inertial ~0: radial fall): {'site': 'west', 'height_km': 8.848, 'v_kms': 0.465746}
+   kind lands; inertial speed 0.000 m/s; circular 7899.888; t_end 42.5465 s; t_over None
+   t=0            frame      ok    value=465.74629123274997 ref=465.74634581150195
+   t=0            circ       info  value=2.91233e-07 ref=7.89989
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=17.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 0.466 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 17 g and lose half its speed in 2.794 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=42.5465      land_t     ok    value=42.54654323743269 ref=42.5465432368707
+   t=42.5465      land_at    ok    value=2.4120334467423133e-12 ref=None
+   t=42.5465      energy     ok    value=2.4447478365601884e-16 ref=None
+   t=42.5465      plane      ok    value=5.704547912518691e-19 ref=None
+-- mountain, pole, 20 km/s: {'site': 'pole', 'height_km': 8.848, 'v_kms': 20.0}
+   kind escape; inertial speed 20000.000 m/s; circular 7899.888; t_end 1005.85 s; t_over None
+   t=0            circ       info  value=20.0 ref=7.89989
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=31300.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 20.000 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 31347 g and lose half its speed in 0.065 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=1005.85      second     ok    value=1.4041346601460195e-13 ref=None
+   t=1005.85      energy     ok    value=9.55076743803439e-16 ref=None
+   t=1005.85      plane      ok    value=1.4141280834353353e-18 ref=None
+-- mountain, pole, 11.17213 km/s (escape to 6 digits): {'site': 'pole', 'height_km': 8.848, 'v_kms': 11.17213}
+   kind escape; inertial speed 11172.130 m/s; circular 7899.888; t_end 2689.93 s; t_over None
+   t=0            circ       info  value=11.1721 ref=7.89989
+   t=0            v1         info  value=7905.37 ref=None
+   t=0            air        info  value=9780.0 ref=None
+      note: an estimate: the air turns with the ground, so the ball goes through it at its speed relative to the ground, 11.172 km/s; at sea level (the dry air at 20 °C, 1.2041 kg/m³) a 10 kg iron ball (13.4 cm across, iron's 7870 kg/m³ assumed) would decelerate at 9781 g and lose half its speed in 0.116 s (the engine's quadratic drag law with a drag coefficient of 0.9 assumed for a sphere at such speeds, not read; no heating of the ball): Newton's cannon needs a world without air
+   t=2689.93      second     ok    value=6.893613176213089e-13 ref=None
+   t=2689.93      energy     ok    value=6.415188875101407e-16 ref=None
+   t=2689.93      plane      ok    value=2.552660623308998e-18 ref=None
+-- land_t (tolerance 1e-7 relative) on low shots just below the circular speed, pole and equator east
+   pole h     1.0 m  v 0.999 vc: t      10.11 s, impact angle 1.44e-03 deg (v_r 0.198 m/s), land_t rel 3.4e-10 ok, land_at 2.4e-10 deg ok
+   pole h     1.0 m  v 0.9999 vc: t      31.95 s, impact angle 4.54e-04 deg (v_r 0.0626 m/s), land_t rel 5.5e-10 ok, land_at 1.3e-09 deg ok
+   pole h     1.0 m  v 0.99999 vc: t     101.09 s, impact angle 1.43e-04 deg (v_r 0.0198 m/s), land_t rel 4.7e-06 FAIL, land_at 3.4e-05 deg FAIL
+   pole h    10.0 m  v 0.999 vc: t      31.96 s, impact angle 4.54e-03 deg (v_r 0.626 m/s), land_t rel 1.5e-12 ok, land_at 3.5e-12 deg ok
+   pole h    10.0 m  v 0.9999 vc: t     101.09 s, impact angle 1.43e-03 deg (v_r 0.198 m/s), land_t rel 4.7e-07 FAIL, land_at 3.4e-06 deg FAIL
+   pole h    10.0 m  v 0.99999 vc: t     321.59 s, impact angle 4.45e-04 deg (v_r 0.0614 m/s), land_t rel 1.8e-07 FAIL, land_at 4.2e-06 deg FAIL
+   pole h   100.0 m  v 0.999 vc: t     101.12 s, impact angle 1.43e-02 deg (v_r 1.98 m/s), land_t rel 4.8e-08 ok, land_at 3.4e-07 deg ok
+   pole h   100.0 m  v 0.9999 vc: t     321.60 s, impact angle 4.45e-03 deg (v_r 0.614 m/s), land_t rel 9.8e-09 ok, land_at 2.2e-07 deg ok
+   pole h   100.0 m  v 0.99999 vc: t    1091.64 s, impact angle 1.12e-03 deg (v_r 0.154 m/s), land_t rel 1.2e-07 FAIL, land_at 9.3e-06 deg FAIL
+   pole h  1000.0 m  v 0.999 vc: t     321.71 s, impact angle 4.45e-02 deg (v_r 6.13 m/s), land_t rel 1.6e-09 ok, land_at 3.6e-08 deg ok
+   pole h  1000.0 m  v 0.9999 vc: t    1091.77 s, impact angle 1.12e-02 deg (v_r 1.54 m/s), land_t rel 1.1e-08 ok, land_at 8.5e-07 deg ok
+   pole h  1000.0 m  v 0.99999 vc: orbit
+   pole h  8848.0 m  v 0.999 vc: t    1017.36 s, impact angle 1.09e-01 deg (v_r 15 m/s), land_t rel 7.8e-11 ok, land_at 5.6e-09 deg ok
+   pole h  8848.0 m  v 0.9999 vc: orbit
+   pole h  8848.0 m  v 0.99999 vc: orbit
+   east h     1.0 m  v 0.999 vc: t      10.42 s, impact angle 1.39e-03 deg (v_r 0.192 m/s), land_t rel 4.6e-10 ok, land_at 3.2e-10 deg ok
+   east h     1.0 m  v 0.9999 vc: t      32.93 s, impact angle 4.40e-04 deg (v_r 0.0607 m/s), land_t rel 9.5e-10 ok, land_at 2.1e-09 deg ok
+   east h     1.0 m  v 0.99999 vc: t     104.21 s, impact angle 1.39e-04 deg (v_r 0.0192 m/s), land_t rel 3.1e-06 FAIL, land_at 2.1e-05 deg FAIL
+   east h    10.0 m  v 0.999 vc: t      32.94 s, impact angle 4.40e-03 deg (v_r 0.607 m/s), land_t rel 5.3e-11 ok, land_at 1.2e-10 deg ok
+   east h    10.0 m  v 0.9999 vc: t     104.21 s, impact angle 1.39e-03 deg (v_r 0.192 m/s), land_t rel 2.9e-07 FAIL, land_at 2.0e-06 deg FAIL
+   east h    10.0 m  v 0.99999 vc: t     331.63 s, impact angle 4.31e-04 deg (v_r 0.0595 m/s), land_t rel 2.6e-07 FAIL, land_at 5.7e-06 deg FAIL
+   east h   100.0 m  v 0.999 vc: t     104.23 s, impact angle 1.39e-02 deg (v_r 1.92 m/s), land_t rel 2.1e-08 ok, land_at 1.5e-07 deg ok
+   east h   100.0 m  v 0.9999 vc: t     331.64 s, impact angle 4.31e-03 deg (v_r 0.595 m/s), land_t rel 2.9e-08 ok, land_at 6.4e-07 deg ok
+   east h   100.0 m  v 0.99999 vc: t    1131.92 s, impact angle 1.06e-03 deg (v_r 0.147 m/s), land_t rel 4.0e-10 ok, land_at 3.0e-08 deg ok
+   east h  1000.0 m  v 0.999 vc: t     331.75 s, impact angle 4.31e-02 deg (v_r 5.94 m/s), land_t rel 2.0e-09 ok, land_at 4.5e-08 deg ok
+   east h  1000.0 m  v 0.9999 vc: t    1132.07 s, impact angle 1.06e-02 deg (v_r 1.47 m/s), land_t rel 2.4e-10 ok, land_at 1.8e-08 deg ok
+   east h  1000.0 m  v 0.99999 vc: orbit
+   east h  8848.0 m  v 0.999 vc: t    1053.96 s, impact angle 1.04e-01 deg (v_r 14.3 m/s), land_t rel 1.9e-11 ok, land_at 1.3e-09 deg ok
+   east h  8848.0 m  v 0.9999 vc: orbit
+   east h  8848.0 m  v 0.99999 vc: orbit

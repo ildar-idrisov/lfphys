@@ -1,0 +1,72 @@
+index: code_hash 7c8a903022b0, made 2026-12-20T07:56:25+00:00; snapshot's registry code hash 7c8a903022b0
+recording cannon: 127203 B
+recording equator: 75246 B
+atlas explore: 144 points, 2.745 MB, largest point 26.8 kB (#110 {'where': 'west', 'tower': 'mountain', 'v_kms': 11.5}); kinds {None: 45, 'orbit': 46, 'escape': 53}; failed checks 0
+   largest energy   2.153e-13 at {'where': 'west', 'tower': 'mountain', 'v_kms': 11.5}
+   largest frame    1.172e-07 at {'where': 'east', 'tower': 'tower_geo', 'v_kms': 0.0}
+   largest land_at  4.177e-09 at {'where': 'east', 'tower': 'tower400', 'v_kms': 7.0}
+   largest land_t   7.352e-10 at {'where': 'pole', 'tower': 'mountain', 'v_kms': 6.0}
+   largest plane    5.478e-16 at {'where': 'west', 'tower': 'tower_geo', 'v_kms': 4.0}
+   largest second   3.523e-08 at {'where': 'west', 'tower': 'mountain', 'v_kms': 11.5}
+atlas lab.kepler: 20 points, 0.459 MB, largest point 26.2 kB (#10 {'where': 'east', 'v_kms': 7.9}); kinds {None: 20}; failed checks 0
+   largest energy   1.086e-14 at {'where': 'east', 'v_kms': 9.7}
+   largest frame    1.172e-07 at {'where': 'east', 'v_kms': 7.9}
+   largest plane    3.610e-18 at {'where': 'pole', 'v_kms': 7.9}
+   largest second   3.603e-10 at {'where': 'east', 'v_kms': 9.7}
+atlas lab.earth: 4 points, 0.063 MB, largest point 18.5 kB (#3 {'sat': 'moon'}); kinds {None: 4}; failed checks 0
+   largest energy   4.002e-15 at {'sat': 'geo'}
+   largest plane    0.000e+00 at {'sat': 'iss'}
+   largest second   1.037e-11 at {'sat': 'moon'}
+atlas lab.jupiter: 4 points, 0.074 MB, largest point 16.9 kB (#1 {'moon': 'europa'}); kinds {None: 4}; failed checks 0
+   largest energy   4.173e-15 at {'moon': 'callisto'}
+   largest plane    0.000e+00 at {'moon': 'io'}
+   largest second   4.523e-12 at {'moon': 'europa'}
+world total 3.544 MB
+lab 1 pole: star clock 27.5114 (-1.6e-05 of 4pi^2/GM = 27.5118); mountain clock 27.5114 (-0.00 %); r_far^3 8.9433 (-67.49 %)
+lab 1 east: star clock 27.5113 (-1.9e-05 of 4pi^2/GM = 27.5118); mountain clock 32.4582 (+17.98 %); r_far^3 6.4707 (-76.48 %)
+lab 2: the three satellites' slope from the readings 0.0076422 h^2/(10^3 km)^3; 4pi^2/GM_E 0.0076422 (+6.2e-06); readings: iss {'clock_turn_h': 1.5495, 'r_near': 6.798, 'r_far': 6.798, 'speedo': 7.657}; hubble {'clock_turn_h': 1.5873000000000002, 'r_near': 6.908, 'r_far': 6.908, 'speedo': 7.596}; geo {'clock_turn_h': 23.9344, 'r_near': 42.164, 'r_far': 42.164, 'speedo': 3.075}; moon {'clock_turn_h': 654.8306, 'r_near': 363.296, 'r_far': 405.504, 'speedo': 1.082}
+lab 2: the Moon's T^2/a^3 0.0075493: -1.215 % from 4pi^2/GM_E
+lab 3: Jupiter's GM from the readings 1.266945e+17 (+6.3e-05 of JPL's)
+recording cannon world 1: {'what': 'cannon', 'site': 'pole', 'height_km': 8.848, 'v_kms': 4.0}
+    launch    v_ground 4000, v_frame 2.85187e-14, v 4000, v_c 7899.89
+    farthest  t 0  r 6.38698e+06, h 8848
+    landing   t 49.3407  range 197271, t 49.3407, v 4021.61
+recording cannon world 2: {'what': 'cannon', 'site': 'pole', 'height_km': 8.848, 'v_kms': 7.0}
+    launch    v_ground 7000, v_frame 2.85187e-14, v 7000, v_c 7899.89
+    farthest  t 0  r 6.38698e+06, h 8848
+    landing   t 91.8297  range 642511, t 91.8297, v 7012.51
+recording cannon world 3: {'what': 'cannon', 'site': 'pole', 'height_km': 8.848, 'v_kms': 7.8}
+    launch    v_ground 7800, v_frame 2.85187e-14, v 7800, v_c 7899.89
+    farthest  t 0  r 6.38698e+06, h 8848
+    landing   t 269.617  range 2.10205e+06, t 269.617, v 7812.54
+recording cannon world 4: {'what': 'cannon', 'site': 'pole', 'height_km': 8.848, 'v_kms': 7.9}
+    launch    v_ground 7900, v_frame 2.85187e-14, v 7900, v_c 7899.89
+    nearest   t 0  r 6.38698e+06, h 8848
+    farthest  t 2540.06  r 6.38735e+06, h 9211.23, v 7899.55
+    turn      t 5080.11  period 5080.11
+    over_site t 5080.11  t 5080.11
+recording cannon world 5: {'what': 'cannon', 'site': 'pole', 'height_km': 8.848, 'v_kms': 9.0}
+    launch    v_ground 9000, v_frame 2.85187e-14, v 9000, v_c 7899.89
+    nearest   t 0  r 6.38698e+06, h 8848
+    farthest  t 4317.49  r 1.18071e+07, h 5.42898e+06, v 4868.49
+    turn      t 8634.99  period 8634.99
+    over_site t 8634.99  t 8634.99
+recording cannon world 6: {'what': 'cannon', 'site': 'pole', 'height_km': 8.848, 'v_kms': 11.2}
+    launch    v_ground 11200, v_frame 2.85187e-14, v 11200, v_c 7899.89
+    nearest   t 0  r 6.38698e+06, h 8848
+    far       t 2670.81  r 1.91344e+07, v_inf 789.651
+recording equator world 1: {'what': 'cannon', 'site': 'east', 'height_km': 8.848, 'v_kms': 7.6}
+    launch    v_ground 7600, v_frame 465.746, v 8065.75, v_c 7899.89
+    nearest   t 0  r 6.38698e+06, h 8848
+    farthest  t 2710.63  r 6.95301e+06, h 574876, v 7409.13
+    turn      t 5421.25  period 5421.25
+    over_site t 5754.32  t 5754.32
+recording equator world 2: {'what': 'cannon', 'site': 'west', 'height_km': 8.848, 'v_kms': 7.6}
+    launch    v_ground 7600, v_frame 465.746, v 7134.25, v_c 7899.89
+    farthest  t 0  r 6.38698e+06, h 8848
+    landing   t 99.1191  range 752915, t 99.1191, v 7611.34
+recording equator world 3: {'what': 'cannon', 'site': 'east', 'height_km': 35786.0, 'v_kms': 0.0}
+    launch    v_ground 0, v_frame 3074.66, v 3074.66, v_c 3074.66
+    farthest  t 0  r 4.21641e+07, h 3.5786e+07
+    nearest   t 43081.8  r 4.21639e+07, h 3.57858e+07, v 3074.67
+    turn      t 86163.7  period 86163.7

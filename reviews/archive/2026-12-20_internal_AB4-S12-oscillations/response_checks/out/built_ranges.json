@@ -1,0 +1,619 @@
+{
+ "code_hash": "935b814116da",
+ "recordings": {
+  "decay": {
+   "key": "e11334d42e42f8d7",
+   "bytes_gz": 94195,
+   "frames": 900,
+   "cpu_s": 8.6,
+   "file": "decay.6c66b0ce.lfrec.gz"
+  },
+  "amplitudes": {
+   "key": "3f8fa10ec737ec16",
+   "bytes_gz": 65975,
+   "frames": 750,
+   "cpu_s": 4.5,
+   "file": "amplitudes.be4e566e.lfrec.gz"
+  },
+  "resonance": {
+   "key": "d18fce22be1d8941",
+   "bytes_gz": 77343,
+   "frames": 720,
+   "cpu_s": 2.7,
+   "file": "resonance.3aa81417.lfrec.gz"
+  }
+ },
+ "atlases": {
+  "pendulum": {
+   "points": 48,
+   "built": 48,
+   "refused": 0,
+   "bytes_gz": 2013406,
+   "largest_kB": 44.564,
+   "cpu_s": 268.4,
+   "key": "211ce1ae4ef3eadd",
+   "refusals": [],
+   "worst": {
+    "energy": 2.9023250531001608e-09,
+    "closed.rel": 6.1665783012005125e-12
+   },
+   "history": {
+    "n": 48,
+    "share_min": 1.46301,
+    "share_max": 108.04,
+    "bound_min": 0.1822469064509711,
+    "bound_max": 17.67774451428957,
+    "above_2": 22,
+    "above_1_5": 26,
+    "points": [
+     {
+      "i": 0,
+      "share_pct": 69.5907,
+      "bound": 11.572846739954164
+     },
+     {
+      "i": 1,
+      "share_pct": 72.4051,
+      "bound": 12.007368184671538
+     },
+     {
+      "i": 2,
+      "share_pct": 108.04,
+      "bound": 17.67774451428957
+     },
+     {
+      "i": 3,
+      "share_pct": 28.8479,
+      "bound": 5.178788221166967
+     },
+     {
+      "i": 4,
+      "share_pct": 32.0994,
+      "bound": 5.645651268408702
+     },
+     {
+      "i": 5,
+      "share_pct": 36.7167,
+      "bound": 6.489376194569835
+     },
+     {
+      "i": 6,
+      "share_pct": 16.1705,
+      "bound": 3.3001692490684555
+     },
+     {
+      "i": 7,
+      "share_pct": 19.1318,
+      "bound": 3.6899447289674345
+     },
+     {
+      "i": 8,
+      "share_pct": 18.8059,
+      "bound": 3.784568470976646
+     },
+     {
+      "i": 9,
+      "share_pct": 10.5073,
+      "bound": 2.42228272615517
+     },
+     {
+      "i": 10,
+      "share_pct": 12.9007,
+      "bound": 2.733802103953228
+     },
+     {
+      "i": 11,
+      "share_pct": 11.5986,
+      "bound": 2.627729701213355
+     },
+     {
+      "i": 12,
+      "share_pct": 39.6141,
+      "bound": 5.548479998222867
+     },
+     {
+      "i": 13,
+      "share_pct": 41.8854,
+      "bound": 5.842527523432232
+     },
+     {
+      "i": 14,
+      "share_pct": 68.8202,
+      "bound": 9.587209790631753
+     },
+     {
+      "i": 15,
+      "share_pct": 16.2247,
+      "bound": 2.4561742246844718
+     },
+     {
+      "i": 16,
+      "share_pct": 18.7541,
+      "bound": 2.7457681829842224
+     },
+     {
+      "i": 17,
+      "share_pct": 22.9147,
+      "bound": 3.4324208300713637
+     },
+     {
+      "i": 18,
+      "share_pct": 9.07655,
+      "bound": 1.557144542087061
+     },
+     {
+      "i": 19,
+      "share_pct": 11.2291,
+      "bound": 1.7699304833541663
+     },
+     {
+      "i": 20,
+      "share_pct": 11.5729,
+      "bound": 1.9828760846009685
+     },
+     {
+      "i": 21,
+      "share_pct": 5.90695,
+      "bound": 1.1438637619960144
+     },
+     {
+      "i": 22,
+      "share_pct": 7.54325,
+      "bound": 1.2800983266934796
+     },
+     {
+      "i": 23,
+      "share_pct": 7.13167,
+      "bound": 1.3706340647308215
+     },
+     {
+      "i": 24,
+      "share_pct": 20.2888,
+      "bound": 2.3897197182979286
+     },
+     {
+      "i": 25,
+      "share_pct": 22.0356,
+      "bound": 2.5722901999842613
+     },
+     {
+      "i": 26,
+      "share_pct": 41.1042,
+      "bound": 4.843555791795491
+     },
+     {
+      "i": 27,
+      "share_pct": 8.30133,
+      "bound": 1.0556573056569127
+     },
+     {
+      "i": 28,
+      "share_pct": 10.0794,
+      "bound": 1.2093935327194267
+     },
+     {
+      "i": 29,
+      "share_pct": 13.536,
+      "bound": 1.711606412129381
+     },
+     {
+      "i": 30,
+      "share_pct": 4.6826,
+      "bound": 0.6715653651789129
+     },
+     {
+      "i": 31,
+      "share_pct": 6.04791,
+      "bound": 0.7593309070092293
+     },
+     {
+      "i": 32,
+      "share_pct": 6.80922,
+      "bound": 0.9847459665969194
+     },
+     {
+      "i": 33,
+      "share_pct": 3.06413,
+      "bound": 0.49638374380198214
+     },
+     {
+      "i": 34,
+      "share_pct": 4.02062,
+      "bound": 0.5273358981731637
+     },
+     {
+      "i": 35,
+      "share_pct": 4.182,
+      "bound": 0.6810670316050875
+     },
+     {
+      "i": 36,
+      "share_pct": 9.3189,
+      "bound": 0.9252022344474403
+     },
+     {
+      "i": 37,
+      "share_pct": 10.5685,
+      "bound": 1.022589869639208
+     },
+     {
+      "i": 38,
+      "share_pct": 22.8129,
+      "bound": 2.2661340869749513
+     },
+     {
+      "i": 39,
+      "share_pct": 3.85243,
+      "bound": 0.4106227866871123
+     },
+     {
+      "i": 40,
+      "share_pct": 4.89857,
+      "bound": 0.4678703263077698
+     },
+     {
+      "i": 41,
+      "share_pct": 7.52163,
+      "bound": 0.8014767315968057
+     },
+     {
+      "i": 42,
+      "share_pct": 2.19592,
+      "bound": 0.26283027955038973
+     },
+     {
+      "i": 43,
+      "share_pct": 2.90233,
+      "bound": 0.2777141395400307
+     },
+     {
+      "i": 44,
+      "share_pct": 3.82189,
+      "bound": 0.46302102976914994
+     },
+     {
+      "i": 45,
+      "share_pct": 1.46301,
+      "bound": 0.1956780305926688
+     },
+     {
+      "i": 46,
+      "share_pct": 1.8971,
+      "bound": 0.1822469064509711
+     },
+     {
+      "i": 47,
+      "share_pct": 2.35482,
+      "bound": 0.3216178269396768
+     }
+    ]
+   }
+  },
+  "spring": {
+   "points": 18,
+   "built": 14,
+   "refused": 4,
+   "bytes_gz": 652341,
+   "largest_kB": 48.837,
+   "cpu_s": 28.4,
+   "key": "ca826f426d8082a3",
+   "refusals": [
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "the end force {F:.4g} N exceeds the spring's max. load {max:.4g} N (the maker's sheet) at t = {t:.4g} s",
+        "a": {
+         "F": 2.0230047705446896,
+         "max": 2.0,
+         "t": 0.0
+        }
+       },
+       "hint": {
+        "$t": "{what}: LD prints this spring's max. load as approx. {m:g} N, and the bench takes it as printed",
+        "a": {
+         "what": {
+          "$t": "pull it down less, or take a smaller mass"
+         },
+         "m": 2.0
+        }
+       }
+      }
+     },
+     "hint": null
+    },
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "the end force {F:.4g} N exceeds the spring's max. load {max:.4g} N (the maker's sheet) at t = {t:.4g} s",
+        "a": {
+         "F": 2.1127993075285243,
+         "max": 2.0,
+         "t": 0.0
+        }
+       },
+       "hint": {
+        "$t": "{what}: LD prints this spring's max. load as approx. {m:g} N, and the bench takes it as printed",
+        "a": {
+         "what": {
+          "$t": "pull it down less, or take a smaller mass"
+         },
+         "m": 2.0
+        }
+       }
+      }
+     },
+     "hint": null
+    },
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "a coil of the spring closes at t = {t:.4g} s: its tension falls to the initial tension {F0:.4g} N (the coils' contact is not modelled)",
+        "a": {
+         "t": 0.09659357607733897,
+         "F0": 0.0
+        }
+       },
+       "hint": {
+        "$t": "{what}: on the way up the tension at the spring's end would fall to its initial tension and the close-wound coils would close",
+        "a": {
+         "what": {
+          "$t": "pull it down less, or hang a larger mass"
+         }
+        }
+       }
+      }
+     },
+     "hint": null
+    },
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "a coil of the spring closes at t = {t:.4g} s: its tension falls to the initial tension {F0:.4g} N (the coils' contact is not modelled)",
+        "a": {
+         "t": 0.16950165132963252,
+         "F0": 0.0
+        }
+       },
+       "hint": {
+        "$t": "{what}: on the way up the tension at the spring's end would fall to its initial tension and the close-wound coils would close",
+        "a": {
+         "what": {
+          "$t": "pull it down less, or hang a larger mass"
+         }
+        }
+       }
+      }
+     },
+     "hint": null
+    }
+   ],
+   "worst": {
+    "energy": 1.4901156495154334e-08,
+    "fund.rel": 1.7375477590209773e-10
+   }
+  },
+  "resonance": {
+   "points": 14,
+   "built": 10,
+   "refused": 4,
+   "bytes_gz": 476281,
+   "largest_kB": 48.356,
+   "cpu_s": 506.8,
+   "key": "bcf238c39eb5dc87",
+   "refusals": [
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "a coil of the spring closes at t = {t:.4g} s: its tension falls to the initial tension {F0:.4g} N (the coils' contact is not modelled)",
+        "a": {
+         "t": 2.7335382637559036,
+         "F0": 0.0
+        }
+       },
+       "hint": {
+        "$t": "the motor started at {f:.4f} Hz (the resonance by the harmonic balance) with the mass at rest: the swing builds up towards {X:.0f} mm, but every coil of the hanging spring stays open only while the swing is below about {c:.0f} mm (the load less the initial tension, over k): take a smaller drive, or the disc in water. (With the disc's drag raised as flat plates' in oscillating flow, {lo:.1f}–{hi:.1f} times, the peak would be {X1:.0f}–{X2:.0f} mm: this refusal is the steady C_D model's.)",
+        "a": {
+         "X": 493.9355777357443,
+         "f": 1.5186006917647066,
+         "c": 98.1478045571671,
+         "lo": 1.541871921182266,
+         "hi": 1.9613259668508285,
+         "X1": 352.72640522899167,
+         "X2": 397.8049151252405
+        }
+       }
+      }
+     },
+     "hint": null
+    },
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "a coil of the spring closes at t = {t:.4g} s: its tension falls to the initial tension {F0:.4g} N (the coils' contact is not modelled)",
+        "a": {
+         "t": 4.739141927467203,
+         "F0": 0.0
+        }
+       },
+       "hint": {
+        "$t": "the motor started at {f:.4f} Hz (the resonance by the harmonic balance) with the mass at rest: the swing builds up towards {X:.0f} mm, but every coil of the hanging spring stays open only while the swing is below about {c:.0f} mm (the load less the initial tension, over k): take a smaller drive, or the disc in water. (With the disc's drag raised as flat plates' in oscillating flow, {lo:.1f}–{hi:.1f} times, the peak would be {X1:.0f}–{X2:.0f} mm: this refusal is the steady C_D model's.)",
+        "a": {
+         "X": 349.24739809678545,
+         "f": 1.5187623949088804,
+         "c": 98.1478045571671,
+         "lo": 1.600985221674877,
+         "hi": 2.1767955801104972,
+         "X1": 236.7284206389727,
+         "X2": 276.027796659521
+        }
+       }
+      }
+     },
+     "hint": null
+    },
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "a coil of the spring closes at t = {t:.4g} s: its tension falls to the initial tension {F0:.4g} N (the coils' contact is not modelled)",
+        "a": {
+         "t": 11.997245431364815,
+         "F0": 0.0
+        }
+       },
+       "hint": {
+        "$t": "the motor started at {f:.4f} Hz (the resonance by the harmonic balance) with the mass at rest: the swing builds up towards {X:.0f} mm, but every coil of the hanging spring stays open only while the swing is below about {c:.0f} mm (the load less the initial tension, over k): take a smaller drive, or the disc in water. (With the disc's drag raised as flat plates' in oscillating flow, {lo:.1f}–{hi:.1f} times, the peak would be {X1:.0f}–{X2:.0f} mm: this refusal is the steady C_D model's.)",
+        "a": {
+         "X": 220.87669524920236,
+         "f": 1.5188594232051917,
+         "c": 98.1478045571671,
+         "lo": 2.014778325123153,
+         "hi": 2.4198895027624308,
+         "X1": 141.99226860093518,
+         "X2": 155.61277389158516
+        }
+       }
+      }
+     },
+     "hint": null
+    },
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "a coil of the spring closes at t = {t:.4g} s: its tension falls to the initial tension {F0:.4g} N (the coils' contact is not modelled)",
+        "a": {
+         "t": 94.96563129631232,
+         "F0": 0.0
+        }
+       },
+       "hint": {
+        "$t": "the motor started at {f:.4f} Hz (the resonance by the harmonic balance) with the mass at rest: the swing builds up towards {X:.0f} mm, but every coil of the hanging spring stays open only while the swing is below about {c:.0f} mm (the load less the initial tension, over k): take a smaller drive, or the disc in water. (With the disc's drag raised as flat plates' in oscillating flow, {lo:.1f}–{hi:.1f} times, the peak would be {X1:.0f}–{X2:.0f} mm: this refusal is the steady C_D model's.)",
+        "a": {
+         "X": 110.43665923378428,
+         "f": 1.5189079424177838,
+         "c": 98.1478045571671,
+         "lo": 2.536945812807882,
+         "hi": 3.486187845303867,
+         "X1": 59.14845033278605,
+         "X2": 69.33636448196903
+        }
+       }
+      }
+     },
+     "hint": null
+    }
+   ],
+   "worst": {
+    "hb.rel": 0.0039819499585681,
+    "settled": 0.00022857403244429695,
+    "power": 0.060789075402630975
+   }
+  },
+  "lab.length": {
+   "points": 24,
+   "built": 24,
+   "refused": 0,
+   "bytes_gz": 538129,
+   "largest_kB": 28.632,
+   "cpu_s": 91.8,
+   "key": "e872da5838b249d2",
+   "refusals": [],
+   "worst": {
+    "energy": 2.73185895289684e-09,
+    "closed.rel": 6.7942403107605536e-12
+   }
+  },
+  "lab.g": {
+   "points": 24,
+   "built": 24,
+   "refused": 0,
+   "bytes_gz": 602970,
+   "largest_kB": 34.598,
+   "cpu_s": 78.3,
+   "key": "202d944e5fa04837",
+   "refusals": [],
+   "worst": {
+    "energy": 2.2741681867417027e-09,
+    "closed.rel": 6.349479966362603e-12
+   }
+  },
+  "lab.spring": {
+   "points": 18,
+   "built": 16,
+   "refused": 2,
+   "bytes_gz": 369715,
+   "largest_kB": 39.947,
+   "cpu_s": 65.2,
+   "key": "22edb4c5e928df32",
+   "refusals": [
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "the load {F:.4g} N exceeds the spring's max. load {max:.4g} N (the maker's sheet)",
+        "a": {
+         "F": 2.453927182361,
+         "max": 2.0
+        }
+       },
+       "hint": {
+        "$t": "{what}: LD prints this spring's max. load as approx. {m:g} N, and the bench takes it as printed",
+        "a": {
+         "what": {
+          "$t": "take a smaller mass"
+         },
+         "m": 2.0
+        }
+       }
+      }
+     },
+     "hint": null
+    },
+    {
+     "text": {
+      "$t": "{text}. What to change: {hint}",
+      "a": {
+       "text": {
+        "$t": "the load {F:.4g} N exceeds the spring's max. load {max:.4g} N (the maker's sheet)",
+        "a": {
+         "F": 2.9447126188332,
+         "max": 2.0
+        }
+       },
+       "hint": {
+        "$t": "{what}: LD prints this spring's max. load as approx. {m:g} N, and the bench takes it as printed",
+        "a": {
+         "what": {
+          "$t": "take a smaller mass"
+         },
+         "m": 2.0
+        }
+       }
+      }
+     },
+     "hint": null
+    }
+   ],
+   "worst": {
+    "energy": 1.8626174219594678e-08,
+    "fund.rel": 3.3345854697952343e-10
+   }
+  }
+ }
+}

@@ -60,7 +60,14 @@ FROZEN = {
     "magnetostatics.bad_input", "magnetostatics.grid_too_large", "magnetostatics.no_convergence",  # EX4 E-B
     "circuit.event_cascade", "circuit.periodic_held_state",  # EX4 E-H (theories.approx.circuits)
     "quantum.bad_profile",  # RB1 E (core.quantum.schrodinger_nd: time profiles)
+    "sorkin.bad_input", "sorkin.dark_centre",  # RB1 E3 (core.quantum.sorkin: R03-E1)
     "quantum.frozen_drive", "quantum.state_mismatch",  # RB1 P-E1 (review R-E1: E1-5, E1-8)
+    "line.not_free",  # RB1 F3 (core.quantum.line_spectrum: C3)
+    "line.unchecked", "line.face_reflects",  # RB1 P-E3 (review R-E3: E3-4)
+    "newton.bad_input", "newton.below_surface", "newton.no_flight",  # AB4 E-SAT (theories.approx.newton: launches)
+    "oscillator.bad_input", "oscillator.slack", "oscillator.max_load", "oscillator.coils_closed",  # AB4 E-OSC
+    "oscillator.no_steady_state", "drag_cylinder.re_range",  # AB4 E-OSC
+    "oscillator.spring_slack",  # AB4 PA3 (review R-S12, S-2: an open coil)
 }
 
 
@@ -293,3 +300,58 @@ def test_frozen_drive_and_state_mismatch_codes():
     other = S.SplitOperator(S.Hamiltonian(g), 0.02, force_cpu=True, why="test")
     e = _raises("quantum.state_mismatch", other.set_state, op.state())
     assert data_of(e)["keys"] == ["dt"]
+
+
+def test_sorkin_codes():
+    """RB1 E3: Sorkin's κ refuses malformed closures and a dark centre for Sawant et al.'s normalisation
+    (core.quantum.sorkin)."""
+    import numpy as np
+
+    from lfphys.core.quantum import sorkin as S
+    P = {s: np.ones(5) for s in S.CLOSURES}
+    e = _raises("sorkin.bad_input", S.epsilon, {s: v for s, v in P.items() if s != "AB"})
+    assert data_of(e)["missing"] == ["AB"]
+    _raises("sorkin.bad_input", S.epsilon, {**P, "AB": np.ones(4)})
+    P["ABC"] = np.array([1.0, 1.0, 0.0, 1.0, 1.0])
+    e = _raises("sorkin.dark_centre", S.kappa_sawant, P, 2)
+    assert data_of(e)["centre"] == 2 and data_of(e)["p"] == 0.0
+
+
+def test_line_codes():
+    """RB1 F3, P-E3: a line recorder refuses a line that is not in free space, a derived quantity before the check, and
+    a window face that reflects more than the caller's limit (core.quantum.line_spectrum)."""
+    import math
+
+    import numpy as np
+
+    from lfphys.core.quantum import line_spectrum as LS
+    from lfphys.core.quantum import schrodinger_nd as S
+    E0 = 2 * math.pi ** 2
+    g = S.Grid((32, 96), 1 / 8)
+    W = S.absorbing_layer(g, 1, "high", 2.0, 2 * E0) + S.absorbing_layer(g, 1, "low", 2.0, 2 * E0)
+    V = np.zeros(g.shape)
+    V[:, 60] = E0  # a ridge beyond the line
+    rec = LS.LineRecorder(g, 1, 48, [E0])
+    e = _raises("line.not_free", rec.check_free, S.Hamiltonian(g, V=V, W=W))
+    assert data_of(e)["what"] == "V"
+    _raises("line.unchecked", rec.far_field, 0, 0.0)
+    e = _raises("line.face_reflects", rec.check_free, S.Hamiltonian(g, W=W), max_reflection=1e-6)
+    assert data_of(e)["face"] == "beyond" and data_of(e)["reflection"] > 1e-6
+def test_oscillator_codes():
+    """AB4 E-OSC: the refusals of core.mechanics.oscillators and theories.models.drag_cylinder (one condition each)."""
+    from lfphys.core.mechanics import oscillators as O
+    from lfphys.theories.models import drag_cylinder as DC
+    bob = O.Bob.sphere(0.0254, 7850.0)
+    _raises("oscillator.bad_input", O.Pendulum, bob, 0.01)
+    e = _raises("oscillator.slack", O.Pendulum(bob, 1.0).release, 100.0, 1.0)
+    assert e.data["t"] == 0.0 and e.data["F"] < 0
+    e = _raises("oscillator.max_load", O.SpringOscillator, O.Spring(3.0, max_load=2.0), 0.25)
+    assert e.data["when"] == "static" and e.data["max"] == 2.0
+    e = _raises("oscillator.coils_closed", O.SpringOscillator(O.Spring(10.0, initial_tension=2.0), 0.1).run, 1.0)
+    assert e.data["F0"] == 2.0
+    _raises("oscillator.no_steady_state", O.SpringOscillator(O.Spring(10.0), 0.1).harmonic_balance, 10.0, 1e-3)
+    e = _raises("oscillator.spring_slack", O.SpringOscillator(O.Spring(10.0, wound="open"), 0.01).run, 1.0,
+                displacement=-0.02)
+    assert e.data["t"] > 0
+    e = _raises("drag_cylinder.re_range", DC.cd_cross, 3e5)
+    assert e.data["re"] == 3e5

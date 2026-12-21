@@ -1,0 +1,134 @@
+-- ground, pole, 8.0: orbit; failed 0; air 5020.0 g; second 1.1e-11
+-- ground, pole, 7.9054: orbit; failed 0; air 4900.0 g; second 5.9e-12
+-- ground, east, 7.6: orbit; failed 0; air 4530.0 g; second 1.0e-11
+-- ground, pole, 11.0: orbit; failed 0; air 9480.0 g; second 1.8e-08
+-- ground, pole, 12.0: escape; failed 0; air 11300.0 g; second 4.5e-13
+-- 1 m, pole, 7.9: lands; failed 0; air 4890.0 g; land_t rel 3.5e-11 tol 3.2e-04; land_at 3.1e-11 deg tol 2.8e-04
+-- 1 m, pole, 7.91: orbit; failed 0; air 4900.0 g; second 6.2e-12
+-- GEO tower, east, 0: orbit; failed 0; air 0.0 g; second 8.3e-13
+-- GEO tower, west, 0: orbit; failed 0; air 0.0 g; second 8.3e-13
+-- tower 100 000 km, west, 0.1: escape; failed 0; air 0.784 g; second 1.9e-13
+-- mountain, west, 0.465746 (radial fall): lands; failed 0; air 17.0 g; land_t rel 1.3e-11 tol 1.4e-07; land_at 2.4e-12 deg tol 1.0e-06
+-- mountain, pole, 20: escape; failed 0; air 31300.0 g; second 1.4e-13
+-- mountain, pole, 11.17213: escape; failed 0; air 9780.0 g; second 6.9e-13
+-- ground, pole, 7.4: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, pole, 7.45: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, pole, 7.9054: orbit; failed 0; air 4900.0 g; second 5.9e-12
+-- ground, pole, 8.0: orbit; failed 0; air 5020.0 g; second 1.1e-11
+-- ground, pole, 8.4: orbit; failed 0; air 5530.0 g; second 3.2e-11
+-- ground, pole, 9.0: orbit; failed 0; air 6350.0 g; second 6.3e-11
+-- ground, pole, 10.0: orbit; failed 0; air 7840.0 g; second 2.3e-10
+-- ground, pole, 10.7: orbit; failed 0; air 8970.0 g; second 1.7e-09
+-- ground, pole, 11.0: orbit; failed 0; air 9480.0 g; second 1.8e-08
+-- ground, pole, 11.5: escape; failed 0; air 10400.0 g; second 5.7e-13
+-- ground, east, 7.4: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, east, 7.45: orbit; failed 0; air 4350.0 g; second 4.7e-12
+-- ground, east, 7.9054: orbit; failed 0; air 4900.0 g; second 2.4e-11
+-- ground, east, 8.0: orbit; failed 0; air 5020.0 g; second 2.8e-11
+-- ground, east, 8.4: orbit; failed 0; air 5530.0 g; second 4.0e-11
+-- ground, east, 9.0: orbit; failed 0; air 6350.0 g; second 7.2e-11
+-- ground, east, 10.0: orbit; failed 0; air 7840.0 g; second 7.2e-10
+-- ground, east, 10.7: orbit; failed 0; air 8970.0 g; second 8.2e-06
+-- ground, east, 11.0: escape; failed 0; air 9480.0 g; second 6.0e-13
+-- ground, east, 11.5: escape; failed 0; air 10400.0 g; second 4.8e-13
+-- ground, west, 7.4: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 7.45: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 7.9054: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 8.0: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 8.4: orbit; failed 0; air 5530.0 g; second 9.4e-12
+-- ground, west, 9.0: orbit; failed 0; air 6350.0 g; second 4.8e-11
+-- ground, west, 10.0: orbit; failed 0; air 7840.0 g; second 1.1e-10
+-- ground, west, 10.7: orbit; failed 0; air 8970.0 g; second 3.6e-10
+-- ground, west, 11.0: orbit; failed 0; air 9480.0 g; second 7.7e-10
+-- ground, west, 11.5: orbit; failed 0; air 10400.0 g; second 3.1e-08
+-- pole 1 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 1.4e-10 tol 3.2e-04; land_at 3.2e-11 deg tol 7.3e-05
+-- pole 1 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 3.4e-10 tol 3.2e-04; land_at 2.4e-10 deg tol 2.3e-04
+-- pole 1 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 5.5e-10 tol 3.2e-04; land_at 1.3e-09 deg tol 7.2e-04
+-- pole 1 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4900.0 g; land_t rel 4.7e-06 tol 3.2e-04; land_at 3.4e-05 deg tol 2.3e-03
+-- pole 1 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4900.0 g; land_t rel 2.0e-06 tol 3.2e-04; land_at 4.6e-05 deg tol 7.4e-03
+-- pole 1 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.1e-05 tol 3.8e-04; land_at 8.9e-04 deg tol 2.9e-02
+-- pole 10 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 4.9e-11 tol 3.2e-05; land_at 3.5e-11 deg tol 2.4e-05
+-- pole 10 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 1.5e-12 tol 3.2e-05; land_at 3.5e-12 deg tol 7.3e-05
+-- pole 10 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 4.7e-07 tol 3.2e-05; land_at 3.4e-06 deg tol 2.3e-04
+-- pole 10 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.8e-07 tol 3.2e-05; land_at 4.2e-06 deg tol 7.4e-04
+-- pole 10 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4900.0 g; land_t rel 9.6e-07 tol 3.8e-05; land_at 7.5e-05 deg tol 2.9e-03
+-- pole 10 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 100 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 1.1e-11 tol 3.3e-06; land_at 2.5e-11 deg tol 8.2e-06
+-- pole 100 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 4.8e-08 tol 3.3e-06; land_at 3.4e-07 deg tol 2.4e-05
+-- pole 100 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 9.8e-09 tol 3.3e-06; land_at 2.2e-07 deg tol 7.5e-05
+-- pole 100 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.2e-07 tol 3.9e-06; land_at 9.3e-06 deg tol 2.9e-04
+-- pole 100 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 100 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 1000 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 3.7e-09 tol 4.2e-07; land_at 2.6e-08 deg tol 3.3e-06
+-- pole 1000 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 1.6e-09 tol 4.2e-07; land_at 3.6e-08 deg tol 8.4e-06
+-- pole 1000 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.1e-08 tol 4.8e-07; land_at 8.5e-07 deg tol 3.0e-05
+-- pole 1000 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4900.0 g; second 5.9e-12
+-- pole 1000 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 1000 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 8848 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4790.0 g; land_t rel 3.7e-11 tol 1.4e-07; land_at 8.0e-10 deg tol 1.8e-06
+-- pole 8848 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4880.0 g; land_t rel 7.8e-11 tol 1.4e-07; land_at 5.6e-09 deg tol 4.0e-06
+-- pole 8848 m, inertial (1 - 1e-04) v_c: orbit; failed 0; air 4890.0 g; second 5.9e-12
+-- pole 8848 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4890.0 g; second 5.9e-12
+-- pole 8848 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4890.0 g; second 6.0e-12
+-- pole 8848 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4890.0 g; second 6.0e-12
+-- east 1 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 1.7e-10 tol 3.2e-04; land_at 3.5e-11 deg tol 6.9e-05
+-- east 1 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 2.6e-10 tol 3.2e-04; land_at 1.8e-10 deg tol 2.2e-04
+-- east 1 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.4e-10 tol 3.2e-04; land_at 1.2e-09 deg tol 6.8e-04
+-- east 1 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.8e-06 tol 3.2e-04; land_at 1.9e-05 deg tol 2.2e-03
+-- east 1 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.2e-06 tol 3.2e-04; land_at 2.5e-05 deg tol 6.9e-03
+-- east 1 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 4.7e-06 tol 3.8e-04; land_at 3.4e-04 deg tol 2.8e-02
+-- east 10 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 2.3e-11 tol 3.2e-05; land_at 1.6e-11 deg tol 2.2e-05
+-- east 10 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.5e-11 tol 3.2e-05; land_at 3.3e-11 deg tol 6.9e-05
+-- east 10 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.8e-07 tol 3.2e-05; land_at 1.9e-06 deg tol 2.2e-04
+-- east 10 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.1e-07 tol 3.2e-05; land_at 2.3e-06 deg tol 7.0e-04
+-- east 10 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.2e-07 tol 3.8e-05; land_at 1.6e-05 deg tol 2.8e-03
+-- east 10 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 100 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 3.2e-12 tol 3.3e-06; land_at 6.9e-12 deg tol 7.8e-06
+-- east 100 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 2.8e-08 tol 3.3e-06; land_at 1.9e-07 deg tol 2.3e-05
+-- east 100 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.7e-08 tol 3.3e-06; land_at 3.7e-07 deg tol 7.0e-05
+-- east 100 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.7e-08 tol 3.9e-06; land_at 4.2e-06 deg tol 2.8e-04
+-- east 100 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 100 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 1000 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 2.2e-09 tol 4.2e-07; land_at 1.5e-08 deg tol 3.1e-06
+-- east 1000 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-09 tol 4.2e-07; land_at 2.8e-08 deg tol 7.9e-06
+-- east 1000 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.7e-09 tol 4.8e-07; land_at 4.2e-07 deg tol 2.9e-05
+-- east 1000 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 1000 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 1000 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 8848 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4240.0 g; land_t rel 2.5e-11 tol 1.4e-07; land_at 5.0e-10 deg tol 1.7e-06
+-- east 8848 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4320.0 g; land_t rel 4.0e-11 tol 1.4e-07; land_at 2.7e-09 deg tol 3.8e-06
+-- east 8848 m, inertial (1 - 1e-04) v_c: orbit; failed 0; air 4330.0 g; second 4.3e-12
+-- east 8848 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4330.0 g; second 4.4e-12
+-- east 8848 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4330.0 g; second 4.4e-12
+-- east 8848 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4330.0 g; second 4.4e-12
+-- west 1 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 6.0e-11 tol 3.2e-04; land_at 3.7e-12 deg tol 2.0e-05
+-- west 1 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 4.2e-10 tol 3.2e-04; land_at 2.7e-11 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.0e-11 tol 3.2e-04; land_at 6.6e-13 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.9e-10 tol 3.2e-04; land_at 1.2e-11 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.3e-10 tol 3.2e-04; land_at 8.5e-12 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.9e-10 tol 3.2e-04; land_at 1.8e-11 deg tol 2.1e-05
+-- west 10 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 1.1e-11 tol 3.2e-05; land_at 2.1e-12 deg tol 7.2e-06
+-- west 10 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 5.1e-13 tol 3.2e-05; land_at 1.0e-13 deg tol 7.4e-06
+-- west 10 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.2e-11 tol 3.2e-05; land_at 6.5e-12 deg tol 7.5e-06
+-- west 10 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.0e-11 tol 3.2e-05; land_at 4.0e-12 deg tol 7.5e-06
+-- west 10 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 7.9e-12 tol 3.2e-05; land_at 1.6e-12 deg tol 7.5e-06
+-- west 10 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 4.7e-11 tol 3.2e-05; land_at 9.6e-12 deg tol 7.5e-06
+-- west 100 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 6.1e-12 tol 3.3e-06; land_at 3.7e-12 deg tol 2.9e-06
+-- west 100 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-12 tol 3.3e-06; land_at 8.6e-13 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.7e-12 tol 3.3e-06; land_at 1.7e-12 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.3e-12 tol 3.3e-06; land_at 2.1e-12 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 6.4e-13 tol 3.3e-06; land_at 4.1e-13 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.0e-13 tol 3.3e-06; land_at 1.9e-13 deg tol 3.0e-06
+-- west 1000 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 4.1e-13 tol 4.2e-07; land_at 7.9e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 4.1e-13 tol 4.2e-07; land_at 8.3e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 6.0e-14 tol 4.2e-07; land_at 1.3e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.4e-13 tol 4.2e-07; land_at 6.9e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.0e-13 tol 4.2e-07; land_at 2.1e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.4e-13 tol 4.2e-07; land_at 1.1e-12 deg tol 1.6e-06
+-- west 8848 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4240.0 g; land_t rel 1.7e-10 tol 1.4e-07; land_at 1.0e-09 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4320.0 g; land_t rel 1.8e-10 tol 1.4e-07; land_at 1.1e-09 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.8e-10 tol 1.4e-07; land_at 1.1e-09 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-10 tol 1.4e-07; land_at 8.0e-10 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-10 tol 1.4e-07; land_at 8.0e-10 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.7e-10 tol 1.4e-07; land_at 1.0e-09 deg tol 1.2e-06
+133 set-ups, 7 refused, 0 failed checks; largest |value|/tolerance: land_at 0.031, land_t 0.031, second 0.062

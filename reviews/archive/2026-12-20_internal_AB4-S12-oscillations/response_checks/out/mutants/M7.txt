@@ -1,0 +1,29 @@
+...F
+=================================== FAILURES ===================================
+______________________ test_the_sweep_resolves_both_peaks ______________________
+
+    def test_the_sweep_resolves_both_peaks():
+        for damper, Y in (("air", 5e-5), ("air", 2e-4), ("water", 5e-5), ("water", 1e-2)):
+            o = kit.resonance_oscillator(damper)
+            pk = kit.hb_peak(o, Y)
+            fs = kit.sweep_frequencies(pk)
+            assert len(fs) == 41 and all(b > a for a, b in zip(fs, fs[1:]))
+            # the README's «spread over 0.6–1.6 × f₀»: the span's ends, to the motor's 0.1 mHz
+            assert fs[0] == round(0.6 * pk["f0"], 4) and fs[-1] == round(1.6 * pk["f0"], 4)
+            hw = 0.5 * (pk["f_hi"] - pk["f_lo"])
+            assert sum(abs(f - pk["f_peak"]) <= hw for f in fs) >= 5, (damper, Y)   # the peak itself is sampled
+            # the half-power points are where the harmonic balance's amplitude is 1/√2 of the peak
+            for f in (pk["f_lo"], pk["f_hi"]):
+                assert kit.hb_amplitude(o, f, Y) == pytest.approx(pk["X_peak"] / math.sqrt(2), rel=1e-9)
+>           assert pk["Q"] == pytest.approx(pk["f_peak"] / (pk["f_hi"] - pk["f_lo"]), rel=1e-15)
+E           assert 574.7983227826714 == 547.4269740787347 ± 1.0e-12
+E             
+E             comparison failed
+E             Obtained: 574.7983227826714
+E             Expected: 547.4269740787347 ± 1.0e-12
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:135: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_the_sweep_resolves_both_peaks
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 3 passed in 0.70s

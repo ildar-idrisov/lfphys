@@ -1,0 +1,13 @@
+# sha256 of every file reviewed (RFC, 2026-12-20), relative to the repository root (HEAD 6f39e5a + the uncommitted
+# working tree). pages.yml, plan.py and site/README.md were reviewed as their diff against HEAD (whole-file hashes
+# below); part.py, merge.py and tests/test_site_parts.py are new; record.py, atlas.py and sitelib.py are context, equal
+# to HEAD. Taken at the start, re-checked at the end (unchanged).
+a9b01c0d0582df86341a7ffc901495052494ea1fdd71dd26ad5ebcb29a2436c9  .github/workflows/pages.yml
+50a8f89d8736d4bf84bc3972784fe5122ab49ef045fe56bcb5c3dba463c47f02  visualizations/site/plan.py
+300429e5cdb096d24911c3f43c5a962987031559b90268c114085ec650445c8d  visualizations/site/part.py
+a82d3d92aead00d60f4671eb73e44615ce95480163f80ccf97850fb51d8f4d54  visualizations/site/merge.py
+3b547f409394058ce06c2da7217ab08083761bd978c315c8ab3ff3ab8b0ce37e  visualizations/tests/test_site_parts.py
+6b3bce431e77527eb1624d7d0d57e14974a2c173e9b773c6c4a8cc5d338aa087  visualizations/site/README.md
+93fa8ba0079ade93ad8f0a080ec251afbd73c7f5fc51d419b80e230caba4c738  visualizations/site/record.py
+4fd775bd908421bec446382b4e22b68dfdb166c69dd710dc04f65e9b208d43b8  visualizations/site/atlas.py
+464e83a6fce4fec701f5c066b88a3394f317d05fc1cc67c3ffb00a93f4e3d0df  visualizations/site/sitelib.py

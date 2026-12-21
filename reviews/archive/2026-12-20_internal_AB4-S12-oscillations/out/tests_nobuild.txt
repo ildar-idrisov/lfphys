@@ -1,0 +1,11 @@
+.....................sssssssss                                           [100%]
+============================= slowest 8 durations ==============================
+38.16s call     test_s12_oscillations.py::test_ways_of_the_spring_s_k
+31.18s call     test_s12_oscillations.py::test_way_of_the_place
+14.47s call     test_s12_oscillations.py::test_the_watch_numbers_are_the_worlds
+9.13s call     test_s12_oscillations.py::test_ways_of_the_period_and_length
+3.22s call     test_s12_oscillations.py::test_the_spring_world_s_coil_and_gate
+2.28s call     test_s12_oscillations.py::test_a_steady_state_frame_against_its_second_method
+2.13s call     test_s12_oscillations.py::test_the_pendulum_world_s_gate_is_the_engine_s_crossings
+1.93s call     test_s12_oscillations.py::test_the_driven_world_builds_up_to_the_harmonic_balance
+21 passed, 9 skipped in 106.52s (0:01:46)

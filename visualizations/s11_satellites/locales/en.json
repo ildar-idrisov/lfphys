@@ -1,0 +1,10 @@
+{
+ "computed by the engine: at the equator the ball comes over the mountain again later than it turns once, since the mountain has moved east meanwhile; the line through the origin over the {n:d} eastward orbits with the mountain clock has the slope {k:.3f}, {p:+.1f} % from 4π²/GM = {r:.3f}": {
+  "one": "computed by the engine: at the equator the ball comes over the mountain again later than it turns once, since the mountain has moved east meanwhile; the line through the origin over the {n:d} eastward orbit with the mountain clock has the slope {k:.3f}, {p:+.1f} % from 4π²/GM = {r:.3f}",
+  "other": "computed by the engine: at the equator the ball comes over the mountain again later than it turns once, since the mountain has moved east meanwhile; the line through the origin over the {n:d} eastward orbits with the mountain clock has the slope {k:.3f}, {p:+.1f} % from 4π²/GM = {r:.3f}"
+ },
+ "computed by the engine: the farthest distance in place of the semi-major axis; over the {n:d} orbits from the pole, T² against r_far³ is no straight line, and the line through the origin has the slope {k:.3f}, {p:+.1f} % from 4π²/GM": {
+  "one": "computed by the engine: the farthest distance in place of the semi-major axis; over the {n:d} orbit from the pole, T² against r_far³ is no straight line, and the line through the origin has the slope {k:.3f}, {p:+.1f} % from 4π²/GM",
+  "other": "computed by the engine: the farthest distance in place of the semi-major axis; over the {n:d} orbits from the pole, T² against r_far³ is no straight line, and the line through the origin has the slope {k:.3f}, {p:+.1f} % from 4π²/GM"
+ }
+}

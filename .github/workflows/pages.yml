@@ -14,7 +14,8 @@
 #               plans the matrix of worlds to record (site/plan.py);
 #      viz-tests, engine-tests (in parallel with check): the whole visualizations suite (in shards) and the engine's
 #               suite (integrator D5: nothing is recorded or published from code whose physics tests fail);
-#   2. record:  one job per world, after all three; restores rec-<world>-<key> from the Actions cache (key = the
+#   2. record:  one job per world (a split world's: one per part, below), after all three; restores
+#               rec-<world>-<key> from the Actions cache (key = the
 #               world's recording specs and atlas specs + the recorder's version and hash (record.py, atlas.py,
 #               lfviz/headless.py, the image's requirements.lock and Dockerfile, the budgets) + the world's code hash)
 #               and records only on a miss, on the CPU, in Docker with a memory cap (site/record.py: the recordings,
@@ -32,9 +33,25 @@
 #               runner ran the same code at 0.9-1.5 times this host's time (r01: ~2.5-3.6 h), the slowest runner seen
 #               (STATUS V55) at ~2 times (~4.8 h): if r01's record runs out of the 340 minutes, re-run the job (the
 #               other worlds' caches are saved); the lasting remedy, r01's atlases in matrix entries of their own, is
-#               STATUS V57;
-#   3. build:   assembles the static site from the registry and the recordings (site/build.py), fails when anything is
-#               missing, stale, failed or over budget (site/check.py), smoke-tests it in Chromium served under
+#               STATUS V57 (g), option C, done 2026-12-20: the worlds of site/plan.py's SPLIT (r01, r03, r14, u45: push
+#               run 49668654829's record jobs r01 127 min, r14 133, u45 156; r03 ~290-320 by its private build's 15.2 h
+#               of CPU) are recorded in parts, one matrix entry for the recordings (site/part.py, as record.py
+#               --no-atlases) and one per atlas (site/part.py, as atlas.py --atlas under the same --worker-mem-gb), each
+#               with its own cache entry rec-<world>.<part>-<key> (key: the world's key and site/part.py's hash,
+#               site/plan.py part_key; review RFC, RFC-1) and artifact part-<world>.<part>; their longest parts ~130
+#               (u45's «soft»), ~105 (r03's «closing»), ~85 and ~75 min. The matrix lists the longest jobs first
+#               (site/plan.py MINUTES): GitHub creates a matrix's jobs in its order and does not guarantee the order
+#               they run in (its workflow syntax docs); run 49668654829 started them in the matrix's order as
+#               max-parallel freed a slot (observed, not documented), and in that order the record jobs end with the
+#               longest one (~129 min by that run's times; at max-parallel 8 the other jobs end by ~126, ~2 min to
+#               spare; in any order at most ~229 min, every job far within its 340: review RFC, RFC-7);
+#   3. build:   merges the split worlds' parts into rec/<world>/ (site/merge.py: what the whole world's job would have
+#               made, but for the build times made and cpu_s; a missing, doubled, stale or changed part (a file of
+#               another size or content as far as its index, its manifest and its content-addressed name record it),
+#               or a world over its 12 MB target, fails it), runs the tests of r01, r03 and r14 that read their built
+#               files on them (``-k built``; in the record job before option C), assembles the static site from the
+#               registry and the recordings (site/build.py), fails when anything is missing, stale, failed or over
+#               budget (site/check.py), smoke-tests it in Chromium served under
 #               /lfphys/ by Python's http.server from a parent folder, EN and RU, playing every recording
 #               (tests/browser/site_smoke.mjs), checks the screens on a server (tests/browser/demo_screens.mjs, EN and
 #               RU, on the toy worlds' recordings and atlases built now by site/fixtures.py, s98_atlas_toy,
@@ -108,7 +125,8 @@ jobs:
           docker run --rm --memory=6g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/lf:ro" \
             -w /lf/visualizations "$IMAGE" python3 -m pytest -q -p no:cacheprovider \
             tests/test_site_registry.py tests/test_i18n.py tests/test_recorder.py tests/test_site_build.py \
-            tests/test_code_hash.py tests/test_headless.py tests/test_atlas.py tests/test_protocol_quant.py
+            tests/test_code_hash.py tests/test_headless.py tests/test_atlas.py tests/test_protocol_quant.py \
+            tests/test_site_parts.py
       - name: The player's Node tests (the JS decoder bit for bit with Python, the header merge, the fit's parity)
         run: |
           docker run --rm --memory=1g -v "$PWD:/lf:ro" -w /lf/visualizations "$NODE" \
@@ -135,9 +153,10 @@ jobs:
         # every world folder with tests is in one shard: s03_projectile goes with tests/; the school worlds of EX3
         # and EX4 in two: "s2" (s24_ohms_law, s25_connections, s26_lamp_circuit, s27_emf_internal_resistance) and
         # "s3 s4" (s32_ac_filter, s36_lenses, s46_oscillating_circuit; s46's tests without recordings about 7 min of
-        # one CPU, EX4 W46); u45, u46 are in "u4", r14 in "r1", r01 (RB1; its tests without recordings about 3.3 min
-        # of one CPU) in "r0"
-        shard: ["tests s0", "s2", "s3 s4", "u3", "u4 r0 r1 p0"]
+        # one CPU, EX4 W46); u45, u46 are in "u4", r14 in "r1", r01 and r03 (RB1; their tests without recordings about
+        # 3.3 min each) in "r0"; the AB4-a worlds (2026-12-21): s04_circular_motion with tests/ in "tests s0",
+        # s11_satellites and s12_oscillations in "s1 s2" (their tests without recordings about 2.4 and 4.5 min of one CPU)
+        shard: ["tests s0", "s1 s2", "s3 s4", "u3", "u4 r0 r1 p0"]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f  # v3.12.0
@@ -186,8 +205,22 @@ jobs:
     timeout-minutes: 340   # S36, u45, r14: hours of CPU, their atlases' points in four processes (the header)
     strategy:
       fail-fast: false
+      # 8 at once: the matrix lists the longest jobs first (site/plan.py MINUTES); started in the matrix's order, as
+      # observed in push run 49668654829 (not documented: GitHub does not guarantee the order matrix jobs run in), the
+      # record jobs end with the longest one (u45's «soft», ~129 min in that run's times) at 8 as at 20, with ~2 minutes
+      # to spare at 8 (2026-12-20, option C; review RFC, RFC-7); more would only take more of the account's 20
+      # concurrent jobs
       max-parallel: 8
-      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}   # {include: [{world, key, force}]}
+      # {include: [{world, key, force} | {world, part, key, force}]}: a world of site/plan.py's SPLIT is one entry per
+      # part (part: "recordings" or an atlas's id; STATUS V57 (g), option C), every other world one entry
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    env:
+      # a whole world's cache and artifact are rec-<world>-<key> and rec-<world>, as before; a part's
+      # rec-<world>.<part>-<key> and part-<world>.<part>, its key the world's and site/part.py's hash (site/plan.py
+      # part_key) (no key is a prefix of another: actions/cache takes a prefix-match of the key when it finds no exact
+      # one)
+      STEM: ${{ matrix.part && format('{0}.{1}', matrix.world, matrix.part) || matrix.world }}
+      ARTIFACT: ${{ matrix.part && format('part-{0}.{1}', matrix.world, matrix.part) || format('rec-{0}', matrix.world) }}
     steps:
       - if: matrix.world != ''
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
@@ -196,7 +229,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4.3.0
         with:
           path: rec/${{ matrix.world }}
-          key: rec-${{ matrix.world }}-${{ matrix.key }}
+          key: rec-${{ env.STEM }}-${{ matrix.key }}
       - if: matrix.world != '' && steps.cache.outputs.cache-hit != 'true'
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f  # v3.12.0
       - if: matrix.world != '' && steps.cache.outputs.cache-hit != 'true'
@@ -207,41 +240,39 @@ jobs:
           tags: ${{ env.IMAGE }}
           load: true
           cache-from: type=gha,scope=viz
+      # A whole world: site/record.py (its recordings, then its atlases). A part of a split world: site/part.py, its
+      # recordings as record.py --no-atlases makes them, or one atlas as site/atlas.py --atlas builds it under the same
+      # memory budget (--worker-mem-gb 10: the worlds' memory estimates read it); the build job merges the parts
+      # (site/merge.py) into what the whole world's job would have made.
       - name: Record and build the atlases (CPU, memory-capped, the recorder's own frame clock)
         id: record
         if: matrix.world != '' && steps.cache.outputs.cache-hit != 'true'
         env:
           WORLD: ${{ matrix.world }}
+          PART: ${{ matrix.part }}
         run: |
           mkdir -p rec
-          docker run --rm --name "lf-rec-$WORLD" --memory=12g -e LFPHYS_NO_GPU=1 \
+          if [ -z "$PART" ]; then
+            cmd=(site/record.py --world "$WORLD" --out /rec --worker-mem-gb 10 --jobs 4)
+          else
+            cmd=(site/part.py --world "$WORLD" --part "$PART" --out /rec --worker-mem-gb 10 --jobs 4)
+          fi
+          docker run --rm --name "lf-rec-$STEM" --memory=12g -e LFPHYS_NO_GPU=1 \
             -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/lf:ro" -v "$PWD/rec:/rec" -w /lf/visualizations "$IMAGE" \
-            python3 site/record.py --world "$WORLD" --out /rec --worker-mem-gb 10 --jobs 4
-      # A world whose tests read its built files (``-k built``: the files of the keys the code expects, a missing or stale
-      # one fails; review R-W, W-4; STATUS V57 (i)) runs them on what this job recorded; its env var names the folder.
-      - name: The built world's own tests of its recordings and atlases (r01, r14; seconds)
-        if: (matrix.world == 'r01_ab_switch_2d' || matrix.world == 'r14_long_circuit') && steps.record.outcome == 'success'
-        env:
-          WORLD: ${{ matrix.world }}
-        run: |
-          case "$WORLD" in
-            r01_ab_switch_2d) VAR=LFVIZ_R01_ATLAS ;;
-            r14_long_circuit) VAR=LFVIZ_R14_ATLAS ;;
-          esac
-          docker run --rm --memory=4g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 -e "$VAR=/rec" \
-            -v "$PWD:/lf:ro" -v "$PWD/rec:/rec:ro" -w /lf/visualizations "$IMAGE" \
-            python3 -m pytest -q -p no:cacheprovider -k built "$WORLD/tests"
-      - name: Keep the recordings under their key (also after a forced re-record)
+            python3 "${cmd[@]}"
+      # A GitHub cache entry cannot be replaced: after a forced re-record whose key is already cached the save only
+      # warns, and later runs restore the entry saved first; a change that must reach the cache changes the key.
+      - name: Keep the recordings under their key (a new key only; a cached key is not replaced)
         if: matrix.world != '' && steps.record.outcome == 'success'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4.3.0
         with:
           path: rec/${{ matrix.world }}
-          key: rec-${{ matrix.world }}-${{ matrix.key }}
+          key: rec-${{ env.STEM }}-${{ matrix.key }}
       - if: matrix.world != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
-          name: rec-${{ matrix.world }}
-          path: rec            # rec/<world>/index.json and its files, rec/<world>/atlas/<atlas>/…
+          name: ${{ env.ARTIFACT }}
+          path: rec            # rec/<world>/index.json and its files, rec/<world>/atlas/<atlas>/… (a part: its own)
           retention-days: 7
 
   build:
@@ -256,6 +287,12 @@ jobs:
           pattern: rec-*
           path: rec
           merge-multiple: true   # rec/<world>/...
+      # the split worlds' parts, each in a folder of its own (without merge-multiple a pattern's artifacts land in
+      # <path>/<artifact name>/; none found is no error): parts/part-<world>.<part>/<world>/...
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          pattern: part-*
+          path: parts
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f  # v3.12.0
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8  # v6.19.2
         with:
@@ -264,13 +301,48 @@ jobs:
           tags: ${{ env.IMAGE }}
           load: true
           cache-from: type=gha,scope=viz
+      # site/merge.py: every world of site/plan.py's SPLIT from its parts into rec/<world>/, what its whole job would have
+      # made; a part missing, there twice, stale or made by other code, a stray file or one of another size or content
+      # (as far as its index, its manifest and its content-addressed name record it), or a world over its 12 MB target
+      # (record.py's thinning counts the atlases) fails it, and that world is not written. The steps up to
+      # the check run after a failure too (!cancelled()), so that one run says everything that is missing.
+      - name: Merge the split worlds' parts (site/merge.py)
+        run: |
+          mkdir -p rec parts
+          docker run --rm --memory=2g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 --user "$(id -u):$(id -g)" \
+            -v "$PWD:/lf:ro" -v "$PWD/parts:/parts:ro" -v "$PWD/rec:/rec" -w /lf/visualizations "$IMAGE" \
+            python3 site/merge.py --parts /parts --out /rec
+      # The worlds whose tests read their built files (``-k built``: the files of the keys the code expects, a missing or
+      # stale one fails; review R-W, W-4; STATUS V57 (i)) run them on the recordings this build takes, after the merge
+      # (moved here from the record job on 2026-12-20: a split world is whole only here; option C); each one's env var
+      # names the folder. A world not in rec/ is left to the check.
+      - name: The built worlds' own tests of their recordings and atlases (r01, r03, r14, s04, s11, s12; seconds)
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0
+          for spec in r01_ab_switch_2d:LFVIZ_R01_ATLAS r03_sorkin_plate_2d:LFVIZ_R03_ATLAS \
+                      r14_long_circuit:LFVIZ_R14_ATLAS s04_circular_motion:LFVIZ_S04_ATLAS \
+                      s11_satellites:LFVIZ_S11_ATLAS s12_oscillations:LFVIZ_S12_ATLAS; do
+            world=${spec%%:*}
+            var=${spec#*:}
+            if [ ! -f "rec/$world/index.json" ]; then
+              echo "$world: not in rec/ (the check says what is missing)"
+              continue
+            fi
+            docker run --rm --memory=4g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 -e "$var=/rec" \
+              -v "$PWD:/lf:ro" -v "$PWD/rec:/rec:ro" -w /lf/visualizations "$IMAGE" \
+              python3 -m pytest -q -p no:cacheprovider -k built "$world/tests" || rc=1
+          done
+          exit $rc
       - name: Build the static site
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p rec _site
           docker run --rm --memory=6g -e LFPHYS_NO_GPU=1 -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/lf:ro" \
             -v "$PWD/rec:/rec:ro" -v "$PWD/_site:/out" -w /lf/visualizations "$IMAGE" \
             python3 site/build.py --recordings /rec --out /out --base "$SITE_BASE"
       - name: Completeness of the built site (fails when anything is missing, stale, failed or over budget)
+        if: ${{ !cancelled() }}
         run: |
           docker run --rm --memory=2g -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD:/lf:ro" -v "$PWD/_site:/out:ro" \
             -w /lf/visualizations "$IMAGE" python3 site/check.py /out --base "$SITE_BASE"

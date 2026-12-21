@@ -1,0 +1,46 @@
+{"check":"en 1280x800 watch: every caption (4) is shown clear of the panels","ok":true,"bad":[]}
+{"check":"en 1280x800 watch: every label inside the canvas and clear of the others","ok":true,"lab":[]}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"sw":1280}
+{"check":"en 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 closing: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 1280x800 closing: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 1280x800 closing: no horizontal scroll","ok":true,"sw":1280}
+{"check":"en 1280x800 closing: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 width: at all 7 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 1280x800 width: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 1280x800 width: no horizontal scroll","ok":true,"sw":1280}
+{"check":"en 1280x800 width: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 wall: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 1280x800 wall: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 1280x800 wall: no horizontal scroll","ok":true,"sw":1280}
+{"check":"en 1280x800 wall: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 window: at all 21 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 1280x800 window: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 1280x800 window: no horizontal scroll","ok":true,"sw":1280}
+{"check":"en 1280x800 window: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: every caption (4) is shown clear of the panels","ok":true,"bad":[]}
+{"check":"en 390x844 watch: every label inside the canvas and clear of the others","ok":true,"lab":[]}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 closing: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 390x844 closing: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 390x844 closing: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":68,"bottom":532},"stage":{"top":68,"bottom":664},"ctl":{"top":676,"bottom":752.78125},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"en 390x844 closing: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 closing: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 width: at all 7 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 390x844 width: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 390x844 width: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":17,"bottom":481},"stage":{"top":17,"bottom":583},"ctl":{"top":595,"bottom":752.59375},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"en 390x844 width: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 width: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 wall: at all 12 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 390x844 wall: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 390x844 wall: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":90,"bottom":554},"stage":{"top":90,"bottom":671},"ctl":{"top":683,"bottom":752.59375},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"en 390x844 wall: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 wall: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 window: at all 21 points and three positions each the labels are inside and apart, the panels inside","ok":true,"bad":[]}
+{"check":"en 390x844 window: the readouts show values at the end of every point","ok":true,"noRead":0}
+{"check":"en 390x844 window: the view, a control and the time bar on the screen together, the control between them","ok":true,"H":844,"canvas":{"top":17,"bottom":481},"stage":{"top":17,"bottom":583},"ctl":{"top":595,"bottom":752.59375},"bottom":{"top":761.625,"bottom":844},"bar":{"top":761.625,"bottom":844}}
+{"check":"en 390x844 window: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 window: no page error","ok":true,"errs":[]}
+all passed
+exit 0

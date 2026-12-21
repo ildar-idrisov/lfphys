@@ -977,14 +977,16 @@ Lab work) are not marked.
 
 **The README's links to the site** (integrator D3, review F6, F7). While `site/site.json` says `"published": false`
 the generated catalogue names each world's recordings without links, and one line says, in the README's language,
-that the public site is being prepared and the recordings play on a local server. When the owner publishes the site
-he sets `"published": true` and runs `site/readme.py`: every recording is linked, `run.html?rec=<world>/<rec>`, with
+that the public site is being prepared and the recordings play on a local server. When the owner publishes the site,
+the owner sets `"published": true` and runs `site/readme.py`: every recording is linked, `run.html?rec=<world>/<rec>`, with
 `&lang=<code>` in a README of a language other than the default (the player does not follow the browser's language;
 integrator D7). `tests/test_site_registry.py` checks both states and that the committed READMEs match the committed
 setting.
 
 **CI and publication.** `.github/workflows/pages.yml` is the site's workflow (check → record per world, cached by the key → build,
-check, smoke test → deploy to GitHub Pages), every action pinned to a commit SHA with its tag in a comment, recording
+check, smoke test → deploy to GitHub Pages; a world of `site/plan.py`'s `SPLIT` is recorded per part, its recordings and
+each of its atlases in a job of its own (`site/part.py`), and the build job merges the parts into the world first
+(`site/merge.py`; §10 «Making them»)), every action pinned to a commit SHA with its tag in a comment, recording
 in CI on the CPU. It is active since 2026-11-14, on the owner's go, with Pages' source "GitHub Actions". Whether the site is
 published, and so whether the README links to it, is `site/site.json`. In the workflow (integrator D2, D5): `check`, `viz-tests` (the whole visualizations
 suite, in shards) and `engine-tests` (the engine's suite) run in parallel; `record` runs only after all three; a push to
@@ -993,7 +995,8 @@ suite, in shards) and `engine-tests` (the engine's suite) run in parallel; `reco
 
 **Tests.** `tests/test_site_registry.py` (the registry's fields, aliases, recording specs within limits, related links,
 translations of every `T`, the READMEs' generated sections up to date, a picture per world; `registry.SERVER_ONLY`
-kept out of `code_hash`), `tests/test_recorder.py`, `tests/test_site_build.py`, `tests/test_aliases.py`; in a browser
+kept out of `code_hash`), `tests/test_recorder.py`, `tests/test_site_build.py`, `tests/test_site_parts.py` (the split
+worlds: the matrix and its keys, `plan.MINUTES`, the parts' memory budget, the merge and its refusals), `tests/test_aliases.py`; in a browser
 `tests/browser/start_page.mjs` (with the cards' screen buttons), `record_mode.mjs`, `demo_screens.mjs <port> [sizes]
 [world]` (a world's screens: the toy `s98_atlas_toy`, `s03_projectile`, `u32_double_slit`; §10) (against a private server
 with the local recordings) and `site_smoke.mjs` (on a built site); `node --test player/js/tests/*.test.mjs` (`record.test.mjs`: a gzip fixture
@@ -1501,6 +1504,90 @@ summaries (`../STATUS.md` V56).
   point takes 12–75 min of one CPU, so no off-grid value is computed live. Its Watch recordings are thinned for size
   (the wave's image every 40 pairs at ≤ 110 px, the 3-D screen's image every fourth update, `wave.amp` and
   `target.img` u8, `frame.pos|y` and `tracks.xz|y` u16): 0.90, 0.82, 0.84 MB each.
+* **R03** (`r03_sorkin_plate_2d`; step W3, design `../lfphys/sources/explore_RB1_2026-12-14_design.md` §3; review R-W3
+  processed by PW3) is the second research world whose atlas point is a family of runs, and the first whose Explore
+  screens are **axis screens over the energy** of one family: the eight closures of a plate run once to one common end
+  (`core.quantum.run_family.common_end`), each run records the time Fourier transform of its wave on a far-field line
+  (`core.quantum.line_spectrum`), and the time bar moves over the energies of that one record (0.85–1.15 E₀ for a long
+  packet, 0.7–1.3 E₀ for a short one); the controls choose the computed points only. Nothing below a point's measured
+  far-field resolution is shown as a value anywhere (the run's message carries nulls, review R-W3, W3-1): the thresholds
+  (at θ = 0 for κ_far(0), ε(0)'s groups and the connected amplitudes; over |θ| ≤ 30° for the largest |κ_far|) are hidden
+  parameters set by the screen's `fixed` or, in «Closing a slit», by the closure control's sets, measured at every
+  screen's points of the largest κ and the longest ringing (`r03_w_floor2.py`); a readout below is null with the note
+  «below the far field's resolution». κ is normalised by the triple pattern's central maximum (Sawant et al.'s I_max,
+  `core.quantum.sorkin.central_maximum`), not by its value at the centre. The far-field line is refused when it is not
+  in free space over the whole width or a window face reflects more than 10⁻⁶ over the curve's energies
+  (`line.not_free`, `line.face_reflects`). The world's `mode` selects the simulation (`run`: r12's Simulation
+  subclassed, Watch and the full player; `family`). Its record is the longest of the research worlds (2.34 h of wall in CI's parts on twelve hardware threads).
+
+**The AB4 worlds on these rules** (design `../lfphys/sources/explore_AB4_2026-12-19_design.md`; `../STATUS.md` V58).
+* **S11** (`s11_satellites`; W11, processed review R-a): Newton's cannon on `theories.approx.newton`'s launch from a
+  turning sphere. Its points' durations span 43 s to 5.8 days, so each point sets `self.default_speed` to its story (to
+  the landing, one turn or the far distance) in 8 s and the screens use `fps: 24, speed: "world"` (as u34); its Watch
+  frames each world on its own and keeps the earlier shots faded (`setStory`); its path is sampled where it bends (not
+  uniformly in time), so a near-parabolic ellipse's perigee keeps its shape; the path seen from the turning ground is
+  drawn turned by the angle the run sends for the mountain (`frame.site`); its compound controls name the sites and the
+  towers; its Lab instruments are latched clocks and scales (a star clock, a mountain clock, the nearest and farthest
+  distance), and the wrong clock (the mountain's, at the equator) is a computed way (+18.0 % in T²/a³); its
+  second-method checks are conditioned on the event (a grazing landing's δr/v_r, a nearly parabolic orbit's return by
+  its energy), so every live set-up the schema admits ends with its checks ✓.
+* **S04** (`s04_circular_motion`; W04, review R-AB4a processed by PA2) is the first world on
+  `core.mechanics.oscillators` (E-OSC): a ball on a thread circling under a stand. Its run is integrated in segments of
+  whole turns, each started from the ball's last pass over the start's azimuth in the one before (`engine/bench.py
+  Spiral`), so that the segments do not depend on how the run is advanced and nothing shown is recomputed (a run of 4 s
+  segments is the run in one segment within 10⁻⁹). Its light gate is an instrument with a stated geometry
+  (`bench.Gate`): a vertical beam through the ball centre's start position, from the paper up to a receiver held from
+  outside the circle, interrupted when the ball's sphere touches it (found on the run's own path); its timer's last
+  period is the measurable `T_gate`, kept when the ball passes clear of the beam and null with its reason in
+  `meas_note` while there is none; the events `gate` say each interruption and the first pass that misses. Explore's
+  «Turn T» is the run's own turn (the centre's passes over the start's mark), not the gate's. Explore «Conical
+  pendulum» takes the circle's radius as a fraction of the length (`r_rel`), the other screens in metres (`r_m`;
+  exactly one of the two is set). «Cut the thread» cuts the thread at a mark of the circle and flies the ball by
+  `core.mechanics.fly` (its second method `drag_quadratic.angle_flight`); its first readout is «v at the cut», null
+  before the cut, as `demo_screens.mjs` asks of a flight screen. Lab part 1 (its first control the paper circle's
+  radius) sets how many turns the student times
+  (`n_turns`: 1, 10, 20; the world's event `timed` at the last of them) and stops 0.5 s after the world's event
+  `ready` (the turns timed and the gate's display settled: its first period, which is the second turn since the ball
+  starts in its beam, or the pass that shows it will have none; 0.5 s keeps the 1.0 m thread's ten turns within
+  `demo_screens.mjs`'s 20 s), with the hand stopwatch and the light gate on every point; part 2 is a step on «Conical pendulum»'s atlas (F9), its pull the
+  engine's `Pendulum.static_pull`. Its view is an oblique projection of the bench with the view from above and the
+  radius against time beside it, laid out around a phone's readouts (the view measures the readouts' box and redraws
+  when it resizes); its paths are drawn once into layers and extended frame by frame, on CPU-backed canvases
+  (`willReadFrequently`): stroked anew in every frame, or kept in a GPU-backed layer whose growing stroke list every
+  frame replays, 2 500 samples brought SwiftShader (`demo_screens.mjs`) to about a frame a second.
+* **S12** (`s12_oscillations`; W12, review R-S12 processed by PA3) holds four benches in one world
+  (`viz.Simulation.__new__` dispatches by `bench`: «A different simulation per set-up»): the pendulum and the spring in
+  time, the forced oscillations on an axis over the drive's frequency and in time. Its «Resonance» axis gives **each
+  point its own frequencies** (41: half even in log f over 0.6–1.6 × f₀, half the quantiles of a Lorentzian of the
+  point's own half-width at its own peak, rounded to the motor's 0.1 mHz), so a peak 3 mHz wide (a disc in air) and one
+  0.4 Hz wide (in water) are both resolved; a set-up whose coils would close is refused with the engine's own message
+  from a run of the bench (the motor started at the resonance with the mass at rest: the message's time is the bench's,
+  not a check run's), the harmonic balance's peak in the hint, never drawn; its controls are the drive (listed from the
+  largest) and then the damper, so that a sweep along the first control and a switch of the second (as
+  `demo_screens.mjs` does) meet built set-ups only. **A stroboscope of a time-dependent support sends its shapes in the
+  support's frame** (depths below the coil's top) **with the support's height at each phase, and the view adds the
+  height once** — the same frame as the time world's frames (review R-S12, E-1, the subtraction done twice). **A
+  measured band from another body is shown per point, never used as the model**: the disc's steady C_D is the model;
+  Keulegan & Carpenter's plates in oscillating flow give each point's band of the peak and Q_eff (no disc measured at the
+  bench's frequency parameter). **The drawing shows the model's extent**: the unbounded water as a tank cut off by break
+  lines, the rod broken, the tank's size and the confinement's estimate in the drawer. The same browser test fits each
+  law of a lab step on the rows it measured along the step's first control: a law's x must therefore vary along that
+  control (S12's part 3 lists the mass first), and a step whose plot's x is its axis (part 4: the drive's frequency)
+  declares no law — its references are the screen's readouts, its only fit a parabola (its vertex the peak's frequency).
+  A task sheet's first page and its «Computed for this bench» page each hold one A4 page. Its pendulum lab steps stop
+  at the light gate's twelfth period (the world's `period` events), so a hand stopwatch over ten periods has the swing to
+  time. Two rules every world keeps, found while building it: an axis world's `advance` sets its `t` to the time asked,
+  not to the position shown (a live run's «step» asks a time past the nearest position, and the runner's loop `while
+  sim.t < target` never ends otherwise), and a time world's clock goes on past its computed span, its frames held at the
+  span's end (a recording a few ulps longer than the span loops likewise).
+* Tests: `s04_circular_motion/tests/test_s04_circular_motion.py` (with `LFVIZ_S04_ATLAS`: every built point, every way
+  on the built atlas with the gate's fresh, kept and missing periods, Explore's two forces at every frame, the checks'
+  ranges, the captions against the recordings) and `s04_screens.mjs`; `s12_oscillations/tests/test_s12_oscillations.py`
+  (the kit, the worlds against the engine, the stroboscope's frame, the refusals with the bench's times, every way of
+  the bench on the built atlas with `LFVIZ_S12_ATLAS` pinned to the README's printed digits in both languages, the Watch
+  numbers, the README's ranges over the built grid) and `s12_screens.mjs` (the bench and the plot inside their boxes at
+  every computed point and frequency, the stroboscope's coil from the drawn support and its end where the run's height
+  puts it, the drawn water clear of the mass, the captions clear of them, the phone layout).
 
 **What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
 so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the
@@ -1908,11 +1995,31 @@ Measured on 2026-12-15 by RB1's processing step P-W (the rebuild after review R-
 i9-9900K cores 0–3, --jobs 4, the default point in the pool): **r01** 2.79 MB (design 7.5: recordings 0.90, 0.82, 0.84
 MB; atlases 0.10, 0.02, 0.10 MB), 6.57 h of CPU, 2.39 h of wall (the design ~1.2 h; step W's first build, with the
 default point before the pool, 2.9 h; «Switch time» 76 min, bound by its σz = 10λ points); on CI (the push run of 2026-12-16) r01's record step took 124 min of the job's 340.
+Measured on 2026-12-21 by the processing of review R-W3 (a private build in CI's parts,
+Docker, CPU, 12 hardware threads of an 8-core host, 11 point processes and the recordings' one): **r03** 4.37 MB (recordings 0.71, 1.83 MB; atlases 0.39, 0.32, 0.38, 0.75 MB), 25.3 h summed over the processes, 2.34 h
+of wall (the parts: recordings 2.06 h, the atlases 2.15–2.34 h, «Slit width» one point at a time the last).
+Measured on 2026-12-20 by AB4-a's processing step PA2 (its rebuild after review R-AB4a-OSC-S04; a private build,
+Docker, CPU): **S04** 4.21 MB (design 0.80: Watch `turns` 0.085 MB, 580 frames; `wood` 0.087; `cut` 0.076, 840
+frames; Explore «Conical pendulum» 18 points 1.44 MB, largest 82.5 kB; «Cut the thread» 16 points 0.18 MB; Lab part 1
+48 points 2.35 MB, largest 104.2 kB; 0 refused; 94 s of CPU on one core of a quiet host, 181 s on a loaded one).
+Measured on 2026-12-20 by AB4-a's processing steps PA1 and PA3 (their rebuilds after reviews R-a and R-S12; private
+builds, Docker, CPU, `--jobs 2`): **S11** 3.58 MB (3 582 077 B; 2 recordings and 4 atlases, 172 points, 0 refused;
+1 min 57 s of wall); **S12** 4.89 MB (4 890 355 B; Watch `decay` 94 kB, `amplitudes` 66 kB, `resonance` 77 kB;
+Explore «Pendulum» 48 points 2.01 MB, «Spring» 14 + 4 refused 0.65 MB, «Resonance» 10 + 4 refused, 41 frequencies
+each, 0.48 MB; Lab parts 0.54, 0.60, 0.37 MB; largest point 48.8 kB; about 1 055 s of CPU, 593 s of wall on a host
+shared with R03's build).
 
 **Making them.** `site/record.py --world <id>` (or `--stale`, `--all`) records a world's recordings, then builds its
 atlases; `site/atlas.py --world <id> [--atlas <id>]` builds only the atlases. Locally as in §9 (Docker, CPU,
 `--memory`); in CI the `record` job's matrix entry per world makes both, cached by the world key, which covers the
-recordings' and the atlases' keys (`.github/workflows/pages.yml`). `site/build.py` copies the atlases under
+recordings' and the atlases' keys (`.github/workflows/pages.yml`). A world of `site/plan.py`'s `SPLIT` (r01, r03, r14,
+u45: whole, their jobs took 127–156 minutes on CI and r03's would take ~290–320, against 340 and with no room for a
+runner twice as slow, STATUS V55; STATUS V57 (g)) is recorded in parts instead, one matrix entry for its
+recordings (`site/part.py --part recordings`, as `site/record.py --no-atlases`) and one per atlas (`site/part.py --part
+<atlas>`, as `site/atlas.py --atlas` under the whole job's memory budget), each cached by the world key and
+`site/part.py`'s hash (`plan.part_key`); the build job merges them with `site/merge.py` into what one job of the whole
+world makes, but for `made` and `cpu_s`, and refuses a missing, doubled, stale or changed part and a world over its
+target (`site/README.md`, «Split worlds»). `site/build.py` copies the atlases under
 `recordings/<world>/atlas/`; `site/check.py` checks every manifest against its files (size, sha256), the base, the keys,
 the budgets and the checks. `site/atlas.py --jobs N` and `site/record.py --jobs N` (step I-F) compute an atlas's points
 in N spawned processes and pack them in the grid's order: the same bytes (tested on the four toys and in
@@ -1920,8 +2027,8 @@ in N spawned processes and pack them in the grid's order: the same bytes (tested
 pool's points, submitted first (review R-W, W-3: alone before the pool it had cost r01's «Switch time» 24 of its 86
 minutes, and every two-point atlas ran its points one after the other; the same bytes on the four toys and S24's four
 atlases, 918 files); the workers have `oom_score_adj` 1000, and a point whose worker
-dies is computed in the parent. CI's record job runs `--jobs 4` with a 340 min timeout (u45's and r14's atlases take
-hours of one core); the viz-tests shard «s2 s3» (240 min) holds the EX3 school worlds; the build job's screens run on
+dies is computed in the parent. CI's record job runs `--jobs 4` with a 340 min timeout, a part's job too (u45's and
+r14's atlases take hours of one core); the viz-tests shard «s2 s3» (240 min) holds the EX3 school worlds; the build job's screens run on
 s98, u96, s97 and s96 (`site/fixtures.py`'s default list; 90 min).
 
 **Tests.** Engine: `lfphys/tests/test_mechanics_projectile.py`, `test_mechanics_air.py`, `test_stats_fit.py` (York's

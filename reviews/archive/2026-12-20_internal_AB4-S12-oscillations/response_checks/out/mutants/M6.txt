@@ -1,0 +1,20 @@
+...F
+=================================== FAILURES ===================================
+______________________ test_the_sweep_resolves_both_peaks ______________________
+
+    def test_the_sweep_resolves_both_peaks():
+        for damper, Y in (("air", 5e-5), ("air", 2e-4), ("water", 5e-5), ("water", 1e-2)):
+            o = kit.resonance_oscillator(damper)
+            pk = kit.hb_peak(o, Y)
+            fs = kit.sweep_frequencies(pk)
+            assert len(fs) == 41 and all(b > a for a, b in zip(fs, fs[1:]))
+            # the README's «spread over 0.6–1.6 × f₀»: the span's ends, to the motor's 0.1 mHz
+>           assert fs[0] == round(0.6 * pk["f0"], 4) and fs[-1] == round(1.6 * pk["f0"], 4)
+E           assert (1.0632 == 0.9114)
+E            +  where 0.9114 = round((0.6 * 1.5189241123808042), 4)
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:129: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_the_sweep_resolves_both_peaks
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 3 passed in 0.74s

@@ -1,0 +1,107 @@
+[
+ {
+  "source": "martin",
+  "quotation": "Fig. 7 legend «cD =6.8/Re^0.89 +1.96/Re^0.5 + +(1.18-1/(2500/Re+Re/1100))»",
+  "fragments": {
+   "cD =6.8/Re +1.96/Re +": true,
+   "+(1.18-1/(2500/Re+Re/1100))": true,
+   "cD-Sucker&Brauer": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "martin",
+  "quotation": "«The original drag coefficient (Sucker and Brauer [19]) is cD=cF (from eqn. (18), with xS=1, xN=1)»",
+  "fragments": {
+   "original drag coefficient (Sucker and Brauer [19]) is": true,
+   "cD=cF(from eqn. (18), with xS=1, xN=1)": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "martin",
+  "quotation": "eq. (18) «cF=xS(6.8/Re^0.89)+1.96/Re^0.5+ +xN (1.18-1/(2500/Re+Re/1100))»",
+  "fragments": {
+   "cF=xS(6.8/Re 0.89)+1.96/Re 0.5+": true,
+   "+xN (1.18-1/(2500/Re+Re/1100)) (18)": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "martin",
+  "quotation": "«the „constant\" term for the Newton range (10^3 <Re< 10^5)» (superscripts lost in the text layer)",
+  "fragments": {
+   "term for the Newton range (103 <Re< 105)": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "martin",
+  "quotation": "ref. [19] Sucker and Brauer, Fluiddynamik bei querangeströmten Zylindern",
+  "fragments": {
+   "D. Sucker and H. Brauer, Fluiddynamik bei": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "martin",
+  "quotation": "Fig. 7's Re axis from 10^-1 to 10^7",
+  "fragments": {
+   "1e-1 1e0 1e1 1e2 1e3 1e4 1e5 1e6 1e7 Re": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "lamb",
+  "quotation": "Art. 343: «subject ... to the condition that ka, or Ua/2ν, is to be small»",
+  "fragments": {
+   "subject, as in the case of Art. 340, to the condition that": true,
+   "or Ua/2v, is to be small": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "lamb",
+  "quotation": "Art. 343: «Thus for ka = 1/10 we find 4·31μU, and, for ka = 1/20, 3·48μU»",
+  "fragments": {
+   "does not vary rapidly with a. Thus f or": true,
+   "we find 4'31": true,
+   "3'48": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "lamb",
+  "quotation": "Art. 102: «The effective addition to the inertia of the disk is therefore 2/π (= ·6366) times the mass of a spherical portion of the fluid, of the same radius»",
+  "fragments": {
+   "The effective addition to the inertia of the disk is therefore": true,
+   "(= '6366)": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "lamb",
+  "quotation": "Art. 68: «the whole effect of the presence of the fluid may be represented by an addition M' to the inertia per unit length of the cylinder»",
+  "fragments": {
+   "whole effect of the presence of the fluid may be represented by an addition": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "lamb",
+  "quotation": "Art. 356: «The first term gives the correction to the inertia of the sphere ... instead of ½ as in the case of a frictionless liquid (Art. 92)»",
+  "fragments": {
+   "The first term gives the correction to the inertia of the sphere": true,
+   "as in the case of a frictionless liquid (Art. 92)": true
+  },
+  "all_found": true
+ },
+ {
+  "source": "lamb",
+  "quotation": "the edition: FOURTH EDITION (1916)",
+  "fragments": {
+   "FOURTH EDITION": true
+  },
+  "all_found": true
+ }
+]

@@ -1,0 +1,6 @@
+...                                                                      [100%]
+3 passed, 108 deselected in 52.78s
+
+real	0m57.996s
+user	0m0.048s
+sys	0m0.007s

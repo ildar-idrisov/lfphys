@@ -1,0 +1,43 @@
+42 Counter({'killed': 41, 'not applied': 1})
+E1 killed test_the_tension_in_a_fluid_against_the_bob_s_own_equation[7850.0]
+E2 killed test_the_tension_in_a_fluid_against_the_bob_s_own_equation[7850.0]
+E3 killed test_the_bob_and_the_point_pendulum - asser...
+E4 killed test_a_thread_elements_quadrature - asser...
+E5 killed test_drag_work_against_the_energy_lost - as...
+E6 killed test_a_thread_elements_quadrature - asser...
+E7 killed test_drag_work_against_the_energy_lost - as...
+E8 killed test_the_tension_and_a_slack_thread - Faile...
+E9 killed test_the_conical_pendulum_in_a_fluid - asse...
+E10 killed test_the_history_bound_s_kernel_constant - ...
+E11 killed test_corrections_stated_as_bands - assert (...
+E12 killed test_stokes_s_oscillating_sphere_against_lamb
+E13 killed test_the_refusal_times_are_the_first_crossings
+E14 killed test_the_refusal_times_are_the_first_crossings
+E15 killed test_x_tan_x_against_the_chain_with_richardson[0.05]
+E16 killed test_harmonic_balance_against_the_time_integration
+E17 killed test_harmonic_balance_against_the_time_integration
+E18 killed test_a_release_with_a_speed_towards_the_vertical
+D1 killed test_the_correlation_is_the_printed_one
+D2 killed test_refusals_and_the_disc - Failed: DID ...
+D3 killed test_lamb_check_values_and_the_small_re_band
+W1 killed test_the_cut_flight_keeps_the_plane_of_its_velocity_and_agrees_with_it
+W2 not applied 
+W3 killed test_the_readouts_compare_the_two_forces
+W4 killed test_the_lab_s_computed_slope_is_the_readme_s
+W5 killed test_the_readme_s_stated_values_on_a_quick_point
+W6 killed test_the_readme_s_stated_values_on_a_quick_point
+W7 killed test_the_dynamometer_reads_the_pull_and_the_tension
+W8 killed test_the_lab_s_computed_slope_is_the_readme_s
+W9 killed test_the_readme_s_stated_values_on_a_quick_point
+G1 killed test_the_lab_s_computed_slope_is_the_readme_s
+G2 killed test_the_lab_s_computed_slope_is_the_readme_s
+G3 killed test_the_light_gate_on_the_spiral
+G4 killed test_the_world_passes_the_registry_and_its_bench_is_a_bench
+G5 killed test_the_world_passes_the_registry_and_its_bench_is_a_bench
+E19 killed test_the_static_pull - assert 0.65862061121...
+E20 killed test_the_static_pull - assert 0.05851074676...
+E21 killed test_the_static_pull - assert 0.05784194310...
+W2b killed test_the_dynamometer_reads_the_pull_and_the_tension
+W10 killed test_way_the_pivot_above_the_paper_taken_for_h
+W11 killed test_the_watch_captions_are_the_runs_numbers
+W12 killed test_the_lab_s_computed_slope_is_the_readme_s

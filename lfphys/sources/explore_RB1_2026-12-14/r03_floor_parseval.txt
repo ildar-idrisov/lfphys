@@ -1,0 +1,181 @@
+# C3's second route (Parseval) and what limits it: r03_floor_parseval.py, nine runs (RB1 F3, 2026-12-19; Docker, CPU, one process each)
+
+## S1 as the prototype builds it (quadratic faces, the packet started at its waist 10 lambda before the plate: its tail is on the line at t = 0)
+$ python3 r03_floor_parseval.py --pads 4
+config ABC, h = 0.125, window X = 24, z window -24.875..17.000, z layers: faces None, power 2, widths None / None, height None E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 2.250 (gap 1.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -10.800 (sigma_z 2): its amplitude on the line at t = 0 is 2.4e-05 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.0238 E0 for the record's T = 13.374); leftover norm 2.45e-10; 36 s
+pattern peak on |x| <= 8: 3.385533e-02; totals on |x| <= 8: D 1.972345147e-01  E 1.972343682e-01
+E - D (energy quadrature, time window): max 7.94e-07 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       2.99e-05       2.91e-05            -2.45e-07
+   4    0.0     True       4.65e-05       4.58e-05            -9.87e-07
+   4    2.0    False       2.98e-05       2.90e-05            -2.50e-07
+   4    2.0     True       4.91e-05       4.84e-05            -9.42e-07
+   4    4.0    False       2.98e-05       2.90e-05            -2.53e-07
+   4    4.0     True       4.78e-05       4.70e-05            -8.40e-07
+   4    8.0    False       2.98e-05       2.90e-05            -2.32e-07
+   4    8.0     True       3.97e-05       3.89e-05            -5.27e-07
+  x =  0.000: D 0.78400563  E 0.78400523  P(taper 8, pad 4) 0.78402865
+  x =  2.000: D 0.99119641  E 0.99119561  P(taper 8, pad 4) 0.99122541
+  x =  4.375: D 0.53226448  E 0.53226425  P(taper 8, pad 4) 0.53227805
+  x =  6.000: D 0.42252685  E 0.42252662  P(taper 8, pad 4) 0.42252378
+  x =  8.000: D 0.08317426  E 0.08317414  P(taper 8, pad 4) 0.08317399
+
+## smooth faces, the packet started 15 lambda before the plate: the padded angular spectrum's wrap
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --pads 4 8 16 32 64 --tapers 0 4
+config ABC, h = 0.125, window X = 24, z window -38.500..18.375, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 2.250 (gap 1.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 1.4e-09 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.02197 E0 for the record's T = 14.489); leftover norm 9.08e-12; 48 s
+pattern peak on |x| <= 8: 3.381127e-02; totals on |x| <= 8: D 1.971553123e-01  E 1.971553123e-01
+E - D (energy quadrature, time window): max 7.10e-12 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       2.48e-05       2.48e-05             5.22e-07
+   4    0.0     True       4.07e-05       4.07e-05            -2.94e-07
+   4    4.0    False       2.39e-05       2.39e-05             5.14e-07
+   4    4.0     True       4.24e-05       4.24e-05            -1.51e-07
+   8    0.0    False       1.08e-05       1.08e-05             3.14e-07
+   8    0.0     True       3.55e-05       3.55e-05            -4.39e-07
+   8    4.0    False       1.11e-05       1.11e-05             3.13e-07
+   8    4.0     True       3.60e-05       3.60e-05            -3.02e-07
+  16    0.0    False       1.06e-05       1.06e-05             1.95e-07
+  16    0.0     True       3.74e-05       3.74e-05            -5.62e-07
+  16    4.0    False       1.09e-05       1.09e-05             1.99e-07
+  16    4.0     True       3.76e-05       3.76e-05            -4.17e-07
+  32    0.0    False       1.38e-05       1.38e-05             1.89e-08
+  32    0.0     True       3.20e-05       3.20e-05            -7.09e-07
+  32    4.0    False       1.42e-05       1.42e-05             2.75e-09
+  32    4.0     True       3.35e-05       3.35e-05            -5.84e-07
+  64    0.0    False       3.49e-06       3.49e-06            -3.63e-08
+  64    0.0     True       2.52e-05       2.52e-05            -7.65e-07
+  64    4.0    False       3.57e-06       3.57e-06            -3.52e-08
+  64    4.0     True       2.39e-05       2.39e-05            -6.23e-07
+  x =  0.000: D 0.78263549  E 0.78263549  P(taper 4, pad 4) 0.78265855
+  x =  2.000: D 0.99067809  E 0.99067809  P(taper 4, pad 4) 0.99070195
+  x =  4.375: D 0.53375995  E 0.53375995  P(taper 4, pad 4) 0.53377053
+  x =  6.000: D 0.42291077  E 0.42291077  P(taper 4, pad 4) 0.42290652
+  x =  8.000: D 0.08317111  E 0.08317111  P(taper 4, pad 4) 0.08317172
+
+## the same window without the plate: a free packet inside the line's span
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --free --sx 2.5 --pads 4 64 --tapers 0 4
+config ABC, h = 0.125, window X = 24, z window -38.500..18.375, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 2.250 (gap 1.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 1.4e-09 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.0357 E0 for the record's T = 8.916); leftover norm 6.22e-14; 34 s
+pattern peak on |x| <= 8: 1.526569e-01; totals on |x| <= 8: D 9.979611639e-01  E 9.979611639e-01
+E - D (energy quadrature, time window): max 5.13e-13 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       7.92e-08       7.92e-08             7.87e-08
+   4    0.0     True       7.68e-09       7.68e-09             3.02e-10
+   4    4.0    False       8.78e-08       8.78e-08             8.08e-08
+   4    4.0     True       4.94e-08       4.94e-08             2.34e-09
+  64    0.0    False       7.91e-08       7.91e-08             7.87e-08
+  64    0.0     True       7.67e-09       7.67e-09             3.00e-10
+  64    4.0    False       8.77e-08       8.77e-08             8.08e-08
+  64    4.0     True       4.93e-08       4.93e-08             2.35e-09
+  x =  0.000: D 1.00000000  E 1.00000000  P(taper 4, pad 4) 1.00000007
+  x =  2.000: D 0.74610247  E 0.74610247  P(taper 4, pad 4) 0.74610253
+  x =  4.375: D 0.24626588  E 0.24626588  P(taper 4, pad 4) 0.24626588
+  x =  6.000: D 0.07169989  E 0.07169989  P(taper 4, pad 4) 0.07169989
+  x =  8.000: D 0.00924456  E 0.00924456  P(taper 4, pad 4) 0.00924455
+
+## the line 3 lambda behind the plate (4.2 before the screen)
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --gap 3.0 --pads 4 64 --tapers 0 4
+config ABC, h = 0.125, window X = 24, z window -38.500..18.375, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 3.750 (gap 3), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 4.2e-11 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.02197 E0 for the record's T = 14.489); leftover norm 9.08e-12; 27 s
+pattern peak on |x| <= 8: 3.381127e-02; totals on |x| <= 8: D 1.971553123e-01  E 1.971553123e-01
+E - D (energy quadrature, time window): max 7.10e-12 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       1.68e-05       1.68e-05             2.57e-07
+   4    0.0     True       7.57e-05       7.57e-05            -3.05e-06
+   4    4.0    False       1.59e-05       1.59e-05             1.99e-07
+   4    4.0     True       7.85e-05       7.85e-05            -3.15e-06
+  64    0.0    False       2.21e-06       2.21e-06             1.04e-07
+  64    0.0     True       8.61e-05       8.61e-05            -3.16e-06
+  64    4.0    False       2.51e-06       2.51e-06             8.69e-08
+  64    4.0     True       8.89e-05       8.89e-05            -3.18e-06
+  x =  0.000: D 0.78263549  E 0.78263549  P(taper 4, pad 4) 0.78262894
+  x =  2.000: D 0.99067809  E 0.99067809  P(taper 4, pad 4) 0.99069004
+  x =  4.375: D 0.53375995  E 0.53375995  P(taper 4, pad 4) 0.53375884
+  x =  6.000: D 0.42291077  E 0.42291077  P(taper 4, pad 4) 0.42290918
+  x =  8.000: D 0.08317111  E 0.08317111  P(taper 4, pad 4) 0.08317080
+
+## the line 5.5 lambda behind the plate (1.75 before the screen)
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --gap 5.5 --pads 4 64 --tapers 0 4
+config ABC, h = 0.125, window X = 24, z window -38.500..18.375, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 6.250 (gap 5.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 6.4e-14 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.02197 E0 for the record's T = 14.489); leftover norm 9.08e-12; 48 s
+pattern peak on |x| <= 8: 3.381127e-02; totals on |x| <= 8: D 1.971553123e-01  E 1.971553123e-01
+E - D (energy quadrature, time window): max 7.10e-12 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       5.54e-06       5.54e-06             7.83e-08
+   4    0.0     True       2.96e-04       2.96e-04            -1.22e-05
+   4    4.0    False       5.31e-06       5.31e-06             1.32e-07
+   4    4.0     True       2.88e-04       2.88e-04            -1.18e-05
+  64    0.0    False       8.87e-07       8.87e-07             9.88e-08
+  64    0.0     True       2.89e-04       2.89e-04            -1.22e-05
+  64    4.0    False       6.23e-07       6.23e-07             7.11e-08
+  64    4.0     True       2.81e-04       2.81e-04            -1.18e-05
+  x =  0.000: D 0.78263549  E 0.78263549  P(taper 4, pad 4) 0.78264009
+  x =  2.000: D 0.99067809  E 0.99067809  P(taper 4, pad 4) 0.99067335
+  x =  4.375: D 0.53375995  E 0.53375995  P(taper 4, pad 4) 0.53376130
+  x =  6.000: D 0.42291077  E 0.42291077  P(taper 4, pad 4) 0.42291087
+  x =  8.000: D 0.08317111  E 0.08317111  P(taper 4, pad 4) 0.08317155
+
+## a wider energy band (0.3..2 E0)
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --Emin 0.3 --Emax 2.0 --nE 341 --pads 4 --tapers 0 4
+config ABC, h = 0.125, window X = 24, z window -38.500..18.375, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 2.250 (gap 1.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 1.4e-09 of its peak (the record starts there)
+energies 0.3..2 E0, 341 (dE = 0.005 E0; 2 pi / T = 0.02197 E0 for the record's T = 14.489); leftover norm 9.08e-12; 37 s
+pattern peak on |x| <= 8: 3.381127e-02; totals on |x| <= 8: D 1.971553123e-01  E 1.971553123e-01
+E - D (energy quadrature, time window): max 8.32e-13 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       2.48e-05       2.48e-05             5.22e-07
+   4    0.0     True       4.07e-05       4.07e-05            -2.94e-07
+   4    4.0    False       2.39e-05       2.39e-05             5.14e-07
+   4    4.0     True       4.24e-05       4.24e-05            -1.51e-07
+  x =  0.000: D 0.78263549  E 0.78263549  P(taper 4, pad 4) 0.78265855
+  x =  2.000: D 0.99067809  E 0.99067809  P(taper 4, pad 4) 0.99070195
+  x =  4.375: D 0.53375995  E 0.53375995  P(taper 4, pad 4) 0.53377053
+  x =  6.000: D 0.42291077  E 0.42291077  P(taper 4, pad 4) 0.42290652
+  x =  8.000: D 0.08317111  E 0.08317111  P(taper 4, pad 4) 0.08317172
+
+## smooth x faces too (power 4, 8 lambda, 4 E0; the same span)
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --X 26 --abs-w 8 --abs-W 4 --abs-px 4 --pads 4 --tapers 0 4
+config ABC, h = 0.125, window X = 26, z window -38.500..18.375, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 4, width 8, height 4 E0; line z_f = 2.250 (gap 1.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 1.4e-09 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.02197 E0 for the record's T = 14.489); leftover norm 7.55e-12; 30 s
+pattern peak on |x| <= 8: 3.381126e-02; totals on |x| <= 8: D 1.971552376e-01  E 1.971552376e-01
+E - D (energy quadrature, time window): max 5.46e-13 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       2.48e-05       2.48e-05             5.22e-07
+   4    0.0     True       4.07e-05       4.07e-05            -2.94e-07
+   4    4.0    False       2.39e-05       2.39e-05             5.14e-07
+   4    4.0     True       4.24e-05       4.24e-05            -1.51e-07
+  x =  0.000: D 0.78263549  E 0.78263549  P(taper 4, pad 4) 0.78265855
+  x =  2.000: D 0.99067809  E 0.99067809  P(taper 4, pad 4) 0.99070195
+  x =  4.375: D 0.53375995  E 0.53375995  P(taper 4, pad 4) 0.53377053
+  x =  6.000: D 0.42291077  E 0.42291077  P(taper 4, pad 4) 0.42290652
+  x =  8.000: D 0.08317111  E 0.08317111  P(taper 4, pad 4) 0.08317172
+
+## a finer grid (lambda/16)
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --h 0.0625 --pads 4 --tapers 0 4
+config ABC, h = 0.0625, window X = 24, z window -38.500..18.438, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 2.312 (gap 1.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 1.2e-09 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.02197 E0 for the record's T = 14.489); leftover norm 5.18e-11; 98 s
+pattern peak on |x| <= 8: 3.419270e-02; totals on |x| <= 8: D 1.969768620e-01  E 1.969768620e-01
+E - D (energy quadrature, time window): max 6.98e-13 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    0.0    False       2.33e-05       2.33e-05             4.81e-07
+   4    0.0     True       4.30e-05       4.30e-05            -4.32e-07
+   4    4.0    False       2.33e-05       2.33e-05             4.73e-07
+   4    4.0     True       4.53e-05       4.53e-05            -3.18e-07
+  x =  0.000: D 0.77390473  E 0.77390473  P(taper 4, pad 4) 0.77392602
+  x =  2.000: D 0.97962650  E 0.97962650  P(taper 4, pad 4) 0.97964977
+  x =  4.375: D 0.52780555  E 0.52780555  P(taper 4, pad 4) 0.52781574
+  x =  6.000: D 0.41819295  E 0.41819295  P(taper 4, pad 4) 0.41818891
+  x =  8.000: D 0.08224328  E 0.08224328  P(taper 4, pad 4) 0.08224387
+
+## the line 0.5 lambda behind the exit face: refused (line.not_free)
+$ python3 r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --gap 0.5 --pads 4
+ValueError: the line at 1.25 is not in free space: V is not zero at 1.25 (on the line, between it and the target plane, or beyond it other than a planar absorbing layer at the window's face)

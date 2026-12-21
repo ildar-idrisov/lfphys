@@ -1,0 +1,43 @@
+E         
+E         Skipping 46022 identical leading characters in diff, use -v to show
+E         -  планах); R05 · Импульсный скалярный (электрический) эффект Ааронова–Бома: расчёты для проекта эксперимента (Исследования, в планах); R08 · Частичная метка пути и пересечение бомовских траекторий (Исследования, в планах); R09 · Щель, модулированная во времени (Исследования, в планах) |
+E         +  планах); [r03 · Интерференция высших порядков в реальных щелях: κ Соркина для волн материи — стенд для систематического порога](visualizations/r03_sorkin_plate_2d/README.ru.md) (Исследования); R05 · Импульсный скалярны...
+E         
+E         ...Full output truncated (304 lines hidden), use '-vv' to show
+
+tests/test_site_registry.py:264: AssertionError
+____________ test_every_world_has_its_picture[r03_sorkin_plate_2d] _____________
+
+vid = 'r03_sorkin_plate_2d'
+
+    @pytest.mark.parametrize("vid", IDS)
+    def test_every_world_has_its_picture(vid):
+        pic = registry.picture(vid)
+>       assert pic, f"no docs/images/{vid}.jpg: make it with visualizations/site/posters.mjs"
+E       AssertionError: no docs/images/r03_sorkin_plate_2d.jpg: make it with visualizations/site/posters.mjs
+E       assert None
+
+tests/test_site_registry.py:335: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_site_registry.py::test_the_readme_catalogue_is_the_registrys_in_every_language[en]
+FAILED tests/test_site_registry.py::test_the_readme_catalogue_is_the_registrys_in_every_language[ru]
+FAILED tests/test_site_registry.py::test_every_world_has_its_picture[r03_sorkin_plate_2d]
+3 failed, 447 passed in 61.29s (0:01:01)
+                report += [f"{rel}:{n}: {src[n - 1].strip()[:100]}" for n in lines[:5]]
+>       assert not report, ("Cyrillic in code lines (a user-facing text is an English msgid with its translation in the "
+                            "catalogues; RULES.md «Languages and i18n»):\n" + "\n".join(report[:80]))
+E       AssertionError: Cyrillic in code lines (a user-facing text is an English msgid with its translation in the catalogues; RULES.md «Languages and i18n»):
+E         visualizations/r03_sorkin_plate_2d/tests/r03_tables.py:29: "ru": {"r25": "отражающая 2,5 E₀", "r5": "отражающая 5 E₀", "black": "чёрная 2 E₀"}}
+E         visualizations/r03_sorkin_plate_2d/tests/r03_tables.py:31: "ru": {"plug": "своя пробка", "other": "другая пробка", "front": "маска перед", "back": "маска за"}}
+E         visualizations/r03_sorkin_plate_2d/tests/r03_tables.py:34: _W = {"en": {"all": "all E", "leak": "leak", "x": "I_max at x"}, "ru": {"all": "все E", "leak": "уте
+E         visualizations/r03_sorkin_plate_2d/tests/r03_tables.py:36: "closing": {lang: ("| wall | closure " if lang == "en" else "| стенка | закрытие ") + _K.format(**w)
+E         visualizations/r03_sorkin_plate_2d/tests/r03_tables.py:42: "ru": "| a | κ_near(0) | max\\|κ_near\\| | max\\|κ_far\\| по E (a/λ_E) | мин. | "
+E       assert not ['visualizations/r03_sorkin_plate_2d/tests/r03_tables.py:29: "ru": {"r25": "отражающая 2,5 E₀", "r5": "отражающая 5 E₀..._2d/tests/r03_tables.py:42: "ru": "| a | κ_near(0) | max\\\\|κ_near\\\\| | max\\\\|κ_far\\\\| по E (a/λ_E) | мин. | "']
+
+tests/test_i18n.py:342: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_i18n.py::test_no_cyrillic_in_code_lines_outside_the_pending_files
+1 failed, 81 passed, 35 deselected in 1202.29s (0:20:02)
+....                                                                     [100%]
+4 passed, 107 deselected in 1573.71s (0:26:13)
+exit 0

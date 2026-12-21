@@ -1,0 +1,28 @@
+# The review's scripts/rfc_mutants.py --root /lf on a copy of the tree as reviewed (every file equal to reviewed_files.sha256),
+# before any change of this processing (2026-12-20): it reproduces the review's out/rfc_mutants.txt (15 of 24 caught).
+unmutated: 0 failed [] (19 s)
+M1   caught    merge.py  the world's 12 MB target not checked (1 s)  [first failure: test_a_world_over_its_target_is_not_merged: AssertionError: []]
+M2   caught    merge.py  an atlas part's files not checked (manifest, base, pool, points) (1 s)  [first failure: test_a_stray_or_changed_file_fails: FileNotFoundError: [Errno 2] No such file or directory: '/lf/rfc_scratch/test_a_stray_or_chand__jn63d/c/parts/part-s98_atlas_toy.lab.heights/s98_atlas_toy/atla]
+M3   caught    merge.py  stray files never reported (0 s)  [first failure: test_a_stray_or_changed_file_fails: AssertionError: []]
+M4   caught    merge.py  no index field compared with the plan (version, recorder, recorder_hash, code_hash) (1 s)  [first failure: test_a_stale_part_or_one_of_other_code_fails: AssertionError: []]
+M5   SURVIVES  merge.py  the recordings' keys not compared (1 s)
+M6   caught    merge.py  the index's made the earliest, not the latest (1 s)  [first failure: test_the_parts_merged_are_the_whole_world_but_for_made_and_cpu: AssertionError: AssertionError]
+M7   caught    merge.py  a world already in --out not refused (1 s)  [first failure: test_a_part_there_twice_or_a_world_already_whole_fails: OSError: [Errno 39] Directory not empty: '/lf/rfc_scratch/test_a_part_there_twbvox_jti/rec3/s98_atlas_toy.merge.tmp/s98_atlas_toy' -> '/lf/rfc_scratc]
+M8   caught    merge.py  the atlases in sorted, not the registry's, order (1 s)  [first failure: test_the_parts_merged_are_the_whole_world_but_for_made_and_cpu: AssertionError: AssertionError]
+M9   SURVIVES  merge.py  a part of an atlas the registry does not ask for accepted (and dropped) (1 s)
+M10  caught    merge.py  an atlas's pool file not copied (1 s)  [first failure: test_the_parts_merged_are_the_whole_world_but_for_made_and_cpu: AssertionError: AssertionError]
+M11  SURVIVES  merge.py  a world's folder holding another world's index accepted (1 s)
+M12  SURVIVES  merge.py  an atlas manifest outside atlas/<id>/ accepted (1 s)
+M13  SURVIVES  merge.py  a recording's sha256 not checked (size only) (1 s)
+M14  caught    merge.py  the recordings part's ids not compared (1 s)  [first failure: test_a_stale_part_or_one_of_other_code_fails: AssertionError: ["part-s98_atlas_toy.explore/s98_atlas_toy: made by other code (code_hash '000000000000', now '058d99ab83d2')"]]
+M15  caught    merge.py  a missing recordings part not refused (1 s)  [first failure: test_a_missing_part_fails: AssertionError: ["s98_atlas_toy: the part of its atlas 'lab.ticks' is missing"]]
+P1   SURVIVES  part.py   an atlas part without the hard memory limit (RLIMIT_DATA) record.py sets (0 s)
+P2   SURVIVES  part.py   an atlas part without the budget the worlds' estimates read (LFVIZ_WORKER_MEM) (0 s)
+P3   SURVIVES  part.py   the recordings part without --worker-mem-gb (0 s)
+P4   SURVIVES  part.py   an atlas part under half the budget (0 s)
+L1   caught    plan.py   the matrix shortest first (2 s)  [first failure: test_a_split_world_is_one_entry_per_part_with_its_key_and_the_longest_go_first: AssertionError: AssertionError]
+L2   caught    plan.py   ids unfit for a key not refused (2 s)  [first failure: test_the_split_list_is_checked: AssertionError: ["plan.SPLIT names 'b_world', which has no atlas to record apart", "plan.SPLIT: 'd_world' has an atlas called 'recordings', the name of its ]
+L3   caught    plan.py   a '-' allowed in a split world's part id (a cache key could then be a prefix of another) (2 s)  [first failure: test_the_split_list_is_checked: AssertionError: ["plan.SPLIT names 'b_world', which has no atlas to record apart", "plan.SPLIT: 'd_world' has an atlas called 'recordings', the name of its ]
+L4   caught    plan.py   a split world's last atlas left out of the matrix (4 s)  [first failure: test_a_split_world_is_one_entry_per_part_with_its_key_and_the_longest_go_first: AssertionError: AssertionError]
+L5   caught    plan.py   a forced re-record not passed to the parts (2 s)  [first failure: test_a_split_world_is_one_entry_per_part_with_its_key_and_the_longest_go_first: AssertionError: AssertionError]
+15 of 24 caught; after restoring every file: 0 failed; total 40 s

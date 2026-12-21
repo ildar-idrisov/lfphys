@@ -1,0 +1,237 @@
+{
+ "source": "GET https://api.github.com/repos/ildar-idrisov/lfphys/actions/runs/49668654829/jobs (public, unauthenticated, fetched 2026-12-20)",
+ "record_jobs": [
+  {
+   "name": "record (s03_projectile, 54175aa3d3e3630f, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T02:12:10Z",
+   "record_step_started_at": "2026-12-16T02:11:27Z",
+   "record_step_completed_at": "2026-12-16T02:12:03Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (r12_double_slit_2d, 4a1748fa5673a37b, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T02:32:03Z",
+   "record_step_started_at": "2026-12-16T02:11:40Z",
+   "record_step_completed_at": "2026-12-16T02:31:56Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (s26_lamp_circuit, 2905ff2e01cedfdc, false)",
+   "started_at": "2026-12-16T02:11:19Z",
+   "completed_at": "2026-12-16T02:20:47Z",
+   "record_step_started_at": "2026-12-16T02:13:21Z",
+   "record_step_completed_at": "2026-12-16T02:20:41Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (r13_arrival_times_2d, 2d99d1845c883325, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T02:14:26Z",
+   "record_step_started_at": "2026-12-16T02:13:17Z",
+   "record_step_completed_at": "2026-12-16T02:14:17Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (r01_ab_switch_2d, e83610e740dbdfea, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T04:16:09Z",
+   "record_step_started_at": "2026-12-16T02:12:16Z",
+   "record_step_completed_at": "2026-12-16T04:15:59Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (s27_emf_internal_resistance, 549743f484ab5ef1, false)",
+   "started_at": "2026-12-16T02:12:12Z",
+   "completed_at": "2026-12-16T02:14:55Z",
+   "record_step_started_at": "2026-12-16T02:13:22Z",
+   "record_step_completed_at": "2026-12-16T02:14:50Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (r14_long_circuit, a8428fd16d8ba84f, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T04:22:28Z",
+   "record_step_started_at": "2026-12-16T02:11:48Z",
+   "record_step_completed_at": "2026-12-16T04:22:19Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (s25_connections, abc7b9fb9967acbe, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T02:16:55Z",
+   "record_step_started_at": "2026-12-16T02:11:08Z",
+   "record_step_completed_at": "2026-12-16T02:16:48Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (s36_lenses, 0d8981db40e4b157, false)",
+   "started_at": "2026-12-16T02:14:28Z",
+   "completed_at": "2026-12-16T03:01:01Z",
+   "record_step_started_at": "2026-12-16T02:16:40Z",
+   "record_step_completed_at": "2026-12-16T03:00:53Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (r11_thomas_3d, 42d03f1bb0ef5acf, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T02:11:17Z",
+   "record_step_started_at": "2026-12-16T02:11:01Z",
+   "record_step_completed_at": "2026-12-16T02:11:10Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u33_quantum_1d, f2a0628472e412fa, false)",
+   "started_at": "2026-12-16T02:20:49Z",
+   "completed_at": "2026-12-16T02:22:21Z",
+   "record_step_started_at": "2026-12-16T02:22:02Z",
+   "record_step_completed_at": "2026-12-16T02:22:16Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u35_optics_bench, 8ff253f900c460ca, false)",
+   "started_at": "2026-12-16T02:22:43Z",
+   "completed_at": "2026-12-16T02:27:05Z",
+   "record_step_started_at": "2026-12-16T02:24:33Z",
+   "record_step_completed_at": "2026-12-16T02:26:58Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (s32_ac_filter, 2d3d7e1ca7b11eb2, false)",
+   "started_at": "2026-12-16T02:12:47Z",
+   "completed_at": "2026-12-16T02:38:55Z",
+   "record_step_started_at": "2026-12-16T02:14:24Z",
+   "record_step_completed_at": "2026-12-16T02:38:49Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (s46_oscillating_circuit, 924c6841194d2706, false)",
+   "started_at": "2026-12-16T02:14:57Z",
+   "completed_at": "2026-12-16T03:22:20Z",
+   "record_step_started_at": "2026-12-16T02:17:57Z",
+   "record_step_completed_at": "2026-12-16T03:22:10Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u32_double_slit, 417884434b2b53a3, false)",
+   "started_at": "2026-12-16T02:19:52Z",
+   "completed_at": "2026-12-16T02:22:41Z",
+   "record_step_started_at": "2026-12-16T02:21:49Z",
+   "record_step_completed_at": "2026-12-16T02:22:34Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u34_orbits, f10fdfcfb6246949, false)",
+   "started_at": "2026-12-16T02:22:23Z",
+   "completed_at": "2026-12-16T02:26:12Z",
+   "record_step_started_at": "2026-12-16T02:24:17Z",
+   "record_step_completed_at": "2026-12-16T02:26:05Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (s24_ohms_law, a37f39b009f579bf, false)",
+   "started_at": "2026-12-16T02:09:33Z",
+   "completed_at": "2026-12-16T02:12:45Z",
+   "record_step_started_at": "2026-12-16T02:11:04Z",
+   "record_step_completed_at": "2026-12-16T02:12:38Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u31_light_travel, fdc069db10a22caf, false)",
+   "started_at": "2026-12-16T02:16:57Z",
+   "completed_at": "2026-12-16T02:19:50Z",
+   "record_step_started_at": "2026-12-16T02:19:27Z",
+   "record_step_completed_at": "2026-12-16T02:19:42Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u36_qcd, 56927e19a7e1f6d8, false)",
+   "started_at": "2026-12-16T02:26:14Z",
+   "completed_at": "2026-12-16T02:27:32Z",
+   "record_step_started_at": "2026-12-16T02:27:15Z",
+   "record_step_completed_at": "2026-12-16T02:27:27Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u38_wave_3d, 15ffebc85ba889c7, false)",
+   "started_at": "2026-12-16T02:27:33Z",
+   "completed_at": "2026-12-16T02:31:30Z",
+   "record_step_started_at": "2026-12-16T02:29:37Z",
+   "record_step_completed_at": "2026-12-16T02:31:23Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u39_fast_observer, 549ade20e3d3c601, false)",
+   "started_at": "2026-12-16T02:31:32Z",
+   "completed_at": "2026-12-16T02:33:42Z",
+   "record_step_started_at": "2026-12-16T02:33:23Z",
+   "record_step_completed_at": "2026-12-16T02:33:35Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u41_quarkonium_3d, ae128af336f8ffa0, false)",
+   "started_at": "2026-12-16T02:32:53Z",
+   "completed_at": "2026-12-16T02:34:19Z",
+   "record_step_started_at": "2026-12-16T02:34:02Z",
+   "record_step_completed_at": "2026-12-16T02:34:14Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u40_hydrogen_3d, 237937b2605ad0aa, false)",
+   "started_at": "2026-12-16T02:32:05Z",
+   "completed_at": "2026-12-16T02:34:11Z",
+   "record_step_started_at": "2026-12-16T02:33:56Z",
+   "record_step_completed_at": "2026-12-16T02:34:05Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u37_bell_test, 9a895693bb13f7f9, false)",
+   "started_at": "2026-12-16T02:27:07Z",
+   "completed_at": "2026-12-16T02:32:51Z",
+   "record_step_started_at": "2026-12-16T02:29:58Z",
+   "record_step_completed_at": "2026-12-16T02:32:41Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u42_kerr_shadow, 8b7a7e27e389e6b7, false)",
+   "started_at": "2026-12-16T02:33:44Z",
+   "completed_at": "2026-12-16T02:36:13Z",
+   "record_step_started_at": "2026-12-16T02:35:52Z",
+   "record_step_completed_at": "2026-12-16T02:36:05Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u43_optical_vortices, 31aeda0befbb1b1b, false)",
+   "started_at": "2026-12-16T02:34:13Z",
+   "completed_at": "2026-12-16T02:35:49Z",
+   "record_step_started_at": "2026-12-16T02:35:14Z",
+   "record_step_completed_at": "2026-12-16T02:35:44Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u44_mie_scattering, 67da025bd2ccc8ef, false)",
+   "started_at": "2026-12-16T02:34:21Z",
+   "completed_at": "2026-12-16T02:37:24Z",
+   "record_step_started_at": "2026-12-16T02:36:48Z",
+   "record_step_completed_at": "2026-12-16T02:37:16Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u45_power_electronics, 93e44cd3c3010037, false)",
+   "started_at": "2026-12-16T02:35:51Z",
+   "completed_at": "2026-12-16T05:11:18Z",
+   "record_step_started_at": "2026-12-16T02:37:27Z",
+   "record_step_completed_at": "2026-12-16T05:11:11Z",
+   "conclusion": "success"
+  },
+  {
+   "name": "record (u46_electrons_in_wire, 921312f9c942c8f4, false)",
+   "started_at": "2026-12-16T02:36:16Z",
+   "completed_at": "2026-12-16T02:39:53Z",
+   "record_step_started_at": "2026-12-16T02:38:15Z",
+   "record_step_completed_at": "2026-12-16T02:39:45Z",
+   "conclusion": "success"
+  }
+ ]
+}

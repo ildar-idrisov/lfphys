@@ -1,0 +1,133 @@
+S1 (d = 4.4, w = 1.6, a = 1 lambda, wall 2.5 E0, edges 0.5, L = 8, sigma_z = 2, sigma_x = 5), plugs; far field from the line 1.5 lambda behind the exit face spanning |x| <= X - abs_w with a raised-cosine taper of 4 lambda; energies 0.8..1.2 E0 (81)
+
+## 1a  the prototype's window rule (h8 = D-R03's S1/h8) against the fixed window
+reference fw_h16; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+fw_h16      -25.000   16.938 -3.1862265e-04 -1.72802e-05  2.0944e-04  0.00e+00  0.00e+00
+h8          -24.875   17.000 -3.1864631e-04 -2.99760e-05  1.9048e-04 -1.27e-05  6.08e-05
+fw_h7       -25.000   16.857 -3.1854132e-04 -3.23726e-05  2.1680e-04 -1.51e-05  3.29e-05
+fw_h8       -25.000   16.875 -3.1855821e-04 -2.90363e-05  2.1786e-04 -1.18e-05  2.58e-05
+fw_h10      -25.000   16.900 -3.1858274e-04 -2.40222e-05  2.1651e-04 -6.74e-06  1.58e-05
+fw_h12      -25.000   16.917 -3.1859756e-04 -2.08290e-05  2.1400e-04 -3.55e-06  8.77e-06
+
+## 2  window ends moved (fixed window -25..17 at h = 1/8; quadratic layers 6 / 7 lambda, 2 E0)
+reference fw_h8; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+fw_h8       -25.000   16.875 -3.1855821e-04 -2.90363e-05  2.1786e-04  0.00e+00  0.00e+00
+e_lo1       -25.125   16.875 -3.1854845e-04  1.56216e-05  2.0176e-04  4.47e-05  4.90e-05
+e_lo2       -25.250   16.875 -3.1853756e-04  2.72514e-07  2.0508e-04  2.93e-05  7.08e-05
+e_hi1       -25.000   17.000 -3.1862898e-04 -1.25463e-05  1.8937e-04  1.65e-05  4.78e-05
+e_hi2       -25.000   17.125 -3.1855684e-04 -2.92521e-05  1.6427e-04 -2.16e-07  7.22e-05
+
+## 3  window length at fixed faces (-19, 10) [W] and faces moved at a fixed window [F]
+reference W1; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+W1          -25.000   16.875 -3.1862898e-04 -1.25463e-05  1.8937e-04  0.00e+00  0.00e+00
+W2          -25.250   16.875 -3.1862898e-04 -1.25463e-05  1.8937e-04 -1.53e-12  2.32e-11
+W3          -25.000   17.125 -3.1862898e-04 -1.25463e-05  1.8937e-04 -1.73e-12  2.35e-11
+e_hi1       -25.000   17.000 -3.1862898e-04 -1.25463e-05  1.8937e-04  1.11e-11  4.31e-11
+F1          -25.000   16.875 -3.1861903e-04  3.21097e-05  1.7375e-04  4.47e-05  4.90e-05
+F2          -25.000   16.875 -3.1855684e-04 -2.92521e-05  1.6427e-04 -1.67e-05  4.82e-05
+
+## 4  the differences at theta = 0 as functions of k = k0 sqrt(E): the dominant path length 2 pi / (period in k) (resolution ~ 2 pi / (k range) = 5.0 lambda), reference fw_h8
+  e_lo1    path length  37.2 lambda   rms d 2.03e-05
+  e_lo2    path length  37.5 lambda   rms d 2.90e-05
+  e_hi1    path length  18.4 lambda   rms d 1.06e-05
+  e_hi2    path length  18.4 lambda   rms d 1.51e-05
+  fw_h16   path length  18.4 lambda   rms d 5.86e-06
+  h8       path length  36.8 lambda   rms d 2.32e-05
+
+## 5a  smooth faces (power 4, 8 lambda, 4 E0; window -27.5..18.5, faces -19, 10): the faces moved
+reference G0; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+G0          -27.500   18.375 -3.1848027e-04 -1.45138e-05  1.8236e-04  0.00e+00  0.00e+00
+G1          -27.500   18.375 -3.1847877e-04 -1.45770e-05  1.8239e-04 -6.32e-08  7.44e-08
+G2          -27.500   18.375 -3.1847753e-04 -1.45567e-05  1.8238e-04 -4.29e-08  1.08e-07
+G3          -27.500   18.375 -3.1848039e-04 -1.44840e-05  1.8241e-04  2.98e-08  1.11e-07
+G4          -27.500   18.375 -3.1848051e-04 -1.44557e-05  1.8236e-04  5.81e-08  1.59e-07
+
+## 5b  smooth faces: the decision rule's set (one change each against G0)
+reference G0; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+G0          -27.500   18.375 -3.1848027e-04 -1.45138e-05  1.8236e-04  0.00e+00  0.00e+00
+H10         -27.500   18.400 -3.1848032e-04 -1.45311e-05  1.8241e-04 -1.72e-08  1.21e-07
+H12         -27.500   18.417 -3.1848046e-04 -1.45421e-05  1.8243e-04 -2.83e-08  1.99e-07
+H16         -27.500   18.438 -3.1848039e-04 -1.45322e-05  1.8242e-04 -1.84e-08  1.45e-07
+Z2          -27.500   18.375 -3.1847659e-04 -1.45098e-05  1.8236e-04  3.98e-09  4.77e-08
+Z10         -29.500   20.375 -3.1847587e-04 -1.45091e-05  1.8236e-04  4.71e-09  5.63e-08
+P6          -27.500   18.375 -3.1847349e-04 -1.45073e-05  1.8236e-04  6.57e-09  9.65e-08
+XW1         -27.500   18.375 -3.1848032e-04 -1.45127e-05  1.8236e-04  1.12e-09  9.56e-09
+XW4         -27.500   18.375 -3.1848016e-04 -1.45160e-05  1.8237e-04 -2.21e-09  1.88e-08
+X32         -27.500   18.375 -3.1848038e-04 -1.45360e-05  1.8244e-04 -2.22e-08  4.81e-07
+T15         -27.500   18.375 -3.1848027e-04 -1.45131e-05  1.8236e-04  7.21e-10  8.20e-08
+
+## 6  the far field's own options
+reference G0 (line 0, span = the window's X - abs_w, taper 4, no outgoing split)
+  line z_f = 4.8 (gap 4)                         d(0,E0)  2.53e-07   max|d| 1.86e-06
+  outgoing part (F and dF)                       d(0,E0) -2.21e-08   max|d| 2.12e-07
+  line z_f = 4.8, outgoing part                  d(0,E0)  1.48e-07   max|d| 1.43e-06
+  taper 2                                        d(0,E0)  9.20e-08   max|d| 1.74e-06
+  taper 8                                        d(0,E0) -1.42e-08   max|d| 3.29e-07
+  span |x| <= 14                                 d(0,E0)  7.69e-08   max|d| 7.02e-07
+  span |x| <= 10                                 d(0,E0)  1.15e-06   max|d| 8.05e-06
+  run X32, span 18 (G0's line)                   d(0,E0)  3.05e-09   max|d| 6.41e-08
+  run X32, span 26 (its own)                     d(0,E0) -2.22e-08   max|d| 4.81e-07
+
+## 7  the packet's start (smooth faces): -1, +1 lambda; far from the plate and the low face (SF)
+reference G0; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+G0          -27.500   18.375 -3.1848027e-04 -1.45138e-05  1.8236e-04  0.00e+00  0.00e+00
+Sm1         -27.500   18.375 -3.1858073e-04 -1.48581e-05  1.8257e-04 -3.44e-07  4.77e-07
+Sp1         -27.500   18.375 -3.1859905e-04 -1.41946e-05  1.8213e-04  3.19e-07  7.90e-07
+SF1         -34.500   18.375 -3.1880953e-04 -1.55673e-05  1.8292e-04 -1.05e-06  1.43e-06
+SF2         -36.500   18.375 -3.1909776e-04 -1.62749e-05  1.8328e-04 -1.76e-06  2.38e-06
+SF3         -38.500   18.375 -3.1909776e-04 -1.62766e-05  1.8328e-04 -1.76e-06  2.38e-06
+SF4         -38.500   18.375 -3.1924533e-04 -1.66279e-05  1.8347e-04 -2.11e-06  2.86e-06
+
+## 7b  far starts among themselves (the waist moves with the start)
+reference SF3; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+SF3         -38.500   18.375 -3.1909776e-04 -1.62766e-05  1.8328e-04  0.00e+00  0.00e+00
+SF1         -34.500   18.375 -3.1880953e-04 -1.55673e-05  1.8292e-04  7.09e-07  9.51e-07
+SF2         -36.500   18.375 -3.1909776e-04 -1.62749e-05  1.8328e-04  1.64e-09  2.54e-08
+SF4         -38.500   18.375 -3.1924533e-04 -1.66279e-05  1.8347e-04 -3.51e-07  4.78e-07
+
+## 7c  one waist (at G0's start, -10.8), the packet taken back 5 / 7 lambda by its exact free evolution (B5, B7) or started at its waist (B0); window -38.5..18.5, faces -30, 10
+reference B5; d = kappa_far(run) - kappa_far(reference); max |d| over |theta| <= 30 deg, E 0.9..1.1 E0
+run                   z ends  kappa_near(0)  kappa_far(0,E0)  max|kf| E0    d(0,E0)    max|d|
+B5          -38.500   18.375 -3.1839645e-04 -1.45184e-05  1.8238e-04  0.00e+00  0.00e+00
+B7          -38.500   18.375 -3.1839613e-04 -1.45128e-05  1.8238e-04  5.62e-09  1.33e-08
+B0          -38.500   18.375 -3.1847213e-04 -1.45230e-05  1.8236e-04 -4.60e-09  2.49e-07
+G0          -27.500   18.375 -3.1848027e-04 -1.45138e-05  1.8236e-04  4.59e-09  2.72e-07
+
+## 9  kappa(x, L = 8) at one energy from the stored lines of G0 (line 0, taper 4): each pad against pad 512, max |d kappa| over |x| <= 6
+   E/E0 max|kappa|     pad 4    pad 16    pad 64   pad 256
+  0.800  1.216e-03  7.96e-06  1.97e-06  1.86e-07  1.96e-08
+  0.900  1.459e-03  9.57e-06  1.38e-06  1.35e-07  2.02e-08
+  1.000  1.831e-03  3.01e-05  3.97e-06  1.83e-07  4.27e-08
+  1.100  2.161e-03  1.12e-05  7.41e-07  1.16e-07  1.71e-08
+  1.200  3.160e-03  4.44e-05  3.54e-06  3.99e-07  6.39e-08
+
+## 8  kappa_far(0, E): the old faces (fw_h8, h8) and the smooth ones (G0)
+  E/E0          h8       fw_h8          G0
+ 0.800  6.5083e-04  6.8013e-04  6.5735e-04
+ 0.820  1.0598e-04  1.1405e-04  6.7931e-05
+ 0.840 -5.4271e-04 -5.2045e-04 -4.8834e-04
+ 0.860 -9.2168e-04 -8.9570e-04 -9.1129e-04
+ 0.880 -1.1017e-03 -1.1842e-03 -1.1404e-03
+ 0.900 -1.1831e-03 -1.1499e-03 -1.1662e-03
+ 0.920 -9.9149e-04 -9.8604e-04 -1.0243e-03
+ 0.940 -8.1020e-04 -8.0793e-04 -7.7866e-04
+ 0.960 -5.2348e-04 -4.7910e-04 -4.9841e-04
+ 0.980 -1.9581e-04 -2.6325e-04 -2.3532e-04
+ 1.000 -2.9976e-05 -2.9036e-05 -1.4514e-05
+ 1.020  1.8153e-04  2.1079e-04  1.6418e-04
+ 1.040  3.2106e-04  2.9873e-04  3.1459e-04
+ 1.060  4.0228e-04  4.5169e-04  4.4959e-04
+ 1.080  5.9435e-04  5.7699e-04  5.7265e-04
+ 1.100  6.9112e-04  6.3497e-04  6.7614e-04
+ 1.120  7.3130e-04  7.6900e-04  7.4349e-04
+ 1.140  7.7989e-04  7.7880e-04  7.5345e-04
+ 1.160  6.6623e-04  6.6713e-04  6.8713e-04
+ 1.180  5.0445e-04  5.4849e-04  5.3679e-04
+ 1.200  3.4356e-04  2.9750e-04  3.1136e-04

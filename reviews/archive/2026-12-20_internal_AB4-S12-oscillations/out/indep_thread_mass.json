@@ -1,0 +1,58 @@
+{
+ "constants": {
+  "g_moscow": 9.815708729443966,
+  "g_nicosia": 9.797480541416112,
+  "rho_air": 1.2041057320959316,
+  "mu_air": 1.8134058821488238e-05
+ },
+ "thread_mass": {
+  "steel_nylon_0.2mm": {
+   "thread_g": 0.03581415625092364,
+   "period_ppm": -44.87340394521144
+  },
+  "steel_nylon_0.3mm": {
+   "thread_g": 0.08058185156457819,
+   "period_ppm": -100.93487006168633
+  },
+  "steel_nylon_0.5mm": {
+   "thread_g": 0.22383847656827277,
+   "period_ppm": -280.1057470008805
+  },
+  "steel_cotton_0.2mm": {
+   "thread_g": 0.04838052686528282,
+   "period_ppm": -60.61335226104081
+  },
+  "steel_cotton_0.3mm": {
+   "thread_g": 0.10885618544688633,
+   "period_ppm": -136.32478471881092
+  },
+  "steel_cotton_0.5mm": {
+   "thread_g": 0.3023782929080176,
+   "period_ppm": -378.18961854207964
+  },
+  "wood_nylon_0.2mm": {
+   "thread_g": 0.03581415625092364,
+   "period_ppm": -505.05143345858096
+  },
+  "wood_nylon_0.3mm": {
+   "thread_g": 0.08058185156457819,
+   "period_ppm": -1132.5596623805723
+  },
+  "wood_nylon_0.5mm": {
+   "thread_g": 0.22383847656827277,
+   "period_ppm": -3112.6422888966276
+  },
+  "wood_cotton_0.2mm": {
+   "thread_g": 0.04838052686528282,
+   "period_ppm": -681.6194624583716
+  },
+  "wood_cotton_0.3mm": {
+   "thread_g": 0.10885618544688633,
+   "period_ppm": -1526.7196014304707
+  },
+  "wood_cotton_0.5mm": {
+   "thread_g": 0.3023782929080176,
+   "period_ppm": -4180.499653291369
+  }
+ }
+}

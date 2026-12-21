@@ -1,233 +1,261 @@
 {
  "p01_gravity": {
-  "key": "live:0.1:inner",
-  "from": "live run 20261113-132935-p01-5546, preset inner",
   "bytes": 31518,
-  "width": 1200,
-  "quality": 85
+  "from": "live run 20261113-132935-p01-5546, preset inner",
+  "key": "live:0.1:inner",
+  "quality": 85,
+  "width": 1200
  },
  "p02_quantum": {
-  "key": "live:0.1:double_slit",
-  "from": "live run 20261113-132946-p02-cf67, preset double_slit",
   "bytes": 46811,
-  "width": 1200,
-  "quality": 85
+  "from": "live run 20261113-132946-p02-cf67, preset double_slit",
+  "key": "live:0.1:double_slit",
+  "quality": 85,
+  "width": 1200
  },
  "p03_molecules": {
-  "key": "live:0.2:maxwell",
-  "from": "live run 20261113-133010-p03-6fbe, preset maxwell",
   "bytes": 85861,
-  "width": 1200,
-  "quality": 85
+  "from": "live run 20261113-133010-p03-6fbe, preset maxwell",
+  "key": "live:0.2:maxwell",
+  "quality": 85,
+  "width": 1200
  },
  "p04_fluids": {
-  "key": "live:0.2:karman:t6",
-  "from": "live run 20261113-145522-p04-2f48, preset karman",
   "bytes": 44929,
+  "from": "live run 20261113-145522-p04-2f48, preset karman",
+  "key": "live:0.2:karman:t6",
+  "quality": 85,
+  "width": 1200
+ },
+ "r01_ab_switch_2d": {
+  "bytes": 78697,
+  "from": "r01_ab_switch_2d/quantum_switched",
+  "key": "57cf53a960ba959f",
+  "quality": 85,
+  "width": 1200
+ },
+ "r03_sorkin_plate_2d": {
+  "key": "87c69365d1e2c14e",
+  "from": "r03_sorkin_plate_2d/eight",
+  "bytes": 73025,
   "width": 1200,
   "quality": 85
  },
  "r11_thomas_3d": {
-  "key": "31aac0ca8980ba76",
-  "from": "r11_thomas_3d/thomas",
   "bytes": 89745,
-  "width": 1200,
-  "quality": 85
+  "from": "r11_thomas_3d/thomas",
+  "key": "31aac0ca8980ba76",
+  "quality": 85,
+  "width": 1200
  },
  "r12_double_slit_2d": {
-  "key": "4bd50b8a669ec6ae",
-  "from": "r12_double_slit_2d/narrow",
   "bytes": 98763,
-  "width": 1200,
-  "quality": 85
+  "from": "r12_double_slit_2d/narrow",
+  "key": "4bd50b8a669ec6ae",
+  "quality": 85,
+  "width": 1200
  },
  "r13_arrival_times_2d": {
-  "key": "5f95c51f38fba1b6",
-  "from": "r13_arrival_times_2d/gauss",
   "bytes": 67251,
-  "width": 1200,
-  "quality": 85
+  "from": "r13_arrival_times_2d/gauss",
+  "key": "5f95c51f38fba1b6",
+  "quality": 85,
+  "width": 1200
  },
  "r14_long_circuit": {
-  "key": "bcf244296960b8ed",
-  "from": "r14_long_circuit/field",
   "bytes": 93489,
-  "width": 1200,
-  "quality": 85
+  "from": "r14_long_circuit/field",
+  "key": "bcf244296960b8ed",
+  "quality": 85,
+  "width": 1200
  },
  "s03_projectile": {
-  "key": "d9cab32ab13b29f7",
-  "from": "s03_projectile/independence",
   "bytes": 30942,
-  "width": 1200,
-  "quality": 85
+  "from": "s03_projectile/independence",
+  "key": "d9cab32ab13b29f7",
+  "quality": 85,
+  "width": 1200
+ },
+ "s04_circular_motion": {
+  "bytes": 43386,
+  "from": "s04_circular_motion/turns",
+  "key": "46fb40c62a2b3333",
+  "quality": 85,
+  "width": 1200
+ },
+ "s11_satellites": {
+  "bytes": 36428,
+  "from": "s11_satellites/cannon",
+  "key": "279b0b595c4ec48c",
+  "quality": 85,
+  "width": 1200
+ },
+ "s12_oscillations": {
+  "bytes": 41437,
+  "from": "s12_oscillations/decay",
+  "key": "e11334d42e42f8d7",
+  "quality": 85,
+  "width": 1200
  },
  "s24_ohms_law": {
-  "key": "b2760ea606277f7f",
-  "from": "s24_ohms_law/ohm",
   "bytes": 40278,
-  "width": 1200,
-  "quality": 85
+  "from": "s24_ohms_law/ohm",
+  "key": "b2760ea606277f7f",
+  "quality": 85,
+  "width": 1200
  },
  "s25_connections": {
-  "key": "7fb02d1bf2b23f84",
-  "from": "s25_connections/story",
   "bytes": 27462,
-  "width": 1200,
-  "quality": 85
+  "from": "s25_connections/story",
+  "key": "7fb02d1bf2b23f84",
+  "quality": 85,
+  "width": 1200
  },
  "s26_lamp_circuit": {
-  "key": "544749f2444132af",
-  "from": "s26_lamp_circuit/warmup",
   "bytes": 41393,
-  "width": 1200,
-  "quality": 85
+  "from": "s26_lamp_circuit/warmup",
+  "key": "544749f2444132af",
+  "quality": 85,
+  "width": 1200
  },
  "s27_emf_internal_resistance": {
-  "key": "48d15c1102b72355",
-  "from": "s27_emf_internal_resistance/story",
   "bytes": 34754,
-  "width": 1200,
-  "quality": 85
+  "from": "s27_emf_internal_resistance/story",
+  "key": "48d15c1102b72355",
+  "quality": 85,
+  "width": 1200
  },
  "s32_ac_filter": {
-  "key": "1b458c2ed28eedcf",
-  "from": "s32_ac_filter/lamp_ac",
   "bytes": 55401,
-  "width": 1200,
-  "quality": 85
+  "from": "s32_ac_filter/lamp_ac",
+  "key": "1b458c2ed28eedcf",
+  "quality": 85,
+  "width": 1200
  },
  "s36_lenses": {
-  "key": "7d33640e46969476",
-  "from": "s36_lenses/flash",
   "bytes": 63941,
-  "width": 1200,
-  "quality": 85
+  "from": "s36_lenses/flash",
+  "key": "7d33640e46969476",
+  "quality": 85,
+  "width": 1200
  },
  "s46_oscillating_circuit": {
-  "key": "924e661446e570d0",
-  "from": "s46_oscillating_circuit/free",
   "bytes": 46112,
-  "width": 1200,
-  "quality": 85
+  "from": "s46_oscillating_circuit/free",
+  "key": "924e661446e570d0",
+  "quality": 85,
+  "width": 1200
  },
  "u31_light_travel": {
-  "key": "91bd51962c8cc0eb",
-  "from": "u31_light_travel/sun_earth",
   "bytes": 126224,
-  "width": 1200,
-  "quality": 85
+  "from": "u31_light_travel/sun_earth",
+  "key": "91bd51962c8cc0eb",
+  "quality": 85,
+  "width": 1200
  },
  "u32_double_slit": {
-  "key": "aba234f70d0feb6f",
-  "from": "u32_double_slit/young",
   "bytes": 130130,
-  "width": 1200,
-  "quality": 85
+  "from": "u32_double_slit/young",
+  "key": "aba234f70d0feb6f",
+  "quality": 85,
+  "width": 1200
  },
  "u33_quantum_1d": {
-  "key": "fc22a26a55519768",
-  "from": "u33_quantum_1d/tunnel",
   "bytes": 63780,
-  "width": 1200,
-  "quality": 85
+  "from": "u33_quantum_1d/tunnel",
+  "key": "fc22a26a55519768",
+  "quality": 85,
+  "width": 1200
  },
  "u34_orbits": {
-  "key": "480d9391fb3d92f0",
-  "from": "u34_orbits/rosette",
   "bytes": 100059,
-  "width": 1200,
-  "quality": 85
+  "from": "u34_orbits/rosette",
+  "key": "480d9391fb3d92f0",
+  "quality": 85,
+  "width": 1200
  },
  "u35_optics_bench": {
-  "key": "b4a9214f5459347c",
-  "from": "u35_optics_bench/tir",
   "bytes": 74562,
-  "width": 1200,
-  "quality": 85
+  "from": "u35_optics_bench/tir",
+  "key": "b4a9214f5459347c",
+  "quality": 85,
+  "width": 1200
  },
  "u36_qcd": {
-  "key": "27dac43c8a6bfa6c",
-  "from": "u36_qcd/charmonium",
   "bytes": 67595,
-  "width": 1200,
-  "quality": 85
+  "from": "u36_qcd/charmonium",
+  "key": "27dac43c8a6bfa6c",
+  "quality": 85,
+  "width": 1200
  },
  "u37_bell_test": {
-  "key": "5617e026c5a7d987",
-  "from": "u37_bell_test/chsh",
   "bytes": 104210,
-  "width": 1200,
-  "quality": 85
+  "from": "u37_bell_test/chsh",
+  "key": "5617e026c5a7d987",
+  "quality": 85,
+  "width": 1200
  },
  "u38_wave_3d": {
-  "key": "071dc2fcd734c36d",
-  "from": "u38_wave_3d/double",
   "bytes": 74388,
-  "width": 1200,
-  "quality": 85
+  "from": "u38_wave_3d/double",
+  "key": "071dc2fcd734c36d",
+  "quality": 85,
+  "width": 1200
  },
  "u39_fast_observer": {
-  "key": "1db86b1df7c611cf",
-  "from": "u39_fast_observer/terrell",
   "bytes": 108815,
-  "width": 1200,
-  "quality": 85
+  "from": "u39_fast_observer/terrell",
+  "key": "1db86b1df7c611cf",
+  "quality": 85,
+  "width": 1200
  },
  "u40_hydrogen_3d": {
-  "key": "1cbbf363d2295e1f",
-  "from": "u40_hydrogen_3d/3dz2",
   "bytes": 60680,
-  "width": 1200,
-  "quality": 85
+  "from": "u40_hydrogen_3d/3dz2",
+  "key": "1cbbf363d2295e1f",
+  "quality": 85,
+  "width": 1200
  },
  "u41_quarkonium_3d": {
-  "key": "c94872e86ed11ee3",
-  "from": "u41_quarkonium_3d/cc_2s",
   "bytes": 58288,
-  "width": 1200,
-  "quality": 85
+  "from": "u41_quarkonium_3d/cc_2s",
+  "key": "c94872e86ed11ee3",
+  "quality": 85,
+  "width": 1200
  },
  "u42_kerr_shadow": {
-  "key": "d02d4fd77fbf6526",
-  "from": "u42_kerr_shadow/m87",
   "bytes": 67406,
-  "width": 1200,
-  "quality": 85
+  "from": "u42_kerr_shadow/m87",
+  "key": "d02d4fd77fbf6526",
+  "quality": 85,
+  "width": 1200
  },
  "u43_optical_vortices": {
-  "key": "de8ffae4d85b2327",
-  "from": "u43_optical_vortices/lg3",
   "bytes": 70831,
-  "width": 1200,
-  "quality": 85
+  "from": "u43_optical_vortices/lg3",
+  "key": "de8ffae4d85b2327",
+  "quality": 85,
+  "width": 1200
  },
  "u44_mie_scattering": {
-  "key": "22bb54c96fc7ba04",
-  "from": "u44_mie_scattering/rainbow",
   "bytes": 107016,
-  "width": 1200,
-  "quality": 85
+  "from": "u44_mie_scattering/rainbow",
+  "key": "22bb54c96fc7ba04",
+  "quality": 85,
+  "width": 1200
  },
  "u45_power_electronics": {
-  "key": "f8d52b1a1cc0218c",
-  "from": "u45_power_electronics/converter",
   "bytes": 69913,
-  "width": 1200,
-  "quality": 85
+  "from": "u45_power_electronics/converter",
+  "key": "f8d52b1a1cc0218c",
+  "quality": 85,
+  "width": 1200
  },
  "u46_electrons_in_wire": {
-  "key": "93682288119e99fc",
-  "from": "u46_electrons_in_wire/story",
   "bytes": 70772,
-  "width": 1200,
-  "quality": 85
- },
- "r01_ab_switch_2d": {
-  "key": "57cf53a960ba959f",
-  "from": "r01_ab_switch_2d/quantum_switched",
-  "bytes": 78697,
-  "width": 1200,
-  "quality": 85
+  "from": "u46_electrons_in_wire/story",
+  "key": "93682288119e99fc",
+  "quality": 85,
+  "width": 1200
  }
 }

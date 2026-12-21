@@ -1,0 +1,38 @@
+# $ python3 /rev/scripts/re3_line_checks.py
+# (Docker lfphys-viz, CPU, --cpus 4 --cpuset-cpus 12-15 --memory 6g, the repository read-only at /lf; 2026-12-19)
+1. parseval_flux: free packet (sigma 2, 1; k = (1.3, 2 pi), start z = -9), line z = 0.000, plane dz = 2.000, 800 energies 0.15..2.60 E0 (dE = 0.0031 E0; 2 pi / T = 0.0637 E0, T = 5.00); norm left 1.4e-01
+   max |P - D| / peak = 1.25e-07;  total (sum P - sum D) / sum D = 1.24e-07
+   without 1/(2 pi hbar): max |P - D| / peak = 5.28e+00; without the trapezoid weights: 1.55e+01
+   pad 4 (the zero-padded route on a line that spans a periodic window): max |P - D| / peak = 1.73e-05
+2. far_field: an outgoing beam (20 deg) plus a returning one (-35 deg) on a line, F and dF by quadrature
+   with dF (outgoing part per angle) against a+ in closed form: max |A - ref| / max|ref| = 5.79e-14
+   without dF against a+ + a-: 5.79e-14
+   with a 6-lambda raised-cosine taper (the beams far inside the span) and dF: 5.89e-14
+   (the dF branch with its sign flipped would give a returning-beam far field: 1.00e+00 off)
+5a. the outgoing beam built with q = +k sin 20 deg peaks at theta = 20 deg
+3. raised_cosine(x, -10, 10, width 4):
+   w(-10) = 0, w(-8) = 0.500000, w(-6) = 1.000000, plateau min 1.000000, symmetric False, outside [lo, hi]: [0. 0.]
+   width 0: hard cut [1. 1. 1. 0.]
+4. check_free:
+   (0) the plate, a planar face layer (control): accepted {'z': 2.0, 'to': None, 'layer_from': 9.125}
+   (a) a reflecting block beyond the line at x 12..15 (outside the span +-10), z 4..6: accepted {'z': 2.0, 'to': None, 'layer_from': 9.125}
+   (a') the same with the span +-15.5 (reaching the block's x): refused [line.not_free] {'z': 2.0, 'what': 'V', 'at': 3.5}
+   (b) an absorbing strip x -3..3, z 6..7: refused [line.not_free] {'z': 2.0, 'what': 'W', 'at': 5.5}
+   (b') a uniform absorbing slab z 6..7 across the whole width, free again, then the face: refused [line.not_free] {'z': 2.0, 'what': 'W', 'at': 6.625}
+   (c0) the same scene as a dict of arrays: accepted {'z': 2.0, 'to': None, 'layer_from': 9.125}
+4d. W1's back mask (1 lambda behind the exit face) with S1's smooth faces; lines at w/2 + gap:
+   closure ABC gap 1.5: line z = 2.250: accepted
+   closure ABC gap 2.5: line z = 3.250: accepted
+   closure ABC gap 3.0: line z = 3.750: accepted
+   closure ABC gap 4.0: line z = 4.750: accepted
+   closure A   gap 1.5: line z = 2.250: refused [line.not_free] what V at 2.250
+   closure A   gap 2.5: line z = 3.250: refused [line.not_free] what V at 3.250
+   closure A   gap 3.0: line z = 3.750: refused [line.not_free] what V at 3.750
+   closure A   gap 4.0: line z = 4.750: accepted
+   closure 0   gap 1.5: line z = 2.250: refused [line.not_free] what V at 2.250
+   closure 0   gap 2.5: line z = 3.250: refused [line.not_free] what V at 3.250
+   closure 0   gap 3.0: line z = 3.750: refused [line.not_free] what V at 3.750
+   closure 0   gap 4.0: line z = 4.750: accepted
+4c. a vector potential (A_x = 0.5) inside the face layer only: refused [line.not_free] labelled what = 'V' at 10.125
+5b. |F_E| of a packet of mean energy ~E0 over E/E0 = 0.6..1.4: 2.13e-04 8.91e-03 9.69e-02 3.50e-01 5.04e-01 3.30e-01 1.09e-01 1.99e-02 2.12e-03  (largest at E/E0 = 1.0)
+exit 0

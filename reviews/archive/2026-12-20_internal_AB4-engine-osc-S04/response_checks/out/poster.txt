@@ -1,0 +1,1 @@
+{"id":"s04_circular_motion","bytes":43386,"quality":85,"width":1200,"height":635,"key":"46fb40c62a2b3333","from":"s04_circular_motion/turns","poster_frame":280,"t":14.000000000000064}

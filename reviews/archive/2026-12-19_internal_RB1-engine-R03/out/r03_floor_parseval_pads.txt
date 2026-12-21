@@ -1,0 +1,22 @@
+# $ python3 /lf/lfphys/sources/explore_RB1_2026-12-14/r03_floor_parseval.py --zwin -38.5 18.5 --faces -30 10 --abs-wz 8 --abs-wh 8 --abs-Wz 4 --abs-pz 4 --src-shift -5 --pads 4 64 256 1024 --tapers 4
+# (Docker lfphys-viz, CPU, --cpus 4 --cpuset-cpus 12-15 --memory 6g, the repository read-only at /lf; 2026-12-19)
+config ABC, h = 0.125, window X = 24, z window -38.500..18.375, z layers: faces [-30.0, 10.0], power 4, widths 8.0 / 8.0, height 4.0 E0 (None: the prototype's); x layers: power 2, width 6, height 2 E0; line z_f = 2.250 (gap 1.5), screen L = 8.000, span |x| <= 18.000
+packet start z = -15.800 (sigma_z 2): its amplitude on the line at t = 0 is 1.4e-09 of its peak (the record starts there)
+energies 0.45..1.65 E0, 241 (dE = 0.005 E0; 2 pi / T = 0.02197 E0 for the record's T = 14.489); leftover norm 9.08e-12; 41 s
+pattern peak on |x| <= 8: 3.381127e-02; totals on |x| <= 8: D 1.971553123e-01  E 1.971553123e-01
+E - D (energy quadrature, time window): max 7.10e-12 of the peak
+ pad  taper outgoing  max|P-E|/peak  max|P-D|/peak  (P-D) total/D total
+   4    4.0    False       2.39e-05       2.39e-05             5.14e-07
+   4    4.0     True       4.24e-05       4.24e-05            -1.51e-07
+  64    4.0    False       3.57e-06       3.57e-06            -3.52e-08
+  64    4.0     True       2.39e-05       2.39e-05            -6.23e-07
+ 256    4.0    False       2.66e-07       2.66e-07             3.13e-08
+ 256    4.0     True       2.69e-05       2.69e-05            -5.59e-07
+1024    4.0    False       1.34e-07       1.34e-07             3.17e-08
+1024    4.0     True       2.71e-05       2.71e-05            -5.59e-07
+  x =  0.000: D 0.78263549  E 0.78263549  P(taper 4, pad 4) 0.78265855
+  x =  2.000: D 0.99067809  E 0.99067809  P(taper 4, pad 4) 0.99070195
+  x =  4.375: D 0.53375995  E 0.53375995  P(taper 4, pad 4) 0.53377053
+  x =  6.000: D 0.42291077  E 0.42291077  P(taper 4, pad 4) 0.42290652
+  x =  8.000: D 0.08317111  E 0.08317111  P(taper 4, pad 4) 0.08317172
+exit 0

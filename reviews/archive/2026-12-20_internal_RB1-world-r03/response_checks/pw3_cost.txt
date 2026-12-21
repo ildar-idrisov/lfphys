@@ -1,0 +1,7 @@
+LENGTH_FACTOR 4.7, COST_LIMIT 10800 s; the largest estimates:
+      2240 s  closing {'wallkind': 'r25', 'how': 'front'}
+      2240 s  closing {'wallkind': 'r5', 'how': 'front'}
+      2240 s  closing {'wallkind': 'black', 'how': 'front'}
+      2157 s  wall {'height': '2.5', 'thick': '3.2'}
+      2132 s  closing {'wallkind': 'r25', 'how': 'plug'}
+  all 52 below the limit: True

@@ -1,0 +1,21 @@
+# $ python3 /lf/reviews/2026-12-19_internal_RB1-engine-R03/scripts/re3_sorkin_checks.py   (the review's script, unchanged: it now stops at the refusal of its section 2's form, review finding E3-7)
+# (Docker lfphys-viz, CPU, LFPHYS_NO_GPU=1, OMP_NUM_THREADS=1, --cpus 4 --cpuset-cpus 12-15 --memory 6g; the processed working tree read-only at /lf; 2026-12-19, before the folder moved to archive/)
+1. incoherent backgrounds added to affine (ideal-closure) intensities, max |eps| / max P:
+   background set by one aperture (A)        : 5.7e-16
+   background set by two apertures (A, B)    : 3.8e-16
+   background set by each pair (AB, BC, AC)  : 5.7e-16
+   background set by all three (A, B, C)     : 5.7e-02
+2. a Hermitian-symmetric but not sesquilinear form, Q(a, b) = |a| |b|:
+Traceback (most recent call last):
+  File "/lf/reviews/2026-12-19_internal_RB1-engine-R03/scripts/re3_sorkin_checks.py", line 87, in <module>
+    main()
+  File "/lf/reviews/2026-12-19_internal_RB1-engine-R03/scripts/re3_sorkin_checks.py", line 60, in main
+    Pq = S.intensities(Ac, form=absform)  # accepted: Q(A, A) = |A|^2 is real
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lf/lfphys/lfphys/core/quantum/sorkin.py", line 334, in intensities
+    _check_form(Q, [A[s] for s in CLOSURES])
+  File "/lf/lfphys/lfphys/core/quantum/sorkin.py", line 323, in _check_form
+    raise _bad(T("Sorkin's κ: the form is not sesquilinear: Q(a + b, a + b) differs from Q(a, a) + Q(b, b) + "
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Sorkin's κ: the form is not sesquilinear: Q(a + b, a + b) differs from Q(a, a) + Q(b, b) + Q(a, b) + Q(b, a) by 2.79e+01 against 1.25e+02 (the decomposition needs a form additive in each argument)
+exit 1

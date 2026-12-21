@@ -1,0 +1,7 @@
+moon       two-body %   with J2 %   printed a +-%   J2 share %   integration check   own mass ppm  own mass d     divisions
+Io           +0.0435     +0.0117        0.0178       0.0317   miss 1.5e-11             23.5  4.16e-05       0.42
+Europa       +0.0238     +0.0113        0.0112       0.0125   miss 9.5e-12             12.6  4.49e-05       0.45
+Ganymede     +0.0047     -0.0002        0.0070       0.0049   miss 6.3e-12             39.0  2.79e-04       2.79
+Callisto     +0.0068     +0.0052        0.0040       0.0016   miss 4.2e-12             28.3  4.73e-04       4.73
+GM from the slope through the four two-body periods: +5.73e-05 of GM_J
+engine oblate_circular_period against this: largest relative difference 0.0e+00

@@ -1,0 +1,36 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_ways_of_the_spring_s_k __________________________
+
+built = None
+
+    def test_ways_of_the_spring_s_k(built):
+        """Ways 8 and 9 on part 3's points: the slope of F = m·g against the stretch gives each spring's k; F/x from one
+        load is high (the initial tension: +44 % at 50 g on 352 07); k = 4π²m/T² without the spring's own mass is low by
+        about m_s/(3m) (−6.3 % at 50 g), with m_s/3 it is k."""
+        g = kit.g_at("moscow")
+        for sid in kit.SPRING_IDS:
+            xs, Fs, ks2, ks3 = [], [], [], []
+            for mg in next(c for c in SPECS["lab.spring"]["controls"] if c["param"] == "mass_g")["values"]:
+                msgs = _point(built, "lab.spring", {"sp": sid, "mass_g": mg})
+                if msgs is None:
+                    assert sid == "352_10" and mg * 1e-3 * g > 2.0           # over LD's max. load: refused
+                    continue
+                m = _last(msgs)
+                x = _reading(m["x_static"], 0.001)
+                T = _reading(m["T_gate"], 0.001)
+                F = mg * g / 1000
+                xs.append(x)
+                Fs.append(F)
+                ks2.append(4 * math.pi ** 2 * mg / 1000 / T ** 2)
+                ks3.append(4 * math.pi ** 2 * (mg + m["m_spring"] / 3) / 1000 / T ** 2)
+                if sid == "352_07" and mg == 50.0:
+                    assert 0.40 < F / x / 10.0 - 1.0 < 0.50                    # way 8: one load's F/x
+>                   assert -0.075 < ks2[-1] / 10.0 - 1.0 < -0.050              # way 9
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   assert -0.075 < ((9.247956748458009 / 10.0) - 1.0)
+
+/lf/visualizations/s12_oscillations/tests/test_s12_oscillations.py:310: AssertionError
+=========================== short test summary info ============================
+FAILED ../lf/visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_ways_of_the_spring_s_k
+1 failed, 1 passed, 28 deselected in 7.93s

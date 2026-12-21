@@ -1,0 +1,101 @@
+{
+ "stale_keys": [],
+ "cone_steel_max_abs_rel_pct_any_frame": 0.12150653115814425,
+ "cone_steel_max_abs_rel_pct_last_frame": 0.09337011915232507,
+ "cone_wood_max_abs_rel_pct_any_frame": 1.147076772370803,
+ "cone_wood_max_abs_rel_pct_last_frame": 0.3199902268994692,
+ "cut_angle_range": [
+  90.00004016152488,
+  90.33360633979844
+ ],
+ "lab_FH_vs_Fg_range_pct": [
+  -17.166175545633244,
+  -2.295478997641809
+ ],
+ "lab_steel_exact_gate_max_abs_pct": 0.046746276898146366,
+ "lab_steel_read_gate_max_abs_pct": 0.16521389379698936,
+ "lab_steel_20turns_Fs_vs_Fh0_range_pct": [
+  -0.6539998294355143,
+  -0.05355213596534014
+ ],
+ "lab_steel_1turn_stopwatch_Fs_vs_Fh_range_pct": [
+  -0.7050323188020569,
+  0.5491651241313011
+ ],
+ "lab_wood_exact_gate_max_abs_pct": 0.2691107719168029,
+ "lab_wood_read_gate_max_abs_pct": 0.40641812267441235,
+ "lab_wood_20turns_Fs_vs_Fh0_range_pct": [
+  -5.007563346965038,
+  -0.4022746789186682
+ ],
+ "lab_wood_1turn_stopwatch_Fs_vs_Fh_range_pct": [
+  -0.8720066177267727,
+  0.6414967725465015
+ ]
+}
+cone {'l_m': 0.3, 'r_rel': 0.2, 'ball': 'steel', 'max_abs_rel_pct': 0.09357596528153378, 'last_rel_pct': -0.09337011915232507, 'r30_over_r0_pct': -1.5626666666666567, 'turns': 27}
+cone {'l_m': 0.3, 'r_rel': 0.2, 'ball': 'wood', 'max_abs_rel_pct': 0.3199902268994692, 'last_rel_pct': -0.3199902268994692, 'r30_over_r0_pct': -15.408166666666666, 'turns': 27}
+cone {'l_m': 0.3, 'r_rel': 0.4, 'ball': 'steel', 'max_abs_rel_pct': 0.08724257723576878, 'last_rel_pct': -0.08724257723576878, 'r30_over_r0_pct': -2.5699999999999945, 'turns': 28}
+cone {'l_m': 0.3, 'r_rel': 0.4, 'ball': 'wood', 'max_abs_rel_pct': 0.2846371540371373, 'last_rel_pct': -0.2827447938032357, 'r30_over_r0_pct': -23.40025, 'turns': 28}
+cone {'l_m': 0.3, 'r_rel': 0.6, 'ball': 'steel', 'max_abs_rel_pct': 0.06985652755514549, 'last_rel_pct': -0.0687226311217537, 'r30_over_r0_pct': -3.437222222222225, 'turns': 30}
+cone {'l_m': 0.3, 'r_rel': 0.6, 'ball': 'wood', 'max_abs_rel_pct': 0.2143196947020809, 'last_rel_pct': -0.19483140728501214, 'r30_over_r0_pct': -29.54, 'turns': 29}
+cone {'l_m': 0.5, 'r_rel': 0.2, 'ball': 'steel', 'max_abs_rel_pct': 0.04691077226952611, 'last_rel_pct': -0.046667727296834105, 'r30_over_r0_pct': -2.143000000000006, 'turns': 21}
+cone {'l_m': 0.5, 'r_rel': 0.2, 'ball': 'wood', 'max_abs_rel_pct': 0.27058544365242687, 'last_rel_pct': -0.27058544365242687, 'r30_over_r0_pct': -20.222300000000015, 'turns': 21}
+cone {'l_m': 0.5, 'r_rel': 0.4, 'ball': 'steel', 'max_abs_rel_pct': 0.03588064282548098, 'last_rel_pct': -0.03506912232471571, 'r30_over_r0_pct': -3.5290000000000044, 'turns': 22}
+cone {'l_m': 0.5, 'r_rel': 0.4, 'ball': 'wood', 'max_abs_rel_pct': 0.21283009007172504, 'last_rel_pct': -0.21283009007172504, 'r30_over_r0_pct': -29.995500000000007, 'turns': 21}
+cone {'l_m': 0.5, 'r_rel': 0.6, 'ball': 'steel', 'max_abs_rel_pct': 0.01643051883042368, 'last_rel_pct': -0.002147147720299447, 'r30_over_r0_pct': -4.742666666666651, 'turns': 23}
+cone {'l_m': 0.5, 'r_rel': 0.6, 'ball': 'wood', 'max_abs_rel_pct': 0.3535437284268639, 'last_rel_pct': -0.11460365686859486, 'r30_over_r0_pct': -37.05033333333333, 'turns': 22}
+cone {'l_m': 1.0, 'r_rel': 0.2, 'ball': 'steel', 'max_abs_rel_pct': 0.02514075010854322, 'last_rel_pct': -0.02508020279574641, 'r30_over_r0_pct': -3.578999999999999, 'turns': 15}
+cone {'l_m': 1.0, 'r_rel': 0.2, 'ball': 'wood', 'max_abs_rel_pct': 0.2448460639926875, 'last_rel_pct': -0.2448460639926875, 'r30_over_r0_pct': -30.508000000000003, 'turns': 15}
+cone {'l_m': 1.0, 'r_rel': 0.4, 'ball': 'steel', 'max_abs_rel_pct': 0.008881375129443647, 'last_rel_pct': 0.0037088521399386565, 'r30_over_r0_pct': -5.806250000000002, 'turns': 15}
+cone {'l_m': 1.0, 'r_rel': 0.4, 'ball': 'wood', 'max_abs_rel_pct': 0.17903266812085983, 'last_rel_pct': -0.17903266812085983, 'r30_over_r0_pct': -42.5555, 'turns': 15}
+cone {'l_m': 1.0, 'r_rel': 0.6, 'ball': 'steel', 'max_abs_rel_pct': 0.12150653115814425, 'last_rel_pct': 0.07849721320134506, 'r30_over_r0_pct': -7.840833333333331, 'turns': 16}
+cone {'l_m': 1.0, 'r_rel': 0.6, 'ball': 'wood', 'max_abs_rel_pct': 1.147076772370803, 'last_rel_pct': -0.08950784063003203, 'r30_over_r0_pct': -50.51633333333333, 'turns': 15}
+lab {'l_m': 0.5, 'r_m': 0.1, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -6.2882, 'Fg_vs_Fh_pct': -0.0229, 'exact_gate_vs_h_pct': -0.0466, 'Fs_vs_Fh0_pct': 0.5492, 'Fs_vs_Fh_pct': 0.5492, 'r_end_over_r0_pct': -0.1039}
+lab {'l_m': 0.5, 'r_m': 0.1, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -6.2882, 'Fg_vs_Fh_pct': -0.0229, 'exact_gate_vs_h_pct': -0.0467, 'Fs_vs_Fh0_pct': -0.0229, 'Fs_vs_Fh_pct': -0.0229, 'r_end_over_r0_pct': -1.0235}
+lab {'l_m': 0.5, 'r_m': 0.1, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -6.1547, 'Fg_vs_Fh_pct': -0.1652, 'exact_gate_vs_h_pct': -0.0465, 'Fs_vs_Fh0_pct': -0.0941, 'Fs_vs_Fh_pct': -0.0941, 'r_end_over_r0_pct': -2.0102}
+lab {'l_m': 0.5, 'r_m': 0.1, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -6.0211, 'Fg_vs_Fh_pct': -0.3072, 'exact_gate_vs_h_pct': -0.2602, 'Fs_vs_Fh0_pct': -0.872, 'Fs_vs_Fh_pct': -0.872, 'r_end_over_r0_pct': -1.1537}
+lab {'l_m': 0.5, 'r_m': 0.1, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -5.7535, 'Fg_vs_Fh_pct': -0.1844, 'exact_gate_vs_h_pct': -0.2666, 'Fs_vs_Fh0_pct': -0.4488, 'Fs_vs_Fh_pct': -0.0425, 'r_end_over_r0_pct': -10.5629}
+lab {'l_m': 0.5, 'r_m': 0.1, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -5.3515, 'Fg_vs_Fh_pct': -0.4064, 'exact_gate_vs_h_pct': -0.2691, 'Fs_vs_Fh0_pct': -0.6608, 'Fs_vs_Fh_pct': -0.0526, 'r_end_over_r0_pct': -19.2642}
+lab {'l_m': 0.5, 'r_m': 0.15, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -8.8074, 'Fg_vs_Fh_pct': 0.0132, 'exact_gate_vs_h_pct': -0.0418, 'Fs_vs_Fh0_pct': -0.705, 'Fs_vs_Fh_pct': -0.705, 'r_end_over_r0_pct': -0.14}
+lab {'l_m': 0.5, 'r_m': 0.15, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -8.6757, 'Fg_vs_Fh_pct': 0.0783, 'exact_gate_vs_h_pct': -0.0413, 'Fs_vs_Fh0_pct': -0.1311, 'Fs_vs_Fh_pct': 0.0783, 'r_end_over_r0_pct': -1.3347}
+lab {'l_m': 0.5, 'r_m': 0.15, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -8.5439, 'Fg_vs_Fh_pct': -0.066, 'exact_gate_vs_h_pct': -0.0426, 'Fs_vs_Fh0_pct': -0.2031, 'Fs_vs_Fh_pct': 0.0061, 'r_end_over_r0_pct': -2.6593}
+lab {'l_m': 0.5, 'r_m': 0.15, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -8.412, 'Fg_vs_Fh_pct': -0.2099, 'exact_gate_vs_h_pct': -0.2098, 'Fs_vs_Fh0_pct': -0.705, 'Fs_vs_Fh_pct': -0.4969, 'r_end_over_r0_pct': -1.5493}
+lab {'l_m': 0.5, 'r_m': 0.15, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -7.4858, 'Fg_vs_Fh_pct': -0.1755, 'exact_gate_vs_h_pct': -0.2282, 'Fs_vs_Fh0_pct': -0.9902, 'Fs_vs_Fh_pct': 0.2552, 'r_end_over_r0_pct': -13.4327}
+lab {'l_m': 0.5, 'r_m': 0.15, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -6.6883, 'Fg_vs_Fh_pct': -0.2091, 'exact_gate_vs_h_pct': -0.2489, 'Fs_vs_Fh0_pct': -1.4155, 'Fs_vs_Fh_pct': 0.6512, 'r_end_over_r0_pct': -24.092}
+lab {'l_m': 0.5, 'r_m': 0.2, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -12.3283, 'Fg_vs_Fh_pct': -0.1141, 'exact_gate_vs_h_pct': -0.0322, 'Fs_vs_Fh0_pct': -0.4076, 'Fs_vs_Fh_pct': -0.4076, 'r_end_over_r0_pct': -0.1755}
+lab {'l_m': 0.5, 'r_m': 0.2, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -12.0699, 'Fg_vs_Fh_pct': 0.0273, 'exact_gate_vs_h_pct': -0.0341, 'Fs_vs_Fh0_pct': -0.261, 'Fs_vs_Fh_pct': 0.1745, 'r_end_over_r0_pct': -1.6415}
+lab {'l_m': 0.5, 'r_m': 0.2, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -11.8111, 'Fg_vs_Fh_pct': -0.0495, 'exact_gate_vs_h_pct': -0.0342, 'Fs_vs_Fh0_pct': -0.4076, 'Fs_vs_Fh_pct': 0.2447, 'r_end_over_r0_pct': -3.228}
+lab {'l_m': 0.5, 'r_m': 0.2, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -11.9405, 'Fg_vs_Fh_pct': -0.1197, 'exact_gate_vs_h_pct': -0.1082, 'Fs_vs_Fh0_pct': -0.4076, 'Fs_vs_Fh_pct': 0.0273, 'r_end_over_r0_pct': -1.935}
+lab {'l_m': 0.5, 'r_m': 0.2, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -9.8579, 'Fg_vs_Fh_pct': -0.094, 'exact_gate_vs_h_pct': -0.1724, 'Fs_vs_Fh0_pct': -1.8562, 'Fs_vs_Fh_pct': 0.9295, 'r_end_over_r0_pct': -16.013}
+lab {'l_m': 0.5, 'r_m': 0.2, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -8.2799, 'Fg_vs_Fh_pct': -0.1451, 'exact_gate_vs_h_pct': -0.2096, 'Fs_vs_Fh0_pct': -2.8515, 'Fs_vs_Fh_pct': 1.6029, 'r_end_over_r0_pct': -27.987}
+lab {'l_m': 0.5, 'r_m': 0.25, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -17.1662, 'Fg_vs_Fh_pct': -0.051, 'exact_gate_vs_h_pct': -0.015, 'Fs_vs_Fh0_pct': -0.051, 'Fs_vs_Fh_pct': -0.051, 'r_end_over_r0_pct': -0.208}
+lab {'l_m': 0.5, 'r_m': 0.25, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -16.6634, 'Fg_vs_Fh_pct': 0.0343, 'exact_gate_vs_h_pct': -0.0152, 'Fs_vs_Fh0_pct': -0.3532, 'Fs_vs_Fh_pct': 0.3372, 'r_end_over_r0_pct': -1.8676}
+lab {'l_m': 0.5, 'r_m': 0.25, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -16.1591, 'Fg_vs_Fh_pct': -0.1113, 'exact_gate_vs_h_pct': -0.0188, 'Fs_vs_Fh0_pct': -0.654, 'Fs_vs_Fh_pct': 0.4932, 'r_end_over_r0_pct': -3.678}
+lab {'l_m': 0.5, 'r_m': 0.25, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -16.6634, 'Fg_vs_Fh_pct': 0.0343, 'exact_gate_vs_h_pct': 0.0741, 'Fs_vs_Fh0_pct': -0.051, 'Fs_vs_Fh_pct': 0.6415, 'r_end_over_r0_pct': -2.2896}
+lab {'l_m': 0.5, 'r_m': 0.25, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -12.7152, 'Fg_vs_Fh_pct': -0.1094, 'exact_gate_vs_h_pct': -0.0784, 'Fs_vs_Fh0_pct': -3.1569, 'Fs_vs_Fh_pct': 1.9872, 'r_end_over_r0_pct': -18.1456}
+lab {'l_m': 0.5, 'r_m': 0.25, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -10.1195, 'Fg_vs_Fh_pct': -0.0159, 'exact_gate_vs_h_pct': -0.1618, 'Fs_vs_Fh0_pct': -5.0076, 'Fs_vs_Fh_pct': 3.1096, 'r_end_over_r0_pct': -31.3192}
+lab {'l_m': 1.0, 'r_m': 0.1, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -2.6849, 'Fg_vs_Fh_pct': -0.0536, 'exact_gate_vs_h_pct': -0.0286, 'Fs_vs_Fh0_pct': 0.0464, 'Fs_vs_Fh_pct': 0.0464, 'r_end_over_r0_pct': -0.1557}
+lab {'l_m': 1.0, 'r_m': 0.1, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -2.6849, 'Fg_vs_Fh_pct': -0.0536, 'exact_gate_vs_h_pct': -0.0286, 'Fs_vs_Fh0_pct': -0.0536, 'Fs_vs_Fh_pct': -0.0536, 'r_end_over_r0_pct': -1.5395}
+lab {'l_m': 1.0, 'r_m': 0.1, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -2.6849, 'Fg_vs_Fh_pct': -0.0536, 'exact_gate_vs_h_pct': -0.0287, 'Fs_vs_Fh0_pct': -0.0536, 'Fs_vs_Fh_pct': -0.0536, 'r_end_over_r0_pct': -3.0406}
+lab {'l_m': 1.0, 'r_m': 0.1, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -2.4903, 'Fg_vs_Fh_pct': -0.253, 'exact_gate_vs_h_pct': -0.2561, 'Fs_vs_Fh0_pct': 0.0464, 'Fs_vs_Fh_pct': 0.0464, 'r_end_over_r0_pct': -1.7234}
+lab {'l_m': 1.0, 'r_m': 0.1, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -2.3929, 'Fg_vs_Fh_pct': -0.2524, 'exact_gate_vs_h_pct': -0.259, 'Fs_vs_Fh0_pct': -0.3526, 'Fs_vs_Fh_pct': -0.2524, 'r_end_over_r0_pct': -15.3112}
+lab {'l_m': 1.0, 'r_m': 0.1, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -2.2955, 'Fg_vs_Fh_pct': -0.2518, 'exact_gate_vs_h_pct': -0.2608, 'Fs_vs_Fh0_pct': -0.4023, 'Fs_vs_Fh_pct': -0.2021, 'r_end_over_r0_pct': -27.2137}
+lab {'l_m': 1.0, 'r_m': 0.15, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -3.3646, 'Fg_vs_Fh_pct': 0.0425, 'exact_gate_vs_h_pct': -0.0271, 'Fs_vs_Fh0_pct': 0.4451, 'Fs_vs_Fh_pct': 0.4451, 'r_end_over_r0_pct': -0.202}
+lab {'l_m': 1.0, 'r_m': 0.15, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -3.2677, 'Fg_vs_Fh_pct': -0.0578, 'exact_gate_vs_h_pct': -0.0273, 'Fs_vs_Fh0_pct': -0.0578, 'Fs_vs_Fh_pct': -0.0578, 'r_end_over_r0_pct': -1.9853}
+lab {'l_m': 1.0, 'r_m': 0.15, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -3.2677, 'Fg_vs_Fh_pct': 0.0433, 'exact_gate_vs_h_pct': -0.0275, 'Fs_vs_Fh0_pct': -0.0578, 'Fs_vs_Fh_pct': 0.0433, 'r_end_over_r0_pct': -3.8933}
+lab {'l_m': 1.0, 'r_m': 0.15, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -3.0736, 'Fg_vs_Fh_pct': -0.2579, 'exact_gate_vs_h_pct': -0.2401, 'Fs_vs_Fh0_pct': -0.5569, 'Fs_vs_Fh_pct': -0.5569, 'r_end_over_r0_pct': -2.224}
+lab {'l_m': 1.0, 'r_m': 0.15, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -2.6849, 'Fg_vs_Fh_pct': -0.2544, 'exact_gate_vs_h_pct': -0.2507, 'Fs_vs_Fh0_pct': -0.4574, 'Fs_vs_Fh_pct': -0.0548, 'r_end_over_r0_pct': -19.0307}
+lab {'l_m': 1.0, 'r_m': 0.15, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -2.4903, 'Fg_vs_Fh_pct': -0.253, 'exact_gate_vs_h_pct': -0.2559, 'Fs_vs_Fh0_pct': -0.6066, 'Fs_vs_Fh_pct': -0.0036, 'r_end_over_r0_pct': -32.762}
+lab {'l_m': 1.0, 'r_m': 0.2, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -4.235, 'Fg_vs_Fh_pct': 0.0331, 'exact_gate_vs_h_pct': -0.0243, 'Fs_vs_Fh0_pct': -0.469, 'Fs_vs_Fh_pct': -0.469, 'r_end_over_r0_pct': -0.246}
+lab {'l_m': 1.0, 'r_m': 0.2, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -4.1385, 'Fg_vs_Fh_pct': 0.0343, 'exact_gate_vs_h_pct': -0.0247, 'Fs_vs_Fh0_pct': -0.0677, 'Fs_vs_Fh_pct': 0.0343, 'r_end_over_r0_pct': -2.405}
+lab {'l_m': 1.0, 'r_m': 0.2, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -4.0419, 'Fg_vs_Fh_pct': 0.0355, 'exact_gate_vs_h_pct': -0.0247, 'Fs_vs_Fh0_pct': -0.118, 'Fs_vs_Fh_pct': 0.0859, 'r_end_over_r0_pct': -4.6655}
+lab {'l_m': 1.0, 'r_m': 0.2, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -3.9453, 'Fg_vs_Fh_pct': -0.1669, 'exact_gate_vs_h_pct': -0.2112, 'Fs_vs_Fh0_pct': -0.469, 'Fs_vs_Fh_pct': -0.3674, 'r_end_over_r0_pct': -2.702}
+lab {'l_m': 1.0, 'r_m': 0.2, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -3.1707, 'Fg_vs_Fh_pct': -0.2589, 'exact_gate_vs_h_pct': -0.2375, 'Fs_vs_Fh0_pct': -0.6688, 'Fs_vs_Fh_pct': 0.1421, 'r_end_over_r0_pct': -22.2995}
+lab {'l_m': 1.0, 'r_m': 0.2, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -2.7822, 'Fg_vs_Fh_pct': -0.2552, 'exact_gate_vs_h_pct': -0.2479, 'Fs_vs_Fh0_pct': -1.0169, 'Fs_vs_Fh_pct': 0.1951, 'r_end_over_r0_pct': -37.292}
+lab {'l_m': 1.0, 'r_m': 0.25, 'ball': 'steel', 'n_turns': 1, 'FH_vs_Fg_pct': -5.2934, 'Fg_vs_Fh_pct': -0.0876, 'exact_gate_vs_h_pct': -0.0198, 'Fs_vs_Fh0_pct': 0.3186, 'Fs_vs_Fh_pct': 0.3186, 'r_end_over_r0_pct': -0.2896}
+lab {'l_m': 1.0, 'r_m': 0.25, 'ball': 'steel', 'n_turns': 10, 'FH_vs_Fg_pct': -5.1974, 'Fg_vs_Fh_pct': 0.0175, 'exact_gate_vs_h_pct': -0.0211, 'Fs_vs_Fh0_pct': -0.1887, 'Fs_vs_Fh_pct': 0.0175, 'r_end_over_r0_pct': -2.776}
+lab {'l_m': 1.0, 'r_m': 0.25, 'ball': 'steel', 'n_turns': 20, 'FH_vs_Fg_pct': -5.0053, 'Fg_vs_Fh_pct': 0.021, 'exact_gate_vs_h_pct': -0.0207, 'Fs_vs_Fh0_pct': -0.2392, 'Fs_vs_Fh_pct': 0.173, 'r_end_over_r0_pct': -5.3996}
+lab {'l_m': 1.0, 'r_m': 0.25, 'ball': 'wood', 'n_turns': 1, 'FH_vs_Fg_pct': -5.0053, 'Fg_vs_Fh_pct': -0.1848, 'exact_gate_vs_h_pct': -0.1651, 'Fs_vs_Fh0_pct': -0.6922, 'Fs_vs_Fh_pct': -0.487, 'r_end_over_r0_pct': -3.1668}
+lab {'l_m': 1.0, 'r_m': 0.25, 'ball': 'wood', 'n_turns': 10, 'FH_vs_Fg_pct': -3.7519, 'Fg_vs_Fh_pct': -0.2659, 'exact_gate_vs_h_pct': -0.2192, 'Fs_vs_Fh0_pct': -1.0922, 'Fs_vs_Fh_pct': 0.3383, 'r_end_over_r0_pct': -25.1252}
+lab {'l_m': 1.0, 'r_m': 0.25, 'ball': 'wood', 'n_turns': 20, 'FH_vs_Fg_pct': -3.0736, 'Fg_vs_Fh_pct': -0.2579, 'exact_gate_vs_h_pct': -0.2374, 'Fs_vs_Fh0_pct': -1.5889, 'Fs_vs_Fh_pct': 0.5461, 'r_end_over_r0_pct': -40.974}

@@ -1,0 +1,14 @@
+{
+ "after {n:d} turns: the ball's drag {b:.3f} mJ, the thread's {t:.3f} mJ ({s:.0f} % of the loss); the circle's radius {r:.4f} m ({d:+.2f} %), the cone's height {h:.4f} m (h₀ = {h0:.4f} m)": {
+  "one": "after {n:d} turn: the ball's drag {b:.3f} mJ, the thread's {t:.3f} mJ ({s:.0f} % of the loss); the circle's radius {r:.4f} m ({d:+.2f} %), the cone's height {h:.4f} m (h₀ = {h0:.4f} m)",
+  "other": "after {n:d} turns: the ball's drag {b:.3f} mJ, the thread's {t:.3f} mJ ({s:.0f} % of the loss); the circle's radius {r:.4f} m ({d:+.2f} %), the cone's height {h:.4f} m (h₀ = {h0:.4f} m)"
+ },
+ "the light gate: {T:.4f} s since its last interruption, {n:d} passes ago (pass {k:d})": {
+  "one": "the light gate: {T:.4f} s since its last interruption, {n:d} pass ago (pass {k:d})",
+  "other": "the light gate: {T:.4f} s since its last interruption, {n:d} passes ago (pass {k:d})"
+ },
+ "{n:d} turns timed: {t:.3f} s from the start": {
+  "one": "{n:d} turn timed: {t:.3f} s from the start",
+  "other": "{n:d} turns timed: {t:.3f} s from the start"
+ }
+}

@@ -1,0 +1,122 @@
+AB4 design 2026-12-19: ab4_mechanics.py (numpy 2.4.6 )
+====================================================================================================
+(P) S12: the pendulum
+-- the period against the amplitude: T/T0 = 2K(m)/pi, m = sin^2(theta0/2) (core.elliptic.ellipk) | DOP853 | series 1 + th^2/16 + 11 th^4/3072
+       5 deg: exact 1.0004761725  DOP853 1.0004761725  |diff| 1.0e-14  series 1.00047617  (T/T0 - 1 = 0.0476 %)
+      10 deg: exact 1.0019071881  DOP853 1.0019071881  |diff| 7.5e-15  series 1.00190718  (T/T0 - 1 = 0.1907 %)
+      15 deg: exact 1.0043005792  DOP853 1.0043005792  |diff| 4.4e-15  series 1.00430050  (T/T0 - 1 = 0.4301 %)
+      20 deg: exact 1.0076690258  DOP853 1.0076690258  |diff| 4.2e-15  series 1.00766860  (T/T0 - 1 = 0.7669 %)
+      30 deg: exact 1.0174087976  DOP853 1.0174087976  |diff| 1.6e-15  series 1.01740386  (T/T0 - 1 = 1.7409 %)
+      45 deg: exact 1.0399733432  DOP853 1.0399733432  |diff| 2.2e-15  series 1.03991562  (T/T0 - 1 = 3.9973 %)
+      60 deg: exact 1.0731820071  DOP853 1.0731820071  |diff| 1.6e-15  series 1.07284504  (T/T0 - 1 = 7.3182 %)
+      90 deg: exact 1.1803405990  DOP853 1.1803405990  |diff| 1.8e-14  series 1.17601229  (T/T0 - 1 = 18.0341 %)
+     120 deg: exact 1.3728805006  DOP853 1.3728805006  |diff| 1.5e-14  series 1.34305357  (T/T0 - 1 = 37.2881 %)
+     170 deg: exact 2.4393627197  DOP853 2.4393627197  |diff| 4.3e-14  series 1.82772393  (T/T0 - 1 = 143.9363 %)
+-- air at 20 C (core.mechanics.drag.air): rho 1.2041 kg/m3, nu 1.5060e-05 m2/s
+   WGS 84 normal gravity at Moscow 55.75 N: g = 9.81571 m/s2
+   WGS 84 normal gravity at Nicosia 35.17 N: g = 9.79748 m/s2
+   WGS 84 normal gravity at equator: g = 9.78033 m/s2
+   WGS 84 normal gravity at pole: g = 9.83218 m/s2
+-- a bob of d = 25.4 mm on a thread, l = 1.000 m to its centre, g = 9.81571 m/s2 (55.75 N)
+   T0 = 2 pi sqrt(l/g) = 2.005483 s
+   steel                      rho   7850: m   67.35 g; the sphere's I: T x 1.00003226 (+32.3 ppm); buoyancy + added mass: T x 1.00011505 (+115 ppm)
+   brass                      rho   8500: m   72.93 g; the sphere's I: T x 1.00003226 (+32.3 ppm); buoyancy + added mass: T x 1.00010625 (+106 ppm)
+   aluminium                  rho   2700: m   23.17 g; the sphere's I: T x 1.00003226 (+32.3 ppm); buoyancy + added mass: T x 1.00033457 (+335 ppm)
+   wood (oak, estimate)       rho    700: m    6.01 g; the sphere's I: T x 1.00003226 (+32.3 ppm); buoyancy + added mass: T x 1.00129150 (+1292 ppm)
+   polypropylene (estimate)   rho    905: m    7.77 g; the sphere's I: T x 1.00003226 (+32.3 ppm); buoyancy + added mass: T x 1.00099871 (+999 ppm)
+   [the densities are typical values (*estimate*), the step names its kit's bobs]
+-- air damping from 10 deg: the amplitude after n periods (DOP853, rtol 1e-10; the bob's drag by cd_standard at the instantaneous Re; the thread's by White's C_d = 1 + 10 Re^(-2/3), d = 0.3 mm, *estimate*)
+   steel      thread no : Re_max   921; amplitude after 10 periods 9.894 deg, 50 9.488, 100 9.021; halved after nan periods
+   steel      thread yes: Re_max   921; amplitude after 10 periods 9.786 deg, 50 9.000, 100 8.153; halved after nan periods
+   wood (oak, estimate) thread no : Re_max   921; amplitude after 10 periods 8.915 deg, 50 6.100, 100 4.245; halved after 76.0 periods
+   wood (oak, estimate) thread yes: Re_max   921; amplitude after 10 periods 7.968 deg, 50 4.013, 100 2.193; halved after 35.5 periods
+   aluminium  thread no : Re_max   921; amplitude after 10 periods 9.697 deg, 50 8.632, 100 7.564; halved after nan periods
+   aluminium  thread yes: Re_max   921; amplitude after 10 periods 9.397 deg, 50 7.492, 100 5.863; halved after 137.0 periods
+-- the g lab's ways (steel bob, l = 1.000 m to the centre, g(55.75 N) as above):
+   the true period at 10 deg with the real bob: 2.009604 s; g from it with l: 9.77549 (-0.410 %)
+   l measured to the top of the bob (l - r): g 9.65135 (-1.674 %)
+   l measured to the bottom of the bob (l + r): g 9.89964 (+0.855 %)
+   amplitude 20 deg: g 9.66687 (-1.516 %)
+   amplitude 30 deg: g 9.48267 (-3.393 %)
+   amplitude 45 deg: g 9.07564 (-7.540 %)
+   n = 10 periods counted as n + 1 (counting the release as 1): g 11.8283 (+20.50 %); a stopwatch error of 0.2 s on n periods: +-1.99 % in g
+   n = 20 periods counted as n + 1 (counting the release as 1): g 10.7775 (+9.80 %); a stopwatch error of 0.2 s on n periods: +-1.00 % in g
+   n = 30 periods counted as n + 1 (counting the release as 1): g 10.4381 (+6.34 %); a stopwatch error of 0.2 s on n periods: +-0.66 % in g
+   one period with 0.2 s: +-19.9 % in g
+====================================================================================================
+(S) S12: the spring's own mass and its initial tension
+-- a uniform spring (mass m_s, stiffness k) with an end mass m: omega = x sqrt(k/m_s), x tan x = m_s/m (exact) | the m_s/3 rule | a chain of N point masses (second method, N = 200 and 400, Richardson)
+   m_s/m = 0.05: T_exact/T(m_s/3) - 1 = +2.700e-05; chain N=400 -2.54e-08, Richardson -5.2e-12; ignoring m_s: k off by +1.7 % in a T-based k
+   m_s/m = 0.10: T_exact/T(m_s/3) - 1 = +1.050e-04; chain N=400 -4.96e-08, Richardson +3.6e-12; ignoring m_s: k off by +3.3 % in a T-based k
+   m_s/m = 0.25: T_exact/T(m_s/3) - 1 = +6.041e-04; chain N=400 -1.15e-07, Richardson +2.4e-12; ignoring m_s: k off by +8.3 % in a T-based k
+   m_s/m = 0.50: T_exact/T(m_s/3) - 1 = +2.116e-03; chain N=400 -2.06e-07, Richardson +6.0e-13; ignoring m_s: k off by +16.7 % in a T-based k
+   m_s/m = 1.00: T_exact/T(m_s/3) - 1 = +6.616e-03; chain N=400 -3.33e-07, Richardson +4.0e-12; ignoring m_s: k off by +33.3 % in a T-based k
+   m_s/m = 2.00: T_exact/T(m_s/3) - 1 = +1.725e-02; chain N=400 -4.71e-07, Richardson +6.1e-13; ignoring m_s: k off by +66.7 % in a T-based k
+-- a close-wound spring with an initial tension F0 (F = F0 + k x for F > F0; F0 = 0.20 N, k = 10 N/m: *estimate*, typical): the static k = m g / x from one load against the dynamic k
+   m =   50 g: x =   2.91 cm, k_static = mg/x =  16.88 N/m (+68.8 %); the slope of F(x) over two loads and the period give 10.00 N/m
+   m =  100 g: x =   7.81 cm, k_static = mg/x =  12.56 N/m (+25.6 %); the slope of F(x) over two loads and the period give 10.00 N/m
+   m =  200 g: x =  17.62 cm, k_static = mg/x =  11.14 N/m (+11.4 %); the slope of F(x) over two loads and the period give 10.00 N/m
+   m =  500 g: x =  47.05 cm, k_static = mg/x =  10.43 N/m (+4.3 %); the slope of F(x) over two loads and the period give 10.00 N/m
+====================================================================================================
+(F) S12: forced oscillations with a quadratic damper (a vane in air)
+   m 0.1 kg, k 10.0 N/m, f0 1.5915 Hz; a disc of 10 cm in air, C_d 1.17 (*estimate*): F = -c|v|v, c = 5.532e-03 kg/m; the top of the spring driven by y = Y cos(wt)
+   Y =  2.0 mm: peak amplitude  206.37 mm at 1.5915 Hz (harmonic balance) |  206.37 mm by DOP853 after 390-400 periods; half-power width 18.62 mHz (Q_eff = f0/width = 85); peak/Y = 103.2
+   Y =  5.0 mm: peak amplitude  326.32 mm at 1.5914 Hz (harmonic balance) |  326.32 mm by DOP853 after 390-400 periods; half-power width 29.60 mHz (Q_eff = f0/width = 54); peak/Y = 65.3
+   Y = 10.0 mm: peak amplitude  461.51 mm at 1.5912 Hz (harmonic balance) |  461.52 mm by DOP853 after 390-400 periods; half-power width 42.02 mHz (Q_eff = f0/width = 38); peak/Y = 46.2
+   (with a linear damper the ratio peak/Y and the width would not depend on Y)
+====================================================================================================
+(C) S04: the conical pendulum
+   thread + bob centre L = 0.5 m, steel bob d = 25.4 mm, m = 67.4 g, g = 9.81571
+   r = 0.10 m: h = 0.4899 m, T = 1.40369 s, tension 0.6748 N, centripetal mg r/h = 0.13495 N = m 4pi^2 r/T^2 = 0.13495 N
+   r = 0.15 m: h = 0.4770 m, T = 1.38505 s, tension 0.6931 N, centripetal mg r/h = 0.20792 N = m 4pi^2 r/T^2 = 0.20792 N
+   r = 0.20 m: h = 0.4583 m, T = 1.35761 s, tension 0.7214 N, centripetal mg r/h = 0.28854 N = m 4pi^2 r/T^2 = 0.28854 N
+   r = 0.25 m: h = 0.4330 m, T = 1.31968 s, tension 0.7634 N, centripetal mg r/h = 0.38171 N = m 4pi^2 r/T^2 = 0.38171 N
+   started on r = 0.2 m with the circular speed: after 20 turns r = 0.1952 m (-2.39 %); 20 turns take 27.1830 s, mean T 1.35915 s against T(start) 1.35761 s (+0.114 %)
+   the mean radius over the 20 turns 0.1976 m; F = m 4 pi^2 r0 / T_mean^2 with r0 = 0.20: 0.28789 N against mg r0/h0 0.28854 N
+   wrong ways (the lab reads h from the pivot to the paper, the ball 10 mm above it, and r at the circle):
+     h to the paper (+22.7 mm): mg r/h = 0.27493 N (-4.72 %) against m 4pi^2 r/T^2 0.28854 N
+====================================================================================================
+(L) S08: simple machines (typical parameters, *estimate*; the world reads its kit's)
+   movable pulley: load  100 g, pulley  20 g, axle loss  0 %: F = 0.5886 N (ideal 0.4905), efficiency 83.3 %
+   movable pulley: load  100 g, pulley  20 g, axle loss  5 %: F = 0.6196 N (ideal 0.4905), efficiency 79.2 %
+   movable pulley: load  100 g, pulley  50 g, axle loss  0 %: F = 0.7358 N (ideal 0.4905), efficiency 66.7 %
+   movable pulley: load  100 g, pulley  50 g, axle loss  5 %: F = 0.7745 N (ideal 0.4905), efficiency 63.3 %
+   movable pulley: load  200 g, pulley  20 g, axle loss  0 %: F = 1.0791 N (ideal 0.9810), efficiency 90.9 %
+   movable pulley: load  200 g, pulley  20 g, axle loss  5 %: F = 1.1359 N (ideal 0.9810), efficiency 86.4 %
+   movable pulley: load  200 g, pulley  50 g, axle loss  0 %: F = 1.2263 N (ideal 0.9810), efficiency 80.0 %
+   movable pulley: load  200 g, pulley  50 g, axle loss  5 %: F = 1.2908 N (ideal 0.9810), efficiency 76.0 %
+   movable pulley: load  500 g, pulley  20 g, axle loss  0 %: F = 2.5506 N (ideal 2.4525), efficiency 96.2 %
+   movable pulley: load  500 g, pulley  20 g, axle loss  5 %: F = 2.6848 N (ideal 2.4525), efficiency 91.3 %
+   movable pulley: load  500 g, pulley  50 g, axle loss  0 %: F = 2.6978 N (ideal 2.4525), efficiency 90.9 %
+   movable pulley: load  500 g, pulley  50 g, axle loss  5 %: F = 2.8397 N (ideal 2.4525), efficiency 86.4 %
+   incline mu = 0.25, 10 deg: efficiency 41.4 %
+   incline mu = 0.25, 20 deg: efficiency 59.3 %
+   incline mu = 0.25, 30 deg: efficiency 69.8 %
+   incline mu = 0.25, 45 deg: efficiency 80.0 %
+   incline mu = 0.35, 10 deg: efficiency 33.5 %
+   incline mu = 0.35, 20 deg: efficiency 51.0 %
+   incline mu = 0.35, 30 deg: efficiency 62.3 %
+   incline mu = 0.35, 45 deg: efficiency 74.1 %
+   lever: loads 1.0 N and 1.0 N, pin r = 2 mm, mu 0.2: friction torque 1.00 mN m, the balance holds over +-1.00 mm of the second load's arm
+   lever: loads 2.0 N and 1.0 N, pin r = 2 mm, mu 0.2: friction torque 1.40 mN m, the balance holds over +-1.40 mm of the second load's arm
+====================================================================================================
+(K) S11: satellites and Newton's cannon (GM_E = core.constants.GM_EARTH)
+   GM_E = 3.986004e+14 m3/s2; v1 = sqrt(GM/R): equatorial 7905.37 m/s, mean radius 7909.79 m/s; at 8.848 km 7899.89 m/s; escape at R 11179.9 m/s
+   the Earth's rotation at the equator adds 465.1 m/s eastward (sidereal day 86164.0905 s, *estimate*: a reference value not read for this design)
+   ISS (420 km): a = 6798.1 km, T = 92.97 min, v = 7657.3 m/s
+   Hubble (530 km): a = 6908.1 km, T = 95.24 min, v = 7596.1 m/s
+   a for T = one sidereal day: 42164.17 km (h = 35786.03 km)
+   the Moon (NASA fact sheet: a = 0.3844e6 km, GM_M = 0.00490e6 km3/s2, revolution 27.3217 d): with GM_E alone 27.4519 d (+0.477 %), with GM_E + GM_M 27.2847 d (-0.135 %)
+-- Newton's cannon from a 8.848 km mountain at the equatorial radius, horizontal launch, no air: the landing angle (degrees of arc around the Earth) by the exact conic | by theories.approx.newton.integrate_body
+   v =   2000.0 m/s: lands    0.7898 deg |    0.7898 deg (|diff| 4.3e-12 deg),     87.9 km along the equator
+   v =   4000.0 m/s: lands    1.7721 deg |    1.7721 deg (|diff| 1.4e-12 deg),    197.3 km along the equator
+   v =   6000.0 m/s: lands    3.5242 deg |    3.5242 deg (|diff| 2.6e-10 deg),    392.3 km along the equator
+   v =   7000.0 m/s: lands    5.7718 deg |    5.7718 deg (|diff| 5.2e-10 deg),    642.5 km along the equator
+   v =   7500.0 m/s: lands    9.1307 deg |    9.1307 deg (|diff| 4.6e-10 deg),   1016.4 km along the equator
+   v =   7800.0 m/s: lands   18.8830 deg |   18.8830 deg (|diff| 1.8e-10 deg),   2102.0 km along the equator
+   v =   7899.0 m/s: orbit (perigee above the ground) (e = 0.00022, perigee 5.98 km above R)
+   v =   7900.5 m/s: orbit (perigee above the ground) (e = 0.00016, perigee 8.85 km above R)
+   v =   8500.0 m/s: orbit (perigee above the ground) (e = 0.15770, perigee 8.85 km above R)
+   v =  10000.0 m/s: orbit (perigee above the ground) (e = 0.60235, perigee 8.85 km above R)
+   v =  11180.0 m/s: escapes (e = 1.00282, perigee 8.85 km above R)
+   the air at sea level on a 10 kg iron ball (D 13.4 cm) at 7900 m/s with C_d 0.9 (*estimate*): deceleration 47963 m/s2 (4889 g); the speed halves in 0.165 s (v = v0/(1 + k v0 t), gravity aside)

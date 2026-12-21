@@ -1,0 +1,3 @@
+whole world's job (record.py; its atlases): rc 0: LFVIZ_WORKER_MEM=3221225472 RLIMIT_DATA=(3221225472, 3221225472) LFPHYS_NO_GPU=1
+atlas part (part.py):                         rc 0: LFVIZ_WORKER_MEM=3221225472 RLIMIT_DATA=(3221225472, 3221225472) LFPHYS_NO_GPU=1
+atlas.py alone (no budget):                   rc 0: LFVIZ_WORKER_MEM=None RLIMIT_DATA=(-1, -1) LFPHYS_NO_GPU=1

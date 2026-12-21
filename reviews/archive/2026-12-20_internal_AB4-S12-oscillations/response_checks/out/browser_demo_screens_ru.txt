@@ -1,0 +1,765 @@
+03:03:45 waiting: mem 21843052 load 12.45 io 0.00
+03:04:15 waiting: mem 21804032 load 10.96 io 0.02
+03:04:45 started (small class): mem 21783892 load 9.68 io 0.01
+{"check":"ru s12_oscillations has its screens, recordings and atlases","ok":true}
+{"check":"ru 1280x800 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Маятник","◎ Пружина","◎ Резонанс","✎ Лабораторная работа"],"want":["Наблюдение","Маятник","Пружина","Резонанс","Лабораторная работа"]}
+{"check":"ru 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"3","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"ru 1280x800 explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"ru 1280x800 explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"2,0311 с"}
+{"check":"ru 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"ru 1280x800 explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":0.5,"v":1,"clock":180.7103999996416,"vt":"1 м"}
+{"check":"ru 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[27,3,3,15,15,16,28,27,27]}
+{"check":"ru 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 the tab is in the address","ok":true}
+{"check":"ru 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «spring» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Маятник","◎ Пружина","◎ Резонанс","✎ Лабораторная работа"],"want":["Наблюдение","Маятник","Пружина","Резонанс","Лабораторная работа"]}
+{"check":"ru 1280x800 «spring» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 1280x800 «spring» explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"ru 1280x800 «spring» explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"0,65696 с"}
+{"check":"ru 1280x800 «spring» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «spring» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «spring» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 «spring» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"352_10","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «spring» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":100,"v":200,"clock":20.00719999992844,"vt":"200 г"}
+{"check":"ru 1280x800 «spring» explore: a refused point says why and ▶ is off","ok":true,"values":{"pull_cm":2,"mass_g":200,"sp":"352_10"},"ref":"сила на конце 2,023 Н превышает предельную нагрузку пружины 2 Н (паспорт изготовителя) при t = 0 с. Что изменить: оттяните меньше или возьмите груз меньше: LD указывает предельную нагрузку этой пружины «прибл. 2 Н», и стенд принимает её как указано","want":"сила на конце 2,023 Н превышает предельную нагрузку пружины 2 Н (паспорт изготовителя) при t = 0 с. Что изменить: оттяните меньше или возьмите груз меньше: LD указывает предельную нагрузку этой пружины «прибл. 2 Н», и стенд принимает её как указано"}
+{"check":"ru 1280x800 «spring» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,10,10,8,8]}
+{"check":"ru 1280x800 «spring» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «spring» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 1280x800 «spring» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «spring» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «spring» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «spring» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «spring» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «spring» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «spring» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «spring» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «spring» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «spring» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «spring» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «spring» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «resonance» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Маятник","◎ Пружина","◎ Резонанс","✎ Лабораторная работа"],"want":["Наблюдение","Маятник","Пружина","Резонанс","Лабораторная работа"]}
+{"check":"ru 1280x800 «resonance» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 «resonance» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 «resonance» explore: at every position the slider's label is «Частота привода value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 «resonance» explore: the readout of the position follows the slider","ok":true,"label":"Частота привода 2,073 Гц","readout":"2,073 Гц"}
+{"check":"ru 1280x800 «resonance» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 «resonance» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 «resonance» explore: a change of «dr» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1.2792,"i":20,"want":20,"t":1.2702}
+{"check":"ru 1280x800 «resonance» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «resonance» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «resonance» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 «resonance» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"10.0","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «resonance» explore: a refused point says why and ▶ is off","ok":true,"values":{"dm":"air","dr":"10.0"},"ref":"виток пружины смыкается при t = 2,734 с: её натяжение падает до начального натяжения 0 Н (соприкосновение витков не моделируется). Что изменить: двигатель запущен на 1,5186 Гц (резонанс по гармоническому балансу), когда груз покоился: размах нарастает к 494 мм, но все витки висящей пружины остаются разомкнутыми, только пока размах меньше примерно 98 мм (нагрузка минус начальное натяжение, делённая на k): возьмите привод меньше или диск в воде. (Если сопротивление диска увеличить, как у плоских пластин в колеблющемся потоке, в 1,5–2,0 раза, пик был бы 353–398 мм: этот отказ — следствие модели со стационарным C_D.)","want":"виток пружины смыкается при t = 2,734 с: её натяжение падает до начального натяжения 0 Н (соприкосновение витков не моделируется). Что изменить: двигатель запущен на 1,5186 Гц (резонанс по гармоническому балансу), когда груз покоился: размах нарастает к 494 мм, но все витки висящей пружины остаются разомкнутыми, только пока размах меньше примерно 98 мм (нагрузка минус начальное натяжение, делённая на k): возьмите привод меньше или диск в воде. (Если сопротивление диска увеличить, как у плоских пластин в колеблющемся потоке, в 1,5–2,0 раза, пик был бы 353–398 мм: этот отказ — следствие модели со стационарным C_D.)"}
+{"check":"ru 1280x800 «resonance» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,1,1,3,3,1,1,0,1,2,3,3]}
+{"check":"ru 1280x800 «resonance» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «resonance» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 1280x800 «resonance» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «resonance» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «resonance» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «resonance» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «resonance» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «resonance» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «resonance» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «resonance» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «resonance» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «resonance» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «resonance» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «resonance» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":false,"value":"pendulum","on":true,"text":"◎ Исследование: Маятник","options":[["pendulum","◎ Исследование: Маятник"],["spring","◎ Исследование: Пружина"],["resonance","◎ Исследование: Резонанс"]],"exTabs":["watch","pendulum","spring","resonance","lab"],"inBar":false,"screen":"pendulum"}
+{"check":"ru 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"pendulum","on":true,"text":"◎ Маятник","options":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pendulum"}
+{"check":"ru 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"ru 1280x800 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 explore (server): an off-grid value (thread_m 0.75) is computed live","ok":true,"cpuPt":6}
+{"check":"ru 1280x800 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверки согласуются с законами\n\n✓ энергетический баланс E_k + E_p + потери = E₀ вдоль колебаний\nнаибольшее отклонение вдоль рассчитанного качания относительно E₀: работа сопротивления шара, сопротивления ни","lp":{"key":"bf257041f214c1d4","code":"935b814116da","made":"2026-12-21T00:53:32+00:00","source":"cache"}}
+{"check":"ru 1280x800 explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «spring» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 «spring» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":100,"want":200,"st1":{"v":200,"shown":200,"live":false,"focus":true},"st2":{"v":100,"shown":100,"live":false}}
+{"check":"ru 1280x800 «spring» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 «spring» explore (server): an off-grid value (mass_g 150) is computed live","ok":true,"cpuPt":2}
+{"check":"ru 1280x800 «spring» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверки согласуются с законами\n\n✓ энергетический баланс пружины и груза\nнаибольшее отклонение энергии в системе отсчёта опоры за прогон относительно наибольшей энергии: работу здесь совершают только силы уп","lp":{"key":"5913330f6054b893","code":"935b814116da","made":"2026-12-21T00:54:03+00:00","source":"cache"}}
+{"check":"ru 1280x800 «spring» explore (server): a refused point says why","ok":true}
+{"check":"ru 1280x800 «spring» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «spring» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «spring» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «spring» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «spring» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «spring» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «spring» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «spring» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «spring» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «spring» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2}
+{"check":"ru 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"ru 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 1280x800 watch: the caption as of chapter 0","ok":true,"got":"Стальной и деревянный шары одного размера, каждый на нити 1 м, отпущены рядом с 30°.","want":"Стальной и деревянный шары одного размера, каждый на нити 1 м, отпущены рядом с 30°."}
+{"check":"ru 1280x800 watch: the caption as of chapter 1","ok":true,"got":"Первые периоды — 2,0532 с (стальной) и 2,0511 с (деревянный), в пределах 0,1 %, хотя стальной шар в 11 раз тяжелее; 2π√(l/g) = 2,0182 с: широкие колебания медленнее.","want":"Первые периоды — 2,0532 с (стальной) и 2,0511 с (деревянный), в пределах 0,1 %, хотя стальной шар в 11 раз тяжелее; 2π√(l/g) = 2,0182 с: широкие колебания медленнее."}
+{"check":"ru 1280x800 watch: the caption as of chapter 2","ok":true,"got":"Воздух гасит колебания лёгкого деревянного шара гораздо быстрее; собственное сопротивление нити забирает 41 % потерь стального шара.","want":"Воздух гасит колебания лёгкого деревянного шара гораздо быстрее; собственное сопротивление нити забирает 41 % потерь стального шара."}
+{"check":"ru 1280x800 watch: the caption as of chapter 3","ok":true,"got":"К 90 с стальной шар качается на 24,8°, деревянный — на 8,0°: период меньших колебаний, 2,0211 с, ближе к 2π√(l/g).","want":"К 90 с стальной шар качается на 24,8°, деревянный — на 8,0°: период меньших колебаний, 2,0211 с, ближе к 2π√(l/g)."}
+{"check":"ru 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 76,00 с · ускорение ×2 · 38,00 с / 44,95 с"}
+{"check":"ru 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · ускорение ×2 · 0,00 с / 44,95 с","мир 6,00 с · ускорение ×2 · 3,00 с / 44,95 с","мир 30,00 с · ускорение ×2 · 15,00 с / 44,95 с","мир 76,00 с · ускорение ×2 · 38,00 с / 44,95 с","мир 89,90 с · ускорение ×2 · 44,95 с / 44,95 с","мир 0,00 с · замедление ×2 · 0,00 с / 44,95 с"]}
+{"check":"ru 1280x800 watch: a caption's hold (none declared)","skipped":true}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"amplitudes","fastId":"resonance","st":{"rec":"resonance","sel":"resonance","story":true}}
+{"check":"ru 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← Школа\n·\nМаятник и пружина: затухание, вынужденные колебания, резонанс\n▷ Наблюдение\n◎ Маятник\n◎ Пружина\n◎ Резонанс\n✎ Лабораторная работа\nПочему этому можно вер"}
+{"check":"ru 1280x800 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Измерять пока нечего: у величины «Последний период (световые ворота)» к этому моменту ещё нет значения"}
+{"check":"ru 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":1,"launched":null},"moved":{"v":1.2,"launched":null,"playing":false}}
+{"check":"ru 1280x800 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":767.2000000476837,"t":1.3956000000238418}}
+{"check":"ru 1280x800 lab part 1: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":1.4,"e":0.1},"sw":1.3956000000238418}
+{"check":"ru 1280x800 lab part 1: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.2: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.4: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.6: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.8: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1: Измерено: строка 5. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1.2: Измерено: строка 6. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"]}
+{"check":"ru 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Строка 6 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"}
+{"check":"ru 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\tстальной шар 25,4 мм, 67,35 г\t0,2000 ± 0,0005\t25,40 ± 0,05\t5,0 ± 0,5\t—\t—\nпуст столбец, нужный для расчёта\n\t0,926 ± 0,001\t0,21270 ± 0,00050\t0,46119 ± 0,00054\t0,8575 ± 0,0019\t\t✕"}
+{"check":"ru 1280x800 lab part 1: each row shows its set-up (bb) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Шар","L (нить), м"],"wantHead":["Шар"],"bad":[],"csvHead":["Шар","L (нить), м"]}
+{"check":"ru 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Шар","L (нить), м","σ L (нить), м","d (шар), мм"],"bad":[]}
+{"check":"ru 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 6 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 5 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":6,"n":7}
+{"check":"ru 1280x800 lab part 1: law 1's plot (T against sl, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 2,00642 ± 0,00056","res":{"birge":0.3537686398735913,"unit":false,"p":0.9867933918076001},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 2,00642 ± 0,00056"}
+{"check":"ru 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 1: the plot is drawn","ok":true,"colours":72}
+{"check":"ru 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["стальной шар 25,4 мм, 67,35 г","0,2","0,0005","25,4","0,05","5","0,5","","","","","0,926","0,001","0,2127","0,0005006246098625196","0,4611941023040082","0,0005427484660955582","0,8574760000000001","0,0018520005399567249"]}
+{"check":"ru 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с стальной шар 25,4 мм отпущен с 4,6°: нить 1,200 м до узла, l = 1,2127 м до центра шара"}]}
+{"check":"ru 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"thread_m","top":51,"bottom":138,"H":800,"seen":true},{"what":"bb","top":152,"bottom":229,"H":800,"seen":true},{"what":"theta0","top":243,"bottom":330,"H":800,"seen":true},{"what":"measure","top":396,"bottom":440,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 2: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":34081.300000071526,"t":0.9551000000238419}}
+{"check":"ru 1280x800 lab part 2: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.96,"e":0.1},"sw":0.9551000000238419}
+{"check":"ru 1280x800 lab part 2: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.25: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.5: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.75: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1.5: Измерено: строка 5. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","2: Измерено: строка 6. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"]}
+{"check":"ru 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Строка 6 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"}
+{"check":"ru 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\tстальной шар 25,4 мм, 67,35 г\tМосква, 55,75° с. ш.\t0,2500 ± 0,0005\t25,40 ± 0,05\t—\t—\nпуст столбец, нужный для расчёта\n\t1,029 ± 0,001\t0,26270 ± 0,00050\t1,0588 ± 0,0021\t9,795 ± 0,027\t\t✕"}
+{"check":"ru 1280x800 lab part 2: each row shows its set-up (bb, pl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Шар","Где стоит стенд","L (нить), м"],"wantHead":["Шар","Где стоит стенд"],"bad":[],"csvHead":["Шар","Где стоит стенд","L (нить), м"]}
+{"check":"ru 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Шар","Где стоит стенд","L (нить), м","σ L (нить), м"],"bad":[]}
+{"check":"ru 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 2: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 6 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 5 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":6,"n":7}
+{"check":"ru 1280x800 lab part 2: law 1's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031","res":{"birge":0.3386467455758448,"unit":false,"p":0.9773925708730173},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031"}
+{"check":"ru 1280x800 lab part 2: law 2's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031","res":{"birge":0.3386467455758448,"unit":false,"p":0.9773925708730173},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031"}
+{"check":"ru 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 2: the plot is drawn","ok":true,"colours":63}
+{"check":"ru 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 2: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["стальной шар 25,4 мм, 67,35 г","Москва, 55,75° с. ш.","0,25","0,0005","25,4","0,05","","","","","1,029","0,001","0,2627","0,0005006246098625196","1,058841","0,0020580004859085915","9,794653120406839","0,02666127544772635"]}
+{"check":"ru 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с стальной шар 25,4 мм отпущен с 4,9°: нить 2,000 м до узла, l = 2,0127 м до центра шара"}]}
+{"check":"ru 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"thread_m","top":51,"bottom":139,"H":800,"seen":true},{"what":"bb","top":153,"bottom":229,"H":800,"seen":true},{"what":"pl","top":243,"bottom":320,"H":800,"seen":true},{"what":"measure","top":386,"bottom":430,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 3: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":64930.5,"t":0.8564000000953674}}
+{"check":"ru 1280x800 lab part 3: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.86,"e":0.1},"sw":0.8564000000953674}
+{"check":"ru 1280x800 lab part 3: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["50: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен","100: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен","150: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен","200: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен","250: Измерено: строка 5. Времени в этой строке нет: секундомер не был остановлен","300: Измерено: строка 6. Времени в этой строке нет: секундомер не был остановлен"]}
+{"check":"ru 1280x800 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Строка 6 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен"}
+{"check":"ru 1280x800 lab part 3: a reading carries its error","ok":true,"cell":"1\t50\tLD 352 07: 10 Н/м, не более 5 Н\t50,0 ± 0,1\t27,7 ± 0,1\t0,0490 ± 0,0005\t0,49079 ± 0,00098\t10,02 ± 0,10\t0,485 ± 0,001\t—\t0,05000 ± 0,00010\t0,23522 ± 0,00097\t8,392 ± 0,038\t9,941 ± 0,045\t\t✕"}
+{"check":"ru 1280x800 lab part 3: each row shows its set-up (mass_g, sp) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Подвешенная масса, г","Пружина","m, г"],"wantHead":["Подвешенная масса, г","Пружина"],"bad":[],"csvHead":["Подвешенная масса, г","Пружина","m, г"]}
+{"check":"ru 1280x800 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Подвешенная масса, г","Пружина","m, г","σ m, г"],"bad":[]}
+{"check":"ru 1280x800 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 3: the rows of the plot and the fit chosen by the set-up («sp») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 6 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 5 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":6,"n":7}
+{"check":"ru 1280x800 lab part 3: law 1's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025","res":{"birge":5.882905013296568e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 3: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025"}
+{"check":"ru 1280x800 lab part 3: law 2's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025","res":{"birge":5.882905013296568e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 3: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025"}
+{"check":"ru 1280x800 lab part 3: law 3's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025","res":{"birge":5.882905013296568e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 3: law 3's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025"}
+{"check":"ru 1280x800 lab part 3: law 4's plot (T2 against mk, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0377 ± 0,0012, b = 3,9436 ± 0,0077","res":{"birge":0.2914076864884531,"unit":false,"p":0.987111221336634},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 3: law 4's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0377 ± 0,0012, b = 3,9436 ± 0,0077"}
+{"check":"ru 1280x800 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 3: the plot is drawn","ok":true,"colours":48}
+{"check":"ru 1280x800 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 3: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["50","LD 352 07: 10 Н/м, не более 5 Н","50","0,1","27,7","0,1","0,049","0,0005","0,49078549999999993","0,000981571","10,016030612244895","0,10415967887023529","0,485","0,001","","","0,05","0,0001","0,235225","0,0009700010309272871","8,391628781880632","0,03846047228144483","9,941282896934588","0,044650081530565454"]}
+{"check":"ru 1280x800 lab part 3: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с груз оттянут на 1,0 см ниже положения покоя и отпущен; в покое пружина растянута на 30,81 см"}]}
+{"check":"ru 1280x800 lab part 3 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"mass_g","top":51,"bottom":139,"H":800,"seen":true},{"what":"sp","top":153,"bottom":249,"H":800,"seen":true},{"what":"measure","top":315,"bottom":359,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 4: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 lab part 4: at every position the slider's label is «Частота привода value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 4: the readout of the position follows the slider","ok":true,"label":"Частота привода 2,073 Гц","readout":"2,073 Гц"}
+{"check":"ru 1280x800 lab part 4: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 lab part 4: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 lab part 4: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.7773,1.0115,1.1649,1.2792,1.401,1.6025,2.0727],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 1280x800 lab part 4: 7 set-ups measured, one row each","ok":true,"rows":13,"before0":7,"n":7,"said":["10.0: Измерено: строка 8","5.0: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","2.0: Измерено: строка 9","0.5: Измерено: строка 10","0.2: Измерено: строка 11","0.1: Измерено: строка 12","0.05: Измерено: строка 13"]}
+{"check":"ru 1280x800 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":13,"rows2":13,"m2":"Строка 13 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 4: a reading carries its error","ok":true,"cell":"1\t5 мм\tдиск 5 см в воде\t0,7773 ± 0,0001\t8,0 ± 0,5\t5,00\t1,60 ± 0,10\t\t✕"}
+{"check":"ru 1280x800 lab part 4: each row shows its set-up (dr, dm) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Амплитуда привода (эксцентрик)","Демпфер","f, Гц"],"wantHead":["Амплитуда привода (эксцентрик)","Демпфер"],"bad":[],"csvHead":["Амплитуда привода (эксцентрик)","Демпфер","f, Гц"]}
+{"check":"ru 1280x800 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Амплитуда привода (эксцентрик)","Демпфер","f, Гц","σ f, Гц"],"bad":[]}
+{"check":"ru 1280x800 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 4: the rows of the plot and the fit chosen by the set-up («dm») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 13 из 14 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 12 из 14 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":13,"n":14}
+{"check":"ru 1280x800 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 4: the plot is drawn","ok":true,"colours":46}
+{"check":"ru 1280x800 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 4: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"ru 1280x800 lab part 4 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"dr","top":51,"bottom":178,"H":800,"seen":true},{"what":"dm","top":192,"bottom":269,"H":800,"seen":true},{"what":"measure","top":289,"bottom":333,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «pendulum» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · ускорение ×3 · 0,00 с / 20,00 с","l2":"мир 0,00 с · замедление ×1,3 · 0,00 с / 20,00 с"}
+{"check":"ru 1280x800 explore «pendulum» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":3}
+{"check":"ru 1280x800 explore «pendulum» (EX2): the compound control «bb» names its values","ok":true,"names":["стальной шар 25,4 мм, 67,35 г","деревянный шар 25,4 мм, 6,0 г","шар LD 346 39: 60 мм, 0,8 кг"]}
+{"check":"ru 1280x800 explore «pendulum» (EX2): «bb» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bench":"pendulum","bob":"wood","thread_m":1,"theta0":20,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"bob":"wood"}}
+{"check":"ru 1280x800 explore «pendulum» (EX2): the passport names the parameters «bb» set","ok":true,"setNames":["Шар"],"dr":"ия: 1\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nНить от точки подвеса до узла 1 м, Угол отпускания 20°, Шар деревянный шар 25,4 мм, 6,0 г (Шар деревянный шар 25,4 мм, 6,0 г)\nНомер точки\n28 / 48\nАтлас\npendulum · ключ 211ce1ae4ef3eadd\nКод\n935b814116da\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-21 00:34:30 UTC"}
+{"check":"ru 1280x800 explore «pendulum» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"amp":"Амплитуда 8,888°","T_gate":"Последний период (световые ворота) 2,0217 с (2K(m)/π без воздуха 2,0216 с)","T_mean":"Средний период 2,0256 с (2π√(l/g) 2,0182 с)","n_gate":"Отсчитано периодов 29","E_left":"Осталось энергии 19,86 %","lost_bob":"Потеряно на сопротивление шара 44,42 %","lost_thread":"Потеряно на сопротивление нити 35,56 %"}
+{"check":"ru 1280x800 explore «pendulum» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «pendulum» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «pendulum» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «pendulum» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «pendulum» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «pendulum» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «pendulum» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «pendulum» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «pendulum» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «pendulum» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «pendulum» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «pendulum» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «spring» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · в реальном времени · 0,00 с / 20,00 с","l2":"мир 0,00 с · замедление ×4 · 0,00 с / 20,00 с"}
+{"check":"ru 1280x800 explore «spring» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":1}
+{"check":"ru 1280x800 explore «spring» (EX2): the compound control «sp» names its values","ok":true,"names":["LD 352 10: 3 Н/м, не более 2 Н","LD 352 07: 10 Н/м, не более 5 Н","LD 352 08: 25 Н/м, не более 5 Н"]}
+{"check":"ru 1280x800 explore «spring» (EX2): «sp» = \"352_08\" sets {\"spring\":\"352_08\"} in the point shown","ok":true,"params":{"bench":"spring","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_08","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":20},"want":{"spring":"352_08"}}
+{"check":"ru 1280x800 explore «spring» (EX2): the passport names the parameters «sp» set","ok":true,"setNames":["Пружина"],"dr":"я: 1\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nПружина LD 352 08: 25 Н/м, не более 5 Н (Пружина LD 352 08: 25 Н/м, не более 5 Н), Подвешенная масса 100 г, Оттянут вниз на 2 см\nНомер точки\n14 / 18\nАтлас\nspring · ключ ca826f426d8082a3\nКод\n935b814116da\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-21 00:34:47 UTC"}
+{"check":"ru 1280x800 explore «spring» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"z":"Высота над положением покоя 10,36 мм","x_static":"Растяжение в покое от ненагруженной пружины 0,03926 м","T_gate":"Последний период (световые ворота) 0,41099 с (основная частота пружины 0,41099 с)","T_rule":"2π√((m + m_s/3)/k) 0,4108 с","T_ideal":"2π√(m/k) 0,3974 с","F_end":"Сила на конце пружины 0,7389 N"}
+{"check":"ru 1280x800 explore «spring» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «spring» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «spring» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «spring» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «spring» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «spring» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «spring» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «spring» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «spring» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «spring» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «spring» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «spring» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «resonance» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «resonance» (EX2): the compound control «dr» names its values","ok":true,"names":["10 мм","5 мм","2 мм","0.5 мм","0.2 мм","0.1 мм","0.05 мм"]}
+{"check":"ru 1280x800 explore «resonance» (EX2): «dr» = \"2.0\" sets {\"drive_mm\":2} in the point shown","ok":true,"params":{"bench":"resonance","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":2,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"drive_mm":2}}
+{"check":"ru 1280x800 explore «resonance» (EX2): the passport names the parameters «dr» set","ok":true,"setNames":["Амплитуда привода (эксцентрик)"],"dr":"я: 0\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nАмплитуда привода (эксцентрик) 2 мм (Амплитуда привода (эксцентрик) 2 мм), Демпфер диск 5 см в воде (Демпфер диск 5 см в воде)\nНомер точки\n5 / 14\nАтлас\nresonance · ключ bcf238c39eb5dc87\nКод\n935b814116da\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-21 00:39:28 UTC"}
+{"check":"ru 1280x800 explore «resonance» (EX2): the compound control «dm» names its values","ok":true,"names":["диск 10 см в воздухе","диск 5 см в воде"]}
+{"check":"ru 1280x800 explore «resonance» (EX2): «dm» = \"air\" sets {\"damper\":\"air\"} in the point shown","ok":true,"params":null,"want":{"damper":"air"}}
+{"check":"ru 1280x800 explore «resonance» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"f":"Частота привода 0,7773 Гц","X":"Амплитуда груза 3,1586 мм (гармонический баланс 3,1587 мм)","ratio":"Отношение амплитуды к амплитуде привода 1,579","lag":"Груз отстаёт от привода на 0,6558°","P":"Мощность, забираемая диском (средняя) 0,001787 мВт","KC":"Число Келегана–Карпентера 0,3969","f_peak":"Резонанс (гармонический баланс) 1,287 Гц","Q":"Q_eff = f / ширина 7,056"}
+{"check":"ru 1280x800 explore «resonance» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «resonance» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «resonance» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «resonance» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «resonance» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «resonance» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «resonance» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «resonance» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «resonance» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «resonance» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «resonance» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «resonance» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"},{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"}]}
+{"check":"ru 1280x800 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line0» of T against sl on the counted and computed columns","ok":true,"params":{"b":2.006416643200531},"s":{"b":0.000557067850940631}}
+{"check":"ru 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":5,"evs":[{"mono":true,"text":"0 с стальной шар 25,4 мм отпущен с 4,6°: нить 1,200 м до узла, l = 1,2127 м до центра шара"},{"mono":true,"text":"2,76 с световые ворота: период 1 длился 2,2094 с"},{"mono":true,"text":"4,97 с световые ворота: период 2 длился 2,2094 с"}],"nCk":5,"nEv":13}
+{"check":"ru 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"two_pi_sqrt_g","text":"угловой коэффициент зависимости T (ворота), с от √l, √м: 2,00548 с/√м; наклон T в зависимости от √l: 2π/√gформула T = 2π√(l/g) точечного груза при малых колебаниях, g = 9,81571 м/с² (WGS 84, Москва); шары этого стенда качаются медленнее на 46 ppm (стальной) и 195 ppm (деревянный) при 1 м (размер шара, собственная масса нити и воздух), а с 30° — на 1,69 % (2K(m)/π при отпускании)"}],"want":1}
+{"check":"ru 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"},{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"}]}
+{"check":"ru 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.002596797647648419,"b":4.022810772906997},"s":{"a":0.002852136199172936,"b":0.0031494774414344514}}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.002596797647648419,"b":4.022810772906997},"s":{"a":0.002852136199172936,"b":0.0031494774414344514}}
+{"check":"ru 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":5,"evs":[{"mono":true,"text":"0 с стальной шар 25,4 мм отпущен с 4,9°: нить 2,000 м до узла, l = 2,0127 м до центра шара"},{"mono":true,"text":"3,56 с световые ворота: период 1 длился 2,8462 с"},{"mono":true,"text":"6,4 с световые ворота: период 2 длился 2,8462 с"}],"nCk":5,"nEv":13}
+{"check":"ru 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"four_pi2_g_moscow","text":"угловой коэффициент зависимости T², с² от l = L + d/2, м: 4,02196 с²/м; наклон T² в зависимости от l: 4π²/g (Москва, 55,75° с. ш.)формула 4π²/g при g = 9,81571 м/с² (WGS 84 на уровне моря; Никосия, 35,17° с. ш.: 9,79748 м/с²); размер шаров, собственная масса нити и воздух удлиняют период на 46 ppm (стальной) и 238 ppm (шар LD) при 1 м, размах 5° — на 0,048 %"},{"law":"four_pi2_g_nicosia","text":"угловой коэффициент зависимости T², с² от l = L + d/2, м: 4,02945 с²/м; наклон T² в зависимости от l: 4π²/g (Никосия, 35,17° с. ш.)формула 4π²/g при g = 9,79748 м/с² (WGS 84 на уровне моря; Москва, 55,75° с. ш.: 9,81571 м/с²); размер шаров, собственная масса нити и воздух удлиняют период на 46 ppm (стальной) и 238 ppm (шар LD) при 1 м, размах 5° — на 0,048 %"}],"want":2}
+{"check":"ru 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":4.440892098500626e-16,"b":10.016030612244895},"s":{"a":0.004750916305634596,"b":0.024896381412704185}}
+{"check":"ru 1280x800 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":4.440892098500626e-16,"b":10.016030612244895},"s":{"a":0.004750916305634596,"b":0.024896381412704185}}
+{"check":"ru 1280x800 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":4.440892098500626e-16,"b":10.016030612244895},"s":{"a":0.004750916305634596,"b":0.024896381412704185}}
+{"check":"ru 1280x800 lab part 3 (EX2): the fit «line» of T2 against mk on the counted and computed columns","ok":true,"params":{"a":0.03773981400350679,"b":3.943555113014391},"s":{"a":0.001179978283290982,"b":0.007669458032963327}}
+{"check":"ru 1280x800 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 3 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":6,"evs":[{"mono":true,"text":"0 с груз оттянут на 1,0 см ниже положения покоя и отпущен; в покое пружина растянута на 30,81 см"},{"mono":true,"text":"1,93 с световые ворота: период 1 длился 1,1051 с"},{"mono":true,"text":"3,04 с световые ворота: период 2 длился 1,1050 с"}],"nCk":6,"nEv":12}
+{"check":"ru 1280x800 lab part 3 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"k_352_10","text":"угловой коэффициент зависимости F = m·g, Н от x (растяжение), м: 3 Н/м; наклон F в зависимости от x: k для 352 10k из паспорта LD. У пружины с зазорами между витками (фотография LD) начального натяжения нет: если x отсчитывать от конца ненагруженной пружины, прямая F(x) проходит через начало координат"},{"law":"k_352_07","text":"угловой коэффициент зависимости F = m·g, Н от x (растяжение), м: 10 Н/м; наклон F в зависимости от x: k для 352 07k из паспорта LD. Если x отсчитывать от конца ненагруженной пружины и начального натяжения нет (пример измерений LD), прямая F(x) проходит через начало координат; начальное натяжение F₀ меньше веса пружины m_s·g сдвинуло бы её на F₀²/(2·m_s·g): здесь не более 0,026 Н (F₀ ≤ 0,12 Н, m_s = 27,7 г)"},{"law":"k_352_08","text":"угловой коэффициент зависимости F = m·g, Н от x (растяжение), м: 25 Н/м; наклон F в зависимости от x: k для 352 08k из паспорта LD. Если x отсчитывать от конца ненагруженной пружины и начального натяжения нет (пример измерений LD), прямая F(x) проходит через начало координат; начальное натяжение F₀ меньше веса пружины m_s·g сдвинуло бы её на F₀²/(2·m_s·g): здесь не более 0,048 Н (F₀ ≤ 0,14 Н, m_s = 20,6 г)"}],"want":4}
+{"check":"ru 1280x800 lab part 3 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 4 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":5,"evs":[],"nCk":5,"nEv":0}
+{"check":"ru 1280x800 lab part 4 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"ru 1280x800 lab part 4 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"length","values":{"thread_m":1,"bb":"steel","theta0":5},"shown":{"theta0":5,"bb":"steel","thread_m":1}},"want":{"theta0":5,"bb":"steel"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=grade9&lang=ru"}
+{"check":"ru 1280x800 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant grade9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant grade9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=spring9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"spring","values":{"mass_g":100,"sp":"352_07"},"shown":{"sp":"352_07","mass_g":100}},"want":{"sp":"352_07"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=spring9&lang=ru"}
+{"check":"ru 1280x800 lab variant spring9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant spring9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant spring9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant spring9: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant spring9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant spring9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant spring9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant spring9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant spring9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant spring9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"ru task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"ru task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"ru task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Приборы: Метровая линейка: нить от точки подвеса до узла — цена деления 0,001 м, погрешность ±0,0005 м; Штангенциркуль: диаметр шара — цена деления 0,1 мм, погрешность ±0,05 мм; Транспортир у точки подвеса: отметка отпускания — цена деления 1°, погрешность ±0,5° (шар, удерживаемый рукой у отметки, о"}
+{"check":"ru worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[24,24,24,24],"want":24}
+{"check":"ru task sheet: no Latin unit or raw id in the Russian text (F7)","ok":true,"sample":""}
+{"check":"ru task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"ru worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":6,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet teacher-cont","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet teacher-cont","sheet part stack","sheet part stack","sheet part stack","sheet part"]}
+{"check":"ru worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":6,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"ru worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Рассчитано для этого стенда\n\nСобственные значения мира для этого стенда, по его законам: то, к чему приводит измерение, сделанное правильным путём. Их видит каждый в панели лабораторной работы «Почему этому можно верить».\n\nПериод и длина\nугловой коэффициент зависимости T (ворота), с от √l, √м: 2,005","nLaws":7}
+{"check":"ru worksheet variant grade9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant grade9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant grade9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n9 класс: период маятника и его длина (grade9)\n9 класс: жёсткость пружины (spring9)\n11 класс: резонанс и затухание (resonance11)\nРассчитано для "}
+{"check":"ru task sheet variant grade9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Шар стальной шар 25,4 мм, 67,35 г, Угол отпускания 5°"],"miss":[],"head":"Вариант: 9 класс: период маятника и его длина"}
+{"check":"ru worksheet variant spring9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant spring9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant spring9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n9 класс: период маятника и его длина (grade9)\n9 класс: жёсткость пружины (spring9)\n11 класс: резонанс и затухание (resonance11)\nРассчитано для "}
+{"check":"ru task sheet variant spring9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Пружина LD 352 07: 10 Н/м, не более 5 Н"],"miss":[],"head":"Вариант: 9 класс: жёсткость пружины"}
+{"check":"ru worksheet variant resonance11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet variant resonance11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant resonance11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n9 класс: период маятника и его длина (grade9)\n9 класс: жёсткость пружины (spring9)\n11 класс: резонанс и затухание (resonance11)\nРассчитано для "}
+{"check":"ru task sheet variant resonance11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":[],"miss":[],"head":"Вариант: 11 класс: резонанс и затухание"}
+{"check":"ru worksheet: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Маятник","✎ Лабораторная работа"],"want":["Наблюдение","Маятник","Лабораторная работа"]}
+{"check":"ru 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"3","step":"1"},{"min":"0","max":"3","step":"1"}]}
+{"check":"ru 390x844 explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"ru 390x844 explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"2,0311 с"}
+{"check":"ru 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 explore: earlier shots stay as traces (at most 2)","ok":true,"traces":2}
+{"check":"ru 390x844 explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":0.5,"v":1,"clock":180.24209999971086,"vt":"1 м"}
+{"check":"ru 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[27,3,3,15,15,16,28,27,27]}
+{"check":"ru 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 the tab is in the address","ok":true}
+{"check":"ru 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «spring» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Пружина","✎ Лабораторная работа"],"want":["Наблюдение","Пружина","Лабораторная работа"]}
+{"check":"ru 390x844 «spring» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"},{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 390x844 «spring» explore: a readout is «—» before its event","ok":true,"ro":"T_gate","before":"—"}
+{"check":"ru 390x844 «spring» explore: the readout «T_gate» is filled once its event is reached","ok":true,"after":"0,65696 с"}
+{"check":"ru 390x844 «spring» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «spring» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «spring» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 «spring» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"352_10","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «spring» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":100,"v":200,"clock":20.006800000071394,"vt":"200 г"}
+{"check":"ru 390x844 «spring» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «spring» explore: a refused point says why and ▶ is off","ok":true,"values":{"pull_cm":2,"mass_g":200,"sp":"352_10"},"ref":"сила на конце 2,023 Н превышает предельную нагрузку пружины 2 Н (паспорт изготовителя) при t = 0 с. Что изменить: оттяните меньше или возьмите груз меньше: LD указывает предельную нагрузку этой пружины «прибл. 2 Н», и стенд принимает её как указано","want":"сила на конце 2,023 Н превышает предельную нагрузку пружины 2 Н (паспорт изготовителя) при t = 0 с. Что изменить: оттяните меньше или возьмите груз меньше: LD указывает предельную нагрузку этой пружины «прибл. 2 Н», и стенд принимает её как указано"}
+{"check":"ru 390x844 «spring» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,2,2,10,10,8,8]}
+{"check":"ru 390x844 «spring» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «spring» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 390x844 «spring» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «spring» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «spring» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «spring» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «spring» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «spring» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «spring» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «spring» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «spring» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «spring» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «spring» the tab is in the address","ok":true}
+{"check":"ru 390x844 «spring» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «resonance» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Резонанс","✎ Лабораторная работа"],"want":["Наблюдение","Резонанс","Лабораторная работа"]}
+{"check":"ru 390x844 «resonance» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 «resonance» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «resonance» explore: at every position the slider's label is «Частота привода value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «resonance» explore: the readout of the position follows the slider","ok":true,"label":"Частота привода 2,073 Гц","readout":"2,073 Гц"}
+{"check":"ru 390x844 «resonance» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «resonance» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 «resonance» explore: a change of «dr» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":1.2792,"i":20,"want":20,"t":1.2702}
+{"check":"ru 390x844 «resonance» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «resonance» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «resonance» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 «resonance» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"10.0","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «resonance» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «resonance» explore: a refused point says why and ▶ is off","ok":true,"values":{"dm":"air","dr":"10.0"},"ref":"виток пружины смыкается при t = 2,734 с: её натяжение падает до начального натяжения 0 Н (соприкосновение витков не моделируется). Что изменить: двигатель запущен на 1,5186 Гц (резонанс по гармоническому балансу), когда груз покоился: размах нарастает к 494 мм, но все витки висящей пружины остаются разомкнутыми, только пока размах меньше примерно 98 мм (нагрузка минус начальное натяжение, делённая на k): возьмите привод меньше или диск в воде. (Если сопротивление диска увеличить, как у плоских пластин в колеблющемся потоке, в 1,5–2,0 раза, пик был бы 353–398 мм: этот отказ — следствие модели со стационарным C_D.)","want":"виток пружины смыкается при t = 2,734 с: её натяжение падает до начального натяжения 0 Н (соприкосновение витков не моделируется). Что изменить: двигатель запущен на 1,5186 Гц (резонанс по гармоническому балансу), когда груз покоился: размах нарастает к 494 мм, но все витки висящей пружины остаются разомкнутыми, только пока размах меньше примерно 98 мм (нагрузка минус начальное натяжение, делённая на k): возьмите привод меньше или диск в воде. (Если сопротивление диска увеличить, как у плоских пластин в колеблющемся потоке, в 1,5–2,0 раза, пик был бы 353–398 мм: этот отказ — следствие модели со стационарным C_D.)"}
+{"check":"ru 390x844 «resonance» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,1,1,3,3,1,1,0,1,2,3,3]}
+{"check":"ru 390x844 «resonance» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «resonance» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 390x844 «resonance» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «resonance» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «resonance» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «resonance» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «resonance» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «resonance» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «resonance» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «resonance» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «resonance» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «resonance» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «resonance» the tab is in the address","ok":true}
+{"check":"ru 390x844 «resonance» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 390x844 F3-1: the Explore screens fold into the select at 390 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":true,"value":"pendulum","on":true,"text":"◎ Маятник","options":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pendulum"}
+{"check":"ru 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]],"want":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]]}
+{"check":"ru 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"pendulum","on":true,"text":"◎ Маятник","options":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pendulum"}
+{"check":"ru 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"spring","on":true,"text":"◎ Пружина","options":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]],"exTabs":["watch","lab"],"inBar":true,"screen":"spring"}
+{"check":"ru 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":78.080078125,"box":149}
+{"check":"ru 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Исследование","options":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"ru 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"spring","on":true,"text":"◎ Пружина","options":[["pendulum","◎ Маятник"],["spring","◎ Пружина"],["resonance","◎ Резонанс"]],"exTabs":["watch","lab"],"inBar":true,"screen":"spring"}
+{"check":"ru 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"spring","on":true,"text":"◎ Исследование: Пружина","options":[["pendulum","◎ Исследование: Маятник"],["spring","◎ Исследование: Пружина"],["resonance","◎ Исследование: Резонанс"]],"exTabs":["watch","pendulum","spring","resonance","lab"],"inBar":false,"screen":"spring"}
+{"check":"ru 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.5,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.5,"shown":0.5,"live":false}}
+{"check":"ru 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 explore (server): an off-grid value (thread_m 0.75) is computed live","ok":true,"cpuPt":6}
+{"check":"ru 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверки согласуются с законами\n\n✓ энергетический баланс E_k + E_p + потери = E₀ вдоль колебаний\nнаибольшее отклонение вдоль рассчитанного качания относительно E₀: работа сопротивления шара, сопротивления ни","lp":{"key":"bf257041f214c1d4","code":"935b814116da","made":"2026-12-21T00:53:32+00:00","source":"cache"}}
+{"check":"ru 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «spring» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 «spring» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":100,"want":200,"st1":{"v":200,"shown":200,"live":false,"focus":true},"st2":{"v":100,"shown":100,"live":false}}
+{"check":"ru 390x844 «spring» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 «spring» explore (server): an off-grid value (mass_g 150) is computed live","ok":true,"cpuPt":2}
+{"check":"ru 390x844 «spring» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверки согласуются с законами\n\n✓ энергетический баланс пружины и груза\nнаибольшее отклонение энергии в системе отсчёта опоры за прогон относительно наибольшей энергии: работу здесь совершают только силы уп","lp":{"key":"5913330f6054b893","code":"935b814116da","made":"2026-12-21T00:54:03+00:00","source":"cache"}}
+{"check":"ru 390x844 «spring» explore (server): a refused point says why","ok":true}
+{"check":"ru 390x844 «spring» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «spring» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «spring» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «spring» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «spring» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «spring» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «spring» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «spring» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «spring» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «spring» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2}
+{"check":"ru 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"ru 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 390x844 watch: the caption as of chapter 0","ok":true,"got":"Стальной и деревянный шары одного размера, каждый на нити 1 м, отпущены рядом с 30°.","want":"Стальной и деревянный шары одного размера, каждый на нити 1 м, отпущены рядом с 30°."}
+{"check":"ru 390x844 watch: the caption as of chapter 1","ok":true,"got":"Первые периоды — 2,0532 с (стальной) и 2,0511 с (деревянный), в пределах 0,1 %, хотя стальной шар в 11 раз тяжелее; 2π√(l/g) = 2,0182 с: широкие колебания медленнее.","want":"Первые периоды — 2,0532 с (стальной) и 2,0511 с (деревянный), в пределах 0,1 %, хотя стальной шар в 11 раз тяжелее; 2π√(l/g) = 2,0182 с: широкие колебания медленнее."}
+{"check":"ru 390x844 watch: the caption as of chapter 2","ok":true,"got":"Воздух гасит колебания лёгкого деревянного шара гораздо быстрее; собственное сопротивление нити забирает 41 % потерь стального шара.","want":"Воздух гасит колебания лёгкого деревянного шара гораздо быстрее; собственное сопротивление нити забирает 41 % потерь стального шара."}
+{"check":"ru 390x844 watch: the caption as of chapter 3","ok":true,"got":"К 90 с стальной шар качается на 24,8°, деревянный — на 8,0°: период меньших колебаний, 2,0211 с, ближе к 2π√(l/g).","want":"К 90 с стальной шар качается на 24,8°, деревянный — на 8,0°: период меньших колебаний, 2,0211 с, ближе к 2π√(l/g)."}
+{"check":"ru 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 76,00 с · ускорение ×2 · 38,00 с / 44,95 с"}
+{"check":"ru 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · ускорение ×2 · 0,00 с / 44,95 с","мир 6,00 с · ускорение ×2 · 3,00 с / 44,95 с","мир 30,00 с · ускорение ×2 · 15,00 с / 44,95 с","мир 76,00 с · ускорение ×2 · 38,00 с / 44,95 с","мир 89,90 с · ускорение ×2 · 44,95 с / 44,95 с","мир 0,00 с · замедление ×2 · 0,00 с / 44,95 с"]}
+{"check":"ru 390x844 watch: a caption's hold (none declared)","skipped":true}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"amplitudes","fastId":"resonance","st":{"rec":"resonance","sel":"resonance","story":true}}
+{"check":"ru 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 390x844 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Измерять пока нечего: у величины «Последний период (световые ворота)» к этому моменту ещё нет значения"}
+{"check":"ru 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 1: → on a focused slider moves the slider, not the time (D7)","ok":true,"before":{"v":1,"launched":null},"moved":{"v":1.2,"launched":null,"playing":false}}
+{"check":"ru 390x844 lab part 1: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":478.10000002384186,"t":0.9348999999761581}}
+{"check":"ru 390x844 lab part 1: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.93,"e":0.1},"sw":0.9348999999761581}
+{"check":"ru 390x844 lab part 1: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.2: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.4: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.6: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.8: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1: Измерено: строка 5. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1.2: Измерено: строка 6. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"]}
+{"check":"ru 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Строка 6 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"}
+{"check":"ru 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\tстальной шар 25,4 мм, 67,35 г\t0,2000 ± 0,0005\t25,40 ± 0,05\t5,0 ± 0,5\t—\t—\nпуст столбец, нужный для расчёта\n\t0,926 ± 0,001\t0,21270 ± 0,00050\t0,46119 ± 0,00054\t0,8575 ± 0,0019\t\t✕"}
+{"check":"ru 390x844 lab part 1: each row shows its set-up (bb) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Шар","L (нить), м"],"wantHead":["Шар"],"bad":[],"csvHead":["Шар","L (нить), м"]}
+{"check":"ru 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Шар","L (нить), м","σ L (нить), м","d (шар), мм"],"bad":[]}
+{"check":"ru 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 1: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 6 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 5 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":6,"n":7}
+{"check":"ru 390x844 lab part 1: law 1's plot (T against sl, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 2,00642 ± 0,00056","res":{"birge":0.3537686398735913,"unit":false,"p":0.9867933918076001},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 2,00642 ± 0,00056"}
+{"check":"ru 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 1: the plot is drawn","ok":true,"colours":77}
+{"check":"ru 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 1: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["стальной шар 25,4 мм, 67,35 г","0,2","0,0005","25,4","0,05","5","0,5","","","","","0,926","0,001","0,2127","0,0005006246098625196","0,4611941023040082","0,0005427484660955582","0,8574760000000001","0,0018520005399567249"]}
+{"check":"ru 390x844 lab part 1 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":640.8125,"bottom":684.8125},"bar":{"top":684.8125,"bottom":844},"ctl":{"top":300.640625,"bottom":399.828125},"stop":{"top":640.8125,"bottom":684.8125}}
+{"check":"ru 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 2: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":32059.699999928474,"t":0.8351000000238419}}
+{"check":"ru 390x844 lab part 2: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.84,"e":0.1},"sw":0.8351000000238419}
+{"check":"ru 390x844 lab part 2: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.25: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.5: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","0.75: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","1.5: Измерено: строка 5. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта","2: Измерено: строка 6. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"]}
+{"check":"ru 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Строка 6 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен. T = t/10, с — пусто: пуст столбец, нужный для расчёта"}
+{"check":"ru 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\tстальной шар 25,4 мм, 67,35 г\tМосква, 55,75° с. ш.\t0,2500 ± 0,0005\t25,40 ± 0,05\t—\t—\nпуст столбец, нужный для расчёта\n\t1,029 ± 0,001\t0,26270 ± 0,00050\t1,0588 ± 0,0021\t9,795 ± 0,027\t\t✕"}
+{"check":"ru 390x844 lab part 2: each row shows its set-up (bb, pl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Шар","Где стоит стенд","L (нить), м"],"wantHead":["Шар","Где стоит стенд"],"bad":[],"csvHead":["Шар","Где стоит стенд","L (нить), м"]}
+{"check":"ru 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Шар","Где стоит стенд","L (нить), м","σ L (нить), м"],"bad":[]}
+{"check":"ru 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 2: the rows of the plot and the fit chosen by the set-up («bb») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 6 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 5 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":6,"n":7}
+{"check":"ru 390x844 lab part 2: law 1's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031","res":{"birge":0.3386467455758448,"unit":false,"p":0.9773925708730173},"wantLines":[1]}
+{"check":"ru 390x844 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031"}
+{"check":"ru 390x844 lab part 2: law 2's plot (T2 against l, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031","res":{"birge":0.3386467455758448,"unit":false,"p":0.9773925708730173},"wantLines":[1]}
+{"check":"ru 390x844 lab part 2: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0026 ± 0,0029, b = 4,0228 ± 0,0031"}
+{"check":"ru 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 2: the plot is drawn","ok":true,"colours":54}
+{"check":"ru 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 2: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["стальной шар 25,4 мм, 67,35 г","Москва, 55,75° с. ш.","0,25","0,0005","25,4","0,05","","","","","1,029","0,001","0,2627","0,0005006246098625196","1,058841","0,0020580004859085915","9,794653120406839","0,02666127544772635"]}
+{"check":"ru 390x844 lab part 2 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":640.8125,"bottom":684.8125},"bar":{"top":684.8125,"bottom":844},"ctl":{"top":301.046875,"bottom":400.234375},"stop":{"top":640.8125,"bottom":684.8125}}
+{"check":"ru 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 3: the stopwatch runs on the wall clock; a pause is refused while it runs (F5)","ok":true,"refusedPause":"Секундомер идёт: сначала остановите его (⏱ Стоп); ручной секундомер измеряет настоящий полёт, а его нельзя поставить на паузу","sw":{"running":false,"stopped":true,"t0":61342.89999997616,"t":0.8502000000476837}}
+{"check":"ru 390x844 lab part 3: «Measure» records the stopwatch's reading in «t»","ok":true,"got":{"v":0.85,"e":0.1},"sw":0.8502000000476837}
+{"check":"ru 390x844 lab part 3: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["50: Измерено: строка 1. Времени в этой строке нет: секундомер не был остановлен","100: Измерено: строка 2. Времени в этой строке нет: секундомер не был остановлен","150: Измерено: строка 3. Времени в этой строке нет: секундомер не был остановлен","200: Измерено: строка 4. Времени в этой строке нет: секундомер не был остановлен","250: Измерено: строка 5. Времени в этой строке нет: секундомер не был остановлен","300: Измерено: строка 6. Времени в этой строке нет: секундомер не был остановлен"]}
+{"check":"ru 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Строка 6 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка. Времени в этой строке нет: секундомер не был остановлен"}
+{"check":"ru 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\t50\tLD 352 07: 10 Н/м, не более 5 Н\t50,0 ± 0,1\t27,7 ± 0,1\t0,0490 ± 0,0005\t0,49079 ± 0,00098\t10,02 ± 0,10\t0,485 ± 0,001\t—\t0,05000 ± 0,00010\t0,23522 ± 0,00097\t8,392 ± 0,038\t9,941 ± 0,045\t\t✕"}
+{"check":"ru 390x844 lab part 3: each row shows its set-up (mass_g, sp) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Подвешенная масса, г","Пружина","m, г"],"wantHead":["Подвешенная масса, г","Пружина"],"bad":[],"csvHead":["Подвешенная масса, г","Пружина","m, г"]}
+{"check":"ru 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Подвешенная масса, г","Пружина","m, г","σ m, г"],"bad":[]}
+{"check":"ru 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 3: the rows of the plot and the fit chosen by the set-up («sp») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 6 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 5 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":6,"n":7}
+{"check":"ru 390x844 lab part 3: law 1's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025","res":{"birge":5.882905013296568e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 390x844 lab part 3: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025"}
+{"check":"ru 390x844 lab part 3: law 2's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025","res":{"birge":5.882905013296568e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 390x844 lab part 3: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025"}
+{"check":"ru 390x844 lab part 3: law 3's plot (F against x, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025","res":{"birge":5.882905013296568e-14,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 390x844 lab part 3: law 3's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0000 ± 0,0048, b = 10,016 ± 0,025"}
+{"check":"ru 390x844 lab part 3: law 4's plot (T2 against mk, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 0,0377 ± 0,0012, b = 3,9436 ± 0,0077","res":{"birge":0.2914076864884531,"unit":false,"p":0.987111221336634},"wantLines":[1]}
+{"check":"ru 390x844 lab part 3: law 4's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 0,0377 ± 0,0012, b = 3,9436 ± 0,0077"}
+{"check":"ru 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 3: the plot is drawn","ok":true,"colours":50}
+{"check":"ru 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 3: a row without a stopwatch reading has an empty time («—», empty in the CSV)","ok":true,"td":"—","line":["50","LD 352 07: 10 Н/м, не более 5 Н","50","0,1","27,7","0,1","0,049","0,0005","0,49078549999999993","0,000981571","10,016030612244895","0,10415967887023529","0,485","0,001","","","0,05","0,0001","0,235225","0,0009700010309272871","8,391628781880632","0,03846047228144483","9,941282896934588","0,044650081530565454"]}
+{"check":"ru 390x844 lab part 3 (phone): the view, a control, «Measure», «⏱ Stop» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":640.8125,"bottom":684.8125},"bar":{"top":684.8125,"bottom":844},"ctl":{"top":301.03125,"bottom":400.21875},"stop":{"top":640.8125,"bottom":684.8125}}
+{"check":"ru 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 4: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 41 positions, named for positions (F-L1)","ok":true,"n":41,"max":40,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 4: at every position the slider's label is «Частота привода value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 4: the readout of the position follows the slider","ok":true,"label":"Частота привода 2,073 Гц","readout":"2,073 Гц"}
+{"check":"ru 390x844 lab part 4: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 4: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 4: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.7773,1.0115,1.1649,1.2792,1.401,1.6025,2.0727],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 390x844 lab part 4: 7 set-ups measured, one row each","ok":true,"rows":13,"before0":7,"n":7,"said":["10.0: Измерено: строка 8","5.0: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","2.0: Измерено: строка 9","0.5: Измерено: строка 10","0.2: Измерено: строка 11","0.1: Измерено: строка 12","0.05: Измерено: строка 13"]}
+{"check":"ru 390x844 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":13,"rows2":13,"m2":"Строка 13 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 4: a reading carries its error","ok":true,"cell":"1\t5 мм\tдиск 5 см в воде\t0,7773 ± 0,0001\t8,0 ± 0,5\t5,00\t1,60 ± 0,10\t\t✕"}
+{"check":"ru 390x844 lab part 4: each row shows its set-up (dr, dm) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Амплитуда привода (эксцентрик)","Демпфер","f, Гц"],"wantHead":["Амплитуда привода (эксцентрик)","Демпфер"],"bad":[],"csvHead":["Амплитуда привода (эксцентрик)","Демпфер","f, Гц"]}
+{"check":"ru 390x844 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Амплитуда привода (эксцентрик)","Демпфер","f, Гц","σ f, Гц"],"bad":[]}
+{"check":"ru 390x844 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 4: the rows of the plot and the fit chosen by the set-up («dm») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 13 из 14 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 12 из 14 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":13,"n":14}
+{"check":"ru 390x844 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 4: the plot is drawn","ok":true,"colours":61}
+{"check":"ru 390x844 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 4 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":300},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":301.234375,"bottom":458.828125},"stop":null}
+{"check":"ru 390x844 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «pendulum» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · ускорение ×3 · 0,00 с / 20,00 с","l2":"мир 0,00 с · замедление ×1,3 · 0,00 с / 20,00 с"}
+{"check":"ru 390x844 explore «pendulum» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":3}
+{"check":"ru 390x844 explore «pendulum» (EX2): the compound control «bb» names its values","ok":true,"names":["стальной шар 25,4 мм, 67,35 г","деревянный шар 25,4 мм, 6,0 г","шар LD 346 39: 60 мм, 0,8 кг"]}
+{"check":"ru 390x844 explore «pendulum» (EX2): «bb» = \"wood\" sets {\"bob\":\"wood\"} in the point shown","ok":true,"params":{"bench":"pendulum","bob":"wood","thread_m":1,"theta0":20,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"bob":"wood"}}
+{"check":"ru 390x844 explore «pendulum» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"amp":"Амплитуда 8,888°","T_gate":"Последний период (световые ворота) 2,0217 с (2K(m)/π без воздуха 2,0216 с)","T_mean":"Средний период 2,0256 с (2π√(l/g) 2,0182 с)","n_gate":"Отсчитано периодов 29","E_left":"Осталось энергии 19,86 %","lost_bob":"Потеряно на сопротивление шара 44,42 %","lost_thread":"Потеряно на сопротивление нити 35,56 %"}
+{"check":"ru 390x844 explore «pendulum» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «pendulum» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «pendulum» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «pendulum» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «pendulum» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «pendulum» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «pendulum» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «pendulum» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «pendulum» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «pendulum» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «pendulum» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «pendulum» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «spring» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · в реальном времени · 0,00 с / 20,00 с","l2":"мир 0,00 с · замедление ×4 · 0,00 с / 20,00 с"}
+{"check":"ru 390x844 explore «spring» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":1}
+{"check":"ru 390x844 explore «spring» (EX2): the compound control «sp» names its values","ok":true,"names":["LD 352 10: 3 Н/м, не более 2 Н","LD 352 07: 10 Н/м, не более 5 Н","LD 352 08: 25 Н/м, не более 5 Н"]}
+{"check":"ru 390x844 explore «spring» (EX2): «sp» = \"352_08\" sets {\"spring\":\"352_08\"} in the point shown","ok":true,"params":{"bench":"spring","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_08","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":5,"f_Hz":1.3,"place":"moscow","t_end":20},"want":{"spring":"352_08"}}
+{"check":"ru 390x844 explore «spring» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"z":"Высота над положением покоя 10,36 мм","x_static":"Растяжение в покое от ненагруженной пружины 0,03926 м","T_gate":"Последний период (световые ворота) 0,41099 с (основная частота пружины 0,41099 с)","T_rule":"2π√((m + m_s/3)/k) 0,4108 с","T_ideal":"2π√(m/k) 0,3974 с","F_end":"Сила на конце пружины 0,7389 N"}
+{"check":"ru 390x844 explore «spring» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «spring» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «spring» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «spring» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «spring» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «spring» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «spring» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «spring» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «spring» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «spring» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «spring» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «spring» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «resonance» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «resonance» (EX2): the compound control «dr» names its values","ok":true,"names":["10 мм","5 мм","2 мм","0.5 мм","0.2 мм","0.1 мм","0.05 мм"]}
+{"check":"ru 390x844 explore «resonance» (EX2): «dr» = \"2.0\" sets {\"drive_mm\":2} in the point shown","ok":true,"params":{"bench":"resonance","bob":"steel","thread_m":1,"theta0":10,"compare":"none","angle_error_deg":0,"spring":"352_07","mass_g":100,"pull_cm":2,"damper":"water","drive_mm":2,"f_Hz":1.3,"place":"moscow","t_end":60},"want":{"drive_mm":2}}
+{"check":"ru 390x844 explore «resonance» (EX2): the compound control «dm» names its values","ok":true,"names":["диск 10 см в воздухе","диск 5 см в воде"]}
+{"check":"ru 390x844 explore «resonance» (EX2): «dm» = \"air\" sets {\"damper\":\"air\"} in the point shown","ok":true,"params":null,"want":{"damper":"air"}}
+{"check":"ru 390x844 explore «resonance» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"f":"Частота привода 0,7773 Гц","X":"Амплитуда груза 3,1586 мм (гармонический баланс 3,1587 мм)","ratio":"Отношение амплитуды к амплитуде привода 1,579","lag":"Груз отстаёт от привода на 0,6558°","P":"Мощность, забираемая диском (средняя) 0,001787 мВт","KC":"Число Келегана–Карпентера 0,3969","f_peak":"Резонанс (гармонический баланс) 1,287 Гц","Q":"Q_eff = f / ширина 7,056"}
+{"check":"ru 390x844 explore «resonance» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «resonance» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «resonance» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «resonance» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «resonance» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «resonance» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «resonance» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «resonance» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «resonance» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «resonance» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «resonance» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «resonance» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"},{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"}]}
+{"check":"ru 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line0» of T against sl on the counted and computed columns","ok":true,"params":{"b":2.006416643200531},"s":{"b":0.000557067850940631}}
+{"check":"ru 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"},{"text":"—\nпуст столбец, нужный для расчёта","undef":true,"why":"пуст столбец, нужный для расчёта"}]}
+{"check":"ru 390x844 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.002596797647648419,"b":4.022810772906997},"s":{"a":0.002852136199172936,"b":0.0031494774414344514}}
+{"check":"ru 390x844 lab part 2 (EX2): the fit «line» of T2 against l on the counted and computed columns","ok":true,"params":{"a":0.002596797647648419,"b":4.022810772906997},"s":{"a":0.002852136199172936,"b":0.0031494774414344514}}
+{"check":"ru 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":4.440892098500626e-16,"b":10.016030612244895},"s":{"a":0.004750916305634596,"b":0.024896381412704185}}
+{"check":"ru 390x844 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":4.440892098500626e-16,"b":10.016030612244895},"s":{"a":0.004750916305634596,"b":0.024896381412704185}}
+{"check":"ru 390x844 lab part 3 (EX2): the fit «line» of F against x on the counted and computed columns","ok":true,"params":{"a":4.440892098500626e-16,"b":10.016030612244895},"s":{"a":0.004750916305634596,"b":0.024896381412704185}}
+{"check":"ru 390x844 lab part 3 (EX2): the fit «line» of T2 against mk on the counted and computed columns","ok":true,"params":{"a":0.03773981400350679,"b":3.943555113014391},"s":{"a":0.001179978283290982,"b":0.007669458032963327}}
+{"check":"ru 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"length","values":{"thread_m":1,"bb":"steel","theta0":5},"shown":{"theta0":5,"bb":"steel","thread_m":1}},"want":{"theta0":5,"bb":"steel"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=grade9&lang=ru"}
+{"check":"ru 390x844 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant grade9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant grade9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=spring9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"spring","values":{"mass_g":100,"sp":"352_07"},"shown":{"sp":"352_07","mass_g":100}},"want":{"sp":"352_07"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s12_oscillations&variant=spring9&lang=ru"}
+{"check":"ru 390x844 lab variant spring9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant spring9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant spring9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Маятник | ◎ Пружина | ◎ Резонанс | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant spring9: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant spring9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant spring9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant spring9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant spring9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant spring9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant spring9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed
+03:16:40 exit 0

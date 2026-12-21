@@ -1,0 +1,70 @@
+AB4 design (2026-12-19): sources downloaded for the design, with the sha256 prefix of the file as received
+(fetched 2026-12-19 with a generic client name; no e-mail address or personal identifier in any request).
+HTML shop pages change with every request; their hash is that of the copy read. The texts are kept outside the
+repository (the design's notes folder); pdftotext (poppler) made the text copies the quotation check reads.
+
+Curricula
+  FRP OOO «Физика» 7–9, базовый уровень (2025)   https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf   80047c7ae0fe2a3e
+  FRP SOO «Физика» 10–11, базовый уровень (2025) https://edsoo.ru/wp-content/uploads/2025/07/2025_soo_frp_fizika_10_11_baz.pdf  cf07842f1c6784a9
+  AQA AS and A-level Physics 7407/7408, v1.3     https://filestore.aqa.org.uk/resources/physics/specifications/AQA-7407-7408-SP-2015.PDF  32a556da85fa0928
+  AP Physics 1 CED                               https://apcentral.collegeboard.org/media/pdf/ap-physics-1-course-and-exam-description.pdf  c994fc72062e1138
+  AP Physics 2 CED                               https://apcentral.collegeboard.org/media/pdf/ap-physics-2-course-and-exam-description.pdf  81719f7fb35add12
+  (the FRP, AQA and AP 2 files are byte-identical to EX4's: the same sha256 prefixes)
+
+Prior art (PhET model notes, raw.githubusercontent.com/phetsims/<repo>/main/doc/<file>)
+  balancing-act                  implementation-notes.md a4db9e5e02a00008
+  balancing-act                  model.md               777b716b50c28c7e
+  bending-light                  implementation-notes.md 1fbc90fd7c6e831e
+  bending-light                  model.md               549b8eaeb3340ec7
+  faradays-electromagnetic-lab   implementation-notes.md 987c75a8bec0f4bf
+  faradays-electromagnetic-lab   model.md               ded7876804f4ef4e
+  faradays-law                   implementation-notes.md c79e2405c1e77635
+  faradays-law                   model.md               d567c100592c3b12
+  geometric-optics-basics        implementation-notes.md a6e57802c24d4922
+  geometric-optics-basics        model.md               2d3aad5266d7ab7e
+  geometric-optics               implementation-notes.md dff90d1d00d71a73
+  geometric-optics               model.md               6c6b656068188692
+  gravity-and-orbits             implementation-notes.md f0e28a1787798f97
+  gravity-and-orbits             model.md               3bc9e84c1c9bf674
+  keplers-laws                   implementation-notes.md 4db1e7da72497152
+  keplers-laws                   model.md               3829adb07c16b8ca
+  masses-and-springs-basics      implementation-notes.md 27b27f02d0404061
+  masses-and-springs-basics      model.md               be065bdf71237bd5
+  masses-and-springs             implementation-notes.md c5018c589239faf3
+  masses-and-springs             model.md               3552566655c8eee3
+  my-solar-system                implementation-notes.md 9bfe60f4cfef2a85
+  my-solar-system                model.md               d749330587907309
+  pendulum-lab                   implementation-notes.md ae68f5c39bec75ea
+  pendulum-lab                   model.md               710fb2c9b0b0c368
+  wave-interference              implementation-notes.md db9be16ce0727702
+  wave-interference              model.md               499914d4fbc537c3
+
+Kits and data
+  NASA Moon fact sheet     https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html   a468979dfb4179e3
+  NASA Earth fact sheet    https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html  1b06e3ec31249d06
+  LD shop 35207  https://www.leybold-shop.com/en/35207   530eb95d1102f10d   Helical spring 10 N/m
+  LD shop 35210  https://www.leybold-shop.com/en/35210   aecb92f611059017   Helical spring, 3 N/m
+  LD shop 35211  https://www.leybold-shop.com/en/35211   f67d12e2f86ff5ed   Helical spring, 2.7 N/m
+  LD shop 35212  https://www.leybold-shop.com/en/35212   af7f3d9577d2dbac   Helical spring, 32 N/m
+  LD shop 34600  https://www.leybold-shop.com/en/34600   9631f0044fce6b4d   Torsion pendulum
+  LD shop 34639  https://www.leybold-shop.com/en/34639   470f00d6d4b88ed3   Ball with pendulum suspension
+  LD shop 46985  https://www.leybold-shop.com/en/46985   fa89214e41b8bed5   Diaphragm with 4 double slits of different slit spacing
+  LD shop 46986  https://www.leybold-shop.com/en/46986   29f4bb9009497f25   Diaphragm with 5 multiple slits with different slit numbers
+  LD shop 46997  https://www.leybold-shop.com/en/46997   d7a381ee8ec92a89   Diaphragm with 3 diffraction objects
+  LD shop 46998  https://www.leybold-shop.com/en/46998   f366954280c5ae59   Diaphragm with ruled grating
+  LD shop 51012  https://www.leybold-shop.com/en/51012   24c10c36ad0970ac   Cylindrical bar magnets, pair
+  LD shop 51048  https://www.leybold-shop.com/en/51048   66cf3ae71d916535   Magnets, 35 mm diam., pair
+  LD shop 51050  https://www.leybold-shop.com/en/51050   46b7351b384dbba6   Bar magnet
+  LD shop 56221  https://www.leybold-shop.com/en/56221   925bbbbf36d73599   Mains coil, 500 turns
+  LD shop 35208  https://www.leybold-shop.com/en/35208   f1531a1d883b63aa   Helical spring 25 N/m
+  LD shop: 35209, 51011, 51013, 34640, 34641, 34210, 47210, 47240, 47241, 47250, 47251, 47252, 47254 returned «404 - Seite nicht gefunden»
+  LD shop's search (catalogsearch) returned a 404 page to an automated client: not used
+  Thorlabs product pages (objectgroup 4114, 1123, 8396): a script-only page to an automated client, NOT OBTAINED
+
+Not obtained or not read (named for the implementation steps; no value taken from them)
+  the IB DP Physics guide (not public); a circular cylinder's drag correlation and a flat disc's C_d (E-OSC; White's
+  correlation used as an estimate, not read); JPL's mean elements of the Galilean moons (E-SAT); Moharam, Grann, Pommet
+  & Gaylord, JOSA A 12, 1068 (1995) (E-GR); soda-lime float glass and borosilicate 3.3 optical data, SCHOTT's colour
+  filter glass tables, a polariser sheet's k1, k2 curves, a colour chart's spectral reflectances, NIST's atomic lines
+  of Hg, Na, He (E-DATA); a published falling-magnet measurement, an NdFeB seller's sheet, the Cu-DHP conductivity
+  sheet (E-IND); friction handbooks, a dynamometer's sheet (E-RIG).

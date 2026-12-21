@@ -1,0 +1,38 @@
+.................F
+=================================== FAILURES ===================================
+_____________ test_a_steady_state_frame_against_its_second_method ______________
+
+    def test_a_steady_state_frame_against_its_second_method():
+        w, msgs = _world(ResonanceWorld, "resonance", damper="water", drive_mm=5.0)
+        f = min(w.positions, key=lambda x: abs(x - w.pk["f_peak"]))
+        w.advance(f)
+        fr, _ = w.frame()
+        m = fr["meas"]
+        ss = w.ss
+        assert m["X"] == pytest.approx(28.5, abs=0.1)
+        # the lag shown is the run's own first harmonic's, near the harmonic balance's at the peak
+        assert m["lag"] == pytest.approx(math.degrees(ss["lag"]), abs=1e-12)
+        assert abs(m["lag"] - math.degrees(w.o.harmonic_balance(2 * math.pi * f, w.Y)["lag"])) < 1.0
+        # the power shown is the disc's (the steady state's dissipation, review R-S12 N-1)
+        assert m["P"] == pytest.approx(-1e3 * ss["P_drag"], rel=1e-12)
+        checks = {mm["id"]: mm for mm, _b in msgs if mm.get("type") == "check"}
+        for cid in ("hb", "settled", "power"):
+            c = checks[cid]
+            assert (c["ok"] if "ok" in c else abs(c["rel"]) <= c["tol"]), (cid, c)
+        assert checks["power"]["tol"] == WD.TOL_POWER == 0.1 and checks["power"]["value"] < 1e-3
+        assert checks["power"]["value"] == pytest.approx(abs(ss["P_support"] + ss["P_drag"]) / abs(ss["P_drag"]), rel=1e-12)
+        # the disc's drag band (review R-S12, S-4): Keulegan & Carpenter's plates within 1.3× of this peak's KC
+        b = w.band
+        band = DC.plate_drag_ratio(b["kc"] / WD.KC_WINDOW, b["kc"] * WD.KC_WINDOW)
+        assert not b["below"] and b["ratio"] == (band["lo"], band["hi"])
+>       assert [round(x, 1) for x in b["X"]] == [13.3, 14.7] and [round(q, 2) for q in b["Q"]] == [1.93, 2.16]
+E       assert ([11.8, 17.5] == [13.3, 14.7]
+E         
+E         At index 0 diff: 11.8 != 13.3
+E         Use -v to get more diff)
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:271: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_a_steady_state_frame_against_its_second_method
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 17 passed in 11.81s

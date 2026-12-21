@@ -1,0 +1,15 @@
+.....................                                                    [100%]
+============================= slowest 8 durations ==============================
+5.61s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_the_earths_rotation_decides_the_outcome_per_site
+3.97s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_built_lab_ways
+3.67s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_lab_kepler_ways
+2.96s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_the_bench_is_a_bench_with_a_task_sheet
+1.56s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_built_atlases_end_with_every_check[explore]
+1.09s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_every_point_ends_with_every_check[explore]
+1.02s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_explore_readouts_are_null_until_their_event_and_the_story_stops
+0.75s call     visualizations/s11_satellites/tests/test_s11_satellites.py::test_over_the_mountain_comes_later_eastward_and_earlier_westward
+21 passed in 24.20s
+
+real	0m27.993s
+user	0m0.024s
+sys	0m0.024s

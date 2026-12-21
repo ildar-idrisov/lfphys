@@ -1,0 +1,18 @@
+....................F
+=================================== FAILURES ===================================
+__________________________ test_the_tank_s_estimates ___________________________
+
+    def test_the_tank_s_estimates():
+        """Review R-S12, S-5: the water unbounded, a tank 60 cm across with 20 cm of water above and below the disc: the
+        walls' speed-up 1.4 %, the images ~8·10⁻⁴ of the added mass, the waves' damping below 10⁻² of the drag's."""
+        w, _ = _world(ResonanceWorld, "resonance", damper="water", drive_mm=5.0)
+        t = w._tank()
+>       assert round(100 * t["walls"], 1) == 1.4 and 5e-4 < t["image"] < 1e-3 and t["waves"] < 1e-2
+E       assert (0.7 == 1.4)
+E        +  where 0.7 = round((100 * 0.006993006993006867), 1)
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:303: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_the_tank_s_estimates
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 20 passed in 14.02s

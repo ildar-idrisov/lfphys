@@ -1,0 +1,4 @@
+# yaml.safe_load of .github/workflows/pages.yml (2026-12-20). Run with the host's Python 3 and PyYAML: the image lfphys-viz has no
+# PyYAML; actionlint 1.7.7 (actionlint.txt, in Docker) parses the same file as YAML and as a workflow.
+yaml.safe_load: ok, jobs ['check', 'viz-tests', 'engine-tests', 'record', 'build', 'deploy']
+check job runs tests/test_site_parts.py: True

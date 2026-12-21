@@ -1,0 +1,7 @@
+# $ python3 /rev/scripts/re3_mutants.py --prefix S
+# (Docker lfphys-viz, CPU, --cpus 4 --cpuset-cpus 12-15 --memory 6g, the repository read-only at /lf; 2026-12-19)
+mutant                             unit tests   what it breaks
+S1_groups_swapped                  PASS (missed)  the groups 'triple_cross' and 'pair_pairs' exchanged (the world shows the groups)   [28 passed in 6.78s]
+S2_sinha_floor_on_delta            PASS (missed)  Sinha's flag relative to max delta instead of max P_ABC   [28 passed in 6.59s]
+S3_quality_lim_per_aperture        PASS (missed)  the quality ratios never flagged (division by a slit's near-zero amplitude)   [28 passed in 6.22s]
+exit 0

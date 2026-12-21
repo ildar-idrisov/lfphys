@@ -1,0 +1,67 @@
+== Closing a slit
+  r25   plug  kn0 -3.1840e-04 ± 1.22e-07 kn_max 4.6515e-04 far max 0.001166302 curve max 1.1777e-03 kf0(E0) None cAB/cA 0.002377056026728347 leak 0.00024869249550244155 t_end 14.4889 x_norm 0.0 share 0.784 res 1.7e-05/5.7e-05
+  r25   other kn0 -2.7637e-04 ± None kn_max 4.3525e-04 far max 0.0009731205 curve max 1.0899e-03 kf0(E0) -0.0003904771 cAB/cA 0.0023335473721385687 leak 0.000776479275692683 t_end 14.4889 x_norm 0.0 share 0.784 res 5.7e-05/8.4e-05
+  r25   front kn0 -7.7174e-04 ± 0.00041 kn_max 2.1401e-02 far max 0.09767715 curve max 9.7677e-02 kf0(E0) -0.03362833 cAB/cA 0.3020882571955839 leak 0.5690096156959239 t_end 37.8941 x_norm 0.0 share 0.784 res 0.0059/0.0056
+  r25   back  kn0 -1.0567e-02 ± 0.000287 kn_max 8.7053e-02 far max 0.1493334 curve max 2.2297e-01 kf0(E0) -0.03795981 cAB/cA 0.2752429356859737 leak 0.5563866513233602 t_end 41.4606 x_norm 0.0 share 0.784 res 0.0096/0.025
+  r5    plug  kn0 -5.1418e-04 ± 1.61e-06 kn_max 7.7649e-04 far max 0.001468936 curve max 1.4828e-03 kf0(E0) -0.0003750712 cAB/cA 0.0031986514689356232 leak None t_end 13.5973 x_norm 0.0 share 0.7493 res 1.7e-05/5.7e-05
+  r5    other kn0 -2.4710e-04 ± None kn_max 4.8144e-04 far max 0.0008241348 curve max 9.7737e-04 kf0(E0) -0.0005419518 cAB/cA 0.0021020670175889073 leak 0.0004091988702015663 t_end 13.5973 x_norm 0.0 share 0.7493 res 5.7e-05/8.4e-05
+  r5    front kn0 -1.4403e-02 ± 0.000482 kn_max 4.5796e-02 far max 0.1591031 curve max 1.5910e-01 kf0(E0) -0.1591031 cAB/cA 0.18795981067840237 leak 0.40828697168479616 t_end 26.9717 x_norm 0.0 share 0.7493 res 0.0059/0.0056
+  r5    back  kn0 -4.9144e-02 ± 0.000427 kn_max 1.3701e-01 far max 0.1515507 curve max 1.5155e-01 kf0(E0) -0.1515507 cAB/cA 0.17875307399955287 leak 0.3844455622624637 t_end 24.0739 x_norm 0.0 share 0.7493 res 0.0096/0.025
+  black plug  kn0 -1.3059e-04 ± 2.66e-07 kn_max 3.5209e-04 far max 0.0007027874 curve max 9.6828e-04 kf0(E0) -0.0003740188 cAB/cA 0.0011643096568236234 leak 0.019000478850758184 t_end 12.7057 x_norm 0.0 share 0.8199 res 1.7e-05/5.7e-05
+  black other kn0 +1.3854e-03 ± None kn_max 1.6325e-03 far max 0.004676219 curve max 4.7771e-03 kf0(E0) -0.0007588039 cAB/cA 0.006873382536183265 leak 0.01403814818364804 t_end 13.2629 x_norm 0.0 share 0.8199 res 5.7e-05/8.4e-05
+  black front kn0 +5.3189e-03 ± 4.61e-06 kn_max 5.5010e-03 far max 0.007628994 curve max 7.6290e-03 kf0(E0) None cAB/cA None leak 0.3502462623495468 t_end 13.5973 x_norm 0.0 share 0.8199 res 0.0059/0.0056
+  black back  kn0 +5.2583e-03 ± 7.26e-06 kn_max 6.2007e-03 far max None curve max 7.2570e-03 kf0(E0) None cAB/cA None leak 0.3507120023249055 t_end 12.9286 x_norm 0.0 share 0.8199 res 0.0096/0.025
+  masks/own plug, reflecting: near ['46.0', '187.1', '59.0', '176.5'] far ['83.7', '128.0', '108.3', '103.2']
+  masks kn_max 0.0214–0.137 far 0.0977–0.159
+  reflecting plugs kn_max 0.000465–0.000776 far 0.00117–0.00147
+  masks cAB/cA 0.179–0.302 plugs 0.00238–0.0032 leak masks 0.384–0.569
+  black front: kn_max 5.501e-03 = 15.6 x its plug; leak 0.3502462623495468; far shown at 3 of 7 (kf0), 3 (kf_max)
+  black back: kn_max 6.201e-03 = 17.6 x its plug; leak 0.3507120023249055; far shown at 0 of 7 (kf0), 0 (kf_max)
+  t_end masks 24.1–41.5 plugs (own, other) 12.7–14.5
+  S1 curve k0 min -1.178e-03 at 0.89, max 7.566e-04 at 1.13; kf0(E0) None; kint0 -9.699482e-05; parseval {'P_dev': 7.67e-06, 'k_dev': 2.88e-08}
+  S1 dist: L [3.25, 4.0, 6.0, 8.0, 12.0, 16.0, 24.0, 32.0, 48.0, 64.0]; k0 ['3.37e-05', '-0.000169', '0.000206', '-0.000318', '0.000342', '0.00147', '-0.000398', '-0.000454', '-0.000313', '-0.00025']; sign changes 5; |k0| max/min 43.8; x_norm None
+== Wall
+  V0 1.5: far max over w 0.000907–0.000964
+  V0 2.5: far max over w 0.00111–0.00117
+  V0 3.5: far max over w 0.00131–0.00134
+  V0 5: far max over w 0.00147–0.00147
+  kn0 range -0.000514–6.46e-06
+  ('1.5', '0.8'): kn0 +6.4613e-06 x_norm 0.0 share 0.5968 kn_max 4.2633e-04 leak 2.460717335610589 t_end 13.4858
+  ('1.5', '1.6'): kn0 -2.8835e-04 x_norm 0.0 share 0.7636 kn_max 2.8835e-04 leak 0.06634703340377883 t_end 15.3806
+  ('1.5', '3.2'): kn0 -1.6288e-04 x_norm 0.75 share 1.0 kn_max 2.7997e-04 leak None t_end 35.2192
+  ('2.5', '0.8'): kn0 -2.0728e-04 x_norm 0.0 share 0.8929 kn_max 4.3717e-04 leak 0.1164578776430039 t_end 13.5973
+  ('2.5', '1.6'): kn0 -3.1840e-04 x_norm 0.0 share 0.784 kn_max 4.6515e-04 leak 0.00024869249550244155 t_end 14.4889
+  ('2.5', '3.2'): kn0 -1.6886e-04 x_norm 0.75 share 1.0 kn_max 3.8434e-04 leak None t_end 35.6651
+  ('3.5', '0.8'): kn0 -3.7435e-04 x_norm 0.0 share 0.8819 kn_max 4.4603e-04 leak 0.011869640900006447 t_end 13.4858
+  ('3.5', '1.6'): kn0 -3.6410e-04 x_norm 0.0 share 0.7633 kn_max 6.3411e-04 leak None t_end 13.3744
+  ('3.5', '3.2'): kn0 -1.2061e-04 x_norm 0.875 share 1.0 kn_max 5.1575e-04 leak None t_end 26.1915
+  ('5', '0.8'): kn0 -4.8169e-04 x_norm 0.0 share 0.8705 kn_max 5.4641e-04 leak 0.0007465716029161449 t_end 13.3744
+  ('5', '1.6'): kn0 -5.1418e-04 x_norm 0.0 share 0.7493 kn_max 7.7649e-04 leak None t_end 13.5973
+  ('5', '3.2'): kn0 -1.1514e-04 x_norm 0.875 share 1.0 kn_max 5.1564e-04 leak None t_end 14.7118
+  V0 1.5: thickness spread 6.3 %
+  V0 2.5: thickness spread 5.2 %
+  V0 3.5: thickness spread 2.2 %
+  V0 5: thickness spread 0.2 %
+== Width
+  a 0.5: kn_max 1.520e-03 far max 0.006793632 ratio 0.0149–0.142 (12 of 13) x_norm 0.0 share 0.4297 far_share min 1.0
+  a 0.75: kn_max 4.618e-04 far max 0.002661843 ratio 0.0168–0.0974 (13 of 13) x_norm 0.0 share 0.5651 far_share min 1.0
+  a 1: kn_max 8.766e-05 far max 0.001532478 ratio 0.0247–0.0863 (12 of 13) x_norm 0.0 share 1.0 far_share min 1.0
+  a 1.25: kn_max 1.797e-04 far max 0.001174775 ratio 0.0468–0.0915 (12 of 13) x_norm 0.0 share 0.53 far_share min 1.0
+  a 1.5: kn_max 2.703e-04 far max 0.002722324 ratio 0.0549–0.388 (13 of 13) x_norm 0.0 share 0.6636 far_share min 0.3606
+  a 1.75: kn_max 1.896e-04 far max 0.002877731 ratio 0.0588–0.412 (12 of 13) x_norm 0.0 share 0.9565 far_share min 0.5672
+  a 2: kn_max 1.343e-04 far max 0.001744173 ratio 0.0625–0.264 (11 of 13) x_norm 0.0 share 0.9528 far_share min 0.6585
+== Window
+  width 0.5: [('0', '0.105', '0.0058', '0.00478', '0.975', 0.0), ('0.6', '0.0326', '0.00393', '0.00393', '0.967', 0.0), ('1', '0.0167', '0.00316', '0.00334', '0.96', 0.0), ('1.5', '0.00792', '0.00249', '0.00269', '0.949', 0.0), ('2', '0.00403', '0.00206', '0.00213', '0.935', 0.0), ('3', '0.00121', '0.00167', '0.0013', '0.893', 0.0), ('4.5', None, '0.000855', '0.0005', None, 0.0)]
+  width 1: [('0', '1.12', '0.00543', '0.00453', '0.728', 0.0), ('0.6', '0.882', '0.00885', '0.00999', '0.966', 0.0), ('1', '0.346', '0.00619', '0.00299', '0.937', 0.0), ('1.5', '0.0962', '0.00273', '0.00226', '0.891', 0.0), ('2', '0.0324', '0.00179', '0.00165', '0.834', 0.0), ('3', '0.00546', '0.00108', '0.00103', None, 0.0), ('4.5', '0.000592', '0.000455', '0.000395', None, 0.0)]
+  width 2: [('0', '1.69', '0.00592', '0.00612', '1.37', 0.0), ('0.6', '1.51', '0.00228', '0.0016', '1.32', 1.4), ('1', '1.11', '0.00609', '0.00634', '1.1', 0.0), ('1.5', '0.338', '0.00322', '0.00208', '1.75', 0.0), ('2', '0.104', '0.00156', '0.00176', None, 0.0), ('3', '0.0149', '0.000913', '0.00133', None, 0.0), ('4.5', '0.00135', '0.00042', '0.00065', None, 0.0)]
+== the normaliser (W3-2): points with a dark centre, shares
+  far share width ['1.5']: min 0.3606; theta of the central max {0.0}
+  far share width ['1.75']: min 0.5672; theta of the central max {0.0}
+  far share width ['2']: min 0.6585; theta of the central max {0.0}
+  far share window ['0', '0.5']: min 0.991; theta of the central max {0.0}
+  far share window ['0.6', '1']: min 0.69; theta of the central max {0.0}
+  far share window ['1', '1']: min 0.4172; theta of the central max {0.0}
+  far share window ['1', '2']: min 0.5365; theta of the central max {0.0}
+  far share window ['1.5', '2']: min 0.4447; theta of the central max {0.0}
+  dark centres 5: [('wall', ['1.5', '3.2'], 0.75), ('wall', ['2.5', '3.2'], 0.75), ('wall', ['3.5', '3.2'], 0.875), ('wall', ['5', '3.2'], 0.875), ('window', ['0.6', '2'], 1.4)]
+  central max below the core's largest value at 29 points: 0.317–0.957

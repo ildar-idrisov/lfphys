@@ -1,0 +1,136 @@
+#    4490 s  wall_3.5_3.2 dt done
+#    5223 s  closing_front_r5 dt done
+#    5604 s  closing_front_r25 grid done
+#    5640 s  closing_back_r25 grid done
+#    5892 s  wall_1.5_3.2 dt done
+#    5940 s  wall_2.5_3.2 dt done
+#    6969 s  width_2 dt done
+#    7132 s  closing_front_r25 dt done
+#    7278 s  closing_back_r25 dt done
+#    7888 s  width_2 base done
+#    8485 s  width_2 faces done
+#    9197 s  width_1.5 dt done
+#    9355 s  closing_back_r5 dt done
+#    9509 s  closing_front_r5 grid done
+#    9751 s  closing_back_r25 base done
+#   10236 s  closing_back_r5 grid done
+#   10647 s  closing_back_r25 faces done
+#   10860 s  closing_front_r25 base done
+#   11358 s  closing_front_r25 faces done
+#   11384 s  wall_2.5_3.2 base done
+#   12128 s  closing_plug_r25 dt done
+#   12335 s  wall_2.5_3.2 faces done
+#   12335 s  closing_plug_r5 dt done
+#   12418 s  wall_1.5_3.2 base done
+#   12589 s  wall_1.5_3.2 faces done
+#   12927 s  closing_plug_black dt done
+#   13295 s  closing_other_r25 dt done
+#   13499 s  closing_other_black dt done
+#   13619 s  closing_other_r5 dt done
+#   13666 s  width_0.5 dt done
+#   14513 s  closing_back_black dt done
+#   14550 s  closing_front_black dt done
+#   14556 s  wall_5_3.2 dt done
+#   14624 s  window_0.6_1 dt done
+#   15220 s  window_1_1 dt done
+#   15418 s  window_1_2 dt done
+#   15551 s  wall_3.5_3.2 base done
+#   15946 s  closing_front_r5 base done
+#   15983 s  closing_front_r5 faces done
+#   16328 s  width_0.5 grid done
+#   16338 s  closing_back_r5 faces done
+#   16574 s  closing_other_black grid done
+#   16609 s  closing_back_r5 base done
+#   17026 s  wall_3.5_3.2 faces done
+#   17195 s  closing_back_black grid done
+#   17226 s  closing_front_black grid done
+#   17669 s  window_0.6_1 grid done
+#   17718 s  window_1_2 grid done
+#   17733 s  closing_plug_r25 base done
+#   17793 s  width_1.5 base done
+#   17834 s  width_1.5 faces done
+#   17904 s  closing_plug_r25 faces done
+#   18267 s  closing_plug_r5 base done
+#   18270 s  closing_plug_r5 faces done
+#   18292 s  closing_plug_black base done
+#   18707 s  closing_plug_black faces done
+#   18861 s  closing_other_r5 faces done
+#   18875 s  closing_other_r25 base done
+#   18936 s  closing_other_r5 base done
+#   18940 s  closing_other_r25 faces done
+#   19157 s  closing_other_black base done
+#   19433 s  closing_other_black faces done
+#   19453 s  closing_front_black base done
+#   19474 s  closing_front_black faces done
+#   19505 s  width_0.5 base done
+#   19657 s  width_0.5 faces done
+#   19771 s  closing_back_black base done
+#   19934 s  closing_back_black faces done
+#   20092 s  wall_5_3.2 base done
+#   20335 s  window_0.6_1 faces done
+#   20350 s  window_0.6_1 base done
+#   20421 s  wall_5_3.2 faces done
+#   20425 s  window_1_1 faces done
+#   20449 s  window_1_1 base done
+#   20480 s  window_1_2 base done
+#   20574 s  window_1_2 faces done
+# r03_w_floor2.py (RB1 R03, processing of R-W3; Docker lfphys-viz, CPU, one FFT thread per process); 76 runs, wall 20574 s, 9 processes
+# columns: the largest change, over the axis energies (and for kappa_far also the curve's energies), of kappa_far at theta = 0 (k0) and over |theta| <= 30 deg (k30), of eps(0)'s four groups / |A_ABC|^2 (grp) and of |c_T| / |A_ABC| (amp, the eight connected amplitudes) at theta = 0, for each variation: dt (E0 dt 0.1 -> 0.05), faces (+lambda/8), grid (the next finer grid; '-' not run: S1's term), taper (6 lambda against 4: the line's truncation; S1's term where larger)
+# thresholds (thr): 10 x (4/3 dt + faces + max(grid, S1) + max(taper, S1 line) + S1 rest), at least S1's, rounded up to two digits; thr0 = the largest of k0's, grp's and amp's; thr30 = k30's
+point                     grid  t_end  max|kf| centre |      k0 dt     k30 dt   k0 faces  k30 faces    k0 grid   k30 grid   k0 taper  k30 taper |    grp dt    amp dt  grp grid  amp grid |  thr k0 thr grp thr amp    thr0   thr30  ok  cpu s
+closing_plug_r25       405x480  14.49 1.18e-03   True |   3.98e-07   2.82e-06   1.22e-07   1.41e-07          -          -   2.20e-07   3.84e-07 |  3.27e-07  2.58e-07         -         - | 1.3e-05 1.3e-05 4.1e-05 4.1e-05 5.7e-05 yes   5398
+closing_plug_r5        405x480  13.60 1.48e-03   True |   6.89e-07   6.89e-07   8.46e-08   1.02e-07          -          -   2.36e-07   4.64e-07 |  6.24e-07  5.35e-07         -         - | 1.7e-05 1.5e-05 5.6e-05 5.6e-05 5.7e-05 yes   4918
+closing_plug_black     405x480  12.71 9.68e-04   True |   3.90e-07   3.90e-07   8.94e-09   9.09e-09          -          -   4.96e-07   1.48e-06 |  3.69e-07  2.45e-06         -         - | 1.3e-05 1.3e-05 0.00095 0.00095 5.7e-05 yes   4883
+closing_other_r25      405x480  14.49 1.09e-03   True |   4.50e-07   2.53e-06   1.23e-08   6.24e-08          -          -   1.66e-07   3.30e-07 |  3.54e-07  2.60e-07         -         - | 1.3e-05 1.3e-05 4.1e-05 4.1e-05 5.7e-05 yes   4949
+closing_other_r5       405x480  13.60 9.77e-04   True |   2.83e-07   4.20e-07   2.07e-08   3.87e-08          -          -   1.21e-07   2.19e-07 |  2.84e-07  3.14e-07         -         - | 1.3e-05 1.3e-05 5.3e-05 5.3e-05 5.7e-05 yes   4430
+closing_other_black    405x480  13.26 4.78e-03   True |   3.06e-06   3.06e-06   7.98e-08   7.98e-08   3.22e-07   1.12e-06   1.11e-06   2.86e-06 |  3.00e-06  2.34e-06  2.59e-07  4.72e-06 | 5.7e-05 5.4e-05 0.00098 0.00098 8.4e-05 yes   6484
+closing_front_r25      405x490  37.78 9.77e-02   True |   4.04e-04   4.04e-04   1.44e-07   3.69e-07   2.69e-06   5.96e-06   2.74e-06   9.14e-06 |  3.12e-04  3.01e-04  3.25e-06  5.47e-06 |  0.0055  0.0043  0.0042  0.0055  0.0056 yes  19786
+closing_front_r5       405x490  26.75 1.59e-01   True |   2.46e-04   2.46e-04   1.44e-07   3.93e-07   5.31e-06   6.61e-06   9.20e-07   1.18e-05 |  4.37e-04  3.09e-04  3.69e-06  2.86e-06 |  0.0034  0.0059  0.0042  0.0059  0.0035 yes  13901
+closing_front_black    405x490  13.37 7.63e-03   True |   2.29e-06   2.29e-06   2.63e-09   1.40e-08   3.86e-07   6.79e-07   9.76e-07   1.91e-06 |  2.80e-06  2.61e-05  1.47e-07  5.65e-06 | 4.5e-05 5.2e-05  0.0015  0.0015 5.9e-05 yes   6793
+closing_back_r25       405x480  41.35 2.23e-01   True |   4.31e-04   1.05e-03   2.59e-07   5.52e-07   4.75e-05   2.25e-04   1.55e-04   8.21e-04 |  3.38e-04  3.19e-04  4.41e-05  7.08e-05 |  0.0078   0.007  0.0074  0.0078   0.025 yes  20404
+closing_back_r5        405x480  24.07 1.52e-01   True |   2.33e-04   3.82e-04   2.44e-07   4.46e-07   8.69e-05   2.52e-04   3.65e-04   1.10e-03 |  3.90e-04  3.41e-04  8.57e-05  5.87e-05 |  0.0077  0.0096  0.0071  0.0096   0.019 yes  10695
+closing_back_black     405x480  12.82 7.26e-03   True |   2.13e-06   2.25e-06   2.33e-08   2.34e-08   1.80e-05   5.07e-05   5.91e-05   1.59e-04 |  2.71e-06  2.63e-05  1.38e-05  2.16e-05 | 0.00081 0.00045  0.0021  0.0021  0.0022 yes   6092
+width_0.5              315x315  15.38 6.81e-03   True |   2.37e-06   2.37e-06   2.43e-07   2.43e-07   5.21e-07   8.13e-07   5.44e-06   5.68e-06 |  2.20e-06  5.92e-05  3.52e-07  8.83e-05 | 9.5e-05   8e-05   0.023   0.023 0.00011 yes   3459
+width_1.5              375x360  24.85 3.61e-03   True |   1.76e-05   1.76e-05   3.71e-07   3.71e-07          -          -   5.30e-07   3.97e-06 |  1.66e-05  9.47e-06         -         - | 0.00025 0.00024 0.00033 0.00033 0.00029 yes   6265
+width_2                405x392  44.14 2.53e-03   True |   6.57e-06   6.57e-06   2.79e-07   3.07e-07          -          -   1.63e-06   5.47e-06 |  4.48e-06  2.61e-06         -         - | 0.00012 7.5e-05 0.00051 0.00051 0.00016 yes  13628
+wall_1.5_3.2           405x480  35.22 1.02e-03   True |   3.96e-07   4.22e-06   1.09e-07   1.47e-07          -          -   1.94e-07   3.68e-07 |  2.72e-07  1.60e-07         -         - | 1.3e-05 1.3e-05 3.9e-05 3.9e-05 7.5e-05 yes  12033
+wall_2.5_3.2           405x480  35.55 1.19e-03   True |   4.52e-07   6.50e-06   8.35e-08   1.60e-07          -          -   2.32e-07   4.94e-07 |  3.74e-07  2.62e-07         -         - | 1.3e-05 1.3e-05 4.6e-05 4.6e-05 0.00011 yes  11976
+wall_3.5_3.2           405x480  26.19 1.34e-03   True |   5.22e-07   9.00e-07   8.95e-08   1.28e-07          -          -   2.42e-07   5.09e-07 |  4.86e-07  3.64e-07         -         - | 1.4e-05 1.3e-05   5e-05   5e-05 5.7e-05 yes   8887
+wall_5_3.2             405x480  14.71 1.49e-03   True |   9.98e-07   9.98e-07   7.92e-08   1.15e-07          -          -   2.45e-07   5.02e-07 |  6.44e-07  6.04e-07         -         - | 2.1e-05 1.6e-05   6e-05   6e-05 5.7e-05 yes   4554
+window_0.6_1           343x567  12.71 9.05e-03   True |   8.32e-06   8.32e-06   3.12e-07   3.12e-07   1.50e-06   3.04e-06   9.24e-06   2.19e-05 |  7.66e-06  1.63e-04  1.15e-06  1.65e-05 | 0.00023  0.0002  0.0027  0.0027 0.00037 yes   5557
+window_1_1             343x567  12.59 7.78e-03   True |   3.90e-06   8.99e-06   3.00e-07   4.11e-07          -          -   5.22e-06   1.36e-05 |  3.52e-06  2.61e-04         -         - | 0.00011 9.5e-05   0.004   0.004 0.00027 yes   4188
+window_1_2             343x567  12.71 6.27e-03   True |   4.90e-06   5.12e-06   5.31e-07   5.31e-07   1.35e-06   1.94e-06   8.89e-06   2.02e-05 |  3.92e-06  1.48e-04  7.70e-07  3.19e-05 | 0.00018 0.00013  0.0029  0.0029  0.0003 yes   6211
+
+# the screens' thresholds (the largest over their points): RES_FAR_SCREEN of viz.py
+  closing  plug   theta = 0: 0.00095 (closing_plug_black)   |theta| <= 30: 5.7e-05 (closing_plug_r25)
+  closing  other  theta = 0: 0.00098 (closing_other_black)   |theta| <= 30: 8.4e-05 (closing_other_black)
+  closing  front  theta = 0: 0.0059 (closing_front_r5)   |theta| <= 30: 0.0056 (closing_front_r25)
+  closing  back   theta = 0: 0.0096 (closing_back_r5)   |theta| <= 30: 0.025 (closing_back_r25)
+  width           theta = 0: 0.023 (width_0.5)   |theta| <= 30: 0.00029 (width_1.5)
+  wall            theta = 0: 6e-05 (wall_5_3.2)   |theta| <= 30: 0.00011 (wall_2.5_3.2)
+  window          theta = 0: 0.004 (window_1_1)   |theta| <= 30: 0.00037 (window_0.6_1)
+
+# the ratios of the groups' and the amplitudes' changes to kappa_far(0)'s (dt): the largest over the points
+  closing_plug_r25     d kappa0  3.31e-07  d groups  3.27e-07 (  0.99 x)  d amps  2.58e-07 (  0.78 x)  near: kn0 -3.1840e-04 (x_norm +0.000), d kn0 (dt) 3.10e-08
+  closing_plug_r5      d kappa0  6.30e-07  d groups  6.24e-07 (  0.99 x)  d amps  5.35e-07 (  0.85 x)  near: kn0 -5.1418e-04 (x_norm +0.000), d kn0 (dt) 4.03e-07
+  closing_plug_black   d kappa0  3.77e-07  d groups  3.69e-07 (  0.98 x)  d amps  2.45e-06 (  6.50 x)  near: kn0 -1.3059e-04 (x_norm +0.000), d kn0 (dt) 6.76e-08
+  closing_other_r25    d kappa0  3.60e-07  d groups  3.54e-07 (  0.98 x)  d amps  2.60e-07 (  0.72 x)  near: kn0 -2.7637e-04 (x_norm +0.000), d kn0 (dt) 1.48e-07
+  closing_other_r5     d kappa0  2.81e-07  d groups  2.84e-07 (  1.01 x)  d amps  3.14e-07 (  1.12 x)  near: kn0 -2.4710e-04 (x_norm +0.000), d kn0 (dt) 1.09e-07
+  closing_other_black  d kappa0  3.03e-06  d groups  3.00e-06 (  0.99 x)  d amps  2.34e-06 (  0.77 x)  near: kn0 +1.3854e-03 (x_norm +0.000), d kn0 (dt) 1.76e-06
+  closing_front_r25    d kappa0  1.68e-04  d groups  3.12e-04 (  1.86 x)  d amps  3.01e-04 (  1.80 x)  near: kn0 -7.7174e-04 (x_norm +0.000), d kn0 (dt) 1.03e-04
+  closing_front_r5     d kappa0  2.38e-04  d groups  4.37e-04 (  1.84 x)  d amps  3.09e-04 (  1.30 x)  near: kn0 -1.4403e-02 (x_norm +0.000), d kn0 (dt) 1.19e-04
+  closing_front_black  d kappa0  2.29e-06  d groups  2.80e-06 (  1.23 x)  d amps  2.61e-05 ( 11.42 x)  near: kn0 +5.3189e-03 (x_norm +0.000), d kn0 (dt) 1.14e-06
+  closing_back_r25     d kappa0  1.60e-04  d groups  3.38e-04 (  2.11 x)  d amps  3.19e-04 (  1.99 x)  near: kn0 -1.0567e-02 (x_norm +0.000), d kn0 (dt) 7.07e-05
+  closing_back_r5      d kappa0  2.24e-04  d groups  3.90e-04 (  1.74 x)  d amps  3.41e-04 (  1.52 x)  near: kn0 -4.9144e-02 (x_norm +0.000), d kn0 (dt) 1.06e-04
+  closing_back_black   d kappa0  2.13e-06  d groups  2.71e-06 (  1.28 x)  d amps  2.63e-05 ( 12.39 x)  near: kn0 +5.2583e-03 (x_norm +0.000), d kn0 (dt) 1.80e-06
+  width_0.5            d kappa0  2.31e-06  d groups  2.20e-06 (  0.95 x)  d amps  5.92e-05 ( 25.57 x)  near: kn0 +2.8908e-04 (x_norm +0.000), d kn0 (dt) 6.16e-07
+  width_1.5            d kappa0  1.68e-05  d groups  1.66e-05 (  0.99 x)  d amps  9.47e-06 (  0.56 x)  near: kn0 +2.7009e-04 (x_norm +0.000), d kn0 (dt) 4.81e-07
+  width_2              d kappa0  4.45e-06  d groups  4.48e-06 (  1.01 x)  d amps  2.61e-06 (  0.59 x)  near: kn0 +1.9209e-05 (x_norm +0.000), d kn0 (dt) 5.93e-08
+  wall_1.5_3.2         d kappa0  2.71e-07  d groups  2.72e-07 (  1.01 x)  d amps  1.60e-07 (  0.59 x)  near: kn0 -1.6288e-04 (x_norm +0.750), d kn0 (dt) 6.99e-09
+  wall_2.5_3.2         d kappa0  3.54e-07  d groups  3.74e-07 (  1.06 x)  d amps  2.62e-07 (  0.74 x)  near: kn0 -1.6886e-04 (x_norm +0.750), d kn0 (dt) 1.11e-07
+  wall_3.5_3.2         d kappa0  4.91e-07  d groups  4.86e-07 (  0.99 x)  d amps  3.64e-07 (  0.74 x)  near: kn0 -1.2061e-04 (x_norm +0.875), d kn0 (dt) 2.43e-08
+  wall_5_3.2           d kappa0  6.52e-07  d groups  6.44e-07 (  0.99 x)  d amps  6.04e-07 (  0.93 x)  near: kn0 -1.1514e-04 (x_norm +0.875), d kn0 (dt) 3.66e-08
+  window_0.6_1         d kappa0  8.18e-06  d groups  7.66e-06 (  0.94 x)  d amps  1.63e-04 ( 19.87 x)  near: kn0 +9.9924e-03 (x_norm +0.000), d kn0 (dt) 7.85e-07
+  window_1_1           d kappa0  3.85e-06  d groups  3.52e-06 (  0.91 x)  d amps  2.61e-04 ( 67.72 x)  near: kn0 +2.2859e-03 (x_norm +0.000), d kn0 (dt) 1.62e-07
+  window_1_2           d kappa0  3.86e-06  d groups  3.92e-06 (  1.02 x)  d amps  1.48e-04 ( 38.48 x)  near: kn0 -9.8059e-04 (x_norm +0.000), d kn0 (dt) 4.87e-06
+exit 0

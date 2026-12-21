@@ -123,10 +123,17 @@
    {
     "system": "IB-2025",
     "topic": "A.2"
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.6.1.1"
    }
   ],
   "batch": "AB4",
-  "state": "planned"
+  "state": "planned",
+  "related": [
+   "s12_oscillations"
+  ]
  },
  {
   "id": "S05",
@@ -349,6 +356,10 @@
    {
     "system": "AP1",
     "unit": 2
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.7.2.4"
    }
   ],
   "related": [
@@ -383,10 +394,21 @@
    {
     "system": "IB-2025",
     "topic": "C.1"
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.6.1.3"
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.6.1.4"
    }
   ],
   "batch": "AB4",
-  "state": "planned"
+  "state": "planned",
+  "related": [
+   "s04_circular_motion"
+  ]
  },
  {
   "id": "S13",
@@ -1630,6 +1652,9 @@
   "title": "Higher-order interference in real slits: Sorkin's κ for matter waves with thick slits, and tunnelling through the wall as a third path",
   "rank": 3,
   "status": "hypothesis",
+  "related": [
+   "u32_double_slit"
+  ],
   "batch": "RB1",
   "state": "planned"
  },

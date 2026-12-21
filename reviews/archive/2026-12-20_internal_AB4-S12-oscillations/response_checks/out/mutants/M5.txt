@@ -1,0 +1,22 @@
+.F
+=================================== FAILURES ===================================
+_______________________ test_the_thread_has_its_own_mass _______________________
+
+    def test_the_thread_has_its_own_mass():
+        """Review R-S12, S-1: the thread from the pivot to the knot is polyamide (assumed, 1140 kg/m³) 0.3 mm thick, LD's
+        ball's steel wire 7850 kg/m³; the engine's suspension carries its mass: the small swing's period shortened by
+        the README's 100 ppm (steel) and 1127 ppm (wood) at 1 m (with the thread's own buoyancy and air carried)."""
+        for b, rho in (("steel", 1140.0), ("wood", 1140.0), ("ld", 7850.0)):
+            P = kit.pendulum(b, 1.0, "moscow")
+>           assert P.suspension.mass == pytest.approx(rho * math.pi * 0.3e-3 ** 2 / 4 * 1.0, rel=1e-12)
+E           assert 9.168424000236454e-05 == 8.05818515645...e-05 ± 1.0e-12
+E             
+E             comparison failed
+E             Obtained: 9.168424000236454e-05
+E             Expected: 8.058185156457818e-05 ± 1.0e-12
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_the_thread_has_its_own_mass
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed in 0.69s

@@ -1,0 +1,20 @@
+# r03_w_sets.py --set t1conv (RB1 R03, step W3; Docker lfphys-viz, CPU, one FFT thread per process); wall 3074 s; energies E/E0 = 0.85, 1, 1.15
+# kn0: kappa on the screen at x = 0; kn_max: largest |kappa| over |x| <= d + a; kf0, kf_max: the far field at theta = 0 and the largest over |theta| <= 30 deg, per energy; cB/cA: the middle aperture's own amplitude over slit A's at theta = 0; res: the grid's resolution ratio (< 1 passes)
+variant            grid   t_end   res          kn0     kn_max    kf0@0.85       kf0@1    kf0@1.15 kfmax@0.85    kfmax@1 kfmax@1.15  cB/cA@1 left ok  cpu s
+VB0_h10         343x567  12.483  0.82  1.90427e-03 4.5324e-03  5.4345e-03  9.4249e-04 -3.3655e-03 5.4345e-03 1.9049e-03 3.3655e-03   1.1160    True    909
+VB0_h14         525x800  12.594  0.59  1.90421e-03 4.5342e-03  5.4344e-03  9.4294e-04 -3.3657e-03 5.4344e-03 1.9048e-03 3.3657e-03   1.1160    True   1626
+VB0_h10dt       343x567  12.427  0.82  1.90137e-03 4.5303e-03  5.4312e-03  9.4058e-04 -3.3638e-03 5.4312e-03 1.9038e-03 3.3638e-03   1.1160    True   2048
+VB1_h10         343x567  12.594  0.82  2.28588e-03 2.9898e-03  2.7470e-03  5.5481e-03  1.8053e-03 4.6997e-03 5.5481e-03 6.1916e-03   0.3456    True    958
+VB1_h14         525x800  12.706  0.59  2.28588e-03 2.9898e-03  2.7470e-03  5.5483e-03  1.8062e-03 4.7010e-03 5.5483e-03 6.1906e-03   0.3456    True   1744
+VB1_h10dt       343x567  12.538  0.82  2.28572e-03 2.9880e-03  2.7454e-03  5.5444e-03  1.8049e-03 4.6995e-03 5.5444e-03 6.1992e-03   0.3458    True   1698
+VB3_h10         343x567  12.483  0.82  1.21701e-04 1.0270e-03 -5.0393e-04  3.3020e-04 -3.1588e-04 1.0777e-03 8.6051e-04 4.2479e-04   0.0055    True   1093
+VB3_h14         525x800  12.706  0.59  1.21703e-04 1.0270e-03 -5.0396e-04  3.3033e-04 -3.1590e-04 1.0780e-03 8.6049e-04 4.2498e-04   0.0055    True   1447
+VB3_h10dt       343x567  12.483  0.82  1.21637e-04 1.0262e-03 -5.0323e-04  3.2986e-04 -3.1593e-04 1.0770e-03 8.5971e-04 4.2404e-04   0.0055    True   1183
+
+# differences against the reference variant of each group (absolute)
+  VB0_h14      vs VB0_h10     : kn0 -6.52e-08 (-3.4e-05 rel), kn_max  1.88e-06, far kf0 4.49e-07, far kf_max 1.72e-07 (largest over the energies)
+  VB0_h10dt    vs VB0_h10     : kn0 -2.90e-06 (-1.5e-03 rel), kn_max -2.11e-06, far kf0 3.32e-06, far kf_max 3.32e-06 (largest over the energies)
+  VB1_h14      vs VB1_h10     : kn0 -1.82e-09 (-8.0e-07 rel), kn_max -4.17e-09, far kf0 9.15e-07, far kf_max 1.35e-06 (largest over the energies)
+  VB1_h10dt    vs VB1_h10     : kn0 -1.62e-07 (-7.1e-05 rel), kn_max -1.75e-06, far kf0 3.77e-06, far kf_max 7.62e-06 (largest over the energies)
+  VB3_h14      vs VB3_h10     : kn0  1.53e-09 ( 1.3e-05 rel), kn_max  1.36e-08, far kf0 1.33e-07, far kf_max 2.61e-07 (largest over the energies)
+  VB3_h10dt    vs VB3_h10     : kn0 -6.44e-08 (-5.3e-04 rel), kn_max -8.21e-07, far kf0 7.05e-07, far kf_max 8.06e-07 (largest over the energies)

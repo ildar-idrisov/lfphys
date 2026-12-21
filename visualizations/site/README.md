@@ -15,14 +15,16 @@ This folder is not a Python package (`site` is a standard module's name): each s
 | `record.py` | the offline recorder: `--world ID` (repeatable), `--all`, `--stale`, `--rec ID` (no atlases), `--no-atlases`, `--out DIR` (default `visualizations/recordings/`, git-ignored), `--worker-mem-gb N`; after a world's recordings it builds its atlases (`atlas.py`) |
 | `atlas.py` | the atlases of the screens Explore and Lab work: `--world ID` (repeatable), `--atlas ID`, `--all`, `--stale`, `--out DIR` |
 | `fixtures.py` | what a browser test against a server needs, built now: `--out DIR [--world ID …]` (default the toy worlds `s98_atlas_toy` and `u96_lab_toy` of `tests/site_worlds`, found through `LFVIZ_EXTRA`, which it sets); serve `DIR` with `LFVIZ_RECORDINGS`. A server's player refuses a stale atlas (`expected`), so the committed fixture `tests/site_worlds/recordings/` serves only the player's Node tests |
-| `plan.py` | every (world, recording) and every (world, atlas) with its key and state (`present`, `stale`, `missing`) against a folder; `--matrix [--rerecord stale\|all]` prints the CI matrix (the world key covers the recordings' and the atlases' keys) |
+| `plan.py` | every (world, recording) and every (world, atlas) with its key and state (`present`, `stale`, `missing`) against a folder; `--matrix [--rerecord stale\|all]` prints the CI matrix (the world key covers the recordings' and the atlases' keys; a world of `SPLIT` is one entry per part, [CI](#ci)) |
+| `part.py` | one part of a split world: `--world ID --part recordings\|<atlas> --out DIR [--worker-mem-gb N] [--jobs N]` (the recordings as `record.py --no-atlases` makes them, or one atlas as `atlas.py --atlas` builds it under the same memory budget); `DIR/<world>/` must not hold an `index.json` yet |
+| `merge.py` | `--parts DIR --out DIR [--world ID …]`: the split worlds' parts (`DIR/<any>/<world>/`) merged into `DIR/<world>/` as one job of the whole world writes it; fails on a missing, doubled, stale or changed part (a file of another size or content, as far as its index, its manifest and its content-addressed name record it) and on a world over its target ([CI](#ci)) |
 | `build.py` | `--recordings DIR --out DIR --base /lfphys/`: the static site |
 | `check.py` | `SITE [--base /lfphys/] [--allow-missing]`: completeness and budgets of a built site; exit 1 on a failure |
 | `readme.py` | the catalogue sections of `README.md`, `README.ru.md` (every language of `LANGUAGES.md`); `--check`, `--print LANG` |
 | `news.py` | the «new» badge's list `player/assets/news.json`: its completeness against the registry (used by `check.py` and `tests/test_site_registry.py`), the build's dating of what is not public yet; run alone, the problems and what is new today ([The «new» badge](#the-new-badge)) |
 | `posters.mjs` | Playwright: `docs/images/<id>.jpg` (1200 px wide, JPEG, ≤ 150 kB) and `docs/images/posters.json` |
 | `../../.github/workflows/pages.yml` | the GitHub Actions workflow of the site (active since 2026-11-14) |
-| `site.json` | `{"published": true \| false, "url": "https://ildar-idrisov.github.io/lfphys/"}`: whether the public site is live, and where (the owner sets `published` on his go; `true` since the site's publication) |
+| `site.json` | `{"published": true \| false, "url": "https://ildar-idrisov.github.io/lfphys/"}`: whether the public site is live, and where (the owner sets `published` at the go to publish; `true` since the site's publication) |
 
 ## Recordings
 
@@ -248,14 +250,44 @@ tests `player/js/tests/*.test.mjs` in the `node:24` image — the JS decoder bit
 the fit's parity: integrator D15 —, the matrix), in parallel with
 `viz-tests` (the whole visualizations suite, three shards) and `engine-tests` (the engine's suite); `record` (after all
 three: one job per world, restored from the cache by the world's key, recorded on a miss on the CPU with
-`--memory=12g` — the recordings, then the world's atlases, in the same matrix entry — saved under the key also after a
-forced re-record), `build` (`build.py`, `check.py`, the smoke test
+`--memory=12g` — the recordings, then the world's atlases, in the same matrix entry — and saved under the key; a GitHub
+cache entry cannot be replaced, so after a forced re-record of a key already cached the save only warns and later runs
+restore the entry saved first; a world of `plan.SPLIT` in parts, below), `build` (`merge.py` for the split worlds, the
+tests of r01, r03 and r14 that read their built files (`-k built`), `build.py`, `check.py`, the smoke test
 `tests/browser/site_smoke.mjs` in EN and RU on the site served under `/lfphys/` by `python -m http.server`, every
 recording played), `deploy`. **Deployment is the owner's go:** a push to `main` checks, records and builds only; the
 `deploy` job runs only when the workflow is started by hand (Actions → pages → Run workflow) with `deploy: true`. Every
 action is pinned to a commit SHA, its tag in a comment, and the container images by digest. Pages (source "GitHub
 Actions") and the workflow are active since 2026-11-14 on the owner's go; `site.json` says whether the site is
 published, and so whether the README links to it.
+
+**Split worlds** (STATUS V57 (g), option C, 2026-12-20). A world whose one record job would come near the job's 340
+minutes is listed in `plan.SPLIT` (r01, r03, r14, u45; the measured minutes and the reasons are in its comment) and
+recorded in parts: one matrix entry `{world, part: "recordings", key, force}` and one per atlas `{world, part: <atlas>,
+key, force}`, all with the key `<world key>.<hash>` (`plan.part_key`: the hash is the first 8 hex digits of
+`part.py`'s sha256), so that a part is recorded again exactly when its world would be (the recordings' thinning counts
+the atlases' bytes) and when `part.py` changes (it sets an atlas part's memory budget, which decides the points
+refused for their memory; a GitHub cache entry cannot be replaced, so only a new key brings a change into the cache),
+while the whole worlds' keys stay the world keys. `part.py` records a part under the memory budget of the whole world's
+job (tested in subprocesses), into a folder that does not hold the world yet; its job caches it as
+`rec-<world>.<part>-<key>` (no cache key is a prefix of another: `actions/cache` restores a prefix-match of the key
+when it finds no exact one) and uploads it as `part-<world>.<part>`; a whole world keeps `rec-<world>-<key>` and
+`rec-<world>`. The build job downloads the parts without `merge-multiple` (each into `parts/<artifact>/`) and
+`merge.py` writes each split world into `rec/<world>/` as its whole job would have: the same files and the same
+index but for `made` and `cpu_s`, which differ between any two builds (`tests/test_site_parts.py` on the toy world
+`s98_atlas_toy`; end to end on `s03_projectile`, 1022 files, by the review's script `scripts/rfc_e2e.py` with its output
+in `response_checks/` of
+[`reviews/archive/2026-12-20_internal_site-record-split/`](../../reviews/archive/2026-12-20_internal_site-record-split/)).
+A missing, doubled, stale or changed part fails the merge — a file is checked against its size and content as far as
+the files record them: a recording's sha256 in its index, an atlas's base and pool sha256 in the manifest, and the 8
+hex digits of its sha256 in every atlas file's content-addressed name, the manifest's included —, and so does a world
+whose recordings and atlases are over the world's 12 MB target: `record.py` thins the recordings while the whole world
+is over it, which a recordings part recorded without its atlases cannot do (s46, 12.5 MB, stays whole). The matrix
+lists the longest jobs first (`plan.MINUTES`, measured CI minutes). GitHub's docs say that a matrix's jobs are created
+in its order and that the order matrix jobs run in is not guaranteed; that they start in the matrix's order as
+`max-parallel` frees a slot was observed in run 49668654829, not documented. In that order the record jobs end with
+the longest part (~129 minutes; at 8 at once the other jobs end by ~126); in another order later (at most ~229 minutes
+in 2000 random orders), every job still far within its 340 minutes.
 
 The smoke test checks that no request leaves `/lfphys/` and none goes to `/api/`, that the start page and an audience
 page render in EN and RU, that a recording plays (the timeline moves, the checks appear, the canvas is drawn), that

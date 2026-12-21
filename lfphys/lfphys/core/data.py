@@ -28,7 +28,8 @@ ABOUT = {
                    "(N-FK51A … N-SF66), crystalline MgF₂ and fused silica, MgF₂, SiO₂ and Ta₂O₅ films, gold, silver "
                    "and aluminium; the electric materials: "
                    "standard annealed copper, tungsten (resistivity, heat capacity, expansion, emittance) and the "
-                   "SIFERRIT N87 ferrite."),
+                   "SIFERRIT N87 ferrite; the Earth, the Moon and Jupiter (NASA's fact sheets; JPL's GM values of "
+                   "DE440 and JUP365) and the mean orbital elements of Jupiter's Galilean moons (JPL)."),
     "validity": T("values with the uncertainties of the source; the PDG 2026 edition differs in some lines (stated)"),
     "basis": ["PDG 2024: Phys. Rev. D 110, 030001", "NASA Mercury Fact Sheet (2024)",
               "Will, Living Rev. Relativ. 17, 4 (2014)", "Weisberg & Huang, ApJ 829, 55 (2016)",
@@ -38,7 +39,10 @@ ABOUT = {
               "IAU 2015 Resolution B3 (Prša et al., AJ 152, 41, 2016)",
               T("NIST Chemistry WebBook SRD 69: water at 0.101325 MPa (IAPWS-95, IAPWS 2008 viscosity)"),
               T("U.S. Standard Atmosphere 1976 (NOAA/NASA/USAF, NASA-TM-X-74335): dry air"),
-              T("optical materials: the sources of each entry in DATASETS")],
+              T("optical materials: the sources of each entry in DATASETS"),
+              "NASA NSSDCA, Earth, Moon, Jupiter and Jovian Satellite Fact Sheets (2023-2024)",
+              "JPL Solar System Dynamics: Astrodynamic Parameters (DE440); Planetary Satellite Physical Parameters "
+              "and Mean Elements (JUP365)"],
     "conflicts": [],
 }
 
@@ -357,6 +361,50 @@ DATASETS = {
         "basis": ["TDK Electronics, SIFERRIT material N87 (June 2025)"],
         "checked": T("the printed values quoted; the digitised loss curves against the four printed points "
                      "(lfphys/tests/test_data_electric.py)"),
+    },
+    # the Earth, the Moon, Jupiter and its Galilean moons (AB4 step E-SAT, 2026-12-19): the numbers in the section
+    # "Earth, Moon, Jupiter" at the end of this module, used by lfphys.theories.approx.newton's tests and s11
+    "earth_moon_nasa": {
+        "title": T("The Earth and the Moon: mass, GM, radii, rotation, the Moon's orbit (NASA; JPL)"),
+        "statement": T("NASA's Earth and Moon fact sheets as printed: the Earth's GM 0.39860·10⁶ km³/s², equatorial, "
+                       "polar and mean radius 6378.137, 6356.752 and 6371.000 km, sidereal rotation 23.9345 h, J₂ "
+                       "1082.63·10⁻⁶; the Moon's GM 0.00490·10⁶ km³/s², mean radius 1737.4 km, semi-major axis "
+                       "0.3844·10⁶ km, eccentricity 0.0549, revolution period 27.3217 d; JPL's GM of the Earth and "
+                       "the Moon (DE440: 398600.435507 and 4902.800118 km³/s²), its mean sidereal day 86164.09054 s "
+                       "and the Moon's mean elements."),
+        "validity": T("the sheets' rounded values (the Earth's GM to five digits, the Moon's to three); the Moon's "
+                      "orbit as mean values: its distance varies from about 357 000 to 407 000 km and the Sun "
+                      "perturbs it (a two-body period from these elements differs from the revolution period by "
+                      "about 0.14 %); the Earth sheet prints the Earth's mass as 5.9722, the Moon sheet's Earth "
+                      "column 5.9724·10²⁴ kg"),
+        "basis": ["NASA NSSDCA, Earth Fact Sheet (last updated 15 November 2024)",
+                  "NASA NSSDCA, Moon Fact Sheet (last updated 11 January 2024)",
+                  "JPL Solar System Dynamics, Astrodynamic Parameters: DE440 (Park et al., AJ 161, 105, 2021)",
+                  "JPL Solar System Dynamics, Planetary Satellite Mean Elements: the Moon (DE405/LE405)"],
+        "checked": T("against the pages as downloaded on 2026-12-19: every value quoted "
+                     "(lfphys/tests/test_newton_launch.py)"),
+    },
+    "galilean_moons_jpl": {
+        "title": T("Jupiter and its Galilean moons: GM, radii, mean orbital elements (JPL; NASA)"),
+        "statement": T("JPL's mean orbital elements of Io, Europa, Ganymede and Callisto (JUP365, the Laplace "
+                       "planes, epoch 2000-01-01.5 TDB: semi-major axis, eccentricity, the angles, the period P and "
+                       "the precession periods of the periapsis and the node), their GM and mean radii and Jupiter's "
+                       "GM (126686531.9 km³/s², JUP365); NASA's Jupiter and Jovian satellite fact sheets: Jupiter's "
+                       "radii, rotation and J₂, the moons' orbital periods."),
+        "validity": T("mean elements: a precessing ellipse fitted to the integrated orbit, «not intended for "
+                      "ephemeris computation» (JPL), a to 4–5 digits; JPL's period P, which the page calls the "
+                      "sidereal period, behaves as the anomalistic one (from the periapsis to the periapsis): with the "
+                      "periapsis's and the node's precession it gives NASA's orbital periods to 2·10⁻⁴ of their "
+                      "difference, which is 0.4 % for Io and 0.7 % for Europa (their periapsides regress in the "
+                      "Laplace resonance); Kepler's third law with the semi-major axis holds for NASA's orbital "
+                      "periods to 0.04 % (to 0.012 % with Jupiter's J₂ to first order)"),
+        "basis": ["JPL Solar System Dynamics, Planetary Satellite Mean Elements and Physical Parameters (JUP365: "
+                  "R. A. Jacobson 2021, The Orbits of the Regular Jovian Satellites and the Orientation of the Pole "
+                  "of Jupiter)",
+                  "NASA NSSDCA, Jupiter Fact Sheet (last updated 2 October 2024)",
+                  "NASA NSSDCA, Jovian Satellite Fact Sheet (last updated 6 December 2023)"],
+        "checked": T("against the pages as downloaded on 2026-12-19: every value quoted; JPL's P against NASA's "
+                     "periods through the precession periods; Kepler's third law (lfphys/tests/test_newton_launch.py)"),
     },
 }
 
@@ -4332,3 +4380,119 @@ N87_PV_F = {  # (B-hat mT, T in C): ((f kHz, P_V kW/m3), ...)
     (274.4, 2049.0),
     ),
 }
+
+
+# --- Earth, Moon, Jupiter (appended 2026-12-19, AB4 step E-SAT; used by lfphys.theories.approx.newton's tests and the
+# world s11_satellites). The DATASETS entries earth_moon_nasa and galilean_moons_jpl. Pages read on 2026-12-19, fetched
+# with a generic client name and no personal identifier (sha256, first 16 hex):
+#   https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html (1b06e3ec31249d06; «Last Updated: 15 November 2024»)
+#   https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html (a468979dfb4179e3; «Last Updated: 11 January 2024»)
+#   https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html (9ac7835ae5387261; «Last Updated: 2 October 2024»)
+#   https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html (e4c85ba5032167dc; «Last Updated: 6 December
+#     2023»)
+#   https://ssd.jpl.nasa.gov/astro_par.html (168f48b94ae3a65f), https://ssd.jpl.nasa.gov/sats/phys_par/
+#     (9a9c004d950923ea), https://ssd.jpl.nasa.gov/sats/elem/ (52c7f383c284bc93): the JPL pages print no date.
+# Values in SI unless the key names the unit; each with the printed line it was read from («…», the sheets' «106» is
+# their 10^6 without the superscript).
+EARTH_MOON_READ = "2026-12-19"
+
+#: NASA Earth Fact Sheet: «Mass (1024 kg) 5.9722», «Equatorial radius (km) 6378.137», «Polar radius (km) 6356.752»,
+#: «Volumetric mean radius (km) 6371.000», «Ellipticity (Flattening) 0.003353», «Surface gravity (mean) (m/s2) 9.820»,
+#: «Surface acceleration (eq) (m/s2) 9.780», «Surface acceleration (pole) (m/s2) 9.832», «Escape velocity (km/s)
+#: 11.186», «GM (x 106 km3/s2) 0.39860», «Topographic range (km) 20.4», «J2 (x 10-6) 1082.63», «Sidereal rotation
+#: period (hrs) 23.9345», «Length of day (hrs) 24.0000», «Sidereal orbit period (days) 365.256»; the atmosphere:
+#: «Surface pressure: 1014 mb», «Surface
+#: density: 1.217 kg/m3», «Scale height: 8.5 km». (The sheet: «The standard acceleration of gravity for Earth is
+#: defined (CODATA 2018) as 9.80665 m/s2 (exact).»)
+EARTH_NASA = {"mass": 5.9722e24, "radius_equatorial": 6378.137e3, "radius_polar": 6356.752e3,
+              "radius_mean": 6371.000e3, "flattening": 0.003353, "g_mean": 9.820, "g_equator": 9.780,
+              "g_pole": 9.832, "escape_speed": 11.186e3, "gm": 0.39860e15, "topographic_range": 20.4e3,
+              "j2": 1082.63e-6, "sidereal_rotation_h": 23.9345, "day_h": 24.0000, "sidereal_year_d": 365.256,
+              "air_surface_pressure": 1014e2, "air_surface_density": 1.217, "air_scale_height": 8.5e3}
+
+#: NASA Moon Fact Sheet, the Moon's column: «Mass (1024 kg) 0.07346», «Equatorial radius (km) 1738.1», «Polar radius
+#: (km) 1736.0», «Volumetric mean radius (km) 1737.4», «Surface gravity (m/s2) 1.62», «Escape velocity (km/s) 2.38»,
+#: «GM (x 106 km3/s2) 0.00490»; «Orbital parameters (for orbit about the Earth)»: «Semimajor axis (106 km) 0.3844»,
+#: «Perigee (106 km)* 0.3633», «Apogee (106 km)* 0.4055» (* «mean apogee and perigee»), «Revolution period (days)
+#: 27.3217», «Synodic period (days) 29.53», «Mean orbital velocity (km/s) 1.022», «Inclination to ecliptic (deg)
+#: 5.145», «Orbit eccentricity 0.0549»; «the distance from the Moon to Earth roughly ranges from 357,000 km to 407,000
+#: km». The same sheet's Earth column prints «Mass (1024 kg) … 5.9724» (the Earth sheet: 5.9722).
+MOON_NASA = {"mass": 0.07346e24, "radius_equatorial": 1738.1e3, "radius_polar": 1736.0e3, "radius_mean": 1737.4e3,
+             "g_surface": 1.62, "escape_speed": 2.38e3, "gm": 0.00490e15, "semi_major_axis": 0.3844e9,
+             "perigee": 0.3633e9, "apogee": 0.4055e9, "revolution_period_d": 27.3217, "synodic_period_d": 29.53,
+             "mean_orbital_speed": 1.022e3, "inclination_ecliptic_deg": 5.145, "eccentricity": 0.0549,
+             "distance_range": (357000e3, 407000e3), "earth_mass_column": 5.9724e24}
+
+#: JPL SSD, Astrodynamic Parameters: «mean sidereal day | | 86164.09054 s [ 23:56:04.09054 ]», «Newtonian constant of
+#: gravitation | G | 6.67430 (± 0.00015) x 10-11 kg-1 m3 s-2»; «Planetary Masses These data are from the JPL planetary
+#: ephemeris DE440»: «Earth | 398600.435507», «Moon | 4902.800118», «Jupiter system | 126712764.100000» (GM, km3 s-2).
+JPL_ASTRO = {"mean_sidereal_day": 86164.09054, "G": 6.67430e-11, "gm_earth": 398600.435507e9,
+             "gm_moon": 4902.800118e9, "gm_jupiter_system": 126712764.1e9}
+
+#: JPL SSD, Planetary Satellite Physical Parameters: GM (km3/s2) ± sigma and the ephemeris; mean radius (km) ± sigma:
+#: «Moon | 301 | 4902.800 0.001 DE440 | 1737.4 0.1», «Io | 501 | 5959.91547 0.00135 JUP365 | 1821.49 0.50», «Europa |
+#: 502 | 3202.71210 0.00181 JUP365 | 1560.80 0.30», «Ganymede | 503 | 9887.83275 0.00247 JUP365 | 2631.20 1.70»,
+#: «Callisto | 504 | 7179.28340 0.00324 JUP365 | 2410.30 1.50»; «Planet and Pluto GM Values»: «Earth | 398600.436
+#: ±0.001 | DE440», «Jupiter | 126686531.9 ±0.42 | JUP365». JUP365: «R. A. Jacobson (2021) "The Orbits of the Regular
+#: Jovian Satellites and the Orientation of the Pole of Jupiter". personal communication to Horizons/NAIF.»
+SATELLITE_GM_JPL = {  # (GM m3/s2, sigma, mean radius m, sigma)
+    "Moon": (4902.800e9, 0.001e9, 1737.4e3, 0.1e3),
+    "Io": (5959.91547e9, 0.00135e9, 1821.49e3, 0.50e3),
+    "Europa": (3202.71210e9, 0.00181e9, 1560.80e3, 0.30e3),
+    "Ganymede": (9887.83275e9, 0.00247e9, 2631.20e3, 1.70e3),
+    "Callisto": (7179.28340e9, 0.00324e9, 2410.30e3, 1.50e3),
+}
+PLANET_GM_JPL = {"Earth": (398600.436e9, 0.001e9), "Jupiter": (126686531.9e9, 0.42e9)}  # (GM m3/s2, sigma)
+
+#: JPL SSD, Planetary Satellite Mean Elements (the page: «Mean elements, in this context, are simply the elements of a
+#: precessing ellipse which has been fit in a least squares sense to the numerically integrated orbit.», «These mean
+#: orbital parameters are not intended for ephemeris computation.»); columns «Epoch (TDB) | a (km) | e | ω (deg) | M
+#: (deg) | i (deg) | node (deg) | P (days) | Papsis (yr) | Pnode (yr)», «P | sidereal period», «Papsis | argument of
+#: periapsis precession period», «Pnode | longitude of the ascending node precession period», «Orbital Reference Frame:
+#: Laplace», «mean orbital elements referred to the local Laplace planes». Rows (ephemeris, frame, epoch 2000-01-01.5):
+#: «Io | 501 | JUP365 | Laplace | 2000-01-01.5 | 421800. | 0.004 | 49.1 | 330.9 | 0.0 | 0.0 | 1.762732 | 1.333 | 0.000»
+#: «Europa | 502 | JUP365 | Laplace | 2000-01-01.5 | 671100. | 0.009 | 45.0 | 345.4 | 0.5 | 184.0 | 3.525463 | 1.394 |
+#: 30.202», «Ganymede | 503 | JUP365 | Laplace | 2000-01-01.5 | 1070400. | 0.001 | 198.3 | 324.8 | 0.2 | 58.5 | 7.155588
+#: | 68.301 | 137.812», «Callisto | 504 | JUP365 | Laplace | 2000-01-01.5 | 1882700. | 0.007 | 43.8 | 87.4 | 0.3 |
+#: 309.1 | 16.690440 | 277.921 | 577.264», «Moon | 301 | DE405/LE405 | ecliptic | 2000-01-01.5 | 384400. | 0.0554 |
+#: 318.15 | 135.27 | 5.16 | 125.08 | 27.322 | 5.997 | 18.600».
+#: The P column of the four JUP365 rows behaves as the anomalistic period 2 pi/(dM/dt) (a reading of its numbers made
+#: for this module, a consistency, not JPL's statement: JPL calls it «sidereal period»): 1/P_JPL - 1/P_NASA equals the
+#: rate of the longitude of periapsis, -(1/Papsis + 1/Pnode) for Io and Europa (the periapsis regresses, forced by the
+#: Laplace resonance; Io's Pnode prints 0.000, so its node term is left out), +(1/Papsis - 1/Pnode) for Ganymede and
+#: Callisto, to 1.4e-4, 2.2e-4, 8.5e-5 and 5.3e-5 of itself (tests); NASA's orbital periods are the sidereal ones. The
+#: Moon's row of the same table does not read so: its P = 27.322 d is NASA's sidereal 27.3217 d, while its Papsis and
+#: Pnode give an anomalistic month of 27.5546 d (review R-a S11-12; tests).
+MEAN_ELEMENTS_JPL = {  # a m, e, omega deg, M deg, i deg, node deg, P days, Papsis yr, Pnode yr
+    "Io": {"a": 421800e3, "e": 0.004, "omega": 49.1, "M": 330.9, "i": 0.0, "node": 0.0, "P_d": 1.762732,
+           "P_apsis_yr": 1.333, "P_node_yr": 0.000, "ephemeris": "JUP365", "frame": "Laplace"},
+    "Europa": {"a": 671100e3, "e": 0.009, "omega": 45.0, "M": 345.4, "i": 0.5, "node": 184.0, "P_d": 3.525463,
+               "P_apsis_yr": 1.394, "P_node_yr": 30.202, "ephemeris": "JUP365", "frame": "Laplace"},
+    "Ganymede": {"a": 1070400e3, "e": 0.001, "omega": 198.3, "M": 324.8, "i": 0.2, "node": 58.5, "P_d": 7.155588,
+                 "P_apsis_yr": 68.301, "P_node_yr": 137.812, "ephemeris": "JUP365", "frame": "Laplace"},
+    "Callisto": {"a": 1882700e3, "e": 0.007, "omega": 43.8, "M": 87.4, "i": 0.3, "node": 309.1, "P_d": 16.690440,
+                 "P_apsis_yr": 277.921, "P_node_yr": 577.264, "ephemeris": "JUP365", "frame": "Laplace"},
+    "Moon": {"a": 384400e3, "e": 0.0554, "omega": 318.15, "M": 135.27, "i": 5.16, "node": 125.08, "P_d": 27.322,
+             "P_apsis_yr": 5.997, "P_node_yr": 18.600, "ephemeris": "DE405/LE405", "frame": "ecliptic"},
+}
+MEAN_ELEMENTS_EPOCH_TDB = "2000-01-01.5"
+
+#: NASA Jupiter Fact Sheet: «Mass (1024 kg) 1,898.13», «Equatorial radius (1 bar level) (km) 71,492», «Polar radius
+#: (km) 66,854», «Volumetric mean radius (km) 69,911», «GM (x 106 km3/s2) 126.687», «J2 (x 10-6) 14,736», «Sidereal
+#: rotation period (hrs) 9.9250*» (* «System III (1965.0) coordinates»).
+JUPITER_NASA = {"mass": 1898.13e24, "radius_equatorial": 71492e3, "radius_polar": 66854e3, "radius_mean": 69911e3,
+                "gm": 126.687e15, "j2": 14736e-6, "sidereal_rotation_h": 9.9250}
+
+#: NASA Jovian Satellite Fact Sheet, «Galilean Satellites»: «Mass (1020 kg)», «Radius (km)»: Io 893.2, 1821.5; Europa
+#: 480.0, 1560.8; Ganymede 1481.9, 2631.2; Callisto 1075.9, 2410.3; «Orbital parameters | Semi-major axis (103km) |
+#: Semi-major axis (Jovian Radii) | Orbital Period* (days) | Rotation Period (days) | Inclination (degrees) |
+#: Eccentricity»: «Io (I) 421.8 5.91 1.769138 S 0.04 0.004», «Europa (II) 671.1 9.40 3.551181 S 0.47 0.009»,
+#: «Ganymede (III) 1070.4 14.97 7.154553 S 0.18 0.001», «Callisto (IV) 1882.7 26.33 16.689017 S 0.19 0.007»
+#: («S indicates synchronous rotation»; «Jovian equatorial radius used = 71,492 km»).
+GALILEAN_NASA = {  # mass kg, radius m, semi-major axis m, orbital period days, inclination deg, eccentricity
+    "Io": {"mass": 893.2e20, "radius": 1821.5e3, "a": 421.8e6, "period_d": 1.769138, "i": 0.04, "e": 0.004},
+    "Europa": {"mass": 480.0e20, "radius": 1560.8e3, "a": 671.1e6, "period_d": 3.551181, "i": 0.47, "e": 0.009},
+    "Ganymede": {"mass": 1481.9e20, "radius": 2631.2e3, "a": 1070.4e6, "period_d": 7.154553, "i": 0.18, "e": 0.001},
+    "Callisto": {"mass": 1075.9e20, "radius": 2410.3e3, "a": 1882.7e6, "period_d": 16.689017, "i": 0.19, "e": 0.007},
+}
+GALILEAN = ("Io", "Europa", "Ganymede", "Callisto")

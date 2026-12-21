@@ -1,0 +1,21 @@
+plan.SPLIT names 'r03_sorkin_plate_2d', not a world with recordings
+plan.py --matrix rc=2 (stdout 0 bytes)
+r01_ab_switch_2d: NOT merged
+r03_sorkin_plate_2d: NOT merged
+r14_long_circuit: NOT merged
+u45_power_electronics: NOT merged
+PROBLEM: r01_ab_switch_2d: its recordings part is missing
+PROBLEM: r01_ab_switch_2d: the part of its atlas 'switch' is missing
+PROBLEM: r01_ab_switch_2d: the part of its atlas 'ramp' is missing
+PROBLEM: r01_ab_switch_2d: the part of its atlas 'real' is missing
+PROBLEM: r03_sorkin_plate_2d: no such world
+PROBLEM: r14_long_circuit: its recordings part is missing
+PROBLEM: r14_long_circuit: the part of its atlas 'circuit' is missing
+PROBLEM: r14_long_circuit: the part of its atlas 'geometry' is missing
+PROBLEM: r14_long_circuit: the part of its atlas 'lenz' is missing
+PROBLEM: u45_power_electronics: its recordings part is missing
+PROBLEM: u45_power_electronics: the part of its atlas 'transformer' is missing
+PROBLEM: u45_power_electronics: the part of its atlas 'inverter' is missing
+PROBLEM: u45_power_electronics: the part of its atlas 'soft' is missing
+PROBLEM: u45_power_electronics: the part of its atlas 'lab.inductances' is missing
+merge.py (no parts) rc=1

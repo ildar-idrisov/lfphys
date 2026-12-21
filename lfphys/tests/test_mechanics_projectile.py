@@ -204,6 +204,37 @@ def test_the_stated_size_of_the_history_force(rho_body, stated):
 
 
 # --- quadratic drag (the model) ---------------------------------------------------------------------------------------
+def test_quadratic_drag_alone_against_radau():
+    """``coast``, the drag alone (AB4, s11's estimate of a cannonball in the air, review R-a S11-1): v = v0/(1 + k v0
+    t), the distance ln(1 + k v0 t)/k and the deceleration k v^2 against Radau IIA on the declared force of a
+    ``QuadraticDrag`` sphere (a 10 kg iron ball of 7870 kg/m^3 in air at 20 C with C_d 0.9, at 7.9 km/s and at 0.2
+    km/s) within 1e-9; the speed halves at t_half = 1/(k v0); at rest relative to the fluid nothing happens; a
+    negative speed is refused."""
+    m = 10.0
+    d = (6.0 * m / (math.pi * 7870.0)) ** (1.0 / 3.0)
+    drag = dq.QuadraticDrag.sphere(d, cd=0.9)
+    k = drag.k(m)
+    for v0 in (7900.0, 200.0):
+        c = dq.coast(0.0, v0, k)
+        t = np.linspace(0.0, 3.0 * c["t_half"], 13)
+
+        def rhs(_t, y):
+            return [y[1], float(drag.force(_t, None, np.array([y[1]]))[0]) / m]
+        sol = integrate.solve_ivp(rhs, (0.0, t[-1]), [0.0, v0], method="Radau", rtol=1e-12, atol=[1e-12, 1e-12],
+                                  t_eval=t)
+        ref = dq.coast(t, v0, k)
+        assert np.max(np.abs(sol.y[1] - ref["v"])) / v0 < TOL
+        assert np.max(np.abs(sol.y[0] - ref["x"])) / ref["x"][-1] < TOL
+        assert c["decel"] == pytest.approx(float(np.linalg.norm(drag.force(0.0, None, np.array([v0, 0.0])))) / m,
+                                           rel=1e-14)
+        assert float(dq.coast(c["t_half"], v0, k)["v"]) == pytest.approx(v0 / 2, rel=1e-15)
+    still = dq.coast(np.array([0.0, 10.0]), 0.0, k)
+    assert np.all(still["v"] == 0) and np.all(still["x"] == 0) and still["decel"][0] == 0
+    assert math.isinf(still["t_half"])
+    with pytest.raises(ValueError):
+        dq.coast(0.0, -1.0, k)
+
+
 def test_quadratic_vertical_up_and_down_against_closed_forms():
     """Thrown straight up from 2 m at 20 m/s: the top at (v_t/g) atan(v0/v_t), its height, v(t) up (tan) and down
     (tanh), the landing at t_top + (v_t/g) arccosh(exp(g H / v_t^2)). Measured: 3e-13–4e-11."""

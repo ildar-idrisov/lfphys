@@ -1,0 +1,118 @@
+# the runs of r03_floor_bench.py (RB1 F3, 2026-12-19; Docker image lfphys-viz, CPU 0-5, one FFT thread per process, 6 processes): each is the eight closures of S1 to one common end; energies 0.8..1.2 E0 (81), lines z_f = w/2 + 1.5 and w/2 + 4. Knobs differing from the bench's defaults (the prototype's S1 at h = 1/8), then the run's printed summary (kappa_far at E0 from line 0, taper 4).
+
+h8: {}
+   {"same_as_prototype": true, "grid": [405, 336], "z_ends": [-24.875, 17.0], "t_end": 10.03079718059144, "wall_s": 37.8, "s_per_run": 22.9, "norm_left_max": 2.982191157533209e-08, "kappa_near_0": -0.0003186463060228038, "kappa_far_0": -2.9975988739985753e-05, "kappa_far_maxabs30": 0.00019047853748063235}
+
+fw_h7: {"h": 0.14285714285714285, "zwin": [-25.0, 17.0], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [343, 294], "z_ends": [-25.0, 16.857142857142858], "t_end": 10.03079718059144, "wall_s": 29.5, "s_per_run": 17.7, "norm_left_max": 2.862193433547258e-08, "kappa_near_0": -0.0003185413248261353, "kappa_far_0": -3.2372623379738076e-05, "kappa_far_maxabs30": 0.00021680172170105374}
+
+fw_h8: {"zwin": [-25.0, 17.0], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [405, 336], "z_ends": [-25.0, 16.875], "t_end": 10.03079718059144, "wall_s": 41.0, "s_per_run": 24.6, "norm_left_max": 3.0035286769103636e-08, "kappa_near_0": -0.0003185582070256908, "kappa_far_0": -2.9036254943157027e-05, "kappa_far_maxabs30": 0.00021786493993913245}
+
+fw_h10: {"h": 0.1, "zwin": [-25.0, 17.0], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [525, 420], "z_ends": [-25.0, 16.900000000000002], "t_end": 10.03079718059144, "wall_s": 68.7, "s_per_run": 40.0, "norm_left_max": 3.112920906878072e-08, "kappa_near_0": -0.0003185827418345347, "kappa_far_0": -2.4022150596709417e-05, "kappa_far_maxabs30": 0.0002165100150180074}
+
+fw_h12: {"h": 0.08333333333333333, "zwin": [-25.0, 17.0], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [625, 504], "z_ends": [-25.0, 16.916666666666664], "t_end": 10.03079718059144, "wall_s": 86.2, "s_per_run": 51.5, "norm_left_max": 3.149291844366654e-08, "kappa_near_0": -0.00031859755856272797, "kappa_far_0": -2.0829024691760965e-05, "kappa_far_maxabs30": 0.00021400496001579237}
+
+fw_h16: {"h": 0.0625, "zwin": [-25.0, 17.0], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [875, 672], "z_ends": [-25.0, 16.9375], "t_end": 10.03079718059144, "wall_s": 163.2, "s_per_run": 95.7, "norm_left_max": 3.1715351292686656e-08, "kappa_near_0": -0.0003186226517985167, "kappa_far_0": -1.7280183916112748e-05, "kappa_far_maxabs30": 0.00020943527004225185}
+
+e_lo1: {"zwin": [-25.125, 17.0], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [405, 337], "z_ends": [-25.125, 16.875], "t_end": 10.03079718059144, "wall_s": 51.9, "s_per_run": 29.2, "norm_left_max": 3.025269895480162e-08, "kappa_near_0": -0.0003185484477858824, "kappa_far_0": 1.562160005579522e-05, "kappa_far_maxabs30": 0.00020176344364861037}
+
+e_lo2: {"zwin": [-25.25, 17.0], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [405, 338], "z_ends": [-25.25, 16.875], "t_end": 10.03079718059144, "wall_s": 48.7, "s_per_run": 27.9, "norm_left_max": 3.0574975842253825e-08, "kappa_near_0": -0.00031853755925610744, "kappa_far_0": 2.7251394159439854e-07, "kappa_far_maxabs30": 0.00020508339369949377}
+
+e_hi1: {"zwin": [-25.0, 17.125], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [405, 337], "z_ends": [-25.0, 17.0], "t_end": 10.03079718059144, "wall_s": 52.0, "s_per_run": 29.8, "norm_left_max": 3.003529568859446e-08, "kappa_near_0": -0.00031862898403885246, "kappa_far_0": -1.2546310692923442e-05, "kappa_far_maxabs30": 0.0001893736794291493}
+
+e_hi2: {"zwin": [-25.0, 17.25], "abs_wh": 7.0}
+   {"same_as_prototype": null, "grid": [405, 338], "z_ends": [-25.0, 17.125], "t_end": 10.03079718059144, "wall_s": 46.0, "s_per_run": 27.9, "norm_left_max": 3.0035304641073096e-08, "kappa_near_0": -0.0003185568352159743, "kappa_far_0": -2.9252062838367377e-05, "kappa_far_maxabs30": 0.00016427370621053213}
+
+W1: {"zwin": [-25.0, 17.0], "abs_wh": 7.0, "faces": [-19.0, 10.0]}
+   {"same_as_prototype": null, "grid": [405, 336], "z_ends": [-25.0, 16.875], "t_end": 10.03079718059144, "wall_s": 38.8, "s_per_run": 22.7, "norm_left_max": 3.003529570037889e-08, "kappa_near_0": -0.0003186289839868809, "kappa_far_0": -1.2546321748738104e-05, "kappa_far_maxabs30": 0.00018937368699800062}
+
+W2: {"zwin": [-25.25, 17.0], "abs_wh": 7.0, "faces": [-19.0, 10.0]}
+   {"same_as_prototype": null, "grid": [405, 338], "z_ends": [-25.25, 16.875], "t_end": 10.03079718059144, "wall_s": 41.9, "s_per_run": 24.5, "norm_left_max": 3.003529568175471e-08, "kappa_near_0": -0.00031862898398130887, "kappa_far_0": -1.2546323273908707e-05, "kappa_far_maxabs30": 0.0001893736878795957}
+
+W3: {"zwin": [-25.0, 17.25], "abs_wh": 7.0, "faces": [-19.0, 10.0]}
+   {"same_as_prototype": null, "grid": [405, 338], "z_ends": [-25.0, 17.125], "t_end": 10.03079718059144, "wall_s": 40.0, "s_per_run": 23.8, "norm_left_max": 3.0035295688343656e-08, "kappa_near_0": -0.0003186289839853578, "kappa_far_0": -1.254632348173293e-05, "kappa_far_maxabs30": 0.00018937368789190292}
+
+F1: {"zwin": [-25.0, 17.0], "abs_wh": 7.0, "faces": [-19.125, 10.0]}
+   {"same_as_prototype": null, "grid": [405, 336], "z_ends": [-25.0, 16.875], "t_end": 10.03079718059144, "wall_s": 41.4, "s_per_run": 24.2, "norm_left_max": 3.02527078615448e-08, "kappa_near_0": -0.0003186190324360685, "kappa_far_0": 3.21097245028781e-05, "kappa_far_maxabs30": 0.00017375464811016038}
+
+F2: {"zwin": [-25.0, 17.0], "abs_wh": 7.0, "faces": [-19.0, 10.125]}
+   {"same_as_prototype": null, "grid": [405, 336], "z_ends": [-25.0, 16.875], "t_end": 10.03079718059144, "wall_s": 40.3, "s_per_run": 24.8, "norm_left_max": 3.003530466708687e-08, "kappa_near_0": -0.00031855683521725495, "kappa_far_0": -2.9252062280764615e-05, "kappa_far_maxabs30": 0.0001642737070434168}
+
+G0: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 60.2, "s_per_run": 35.0, "norm_left_max": 3.140989856359434e-09, "kappa_near_0": -0.0003184802661893947, "kappa_far_0": -1.4513824070301082e-05, "kappa_far_maxabs30": 0.00018236218053307518}
+
+G1: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.125, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 56.6, "s_per_run": 33.1, "norm_left_max": 3.2586985402607737e-09, "kappa_near_0": -0.0003184787673387664, "kappa_far_0": -1.4577018146016297e-05, "kappa_far_maxabs30": 0.00018238612475275477}
+
+G2: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.25, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 52.6, "s_per_run": 31.6, "norm_left_max": 3.3807923160656373e-09, "kappa_near_0": -0.00031847753120067184, "kappa_far_0": -1.4556744757978801e-05, "kappa_far_maxabs30": 0.00018237604727266684}
+
+G3: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.125], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 50.2, "s_per_run": 28.2, "norm_left_max": 3.1455650453241767e-09, "kappa_near_0": -0.00031848038697686787, "kappa_far_0": -1.4483997729459959e-05, "kappa_far_maxabs30": 0.0001824111812509173}
+
+G4: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.25], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 50.8, "s_per_run": 29.5, "norm_left_max": 3.1504077320049196e-09, "kappa_near_0": -0.00031848050844266715, "kappa_far_0": -1.4455694916840898e-05, "kappa_far_maxabs30": 0.00018236012074091448}
+
+H10: {"h": 0.1, "zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [525, 460], "z_ends": [-27.5, 18.400000000000002], "t_end": 10.03079718059144, "wall_s": 75.0, "s_per_run": 43.3, "norm_left_max": 3.6559378229338743e-09, "kappa_near_0": -0.00031848031649542573, "kappa_far_0": -1.4531069841674426e-05, "kappa_far_maxabs30": 0.00018240569771736466}
+
+H12: {"h": 0.08333333333333333, "zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [625, 552], "z_ends": [-27.5, 18.416666666666664], "t_end": 10.03079718059144, "wall_s": 99.2, "s_per_run": 58.4, "norm_left_max": 3.545659717134442e-09, "kappa_near_0": -0.0003184804585054486, "kappa_far_0": -1.4542086887909672e-05, "kappa_far_maxabs30": 0.0001824325326555022}
+
+H16: {"h": 0.0625, "zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [875, 736], "z_ends": [-27.5, 18.4375], "t_end": 10.03079718059144, "wall_s": 188.8, "s_per_run": 108.3, "norm_left_max": 4.31127539551004e-09, "kappa_near_0": -0.0003184803853800717, "kappa_far_0": -1.4532218538411169e-05, "kappa_far_maxabs30": 0.00018241744739059065}
+
+Z2: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 2.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 43.4, "s_per_run": 25.2, "norm_left_max": 3.6813679366107672e-09, "kappa_near_0": -0.00031847659402513224, "kappa_far_0": -1.4509845228024994e-05, "kappa_far_maxabs30": 0.00018236241442220406}
+
+Z10: {"zwin": [-29.5, 20.5], "abs_wh": 10.0, "faces": [-19.0, 10.0], "abs_wz": 10.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 400], "z_ends": [-29.5, 20.375], "t_end": 10.03079718059144, "wall_s": 47.8, "s_per_run": 28.0, "norm_left_max": 3.874796230034377e-09, "kappa_near_0": -0.0003184758691603609, "kappa_far_0": -1.4509109359248966e-05, "kappa_far_maxabs30": 0.00018236245218795715}
+
+P6: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 6}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 46.7, "s_per_run": 27.4, "norm_left_max": 4.444345799328972e-09, "kappa_near_0": -0.0003184734897171177, "kappa_far_0": -1.450725058178798e-05, "kappa_far_maxabs30": 0.00018236387956692347}
+
+XW1: {"abs_W": 1.0, "zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 48.6, "s_per_run": 29.2, "norm_left_max": 3.288980959742362e-09, "kappa_near_0": -0.00031848032000704945, "kappa_far_0": -1.4512707203351004e-05, "kappa_far_maxabs30": 0.0001823601530570664}
+
+XW4: {"abs_W": 4.0, "zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 42.9, "s_per_run": 25.1, "norm_left_max": 3.3849442816275417e-09, "kappa_near_0": -0.00031848015912581355, "kappa_far_0": -1.4516034581418078e-05, "kappa_far_maxabs30": 0.0001823659678503671}
+
+X32: {"X": 32.0, "zwin": [-27.5, 18.5], "abs_wh": 8.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [525, 368], "z_ends": [-27.5, 18.375], "t_end": 11.145330200657156, "wall_s": 77.1, "s_per_run": 43.5, "norm_left_max": 9.220596760988461e-10, "kappa_near_0": -0.00031848037554468194, "kappa_far_0": -1.4535988084949146e-05, "kappa_far_maxabs30": 0.0001824422680381961}
+
+T15: {"tol": 1e-09, "zwin": [-27.5, 18.5], "abs_wh": 8.0, "t_factor": 1.5, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 16.717995300985734, "wall_s": 81.8, "s_per_run": 48.3, "norm_left_max": 7.525568983086505e-11, "kappa_near_0": -0.00031848026630425973, "kappa_far_0": -1.4513103487201256e-05, "kappa_far_maxabs30": 0.00018236385114594122}
+
+Sm1: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "src_shift": -1.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 53.3, "s_per_run": 31.8, "norm_left_max": 4.145905439949249e-09, "kappa_near_0": -0.0003185807335316514, "kappa_far_0": -1.4858134776332687e-05, "kappa_far_maxabs30": 0.00018256524903656585}
+
+Sp1: {"zwin": [-27.5, 18.5], "abs_wh": 8.0, "src_shift": 1.0, "faces": [-19.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 368], "z_ends": [-27.5, 18.375], "t_end": 10.03079718059144, "wall_s": 46.9, "s_per_run": 28.3, "norm_left_max": 5.984239828956719e-09, "kappa_near_0": -0.0003185990546332761, "kappa_far_0": -1.4194558298735281e-05, "kappa_far_maxabs30": 0.00018213026497913815}
+
+SF1: {"zwin": [-34.5, 18.5], "abs_wh": 8.0, "src_shift": -3.0, "faces": [-26.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 424], "z_ends": [-34.5, 18.375], "t_end": 12.259863220722872, "wall_s": 63.0, "s_per_run": 37.6, "norm_left_max": 4.0735941442416474e-10, "kappa_near_0": -0.00031880952753405456, "kappa_far_0": -1.5567314729921048e-05, "kappa_far_maxabs30": 0.00018291827262327577}
+
+SF2: {"zwin": [-36.5, 18.5], "abs_wh": 8.0, "src_shift": -5.0, "faces": [-28.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 440], "z_ends": [-36.5, 18.375], "t_end": 12.259863220722872, "wall_s": 79.8, "s_per_run": 44.8, "norm_left_max": 1.4458172602951532e-09, "kappa_near_0": -0.00031909775953092504, "kappa_far_0": -1.6274916696638273e-05, "kappa_far_maxabs30": 0.00018327809943588852}
+
+SF3: {"zwin": [-38.5, 18.5], "abs_wh": 8.0, "src_shift": -5.0, "faces": [-30.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 456], "z_ends": [-38.5, 18.375], "t_end": 13.374396240788588, "wall_s": 94.8, "s_per_run": 55.2, "norm_left_max": 1.821520026970291e-10, "kappa_near_0": -0.000319097757810433, "kappa_far_0": -1.627655753634003e-05, "kappa_far_maxabs30": 0.00018328344121004196}
+
+SF4: {"zwin": [-38.5, 18.5], "abs_wh": 8.0, "src_shift": -6.0, "faces": [-30.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 456], "z_ends": [-38.5, 18.375], "t_end": 13.374396240788588, "wall_s": 88.0, "s_per_run": 52.4, "norm_left_max": 2.697523361666271e-10, "kappa_near_0": -0.00031924532736763865, "kappa_far_0": -1.6627898725041356e-05, "kappa_far_maxabs30": 0.00018346527416256305}
+
+B0: {"zwin": [-38.5, 18.5], "abs_wh": 8.0, "faces": [-30.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4}
+   {"same_as_prototype": null, "grid": [405, 456], "z_ends": [-38.5, 18.375], "t_end": 12.259863220722872, "wall_s": 67.1, "s_per_run": 40.3, "norm_left_max": 1.2632202002635e-09, "kappa_near_0": -0.00031847212773847495, "kappa_far_0": -1.4523013549374076e-05, "kappa_far_maxabs30": 0.0001823623423903923}
+
+B5: {"zwin": [-38.5, 18.5], "abs_wh": 8.0, "faces": [-30.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4, "back_time": 0.7957747154594768}
+   {"same_as_prototype": null, "grid": [405, 456], "z_ends": [-38.5, 18.375], "t_end": 12.259863220722872, "wall_s": 76.4, "s_per_run": 45.3, "norm_left_max": 2.9737342128758545e-09, "kappa_near_0": -0.0003183964490716885, "kappa_far_0": -1.4518411586863701e-05, "kappa_far_maxabs30": 0.00018238077638477418}
+
+B7: {"zwin": [-38.5, 18.5], "abs_wh": 8.0, "faces": [-30.0, 10.0], "abs_wz": 8.0, "abs_Wz": 4.0, "abs_pz": 4, "back_time": 1.1140846016432675}
+   {"same_as_prototype": null, "grid": [405, 456], "z_ends": [-38.5, 18.375], "t_end": 13.374396240788588, "wall_s": 82.8, "s_per_run": 49.7, "norm_left_max": 4.196660913724805e-10, "kappa_near_0": -0.00031839612519615876, "kappa_far_0": -1.4512787265455991e-05, "kappa_far_maxabs30": 0.00018238143485521183}

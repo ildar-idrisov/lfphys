@@ -1,0 +1,158 @@
+.............FF............................................F............ [ 46%]
+.................F...FF...........F..................................... [ 92%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+___________ test_readme_generation_is_idempotent_and_up_to_date[en] ____________
+
+lang = 'en'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f024485fb90>
+
+    @pytest.mark.parametrize("lang", ["en", "ru"])
+    def test_readme_generation_is_idempotent_and_up_to_date(lang, monkeypatch):
+        monkeypatch.delenv("LFVIZ_EXTRA", raising=False)  # the README lists the repository's worlds only
+        readme = _site("readme")
+        g1, g2 = readme.generate(lang), readme.generate(lang)
+        assert g1 == g2 and g1.startswith(readme.BEGIN) and g1.endswith(readme.END)
+        text = readme.readme_files()[lang].read_text(encoding="utf-8")
+        once = readme.apply(text, g1)
+>       assert readme.apply(once, g1) == once == text
+E       AssertionError: assert '# lfphys\n\n...ar Idrisov.\n' == '# lfphys\n\n...ar Idrisov.\n'
+E         
+E         Skipping 61797 identical leading characters in diff, use -v to show
+E         - ysics** · 3
+E         ?           ^
+E         + ysics** · 4
+E         ?           ^
+E           ...
+E         
+E         ...Full output truncated (183 lines hidden), use '-vv' to show
+
+tests/test_site_build.py:190: AssertionError
+___________ test_readme_generation_is_idempotent_and_up_to_date[ru] ____________
+
+lang = 'ru'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02443ed3d0>
+
+    @pytest.mark.parametrize("lang", ["en", "ru"])
+    def test_readme_generation_is_idempotent_and_up_to_date(lang, monkeypatch):
+        monkeypatch.delenv("LFVIZ_EXTRA", raising=False)  # the README lists the repository's worlds only
+        readme = _site("readme")
+        g1, g2 = readme.generate(lang), readme.generate(lang)
+        assert g1 == g2 and g1.startswith(readme.BEGIN) and g1.endswith(readme.END)
+        text = readme.readme_files()[lang].read_text(encoding="utf-8")
+        once = readme.apply(text, g1)
+>       assert readme.apply(once, g1) == once == text
+E       AssertionError: assert '# lfphys\n\n...ar Idrisov.\n' == '# lfphys\n\n...ar Idrisov.\n'
+E         
+E         Skipping 62611 identical leading characters in diff, use -v to show
+E         - изика** · 3
+E         ?           ^
+E         + изика** · 4
+E         ?           ^
+E           ...
+E         
+E         ...Full output truncated (185 lines hidden), use '-vv' to show
+
+tests/test_site_build.py:190: AssertionError
+_ test_a_demonstration_has_recordings_within_the_budgets[r03_sorkin_plate_2d] __
+
+vid = 'r03_sorkin_plate_2d'
+
+    @pytest.mark.parametrize("vid", [v for v in IDS if not v.startswith("p")])
+    def test_a_demonstration_has_recordings_within_the_budgets(vid):
+        viz = _viz(vid)
+        recs = registry.recordings_of(viz)
+        assert 1 <= len(recs) <= 4
+>       assert vid in RATE_KB, (f"{vid}: no measured rate in RATE_KB (gzip kB per recorded frame): record it "
+                                f"(site/record.py --world {vid}) and add bytes_gz / frames_recorded of its largest recording")
+E       AssertionError: r03_sorkin_plate_2d: no measured rate in RATE_KB (gzip kB per recorded frame): record it (site/record.py --world r03_sorkin_plate_2d) and add bytes_gz / frames_recorded of its largest recording
+E       assert 'r03_sorkin_plate_2d' in {'u31_light_travel': 0.33, 'u32_double_slit': 1.6, 'u33_quantum_1d': 9.3, 'u34_orbits': 0.25, ...}
+
+tests/test_site_registry.py:145: AssertionError
+______________ test_related_links_point_somewhere_and_are_mutual _______________
+
+    def test_related_links_point_somewhere_and_are_mutual():
+        planned = {p["id"]: p for p in PLANNED}
+        links = {vid: set(_viz(vid).get("related") or []) for vid in IDS}
+        links.update({pid: set(p.get("related") or []) for pid, p in planned.items()})
+        bad = [(a, b) for a, bs in links.items() for b in bs if b not in _targets()]
+        assert not bad, f"related links that point nowhere: {bad}"
+        one_sided = [(a, b) for a, bs in links.items() for b in bs if a not in links.get(b, set())]
+>       assert not one_sided, f"one-sided related links (both ends exist): {one_sided}"
+E       AssertionError: one-sided related links (both ends exist): [('r03_sorkin_plate_2d', 'u32_double_slit'), ('R03', 'u32_double_slit')]
+E       assert not [('r03_sorkin_plate_2d', 'u32_double_slit'), ('R03', 'u32_double_slit')]
+
+tests/test_site_registry.py:177: AssertionError
+_______ test_the_readme_catalogue_is_the_registrys_in_every_language[en] _______
+
+lang = 'en'
+
+    @pytest.mark.parametrize("lang", i18n.LANGS)
+    def test_the_readme_catalogue_is_the_registrys_in_every_language(lang):
+        readme = _site_module("readme")
+        f = readme.readme_files()[lang]
+        assert f.is_file(), f"{f.name} is missing (LANGUAGES.md lists {lang})"
+        text = f.read_text(encoding="utf-8")
+        assert text.count(readme.BEGIN) == 1 and text.count(readme.END) == 1, f"{f.name}: the markers of the generated section"
+>       assert readme.apply(text, readme.generate(lang), f.name) == text, \
+            f"{f.name}: the generated section differs from the registry: run python3 site/readme.py"
+E       AssertionError: README.md: the generated section differs from the registry: run python3 site/readme.py
+E       assert '# lfphys\n\n...ar Idrisov.\n' == '# lfphys\n\n...ar Idrisov.\n'
+E         
+E         Skipping 61797 identical leading characters in diff, use -v to show
+E         - ysics** · 3
+E         ?           ^
+E         + ysics** · 4
+E         ?           ^
+E           ...
+E         
+E         ...Full output truncated (183 lines hidden), use '-vv' to show
+
+tests/test_site_registry.py:264: AssertionError
+_______ test_the_readme_catalogue_is_the_registrys_in_every_language[ru] _______
+
+lang = 'ru'
+
+    @pytest.mark.parametrize("lang", i18n.LANGS)
+    def test_the_readme_catalogue_is_the_registrys_in_every_language(lang):
+        readme = _site_module("readme")
+        f = readme.readme_files()[lang]
+        assert f.is_file(), f"{f.name} is missing (LANGUAGES.md lists {lang})"
+        text = f.read_text(encoding="utf-8")
+        assert text.count(readme.BEGIN) == 1 and text.count(readme.END) == 1, f"{f.name}: the markers of the generated section"
+>       assert readme.apply(text, readme.generate(lang), f.name) == text, \
+            f"{f.name}: the generated section differs from the registry: run python3 site/readme.py"
+E       AssertionError: README.ru.md: the generated section differs from the registry: run python3 site/readme.py
+E       assert '# lfphys\n\n...ar Idrisov.\n' == '# lfphys\n\n...ar Idrisov.\n'
+E         
+E         Skipping 62611 identical leading characters in diff, use -v to show
+E         - изика** · 3
+E         ?           ^
+E         + изика** · 4
+E         ?           ^
+E           ...
+E         
+E         ...Full output truncated (185 lines hidden), use '-vv' to show
+
+tests/test_site_registry.py:264: AssertionError
+____________ test_every_world_has_its_picture[r03_sorkin_plate_2d] _____________
+
+vid = 'r03_sorkin_plate_2d'
+
+    @pytest.mark.parametrize("vid", IDS)
+    def test_every_world_has_its_picture(vid):
+        pic = registry.picture(vid)
+>       assert pic, f"no docs/images/{vid}.jpg: make it with visualizations/site/posters.mjs"
+E       AssertionError: no docs/images/r03_sorkin_plate_2d.jpg: make it with visualizations/site/posters.mjs
+E       assert None
+
+tests/test_site_registry.py:335: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_site_build.py::test_readme_generation_is_idempotent_and_up_to_date[en]
+FAILED tests/test_site_build.py::test_readme_generation_is_idempotent_and_up_to_date[ru]
+FAILED tests/test_site_registry.py::test_a_demonstration_has_recordings_within_the_budgets[r03_sorkin_plate_2d]
+FAILED tests/test_site_registry.py::test_related_links_point_somewhere_and_are_mutual
+FAILED tests/test_site_registry.py::test_the_readme_catalogue_is_the_registrys_in_every_language[en]
+FAILED tests/test_site_registry.py::test_the_readme_catalogue_is_the_registrys_in_every_language[ru]
+FAILED tests/test_site_registry.py::test_every_world_has_its_picture[r03_sorkin_plate_2d]
+7 failed, 149 passed in 94.53s (0:01:34)

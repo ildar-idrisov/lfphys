@@ -196,6 +196,10 @@ SMALL = {
     # runs of minutes each)
     "r01_ab_switch_2d": {"a": 1.5, "d": 4.0, "w": 1.0, "L": 8.0, "sigma_x": 2.5, "sigma_z": 2.0,
                          "grid": "coarse", "n_bohm": 100, "n_tracks": 10, "family": "quick"},
+    # r03 (RB1): a tiny geometry, no companion family (its defaults: sixteen runs of a minute each on λ/8, the
+    # families' presets run to their end when built)
+    "r03_sorkin_plate_2d": {"a": 1.0, "d": 2.5, "w": 1.0, "L": 6.0, "sigma_x": 2.0, "sigma_z": 1.0, "x_free": 7.0,
+                            "n_bohm": 100, "n_tracks": 10, "companion": False},
 }
 
 

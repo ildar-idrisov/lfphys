@@ -1,0 +1,434 @@
+-- ground, pole, 8.0: orbit; failed 0; air 5020.0 g; second 1.1e-11
+-- ground, pole, 7.9054: orbit; failed 0; air 4900.0 g; second 5.9e-12
+-- ground, east, 7.6: orbit; failed 0; air 4530.0 g; second 1.0e-11
+-- ground, pole, 11.0: orbit; failed 0; air 9480.0 g; second 1.8e-08
+-- ground, pole, 12.0: escape; failed 0; air 11300.0 g; second 4.5e-13
+-- 1 m, pole, 7.9: lands; failed 0; air 4890.0 g; land_t rel 3.5e-11 tol 3.2e-04; land_at 3.1e-11 deg tol 2.8e-04
+-- 1 m, pole, 7.91: orbit; failed 0; air 4900.0 g; second 6.2e-12
+-- GEO tower, east, 0: orbit; failed 0; air 0.0 g; second 8.3e-13
+-- GEO tower, west, 0: orbit; failed 0; air 0.0 g; second 8.3e-13
+-- tower 100 000 km, west, 0.1: escape; failed 0; air 0.784 g; second 1.9e-13
+-- mountain, west, 0.465746 (radial fall): lands; failed 0; air 17.0 g; land_t rel 1.3e-11 tol 1.4e-07; land_at 2.4e-12 deg tol 1.0e-06
+-- mountain, pole, 20: escape; failed 0; air 31300.0 g; second 1.4e-13
+-- mountain, pole, 11.17213: escape; failed 0; air 9780.0 g; second 6.9e-13
+-- ground, pole, 7.4: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, pole, 7.45: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, pole, 7.9054: orbit; failed 0; air 4900.0 g; second 5.9e-12
+-- ground, pole, 8.0: orbit; failed 0; air 5020.0 g; second 1.1e-11
+-- ground, pole, 8.4: orbit; failed 0; air 5530.0 g; second 3.2e-11
+-- ground, pole, 9.0: orbit; failed 0; air 6350.0 g; second 6.3e-11
+-- ground, pole, 10.0: orbit; failed 0; air 7840.0 g; second 2.3e-10
+-- ground, pole, 10.7: orbit; failed 0; air 8970.0 g; second 1.7e-09
+-- ground, pole, 11.0: orbit; failed 0; air 9480.0 g; second 1.8e-08
+-- ground, pole, 11.5: escape; failed 0; air 10400.0 g; second 5.7e-13
+-- ground, east, 7.4: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, east, 7.45: orbit; failed 0; air 4350.0 g; second 4.7e-12
+-- ground, east, 7.9054: orbit; failed 0; air 4900.0 g; second 2.4e-11
+-- ground, east, 8.0: orbit; failed 0; air 5020.0 g; second 2.8e-11
+-- ground, east, 8.4: orbit; failed 0; air 5530.0 g; second 4.0e-11
+-- ground, east, 9.0: orbit; failed 0; air 6350.0 g; second 7.2e-11
+-- ground, east, 10.0: orbit; failed 0; air 7840.0 g; second 7.2e-10
+-- ground, east, 10.7: orbit; failed 0; air 8970.0 g; second 8.2e-06
+-- ground, east, 11.0: escape; failed 0; air 9480.0 g; second 6.0e-13
+-- ground, east, 11.5: escape; failed 0; air 10400.0 g; second 4.8e-13
+-- ground, west, 7.4: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 7.45: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 7.9054: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 8.0: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- ground, west, 8.4: orbit; failed 0; air 5530.0 g; second 9.4e-12
+-- ground, west, 9.0: orbit; failed 0; air 6350.0 g; second 4.8e-11
+-- ground, west, 10.0: orbit; failed 0; air 7840.0 g; second 1.1e-10
+-- ground, west, 10.7: orbit; failed 0; air 8970.0 g; second 3.6e-10
+-- ground, west, 11.0: orbit; failed 0; air 9480.0 g; second 7.7e-10
+-- ground, west, 11.5: orbit; failed 0; air 10400.0 g; second 3.1e-08
+-- pole 1 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 1.4e-10 tol 3.2e-04; land_at 3.2e-11 deg tol 7.3e-05
+-- pole 1 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 3.4e-10 tol 3.2e-04; land_at 2.4e-10 deg tol 2.3e-04
+-- pole 1 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 5.5e-10 tol 3.2e-04; land_at 1.3e-09 deg tol 7.2e-04
+-- pole 1 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4900.0 g; land_t rel 4.7e-06 tol 3.2e-04; land_at 3.4e-05 deg tol 2.3e-03
+-- pole 1 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4900.0 g; land_t rel 2.0e-06 tol 3.2e-04; land_at 4.6e-05 deg tol 7.4e-03
+-- pole 1 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.1e-05 tol 3.8e-04; land_at 8.9e-04 deg tol 2.9e-02
+-- pole 10 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 4.9e-11 tol 3.2e-05; land_at 3.5e-11 deg tol 2.4e-05
+-- pole 10 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 1.5e-12 tol 3.2e-05; land_at 3.5e-12 deg tol 7.3e-05
+-- pole 10 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 4.7e-07 tol 3.2e-05; land_at 3.4e-06 deg tol 2.3e-04
+-- pole 10 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.8e-07 tol 3.2e-05; land_at 4.2e-06 deg tol 7.4e-04
+-- pole 10 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4900.0 g; land_t rel 9.6e-07 tol 3.8e-05; land_at 7.5e-05 deg tol 2.9e-03
+-- pole 10 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 100 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 1.1e-11 tol 3.3e-06; land_at 2.5e-11 deg tol 8.2e-06
+-- pole 100 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 4.8e-08 tol 3.3e-06; land_at 3.4e-07 deg tol 2.4e-05
+-- pole 100 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 9.8e-09 tol 3.3e-06; land_at 2.2e-07 deg tol 7.5e-05
+-- pole 100 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.2e-07 tol 3.9e-06; land_at 9.3e-06 deg tol 2.9e-04
+-- pole 100 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 100 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 1000 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4800.0 g; land_t rel 3.7e-09 tol 4.2e-07; land_at 2.6e-08 deg tol 3.3e-06
+-- pole 1000 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4890.0 g; land_t rel 1.6e-09 tol 4.2e-07; land_at 3.6e-08 deg tol 8.4e-06
+-- pole 1000 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4900.0 g; land_t rel 1.1e-08 tol 4.8e-07; land_at 8.5e-07 deg tol 3.0e-05
+-- pole 1000 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4900.0 g; second 5.9e-12
+-- pole 1000 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 1000 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4900.0 g; second 6.0e-12
+-- pole 8848 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4790.0 g; land_t rel 3.7e-11 tol 1.4e-07; land_at 8.0e-10 deg tol 1.8e-06
+-- pole 8848 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4880.0 g; land_t rel 7.8e-11 tol 1.4e-07; land_at 5.6e-09 deg tol 4.0e-06
+-- pole 8848 m, inertial (1 - 1e-04) v_c: orbit; failed 0; air 4890.0 g; second 5.9e-12
+-- pole 8848 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4890.0 g; second 5.9e-12
+-- pole 8848 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4890.0 g; second 6.0e-12
+-- pole 8848 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4890.0 g; second 6.0e-12
+-- east 1 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 1.7e-10 tol 3.2e-04; land_at 3.5e-11 deg tol 6.9e-05
+-- east 1 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 2.6e-10 tol 3.2e-04; land_at 1.8e-10 deg tol 2.2e-04
+-- east 1 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.4e-10 tol 3.2e-04; land_at 1.2e-09 deg tol 6.8e-04
+-- east 1 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.8e-06 tol 3.2e-04; land_at 1.9e-05 deg tol 2.2e-03
+-- east 1 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.2e-06 tol 3.2e-04; land_at 2.5e-05 deg tol 6.9e-03
+-- east 1 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 4.7e-06 tol 3.8e-04; land_at 3.4e-04 deg tol 2.8e-02
+-- east 10 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 2.3e-11 tol 3.2e-05; land_at 1.6e-11 deg tol 2.2e-05
+-- east 10 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.5e-11 tol 3.2e-05; land_at 3.3e-11 deg tol 6.9e-05
+-- east 10 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.8e-07 tol 3.2e-05; land_at 1.9e-06 deg tol 2.2e-04
+-- east 10 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.1e-07 tol 3.2e-05; land_at 2.3e-06 deg tol 7.0e-04
+-- east 10 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.2e-07 tol 3.8e-05; land_at 1.6e-05 deg tol 2.8e-03
+-- east 10 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 100 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 3.2e-12 tol 3.3e-06; land_at 6.9e-12 deg tol 7.8e-06
+-- east 100 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 2.8e-08 tol 3.3e-06; land_at 1.9e-07 deg tol 2.3e-05
+-- east 100 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.7e-08 tol 3.3e-06; land_at 3.7e-07 deg tol 7.0e-05
+-- east 100 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.7e-08 tol 3.9e-06; land_at 4.2e-06 deg tol 2.8e-04
+-- east 100 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 100 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 1000 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 2.2e-09 tol 4.2e-07; land_at 1.5e-08 deg tol 3.1e-06
+-- east 1000 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-09 tol 4.2e-07; land_at 2.8e-08 deg tol 7.9e-06
+-- east 1000 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.7e-09 tol 4.8e-07; land_at 4.2e-07 deg tol 2.9e-05
+-- east 1000 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 1000 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 1000 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4340.0 g; second 4.4e-12
+-- east 8848 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4240.0 g; land_t rel 2.5e-11 tol 1.4e-07; land_at 5.0e-10 deg tol 1.7e-06
+-- east 8848 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4320.0 g; land_t rel 4.0e-11 tol 1.4e-07; land_at 2.7e-09 deg tol 3.8e-06
+-- east 8848 m, inertial (1 - 1e-04) v_c: orbit; failed 0; air 4330.0 g; second 4.3e-12
+-- east 8848 m, inertial (1 - 1e-05) v_c: orbit; failed 0; air 4330.0 g; second 4.4e-12
+-- east 8848 m, inertial (1 - 1e-06) v_c: orbit; failed 0; air 4330.0 g; second 4.4e-12
+-- east 8848 m, inertial (1 - 1e-07) v_c: orbit; failed 0; air 4330.0 g; second 4.4e-12
+-- west 1 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 6.0e-11 tol 3.2e-04; land_at 3.7e-12 deg tol 2.0e-05
+-- west 1 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 4.2e-10 tol 3.2e-04; land_at 2.7e-11 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.0e-11 tol 3.2e-04; land_at 6.6e-13 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.9e-10 tol 3.2e-04; land_at 1.2e-11 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.3e-10 tol 3.2e-04; land_at 8.5e-12 deg tol 2.1e-05
+-- west 1 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.9e-10 tol 3.2e-04; land_at 1.8e-11 deg tol 2.1e-05
+-- west 10 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 1.1e-11 tol 3.2e-05; land_at 2.1e-12 deg tol 7.2e-06
+-- west 10 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 5.1e-13 tol 3.2e-05; land_at 1.0e-13 deg tol 7.4e-06
+-- west 10 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.2e-11 tol 3.2e-05; land_at 6.5e-12 deg tol 7.5e-06
+-- west 10 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.0e-11 tol 3.2e-05; land_at 4.0e-12 deg tol 7.5e-06
+-- west 10 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 7.9e-12 tol 3.2e-05; land_at 1.6e-12 deg tol 7.5e-06
+-- west 10 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 4.7e-11 tol 3.2e-05; land_at 9.6e-12 deg tol 7.5e-06
+-- west 100 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 6.1e-12 tol 3.3e-06; land_at 3.7e-12 deg tol 2.9e-06
+-- west 100 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-12 tol 3.3e-06; land_at 8.6e-13 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 2.7e-12 tol 3.3e-06; land_at 1.7e-12 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.3e-12 tol 3.3e-06; land_at 2.1e-12 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 6.4e-13 tol 3.3e-06; land_at 4.1e-13 deg tol 3.0e-06
+-- west 100 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.0e-13 tol 3.3e-06; land_at 1.9e-13 deg tol 3.0e-06
+-- west 1000 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4250.0 g; land_t rel 4.1e-13 tol 4.2e-07; land_at 7.9e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4330.0 g; land_t rel 4.1e-13 tol 4.2e-07; land_at 8.3e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4340.0 g; land_t rel 6.0e-14 tol 4.2e-07; land_at 1.3e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4340.0 g; land_t rel 3.4e-13 tol 4.2e-07; land_at 6.9e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4340.0 g; land_t rel 1.0e-13 tol 4.2e-07; land_at 2.1e-13 deg tol 1.6e-06
+-- west 1000 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4340.0 g; land_t rel 5.4e-13 tol 4.2e-07; land_at 1.1e-12 deg tol 1.6e-06
+-- west 8848 m, inertial (1 - 1e-02) v_c: lands; failed 0; air 4240.0 g; land_t rel 1.7e-10 tol 1.4e-07; land_at 1.0e-09 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-03) v_c: lands; failed 0; air 4320.0 g; land_t rel 1.8e-10 tol 1.4e-07; land_at 1.1e-09 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-04) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.8e-10 tol 1.4e-07; land_at 1.1e-09 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-05) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-10 tol 1.4e-07; land_at 8.0e-10 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-06) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.3e-10 tol 1.4e-07; land_at 8.0e-10 deg tol 1.2e-06
+-- west 8848 m, inertial (1 - 1e-07) v_c: lands; failed 0; air 4330.0 g; land_t rel 1.7e-10 tol 1.4e-07; land_at 1.0e-09 deg tol 1.2e-06
+-- random: lands; failed 0; air 25.8 g; land_t rel 3.9e-11 tol 1.3e-07; land_at 9.3e-12 deg tol 1.0e-06
+-- random: orbit; failed 0; air 155.0 g; second 2.4e-12
+-- random: orbit; failed 0; air 4270.0 g; second 3.6e-09
+-- random: lands; failed 0; air 2380.0 g; land_t rel 1.0e-10 tol 1.0e-07; land_at 1.6e-09 deg tol 1.0e-06
+-- random: escape; failed 0; air 8230.0 g; second 3.8e-13
+-- random: escape; failed 0; air 30200.0 g; second 1.5e-13
+-- random: lands; failed 0; air 3910.0 g; land_t rel 4.1e-10 tol 1.1e-07; land_at 3.5e-09 deg tol 1.1e-06
+-- random: escape; failed 0; air 20200.0 g; second 2.2e-13
+-- random: lands; failed 0; air 2410.0 g; land_t rel 3.9e-12 tol 3.0e-05; land_at 3.7e-13 deg tol 3.9e-06
+-- random: escape; failed 0; air 5790.0 g; second 1.4e-13
+-- random: escape; failed 0; air 25500.0 g; second 1.7e-13
+-- random: lands; failed 0; air 1260.0 g; land_t rel 6.7e-11 tol 1.7e-04; land_at 1.7e-12 deg tol 5.4e-06
+-- random: escape; failed 0; air 15200.0 g; second 2.8e-13
+-- random: lands; failed 0; air 801.0 g; land_t rel 1.7e-10 tol 2.3e-04; land_at 2.7e-12 deg tol 4.8e-06
+-- random: escape; failed 0; air 15000.0 g; second 2.9e-13
+-- random: escape; failed 0; air 22400.0 g; second 2.0e-13
+-- random: lands; failed 0; air 250.0 g; land_t rel 1.6e-12 tol 1.2e-06; land_at 2.0e-13 deg tol 1.1e-06
+-- random: escape; failed 0; air 22100.0 g; second 2.0e-13
+-- random: lands; failed 0; air 1200.0 g; land_t rel 2.4e-11 tol 3.1e-05; land_at 1.5e-12 deg tol 2.9e-06
+-- random: escape; failed 0; air 25200.0 g; second 1.8e-13
+-- random: lands; failed 0; air 271.0 g; land_t rel 6.8e-14 tol 1.0e-07; land_at 7.4e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 16600.0 g; second 2.6e-13
+-- random: orbit; failed 0; air 3110.0 g; second 1.3e-11
+-- random: escape; failed 0; air 27800.0 g; second 5.5e-14
+-- random: escape; failed 0; air 17500.0 g; second 2.4e-13
+-- random: orbit; failed 0; air 5120.0 g; second 1.5e-11
+-- random: escape; failed 0; air 9340.0 g; second 1.8e-13
+-- random: escape; failed 0; air 19100.0 g; second 2.0e-13
+-- random: escape; failed 0; air 12300.0 g; second 3.6e-13
+-- random: escape; failed 0; air 19400.0 g; second 2.3e-13
+-- random: orbit; failed 0; air 4050.0 g; second 2.4e-11
+-- random: escape; failed 0; air 650.0 g; second 3.9e-13
+-- random: escape; failed 0; air 23700.0 g; second 1.9e-13
+-- random: orbit; failed 0; air 7780.0 g; second 2.1e-10
+-- random: lands; failed 0; air 46.8 g; land_t rel 2.9e-12 tol 1.0e-07; land_at 2.8e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 12700.0 g; second 3.6e-13
+-- random: lands; failed 0; air 535.0 g; land_t rel 1.0e-11 tol 1.0e-07; land_at 5.3e-11 deg tol 1.0e-06
+-- random: escape; failed 0; air 26100.0 g; second 1.7e-13
+-- random: escape; failed 0; air 29100.0 g; second 1.6e-13
+-- random: escape; failed 0; air 15400.0 g; second 2.7e-13
+-- random: lands; failed 0; air 649.0 g; land_t rel 3.3e-13 tol 1.0e-07; land_at 2.2e-11 deg tol 1.0e-06
+-- random: escape; failed 0; air 20200.0 g; second 2.2e-13
+-- random: lands; failed 0; air 2240.0 g; land_t rel 1.1e-11 tol 1.0e-07; land_at 7.1e-10 deg tol 1.0e-06
+-- random: lands; failed 0; air 596.0 g; land_t rel 2.1e-13 tol 3.3e-06; land_at 2.4e-14 deg tol 1.4e-06
+-- random: escape; failed 0; air 11500.0 g; second 4.0e-13
+-- random: escape; failed 0; air 12100.0 g; second 3.9e-13
+-- random: escape; failed 0; air 20000.0 g; second 1.9e-13
+-- random: escape; failed 0; air 14200.0 g; second 3.0e-13
+-- random: lands; failed 0; air 289.0 g; land_t rel 2.0e-13 tol 2.9e-06; land_at 1.7e-14 deg tol 1.2e-06
+-- random: lands; failed 0; air 25.8 g; land_t rel 4.9e-12 tol 1.1e-07; land_at 1.9e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 12700.0 g; second 1.3e-13
+-- random: escape; failed 0; air 17900.0 g; second 2.4e-13
+-- random: escape; failed 0; air 17600.0 g; second 2.3e-13
+-- random: escape; failed 0; air 24100.0 g; second 1.9e-13
+-- random: escape; failed 0; air 19200.0 g; second 1.7e-13
+-- random: lands; failed 0; air 123.0 g; land_t rel 2.9e-11 tol 1.1e-07; land_at 2.9e-11 deg tol 1.0e-06
+-- random: escape; failed 0; air 20200.0 g; second 4.7e-14
+-- random: lands; failed 0; air 368.0 g; land_t rel 1.6e-13 tol 1.0e-07; land_at 2.8e-11 deg tol 1.0e-06
+-- random: escape; failed 0; air 12000.0 g; second 4.7e-13
+-- random: escape; failed 0; air 22800.0 g; second 2.0e-13
+-- random: orbit; failed 0; air 8750.0 g; second 1.3e-09
+-- random: orbit; failed 0; air 8220.0 g; second 1.8e-09
+-- random: lands; failed 0; air 143.0 g; land_t rel 3.6e-12 tol 1.4e-05; land_at 9.6e-14 deg tol 1.4e-06
+-- random: lands; failed 0; air 61.3 g; land_t rel 6.9e-14 tol 1.0e-07; land_at 1.0e-10 deg tol 1.1e-06
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: escape; failed 0; air 16000.0 g; second 2.6e-13
+-- random: escape; failed 0; air 23600.0 g; second 1.9e-13
+-- random: orbit; failed 0; air 5150.0 g; second 1.7e-11
+-- random: orbit; failed 0; air 793.0 g; second 4.9e-12
+-- random: lands; failed 0; air 160.0 g; land_t rel 1.0e-11 tol 1.3e-07; land_at 6.6e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 17100.0 g; second 2.5e-13
+-- random: lands; failed 0; air 63.5 g; land_t rel 6.6e-11 tol 1.9e-04; land_at 3.2e-13 deg tol 1.9e-06
+-- random: escape; failed 0; air 4180.0 g; second 3.7e-13
+-- random: escape; failed 0; air 5180.0 g; second 2.4e-13
+-- random: escape; failed 0; air 10400.0 g; second 5.6e-13
+-- random: escape; failed 0; air 20500.0 g; second 2.1e-13
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: escape; failed 0; air 23700.0 g; second 2.0e-13
+-- random: escape; failed 0; air 14200.0 g; second 3.0e-13
+-- random: lands; failed 0; air 2670.0 g; land_t rel 2.1e-11 tol 1.1e-05; land_at 4.5e-12 deg tol 3.3e-06
+-- random: orbit; failed 0; air 7900.0 g; second 2.5e-10
+-- random: orbit; failed 0; air 865.0 g; second 6.6e-12
+-- random: orbit; failed 0; air 7480.0 g; second 1.5e-10
+-- random: escape; failed 0; air 11100.0 g; second 6.0e-13
+-- random: lands; failed 0; air 4800.0 g; land_t rel 2.1e-11 tol 3.1e-05; land_at 6.0e-12 deg tol 9.6e-06
+-- random: escape; failed 0; air 25400.0 g; second 1.8e-13
+-- random: escape; failed 0; air 20000.0 g; second 2.2e-13
+-- random: lands; failed 0; air 4950.0 g; land_t rel 1.1e-11 tol 1.2e-07; land_at 1.4e-10 deg tol 1.3e-06
+-- random: lands; failed 0; air 1900.0 g; land_t rel 2.1e-10 tol 1.5e-04; land_at 7.7e-12 deg tol 6.5e-06
+-- random: escape; failed 0; air 16200.0 g; second 2.7e-13
+-- random: lands; failed 0; air 831.0 g; land_t rel 1.5e-13 tol 4.9e-07; land_at 6.2e-14 deg tol 1.2e-06
+-- random: orbit; failed 0; air 8820.0 g; second 3.4e-07
+-- random: lands; failed 0; air 10.1 g; land_t rel 1.0e-11 tol 2.5e-07; land_at 6.8e-13 deg tol 1.0e-06
+-- random: lands; failed 0; air 1600.0 g; land_t rel 1.2e-11 tol 1.1e-07; land_at 1.1e-10 deg tol 1.0e-06
+-- random: lands; failed 0; air 3560.0 g; land_t rel 3.6e-11 tol 3.0e-05; land_at 7.8e-12 deg tol 7.6e-06
+-- random: escape; failed 0; air 4190.0 g; second 1.8e-13
+-- random: lands; failed 0; air 4640.0 g; land_t rel 1.5e-11 tol 1.1e-07; land_at 2.3e-10 deg tol 1.1e-06
+-- random: lands; failed 0; air 80.9 g; land_t rel 3.6e-13 tol 3.5e-07; land_at 5.3e-14 deg tol 1.0e-06
+-- random: escape; failed 0; air 28700.0 g; second 1.6e-13
+-- random: orbit; failed 0; air 6130.0 g; second 4.5e-11
+-- random: escape; failed 0; air 27900.0 g; second 9.5e-14
+-- random: lands; failed 0; air 514.0 g; land_t rel 1.7e-14 tol 1.0e-07; land_at 3.0e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 14800.0 g; second 2.9e-13
+-- random: escape; failed 0; air 18200.0 g; second 2.4e-13
+-- random: lands; failed 0; air 1940.0 g; land_t rel 3.0e-13 tol 1.0e-07; land_at 8.6e-12 deg tol 1.0e-06
+-- random: orbit; failed 0; air 5150.0 g; second 2.6e-11
+-- random: lands; failed 0; air 30.5 g; land_t rel 1.6e-13 tol 1.0e-07; land_at 1.9e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 20600.0 g; second 2.1e-13
+-- random: escape; failed 0; air 2940.0 g; second 1.5e-13
+-- random: lands; failed 0; air 4510.0 g; land_t rel 9.6e-14 tol 1.2e-06; land_at 1.8e-13 deg tol 3.0e-06
+-- random: lands; failed 0; air 1570.0 g; land_t rel 1.6e-13 tol 3.5e-07; land_at 1.4e-13 deg tol 1.2e-06
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: lands; failed 0; air 2740.0 g; land_t rel 3.6e-11 tol 1.0e-07; land_at 8.3e-10 deg tol 1.0e-06
+-- random: escape; failed 0; air 19700.0 g; second 1.9e-13
+-- random: escape; failed 0; air 18000.0 g; second 2.4e-13
+-- random: escape; failed 0; air 19100.0 g; second 1.0e-13
+-- random: escape; failed 0; air 15200.0 g; second 2.9e-13
+-- random: lands; failed 0; air 4650.0 g; land_t rel 5.6e-12 tol 1.0e-07; land_at 3.8e-10 deg tol 1.1e-06
+-- random: escape; failed 0; air 15800.0 g; second 2.7e-13
+-- random: escape; failed 0; air 22500.0 g; second 2.0e-13
+-- random: orbit; failed 0; air 4880.0 g; second 2.3e-11
+-- random: orbit; failed 0; air 6380.0 g; second 5.0e-11
+-- random: lands; failed 0; air 731.0 g; land_t rel 1.5e-13 tol 1.0e-07; land_at 2.2e-11 deg tol 1.0e-06
+-- random: lands; failed 0; air 720.0 g; land_t rel 7.8e-12 tol 1.0e-07; land_at 4.2e-11 deg tol 1.0e-06
+-- random: lands; failed 0; air 1090.0 g; land_t rel 7.8e-11 tol 1.1e-07; land_at 2.3e-10 deg tol 1.0e-06
+-- random: escape; failed 0; air 12900.0 g; second 3.8e-13
+-- random: orbit; failed 0; air 7960.0 g; second 1.2e-10
+-- random: escape; failed 0; air 6680.0 g; second 1.6e-13
+-- random: escape; failed 0; air 28500.0 g; second 1.6e-13
+-- random: escape; failed 0; air 11100.0 g; second 1.3e-13
+-- random: escape; failed 0; air 27800.0 g; second 1.6e-13
+-- random: escape; failed 0; air 15800.0 g; second 2.7e-13
+-- random: lands; failed 0; air 1640.0 g; land_t rel 1.1e-13 tol 1.8e-07; land_at 1.7e-13 deg tol 1.1e-06
+-- random: orbit; failed 0; air 7060.0 g; second 3.6e-10
+-- random: escape; failed 0; air 21000.0 g; second 2.1e-13
+-- random: escape; failed 0; air 25300.0 g; second 1.8e-13
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: lands; failed 0; air 417.0 g; land_t rel 3.6e-13 tol 5.1e-07; land_at 9.9e-14 deg tol 1.1e-06
+-- random: lands; failed 0; air 4090.0 g; land_t rel 4.0e-10 tol 2.3e-04; land_at 3.4e-11 deg tol 2.0e-05
+-- random: escape; failed 0; air 17300.0 g; second 2.5e-13
+-- random: lands; failed 0; air 298.0 g; land_t rel 1.1e-12 tol 3.8e-07; land_at 3.0e-13 deg tol 1.1e-06
+-- random: lands; failed 0; air 2980.0 g; land_t rel 4.0e-12 tol 5.4e-06; land_at 1.4e-12 deg tol 2.9e-06
+-- random: lands; failed 0; air 3350.0 g; land_t rel 6.6e-12 tol 1.1e-07; land_at 8.0e-11 deg tol 1.1e-06
+-- random: lands; failed 0; air 0.867 g; land_t rel 1.4e-10 tol 2.6e-04; land_at 6.9e-14 deg tol 1.1e-06
+-- random: escape; failed 0; air 16600.0 g; second 1.1e-13
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: orbit; failed 0; air 8440.0 g; second 5.4e-10
+-- random: lands; failed 0; air 1930.0 g; land_t rel 8.7e-12 tol 1.0e-07; land_at 4.7e-10 deg tol 1.0e-06
+-- random: escape; failed 0; air 30200.0 g; second 1.5e-13
+-- random: escape; failed 0; air 10600.0 g; second 5.3e-13
+-- random: escape; failed 0; air 30100.0 g; second 9.7e-14
+-- random: orbit; failed 0; air 8810.0 g; second 1.1e-09
+-- random: lands; failed 0; air 53.8 g; land_t rel 1.9e-12 tol 1.0e-07; land_at 6.1e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 14100.0 g; second 1.1e-13
+-- random: escape; failed 0; air 20600.0 g; second 2.1e-13
+-- random: escape; failed 0; air 5970.0 g; second 1.4e-13
+-- random: escape; failed 0; air 22500.0 g; second 2.0e-13
+-- random: escape; failed 0; air 29500.0 g; second 1.6e-13
+-- random: escape; failed 0; air 28600.0 g; second 1.5e-13
+-- random: lands; failed 0; air 364.0 g; land_t rel 1.6e-12 tol 1.2e-06; land_at 2.6e-13 deg tol 1.2e-06
+-- random: escape; failed 0; air 12000.0 g; second 4.7e-13
+-- random: escape; failed 0; air 2610.0 g; second 2.6e-13
+-- random: lands; failed 0; air 797.0 g; land_t rel 5.0e-13 tol 6.2e-07; land_at 1.7e-13 deg tol 1.2e-06
+-- random: orbit; failed 0; air 3800.0 g; second 1.1e-10
+-- random: lands; failed 0; air 1760.0 g; land_t rel 6.5e-11 tol 1.4e-04; land_at 2.5e-12 deg tol 6.4e-06
+-- random: escape; failed 0; air 30700.0 g; second 1.4e-13
+-- random: escape; failed 0; air 26200.0 g; second 1.8e-13
+-- random: orbit; failed 0; air 9580.0 g; second 1.1e-09
+-- random: orbit; failed 0; air 3060.0 g; second 2.2e-11
+-- random: lands; failed 0; air 11.0 g; land_t rel 9.5e-11 tol 1.7e-04; land_at 2.0e-13 deg tol 1.4e-06
+-- random: escape; failed 0; air 28700.0 g; second 1.6e-13
+-- random: escape; failed 0; air 12700.0 g; second 9.2e-14
+-- random: lands; failed 0; air 120.0 g; land_t rel 7.0e-12 tol 1.1e-07; land_at 8.5e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 19600.0 g; second 2.3e-13
+-- random: orbit; failed 0; air 6150.0 g; second 5.7e-11
+-- random: lands; failed 0; air 2950.0 g; land_t rel 2.7e-12 tol 2.7e-06; land_at 1.4e-12 deg tol 2.3e-06
+-- random: orbit; failed 0; air 6160.0 g; second 5.8e-11
+-- random: orbit; failed 0; air 414.0 g; second 9.1e-12
+-- random: lands; failed 0; air 830.0 g; land_t rel 4.8e-12 tol 9.4e-06; land_at 4.2e-13 deg tol 1.8e-06
+-- random: lands; failed 0; air 1560.0 g; land_t rel 8.0e-12 tol 6.8e-06; land_at 1.2e-12 deg tol 2.0e-06
+-- random: lands; failed 0; air 887.0 g; land_t rel 8.2e-12 tol 1.0e-07; land_at 6.4e-11 deg tol 1.0e-06
+-- random: lands; failed 0; air 915.0 g; land_t rel 8.8e-13 tol 2.6e-06; land_at 1.6e-13 deg tol 1.4e-06
+-- random: orbit; failed 0; air 1290.0 g; second 7.4e-12
+-- random: orbit; failed 0; air 5950.0 g; second 3.1e-11
+-- random: lands; failed 0; air 2030.0 g; land_t rel 4.0e-13 tol 1.0e-07; land_at 1.3e-11 deg tol 1.0e-06
+-- random: orbit; failed 0; air 8370.0 g; second 5.2e-10
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: escape; failed 0; air 30100.0 g; second 1.5e-13
+-- random: escape; failed 0; air 18100.0 g; second 2.4e-13
+-- random: escape; failed 0; air 11400.0 g; second 4.1e-13
+-- random: lands; failed 0; air 2.18 g; land_t rel 9.0e-13 tol 5.3e-07; land_at 1.7e-14 deg tol 1.0e-06
+-- random: escape; failed 0; air 17700.0 g; second 2.1e-13
+-- random: escape; failed 0; air 11400.0 g; second 5.5e-13
+-- random: escape; failed 0; air 27300.0 g; second 1.1e-13
+-- random: orbit; failed 0; air 9020.0 g; second 5.0e-08
+-- random: orbit; failed 0; air 9210.0 g; second 4.5e-09
+-- random: orbit; failed 0; air 7250.0 g; second 1.1e-10
+-- random: lands; failed 0; air 2500.0 g; land_t rel 3.0e-13 tol 4.0e-05; land_at 2.6e-14 deg tol 4.4e-06
+-- random: escape; failed 0; air 23800.0 g; second 6.1e-14
+-- random: lands; failed 0; air 2350.0 g; land_t rel 1.5e-12 tol 5.8e-06; land_at 3.8e-13 deg tol 2.4e-06
+-- random: lands; failed 0; air 4180.0 g; land_t rel 1.3e-12 tol 1.2e-06; land_at 3.6e-12 deg tol 4.0e-06
+-- random: lands; failed 0; air 1430.0 g; land_t rel 3.2e-13 tol 1.0e-07; land_at 1.8e-11 deg tol 1.0e-06
+-- random: lands; failed 0; air 78.9 g; land_t rel 6.9e-13 tol 8.5e-07; land_at 5.8e-14 deg tol 1.1e-06
+-- random: lands; failed 0; air 2310.0 g; land_t rel 3.4e-12 tol 1.0e-07; land_at 3.0e-11 deg tol 1.0e-06
+-- random: lands; failed 0; air 34.3 g; land_t rel 1.1e-12 tol 2.4e-06; land_at 3.6e-14 deg tol 1.1e-06
+-- random: orbit; failed 0; air 6280.0 g; second 4.6e-11
+-- random: escape; failed 0; air 10500.0 g; second 4.7e-13
+-- random: escape; failed 0; air 20500.0 g; second 2.2e-13
+-- random: escape; failed 0; air 11700.0 g; second 2.9e-13
+-- random: escape; failed 0; air 26100.0 g; second 1.8e-13
+-- random: orbit; failed 0; air 5980.0 g; second 4.9e-08
+-- random: escape; failed 0; air 20800.0 g; second 2.1e-13
+-- random: lands; failed 0; air 182.0 g; land_t rel 3.1e-12 tol 5.8e-06; land_at 1.5e-13 deg tol 1.3e-06
+-- random: lands; failed 0; air 26.3 g; land_t rel 2.5e-12 tol 1.0e-07; land_at 8.7e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 9040.0 g; second 3.9e-13
+-- random: lands; failed 0; air 468.0 g; land_t rel 2.8e-11 tol 1.1e-07; land_at 6.0e-11 deg tol 1.0e-06
+-- random: escape; failed 0; air 10000.0 g; second 5.2e-13
+-- random: lands; failed 0; air 4810.0 g; land_t rel 1.7e-12 tol 1.1e-07; land_at 3.2e-11 deg tol 1.1e-06
+-- random: lands; failed 0; air 910.0 g; land_t rel 3.1e-11 tol 3.4e-05; land_at 1.4e-12 deg tol 2.5e-06
+-- random: escape; failed 0; air 10600.0 g; second 5.1e-13
+-- random: orbit; failed 0; air 4740.0 g; second 1.3e-10
+-- random: lands; failed 0; air 195.0 g; land_t rel 1.6e-13 tol 2.4e-07; land_at 5.1e-14 deg tol 1.0e-06
+-- random: escape; failed 0; air 18300.0 g; second 2.4e-13
+-- random: lands; failed 0; air 1710.0 g; land_t rel 2.1e-12 tol 1.0e-07; land_at 5.4e-11 deg tol 1.0e-06
+-- random: orbit; failed 0; air 6320.0 g; second 6.8e-11
+-- random: lands; failed 0; air 98.9 g; land_t rel 6.3e-14 tol 1.0e-07; land_at 2.2e-12 deg tol 1.0e-06
+-- random: lands; failed 0; air 81.8 g; land_t rel 3.7e-11 tol 1.1e-07; land_at 3.1e-11 deg tol 1.0e-06
+-- random: escape; failed 0; air 9360.0 g; second 6.2e-13
+-- random: escape; failed 0; air 30800.0 g; second 9.8e-14
+-- random: escape; failed 0; air 10400.0 g; second 4.4e-13
+-- random: lands; failed 0; air 3560.0 g; land_t rel 4.4e-11 tol 1.0e-07; land_at 9.9e-10 deg tol 1.1e-06
+-- random: orbit; failed 0; air 7190.0 g; second 2.9e-10
+-- random: escape; failed 0; air 14100.0 g; second 3.1e-13
+-- random: lands; failed 0; air 121.0 g; land_t rel 7.6e-13 tol 1.4e-06; land_at 6.1e-14 deg tol 1.1e-06
+-- random: orbit; failed 0; air 6290.0 g; second 6.1e-11
+-- random: escape; failed 0; air 28100.0 g; second 1.6e-13
+-- random: escape; failed 0; air 11100.0 g; second 4.5e-13
+-- random: orbit; failed 0; air 7050.0 g; second 8.8e-11
+-- random: lands; failed 0; air 2260.0 g; land_t rel 1.2e-09 tol 1.1e-07; land_at 9.5e-09 deg tol 1.0e-06
+-- random: lands; failed 0; air 3350.0 g; land_t rel 3.5e-12 tol 3.1e-06; land_at 1.5e-12 deg tol 2.3e-06
+-- random: lands; failed 0; air 303.0 g; land_t rel 2.6e-13 tol 2.5e-07; land_at 9.8e-14 deg tol 1.1e-06
+-- random: orbit; failed 0; air 8380.0 g; second 4.9e-10
+-- random: lands; failed 0; air 3970.0 g; land_t rel 1.7e-12 tol 1.0e-07; land_at 6.4e-11 deg tol 1.1e-06
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: orbit; failed 0; air 4860.0 g; second 2.2e-11
+-- random: lands; failed 0; air 1.17 g; land_t rel 3.8e-11 tol 1.1e-07; land_at 3.4e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 9050.0 g; second 2.5e-13
+-- random: escape; failed 0; air 59.9 g; second 3.4e-13
+-- random: escape; failed 0; air 16700.0 g; second 2.5e-13
+-- random: escape; failed 0; air 13200.0 g; second 3.7e-13
+-- random: orbit; failed 0; air 6200.0 g; second 4.2e-11
+-- random: orbit; failed 0; air 8500.0 g; second 5.4e-09
+-- random: orbit; failed 0; air 7150.0 g; second 9.3e-11
+-- random: escape; failed 0; air 26400.0 g; second 1.7e-13
+-- random: escape; failed 0; air 17900.0 g; second 2.2e-13
+-- random: lands; failed 0; air 700.0 g; land_t rel 7.1e-14 tol 2.2e-07; land_at 4.9e-14 deg tol 1.1e-06
+-- random: lands; failed 0; air 3230.0 g; land_t rel 1.8e-10 tol 1.0e-07; land_at 2.5e-09 deg tol 1.0e-06
+-- random: escape; failed 0; air 28100.0 g; second 1.7e-13
+-- random: refused: A ball fired horizontally from the ground slower than the circular speed goes into the ground at once: there is no flight. What to change: put the cannon on a mountain or a tower (a height above 0 km)
+-- random: escape; failed 0; air 29400.0 g; second 1.5e-13
+-- random: lands; failed 0; air 1950.0 g; land_t rel 6.3e-12 tol 2.7e-05; land_at 5.6e-13 deg tol 3.4e-06
+-- random: escape; failed 0; air 20300.0 g; second 2.2e-13
+-- random: lands; failed 0; air 2820.0 g; land_t rel 4.4e-12 tol 1.0e-07; land_at 2.3e-10 deg tol 1.0e-06
+-- random: lands; failed 0; air 3390.0 g; land_t rel 3.3e-12 tol 2.3e-06; land_at 1.7e-12 deg tol 2.1e-06
+-- random: lands; failed 0; air 18.0 g; land_t rel 6.0e-12 tol 1.7e-05; land_at 5.1e-14 deg tol 1.1e-06
+-- random: escape; failed 0; air 17600.0 g; second 2.5e-13
+-- random: escape; failed 0; air 10600.0 g; second 7.1e-13
+-- random: escape; failed 0; air 17200.0 g; second 1.8e-13
+-- random: lands; failed 0; air 1010.0 g; land_t rel 2.1e-10 tol 1.1e-07; land_at 5.8e-10 deg tol 1.0e-06
+-- random: escape; failed 0; air 13300.0 g; second 3.3e-13
+-- random: lands; failed 0; air 3940.0 g; land_t rel 3.4e-13 tol 5.1e-07; land_at 9.4e-13 deg tol 2.1e-06
+-- random: escape; failed 0; air 14600.0 g; second 2.9e-13
+-- random: orbit; failed 0; air 8120.0 g; second 1.3e-09
+-- random: escape; failed 0; air 24400.0 g; second 1.8e-13
+-- random: lands; failed 0; air 3710.0 g; land_t rel 8.0e-11 tol 1.8e-04; land_at 5.1e-12 deg tol 1.2e-05
+-- random: escape; failed 0; air 16700.0 g; second 2.6e-13
+-- random: escape; failed 0; air 5470.0 g; second 6.7e-14
+-- random: escape; failed 0; air 17900.0 g; second 7.4e-14
+-- random: orbit; failed 0; air 5520.0 g; second 4.0e-11
+-- random: escape; failed 0; air 22300.0 g; second 9.7e-14
+-- random: lands; failed 0; air 1470.0 g; land_t rel 1.2e-10 tol 1.1e-07; land_at 4.7e-10 deg tol 1.0e-06
+-- random: escape; failed 0; air 24500.0 g; second 1.8e-13
+-- random: escape; failed 0; air 9280.0 g; second 5.3e-13
+-- random: orbit; failed 0; air 9920.0 g; second 2.7e-09
+-- random: orbit; failed 0; air 6580.0 g; second 5.9e-11
+-- random: lands; failed 0; air 249.0 g; land_t rel 1.7e-12 tol 1.0e-07; land_at 1.8e-11 deg tol 1.0e-06
+-- random: lands; failed 0; air 461.0 g; land_t rel 5.8e-13 tol 1.8e-06; land_at 8.5e-14 deg tol 1.2e-06
+-- random: lands; failed 0; air 3420.0 g; land_t rel 7.3e-10 tol 1.2e-07; land_at 4.5e-09 deg tol 1.1e-06
+-- random: escape; failed 0; air 23900.0 g; second 1.4e-13
+-- random: orbit; failed 0; air 4010.0 g; second 1.8e-12
+-- random: lands; failed 0; air 270.0 g; land_t rel 3.4e-12 tol 1.0e-07; land_at 1.3e-11 deg tol 1.0e-06
+-- random: escape; failed 0; air 17200.0 g; second 2.5e-13
+-- random: escape; failed 0; air 18000.0 g; second 2.4e-13
+-- random: escape; failed 0; air 25400.0 g; second 1.9e-13
+-- random: lands; failed 0; air 107.0 g; land_t rel 2.5e-13 tol 1.0e-07; land_at 9.7e-12 deg tol 1.0e-06
+-- random: escape; failed 0; air 21300.0 g; second 2.1e-13
+-- random: lands; failed 0; air 2870.0 g; land_t rel 2.8e-10 tol 1.6e-07; land_at 6.8e-10 deg tol 1.2e-06
+-- random: escape; failed 0; air 31000.0 g; second 1.6e-13
+-- random: orbit; failed 0; air 5030.0 g; second 3.8e-11
+-- random: escape; failed 0; air 10400.0 g; second 4.8e-13
+433 set-ups, 15 refused, 0 failed checks; largest |value|/tolerance: land_at 0.031, land_t 0.031, second 0.062

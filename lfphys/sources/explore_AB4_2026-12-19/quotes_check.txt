@@ -1,0 +1,212 @@
+quotes_check: /lf/lfphys/sources/explore_AB4_2026-12-19_design.md (sha256 9716d4380ea55861), 153 quotations, 78 source texts
+found     «Later
+batches» in /lf/lfphys/sources/audiences_2026-11-12_plan.md
+found     «SF5 optics (S34, S36, S37, S38), M5 induction with S31 and S32, SF6 (S04, S08, S11, S12)» in /lf/lfphys/sources/audiences_2026-11-12_plan.md
+found     «completes school
+optics, electromagnetism and mechanics» in /lf/lfphys/sources/audiences_2026-11-12_plan.md
+found     «продолжай делать все по плану без остановок, у тебя есть 3 дня, если будут
+проблемы, то принимай решения сам» in /lf/AGENTS.md
+found     «M5 induction» in /lf/lfphys/sources/audiences_2026-11-12_plan.md
+found     «мы делаем достоверные и точные симуляции. это суть движка и всего
+проекта. это не анимация и не упрощения, все…» in /lf/AGENTS.md
+found     «до реальных физических явлений» in /lf/AGENTS.md
+found     «это не проверочная работе, учащиеся не отвечают на
+вопросы и от них ничего не нужно скрывать» in /lf/AGENTS.md
+found     «не нужно точное повторение» in /lf/AGENTS.md
+found     «…» in /lf/AGENTS.md, /lf/lfphys/lfphys/core/optics/imaging.py, /lf/lfphys/lfphys/core/optics/rays.py
+found     «new» in /lf/AGENTS.md, /lf/lfphys/lfphys/core/optics/imaging.py, /lf/lfphys/sources/audiences_2026-11-12_plan.md
+found     «The oscillating circuit, alternating current, resonance, the transformer» in /lf/visualizations/planned.json
+found     «quasi-static induction: flux through moving, rotating, deforming loops, EMF and induced
+currents coupled with …» in /lf/lfphys/sources/audiences_2026-11-12_plan.md
+found     «Drag (c * v^2 * m^(2/3))» in phet/pendulum-lab__model.md
+found     «drag coefficient» in phet/pendulum-lab__model.md
+found     «Gravity of Earth = 9.81 m/s^2» in phet/pendulum-lab__model.md
+found     «The spring object can have underdamped and overdamped oscillations depending on the coefficient value of the d…» in phet/masses-and-springs__model.md
+found     «An ideal spring has negligible mass» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt
+found     «known masses and a meterstick» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt, ap/ap2_ced.raw.txt
+found     «known masses and a stopwatch» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt
+found     «The bodies sizes are greatly exaggerated» in phet/keplers-laws__model.md, phet/my-solar-system__model.md
+found     «My Solar System» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt, phet/keplers-laws__implementation-notes.md
+found     «This is the reason that we chose to place the pivot point of the plank just above the plank rather than beneat…» in phet/balancing-act__model.md
+found     «Resistance of the coil is constant; it does not vary with the loop area and number of loops.» in phet/faradays-electromagnetic-lab__model.md
+found     «The pickup coil exerts a drag force on the turbine that is proportional to the strength of the magnet, number …» in phet/faradays-electromagnetic-lab__model.md
+found     «The mirror is modeled as a lens with index of refraction = 2.» in phet/geometric-optics__model.md
+found     «The flat mirror is modeled as a convex mirror with a very large focal length (100,000 cm).» in phet/geometric-optics__model.md
+found     «The position of the image is approximated by the _thin lens equation_» in phet/geometric-optics__model.md
+found     «There is no attenuation in the simulation, either at surfaces or in vacuum.» in phet/bending-light__model.md
+found     «The point sources are always in-phase.» in phet/wave-interference__model.md
+found     «To simulate the wavelength-dependence of the FFT, we artificially rescale the size of the aperture itself base…» in phet/wave-interference__implementation-notes.md, phet/wave-interference__model.md
+found     «Математический и пружинный маятники.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Затухающие колебания. Вынужденные колебания.
+  Резонанс.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Наблюдение колебаний груза на нити и на пружине.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Наблюдение вынужденных колебаний и
+  резонанса.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Определение частоты и периода колебаний математического маятника.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Исследование зависимости
+  периода колебаний подвешенного к нити груза от длины нити.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Исследование зависимости периода колебаний пружинного
+  маятника от массы груза.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Проверка независимости периода колебаний груза, подвешенного к нити, от массы груза.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Измерение ускорения свободного падения.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt, frp/frp_soo_10_11.raw.txt
+found     «Определение жесткости пружины.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Представление о затухающих
+  колебаниях. Вынужденные механические колебания. Резонанс.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Наблюдение затухающих колебаний.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Исследование свойств вынужденных колебаний.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Наблюдение резонанса.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Исследование зависимости периода малых
+  колебаний груза на нити от длины нити и массы груза.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Effects of damping on oscillations.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Required practical 7: Investigation into simple harmonic motion using a mass–spring system and a simple
+  pend…» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Resonance and the effects of damping on the sharpness of resonance.» in aqa/aqa_7408.raw.txt
+found     «The period of a
+  simple pendulum displaced by a small angle is given by the equation» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt
+found     «An ideal spring has negligible mass and
+  exerts a force that is proportional to the change in its length as m…» in ap/ap1_ced.raw.txt
+found     «Have students determine the spring constant of a spring using (1) known masses and a meterstick only
+  and the…» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt
+found     «Have students use a pendulum to determine the acceleration
+  due to gravity.» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt
+found     «Равномерное движение по окружности. Период и частота обращения. Линейная и угловая скорости.
+  Центростремител…» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Наблюдение движения тела по окружности.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Криволинейное
+  движение. Движение материальной точки по окружности с постоянной по модулю скоростью.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Направление
+  скорости при движении по окружности.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «an acceleration and requires a centripetal force» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Radian
+  measure of angle.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Estimate the acceleration and» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Сила тяжести и закон всемирного тяготения. Ускорение свободного падения. Движение планет вокруг
+  Солнца. Перв…» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Закон всемирного тяготения. Сила
+  тяжести. Первая космическая скорость.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «движение искусственных спутников» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Orbital period and speed
+  related to radius of circular orbit;» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Escape velocity.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Synchronous orbits.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Describe circular
+  orbits using Kepler’s third law.» in ap/ap1_ced.raw.txt
+found     «For a satellite in circular orbit around a central body, the satellite’s
+  centripetal acceleration is caused …» in ap/ap1_ced.raw.txt
+found     «Простые механизмы: рычаг, блок, наклонная плоскость. Правило равновесия рычага. Применение
+  правила равновеси…» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Исследование условий равновесия рычага.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Измерение КПД наклонной плоскости.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Равновесие твердого тела с закрепленной осью вращения. Момент силы.
+  Центр тяжести.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Определение работы силы упругости при подъеме груза с использованием неподвижного и подвижного
+  блоков.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Момент силы относительно оси вращения. Плечо силы. Условия равновесия твердого тела.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Исследование условий равновесия твердого тела, имеющего ось вращения.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Moment defined as force ×
+  perpendicular distance from the point to the line of action of the force.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Principle of moments.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Опыты Фарадея. Явление электромагнитной индукции. Правило Ленца. Электрогенератор.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Опыты Фарадея.» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Зависимость направления индукционного тока от условий его возникновения.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Электрогенератор постоянного тока.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Опыты по исследованию явления электромагнитной индукции: исследование
+  изменений значения и направления индук…» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Явление электромагнитной индукции. Поток вектора
+  магнитной индукции. Электродвижущая сила индукции. Закон эл…» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Правило Ленца.» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Зависимость электродвижущей силы индукции от скорости изменения магнитного потока.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Исследование
+  явления электромагнитной индукции.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt, frp/frp_soo_10_11.raw.txt
+found     «генератор переменного тока» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Faraday’s and Lenz’s
+  laws.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Required practical 11: Investigate, using a search coil and oscilloscope, the effect on magnetic
+  flux linkag…» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Lenz’s law is
+  used to determine the direction of an induced emf resulting from a changing magnetic flux.» in ap/ap2_ced.raw.txt
+found     «Отражение света. Плоское зеркало. Закон отражения света.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Получение
+  изображений в плоском, вогнутом и выпуклом зеркалах.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Исследование зависимости угла отражения светового луча
+  от угла падения.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Изучение характеристик изображения предмета в плоском зеркале.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Отражение света.
+  Законы отражения света. Построение изображений в плоском зеркале.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «The focal point of a spherical mirror
+  may be approximated as a point located on the principal axis of the mi…» in ap/ap2_ced.raw.txt, ap/ap2_ced.txt
+found     «AP Physics 2 limits the study of mirrors to
+  plane mirrors, convex spherical mirrors, and concave spherical m…» in ap/ap2_ced.raw.txt, ap/ap2_ced.txt
+found     «may be
+  approximated» in ap/ap1_ced.raw.txt, ap/ap1_ced.txt, ap/ap2_ced.raw.txt
+found     «Разложение белого света в спектр. Опыты Ньютона. Сложение спектральных цветов. Дисперсия
+  света.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Разложение белого света в спектр.» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Получение белого света при сложении света разных
+  цветов.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Опыты по разложению белого света в спектр.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Опыты по восприятию цвета предметов при их наблюдении
+  через цветовые фильтры.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Дисперсия света. Сложный состав белого света. Цвет.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Наблюдение
+  дисперсии света.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Получение спектра с помощью призмы.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «The index of refraction of a given
+  medium is inversely proportional to the speed of light in the medium.» in ap/ap2_ced.raw.txt, ap/ap2_ced.txt
+found     «Material and modal dispersion.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Волновые свойства света.» in frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Волновая оптика. Интерференция света.
+  Когерентные источники.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Дифракция света. Дифракционная решетка. Условие наблюдения главных максимумов при падении
+  монохроматического…» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Поляризация света.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Наблюдение интерференции
+  света.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Наблюдение дифракции света.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Получение спектра с помощью дифракционной решетки.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Наблюдение поляризации
+  света.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Определение длины волны лазера.» in frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Interference and diffraction using a laser as a source of
+  monochromatic light.» in aqa/aqa_7408.raw.txt
+found     «Required practical 2: Investigation of interference effects to include the Young’s slit
+  experiment and inter…» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Students are expected to show awareness of safety issues
+  associated with using lasers.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Plane transmission diffraction grating at normal incidence.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Polarisation as evidence for the nature of transverse waves.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Applications of polarisers to include Polaroid
+  material and the alignment of aerials for transmission and re…» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «Malus’s law will not be expected.» in aqa/aqa_7408.raw.txt, aqa/aqa_7408.txt
+found     «The spectrum of colors observed in oil films and soap bubbles arises from differences in the thickness of the
+…» in ap/ap2_ced.raw.txt, ap/ap2_ced.txt
+found     «Ball diameter: 60 mm Weight: 0.8 kg» in kit/ld_34639.txt, kit/ld_titles.txt
+found     «Spring constant: 3 Nm -1 max. load: approx. 2 N
+Length: 15 cm Diameter: 3 cm» in kit/ld_35210.txt, kit/ld_titles.txt
+found     «Spring constant: 10 Nm - 1 max. load: 5 N Length: 12 cm Diameter: 2 cm» in kit/ld_35207.txt, kit/ld_titles.txt
+found     «Spring constant: 25 Nm - 1 max. load: 5 N Length: 12 cm Diameter: 1.5 cm» in kit/ld_35208.txt
+found     «Spring constant: 32 Nm -1
+Max. load: 10 N Length: 35 cm Diameter: 3.5 cm» in kit/ld_35212.txt, kit/ld_titles.txt
+found     «Определение жесткости пружины» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «one» in /lf/AGENTS.md, /lf/lfphys/lfphys/core/optics/imaging.py, /lf/lfphys/lfphys/core/optics/rays.py
+found     «the» in /lf/AGENTS.md, /lf/lfphys/lfphys/core/optics/imaging.py, /lf/lfphys/lfphys/core/optics/rays.py
+found     «Направление скорости при движении по
+окружности» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «A ``mirror`` surface is an ideal reflector» in /lf/lfphys/lfphys/core/optics/rays.py
+found     «image_planes takes systems without mirrors» in /lf/lfphys/lfphys/core/optics/imaging.py
+found     «Опыты по разложению белого света в спектр» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+found     «Slit width b: 0.20 mm Slit spacing g: 0.25/ 0.50/ 0.75/ 1.00 mm» in kit/ld_46985.txt, kit/ld_titles.txt
+found     «Slit width b: 0.20
+mm Slit spacing g: 0.25 mm No. of slits: 2, 3, 4, 5, 40» in kit/ld_46986.txt, kit/ld_titles.txt
+found     «Number of lines/ Grating constant:
+80 cm -1 / 125 µm» in kit/ld_46998.txt, kit/ld_titles.txt
+found     «black» in ap/ap2_ced.raw.txt, ap/ap2_ced.txt, aqa/aqa_7408.raw.txt
+found     «Определение длины волны лазера» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «Наблюдение поляризации
+света» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_soo_10_11.raw.txt, frp/frp_soo_10_11.txt
+found     «friction» in /lf/AGENTS.md, /lf/lfphys/sources/audiences_2026-11-12_plan.md, ap/ap1_ced.raw.txt
+found     «Natural frequency:
+   0.5 Hz approx.» in kit/ld_34600.txt, kit/ld_titles.txt
+found     «Eddy-current brake: max. 2 A» in kit/ld_34600.txt, kit/ld_titles.txt
+found     «Физика» in /lf/lfphys/sources/audiences_2026-11-12_plan.md, frp/frp_ooo_7_9.raw.txt, frp/frp_ooo_7_9.txt
+distinct quotations 147, not found 0

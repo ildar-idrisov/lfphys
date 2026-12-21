@@ -1,0 +1,20 @@
+....F
+=================================== FAILURES ===================================
+______________ test_the_release_s_setting_error_spans_both_sides _______________
+
+    def test_the_release_s_setting_error_spans_both_sides():
+        """The protractor's half division: the real angle within ±0.5° of the mark, both signs, the set-up's own draw."""
+        p = {"theta0": 5.0, "angle_error_deg": 0.5, "thread_m": 1.0}
+        errs = [WD.real_angle({**p, "thread_m": 0.1 * k}, 1) - 5.0 for k in range(1, 201)]
+>       assert max(errs) <= 0.5 and min(errs) >= -0.5 and max(errs) > 0.4 and min(errs) < -0.4
+E       assert (0.4979032273933459 <= 0.5 and 0.0002493436744419597 >= -0.5 and 0.4979032273933459 > 0.4 and 0.0002493436744419597 < -0.4)
+E        +  where 0.4979032273933459 = max([0.11406044038143026, 0.3058078714236583, 0.010271532434892094, 0.16605012007247222, 0.4950175948700144, 0.26661872904877093, ...])
+E        +  and   0.0002493436744419597 = min([0.11406044038143026, 0.3058078714236583, 0.010271532434892094, 0.16605012007247222, 0.4950175948700144, 0.26661872904877093, ...])
+E        +  and   0.4979032273933459 = max([0.11406044038143026, 0.3058078714236583, 0.010271532434892094, 0.16605012007247222, 0.4950175948700144, 0.26661872904877093, ...])
+E        +  and   0.0002493436744419597 = min([0.11406044038143026, 0.3058078714236583, 0.010271532434892094, 0.16605012007247222, 0.4950175948700144, 0.26661872904877093, ...])
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:142: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_the_release_s_setting_error_spans_both_sides
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 4 passed in 0.87s

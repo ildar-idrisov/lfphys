@@ -1,0 +1,36 @@
+{"check":"ru 1280x800 explore: at the start and the end of every point every label inside the canvas and clear of the others","ok":true,"frames":288,"nbad":0,"bad":[]}
+{"check":"ru 1280x800 explore: the mountain or the tower drawn at every point","ok":true,"bad":[]}
+{"check":"ru 1280x800 explore: the scale bar drawn inside the canvas at every point","ok":true,"bad":[]}
+{"check":"ru 1280x800 explore: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"ru 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch «cannon»: a caption never covers the ball, a mark or a label","ok":true,"caps":6,"bad":[]}
+{"check":"ru 1280x800 watch «cannon»: every label inside the canvas and clear of the others","ok":true,"bad":[]}
+{"check":"ru 1280x800 watch «cannon»: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"ru 1280x800 watch «cannon»: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch «equator»: a caption never covers the ball, a mark or a label","ok":true,"caps":3,"bad":[]}
+{"check":"ru 1280x800 watch «equator»: every label inside the canvas and clear of the others","ok":true,"bad":[]}
+{"check":"ru 1280x800 watch «equator»: the path seen from the turning ground starts at the mountain's or the tower's top as the ground has turned it","ok":true,"frames":3,"largest_turn_deg":402.7,"bad":[]}
+{"check":"ru 1280x800 watch «equator»: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"ru 1280x800 watch «equator»: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab: every part's points drawn with their labels inside the canvas, clear of each other","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"ru 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore: at the start and the end of every point every label inside the canvas and clear of the others","ok":true,"frames":288,"nbad":0,"bad":[]}
+{"check":"ru 390x844 explore: the mountain or the tower drawn at every point","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: the scale bar drawn inside the canvas at every point","ok":true,"bad":[]}
+{"check":"ru 390x844 explore (phone): no label under the readouts laid over the view","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: no horizontal scroll","ok":true,"sw":390,"W":390}
+{"check":"ru 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch «cannon»: a caption never covers the ball, a mark or a label","ok":true,"caps":6,"bad":[]}
+{"check":"ru 390x844 watch «cannon»: every label inside the canvas and clear of the others","ok":true,"bad":[]}
+{"check":"ru 390x844 watch «cannon»: no horizontal scroll","ok":true,"sw":390,"W":390}
+{"check":"ru 390x844 watch «cannon»: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch «equator»: a caption never covers the ball, a mark or a label","ok":true,"caps":3,"bad":[]}
+{"check":"ru 390x844 watch «equator»: every label inside the canvas and clear of the others","ok":true,"bad":[]}
+{"check":"ru 390x844 watch «equator»: the path seen from the turning ground starts at the mountain's or the tower's top as the ground has turned it","ok":true,"frames":3,"largest_turn_deg":402.7,"bad":[]}
+{"check":"ru 390x844 watch «equator»: no horizontal scroll","ok":true,"sw":390,"W":390}
+{"check":"ru 390x844 watch «equator»: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab: every part's points drawn with their labels inside the canvas, clear of each other","ok":true,"bad":[]}
+{"check":"ru 390x844 lab: no horizontal scroll","ok":true,"sw":390,"W":390}
+{"check":"ru 390x844 lab: no page error","ok":true,"errs":[]}
+all passed

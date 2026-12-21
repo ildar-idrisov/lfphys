@@ -1,0 +1,105 @@
+{
+ "T1_tension_in_a_fluid": [
+  {
+   "medium": "air",
+   "rho_b": 7850.0,
+   "bottom_engine_over_ref_minus1": 1.644284708390842e-11,
+   "conical_engine_over_ref_minus1": 0.0,
+   "E1_mutant_shift": -2.4444213706287243e-05,
+   "E2_mutant_shift": 0.00010451308102510382
+  },
+  {
+   "medium": "air",
+   "rho_b": 700.0,
+   "bottom_engine_over_ref_minus1": 1.6456058737901458e-11,
+   "conical_engine_over_ref_minus1": 0.0,
+   "E1_mutant_shift": -0.00027390984676300967,
+   "E2_mutant_shift": 0.0011738790030839663
+  },
+  {
+   "medium": "water",
+   "rho_b": 7850.0,
+   "bottom_engine_over_ref_minus1": 1.80748749301074e-11,
+   "conical_engine_over_ref_minus1": 0.0,
+   "E1_mutant_shift": -0.019054324754481766,
+   "E2_mutant_shift": 0.09924794570546625
+  },
+  {
+   "medium": "water",
+   "rho_b": 2500.0,
+   "bottom_engine_over_ref_minus1": 1.6146972647845814e-11,
+   "conical_engine_over_ref_minus1": 0.0,
+   "E1_mutant_shift": -0.053044982958283526,
+   "E2_mutant_shift": 0.45280702038861653
+  }
+ ],
+ "T2_energy_balance_100_periods": [
+  {
+   "rho_b": 7850.0,
+   "theta0": 10.0,
+   "periods": 100,
+   "energy_balance": 9.72206315733035e-09,
+   "amplitude_end": 8.285121287816409
+  },
+  {
+   "rho_b": 7850.0,
+   "theta0": 45.0,
+   "periods": 100,
+   "energy_balance": 1.0666789055715181e-08,
+   "amplitude_end": 26.569126740483473
+  },
+  {
+   "rho_b": 700.0,
+   "theta0": 10.0,
+   "periods": 100,
+   "energy_balance": 5.411688046468673e-10,
+   "amplitude_end": 2.4015484104257503
+  },
+  {
+   "rho_b": 700.0,
+   "theta0": 45.0,
+   "periods": 100,
+   "energy_balance": 9.671314106646045e-10,
+   "amplitude_end": 3.6077613893537723
+  }
+ ],
+ "T3_double_pendulum": [
+  {
+   "l": 1.0,
+   "d": 0.0254,
+   "engine": 1.6258392254719922e-07,
+   "independent": 1.6258392698809132e-07,
+   "rel_diff": -2.7314459583038797e-08,
+   "coef_over_(r/l)^3": 0.07937183746750448
+  },
+  {
+   "l": 0.5,
+   "d": 0.0254,
+   "engine": 1.2897712078352441e-06,
+   "independent": 1.2897712080572887e-06,
+   "rel_diff": -1.721581766034319e-10,
+   "coef_over_(r/l)^3": 0.07870666812769171
+  },
+  {
+   "l": 0.2,
+   "d": 0.0254,
+   "engine": 1.958555419911967e-05,
+   "independent": 1.9585554195789e-05,
+   "rel_diff": 1.7005752361853865e-10,
+   "coef_over_(r/l)^3": 0.07649176623363768
+  },
+  {
+   "l": 0.25,
+   "d": 0.06,
+   "engine": 0.00012549322541266505,
+   "independent": 0.0001254932254113328,
+   "rel_diff": 1.0616174606070672e-11,
+   "coef_over_(r/l)^3": 0.07262339433603303
+  }
+ ],
+ "T4_slack_in_water_from_rest": {
+  "89.9": "ran",
+  "90.0": "ran",
+  "90.1": "oscillator.slack"
+ }
+}

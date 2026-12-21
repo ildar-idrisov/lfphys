@@ -1,0 +1,28 @@
+.................F
+=================================== FAILURES ===================================
+_____________ test_a_steady_state_frame_against_its_second_method ______________
+
+    def test_a_steady_state_frame_against_its_second_method():
+        w, msgs = _world(ResonanceWorld, "resonance", damper="water", drive_mm=5.0)
+        f = min(w.positions, key=lambda x: abs(x - w.pk["f_peak"]))
+        w.advance(f)
+        fr, _ = w.frame()
+        m = fr["meas"]
+        ss = w.ss
+        assert m["X"] == pytest.approx(28.5, abs=0.1)
+        # the lag shown is the run's own first harmonic's, near the harmonic balance's at the peak
+        assert m["lag"] == pytest.approx(math.degrees(ss["lag"]), abs=1e-12)
+        assert abs(m["lag"] - math.degrees(w.o.harmonic_balance(2 * math.pi * f, w.Y)["lag"])) < 1.0
+        # the power shown is the disc's (the steady state's dissipation, review R-S12 N-1)
+>       assert m["P"] == pytest.approx(-1e3 * ss["P_drag"], rel=1e-12)
+E       assert 5.853107471551832 == 5.853199406366124 ± 5.9e-12
+E         
+E         comparison failed
+E         Obtained: 5.853107471551832
+E         Expected: 5.853199406366124 ± 5.9e-12
+
+visualizations/s12_oscillations/tests/test_s12_oscillations.py:260: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/s12_oscillations/tests/test_s12_oscillations.py::test_a_steady_state_frame_against_its_second_method
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 17 passed in 12.02s
