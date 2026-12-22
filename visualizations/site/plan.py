@@ -55,11 +55,11 @@ import sitelib as L  # noqa: E402
 #: could not be merged into what one job makes (``site/merge.py`` refuses that).
 SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_power_electronics")
 
-#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: push run 49668654829 (2026-12-16, every
-#: world recorded), a split world's parts from its job's log without the set-up; r03's from its private build's CPU of
-#: 2026-12-20 (the atlases × 0.32, r01's ratio of CI minutes to this host's CPU minutes at --jobs 4; the recordings,
-#: one process, × 0.85; its recordings part from the rebuild of 2026-12-21 after review R-W3, 2.06 h of wall here,
-#: «looped» now running the plugs' world to its result). Every part of a split world has a value (0: under a minute), and every key names an entry of
+#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 50713204486 (2026-12-21, every
+#: world recorded on new keys, the split worlds in parts for the first time), each job's wall less ~2 minutes of set-up.
+#: In that run the record jobs ended 156 minutes after they started, bound by u45's «soft» alone; r03's parts took
+#: 14–34 minutes, 2–7 times less than the estimates from its private builds (push run 49668654829 and those builds
+#: gave the first table). Every part of a split world has a value (0: under a minute), and every key names an entry of
 #: the matrix (``minutes_problems``, tested); a whole world not listed counts as 0 and keeps the registry's order after
 #: the rest. Only the matrix's order uses them, the longest first: GitHub's docs say that the matrix's order is the order
 #: in which its jobs are created (workflow syntax, ``jobs.<job_id>.strategy.matrix``) and that the order in which matrix
@@ -71,13 +71,13 @@ SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_pow
 #: the longest ends at ~126, so a few more job-minutes make the slots, not the longest job, the bound); in another order
 #: at most ~229 (2000 random orders; review RFC, RFC-7), every job still far within its 340 minutes.
 MINUTES = {
-    "u45_power_electronics.soft": 126, "r03_sorkin_plate_2d.closing": 100, "r03_sorkin_plate_2d.window": 86,
-    "r14_long_circuit.geometry": 80, "r01_ab_switch_2d.switch": 72, "r03_sorkin_plate_2d.wall": 70,
-    "s46_oscillating_circuit": 67, "r14_long_circuit.circuit": 49, "s36_lenses": 46,
-    "r03_sorkin_plate_2d.recordings": 105, "s32_ac_filter": 26, "r03_sorkin_plate_2d.width": 23,
-    "r01_ab_switch_2d.recordings": 22, "r12_double_slit_2d": 22,
-    "r01_ab_switch_2d.real": 17, "u45_power_electronics.inverter": 14, "r01_ab_switch_2d.ramp": 13,
-    "u45_power_electronics.recordings": 10, "u45_power_electronics.transformer": 3, "r14_long_circuit.recordings": 1,
+    "u45_power_electronics.soft": 154, "r14_long_circuit.geometry": 79, "r01_ab_switch_2d.switch": 70,
+    "r14_long_circuit.circuit": 69, "s36_lenses": 55, "s46_oscillating_circuit": 50, "s32_ac_filter": 35,
+    "r03_sorkin_plate_2d.window": 34, "r03_sorkin_plate_2d.wall": 31, "r03_sorkin_plate_2d.closing": 27,
+    "r03_sorkin_plate_2d.width": 19, "r01_ab_switch_2d.real": 18, "r01_ab_switch_2d.recordings": 18,
+    "r12_double_slit_2d": 16, "r03_sorkin_plate_2d.recordings": 14, "r01_ab_switch_2d.ramp": 11,
+    "u45_power_electronics.recordings": 11, "u45_power_electronics.inverter": 10, "s26_lamp_circuit": 9,
+    "s12_oscillations": 7, "u45_power_electronics.transformer": 5, "r14_long_circuit.recordings": 1,
     "r14_long_circuit.lenz": 0, "u45_power_electronics.lab.inductances": 0,
 }
 
