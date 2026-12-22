@@ -1,0 +1,25 @@
+SG  19  dark skin      RMS 0.0209  nearest dark skin      0.0209
+SG  20  light skin     RMS 0.0241  nearest light skin     0.0241
+SG  21  blue sky       RMS 0.0236  nearest blue sky       0.0236
+SG  22  foliage        RMS 0.0203  nearest foliage        0.0203
+SG  23  blue flower    RMS 0.0424  nearest blue flower    0.0424
+SG  24  bluish green   RMS 0.0389  nearest bluish green   0.0389
+SG  33  orange         RMS 0.0101  nearest orange         0.0101
+SG  34  purplish blue  RMS 0.0184  nearest purplish blue  0.0184
+SG  35  moderate red   RMS 0.0354  nearest moderate red   0.0354
+SG  36  purple         RMS 0.0248  nearest purple         0.0248
+SG  37  yellow green   RMS 0.0245  nearest yellow green   0.0245
+SG  38  orange yellow  RMS 0.0390  nearest orange yellow  0.0390
+SG  47  blue           RMS 0.0190  nearest blue           0.0190
+SG  48  green          RMS 0.0132  nearest green          0.0132
+SG  49  red            RMS 0.0164  nearest red            0.0164
+SG  50  yellow         RMS 0.0353  nearest yellow         0.0353
+SG  51  magenta        RMS 0.0232  nearest magenta        0.0232
+SG  52  cyan           RMS 0.0215  nearest cyan           0.0215
+SG  61  white 9.5      RMS 0.0394  nearest white 9.5      0.0394
+SG  62  neutral 8      RMS 0.0437  nearest neutral 8      0.0437
+SG  63  neutral 6.5    RMS 0.0109  nearest neutral 6.5    0.0109
+SG  64  neutral 5      RMS 0.0031  nearest neutral 5      0.0031
+SG  65  neutral 3.5    RMS 0.0081  nearest neutral 3.5    0.0081
+SG  66  black 2        RMS 0.0010  nearest black 2        0.0010
+largest RMS of a patch from its classic colour: 0.0437

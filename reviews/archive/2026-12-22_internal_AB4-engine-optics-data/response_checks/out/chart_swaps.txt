@@ -1,0 +1,25 @@
+dark skin      L*  34.81  C*  23.28  h   51.5
+light skin     L*  63.49  C*  24.42  h   49.5
+blue sky       L*  48.00  C*  23.49  h  272.2
+foliage        L*  40.75  C*  30.36  h  124.8
+blue flower    L*  51.85  C*  28.11  h  296.3
+bluish green   L*  68.35  C*  32.19  h  179.5
+orange         L*  61.79  C*  66.80  h   63.2
+purplish blue  L*  38.71  C*  50.49  h  293.5
+moderate red   L*  47.92  C*  50.97  h   22.1
+purple         L*  26.11  C*  35.00  h  318.0
+yellow green   L*  70.78  C*  67.84  h  116.7
+orange yellow  L*  69.68  C*  71.40  h   80.6
+blue           L*  26.22  C*  58.54  h  299.0
+green          L*  56.40  C*  59.79  h  139.6
+red            L*  38.98  C*  62.86  h   29.1
+yellow         L*  80.11  C*  81.15  h   93.9
+magenta        L*  48.79  C*  55.42  h  344.1
+cyan           L*  48.56  C*  35.92  h  231.7
+white 9.5      L*  94.93  C*   2.37  h  108.1
+neutral 8      L*  78.65  C*   0.48  h   90.0
+neutral 6.5    L*  65.53  C*   0.56  h  322.2
+neutral 5      L*  50.78  C*   0.67  h   92.4
+neutral 3.5    L*  37.51  C*   0.28  h  120.6
+black 2        L*  21.07  C*   0.54  h  264.0
+identity: no condition broken; swaps caught: 276 of 276; the fewest broken conditions: 1 (dark skin <-> light skin)

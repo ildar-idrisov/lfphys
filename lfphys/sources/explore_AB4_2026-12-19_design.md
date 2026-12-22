@@ -520,6 +520,66 @@ C_d 0.9 for a hypersonic sphere, not read): why the bench removes the air, said 
   here to the printed digits); the coatings against `interfaces.stack`; imaging with a mirror against the étendue's
   closed form as in EX3; the gratings as above.
 
+*Note after the implementation (step E-RP, 2026-12-21/22; review R-AB4b-RP processed 2026-12-22).* The first three
+bullets of §3.1 are built as designed (`core.optics.rays`: `Pose`, `PosedSurface`, `Scene`, `trace_scene`, `Coating`,
+`plate`, `prism`; `core.optics.imaging.image_screens`, `Screens`) and every test of §3.1 on them is met: the posed
+tracer gives the centred trace bit for bit with trivial poses on systems without stops (points, directions, optical
+and group paths; the power factor within 6e-16, complex against real fields; with an iris to round-off, 1.8e-15 mm);
+the prism's minimum deviation within 3.3e-15 rad for five glasses and seven lines (the prototype's 2.4e-15), the
+spreads of (P) to the printed digits and N-SF66's h and g lines totally reflected at d's incidence; a plate's lateral
+shift to 1e-13 mm; Coddington's foci of the tilted sphere to < 1e-8 mm (the printed digits of (M)); the coatings
+against `interfaces.stack` to 1.7e-14, and (R)'s reflectances and the back-silvered mirror's 5.284 / 87.621 / 4.195 %
+and 2.977 mm reproduced; a flask's concentric shells against the closed-form sum to 2e-14 rad and (B)'s 46.132° and
+42.946°; imaging with a mirror against the étendue as EX3. Beside the design: (1) [useful] the screen's shadow is
+exact for any screen position (the light a screen intercepts is removed with its descendants), so one trace serves a
+whole strip with the shadow; (2) [neutral] the concave mirror's image of a uniform picture (300 → 150 mm) is 1.07 %
+dimmer than the paraxial étendue says: the centroids' magnification is 0.53 % larger at the paraxial plane (spherical
+aberration), as EX3's lens (+0.2 %); (3) [useful] a protective film's thickness changes protected aluminium's R at 550
+nm from 91.57 % (bare) to 83.92 % (95 nm SiO₂) or 91.71 % (180 nm): S34 needs a stated thickness or band; (4)
+[neutral] edges, stops and a mirror's back absorb (no scattering); semi-transparent and AR coatings are not modelled;
+(5) [neutral] cost 6–8 µs per ray for one mirror and 40 screens, about 31 µs for a back-silvered plate (shared CPUs):
+W34 measures its budget; (6) [error in earlier] (review R-AB4b-RP, S-1) the launch aims at the entrance's bounding
+sphere, so the light passing beside the entrance was sampled only in a margin of that cone and landed as a ring (2.4 %
+of a lens's image on a 120 mm window): only the light that first meets the entrance is now followed, and the picture's
+direct light on the screens is not included (a world adds it by the exact view factor where nothing stands between);
+(7) [error in earlier] (S-2, N-5) a metal mirror chain now ends at the floor, and a total reflection is no longer a
+ghost (`E_ghost` holds the light of partial Fresnel reflections: a prism used as a mirror forms the main image).
+
+*Note after the implementation (step E-GR, 2026-12-22; review R-GR processed the same day).* `core.optics.gratings` is
+built as §3.1 says, with `theories.approx.thin_gratings` for the scalar values; `core.em.fdtd` needed no change (its
+periodic sides with a Bloch phase and the slab TF/SF existed). Measured (`lfphys/sources/gratings_2026-12-22.md`):
+energy to 3.0e-14 and reciprocity to < 1e-11; the scalar limit reached as d/λ grows — the design's η₁ = 0.1013 (q = ½)
+by aluminium strips to 4e-5 at d/λ ≥ 20, η₀ = 0 at φ = 2.405 to 4e-6 of ΣT at d/λ = 20, the blaze on the scalar side;
+the FDTD at second order in the cell (3e-3…1.1e-2 at 40 cells per period, falling 2.5–4.7 per halving to 160 cells;
+4e-5…2.6e-4 at 320, the size of the FDTD's own energy defect). [weakens] Moharam et al. 1995 (the benchmark named
+here) could not be obtained; Maystre & Popov's integral-method tables (4.4, 4.6) and Granet's lamellar metal (via
+Demésy et al.'s Table 5.1, both columns: R0 in p light, R₋₁ in s light in the Littrow mounting) replace it: reproduced
+to 5e-7–4e-4; a metal relief in p light (Table 4.4's TM) converges slowly in N (4e-4 / 4e-3 at 1001 orders with 40
+slices; stated). [error in earlier, review R-GR] The first texts said that relief «does not converge», that Table
+5.1's TE column was not reproduced and that efficiencies at a Rayleigh anomaly are «not defined»; all three were wrong
+and are corrected (the anomaly now returns the continuous limit). [useful] S38's gratings computed (model profiles, §9
+Q5): at 600 lines/mm and 632.8 nm the scalar values fail by tenths and s ≠ p (a sinusoidal N-BK7 relief's T₁ 0.425 /
+0.368 against 0.339; a lamellar phase grating's T₀ 0.04–0.05 against 0; an amplitude grating's «missing» second order
+0.008–0.012); at 100 lines/mm within the 4 % Fresnel loss. §5's «RCWA per wavelength (an estimate of 2 min a point)»:
+measured on one core 0.003–0.5 s per wavelength and polarisation for the 100–600 lines/mm model gratings, 5–6 s for LD
+469 98 (80 lines/cm, 989 orders) [useful].
+
+*Note after the implementation (step E-DATA, 2026-12-21/22, and its review's processing).* The data of §3.1 are read
+and quoted (`lfphys/sources/optics_data_2026-12-21.md`): soda-lime glass by Rubin's formula with the κ of the report's clear glass
+(the stand-in N-BK7 of §3.2 is no longer needed; the clear glass's absorption, 4 mm: 98.0 % at 550 nm, 93.7 % at 650
+nm, adds to «the silver through the glass 87.62 %»); the borosilicate wall by SCHOTT's BOROFLOAT 33 indices and
+DURAN's n_d 1.473 (the flask's 1.473 *estimate* is DURAN's printed n_d; the band 1.4714–1.4735 for §3.3's flask);
+SCHOTT's filter glasses RG610 (red), VG9 (green), BG25 (blue; BG12 is out of production), GG495 (yellow), 200–1200 nm;
+a polariser sheet's k₁, k₂ (Knight Optical POL-HN38-R): [error in earlier] §3.4's *estimate* k₂ 0.0012 is 44 times the
+real sheet's 2.7·10⁻⁵ at 633 nm, so «two crossed 0.091 %» becomes 0.0021 %, and a third sheet at 45° passes 5.24 %,
+not 5.08 % (set by k₁ for this sheet; of the change, k₂ +0.34 and k₁ −0.17 points); the colour chart's 24 colours (Liu
+et al., CC BY 4.0, an SG chart; X-Rite's, BabelColor's and the CIE's tables are not usable); the lamp lines: §3.1's
+«wavelengths and relative intensities as printed» became the air wavelengths of the Hg, Na, He, H lines the benches
+use with strength classes of this project's own (NIST's SRD terms forbid reproduction without permission; a world
+drawing a lamp's spectrum takes its relative line strengths from these classes or states them as its assumption);
+[error in earlier] §3.4's diode laser: LD's own (471 791, 471 792) is 635 nm, not 650 nm. Open items:
+`STATUS.md` V59.
+
 ### 3.2 `s34_mirrors` “Mirrors: the law of reflection, plane and curved mirrors”
 
 **The bench.** An optical disc (a protractor of 1° divisions) with a three-slit ray box on S36's lamp; mirrors: a

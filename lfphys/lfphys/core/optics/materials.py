@@ -13,6 +13,10 @@ The forms, each as its source writes it (lambda in micrometres inside the formul
   (4 pi d), interpolated between the sheet's wavelengths;
 * the Sellmeier formula of Dodge (MgF2) and Malitson (fused silica): n^2 - 1 = sum_i A_i lambda^2 / (lambda^2 -
   lambda_i^2), kappa = 0 in their ranges;
+* a formula in powers of lambda, n = sum c_i lambda^p_i (``power``: Rubin's simplified Herzberger form for soda-lime
+  window glass, 1985), kappa from a table of the source (PCHIP in ln kappa, as below); a table of n alone as a maker
+  prints it (``table_n``: SCHOTT's BOROFLOAT 33, five decimals in the visible and three outside it; each node's
+  precision its own printed digit), kappa = 0 (AB4-b step E-DATA, ``lfphys/sources/optics_data_2026-12-21.md``);
 * tabulated n and kappa (films and metals): a shape-preserving piecewise cubic Hermite interpolant (PCHIP: the
   weighted harmonic mean of the neighbouring slopes at interior nodes and the one-sided three-point formula at the
   ends, as described by Moler, Numerical Computing with MATLAB, §3.4, after Fritsch and Carlson) in lambda, applied to
@@ -42,8 +46,9 @@ room temperature and normal pressure and lambda is the wavelength in air (SCHOTT
 given in the data sheets are measured relative to the refractive index measured in air"; the printed indices are
 reproduced at the air wavelengths of TIE-29's Tab. 1 and missed by up to 7e-5 at the vacuum ones, tests): what a
 boundary between glass and air in air needs, with air n = 1. For the other materials lambda and the reference are as
-the refractiveindex.info database gives them, not checked in their papers; air against vacuum changes n and lambda by
-about (n_air - 1) = 2.7e-4 of their values (``info``: ``wavelength``).
+the refractiveindex.info database gives them, not checked in their papers (Rubin's report and SCHOTT's BOROFLOAT 33
+pages do not say either); air against vacuum changes n and lambda by about (n_air - 1) = 2.7e-4 of their values
+(``info``: ``wavelength``).
 """
 
 from __future__ import annotations
@@ -66,7 +71,9 @@ ABOUT = {
                    "N-BAF10, N-LAK9, N-SF10, N-SF11, N-LASF44, N-LASF9, N-LASF31A and N-SF66 (SCHOTT's Sellmeier "
                    "formula, relative to air at the wavelength in air; κ from the internal transmittance), MgF₂ and "
                    "fused silica (Dodge's and Malitson's Sellmeier formulas), MgF₂, SiO₂ and Ta₂O₅ films, gold, "
-                   "silver and aluminium (measured tables, interpolated by a shape-preserving cubic); the derivative "
+                   "silver and aluminium (measured tables, interpolated by a shape-preserving cubic), soda-lime window "
+                   "glass (Rubin's formula in powers of λ, κ of his clear glass) and SCHOTT's borosilicate glass "
+                   "BOROFLOAT 33 (its printed indices, interpolated); the derivative "
                    "dn/dλ for group delays; the internal transmittance τᵢ = exp(−4πκd/λ) of a path through the "
                    "material; the dispersion at SCHOTT's spectral lines (n_d, the Abbe number ν_d, the relative "
                    "partial dispersion P_g,F and its deviation from SCHOTT's normal line); each material's range, "
@@ -92,6 +99,13 @@ def sellmeier_lambda(lam_um, A, L):
     """Dodge's and Malitson's form: n = sqrt(1 + sum A_i lambda^2 / (lambda^2 - lambda_i^2)), lambda, lambda_i in um."""
     l2 = np.asarray(lam_um, float) ** 2
     return np.sqrt(1.0 + sum(a * l2 / (l2 - li * li) for a, li in zip(A, L)))
+
+
+def power_series(lam_um, terms):
+    """A dispersion formula in powers of lambda (um): n = sum c_i lambda^p_i over the (c_i, p_i) of ``terms``; Rubin's
+    simplified Herzberger form for window glass is ((1.5130, 0), (-0.003169, 2), (0.003962, -2))."""
+    u = np.asarray(lam_um, float)
+    return sum(c * u ** p for c, p in terms)
 
 
 def _dsellmeier(lam_um, coef, poles):
@@ -214,6 +228,21 @@ class _Material:
             self.q_k = qk
         elif form == "sellmeier":
             self.range_nm = tuple(_um_to_nm(v) for v in spec["range_um"])
+        elif form == "power":
+            self.range_nm = tuple(_um_to_nm(v) for v in spec["range_um"])
+            if spec.get("k_table"):
+                text = [line.split() for line in spec["k_table"].strip().splitlines()]
+                lam = np.array([_um_to_nm(r[0]) for r in text])
+                if (lam[0], lam[-1]) != self.range_nm:
+                    raise ValueError(f"{key}: the kappa table must span the formula's range")
+                self._set_kappa(lam, [float(r[1]) for r in text])
+                self.q_k = _column_precision([r[1] for r in text])
+        elif form == "table_n":
+            text = [line.split() for line in spec["n_table"].strip().splitlines()]
+            lam = np.array([float(r[0]) for r in text])
+            self.range_nm = (float(lam[0]), float(lam[-1]))
+            self.n_tab = Pchip(lam, [float(r[1]) for r in text])
+            self.q_n = np.array([_half_unit(r[1]) for r in text])
         elif form == "table":
             text = [line.split() for line in spec["table"].strip().splitlines()]
             rows = np.array([[float(v) for v in r] for r in text])
@@ -248,6 +277,8 @@ class _Material:
             return sellmeier_schott(lam / 1000.0, self.spec["B"], self.spec["C"])
         if self.form == "sellmeier":
             return sellmeier_lambda(lam / 1000.0, self.spec["A"], self.spec["L"])
+        if self.form == "power":
+            return power_series(lam / 1000.0, self.spec["terms"])
         return self.n_tab(lam)
 
     def dn(self, lam):
@@ -255,6 +286,9 @@ class _Material:
             return _dsellmeier(lam / 1000.0, self.spec["B"], self.spec["C"]) / 1000.0
         if self.form == "sellmeier":
             return _dsellmeier(lam / 1000.0, self.spec["A"], [li * li for li in self.spec["L"]]) / 1000.0
+        if self.form == "power":
+            u = np.asarray(lam, float) / 1000.0
+            return sum(c * p * u ** (p - 1) for c, p in self.spec["terms"] if p != 0) / 1000.0
         return self.n_tab.derivative(lam)
 
     def kappa(self, lam):

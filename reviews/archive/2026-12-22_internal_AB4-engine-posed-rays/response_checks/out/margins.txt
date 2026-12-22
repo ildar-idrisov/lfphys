@@ -1,0 +1,7 @@
+ideal mirror field max |dev|: 1.4043333874306805e-15
+total reflection vs boundary-value solve max |dev|: 5.111850690840453e-15
+one TIR at 54.6 deg, n 1.51: |r_s|, |r_p|: [1.0, 1.0]
+arg(r_p / r_s) deg (Born & Wolf p sign, the engine's time convention): -45.012088975133764
+Fresnel's delta = 2 atan(cos i sqrt(sin^2 i - 1/n^2) / sin^2 i) deg: 45.012088975133764
+| |arg(r_p / r_s)| - delta | deg: 0.0
+rhomb: |E.E| / |E|^2 after two reflections (0 = circular): 0.0004219848260277934

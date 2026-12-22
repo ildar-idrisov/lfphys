@@ -36,3 +36,11 @@ Contributions: CONTRIBUTING.md and CLA.md. Contact for commercial use and all ot
 
 Third-party code: none is included in this part; its dependencies are installed separately under their own licences
 (sources/dependencies.md).
+
+Third-party data included under its own licence (not under the licences above): an excerpt of the dataset
+"Spectral reconstruction using iteratively reweighted-regulated model from two illumination camera responses" by Zhen
+Liu, Kaida Xiao, Michael R. Pointer, Qiang Liu, Changjun Li, Ruili He and Xunjun Xie (Zenodo, 2021,
+https://doi.org/10.5281/zenodo.5730472), licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). An excerpt: 24 of its 140 rows (the spectral reflectances
+of the ColorChecker SG patches 19-24, 33-38, 47-52 and 61-66, from the sheet "Spectral_SG140"), values unchanged; in
+lfphys/core/data_optics.py, the table COLORCHECKER_SG_LIU (between the lines SPDX-SnippetBegin and SPDX-SnippetEnd).

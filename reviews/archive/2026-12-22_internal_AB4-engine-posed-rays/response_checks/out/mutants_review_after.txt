@@ -1,0 +1,32 @@
+M01 ideal mirror r_p = -1 (p sign of a perfect conductor): killed: FAILED lfphys/tests/test_rays_posed.py::test_an_ideal_mirror_reflects_the_field_as_a_perfect_conductor | 1 failed, 27 passed in 1.65s
+M02 coating's r_p without Born & Wolf's sign: killed: FAILED lfphys/tests/test_rays_posed.py::test_coatings_against_interfaces_stack | 1 failed, 17 passed in 1.25s
+M03 coating's films in the wrong order: killed: FAILED lfphys/tests/test_rays_posed.py::test_coatings_against_interfaces_stack | 1 failed, 17 passed in 1.22s
+M04 the outgoing p vector taken as the incoming one: killed: FAILED lfphys/tests/test_rays_posed.py::test_trivial_poses_trace_the_centred_systems_bit_for_bit[two lenses] | 1 failed in 0.61s
+M05 TIR: the growing branch (phase sign): killed: FAILED lfphys/tests/test_rays_posed.py::test_a_total_reflections_fields_against_the_boundary_conditions | 1 failed, 28 passed in 1.68s
+M06 the vertex-sheet check dropped: killed: FAILED lfphys/tests/test_rays_posed.py::test_trivial_poses_trace_the_centred_systems_bit_for_bit[two lenses] | 1 failed in 0.64s
+M07a no distance margin (_T_AHEAD = 0): SURVIVED: 46 passed in 6.05s
+M07b the departing root not excluded: SURVIVED: 46 passed in 6.06s
+M07c both (no margin, no exclusion): killed: FAILED lfphys/tests/test_rays_posed.py::test_trivial_poses_trace_the_centred_systems_bit_for_bit[two lenses] | 1 failed in 0.58s
+M08 the Newton step dropped: killed: FAILED lfphys/tests/test_rays_posed.py::test_trivial_poses_trace_the_centred_systems_bit_for_bit[two lenses] | 1 failed in 0.62s
+M09 the floor absolute, not relative to the launched ray: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_the_back_silvered_mirrors_ghost_image | 1 failed, 40 passed in 5.52s
+M10 the coating's absorption not booked: killed: FAILED lfphys/tests/test_rays_posed.py::test_metal_mirrors_reflect_the_designs_fractions | 1 failed, 18 passed in 1.22s
+M11 the reflected child in the medium across: killed: FAILED lfphys/tests/test_rays_posed.py::test_a_prisms_minimum_deviation_and_its_spectrum[schott_n_sf66] | 1 failed, 8 passed in 0.90s
+M12 the screen's cut not passed to the children: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_points_light_on_the_reflected_side_and_the_screens_shadow | 1 failed, 35 passed in 1.80s
+M13 the screen's front and back swapped: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_points_light_on_the_reflected_side_and_the_screens_shadow | 1 failed, 35 passed in 1.81s
+M14 the launch weight without the disc's obliquity: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_an_extended_objects_image_against_the_etendue | 1 failed, 36 passed in 7.70s
+M15 the bounding sphere 10 % too small: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_points_light_on_the_reflected_side_and_the_screens_shadow | 1 failed, 35 passed in 1.81s
+M16 a coated mirror always seen from n = 1: killed: FAILED lfphys/tests/test_rays_posed.py::test_the_back_silvered_mirrors_double_image | 1 failed, 19 passed in 1.29s
+M17 Pose.rotated turns x the other way: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_screen_beside_an_off_axis_object | 1 failed, 39 passed in 6.12s
+M18 no media check at refracting surfaces: killed: FAILED lfphys/tests/test_rays_posed.py::test_media_mismatch_stops_and_is_booked | 1 failed, 24 passed in 1.81s
+M19 the screens' x reversed: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_the_second_method_a_lens_by_image_planes | 1 failed, 37 passed in 6.62s
+M20 the transmitted amplitude not scaled to the power factor: killed: FAILED lfphys/tests/test_rays_posed.py::test_trivial_poses_trace_the_centred_systems_bit_for_bit[two lenses] | 1 failed in 0.67s
+M21 no bulk absorption in the posed trace: killed: FAILED lfphys/tests/test_rays_posed.py::test_trivial_poses_trace_the_centred_systems_bit_for_bit[two lenses] | 1 failed in 0.74s
+M22 the metal's growing branch: killed: FAILED lfphys/tests/test_rays_posed.py::test_coatings_against_interfaces_stack | 1 failed, 17 passed in 1.42s
+M23 the ghost image only from two Fresnel reflections on: NOT APPLIED
+M24 the shadow only over the window, front only: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_points_light_on_the_reflected_side_and_the_screens_shadow | 1 failed, 35 passed in 2.03s
+M25 a cylinder's normal radial in 3-D (its z kept): killed: FAILED lfphys/tests/test_rays_posed.py::test_a_polished_plate_edge_refracts_by_snells_law_about_its_axis | 1 failed, 29 passed in 1.80s
+M26 a cylinder unbounded along its axis: killed: FAILED lfphys/tests/test_rays_posed.py::test_a_plates_lateral_shift[10.0] - I... | 1 failed, 10 passed in 0.94s
+M27 the Airy cone by the mean ray, not the widest: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_an_extended_objects_image_against_the_etendue | 1 failed, 36 passed in 8.64s
+M28 the bounding sphere's centre at the vertex: killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_points_light_on_the_reflected_side_and_the_screens_shadow | 1 failed, 35 passed in 2.20s
+M29 a mirror's absorbing back reflects as well: killed: FAILED lfphys/tests/test_rays_posed.py::test_a_mirrors_back_absorbs - Asserti... | 1 failed, 30 passed in 1.87s
+M30 the polygon's edge tolerance 1e-3 mm (faces overlap): killed: FAILED lfphys/tests/test_rays_posed.py::test_a_ray_beside_a_prisms_edge_misses_it | 1 failed, 34 passed in 2.01s

@@ -1,0 +1,20 @@
+S3 order -2 grazing in the incidence medium, s: rayleigh [('R', -2)], spread 2.44e-07, A +3.1e-08; R0 0.027230125; the grazing order at -1e-10 6.22e-07; max |neighbour - limit| at 1e-12/1e-10/1e-8/1e-6: 1.2e-07 / 1.4e-06 / 1.4e-05 / 1.4e-04
+S3 order -2 grazing in the incidence medium, p: rayleigh [('R', -2)], spread 5.60e-08, A +2.3e-09; R0 0.028037862; the grazing order at -1e-10 4.61e-08; max |neighbour - limit| at 1e-12/1e-10/1e-8/1e-6: 2.8e-08 / 3.5e-07 / 3.6e-06 / 3.6e-05
+S3 order -2 grazing in the exit medium, s: rayleigh [('T', -2)], spread 1.70e-07, A +8.5e-08; T0 0.517751003; the grazing order at -1e-10 1.70e-06; max |neighbour - limit| at 1e-12/1e-10/1e-8/1e-6: 1.7e-07 / 1.7e-06 / 1.7e-05 / 1.7e-04
+S3 order -2 grazing in the exit medium, p: rayleigh [('T', -2)], spread 1.06e-07, A +5.3e-08; T0 0.600813390; the grazing order at -1e-10 1.06e-06; max |neighbour - limit| at 1e-12/1e-10/1e-8/1e-6: 1.1e-07 / 1.1e-06 / 1.1e-05 / 1.1e-04
+S3 the old refusal's case (d = 2 lambda, normal), s: rayleigh [('R', -2), ('R', 2), ('T', -3), ('T', 3)], spread 7.53e-08, A +6.0e-08, R0 0.0186821, T0 0.4095949
+S3 the old refusal's case (d = 2 lambda, normal), p: rayleigh [('R', -2), ('R', 2), ('T', -3), ('T', 3)], spread 9.02e-08, A +2.4e-08, R0 0.0147807, T0 0.4716486
+S4 order +1 grazing inside a homogeneous film n = 1.3 under the grating, s: |exact - mean(+-1e-9)| 7.0e-12, neighbours apart 7.4e-10, A -1.8e-13, T0 0.953905547
+S4 order +1 grazing inside a homogeneous film n = 1.3 under the grating, p: |exact - mean(+-1e-9)| 5.1e-12, neighbours apart 4.1e-10, A +1.2e-14, T0 0.959786026
+S4 order +1 grazing inside a lamellar(fill = 1) layer n = 1.3 (homogeneous) over a block layer, s: |exact - mean(+-1e-9)| 1.1e-11, neighbours apart 1.9e-09, A -9.0e-14, T0 0.841632637
+S4 order +1 grazing inside a lamellar(fill = 1) layer n = 1.3 (homogeneous) over a block layer, p: |exact - mean(+-1e-9)| 6.4e-12, neighbours apart 1.5e-09, A -5.5e-14, T0 0.930166133
+S5 orders=3: refused (the window of orders -3…3 leaves out orders that propagate in the incidence or the exit medium (-23…23))
+S5 orders=8: refused (the window of orders -8…8 leaves out orders that propagate in the incidence or the exit medium (-23…23))
+S5 orders=20: refused (the window of orders -20…20 leaves out orders that propagate in the incidence or the exit medium (-23…23))
+S5 orders=(-30, 20): refused (the window of orders -30…20 leaves out orders that propagate in the incidence or the exit medium (-23…23))
+S5 default: window (-43, 43), propagating R 31 T 47, estimate 1.2e-05, max |eta - eta(M=80)| 5.7e-06
+S5 LD 469 98 (125 um, N-BK7 exit): default window (-319, 319), propagating T 599
+S6 lossless ridges on aluminium, s: A -1.9e-16, sum T (all evanescent: True) 0.1259
+S6 lossless ridges on aluminium, p: A +6.3e-14, sum T (all evanescent: True) 0.1457
+N7 glass sawtooth 2 pi, d = 20.13 lambda: brightest T order +1, T+1 0.9193, T-1 0.0009, sum T 0.9611, window (-50, 50)
+N7 aluminium sawtooth, d = 4.026 lambda: brightest R order -1, R-1 0.8573, R+1 0.0053

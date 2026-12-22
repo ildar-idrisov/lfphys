@@ -1,0 +1,15 @@
+== Hg: page rows 62, sections (section, below 2000 Å) [('air', False), ('vac', True)]
+   page Hg I air 3500-8000 Å: 11; module 11; equal: True
+   ion lines left out in 3500-8000 Å: 13
+== Na: page rows 142, sections (section, below 2000 Å) [('air', False), ('vac', True)]
+   page Na I air 3500-8000 Å: 19; module 19; equal: True
+   ion lines left out in 3500-8000 Å: 13
+== He: page rows 136, sections (section, below 2000 Å) [('air', False), ('vac', True)]
+   page He I air 3500-8000 Å: 36; module 36; equal: True
+   ion lines left out in 3500-8000 Å: 5
+== H: page rows 28, sections (section, below 2000 Å) [('air', False), ('vac', True)]
+   page H I air 3500-8000 Å: 11; module 11; equal: True
+   ion lines left out in 3500-8000 Å: 0
+== Ne: page rows 442, sections (section, below 2000 Å) [('air', False), ('vac', True)]
+   page Ne I air 3500-8000 Å: 81; module 81; equal: True
+   ion lines left out in 3500-8000 Å: 42

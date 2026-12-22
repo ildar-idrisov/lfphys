@@ -1,0 +1,38 @@
+Hg   3650.153  365.01530 nm  diff to the nearest ASD observed line   -0.50 pm  ok
+Hg   3654.836  365.48360 nm  diff to the nearest ASD observed line   -0.60 pm  ok
+Hg   3663.279  366.32790 nm  diff to the nearest ASD observed line   -0.50 pm  ok
+Hg   4046.563  404.65630 nm  diff to the nearest ASD observed line   -0.20 pm  ok
+Hg   4339.223  433.92230 nm  diff to the nearest ASD observed line   -0.02 pm  ok
+Hg   4347.494  434.74940 nm  diff to the nearest ASD observed line   -0.05 pm  ok
+Hg   4358.328  435.83280 nm  diff to the nearest ASD observed line   -0.70 pm  ok
+Hg   5460.735  546.07350 nm  diff to the nearest ASD observed line   -1.50 pm  ok
+Hg   5769.598  576.95980 nm  diff to the nearest ASD observed line   -1.20 pm  ok
+Hg   5790.663  579.06630 nm  diff to the nearest ASD observed line   -0.70 pm  ok
+Na   5889.950  588.99500 nm  diff to the nearest ASD observed line   -0.09 pm  ok
+Na   5895.924  589.59240 nm  diff to the nearest ASD observed line   -0.02 pm  ok
+He  3888.6489  388.86046 nm  diff to the nearest ASD observed line   -4.34 pm  (another component of a resolved structure)
+He  3888.6489  388.86456 nm  diff to the nearest ASD observed line   -0.24 pm  (another component of a resolved structure)
+He  3888.6489  388.86489 nm  diff to the nearest ASD observed line   +0.09 pm  ok
+He   4026.191  402.61910 nm  diff to the nearest ASD observed line   -0.04 pm  ok
+He   4026.191  402.63600 nm  diff to the nearest ASD observed line  +16.86 pm  (another component of a resolved structure)
+He   4471.479  447.14790 nm  diff to the nearest ASD observed line   -0.12 pm  ok
+He   4471.479  447.16800 nm  diff to the nearest ASD observed line  +19.98 pm  (another component of a resolved structure)
+He   5015.678  501.56780 nm  diff to the nearest ASD observed line   -0.03 pm  ok
+He  5875.6148  587.56148 nm  diff to the nearest ASD observed line   -0.62 pm  ok
+He  5875.6148  587.56404 nm  diff to the nearest ASD observed line   +1.94 pm  (another component of a resolved structure)
+He  5875.6148  587.59663 nm  diff to the nearest ASD observed line  +34.53 pm  (another component of a resolved structure)
+He  6678.1517  667.81517 nm  diff to the nearest ASD observed line   +0.07 pm  ok
+He  7065.1771  706.51771 nm  diff to the nearest ASD observed line   -1.29 pm  ok
+He  7065.1771  706.52153 nm  diff to the nearest ASD observed line   +2.53 pm  (another component of a resolved structure)
+He  7065.1771  706.57086 nm  diff to the nearest ASD observed line   -0.14 pm  (another component of a resolved structure)
+He    7281.35  728.13500 nm  diff to the nearest ASD observed line   +0.10 pm  ok
+H     4101.74  410.17400 nm  diff to the nearest ASD observed line   +0.60 pm  ok
+H    4340.462  434.04620 nm  diff to the nearest ASD observed line   -1.00 pm  ok
+H   4861.3615  486.12786 nm  diff to the nearest ASD observed line   -0.48 pm  (another component of a resolved structure)
+H   4861.3615  486.12870 nm  diff to the nearest ASD observed line   +0.01 pm  (another component of a resolved structure)
+H   4861.3615  486.13615 nm  diff to the nearest ASD observed line   +1.15 pm  ok
+H   6562.8518  656.27110 nm  diff to the nearest ASD observed line   +0.13 pm  (another component of a resolved structure)
+H   6562.8518  656.27248 nm  diff to the nearest ASD observed line   -0.00 pm  (another component of a resolved structure)
+H   6562.8518  656.28518 nm  diff to the nearest ASD observed line   +0.00 pm  ok
+He-Ne (Ne I) 6328.1646 Å (air) diff to the nearest ASD observed line   +0.00 pm  ok
+lines (their main components): 25 of 25 within 1.5 pm, largest difference 1.50 pm; the other components of He's and H's resolved structures against the ASD's observed lines, which list some structures blended, differ by up to their spread

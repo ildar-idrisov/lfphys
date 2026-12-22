@@ -1,0 +1,5 @@
+(a) ideal mirror vs E_r = -E_i + 2(N.E_i)N on 400 skew rays x 2 fields x 2 shapes: max |dev| = 2.22e-15
+(b) bare metal vs my boundary-value solve (360 rays x 2 fields per metal): max |dev| {'al_rakic': 4.171193008911754e-15, 'ag_johnson_christy': 6.0738433689655165e-15, 'au_johnson_christy': 3.6489874298927905e-15}; solve residual 8.2e-15
+(b') silver seen through N-BK7, 384 mirror reflections: max |dev| = 3.48e-15
+(c) total internal reflection in N-SF11, 972 reflections: max |dev| = 4.00e-15
+(d) coated metal, |r_s|^2 and |r_p|^2 against my Abeles (opposite time convention): max |dev| = 8.88e-16

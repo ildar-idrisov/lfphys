@@ -1,0 +1,36 @@
+== RG610
+  Pd: source 0.92 module 0.92 OK
+  d: source 3.0 module 3.0 OK
+  status: source 09.09.2021 module 09.09.2021 OK
+  sell: source (580.0, 2330.0) module (580.0, 2330.0) OK
+  B: source (1.2549, 0.0002, 0.7981) module (1.2549, 0.0002, 0.7981) OK
+  C: source (0.009761, 0.28886, 98.991) module (0.009761, 0.28886, 98.991) OK
+  n: source [('d', '1.51'), ('s', '1.51'), ('t', '1.50')] module [('d', '1.51'), ('s', '1.51'), ('t', '1.50')] OK
+  tau rows: source 101 (<= 1200 nm), module 101, source first (200.0, True, '1.0E-05'), module first (200.0, True)
+== GG495
+  Pd: source 0.917 module 0.917 OK
+  d: source 3.0 module 3.0 OK
+  status: source 18.11.2020 module 18.11.2020 OK
+  sell: source (400.0, 2400.0) module (400.0, 2400.0) OK
+  B: source (1.2863, 0.0012, 0.8815) module (1.2863, 0.0012, 0.8815) OK
+  C: source (0.009397, 0.15104, 106.389) module (0.009397, 0.15104, 106.389) OK
+  n: source [('d', '1.52'), ('s', '1.52'), ('t', '1.51')] module [('d', '1.52'), ('s', '1.52'), ('t', '1.51')] OK
+  tau rows: source 101 (<= 1200 nm), module 101, source first (200.0, True, '1.0E-05'), module first (200.0, True)
+== VG9
+  Pd: source 0.911 module 0.911 OK
+  d: source 1.0 module 1.0 OK
+  status: source 03.12.2020 module 03.12.2020 OK
+  sell: source (440.0, 1550.0) module (440.0, 1550.0) OK
+  B: source (0.3483, 1.0034, 34.8247) module (0.3483, 1.0034, 34.8247) OK
+  C: source (0.01326, 0.012265, 5797.735) module (0.01326, 0.012265, 5797.735) OK
+  n: source [('F', '1.558'), ('e', '1.552'), ('d', '1.549')] module [('F', '1.558'), ('e', '1.552'), ('d', '1.549')] OK
+  tau rows: source 101 (<= 1200 nm), module 101, source first (200.0, True, '1.000E-05'), module first (200.0, True)
+== BG25
+  Pd: source 0.92 module 0.92 OK
+  d: source 1.0 module 1.0 OK
+  status: source 03.12.2020 module 03.12.2020 OK
+  sell: source (400.0, 1550.0) module (400.0, 1550.0) OK
+  B: source (0.8738, 0.3772, 1.1188) module (0.8738, 0.3772, 1.1188) OK
+  C: source (0.009601, 0.011147, 145.493) module (0.009601, 0.011147, 145.493) OK
+  n: source [('F', '1.518'), ('e', '1.514'), ('d', '1.512')] module [('F', '1.518'), ('e', '1.514'), ('d', '1.512')] OK
+  tau rows: source 101 (<= 1200 nm), module 101, source first (200.0, True, '1.000E-05'), module first (200.0, True)

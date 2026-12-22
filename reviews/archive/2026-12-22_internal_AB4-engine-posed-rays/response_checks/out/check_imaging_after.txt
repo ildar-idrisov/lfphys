@@ -1,0 +1,12 @@
+(a) flux outside r = 30 mm at 150 mm: image_planes 0, image_screens 0 (0.00 % of the image's 1.616); the picture's whole direct light on the 120 mm window would be 5.626
+    ring 30-34 mm: mean E planes 0, screens 0
+    ring 34-38 mm: mean E planes 0, screens 0
+    ring 38-42 mm: mean E planes 0, screens 0
+    ring 42-46 mm: mean E planes 0, screens 0
+    ring 46-50 mm: mean E planes 0, screens 0
+    ring 50-54 mm: mean E planes 0, screens 0
+    ring 54-58 mm: mean E planes 0, screens 0
+    ring 58-62 mm: mean E planes 0, screens 0
+(b) point (+4, +2) at 300 mm: centroid on the reflected screen (u, v) = (2.0084, -1.0062); expected (+2, -1) (ex = [-1.0, 0.0, 0.0], ey = [0.0, 1.0, 0.0])
+(c) one screen at 150 mm whose 200 x 200 mm shadow covers the incoming beam: refused = None
+(c) a 200 x 200 mm screen 150 mm from the point: flux_shadow/dA = 0.02256; pi F = 1.12370; pi sin^2 U (bounding sphere) = 0.02267

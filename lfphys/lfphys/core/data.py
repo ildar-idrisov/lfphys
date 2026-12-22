@@ -26,7 +26,8 @@ ABOUT = {
                    "through the NIST WebBook) and of dry air (the U.S. Standard Atmosphere 1976); the optical "
                    "constants of real materials: thirteen SCHOTT glasses from fluorine crown to lanthanum dense flint "
                    "(N-FK51A … N-SF66), crystalline MgF₂ and fused silica, MgF₂, SiO₂ and Ta₂O₅ films, gold, silver "
-                   "and aluminium; the electric materials: "
+                   "and aluminium, soda-lime window glass and the borosilicate glass BOROFLOAT 33; the electric "
+                   "materials: "
                    "standard annealed copper, tungsten (resistivity, heat capacity, expansion, emittance) and the "
                    "SIFERRIT N87 ferrite; the Earth, the Moon and Jupiter (NASA's fact sheets; JPL's GM values of "
                    "DE440 and JUP365) and the mean orbital elements of Jupiter's Galilean moons (JPL)."),
@@ -268,6 +269,46 @@ DATASETS = {
                   T("refractiveindex.info database (CC0 1.0), file {file}", file="Al/nk/Rakic")],
         "checked": T("the table as the refractiveindex.info database gives it (its file's sha256 in "
                      "lfphys/sources/materials_2026-11-18.md); the paper was not accessible to this check"),
+    },
+    # window and laboratory glasses (AB4 step E-DATA, 2026-12-21/22): the numbers in OPTICAL_MATERIALS, the module
+    # lfphys.core.optics.materials; the checks in lfphys/sources/optics_data_2026-12-21.md §2
+    "soda_lime_rubin": {
+        "title": T("Soda-lime window glass (Rubin): refractive index and absorption"),
+        "statement": T("Rubin's dispersion formula for soda-lime silica window glass, n = 1.5130 − 0.003169 λ² + "
+                       "0.003962/λ² (λ in µm; n = 1.5234 at 587.6 nm), and the extinction coefficient κ of his clear "
+                       "float glass from 0.31 to 4.6 µm (his Table 2), interpolated between the table's wavelengths."),
+        "validity": T("0.31–4.6 µm at room temperature; the formula fits the measured indices of a light crown glass of "
+                      "window composition to the third decimal and Rubin puts the spread of window glasses within 1 % "
+                      "of n; float glasses measured since lie 1.514–1.523 at 590 nm (n_d 1.5234 here): a band of about "
+                      "0.01 in n for a particular pane; κ is that of one clear glass (iron gives window glass its green "
+                      "tint and its absorption: in the visible his low-iron glass absorbs about five times less, his "
+                      "bronze and grey glasses about twenty times more); whether λ is in "
+                      "air or in vacuum is not stated by the source (a difference of about 3·10⁻⁴ of λ)"),
+        "basis": ["M. Rubin, Solar Energy Materials 12, 275 (1985) (LBL-13572)",
+                  "G. W. Cleek and J. J. Villa, J. Opt. Soc. Am. 49, 1090 (1959)",
+                  T("refractiveindex.info database (CC0 1.0), file {file}", file="glass/misc/soda-lime/nk/Rubin-clear")],
+        "checked": T("against the report's scan: κ of the clear glass at every row (98 rows by script, 8 by reading: "
+                     "lfphys/sources/optics_data_2026-12-21/rubin_check.py); the formula's coefficients, Table 2's n "
+                     "(the formula rounded) and κ at spot rows as printed (lfphys/tests/test_optics_data.py)"),
+    },
+    "schott_borofloat33": {
+        "title": T("BOROFLOAT 33 borosilicate glass (SCHOTT): refractive index"),
+        "statement": T("The refractive index of SCHOTT's floated borosilicate glass 3.3 as SCHOTT prints it: five "
+                       "decimals at six wavelengths from 435.8 to 656.3 nm and n_d = 1.47140, three decimals from 296.7 "
+                       "to 1529.6 nm, interpolated between the printed wavelengths by a shape-preserving cubic; κ = 0."),
+        "validity": T("296.7–1529.6 nm at room temperature; reference values, not guaranteed (SCHOTT); the interpolation's "
+                      "error, estimated by leaving out each node and not below half a unit of the printed digit, is "
+                      "stated by lfphys.core.optics.materials (1.4·10⁻⁴ to 8·10⁻⁴: the three-decimal nodes beside the visible "
+                      "ones dominate it); SCHOTT's "
+                      "printed n_F − n_C = 71.4·10⁻⁴ differs from its own indices' 72.0·10⁻⁴; the absorption is left "
+                      "out: the light transmittance V falls from 92.8 % at 0.7 mm to 91.9 % at 11 mm, so less than "
+                      "0.2 % of visible light is absorbed in a wall up to 2 mm thick; DURAN, the glass of laboratory "
+                      "flasks (the same type 3.3), prints n_d = 1.473 only"),
+        "basis": [T("SCHOTT, BOROFLOAT 33: technical details (web page, read 2026-12-21)"),
+                  T("SCHOTT, BOROFLOAT 33 – Optical Properties (June 2021)"),
+                  T("SCHOTT, DURAN tubing, rods and capillaries made of borosilicate glass 3.3 (July 2022)")],
+        "checked": T("against SCHOTT's page and brochure: every printed index, n_d and ν_e as printed, the brochure's "
+                     "three-decimal values reproduced by the interpolant (lfphys/tests/test_optics_data.py)"),
     },
     # electric materials (EX3 step E-D, 2026-11-29): the numbers and laws at the end of this module, used by
     # lfphys.theories.models.circuit_devices; the sources' sha256 prefixes beside the numbers
@@ -3923,6 +3964,161 @@ AL_RAKIC_NK = """
 2.0000E+02 4.2396E+02 4.8370E+02
 """
 
+# --- window and laboratory glasses (appended 2026-12-21/22, AB4 step E-DATA; used by lfphys.core.optics.materials) ---
+# The record of the step (downloads, quotes, checks): lfphys/sources/optics_data_2026-12-21.md §2, §3.
+#
+# Soda-lime float glass: M. Rubin, «Optical constants and bulk optical properties of soda lime silica glasses for
+# windows», LBL-13572 (preprint, June 1984; Solar Energy Materials 12, 275 (1985)), the escholarship.org scan qt8vm0x7jd
+# (sha256 aaf2d166a3cdef8b...). Its eq. (7), quoted: «we can use n as determined for a "light crown" glass of similar
+# composition to window glasses [20]. A simplifed form of the dispersion equation proposed by Herzberger [21] fits these
+# data to the third decimal place over the entire solar spectrum: n = 1.5130 - 0.003169 lambda^2 + 0.003962/lambda^2»
+# (lambda in um; [20] Cleek and Villa, J. Opt. Soc. Am. 49, 1090 (1959)); «For soda lime glasses of similar composition
+# to window glasses, the reported variation in n does not exceed 1% for any lambda». The extinction coefficient k of the
+# «Clear» glass from its Table 2 («Absorption coefficients in the solar spectrum for window glasses»), 0.31-4.6 um, as the
+# refractiveindex.info database transcribes it (glass/misc/soda-lime/nk/Rubin-clear.yml, CC0, sha256
+# 73139b7cc4ed0af9...): every row compared with the scan's text layer (98 of 106 by script, the 8 the OCR garbles by
+# reading); Table 2's n column is eq. (7) rounded to three decimals (every row).
+SODA_LIME_RUBIN_CLEAR_K = """
+0.31 4.996E-5
+0.32 1.375E-5
+0.33 6.281E-6
+0.34 2.713E-6
+0.35 1.118E-6
+0.36 5.419E-7
+0.37 4.061E-7
+0.38 5.936E-7
+0.39 2.828E-7
+0.40 2.047E-7
+0.41 2.182E-7
+0.42 2.279E-7
+0.43 2.397E-7
+0.44 2.342E-7
+0.45 1.925E-7
+0.46 1.669E-7
+0.47 1.700E-7
+0.48 1.683E-7
+0.49 1.554E-7
+0.50 1.492E-7
+0.51 1.499E-7
+0.52 1.582E-7
+0.53 1.769E-7
+0.54 1.988E-7
+0.55 2.200E-7
+0.56 2.529E-7
+0.57 3.051E-7
+0.58 3.563E-7
+0.59 4.003E-7
+0.60 4.548E-7
+0.61 5.217E-7
+0.62 5.972E-7
+0.63 6.913E-7
+0.64 7.754E-7
+0.65 8.371E-7
+0.66 9.108E-7
+0.67 1.009E-6
+0.68 1.097E-6
+0.69 1.159E-6
+0.70 1.234E-6
+0.71 1.349E-6
+0.72 1.466E-6
+0.73 1.585E-6
+0.74 1.706E-6
+0.75 1.830E-6
+0.76 1.956E-6
+0.77 2.085E-6
+0.78 2.214E-6
+0.79 2.345E-6
+0.80 2.477E-6
+0.81 2.617E-6
+0.82 2.755E-6
+0.83 2.890E-6
+0.84 3.022E-6
+0.85 3.150E-6
+0.86 3.274E-6
+0.87 3.394E-6
+0.88 3.510E-6
+0.89 3.621E-6
+0.90 3.727E-6
+0.91 3.817E-6
+0.92 3.906E-6
+0.93 3.995E-6
+0.94 4.083E-6
+0.95 4.170E-6
+0.96 4.261E-6
+0.97 4.349E-6
+0.98 4.433E-6
+0.99 4.514E-6
+1.00 4.591E-6
+1.10 5.111E-6
+1.20 5.374E-6
+1.30 5.353E-6
+1.40 4.939E-6
+1.50 4.234E-6
+1.60 3.675E-6
+1.70 3.656E-6
+1.80 3.920E-6
+1.90 4.190E-6
+2.00 4.423E-6
+2.10 4.476E-6
+2.20 5.373E-6
+2.30 5.082E-6
+2.40 5.372E-6
+2.50 6.324E-6
+2.60 6.883E-6
+2.70 1.020E-5
+2.80 6.495E-5
+2.90 7.931E-5
+3.00 7.432E-5
+3.10 7.424E-5
+3.20 8.187E-5
+3.30 9.341E-5
+3.40 9.958E-5
+3.50 1.065E-4
+3.60 1.073E-4
+3.70 1.049E-4
+3.80 1.029E-4
+3.90 1.033E-4
+4.00 1.060E-4
+4.10 1.222E-4
+4.20 1.435E-4
+4.30 1.781E-4
+4.40 2.247E-4
+4.50 2.978E-4
+4.60 7.437E-4
+"""
+
+# BOROFLOAT 33 (SCHOTT): the indices as SCHOTT prints them, «Reference values, not guaranteed values»: five decimals on
+# the product's «Technical details» page (www.schott.com/en-us/products/borofloat/technical-details, read 2026-12-21:
+# 435.8 1.48015; 479.9 1.47676 (nF'); 546.1 1.47311 (ne); 589.3 1.47133; 643.8 1.46953 (nC'); 656.3 1.46916; «Refraction
+# index (nd (lambda 587.6 nm)): 1.47140»; «Abbe number (ve = (ne - 1) / (nF' - nC')): 65.41»; «Dispersion (nF - nC):
+# 71.4 x 10-4»), three decimals outside the visible in the brochure «BOROFLOAT 33 - Optical Properties» (SCHOTT North
+# America, June 2021, sha256 aa4bb1dd713e308e...: «lambda 248.3 296.7 365.0 435.8 480.0 546.1 587.6 632.8 643.8 852.1
+# 1014.0 1529.6», «n 1.525 1.504 1.489 1.480 1.477 1.473 1.471 1.470 1.470 1.465 1.463 1.456», «* calculated value done
+# by extrapolation of the dispersion curve» for 248.3 nm, left out here). Where both print a wavelength the five-decimal
+# value is taken; the brochure's three-decimal values at 435.8, 480.0, 546.1, 587.6, 632.8 and 643.8 nm are reproduced
+# by the interpolant to their last digit (tests). lambda nm, n
+BOROFLOAT33_N = """
+296.7 1.504
+365.0 1.489
+435.8 1.48015
+479.9 1.47676
+546.1 1.47311
+587.6 1.47140
+589.3 1.47133
+643.8 1.46953
+656.3 1.46916
+852.1 1.465
+1014.0 1.463
+1529.6 1.456
+"""
+
+#: DURAN (borosilicate glass 3.3, the glass of laboratory flasks): SCHOTT, «DURAN Tubing, Rods and Capillaries made of
+#: Borosilicate Glass 3.3» (brochure, July 2022, sha256 f8007db842b56e1e...): «Index of refraction (lambda = 587.6 nm)
+#: nd 1.473», «Stress-optical constant (DIN 52 314) K 4.0 · 10-6 mm2 · N-1». Its only printed index: no dispersion is
+#: printed (BOROFLOAT 33, the same glass type 3.3 by the same maker, prints n_d 1.47140); the two n_d differ by 1.6e-3,
+#: more than DURAN's rounding (5e-4), so a flask's wall index is a band n_d 1.4714-1.4735 (stated where used).
+DURAN_ND = {"nd": 1.473, "printed": "1.473", "lambda_nm": 587.6}
+
 OPTICAL_MATERIALS = {
     "schott_n_bk7": {"form": "schott", "glass": "N-BK7", "wavelength": "air", "temperature_C": 20.0,
                      "range_um": (0.3, 2.5),
@@ -4030,6 +4226,13 @@ OPTICAL_MATERIALS = {
     "au_johnson_christy": {"form": "table", "temperature_C": None, "table": AU_JOHNSON_CHRISTY_NK},
     "ag_johnson_christy": {"form": "table", "temperature_C": None, "table": AG_JOHNSON_CHRISTY_NK},
     "al_rakic": {"form": "table", "temperature_C": None, "table": AL_RAKIC_NK},
+    # AB4 step E-DATA (2026-12-21/22): soda-lime window glass (Rubin's formula, his clear glass's k) and BOROFLOAT 33
+    "soda_lime_rubin": {"form": "power", "temperature_C": None, "range_um": (0.31, 4.6),
+                        "wavelength": "not stated by the source",
+                        "terms": ((1.5130, 0), (-0.003169, 2), (0.003962, -2)), "k_table": SODA_LIME_RUBIN_CLEAR_K},
+    "schott_borofloat33": {"form": "table_n", "temperature_C": None, "range_um": (0.2967, 1.5296),
+                           "wavelength": "not stated by the source",
+                           "n_table": BOROFLOAT33_N, "nd": 1.47140},
 }
 
 

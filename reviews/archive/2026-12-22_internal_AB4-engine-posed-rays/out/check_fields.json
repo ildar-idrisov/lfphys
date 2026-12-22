@@ -1,0 +1,13 @@
+{
+ "a_ideal_mirror_max_abs_dev": 2.220619514822177e-15,
+ "b_metal_vs_bvp_max_abs_dev": {
+  "al_rakic": 4.171193008911754e-15,
+  "ag_johnson_christy": 6.0738433689655165e-15,
+  "au_johnson_christy": 3.6489874298927905e-15
+ },
+ "b_bvp_residual": 8.165235602407292e-15,
+ "b_backsilvered_vs_bvp_max_abs_dev": 3.4755478145461824e-15,
+ "c_tir_vs_bvp_max_abs_dev": 4.002966042486721e-15,
+ "c_tir_count": 972,
+ "d_film_power_vs_abeles_max_abs_dev": 8.881784197001252e-16
+}

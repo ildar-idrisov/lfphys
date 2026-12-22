@@ -1,0 +1,25 @@
+(1) Granet's lamellar grating (Demesy et al., Table 5.1): d = h = lambda = 1 um, fill 1/2, 30 deg, eps = -44.9757 + 2.9524i; published 0.8484781 (column TM: R0 in p light) and 0.7342789 (column TE: R-1 in s light)
+  p, inverse rule: N=21: 0.842110, N=41: 0.844254, N=81: 0.846775, N=161: 0.847844, N=241: 0.848127, N=501: 0.848317
+  p, laurent rule: N=21: 0.446512, N=41: 0.416037, N=81: 0.776163, N=161: 0.828925, N=241: 0.815515
+  s, R0 / R-1 (Littrow: order -1 goes back along the incident beam): N=21: 0.101126 / 0.7622694, N=41: 0.126948 / 0.7385729, N=81: 0.131070 / 0.7348521, N=161: 0.131627 / 0.7343523, N=241: 0.131685 / 0.7343008, N=401: 0.131704 / 0.7342836, N=601: 0.131708 / 0.7342803, N=801: 0.131709 / 0.7342794
+(2) dielectric elliptic rods (Maystre & Popov, Table 4.6): n 1.4, w 600 nm, h 400 nm, d 800 nm, 20 deg, 600 nm; published tau0 TE 0.2070, TM 0.8187 (precision 0.0004)
+  s: slices 40 N=61: 0.20590, slices 40 N=121: 0.20592, slices 160 N=61: 0.20677, slices 160 N=121: 0.20679, slices 640 N=61: 0.20692, slices 640 N=121: 0.20693
+  p: slices 40 N=61: 0.81840, slices 40 N=121: 0.81887, slices 160 N=61: 0.81793, slices 160 N=121: 0.81839, slices 640 N=61: 0.81796, slices 640 N=121: 0.81834
+(3) aluminium sinusoid (Maystre & Popov, Table 4.4): d 400 nm, h 100 nm, 10 deg, 300 nm, n 4.2+21.5i; published rho_-1 TE 0.5204 TM 0.4320, sum TE 0.9655 TM 0.9518
+  s: slices 40 N=81: 0.51976 / 0.96362, slices 40 N=121: 0.51989 / 0.96385, slices 80 N=81: 0.52008 / 0.96475, slices 80 N=121: 0.52020 / 0.96495, slices 160 N=81: 0.52017 / 0.96512, slices 160 N=121: 0.52030 / 0.96533, slices 320 N=81: 0.52018 / 0.96522, slices 320 N=121: 0.52032 / 0.96543
+  p: slices 40 N=81: 0.40584 / 0.85097, slices 40 N=121: 0.41871 / 0.89019, slices 80 N=81: 0.41221 / 0.86532, slices 80 N=121: 0.41614 / 0.89025, slices 160 N=81: 0.40960 / 0.86097, slices 160 N=121: 0.41656 / 0.88628, slices 320 N=81: 0.41190 / 0.86595, slices 320 N=121: 0.41852 / 0.89398
+(3b) the same in p light at larger N (the staircase converges slowly in N, the more slowly the more slices): rho_-1 / sum
+  p, slices 10: N=121: 0.41396 / 0.89849, N=401: 0.42653 / 0.93938, N=1001: 0.42710 / 0.94153
+  p, slices 20: N=121: 0.41970 / 0.88437, N=401: 0.42903 / 0.94025, N=1001: 0.43069 / 0.94551
+  p, slices 40: N=121: 0.41871 / 0.89019, N=401: 0.42808 / 0.93240, N=1001: 0.43162 / 0.94774
+(4) truncation of a dielectric lamellar grating (d 1, lambda 0.6, depth 0.6, n 1.5, 0.2 rad): the largest |change| of an efficiency against N = 601
+  s: N=11: 9.4e-04, N=21: 1.8e-04, N=41: 2.1e-05, N=81: 2.6e-06, N=161: 3.2e-07
+  p: N=11: 6.2e-04, N=21: 2.1e-04, N=41: 3.6e-05, N=81: 7.2e-06, N=161: 1.5e-06
+(5) slicing a dielectric sinusoid (depth 0.6, n 1.5, d 1, lambda 0.6, 0.2 rad, N = 61): T_1
+  s: 5: 0.4458769, 10: 0.4386049, 20: 0.4359912, 40: 0.4350496, 80: 0.4347143
+  p: 5: 0.4002888, 10: 0.3988718, 20: 0.3991449, 40: 0.3996554, 80: 0.3997635
+(6) the scalar limit: a sinusoidal glass relief (n 1.5, phase amplitude 2.405, 40 slices, light from air): max |T_m / sum T - J_m(2.405)^2|; aluminium strips (al_rakic, 100 nm, q = 1/2, 632.8 nm): T_1 against 0.10132
+  d/lambda 5.05: s 3.14e-02 (T0/sumT 2.7e-03); p 2.87e-02 (T0/sumT 2.6e-04); strips s T1 0.10201 T0 0.23947; strips p T1 0.10155 T0 0.25540
+  d/lambda 10.05: s 5.42e-03 (T0/sumT 3.4e-05); p 6.72e-03 (T0/sumT 1.3e-05); strips s T1 0.10138 T0 0.24311; strips p T1 0.10130 T0 0.25008
+  d/lambda 20.05: s 1.21e-03 (T0/sumT 4.3e-06); p 1.05e-03 (T0/sumT 3.5e-06); strips s T1 0.10129 T0 0.24532; strips p T1 0.10129 T0 0.24821
+  d/lambda 40.05: s 8.87e-04 (T0/sumT 1.3e-06); p 8.21e-04 (T0/sumT 1.8e-06); strips s T1 0.10128 T0 0.24702; strips p T1 0.10128 T0 0.24946

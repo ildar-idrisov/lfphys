@@ -1,0 +1,25 @@
+2  s dlam +1e-09: T2 0.000e+00 R1 0.018230 A -8.9e-16 rayleigh []
+2  s dlam -1e-09: T2 1.757e-07 R1 0.018230 A +3.3e-16 rayleigh []
+2  s dlam +1e-12: T2 0.000e+00 R1 0.018230 A -1.1e-16 rayleigh []
+2  s dlam +0e+00: T2 0.000e+00 R1 0.018230 A +5.6e-09 rayleigh [('T', -2), ('T', 2)]
+2  p dlam +1e-09: T2 0.000e+00 R1 0.014219 A +2.9e-15 rayleigh []
+2  p dlam -1e-09: T2 5.977e-08 R1 0.014219 A +1.0e-15 rayleigh []
+2  p dlam +1e-12: T2 0.000e+00 R1 0.014219 A -1.2e-15 rayleigh []
+2  p dlam +0e+00: T2 0.000e+00 R1 0.014219 A +1.9e-09 rayleigh [('T', -2), ('T', 2)]
+3  orders=3: refused (the window of orders -3…3 leaves out orders that propagate in the incidence or the exit medium (-23…23))
+3  orders=8: refused (the window of orders -8…8 leaves out orders that propagate in the incidence or the exit medium (-23…23))
+3  orders=20: refused (the window of orders -20…20 leaves out orders that propagate in the incidence or the exit medium (-23…23))
+3  orders=30: window (-30, 30); sum - 1 +8.9e-16; max |T_m - T_m(M=60)| over |m| <= 3 5.03e-07; estimate 6.3e-06
+3  orders=None: window (-43, 43); sum - 1 +1.6e-15; max |T_m - T_m(M=60)| over |m| <= 3 7.95e-08; estimate 7.4e-07
+4  d = 0.3, lambda = 0.6 (only order 0 propagates), orders = 1, estimate=True: truncation nan window None
+5  a negative real index as the exit: refused (an index must be finite, with Re n ≥ 0, Im n ≥ 0 and n ≠ 0)
+5  a negative real index as the block: refused (an index must be finite, with Re n ≥ 0, Im n ≥ 0 and n ≠ 0)
+6  N-BK7 exit: T summed over the non-propagating orders 1.51e-09 (largest 7.52e-10)
+7  apex-1 profile, T, n_ridge 1.5: T-2 0.0168, T-1 0.0436, T+1 0.1211, T+2 0.0195
+7  apex-1 profile, R, n_ridge (4.2+21.5j): R-2 0.0298, R-1 0.8573, R+1 0.0053, R+2 0.0081
+8  lossy blazed + lossy film, s: absorbed 0.9139; reciprocity max |diff| 3.4e-16 over 6 pairs
+8  lossy blazed + lossy film, p: absorbed 0.9111; reciprocity max |diff| 5.2e-16 over 6 pairs
+9  order -2 grazing in air, s: -1e-04: R0 0.0120703 R-2 1.95e-04 T0 0.3148117 | -1e-06: R0 0.0120670 R-2 2.00e-05 T0 0.3151261 | -1e-08: R0 0.0120659 R-2 2.01e-06 T0 0.3151528 | +0e+00: R0 0.0120658 R-2 0.00e+00 T0 0.3151556 | +1e-08: R0 0.0120660 R-2 0.00e+00 T0 0.3151533 | +1e-06: R0 0.0120677 R-2 0.00e+00 T0 0.3151324 | +1e-04: R0 0.0120921 R-2 0.00e+00 T0 0.3149712
+9  order -2 grazing in air, p: -1e-04: R0 0.0051770 R-2 1.04e-04 T0 0.4001554 | -1e-06: R0 0.0051905 R-2 1.10e-05 T0 0.4000303 | -1e-08: R0 0.0051913 R-2 1.10e-06 T0 0.4000083 | +0e+00: R0 0.0051913 R-2 0.00e+00 T0 0.4000057 | +1e-08: R0 0.0051914 R-2 0.00e+00 T0 0.4000083 | +1e-06: R0 0.0051915 R-2 0.00e+00 T0 0.4000325 | +1e-04: R0 0.0051983 R-2 0.00e+00 T0 0.4003700
+10 Al sinusoid p, 40 slices, N=121: rho_-1 0.41871, sum 0.89019; estimate 2.2e-02
+10 Al sinusoid p, 40 slices, N=601: rho_-1 0.43004, sum 0.94282; estimate 5.0e-03

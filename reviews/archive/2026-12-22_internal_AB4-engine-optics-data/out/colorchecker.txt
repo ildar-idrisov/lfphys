@@ -1,0 +1,30 @@
+Read me sheet: [['This document includes spectral reflectance and RGB values of 380 samples for spectral estimation.'], ['Five datasets:'], ['1- Spectral reflectance of ColorChecker semigloss chart (CCSG, 140 patches) '], ['2- Spectral reflectance of ColorChecker DC matte chart (CCDC, 240 patches including 232 mattes, and 8 glossy patches) '], ['3- RGB values of ColorChecker semigloss chart (CCSG, 140 patches) '], ['4- RGB values of ColorChecker DC matte chart (CCDC, 240 patches including 232 mattes, and 8 glossy patches) '], ['5- Spectral Power Distribution value of  3500K & 6500K illumination conditions.']]
+header: ['No', '400nm', '410nm', '420nm', '430nm', '440nm'] ...
+first rows: [['1', '0.46300000000000002', '0.69630000000000003'], ['2', '0.1653', '0.17879999999999999'], ['3', '3.1800000000000002E-2', '3.0599999999999999E-2']]
+patches in the workbook: 140
+module rows 24: max |module - workbook rounded to 4 decimals| 0.0e+00
+  SG  19 dark skin      sRGB [116  73  56] nominal (115, 82, 68) d_own  15.3 nearest dark skin (15.3), next neutral 3.5 (44.0)
+  SG  20 light skin     sRGB [198 144 126] nominal (194, 150, 130) d_own   8.7 nearest light skin (8.7), next neutral 6.5 (53.9)
+  SG  21 blue sky       sRGB [ 93 117 158] nominal (98, 122, 157) d_own   7.1 nearest blue sky (7.1), next purplish blue (30.0)
+  SG  22 foliage        sRGB [ 85 104  56] nominal (87, 108, 67) d_own  11.6 nearest foliage (11.6), next neutral 3.5 (34.6)
+  SG  23 blue flower    sRGB [127 120 172] nominal (133, 128, 177) d_own  11.9 nearest blue flower (11.9), next blue sky (32.2)
+  SG  24 bluish green   sRGB [ 94 185 170] nominal (103, 189, 170) d_own   9.6 nearest bluish green (9.6), next blue sky (64.2)
+  SG  33 orange         sRGB [226 126  40] nominal (214, 126, 44) d_own  12.4 nearest orange (12.4), next orange yellow (37.2)
+  SG  34 purplish blue  sRGB [ 74  85 172] nominal (80, 91, 166) d_own  10.5 nearest purplish blue (10.5), next blue (36.8)
+  SG  35 moderate red   sRGB [196  74  87] nominal (193, 90, 99) d_own  20.2 nearest moderate red (20.2), next red (39.8)
+  SG  36 purple         sRGB [ 86  47 101] nominal (94, 60, 108) d_own  16.8 nearest purple (16.8), next neutral 3.5 (40.7)
+  SG  37 yellow green   sRGB [157 188  54] nominal (157, 188, 64) d_own   9.6 nearest yellow green (9.6), next orange yellow (72.1)
+  SG  38 orange yellow  sRGB [226 161  26] nominal (224, 163, 46) d_own  20.6 nearest orange yellow (20.6), next yellow (38.6)
+  SG  47 blue           sRGB [ 46  51 146] nominal (56, 61, 150) d_own  14.7 nearest blue (14.7), next purplish blue (56.2)
+  SG  48 green          sRGB [ 69 155  66] nominal (70, 148, 73) d_own  10.3 nearest green (10.3), next foliage (50.8)
+  SG  49 red            sRGB [180  33  48] nominal (175, 54, 60) d_own  24.8 nearest red (24.8), next moderate red (77.7)
+  SG  50 yellow         sRGB [234 200  11] nominal (231, 199, 31) d_own  20.6 nearest yellow (20.6), next orange yellow (52.3)
+  SG  51 magenta        sRGB [193  72 147] nominal (187, 86, 149) d_own  14.9 nearest magenta (14.9), next moderate red (51.3)
+  SG  52 cyan           sRGB [  0 130 167] nominal (8, 133, 161) d_own  10.6 nearest cyan (10.6), next purplish blue (88.8)
+  SG  61 white 9.5      sRGB [249 243 243] nominal (243, 243, 242) d_own   6.2 nearest white 9.5 (6.2), next neutral 8 (78.2)
+  SG  62 neutral 8      sRGB [202 196 200] nominal (200, 200, 200) d_own   4.0 nearest neutral 8 (4.0), next neutral 6.5 (68.1)
+  SG  63 neutral 6.5    sRGB [165 160 165] nominal (160, 160, 160) d_own   7.0 nearest neutral 6.5 (7.0), next light skin (46.1)
+  SG  64 neutral 5      sRGB [126 122 123] nominal (122, 122, 121) d_own   4.5 nearest neutral 5 (4.5), next blue sky (43.5)
+  SG  65 neutral 3.5    sRGB [92 89 91] nominal (85, 85, 85) d_own   9.7 nearest neutral 3.5 (9.7), next foliage (30.6)
+  SG  66 black 2        sRGB [52 51 53] nominal (52, 52, 52) d_own   1.5 nearest black 2 (1.5), next neutral 3.5 (56.7)
+nearest is its own name: 24 of 24

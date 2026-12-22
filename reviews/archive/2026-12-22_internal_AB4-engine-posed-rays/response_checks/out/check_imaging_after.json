@@ -1,0 +1,70 @@
+{
+ "a_missed_light": {
+  "image_planes flux r>30": 0.0,
+  "image_screens flux r>30": 0.0,
+  "image_screens flux r<30": 1.6160319450762695,
+  "share of the image": 0.0,
+  "profile (planes, screens) mean E": {
+   "30-34 mm": [
+    0.0,
+    0.0
+   ],
+   "34-38 mm": [
+    0.0,
+    0.0
+   ],
+   "38-42 mm": [
+    0.0,
+    0.0
+   ],
+   "42-46 mm": [
+    0.0,
+    0.0
+   ],
+   "46-50 mm": [
+    0.0,
+    0.0
+   ],
+   "50-54 mm": [
+    0.0,
+    0.0
+   ],
+   "54-58 mm": [
+    0.0,
+    0.0
+   ],
+   "58-62 mm": [
+    0.0,
+    0.0
+   ]
+  },
+  "picture's full direct light on the whole window (no lens), for scale": 5.6260713579511785
+ },
+ "b_sense": {
+  "centroid (u, v)": [
+   2.0083985725909503,
+   -1.0061524862446076
+  ],
+  "expected (u, v)": [
+   2.0,
+   -1.0
+  ],
+  "screen ex": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "screen ey": [
+   0.0,
+   1.0,
+   0.0
+  ]
+ },
+ "c_total_shadow_refused": null,
+ "c_shadow": {
+  "flux_shadow / dA": 0.022555430879727778,
+  "pi F (200 x 200 at 150 mm)": 1.1236997723147393,
+  "pi sin^2 U of the bounding sphere": 0.02266540631939407,
+  "flux_window": 0.0
+ }
+}

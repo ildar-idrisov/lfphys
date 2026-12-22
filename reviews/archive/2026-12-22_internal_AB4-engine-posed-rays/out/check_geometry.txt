@@ -1,0 +1,28 @@
+(a) quadric K=-2.5 R=60: 1.4210854715202004e-13
+(a) quadric K=-2.5 R=60 departing: 8.881784197001252e-14
+(a) quadric K=-2.5 R=-60: 8.526512829121202e-14
+(a) quadric K=-2.5 R=-60 departing: 3.907985046680551e-14
+(a) quadric K=-1 R=60: 5.684341886080802e-14
+(a) quadric K=-1 R=60 departing: 1.419836470617497e-13
+(a) quadric K=-1 R=-60: 5.684341886080802e-14
+(a) quadric K=-1 R=-60 departing: 1.9539925233402755e-14
+(a) quadric K=-0.5 R=60: 8.526512829121202e-14
+(a) quadric K=-0.5 R=60 departing: 9.769962616701378e-15
+(a) quadric K=-0.5 R=-60: 8.526512829121202e-14
+(a) quadric K=-0.5 R=-60 departing: 9.769962616701378e-15
+(a) quadric K=0 R=60: 8.526512829121202e-14
+(a) quadric K=0 R=60 departing: 1.9539925233402755e-14
+(a) quadric K=0 R=-60: 5.684341886080802e-14
+(a) quadric K=0 R=-60 departing: 1.674216321134736e-13
+(a) quadric K=0.8 R=60: 5.684341886080802e-14
+(a) quadric K=0.8 R=60 departing: 3.5917102625404596e-13
+(a) quadric K=0.8 R=-60: 5.684341886080802e-14
+(a) quadric K=0.8 R=-60 departing: 8.68749516769185e-14
+(a) sphere r=25: 2.8421709430404007e-13
+(a) sphere r=25 departing: 9.580669591002788e-13
+(a) cylinder r=15 h=10: 5.684341886080801e-13
+(a) cylinder r=15 h=10 departing: 1.397770788003072e-13
+(b) prism, all faces polished: {'launched': 20000.0, 'escaped': 17142.558591014415, 'escaped_in_medium': 0.0, 'floor': 8.073413269046357e-09, 'truncated': 1945.1857740152152, 'mismatch': 0.0, 'balance': -6.184563972055912e-11}
+(b) plate 6 mm, polished edge: {'launched': 20000.0, 'escaped': 18039.311366330625, 'escaped_in_medium': 0.0, 'floor': 9.15717968315271e-09, 'truncated': 1525.9199442584686, 'mismatch': 0.0, 'balance': -2.9103830456733704e-11}
+(c) facing gold mirrors at 500 nm, floor 1e-06: {'segments': 64, 'last_power': 1.1668084959347854e-21, 'floor': 0.0, 'truncated': 5.429340938450279e-22, 'balance': 0.0}
+(c) facing gold mirrors at 500 nm, floor 0.001: {'segments': 64, 'last_power': 1.1668084959347854e-21, 'floor': 0.0, 'truncated': 5.429340938450279e-22, 'balance': 0.0}

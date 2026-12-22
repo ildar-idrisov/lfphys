@@ -1,0 +1,40 @@
+A  Granet's lamellar grating: d = h = lambda = 1, fill 1/2, 30 deg, eps = -44.9757 + 2.9524i (n = 0.220000+6.710000i)
+  s N=41: indep R0 0.126948 R-1 0.738573 A 0.129277 | engine R0 0.126948 R-1 0.738573 | max|dR| 1.1e-16
+  s N=81: indep R0 0.131070 R-1 0.734852 A 0.128837 | engine R0 0.131070 R-1 0.734852 | max|dR| 2.9e-15
+  s N=161: indep R0 0.131627 R-1 0.734352 A 0.128775 | engine R0 0.131627 R-1 0.734352 | max|dR| 5.6e-16
+  s N=241: indep R0 0.131685 R-1 0.734301 A 0.128768 | engine R0 0.131685 R-1 0.734301 | max|dR| 7.8e-16
+  p N=41: indep R0 0.844254 R-1 0.101540 A 0.042352 | engine R0 0.844254 R-1 0.101540 | max|dR| 1.2e-13
+  p N=81: indep R0 0.846775 R-1 0.101471 A 0.039886 | engine R0 0.846775 R-1 0.101471 | max|dR| 3.2e-13
+  p N=161: indep R0 0.847844 R-1 0.101499 A 0.038795 | engine R0 0.847844 R-1 0.101499 | max|dR| 1.2e-13
+  p N=241: indep R0 0.848127 R-1 0.101512 A 0.038503 | engine R0 0.848127 R-1 0.101512 | max|dR| 1.7e-12
+B  aluminium sinusoid (d 0.4, h 0.1, 10 deg, lambda 0.3, n 4.2+21.5i), p: rho_-1 / sum rho (published 0.4320 / 0.9518); s for reference (0.5204 / 0.9655)
+  p slices 20: N=81: 0.40118/0.84504, N=121: 0.41970/0.88437, N=201: 0.42347/0.91549, N=301: 0.42726/0.93437, engine N=121: 0.41970/0.88437
+  p slices 40: N=81: 0.40584/0.85097, N=121: 0.41871/0.89019, N=201: 0.42660/0.92000, N=301: 0.42614/0.92666, engine N=121: 0.41871/0.89019
+  p slices 80: N=81: 0.41221/0.86532, N=121: 0.41614/0.89025, N=201: 0.42370/0.91352, N=301: 0.42646/0.92695, engine N=121: 0.41614/0.89025
+  p slices 160: N=81: 0.40960/0.86097, N=121: 0.41656/0.88628, N=201: 0.42476/0.91767, N=301: 0.42639/0.92720, engine N=121: 0.41656/0.88628
+  s slices 20: N=121: 0.51947/0.96180
+  s slices 40: N=121: 0.51989/0.96385
+  s slices 80: N=121: 0.52020/0.96495
+  s slices 160: N=121: 0.52030/0.96533
+B' the engine alone at more orders (p, rho_-1 / sum rho)
+  p slices 20: N=401: 0.42903/0.94025, N=601: 0.43037/0.94435
+  p slices 40: N=401: 0.42808/0.93240, N=601: 0.43004/0.94282
+C  elliptic rods (Table 4.6): tau0 published TE 0.2070, TM 0.8187
+  s slices 160 N=81: tau0 0.20678, energy -3.8e-14
+  s slices 640 N=81: tau0 0.20693, energy +5.6e-14
+  p slices 160 N=81: tau0 0.81815, energy +2.2e-14
+  p slices 640 N=81: tau0 0.81815, energy +8.0e-14
+  D trial 0 s: layers 3, window (-9,12), theta +0.036: max |diff| 1.0e-15; A engine 0.5389, min R,T engine 0.0e+00
+  D trial 0 p: layers 3, window (-9,12), theta +0.036: max |diff| 3.4e-15; A engine 0.4774, min R,T engine 0.0e+00
+  D trial 1 s: layers 2, window (-9,12), theta -0.980: max |diff| 8.4e-16; A engine 0.8762, min R,T engine 0.0e+00
+  D trial 1 p: layers 2, window (-9,12), theta -0.980: max |diff| 9.0e-16; A engine 0.9602, min R,T engine 0.0e+00
+  D trial 2 s: layers 3, window (-7,13), theta +0.828: max |diff| 2.4e-15; A engine 0.6699, min R,T engine 0.0e+00
+  D trial 2 p: layers 3, window (-7,13), theta +0.828: max |diff| 8.5e-16; A engine 0.8885, min R,T engine 0.0e+00
+  D trial 3 s: layers 2, window (-11,4), theta -1.140: max |diff| 9.3e-16; A engine 0.5795, min R,T engine 0.0e+00
+  D trial 3 p: layers 2, window (-11,4), theta -1.140: max |diff| 1.4e-15; A engine 0.8698, min R,T engine 0.0e+00
+  D trial 4 s: layers 2, window (-11,12), theta -0.195: max |diff| 3.1e-15; A engine 0.8245, min R,T engine 0.0e+00
+  D trial 4 p: layers 2, window (-11,12), theta -0.195: max |diff| 3.2e-15; A engine 0.8548, min R,T engine 0.0e+00
+  D trial 5 s: layers 2, window (-10,7), theta +0.952: max |diff| 4.8e-16; A engine 0.8958, min R,T engine 0.0e+00
+  D trial 5 p: layers 2, window (-10,7), theta +0.952: max |diff| 6.0e-16; A engine 0.9585, min R,T engine 0.0e+00
+D  worst |independent - engine| over r, t, R, T: 3.4e-15
+E  sawtooth (engine triangular apex 1: height rising with u), phase step 2 pi, d = 20.13 lambda: the brightest transmitted order m = +1 (0.9193 of the light; m = -1: 0.0009); scalar sinc^2(m - 1): m = +1

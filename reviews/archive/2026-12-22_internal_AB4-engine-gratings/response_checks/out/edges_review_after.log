@@ -1,0 +1,20 @@
+1  order +1 grazing exactly inside a 0.4-thick film n = 1.3 (lambda = n d), normal incidence, substrate 2.0
+  s: dlam -1e-07: T0 0.953905543 T1 0.010560655 R0 0.024973147 A +8.9e-16 | dlam +0e+00: T0 0.953905547 T1 0.010560635 R0 0.024973184 A -1.8e-13 | dlam +1e-07: T0 0.953905551 T1 0.010560614 R0 0.024973221 A +1.1e-16
+  p: dlam -1e-07: T0 0.959786024 T1 0.006360774 R0 0.027492428 A -1.7e-15 | dlam +0e+00: T0 0.959786026 T1 0.006360763 R0 0.027492448 A +1.2e-14 | dlam +1e-07: T0 0.959786028 T1 0.006360752 R0 0.027492469 A +1.3e-14
+2  order +2 grazing in the substrate n = 1.5 within 1e-9 (refusal at 1e-10)
+  s dlam +1e-09: T2 0.000e+00 R1 0.018230 A -8.9e-16 finite True
+  s dlam -1e-09: T2 1.757e-07 R1 0.018230 A +3.3e-16 finite True
+  s dlam +1e-12: T2 0.000e+00 R1 0.018230 A -1.1e-16 finite True
+  p dlam +1e-09: T2 0.000e+00 R1 0.014219 A +2.9e-15 finite True
+  p dlam -1e-09: T2 5.977e-08 R1 0.014219 A +1.0e-15 finite True
+  p dlam +1e-12: T2 0.000e+00 R1 0.014219 A -1.2e-15 finite True
+3  a sinusoidal glass relief d = 10 um, lambda 0.6328 um (15 propagating orders each side in air), the default orders = 20 and smaller windows
+Traceback (most recent call last):
+  File "/lf/reviews/2026-12-22_internal_AB4-engine-gratings/scripts/edges.py", line 147, in <module>
+    main()
+  File "/lf/reviews/2026-12-22_internal_AB4-engine-gratings/scripts/edges.py", line 74, in main
+    r = G.solve(lay, 10.0, 0.6328, 1.0, 1.515, 0.0, "s", M, estimate=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/lf/lfphys/lfphys/core/optics/gratings.py", line 410, in solve
+    raise ValueError(T("the window of orders {lo:d}…{hi:d} leaves out orders that propagate in the incidence "
+ValueError: the window of orders -3…3 leaves out orders that propagate in the incidence or the exit medium (-23…23)

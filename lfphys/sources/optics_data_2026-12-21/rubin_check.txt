@@ -1,0 +1,10 @@
+0.40: not in the OCR rows (check by eye)  db 2.047E-7
+0.47: not in the OCR rows (check by eye)  db 1.700E-7
+0.54: not in the OCR rows (check by eye)  db 1.988E-7
+0.60: not in the OCR rows (check by eye)  db 4.548E-7
+0.66: not in the OCR rows (check by eye)  db 9.108E-7
+0.80: not in the OCR rows (check by eye)  db 2.477E-6
+1.80: not in the OCR rows (check by eye)  db 3.920E-6
+4.50: not in the OCR rows (check by eye)  db 2.978E-4
+rows in the database 106, OCR rows 98; agree 98, differ 0, not read 8
+n of Table 2 against eq. (7) rounded to 3 decimals: 2 differ [('0.74', '1.519', '1.5185'), ('3.50', '1.474', '1.4745')]

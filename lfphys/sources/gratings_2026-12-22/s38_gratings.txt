@@ -1,0 +1,102 @@
+== 632.8 nm: n(N-BK7) 1.51509, n(Al) 1.4444+7.5408i
+  LD 469 98 (80/cm) d=125 um amplitude Al: lam/d 0.0051; angles in the glass 0.000, 0.191, 0.383, 0.574 deg; sum R s 0.4752 p 0.4748; sum T s 0.4786 p 0.4787; A s 0.0462 p 0.0465; truncation est. 1.5e-04 (M=494)
+     T0: s 0.2390 p 0.2394 mean 0.2392 scalar 0.2500
+     T1: s 0.0970 p 0.0970 mean 0.0970 scalar 0.1013
+     T2: s 0.0000 p 0.0000 mean 0.0000 scalar 0.0000
+     T3: s 0.0108 p 0.0108 mean 0.0108 scalar 0.0113
+  100/mm d=10 um amplitude Al: lam/d 0.0633; angles in the glass 0.000, 2.394, 4.792, 7.198 deg; sum R s 0.4763 p 0.4737; sum T s 0.4761 p 0.4756; A s 0.0475 p 0.0507; truncation est. 5.9e-04 (M=80)
+     T0: s 0.2335 p 0.2384 mean 0.2359 scalar 0.2500
+     T1: s 0.0971 p 0.0970 mean 0.0971 scalar 0.1013
+     T2: s 0.0002 p 0.0001 mean 0.0001 scalar 0.0000
+     T3: s 0.0109 p 0.0107 mean 0.0108 scalar 0.0113
+  100/mm d=10 um sinusoidal phase h=720 nm: lam/d 0.0633; angles in the glass 0.000, 2.394, 4.792, 7.198 deg; sum R s 0.0424 p 0.0397; sum T s 0.9576 p 0.9603; A s 0.0000 p 0.0000; truncation est. 1.4e-05 (M=54)
+     T0: s 0.0941 p 0.0958 mean 0.0949 scalar 0.0999
+     T1: s 0.3255 p 0.3261 mean 0.3258 scalar 0.3386
+     T2: s 0.0959 p 0.0958 mean 0.0959 scalar 0.0998
+     T3: s 0.0098 p 0.0098 mean 0.0098 scalar 0.0110
+  100/mm d=10 um lamellar phase h=614 nm: lam/d 0.0633; angles in the glass 0.000, 2.394, 4.792, 7.198 deg; sum R s 0.0405 p 0.0396; sum T s 0.9595 p 0.9604; A s 0.0000 p 0.0000; truncation est. 1.3e-05 (M=54)
+     T0: s 0.0013 p 0.0013 mean 0.0013 scalar 0.0000
+     T1: s 0.3880 p 0.3881 mean 0.3880 scalar 0.4053
+     T2: s 0.0013 p 0.0013 mean 0.0013 scalar 0.0000
+     T3: s 0.0428 p 0.0429 mean 0.0429 scalar 0.0450
+  300/mm d=3.333 um amplitude Al: lam/d 0.1898; angles in the glass 0.000, 7.198, 14.513, 22.080 deg; sum R s 0.4764 p 0.4769; sum T s 0.4740 p 0.4677; A s 0.0496 p 0.0553; truncation est. 1.1e-04 (M=80)
+     T0: s 0.2255 p 0.2386 mean 0.2320 scalar 0.2500
+     T1: s 0.0982 p 0.0965 mean 0.0973 scalar 0.1013
+     T2: s 0.0014 p 0.0005 mean 0.0010 scalar 0.0000
+     T3: s 0.0122 p 0.0101 mean 0.0112 scalar 0.0113
+  300/mm d=3.333 um sinusoidal phase h=720 nm: lam/d 0.1898; angles in the glass 0.000, 7.198, 14.513, 22.080 deg; sum R s 0.0521 p 0.0303; sum T s 0.9479 p 0.9697; A s 0.0000 p 0.0000; truncation est. 2.2e-05 (M=28)
+     T0: s 0.0853 p 0.1012 mean 0.0932 scalar 0.0999
+     T1: s 0.3383 p 0.3419 mean 0.3401 scalar 0.3386
+     T2: s 0.0876 p 0.0870 mean 0.0873 scalar 0.0998
+     T3: s 0.0047 p 0.0050 mean 0.0048 scalar 0.0110
+  300/mm d=3.333 um lamellar phase h=614 nm: lam/d 0.1898; angles in the glass 0.000, 7.198, 14.513, 22.080 deg; sum R s 0.0370 p 0.0349; sum T s 0.9630 p 0.9651; A s 0.0000 p 0.0000; truncation est. 1.7e-05 (M=28)
+     T0: s 0.0127 p 0.0107 mean 0.0117 scalar 0.0000
+     T1: s 0.3849 p 0.3878 mean 0.3864 scalar 0.4053
+     T2: s 0.0144 p 0.0116 mean 0.0130 scalar 0.0000
+     T3: s 0.0366 p 0.0413 mean 0.0389 scalar 0.0450
+  600/mm d=1.667 um amplitude Al: lam/d 0.3797; angles in the glass 0.000, 14.513, 30.079, 48.746 deg; sum R s 0.4851 p 0.4263; sum T s 0.4597 p 0.5136; A s 0.0552 p 0.0601; truncation est. 3.2e-04 (M=80)
+     T0: s 0.2069 p 0.2624 mean 0.2346 scalar 0.2500
+     T1: s 0.1016 p 0.0916 mean 0.0966 scalar 0.1013
+     T2: s 0.0121 p 0.0078 mean 0.0100 scalar 0.0000
+     T3: s 0.0127 p 0.0262 mean 0.0195 scalar 0.0113  (trapped behind a parallel back face)
+  600/mm d=1.667 um sinusoidal phase h=720 nm: lam/d 0.3797; angles in the glass 0.000, 14.513, 30.079, 48.746 deg; sum R s 0.0200 p 0.0072; sum T s 0.9800 p 0.9928; A s 0.0000 p 0.0000; truncation est. 3.0e-04 (M=22)
+     T0: s 0.0264 p 0.1324 mean 0.0794 scalar 0.0999
+     T1: s 0.4253 p 0.3680 mean 0.3967 scalar 0.3386
+     T2: s 0.0422 p 0.0613 mean 0.0517 scalar 0.0998
+     T3: s 0.0094 p 0.0009 mean 0.0051 scalar 0.0110  (trapped behind a parallel back face)
+  600/mm d=1.667 um lamellar phase h=614 nm: lam/d 0.3797; angles in the glass 0.000, 14.513, 30.079, 48.746 deg; sum R s 0.0305 p 0.0272; sum T s 0.9695 p 0.9728; A s 0.0000 p 0.0000; truncation est. 3.0e-05 (M=22)
+     T0: s 0.0396 p 0.0490 mean 0.0443 scalar 0.0000
+     T1: s 0.3892 p 0.3730 mean 0.3811 scalar 0.4053
+     T2: s 0.0574 p 0.0588 mean 0.0581 scalar 0.0000
+     T3: s 0.0183 p 0.0300 mean 0.0242 scalar 0.0450  (trapped behind a parallel back face)
+== 650.0 nm: n(N-BK7) 1.51452, n(Al) 1.5573+7.7138i
+  LD 469 98 (80/cm) d=125 um amplitude Al: lam/d 0.0052; angles in the glass 0.000, 0.197, 0.393, 0.590 deg; sum R s 0.4740 p 0.4735; sum T s 0.4786 p 0.4788; A s 0.0474 p 0.0477; truncation est. 1.5e-04 (M=482)
+     T0: s 0.2390 p 0.2395 mean 0.2392 scalar 0.2500
+     T1: s 0.0970 p 0.0970 mean 0.0970 scalar 0.1013
+     T2: s 0.0000 p 0.0000 mean 0.0000 scalar 0.0000
+     T3: s 0.0108 p 0.0108 mean 0.0108 scalar 0.0113
+  100/mm d=10 um amplitude Al: lam/d 0.0650; angles in the glass 0.000, 2.460, 4.924, 7.398 deg; sum R s 0.4750 p 0.4729; sum T s 0.4762 p 0.4766; A s 0.0488 p 0.0505; truncation est. 4.5e-04 (M=80)
+     T0: s 0.2335 p 0.2384 mean 0.2360 scalar 0.2500
+     T1: s 0.0971 p 0.0970 mean 0.0971 scalar 0.1013
+     T2: s 0.0002 p 0.0000 mean 0.0001 scalar 0.0000
+     T3: s 0.0109 p 0.0107 mean 0.0108 scalar 0.0113
+  100/mm d=10 um sinusoidal phase h=720 nm: lam/d 0.0650; angles in the glass 0.000, 2.460, 4.924, 7.398 deg; sum R s 0.0424 p 0.0396; sum T s 0.9576 p 0.9604; A s 0.0000 p 0.0000; truncation est. 1.2e-05 (M=53)
+     T0: s 0.1126 p 0.1145 mean 0.1136 scalar 0.1195
+     T1: s 0.3251 p 0.3256 mean 0.3253 scalar 0.3379
+     T2: s 0.0886 p 0.0885 mean 0.0885 scalar 0.0923
+     T3: s 0.0085 p 0.0085 mean 0.0085 scalar 0.0095
+  100/mm d=10 um lamellar phase h=614 nm: lam/d 0.0650; angles in the glass 0.000, 2.460, 4.924, 7.398 deg; sum R s 0.0405 p 0.0397; sum T s 0.9595 p 0.9603; A s 0.0000 p 0.0000; truncation est. 1.1e-05 (M=53)
+     T0: s 0.0046 p 0.0057 mean 0.0052 scalar 0.0019
+     T1: s 0.3873 p 0.3874 mean 0.3873 scalar 0.4045
+     T2: s 0.0012 p 0.0012 mean 0.0012 scalar 0.0000
+     T3: s 0.0427 p 0.0428 mean 0.0428 scalar 0.0449
+  300/mm d=3.333 um amplitude Al: lam/d 0.1950; angles in the glass 0.000, 7.398, 14.922, 22.722 deg; sum R s 0.4743 p 0.4806; sum T s 0.4746 p 0.4645; A s 0.0510 p 0.0549; truncation est. 1.1e-04 (M=80)
+     T0: s 0.2254 p 0.2326 mean 0.2290 scalar 0.2500
+     T1: s 0.0982 p 0.0967 mean 0.0975 scalar 0.1013
+     T2: s 0.0016 p 0.0003 mean 0.0010 scalar 0.0000
+     T3: s 0.0122 p 0.0103 mean 0.0113 scalar 0.0113
+  300/mm d=3.333 um sinusoidal phase h=720 nm: lam/d 0.1950; angles in the glass 0.000, 7.398, 14.922, 22.722 deg; sum R s 0.0520 p 0.0302; sum T s 0.9480 p 0.9698; A s 0.0000 p 0.0000; truncation est. 2.0e-05 (M=28)
+     T0: s 0.1023 p 0.1204 mean 0.1114 scalar 0.1195
+     T1: s 0.3383 p 0.3414 mean 0.3399 scalar 0.3379
+     T2: s 0.0800 p 0.0786 mean 0.0793 scalar 0.0923
+     T3: s 0.0036 p 0.0045 mean 0.0040 scalar 0.0095
+  300/mm d=3.333 um lamellar phase h=614 nm: lam/d 0.1950; angles in the glass 0.000, 7.398, 14.922, 22.722 deg; sum R s 0.0365 p 0.0353; sum T s 0.9635 p 0.9647; A s 0.0000 p 0.0000; truncation est. 1.9e-05 (M=28)
+     T0: s 0.0202 p 0.0201 mean 0.0202 scalar 0.0019
+     T1: s 0.3815 p 0.3865 mean 0.3840 scalar 0.4045
+     T2: s 0.0151 p 0.0115 mean 0.0133 scalar 0.0000
+     T3: s 0.0327 p 0.0401 mean 0.0364 scalar 0.0449
+  600/mm d=1.667 um amplitude Al: lam/d 0.3900; angles in the glass 0.000, 14.922, 30.998, 50.581 deg; sum R s 0.4876 p 0.4242; sum T s 0.4552 p 0.5187; A s 0.0572 p 0.0571; truncation est. 2.5e-04 (M=80)
+     T0: s 0.2039 p 0.2585 mean 0.2312 scalar 0.2500
+     T1: s 0.1017 p 0.0934 mean 0.0975 scalar 0.1013
+     T2: s 0.0129 p 0.0057 mean 0.0093 scalar 0.0000
+     T3: s 0.0111 p 0.0310 mean 0.0210 scalar 0.0113  (trapped behind a parallel back face)
+  600/mm d=1.667 um sinusoidal phase h=720 nm: lam/d 0.3900; angles in the glass 0.000, 14.922, 30.998, 50.581 deg; sum R s 0.0238 p 0.0066; sum T s 0.9762 p 0.9934; A s 0.0000 p 0.0000; truncation est. 5.3e-04 (M=22)
+     T0: s 0.0284 p 0.1552 mean 0.0918 scalar 0.1195
+     T1: s 0.4085 p 0.3693 mean 0.3889 scalar 0.3379
+     T2: s 0.0433 p 0.0485 mean 0.0459 scalar 0.0923
+     T3: s 0.0221 p 0.0013 mean 0.0117 scalar 0.0095  (trapped behind a parallel back face)
+  600/mm d=1.667 um lamellar phase h=614 nm: lam/d 0.3900; angles in the glass 0.000, 14.922, 30.998, 50.581 deg; sum R s 0.0294 p 0.0282; sum T s 0.9706 p 0.9718; A s 0.0000 p 0.0000; truncation est. 2.8e-05 (M=22)
+     T0: s 0.0539 p 0.0644 mean 0.0591 scalar 0.0019
+     T1: s 0.3613 p 0.3737 mean 0.3675 scalar 0.4045
+     T2: s 0.0883 p 0.0514 mean 0.0699 scalar 0.0000
+     T3: s 0.0087 p 0.0286 mean 0.0187 scalar 0.0449  (trapped behind a parallel back face)

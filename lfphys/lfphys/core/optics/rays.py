@@ -68,6 +68,41 @@ drawing). ``Rays.to_plane(z)`` carries the live rays to a plane in the last medi
 given surface (an iris inside the system, the eye's pupil), by Newton's method with a finite-difference Jacobian on
 every ray (converged to 1e-10 mm; tests). ``meridional_fan``: the rays of the meridional plane from an object point
 (or a parallel beam at a field angle) through a chosen aperture, with their polylines.
+
+**Surfaces in any pose and the non-sequential trace** (AB4-b, step E-RP; design
+``sources/explore_AB4_2026-12-19_design.md`` §3.1). The centred tracer above is unchanged. A ``PosedSurface`` is a
+shape in its own local frame — a ``Quadric`` (the same quadric and vertex sheet as ``Surface``) with a clear aperture
+in local x, y (``Circle``, ``Annulus``, ``Rect``, ``Polygon``), a whole ``Sphere`` (a drop, a flask's walls) or a
+``Cylinder`` (a plate's or a lens's edge) — placed by a ``Pose`` (a vertex and an axis, the local z; ``up`` fixes the
+roll): tilted and decentred planes, spheres and conics; a prism's faces, a mirror on an optical disc, a mirror turned
+by 10 degrees. Every surface separates a *minus* and a *plus* medium (a quadric's minus side is the side its axis
+comes from, ``Surface``'s medium before it; a sphere's and a cylinder's minus side is the inside). Its ``kind``:
+"refract", "mirror" (one side or both; the light reaching a side that does not reflect is absorbed by the mirror's
+opaque back) or "stop" (an opaque screen, an iris's plate, a blackened edge, which absorbs).
+
+``trace_scene`` follows each ray to the nearest surface it meets in a ``Scene`` (both roots of every shape, on its
+sheet and inside its aperture, at least 1e-9 mm ahead; the root at a ray's own start is not counted on the surface it
+leaves), whatever the order; there it is refracted with Fresnel's split into a transmitted and a reflected ray (one ray
+under total reflection), each carrying its two fields scaled as above (T_s + R_s = T_p + R_p = 1 for every field), or
+reflected by a mirror, or absorbed by a stop, until it leaves the scene; a child — Fresnel's transmitted or
+reflected ray or a mirror's reflected one — whose power is below a floor (a share of its launched ray's) is not
+followed, as the ghost paths of a centred system are cut at two reflections. So a prism's internal reflections, a
+back-silvered mirror's ghosts, a flask's concentric shells and the chain between two metal mirrors are traced as they
+are. The arithmetic of a quadric with a trivial pose is that of the centred tracer: on a centred system without stops
+the forward path (``split=False``) gives the centred trace's points, directions and paths bit for bit; with an iris,
+which the centred trace steps to and the posed one passes in a single step, they agree to round-off (1.8e-15 mm;
+tests). The result
+(``SceneRays``) is every straight segment with its parent, its power at both ends and the bulk absorption between,
+and a ledger: the launched power is the escaped plus the absorbed (bulk, coatings, stops) plus the dropped (below the
+floor, beyond the most events, Fresnel reflections not followed) plus the light that met a side whose declared
+medium is not its own (a scene to fix), to round-off.
+
+**Real metal mirrors** (``Coating``): a thick metal (aluminium, silver, gold of ``core.optics.materials``) under
+dielectric films (a protective SiO2 or MgF2 layer); r_s and r_p of each ray at its own angle from the layers'
+characteristic matrices, those of ``interfaces.stack`` (tests to 1e-13), applied with their phases to the two
+carried fields; the incidence medium's index is its real part (as above); the metal transmits nothing (a thick
+coating, stated). A back-silvered mirror is glass and metal: ``plate(..., back="mirror")``. A mirror without a coating
+is the ideal mirror above (R = 1), an idealisation (``PosedSurface.idealised``, ``Scene.idealisations``).
 """
 
 from __future__ import annotations
@@ -90,15 +125,24 @@ ABOUT = {
                    "of every surface with the polarisation carried exactly and by the absorption of every glass path; "
                    "its optical and group paths; the ghost paths of two reflections; aiming rays at a pupil; a model "
                    "glass of a chosen n_d and Abbe number ν_d (Buchdahl's quadratic dispersion through them and "
-                   "SCHOTT's normal line), an idealisation beside the real glasses."),
-    "validity": T("geometrical optics: sizes ≫ λ (no diffraction); homogeneous isotropic media; the surfaces met in "
-                  "order (ghosts: two reflections, more not traced); the Fresnel factors with the real part of the "
-                  "index (κ/n < 1.1·10⁻⁶ in the glasses at 400–700 nm, < 10⁻⁵ at the ends of their data: an error of "
-                  "order (κ/n)²); the indices relative to air as SCHOTT gives them (the bench in air of n = 1); a "
-                  "lens's mount opaque outside its clear aperture; an ideal mirror reflects all"),
+                   "SCHOTT's normal line), an idealisation beside the real glasses. Surfaces in any pose (tilted and "
+                   "decentred planes, spheres, conics, whole spheres, cylinders; prisms and plates) traced "
+                   "non-sequentially: each ray to the nearest surface it meets, split by Fresnel's equations into a "
+                   "transmitted and a reflected ray down to a power floor, with a ledger of where the light goes; "
+                   "real metal mirrors (aluminium, silver, gold under protective films) by their complex r_s and r_p."),
+    "validity": T("geometrical optics: sizes ≫ λ (no diffraction); homogeneous isotropic media; a centred system's "
+                  "surfaces met in order (ghosts: two reflections, more not traced), a posed scene's in any order "
+                  "down to the chosen power floor; the Fresnel factors with the real part of the index (κ/n < "
+                  "1.1·10⁻⁶ in the glasses at 400–700 nm, < 10⁻⁵ at the ends of their data: an error of order "
+                  "(κ/n)²); the indices relative to air as SCHOTT gives them (the bench in air of n = 1); a lens's "
+                  "mount opaque outside its clear aperture; an ideal mirror reflects all; a metal coating is thick "
+                  "(opaque) and its films flat and uniform; ground edges and stops absorb (no scattering)"),
     "basis": ["Born & Wolf, Principles of Optics, §1.5, §3.2",
               T("the vector form of Snell's law and the p unit vector s × k of every wave derived in the module's "
-                "docstring; checked against the boundary conditions, the paraxial matrices and Seidel's sums")],
+                "docstring; checked against the boundary conditions, the paraxial matrices and Seidel's sums"),
+              T("the posed surfaces checked against the centred tracer, a prism's minimum deviation, a plate's "
+                "lateral shift and Coddington's astigmatic foci; the coatings against the transfer matrices of "
+                "core.optics.interfaces")],
     "conflicts": [T("wave optics (core.optics.angular_spectrum and the pupil's wave field): diffraction, which rays "
                     "do not give; it decides where the Airy radius is not small against the rays' blur")],
 }
@@ -921,3 +965,855 @@ def meridional_fan(system: System, lam_nm: float, obj_y: float, obj_z: float, n:
     if z_end is not None:
         pts[:, -1] = r.to_plane(z_end)["P"]
     return Fan(points=pts, heights=h, rays=r)
+
+
+# --- posed surfaces and the non-sequential trace (AB4-b, step E-RP) ------------------------------------------------
+#: how a segment of a non-sequential trace began (``SceneRays.born``) and ended (``SceneRays.end``)
+LAUNCH, TRANSMIT, REFLECT, TIR_REFLECT, MIRROR_REFLECT = 0, 1, 2, 3, 4
+BORN = ("launch", "transmit", "reflect", "tir", "mirror")
+END_ESCAPE, END_REFRACT, END_MIRROR, END_STOP, END_BACK, END_MISMATCH = 0, 1, 2, 3, 4, 5
+ENDS = ("escape", "refract", "mirror", "stop", "back", "mismatch")
+_T_AHEAD = 1e-9  # mm: a root of a non-sequential trace must lie this far ahead of the ray's start
+_SIDES = {"minus": "minus", "plus": "plus", "both": "both", "before": "minus", "after": "plus", "inside": "minus",
+          "outside": "plus"}
+
+
+def rotation(axis, angle: float) -> np.ndarray:
+    """The 3 x 3 matrix of a rotation by ``angle`` (rad, right-handed) about ``axis`` (Rodrigues' formula)."""
+    k = np.asarray(axis, float)
+    k = k / np.linalg.norm(k)
+    K = np.array([[0.0, -k[2], k[1]], [k[2], 0.0, -k[0]], [-k[1], k[0], 0.0]])
+    return np.eye(3) + math.sin(angle) * K + (1.0 - math.cos(angle)) * (K @ K)
+
+
+@dataclass(frozen=True)
+class Pose:
+    """Where a surface stands: its ``vertex`` (x, y, z in mm) and its own z axis ``axis`` (any non-zero vector; the
+    surface's local +z), with ``up`` fixing its local y axis (the component of ``up`` normal to the axis; default the
+    global y, so that the frame turns continuously with the axis, or the global x for an axis within 1e-6 of +-y,
+    i.e. within 0.08 degrees). The local x axis is y x z (right-handed). A pose with the axis
+    (0, 0, 1) and the default ``up`` is *trivial*: its local coordinates are P - vertex with no rotation, the same
+    arithmetic as the centred surfaces (``Pose.trivial``; the tests compare the two bit for bit)."""
+
+    vertex: tuple = (0.0, 0.0, 0.0)
+    axis: tuple = (0.0, 0.0, 1.0)
+    up: tuple | None = None
+
+    def __post_init__(self):
+        v = np.array(self.vertex, float).reshape(3)
+        a = np.array(self.axis, float).reshape(3)
+        if not (np.all(np.isfinite(v)) and np.all(np.isfinite(a)) and np.linalg.norm(a) > 0):
+            raise ValueError("a pose needs a finite vertex and a non-zero finite axis")
+        ez = a / np.linalg.norm(a)
+        u = np.array(self.up, float).reshape(3) if self.up is not None else (
+            np.array([0.0, 1.0, 0.0]) if abs(ez[1]) < 1.0 - 1e-6 else np.array([1.0, 0.0, 0.0]))
+        ey = u - np.dot(u, ez) * ez
+        if not np.linalg.norm(ey) > 1e-9 * max(1.0, np.linalg.norm(u)):
+            raise ValueError("a pose's up vector must not be parallel to its axis")
+        ey = ey / np.linalg.norm(ey)
+        ex = np.cross(ey, ez)
+        trivial = bool(np.array_equal(ez, [0.0, 0.0, 1.0]) and np.array_equal(ey, [0.0, 1.0, 0.0]))
+        M = np.eye(3) if trivial else np.stack([ex, ey, ez], axis=1)
+        object.__setattr__(self, "_v", v)
+        object.__setattr__(self, "_M", M)
+        object.__setattr__(self, "_trivial", trivial)
+
+    @classmethod
+    def rotated(cls, vertex=(0.0, 0.0, 0.0), rx: float = 0.0, ry: float = 0.0, rz: float = 0.0) -> "Pose":
+        """A pose whose axes are the global ones turned by ``rx`` about x, then ``ry`` about y, then ``rz`` about z
+        (degrees, right-handed): e.g. a mirror on the axis turned by 10 degrees about x is ``Pose.rotated((0, 0, z),
+        rx=10)``."""
+        M = rotation((0, 0, 1), math.radians(rz)) @ rotation((0, 1, 0), math.radians(ry)) @ \
+            rotation((1, 0, 0), math.radians(rx))
+        return cls(tuple(vertex), tuple(M[:, 2]), tuple(M[:, 1]))
+
+    @property
+    def trivial(self) -> bool:
+        return self._trivial
+
+    @property
+    def matrix(self) -> np.ndarray:
+        """The columns are the local x, y, z axes in global coordinates."""
+        return self._M.copy()
+
+    @property
+    def origin(self) -> np.ndarray:
+        return self._v.copy()
+
+    def to_local(self, P, D=None):
+        """Local coordinates of points P (N, 3) (and of directions D)."""
+        q = P - self._v
+        if not self._trivial:
+            q = q @ self._M
+            D = None if D is None else D @ self._M
+        return q if D is None else (q, D)
+
+    def vectors_to_global(self, d):
+        return d if self._trivial else d @ self._M.T
+
+    def points_to_global(self, q):
+        return self._v + self.vectors_to_global(np.asarray(q, float))
+
+
+# apertures in a surface's local x, y ------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Circle:
+    """A clear aperture of radius ``semi`` about the local axis (mm)."""
+    semi: float
+
+    def __post_init__(self):
+        if not self.semi > 0:
+            raise ValueError("a circular aperture needs semi > 0")
+
+    def contains(self, u, v):
+        return u * u + v * v <= self.semi ** 2 * (1.0 + 1e-12)
+
+    @property
+    def rmax(self) -> float:
+        return float(self.semi)
+
+    def bounds(self) -> tuple:
+        return (0.0, 0.0), float(self.semi)
+
+
+@dataclass(frozen=True)
+class Annulus:
+    """The ring inner < r <= outer (mm; outer may be math.inf): an iris's opaque plate around its opening."""
+    inner: float
+    outer: float = math.inf
+
+    def __post_init__(self):
+        if not (self.inner >= 0 and self.outer > self.inner):
+            raise ValueError("an annulus needs 0 <= inner < outer")
+
+    def contains(self, u, v):
+        r2 = u * u + v * v
+        return (r2 > self.inner ** 2) & (r2 <= self.outer ** 2 * (1.0 + 1e-12))
+
+    @property
+    def rmax(self) -> float:
+        return float(self.outer)
+
+    def bounds(self) -> tuple:
+        return (0.0, 0.0), float(self.outer)
+
+
+@dataclass(frozen=True)
+class Rect:
+    """The rectangle |u - cx| <= hx, |v - cy| <= hy (mm)."""
+    hx: float
+    hy: float
+    cx: float = 0.0
+    cy: float = 0.0
+
+    def __post_init__(self):
+        if not (self.hx > 0 and self.hy > 0 and math.isfinite(self.hx) and math.isfinite(self.hy)):
+            raise ValueError("a rectangle needs finite half-sizes > 0")
+
+    def contains(self, u, v):
+        tol = 1e-12 * max(self.hx, self.hy)
+        return (np.abs(u - self.cx) <= self.hx + tol) & (np.abs(v - self.cy) <= self.hy + tol)
+
+    @property
+    def rmax(self) -> float:
+        return math.hypot(abs(self.cx) + self.hx, abs(self.cy) + self.hy)
+
+    def bounds(self) -> tuple:
+        return (self.cx, self.cy), math.hypot(self.hx, self.hy)
+
+
+@dataclass(frozen=True)
+class Polygon:
+    """A simple polygon of vertices ((u, v), ...) (mm; the even-odd rule): a prism's face."""
+    points: tuple
+
+    def __post_init__(self):
+        p = np.asarray(self.points, float)
+        if p.ndim != 2 or p.shape[1] != 2 or len(p) < 3 or not np.all(np.isfinite(p)):
+            raise ValueError("a polygon needs three or more finite (u, v) vertices")
+        object.__setattr__(self, "points", tuple(map(tuple, p)))
+
+    def contains(self, u, v):
+        p = np.asarray(self.points)
+        u, v = np.asarray(u, float), np.asarray(v, float)
+        inside = np.zeros(np.broadcast(u, v).shape, bool)
+        tol = 1e-12 * max(1.0, self.rmax)
+        on_edge = np.zeros_like(inside)
+        for (x1, y1), (x2, y2) in zip(p, np.roll(p, -1, axis=0)):
+            cond = (y1 > v) != (y2 > v)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                xc = x1 + (v - y1) * (x2 - x1) / (y2 - y1)
+            inside ^= cond & (u < xc)
+            ex, ey = x2 - x1, y2 - y1
+            L2 = ex * ex + ey * ey
+            s = np.clip(((u - x1) * ex + (v - y1) * ey) / L2, 0.0, 1.0)
+            on_edge |= (u - x1 - s * ex) ** 2 + (v - y1 - s * ey) ** 2 <= tol * tol
+        return inside | on_edge
+
+    @property
+    def rmax(self) -> float:
+        p = np.asarray(self.points)
+        return float(np.max(np.hypot(p[:, 0], p[:, 1])))
+
+    def bounds(self) -> tuple:
+        p = np.asarray(self.points)
+        c = 0.5 * (p.min(0) + p.max(0))
+        return (float(c[0]), float(c[1])), float(np.max(np.hypot(p[:, 0] - c[0], p[:, 1] - c[1])))
+
+
+# shapes in local coordinates ---------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Quadric:
+    """The quadric of revolution of ``Surface`` in its local coordinates (vertex at the origin, the local z its axis):
+    radius ``R`` at the vertex (math.inf: a plane), conic constant ``K``; only the sheet through the vertex. Its
+    *plus* side is the local +z side at the vertex (``Surface``'s ``after``), the *minus* side the other."""
+    R: float = math.inf
+    K: float = 0.0
+
+    def __post_init__(self):
+        if self.R == 0 or math.isnan(self.R) or not math.isfinite(self.K):
+            raise ValueError("a quadric needs a non-zero radius and a finite conic constant")
+
+    @property
+    def c(self) -> float:
+        return 0.0 if math.isinf(self.R) else 1.0 / self.R
+
+    def sag(self, r):
+        return _sag(self.c, self.K, r)
+
+
+@dataclass(frozen=True)
+class Sphere:
+    """A whole sphere of ``radius`` (mm) about its pose's vertex (a drop, a flask's wall): *minus* inside, *plus*
+    outside."""
+    radius: float
+
+    def __post_init__(self):
+        if not (self.radius > 0 and math.isfinite(self.radius)):
+            raise ValueError("a sphere needs a finite radius > 0")
+
+
+@dataclass(frozen=True)
+class Cylinder:
+    """A circular cylinder of ``radius`` about the local z axis, |z| <= ``half_length`` (mm; the ground edge of a
+    plate or a lens): *minus* inside, *plus* outside."""
+    radius: float
+    half_length: float
+
+    def __post_init__(self):
+        if not (self.radius > 0 and self.half_length > 0 and math.isfinite(self.radius)
+                and math.isfinite(self.half_length)):
+            raise ValueError("a cylinder needs a finite radius and half-length > 0")
+
+
+@dataclass(frozen=True)
+class Coating:
+    """A real mirror's reflecting layers: the ``metal`` (a ``Medium`` with its kappa: ``Material("al_rakic")``,
+    ``"ag_johnson_christy"``, ``"au_johnson_christy"``), taken as thick (opaque: nothing is transmitted), under the
+    dielectric ``layers`` ((medium, thickness in nm), ...) counted from the side of the light (a protective SiO2 or
+    MgF2 film). Its amplitude reflection coefficients r_s, r_p for each ray's angle are those of
+    ``interfaces.stack`` (the characteristic matrices of the layers; Born & Wolf's sign for p; the tests compare
+    them), with the real part of the incidence medium's index (the module docstring's convention); at exactly grazing
+    incidence both are -1 (the limit; the p admittance diverges there). ``Coating(None)``
+    is not allowed: an ideal mirror is a mirror surface without a coating (``PosedSurface.idealised``)."""
+    metal: Medium
+    layers: tuple = ()
+    name: str = ""
+
+    def __post_init__(self):
+        if not isinstance(self.metal, Medium):
+            raise ValueError("a coating needs the metal's medium")
+        lay = tuple((m, float(d)) for m, d in self.layers)
+        if not all(isinstance(m, Medium) and math.isfinite(d) and d >= 0 for m, d in lay):
+            raise ValueError("a coating's layers are (medium, thickness >= 0 nm) pairs")
+        object.__setattr__(self, "layers", lay)
+        if not self.name:
+            object.__setattr__(self, "name", "+".join([self.metal.name] + [m.name for m, _ in lay]))
+
+    def r(self, n0, sin2, lam_nm: float) -> tuple:
+        """(r_s, r_p) (complex arrays) for incidence from a medium of real index ``n0`` at sin^2(i) = ``sin2``."""
+        lam = float(lam_nm)
+        sin2 = np.asarray(sin2, float)
+        n0 = np.broadcast_to(np.asarray(n0, float), sin2.shape)
+        kx2 = n0 * n0 * sin2
+        q0 = n0 * np.sqrt(np.maximum(1.0 - sin2, 0.0))
+
+        def q_of(m):
+            nc = complex(m.n(lam), m.kappa(lam))
+            arg = nc * nc - kx2
+            return nc, np.sqrt(arg.real + 1j * np.abs(arg.imag))  # the forward root: Im >= 0, Re >= 0
+
+        nm, qm = q_of(self.metal)
+        out = []
+        with np.errstate(divide="ignore", invalid="ignore"):
+            for pol in ("s", "p"):
+                eta0 = q0 if pol == "s" else n0 * n0 / q0
+                B = np.ones(sin2.shape, complex)
+                C = qm if pol == "s" else nm * nm / qm
+                for m, d in reversed(self.layers):
+                    nj, qj = q_of(m)
+                    eta = qj if pol == "s" else nj * nj / qj
+                    delta = 2.0 * math.pi * qj * d / lam
+                    cd, sd = np.cos(delta), np.sin(delta)
+                    B, C = cd * B - 1j * sd / eta * C, -1j * eta * sd * B + cd * C
+                r = (eta0 * B - C) / (eta0 * B + C)
+                out.append(r if pol == "s" else -r)
+        # at exactly grazing incidence (q0 = 0) the p admittance n0^2 / q0 is infinite: r_p's limit is -1 (r_s's too)
+        out[1] = np.where(q0 == 0.0, -1.0 + 0.0j, out[1])
+        return out[0], out[1]
+
+
+@dataclass(frozen=True)
+class PosedSurface:
+    """A surface of a ``Scene``: its ``shape`` (``Quadric``, ``Sphere``, ``Cylinder``) at its ``pose``; for a
+    quadric its clear ``aperture`` in local x, y (``Circle``, ``Annulus``, ``Rect``, ``Polygon``; None: unbounded, only
+    where the quadric exists at every height); ``kind``: "refract" (Fresnel's split between the media ``minus`` and
+    ``plus``), "mirror" (reflects on the side(s) ``reflects`` — "minus", "plus" or "both", also "before"/"after",
+    "inside"/"outside" — with the ``coating``'s r_s, r_p, or as an ideal mirror without one: R = 1, r_s = -1,
+    r_p = +1, a perfect conductor's, an idealisation; light reaching a side that does not reflect is absorbed by the
+    mirror's opaque back), or "stop" (absorbs: a screen, an iris's plate, a lens's blackened mount or edge). The
+    medium of a side is checked against the ray's own where it is given (None: not checked; a mirror's or a stop's
+    other side)."""
+    shape: object
+    pose: Pose = Pose()
+    aperture: object = None
+    kind: str = "refract"
+    minus: Medium | None = None
+    plus: Medium | None = None
+    coating: Coating | None = None
+    reflects: str = "minus"
+    name: str = ""
+
+    def __post_init__(self):
+        if not isinstance(self.shape, (Quadric, Sphere, Cylinder)):
+            raise ValueError("a posed surface's shape is a Quadric, a Sphere or a Cylinder")
+        if not isinstance(self.pose, Pose):
+            raise ValueError("a posed surface needs a Pose")
+        if self.kind not in ("refract", "mirror", "stop"):
+            raise ValueError("a posed surface's kind is 'refract', 'mirror' or 'stop'")
+        if self.reflects not in _SIDES:
+            raise ValueError("reflects is 'minus', 'plus' or 'both' (or 'before'/'after', 'inside'/'outside')")
+        object.__setattr__(self, "reflects", _SIDES[self.reflects])
+        if self.kind == "refract" and (self.minus is None or self.plus is None):
+            raise ValueError("a refracting surface needs the media on both sides")
+        if self.coating is not None and self.kind != "mirror":
+            raise ValueError("only a mirror carries a coating")
+        if self.aperture is not None and not isinstance(self.shape, Quadric):
+            raise ValueError("an aperture belongs to a quadric (a sphere or a cylinder is whole)")
+        if isinstance(self.shape, Quadric):
+            c, K = self.shape.c, self.shape.K
+            rmax = math.inf if self.aperture is None else self.aperture.rmax
+            if c != 0.0 and not (1.0 - (1.0 + K) * c * c * rmax ** 2 > 0.0 if math.isfinite(rmax)
+                                 else (1.0 + K) <= 0.0 or isinstance(self.aperture, Annulus)):
+                raise coded(ValueError(T("the surface {name} does not reach its clear aperture {semi} mm (R = {R} "
+                                         "mm, K = {K}): a sphere needs |R| above the aperture's radius",
+                                         name=self.name or "-", semi=rmax, R=self.shape.R, K=K)),
+                            "rays.radius_small")
+
+    @property
+    def idealised(self) -> bool:
+        """True for an ideal mirror (R = 1 without absorption: an idealisation a world flags)."""
+        return self.kind == "mirror" and self.coating is None
+
+
+def surface(vertex=(0.0, 0.0, 0.0), axis=(0.0, 0.0, 1.0), *, R: float = math.inf, K: float = 0.0, aperture=None,
+            kind: str = "refract", before: Medium | None = None, after: Medium | None = None, coating=None,
+            reflects: str = "before", up=None, name: str = "") -> PosedSurface:
+    """A posed quadric (a plane, a spherical cap, a conic): ``before`` the medium on its minus side (the side the
+    local axis comes from), ``after`` on its plus side, as ``Surface``'s ``after``."""
+    return PosedSurface(Quadric(R, K), Pose(tuple(vertex), tuple(axis), up), aperture, kind, before, after, coating,
+                        reflects, name)
+
+
+def sphere(centre, radius: float, *, kind: str = "refract", inside: Medium | None = None,
+           outside: Medium | None = None, coating=None, reflects: str = "outside", name: str = "") -> PosedSurface:
+    """A whole sphere (a drop, the walls of a round flask)."""
+    return PosedSurface(Sphere(radius), Pose(tuple(centre)), None, kind, inside, outside, coating, reflects, name)
+
+
+class Scene:
+    """Posed surfaces met in any order (``trace_scene``): ``surfaces`` (``PosedSurface``), ``ambient`` the medium
+    around them (where the rays start unless told otherwise). ``media``: every medium of the scene once (by
+    equality); ``idealisations``: the names of its ideal mirrors."""
+
+    def __init__(self, surfaces, ambient: Medium = AIR):
+        surfs = tuple(surfaces)
+        if not surfs or not all(isinstance(s, PosedSurface) for s in surfs):
+            raise ValueError("a scene needs one or more PosedSurface objects")
+        self.surfaces = surfs
+        self.ambient = ambient
+        media = [ambient]
+        for s in surfs:
+            for m in (s.minus, s.plus):
+                if m is not None and m not in media:
+                    media.append(m)
+        self.media = tuple(media)
+        self._sides = tuple((-1 if s.minus is None else media.index(s.minus),
+                             -1 if s.plus is None else media.index(s.plus)) for s in surfs)
+
+    def medium_id(self, medium: Medium) -> int:
+        if medium not in self.media:
+            raise ValueError(f"{medium!r} is not a medium of the scene")
+        return self.media.index(medium)
+
+    @property
+    def idealisations(self) -> list:
+        return [s.name or f"surface {k}" for k, s in enumerate(self.surfaces) if s.idealised]
+
+    @classmethod
+    def from_system(cls, system: System) -> "Scene":
+        """The posed form of a centred ``System`` (trivial poses): each refracting surface or mirror with its clear
+        aperture as a ``Circle``, each stop as an opaque ``Annulus`` from its clear semi-diameter outwards. A centred
+        trace stops a ray outside a lens's clear aperture (the opaque mount); here it misses that surface (no mount
+        is built): the two agree on every ray that stays inside the clear apertures."""
+        out = []
+        for k, (s, st) in enumerate(zip(system.surfaces, system.forward.steps)):
+            q = Quadric(s.R, s.K)
+            pose = Pose((0.0, 0.0, float(s.z)))
+            ap = None if not math.isfinite(s.semi) else Circle(s.semi)
+            if s.stop:
+                out.append(PosedSurface(q, pose, Annulus(s.semi), "stop", name=s.name or f"stop {k}"))
+            elif s.mirror:
+                out.append(PosedSurface(q, pose, ap, "mirror", st.before, st.before, None, "both", s.name))
+            else:
+                out.append(PosedSurface(q, pose, ap, "refract", st.before, st.after, name=s.name))
+        return cls(out, system.medium_in)
+
+
+def _quadric_roots(q, d, sh: Quadric):
+    """The roots t1, t2 and their realness for a quadric in local coordinates (the arithmetic of ``_intersect``)."""
+    qx, qy, qz = q[:, 0], q[:, 1], q[:, 2]
+    dx, dy, dz = d[:, 0], d[:, 1], d[:, 2]
+    c = sh.c
+    if c == 0.0:
+        t = -qz / dz
+        return (t,), np.isfinite(t)
+    k1 = 1.0 + sh.K
+    a = c * (dx * dx + dy * dy + k1 * dz * dz)
+    b = 2.0 * c * (qx * dx + qy * dy + k1 * qz * dz) - 2.0 * dz
+    qq = c * (qx * qx + qy * qy + k1 * qz * qz) - 2.0 * qz
+    disc = b * b - 4.0 * a * qq
+    real = disc >= 0
+    den = -b - np.where(b >= 0, 1.0, -1.0) * np.sqrt(np.where(real, disc, 0.0))
+    return (2.0 * qq / den, den / (2.0 * a)), real
+
+
+def _round_roots(q, d, a, b, cc):
+    """The roots of a t^2 + 2 b t + cc = 0 without cancellation, and their realness."""
+    disc = b * b - a * cc
+    real = disc >= 0
+    s = -b - np.where(b >= 0, 1.0, -1.0) * np.sqrt(np.where(real, disc, 0.0))
+    return (s / a, cc / s), real
+
+
+def _hit_distance(srf: PosedSurface, P, D, departing):
+    """The distance along each ray (global P, D) to the surface's nearest valid point ahead (inf: none); for the rays
+    ``departing`` from this surface the root at their start (the smallest |t|) is not counted."""
+    q, d = srf.pose.to_local(P, D)
+    sh = srf.shape
+    best = np.full(len(P), np.inf)
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        if isinstance(sh, Quadric):
+            roots, real = _quadric_roots(q, d, sh)
+        elif isinstance(sh, Sphere):
+            roots, real = _round_roots(q, d, _dot(d, d), _dot(q, d), _dot(q, q) - sh.radius ** 2)
+        else:
+            roots, real = _round_roots(q, d, d[:, 0] ** 2 + d[:, 1] ** 2, q[:, 0] * d[:, 0] + q[:, 1] * d[:, 1],
+                                       q[:, 0] ** 2 + q[:, 1] ** 2 - sh.radius ** 2)
+        excl = [np.zeros(len(P), bool) for _ in roots]
+        if departing.any():
+            if len(roots) == 1:
+                excl[0] = departing
+            else:
+                first = np.abs(roots[0]) <= np.abs(np.where(np.isnan(roots[1]), np.inf, roots[1]))
+                excl = [departing & first, departing & ~first]
+        for tt, ex in zip(roots, excl):
+            good = real & np.isfinite(tt) & (tt > _T_AHEAD) & ~ex
+            x, y, z = q[:, 0] + tt * d[:, 0], q[:, 1] + tt * d[:, 1], q[:, 2] + tt * d[:, 2]
+            if isinstance(sh, Quadric):
+                if sh.c != 0.0:
+                    good &= 1.0 - (1.0 + sh.K) * sh.c * z >= -1e-12
+                if srf.aperture is not None:
+                    good &= srf.aperture.contains(x, y)
+            elif isinstance(sh, Cylinder):
+                good &= np.abs(z) <= sh.half_length * (1.0 + 1e-12)
+            best = np.where(good & (tt < best), tt, best)
+        if isinstance(sh, Quadric) and sh.c != 0.0:  # the Newton step of ``_intersect``
+            c, k1 = sh.c, 1.0 + sh.K
+            ok = np.isfinite(best)
+            tb = np.where(ok, best, 0.0)
+            x, y, z = q[:, 0] + tb * d[:, 0], q[:, 1] + tb * d[:, 1], q[:, 2] + tb * d[:, 2]
+            F = c * (x * x + y * y + k1 * z * z) - 2.0 * z
+            dF = 2.0 * c * (x * d[:, 0] + y * d[:, 1] + k1 * z * d[:, 2]) - 2.0 * d[:, 2]
+            corr = np.where(ok & (dF != 0), F / dF, 0.0)
+            best = np.where(np.abs(corr) <= 1e-9 * (1.0 + np.abs(tb)), best - corr, best)
+    return best
+
+
+def _oriented_normal(srf: PosedSurface, Pa, Da):
+    """(N, plus_going): the unit normal at the global points Pa oriented along the rays Da (as ``_normal``) and
+    whether each ray crosses from the minus to the plus side."""
+    q, d = srf.pose.to_local(Pa, Da)
+    sh = srf.shape
+    if isinstance(sh, Quadric):
+        c = sh.c
+        if c == 0.0:
+            N = np.zeros_like(q)
+            N[:, 2] = np.where(d[:, 2] < 0, -1.0, 1.0)
+            plus = d[:, 2] > 0
+        else:
+            N = np.stack([c * q[:, 0], c * q[:, 1], c * (1.0 + sh.K) * q[:, 2] - 1.0], axis=1)
+            N /= np.sqrt(_dot(N, N))[:, None]
+            s = _dot(N, d)
+            plus = s < 0  # this N is -grad F's opposite: the plus side is where -N points
+            N = N * np.where(s < 0, -1.0, 1.0)[:, None]
+    else:
+        N = q.copy()
+        if isinstance(sh, Cylinder):
+            N[:, 2] = 0.0
+        N /= np.sqrt(_dot(N, N))[:, None]
+        s = _dot(N, d)
+        plus = s > 0
+        N = N * np.where(s < 0, -1.0, 1.0)[:, None]
+    return srf.pose.vectors_to_global(N), plus
+
+
+def _new_fields(E, Da, Dn, Nn, cr, sin2i, amp_s, amp_p):
+    """The carried fields after a surface (the s and p components of ``trace``)."""
+    nrm = np.sqrt(sin2i)
+    ok = nrm > 1e-15
+    sv = cr / np.where(ok, nrm, 1.0)[:, None]
+    if not ok.all():
+        sv[~ok] = _orthonormal_to(Nn[~ok])
+    p_in, p_out = _cross(sv, Da), _cross(sv, Dn)
+    es = np.einsum("ikj,ij->ik", E, sv)
+    ep = np.einsum("ikj,ij->ik", E, p_in)
+    return (amp_s[:, None] * es)[:, :, None] * sv[:, None, :] + (amp_p[:, None] * ep)[:, :, None] * p_out[:, None, :]
+
+
+@dataclass
+class SceneRays:
+    """The result of ``trace_scene``: every straight segment of every ray, in the order of their generations (a
+    parent before its children). Per segment: ``P0``, ``D`` (the start and the direction), ``length`` (mm; inf for
+    a ray that leaves the scene), ``P1`` (the end; NaN when escaping), ``power0``, ``power1`` (the ray's power at the
+    start and the end, the bulk absorption between: the mean of the two carried fields' squared norms times the bulk
+    factor, in the unit of the launched ``fields`` — with the default unit fields, a share of its launched ray's),
+    ``opl0``, ``gpl0`` (the optical and group paths at the start, mm), ``medium`` (an index into ``media``),
+    ``origin`` (the launched ray), ``parent`` (-1 for a launched ray), ``gen``, ``born`` (``BORN``), ``end``
+    (``ENDS``), ``surface`` (the surface at the end, -1 when escaping), ``n_fresnel`` (the Fresnel and total
+    reflections at refracting surfaces on its way), ``n_partial`` (of these, the partial Fresnel reflections only:
+    the light a refracting surface splits off, a ghost's; a total reflection is not one), ``n_mirror`` (the mirror
+    reflections), ``fields0`` (S, 2, 3, complex: the carried fields at the start; with ``keep_fields``). ``ledger``:
+    where the launched power went (``trace_scene``)."""
+
+    lam: float
+    P0: np.ndarray
+    D: np.ndarray
+    length: np.ndarray
+    P1: np.ndarray
+    power0: np.ndarray
+    power1: np.ndarray
+    opl0: np.ndarray
+    gpl0: np.ndarray
+    medium: np.ndarray
+    origin: np.ndarray
+    parent: np.ndarray
+    gen: np.ndarray
+    born: np.ndarray
+    end: np.ndarray
+    surface: np.ndarray
+    n_fresnel: np.ndarray
+    n_mirror: np.ndarray
+    n_partial: np.ndarray
+    media: tuple
+    ledger: dict
+    fields0: np.ndarray | None = None
+
+    @property
+    def escaping(self) -> np.ndarray:
+        """The segments that leave the scene (its outgoing light)."""
+        return self.end == END_ESCAPE
+
+    def path(self, seg: int) -> list:
+        """[(surface, born), ...] of the segments from the launched ray to ``seg`` (the surface each began at, -1 for
+        the launch)."""
+        chain = []
+        k = int(seg)
+        while k >= 0:
+            chain.append(k)
+            k = int(self.parent[k])
+        chain.reverse()
+        out = []
+        for i, k in enumerate(chain):
+            out.append((-1 if i == 0 else int(self.surface[chain[i - 1]]), BORN[int(self.born[k])]))
+        return out
+
+
+def trace_scene(scene: Scene, lam_nm: float, P, D, *, medium: Medium | None = None, fields=None, split: bool = True,
+                floor: float = 1e-6, max_events: int = 64, keep_fields: bool = False) -> SceneRays:
+    """The non-sequential trace (module docstring): rays from ``P`` (N, 3; mm) along ``D`` (normalised here) in
+    ``medium`` (default the scene's ambient) at ``lam_nm``, each to the nearest surface it meets, there refracted
+    with Fresnel's split into a transmitted and a reflected ray (one ray under total reflection), reflected by a
+    mirror (its coating's r_s, r_p or the ideal mirror's) or absorbed by a stop, until it leaves the scene.
+    ``fields`` (N, 2, 3): the two carried fields (default two orthonormal unit fields: unpolarised light of unit
+    power). ``split=False`` follows only the transmitted ray at a refracting surface (the reflected one under total
+    reflection): the forward path, its reflected power booked as ``unsplit``. ``floor``: with ``split``, a child (a
+    Fresnel or a mirror's) whose power is below floor times its launched ray's power is not followed (booked as
+    ``floor``);
+    ``max_events``: the most surfaces a ray meets (the rest ``truncated``).
+
+    ``ledger`` (powers summed over the rays, in the launched rays' unit): ``launched``; ``escaped`` (leaving the
+    scene in the ambient medium), ``escaped_in_medium`` (leaving it inside another medium: an open model),
+    ``bulk`` (absorbed along the paths), ``mirror`` (absorbed by mirrors' coatings), ``stopped`` (by stops and the
+    mirrors' backs; ``stopped_by_surface`` per surface), ``floor``, ``unsplit``, ``truncated``, ``mismatch`` (rays
+    reaching a side whose declared medium is not their own: a scene to fix); ``balance`` = launched minus the rest
+    (zero to round-off: Fresnel's T + R = 1 for every carried field)."""
+    lam = float(lam_nm)
+    P = np.array(P, float).reshape(-1, 3)
+    D = np.array(D, float).reshape(-1, 3)
+    if P.shape != D.shape:
+        raise ValueError("P and D need the same shape (N, 3)")
+    if not (0.0 <= floor < 1.0) or int(max_events) < 1:
+        raise ValueError("0 <= floor < 1 and max_events >= 1")
+    D = D / np.linalg.norm(D, axis=1)[:, None]
+    n_rays = len(P)
+    media = scene.media
+    n_of = np.array([m.n(lam) for m in media])
+    ng_of = np.array([m.group_index(lam) for m in media])
+    k_of = np.array([m.kappa(lam) for m in media])
+    m0 = scene.medium_id(scene.ambient if medium is None else medium)
+    if fields is None:
+        e1 = _orthonormal_to(D)
+        E = np.stack([e1, _cross(D, e1)], axis=1).astype(complex)
+    else:
+        E = np.array(fields, complex).reshape(n_rays, 2, 3)
+    p_launch = 0.5 * np.einsum("ikj,ikj->i", E, E.conj()).real
+    st = {"P": P.copy(), "D": D.copy(), "E": E, "tau": np.ones(n_rays), "opl": np.zeros(n_rays),
+          "gpl": np.zeros(n_rays), "med": np.full(n_rays, m0, np.int64), "last": np.full(n_rays, -1, np.int64),
+          "origin": np.arange(n_rays), "parent": np.full(n_rays, -1, np.int64), "born": np.zeros(n_rays, np.int8),
+          "nfr": np.zeros(n_rays, np.int64), "nmir": np.zeros(n_rays, np.int64), "npr": np.zeros(n_rays, np.int64)}
+    led = {k: 0.0 for k in ("escaped", "escaped_in_medium", "bulk", "mirror", "floor", "unsplit", "truncated",
+                            "mismatch")}
+    stopped = np.zeros(len(scene.surfaces))
+    segs = []
+    offset = 0
+    sides = scene._sides
+    for gen in range(int(max_events) + 1):
+        n = len(st["P"])
+        if n == 0:
+            break
+        Pc, Dc, Ec = st["P"], st["D"], st["E"]
+        pw0 = st["tau"] * 0.5 * np.einsum("ikj,ikj->i", Ec, Ec.conj()).real
+        if gen == max_events:
+            led["truncated"] += float(pw0.sum())
+            break
+        t = np.full(n, np.inf)
+        hit = np.full(n, -1, np.int64)
+        for j, srf in enumerate(scene.surfaces):
+            tj = _hit_distance(srf, Pc, Dc, st["last"] == j)
+            better = tj < t
+            t = np.where(better, tj, t)
+            hit = np.where(better, j, hit)
+        esc = hit < 0
+        kap = k_of[st["med"]]
+        tt = np.where(esc, 0.0, t)
+        att = np.where(kap > 0, np.exp(-4.0 * math.pi * kap * (tt * 1e6) / lam), 1.0)
+        att = np.where(esc & (kap > 0), 0.0, att)
+        P1 = Pc + tt[:, None] * Dc
+        P1[esc] = np.nan
+        seg = {"P0": Pc, "D": Dc, "length": t, "P1": P1, "power0": pw0, "power1": pw0 * att, "opl0": st["opl"],
+               "gpl0": st["gpl"], "medium": st["med"], "origin": st["origin"], "parent": st["parent"],
+               "gen": np.full(n, gen, np.int64), "born": st["born"], "end": np.full(n, END_ESCAPE, np.int8),
+               "surface": hit, "n_fresnel": st["nfr"], "n_mirror": st["nmir"], "n_partial": st["npr"]}
+        if keep_fields:
+            seg["fields0"] = Ec
+        segs.append(seg)
+        amb = st["med"] == scene.media.index(scene.ambient)
+        led["escaped"] += float(pw0[esc & amb].sum())
+        led["escaped_in_medium"] += float(pw0[esc & ~amb].sum())
+        h = ~esc
+        led["bulk"] += float((pw0[h] - pw0[h] * att[h]).sum())
+        # carry the hitting rays to their surfaces
+        with np.errstate(invalid="ignore"):  # the escaping rays' inf is not used
+            Pa = Pc + t[:, None] * Dc  # the centred tracer's arithmetic: P + t D
+            opl = st["opl"] + n_of[st["med"]] * t
+            gpl = st["gpl"] + ng_of[st["med"]] * t
+        tau = np.where(kap > 0, st["tau"] * att, st["tau"])
+        kids = []
+        for j in np.unique(hit[h]):
+            srf = scene.surfaces[int(j)]
+            sel = np.flatnonzero(hit == j)
+            seg["end"][sel] = {"refract": END_REFRACT, "mirror": END_MIRROR, "stop": END_STOP}[srf.kind]
+            pw1 = pw0[sel] * att[sel]
+            if srf.kind == "stop":
+                stopped[j] += float(pw1.sum())
+                continue
+            Pj, Dj, Ej = Pa[sel], Dc[sel], Ec[sel]
+            Nn, plus_going = _oriented_normal(srf, Pj, Dj)
+            in_side = np.where(plus_going, sides[j][0], sides[j][1])  # the medium the ray comes from
+            out_side = np.where(plus_going, sides[j][1], sides[j][0])
+            med = st["med"][sel]
+            if srf.kind == "mirror":
+                refl = np.ones(len(sel), bool) if srf.reflects == "both" else (  # the side the light comes from
+                    plus_going if srf.reflects == "minus" else ~plus_going)
+                back = ~refl
+                seg["end"][sel[back]] = END_BACK
+                stopped[j] += float(pw1[back].sum())
+                bad = refl & (in_side >= 0) & (in_side != med)
+            else:
+                bad = in_side != med
+            if bad.any():
+                seg["end"][sel[bad]] = END_MISMATCH
+                led["mismatch"] += float(pw1[bad].sum())
+            keep = ~bad if srf.kind == "refract" else (refl & ~bad)
+            if not keep.any():
+                continue
+            sel, Pj, Dj, Ej, Nn, in_side, out_side, med = (x[keep] for x in (sel, Pj, Dj, Ej, Nn, in_side, out_side,
+                                                                             med))
+            cosi = _dot(Nn, Dj)
+            cr = _cross(Dj, Nn)
+            sin2i = _dot(cr, cr)
+            Dr = Dj - 2.0 * cosi[:, None] * Nn
+            Dr /= np.sqrt(_dot(Dr, Dr))[:, None]
+            base = {"P": Pj, "tau": tau[sel], "opl": opl[sel], "gpl": gpl[sel], "origin": st["origin"][sel],
+                    "parent": offset + sel, "last": np.full(len(sel), j, np.int64), "nfr": st["nfr"][sel],
+                    "nmir": st["nmir"][sel], "npr": st["npr"][sel]}
+            if srf.kind == "mirror":
+                if srf.coating is None:
+                    rs, rp = -np.ones(len(sel), complex), np.ones(len(sel), complex)
+                else:
+                    rs, rp = srf.coating.r(n_of[med], sin2i, lam)
+                En = _new_fields(Ej, Dj, Dr, Nn, cr, sin2i, rs, rp)
+                kid = dict(base, D=Dr, E=En, med=med, born=np.full(len(sel), MIRROR_REFLECT, np.int8))
+                kid["nmir"] = base["nmir"] + 1
+                p = kid["tau"] * 0.5 * np.einsum("ikj,ikj->i", En, En.conj()).real
+                led["mirror"] += float((pw1[keep] - p).sum())
+                if split:  # the floor, as for Fresnel's children: a chain between metal mirrors ends there
+                    low = p < p_launch[kid["origin"]] * floor
+                    led["floor"] += float(p[low].sum())
+                    kid = {k: v[~low] for k, v in kid.items()}
+                kids.append(kid)
+                continue
+            n1, n2 = n_of[in_side], n_of[out_side]
+            mu = n1 / n2
+            cos2t = 1.0 - mu * mu * sin2i
+            tir = cos2t < 0
+            ct = np.sqrt((1.0 - (n1 / n2) ** 2 * sin2i).astype(complex))  # Im >= 0: the decaying branch
+            rs = (n1 * cosi - n2 * ct) / (n1 * cosi + n2 * ct)
+            rp = (n2 * cosi - n1 * ct) / (n2 * cosi + n1 * ct)
+            Er = _new_fields(Ej, Dj, Dr, Nn, cr, sin2i, rs, rp)
+            rkid = dict(base, D=Dr, E=Er, med=in_side, born=np.where(tir, TIR_REFLECT, REFLECT).astype(np.int8))
+            rkid["nfr"] = base["nfr"] + 1
+            rkid["npr"] = base["npr"] + (~tir).astype(np.int64)
+            tr = ~tir
+            if tr.any():
+                cost = np.sqrt(np.where(tr, cos2t, 0.0))
+                Dn = mu[:, None] * Dj + (cost - mu * cosi)[:, None] * Nn
+                Dn /= np.sqrt(_dot(Dn, Dn))[:, None]
+                g = 2.0 * np.sqrt(n1 * cosi * n2 * cost)
+                amp_s, amp_p = g / (n1 * cosi + n2 * cost), g / (n2 * cosi + n1 * cost)
+                Et = _new_fields(Ej, Dj, Dn, Nn, cr, sin2i, amp_s.astype(complex), amp_p.astype(complex))
+                tkid = dict(base, D=Dn, E=Et, med=out_side, born=np.full(len(sel), TRANSMIT, np.int8))
+                tkid = {k: v[tr] for k, v in tkid.items()}
+            else:
+                tkid = None
+            if split:
+                for kid in ([rkid] if tkid is None else [rkid, tkid]):
+                    p = kid["tau"] * 0.5 * np.einsum("ikj,ikj->i", kid["E"], kid["E"].conj()).real
+                    low = p < floor * p_launch[kid["origin"]]
+                    led["floor"] += float(p[low].sum())
+                    kids.append({k: v[~low] for k, v in kid.items()})
+            else:
+                pr = rkid["tau"] * 0.5 * np.einsum("ikj,ikj->i", Er, Er.conj()).real
+                led["unsplit"] += float(pr[tr].sum())
+                kids.append({k: v[tir] for k, v in rkid.items()})
+                if tkid is not None:
+                    kids.append(tkid)
+        offset += n
+        kids = [k for k in kids if len(k["P"])]
+        if not kids:
+            st = {"P": np.zeros((0, 3))}
+            continue
+        st = {k: np.concatenate([kd[k] for kd in kids]) for k in kids[0]}
+    cat = {k: np.concatenate([s[k] for s in segs]) if segs else np.zeros(0) for k in (segs[0] if segs else {})}
+    led["launched"] = float(p_launch.sum())
+    led["stopped"] = float(stopped.sum())
+    led["stopped_by_surface"] = stopped
+    led["balance"] = led["launched"] - sum(led[k] for k in ("escaped", "escaped_in_medium", "bulk", "mirror",
+                                                            "stopped", "floor", "unsplit", "truncated", "mismatch"))
+    return SceneRays(lam=lam, media=media, ledger=led, fields0=cat.pop("fields0", None), **cat)
+
+
+def flat_face(points, inward, *, kind: str = "refract", inside: Medium | None = None,
+              outside: Medium | None = None, coating=None, name: str = "") -> PosedSurface:
+    """A plane face of a solid through the coplanar global ``points`` (k, 3; its outline, a polygon) with the normal
+    ``inward`` into the solid: *minus* is ``outside``, *plus* is ``inside``; a mirror face reflects on the inside
+    (a back-silvered face)."""
+    p = np.asarray(points, float).reshape(-1, 3)
+    w = np.asarray(inward, float)
+    w = w / np.linalg.norm(w)
+    if np.max(np.abs((p - p.mean(0)) @ w)) > 1e-9 * max(1.0, float(np.max(np.abs(p)))):
+        raise ValueError("a flat face's points must lie in one plane normal to its inward normal")
+    pose = Pose(tuple(p.mean(0)), tuple(w), tuple(p[1] - p[0]))
+    q = pose.to_local(p)
+    return PosedSurface(Quadric(), pose, Polygon(tuple(map(tuple, q[:, :2]))), kind, outside, inside, coating,
+                        "plus" if kind == "mirror" else "minus", name)
+
+
+def plate(pose: Pose, thickness: float, semi: float, glass: Medium, *, ambient: Medium = AIR, back: str = "glass",
+          coating: Coating | None = None, edge: str = "stop", name: str = "plate") -> list:
+    """A round plane-parallel plate: its front face at ``pose`` (the axis pointing into the glass), the back face
+    ``thickness`` (mm) further, clear radius ``semi``; ``back``: "glass" (uncoated: the FRP's glass plate, two
+    Fresnel faces) or "mirror" (a back-silvered mirror: the ``coating`` — e.g. ``Coating(Material(
+    "ag_johnson_christy"))`` — seen through the glass, None for an ideal one); ``edge``: "stop" (ground and blackened:
+    it absorbs, an idealisation of a ground edge, which scatters) or "refract" (polished). Returns its surfaces."""
+    if not (thickness > 0 and semi > 0):
+        raise ValueError("a plate needs a positive thickness and radius")
+    if back not in ("glass", "mirror") or edge not in ("stop", "refract"):
+        raise ValueError("back is 'glass' or 'mirror'; edge is 'stop' or 'refract'")
+    ax = pose.matrix[:, 2]
+    v = pose.origin
+    up = tuple(pose.matrix[:, 1])
+    front = PosedSurface(Quadric(), pose, Circle(semi), "refract", ambient, glass, name=name + ":front")
+    p_back = Pose(tuple(v + thickness * ax), tuple(ax), up)
+    if back == "mirror":
+        rear = PosedSurface(Quadric(), p_back, Circle(semi), "mirror", glass, None, coating, "minus", name + ":back")
+    else:
+        rear = PosedSurface(Quadric(), p_back, Circle(semi), "refract", glass, ambient, name=name + ":back")
+    rim = PosedSurface(Cylinder(semi, thickness / 2), Pose(tuple(v + 0.5 * thickness * ax), tuple(ax), up), None,
+                       edge, glass if edge == "refract" else None, ambient if edge == "refract" else None,
+                       name=name + ":edge")
+    return [front, rear, rim]
+
+
+def prism(pose: Pose, apex_deg: float, face: float, height: float, glass: Medium, *, ambient: Medium = AIR,
+          base: str = "refract", ends: str = "stop", name: str = "prism") -> list:
+    """A triangular prism, its principal section in the pose's local y-z plane and its edges along the local x
+    (``height`` mm long): the apex angle ``apex_deg``, the two refracting faces ``face`` mm from the apex edge to the
+    base; the apex up (+y) and the light along +z meets the first face (local z < 0); the section's centroid at the
+    pose's vertex. ``base`` and ``ends`` (the triangles): "refract" (polished) or "stop" (ground, blackened: they
+    absorb). Returns its five faces: first, second, base, the two ends."""
+    A = math.radians(apex_deg)
+    if not (0 < A < math.pi and face > 0 and height > 0):
+        raise ValueError("a prism needs 0 < apex < 180 degrees and a positive face and height")
+    h, w = face * math.cos(A / 2), 2 * face * math.sin(A / 2)
+    tri = np.array([[2 * h / 3, 0.0], [-h / 3, -w / 2], [-h / 3, w / 2]])  # (y, z): apex, base left, base right
+    hx = height / 2
+
+    def g(x, yz):
+        return pose.points_to_global(np.array([[x, yz[0], yz[1]]]))[0]
+
+    centre = pose.origin
+    faces = []
+    for (i, j), kind, nm in (((0, 1), "refract", ":first"), ((0, 2), "refract", ":second"), ((1, 2), base, ":base")):
+        pts = np.array([g(-hx, tri[i]), g(hx, tri[i]), g(hx, tri[j]), g(-hx, tri[j])])
+        nrm = np.cross(pts[1] - pts[0], pts[3] - pts[0])
+        nrm *= np.sign(np.dot(centre - pts.mean(0), nrm))
+        faces.append(flat_face(pts, nrm, kind=kind, inside=glass if kind == "refract" else None,
+                               outside=ambient if kind == "refract" else None, name=name + nm))
+    for sx in (-1.0, 1.0):
+        pts = np.array([g(sx * hx, p) for p in tri])
+        faces.append(flat_face(pts, -sx * pose.matrix[:, 0], kind=ends, inside=glass if ends == "refract" else None,
+                               outside=ambient if ends == "refract" else None, name=name + (":end-" if sx < 0 else
+                                                                                           ":end+")))
+    return faces

@@ -1,0 +1,9 @@
+RG610_TAU             101 rows  identical
+VG9_TAU               101 rows  identical
+BG25_TAU              101 rows  identical
+GG495_TAU             101 rows  identical
+KNIGHT_HN38R_T        361 rows  identical
+COLORCHECKER_SG_LIU    24 rows  identical
+FILTER_GLASSES                  identical
+LAMP_LINES                      identical
+all identical

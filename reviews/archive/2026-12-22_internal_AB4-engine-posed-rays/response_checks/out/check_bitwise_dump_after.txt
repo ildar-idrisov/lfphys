@@ -1,0 +1,1 @@
+dumped 41 arrays to /notes/scratch/dump_after.npz

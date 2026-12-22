@@ -1,0 +1,30 @@
+== Hg: page Hg I air rows 3500-8000 Å 11, lines 11, strong or medium 10; module 10; equal: True
+     3650.153 strong
+     3654.836 medium
+     3663.279 medium
+     4046.563 strong
+     4339.223 medium
+     4347.494 medium
+     4358.328 strong
+     5460.735 strong
+     5769.598 medium
+     5790.663 medium
+== Na: page Na I air rows 3500-8000 Å 19, lines 18, strong or medium 2; module 2; equal: True
+     5889.950 strong
+     5895.924 strong
+== He: page He I air rows 3500-8000 Å 36, lines 25, strong or medium 8; module 8; equal: True
+     3888.6489 strong 3888.6046 3888.6456
+     4026.191 medium 4026.36
+     4471.479 strong 4471.68
+     5015.678 medium
+     5875.6148 strong 5875.6404 5875.9663
+     6678.1517 medium
+     7065.1771 medium 7065.2153 7065.7086
+     7281.35 medium
+== H: page H I air rows 3500-8000 Å 11, lines 7, strong or medium 4; module 4; equal: True
+     4101.74 medium
+     4340.462 medium
+     4861.3615 strong 4861.2786 4861.2870
+     6562.8518 strong 6562.7110 6562.7248
+== Ne: the He-Ne line 6328.1646 Å printed in the air section of Ne I: True; module '6328.1646 Å (air)'
+all equal

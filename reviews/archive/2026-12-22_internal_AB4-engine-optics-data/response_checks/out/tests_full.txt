@@ -1,0 +1,2 @@
+whole lfphys/tests, image lfphys-viz, --cpus 2 --memory 4g --cpuset-cpus 10-11, 2026-12-22 19:52-20:39 (the 4 warnings pre-existing):
+4067 passed, 23 skipped, 4 warnings in 2804.60s (0:46:44)

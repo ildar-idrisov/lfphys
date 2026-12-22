@@ -72,6 +72,10 @@ CODES: dict[str, str] = {
     "beams.mode_index": "a paraxial mode index out of range",
     "beam.waist_small": "k w0 below the limit: not a paraxial Gaussian beam of that waist (core.optics.beam_reflection)",
     "beam.not_tir": "no total reflection at this angle: Artmann's closed form does not apply",
+    # diffraction gratings (core.optics.gratings, AB4-b E-GR)
+    "gratings.singular_system": "the coupled-wave method's linear system is singular or its amplitudes are not "
+                                "finite (the cause is not asserted): the run is refused (a nearby wavelength or angle "
+                                "can be solved)",
     # exact rays (core.optics.rays, EX3 E-L1)
     "rays.edge_thickness": "a lens's edge is thinner than its minimum (0.5 mm on the school bench) or negative",
     "rays.radius_small": "a surface does not reach its clear semi-diameter (a sphere's |R| not above it)",
@@ -82,6 +86,8 @@ CODES: dict[str, str] = {
                               "range, or a dispersion that is not normal over 400-700 nm",
     # radiometric images and the wave PSF (core.optics.imaging, core.optics.pupil_psf, EX3 E-L2)
     "imaging.window": "no light reaches a screen's window on any plane while light passes the system",
+    "imaging.entrance": "a posed scene's entrance surface has no finite bound, or a picture point lies inside the "
+                        "sphere bounding it (core.optics.imaging.image_screens, AB4-b E-RP)",
     "imaging.diffraction_limited": "the Airy radius exceeds a quarter of the screen's pixel: the geometric image "
                                    "is not valid there (the wave PSF is)",
     "psf.sampling": "the pupil grid is too coarse for the wavefront (a phase step above pi/2 between neighbouring "

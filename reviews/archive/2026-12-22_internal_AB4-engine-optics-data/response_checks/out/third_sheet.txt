@@ -1,0 +1,7 @@
+real sheet           k1 0.7515 k2 2.736e-05: s^3 5.305 %, d^2 sqrt(k1 k2) 0.064 %, T 5.241 %  (k2 term 1.2 % of T)
+design               k1 0.7600 k2 1.200e-03: s^3 5.513 %, d^2 sqrt(k1 k2) 0.435 %, T 5.079 %  (k2 term 8.6 % of T)
+design k1, real k2   k1 0.7600 k2 2.736e-05: s^3 5.488 %, d^2 sqrt(k1 k2) 0.066 %, T 5.422 %  (k2 term 1.2 % of T)
+real k1, design k2   k1 0.7515 k2 1.200e-03: s^3 5.330 %, d^2 sqrt(k1 k2) 0.423 %, T 4.907 %  (k2 term 8.6 % of T)
+change design -> real: +0.162 points
+  k2 alone (from the design): +0.343; k1 alone (from the design): -0.172
+  k2 alone (from the real sheet back): +0.334; k1 alone (from the real sheet back): -0.181

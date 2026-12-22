@@ -1,0 +1,14 @@
+{
+ "M23' (successor of the review's M23) the ghost image only from two partial reflections on": "killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_the_back_silvered_mirrors_ghost_image | 1 failed, 40 passed in 8.09s",
+ "P01 S-1 undone: the light launched beside the entrance lands again": "killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_no_light_beside_a_lens_on_a_wide_window | 1 failed, 43 passed in 7.60s",
+ "P02 S-1 in part: only the escaping launched rays dropped (a fold mirror behind a lens still lit)": "killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_no_light_beside_a_lens_on_a_wide_window | 1 failed, 43 passed in 7.94s",
+ "P03 S-1: the missed light still counted in flux_out": "killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_screen_beside_an_off_axis_object | 1 failed, 39 passed in 7.55s",
+ "P04 S-2 undone: no floor at a mirror's child": "killed: FAILED lfphys/tests/test_rays_posed.py::test_the_floor_ends_a_chain_between_metal_mirrors | 1 failed, 31 passed in 1.99s",
+ "P05 S-2: the mirror's floor without split too": "killed: FAILED lfphys/tests/test_rays_posed.py::test_the_floor_ends_a_chain_between_metal_mirrors | 1 failed, 31 passed in 2.01s",
+ "P06 N-2 undone: a total shadow refused": "killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_total_shadow_is_a_dark_image | 1 failed, 44 passed in 8.49s",
+ "P07 N-3 undone: the default up jumps at |a_y| = 0.9": "killed: FAILED lfphys/tests/test_rays_posed.py::test_the_default_up_turns_continuously_with_the_axis | 1 failed, 33 passed in 1.96s",
+ "P08 N-4 undone: r_p = NaN at grazing incidence": "killed: FAILED lfphys/tests/test_rays_posed.py::test_a_coating_at_grazing_incidence | 1 failed, 32 passed in 1.93s",
+ "P09 N-5 undone: a total reflection makes a ghost": "killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_prism_used_as_a_mirror_forms_no_ghost | 1 failed, 45 passed in 8.64s",
+ "P10 N-5: n_partial counts the total reflections too": "killed: FAILED lfphys/tests/test_rays_posed.py::test_a_total_reflections_fields_against_the_boundary_conditions | 1 failed, 28 passed in 1.67s",
+ "P11 the Airy cone from the light that missed the entrance": "killed: FAILED lfphys/tests/test_imaging_mirrors.py::test_a_screen_beside_an_off_axis_object | 1 failed, 39 passed in 5.57s"
+}

@@ -1,0 +1,12 @@
+(a) a = 5.0: my rays t 99.619470 s 100.381984; f cos a 99.619470, f/cos a 100.381984; to 4 digits 99.6195 / 100.382
+(a) a = 10.0: my rays t 98.480775 s 101.542661; f cos a 98.480775, f/cos a 101.542661; to 4 digits 98.4808 / 101.5427
+(a) a = 20.0: my rays t 93.969262 s 106.417777; f cos a 93.969262, f/cos a 106.417777; to 4 digits 93.9693 / 106.4178
+(a) object at 300 mm, 10 deg: Coddington s't 146.607514, s's 153.497969 (difference 6.8905); my rays 146.607514, 153.497969
+(b) back-silvered: mine 5.2837 / 87.6213 / 4.1948 %, engine 5.2837 / 87.6213 / 4.1948 %; gap mine 2.976541 engine 2.976541 mm
+(c) sio2_malitson: min deviation mine 33.6441 (design 33.644), engine - mine -2.5e-16 rad; h-r spread 1.2182 (design 1.218)
+(c) schott_n_bk7: min deviation mine 38.6467 (design 38.647), engine - mine -2.5e-16 rad; h-r spread 1.5367 (design 1.537)
+(c) schott_n_f2: min deviation mine 48.1971 (design 48.197), engine - mine 2.5e-16 rad; h-r spread 3.8730 (design 3.873)
+(c) schott_n_sf11: min deviation mine 66.3427 (design 66.343), engine - mine -5.0e-16 rad; h-r spread 10.2490 (design 10.249)
+(c) schott_n_sf66: min deviation mine 88.0701 (design 88.07), engine - mine -7.4e-16 rad; F-C spread 11.6392 (design 11.639)
+(d) plate 6 mm at 45 deg: shift mine 2.010234722401, engine 2.010234722401
+(e) N-BK7 at 550 nm: Brewster 56.634 deg (design 56.634); there R_s 15.60 % (design 15.60), R_p 4.4e-31 %; at 50 deg the degree of polarisation 0.9379 (design 93.8 %); the 3 mm plate's gap at 10 deg 0.680 mm (design 0.68)

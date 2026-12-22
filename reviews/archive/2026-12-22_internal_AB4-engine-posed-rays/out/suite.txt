@@ -1,0 +1,23 @@
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 57%]
+........................................................................ [ 77%]
+........................................................................ [ 96%]
+.............                                                            [100%]
+============================= slowest 15 durations =============================
+3.22s call     tests/test_imaging_mirrors.py::test_an_extended_objects_image_against_the_etendue
+2.60s call     tests/test_codes.py::test_md_codes
+2.10s call     tests/test_imaging.py::test_extended_object_irradiance_against_the_etendue
+1.94s call     tests/test_imaging.py::test_colour_of_nine_wavelengths_against_31
+1.82s call     tests/test_i18n_engine.py::test_no_function_shadows_T
+1.30s call     tests/test_codes.py::test_every_code_is_raised_somewhere_and_every_raised_code_is_known
+0.62s call     tests/test_imaging.py::test_direct_trace_against_the_psf_sum[iris 10 mm]
+0.61s call     tests/test_imaging.py::test_direct_trace_against_the_psf_sum[open lens]
+0.61s call     tests/test_imaging.py::test_direct_trace_against_the_psf_sum[N-SF11, iris 12 mm]
+0.43s call     tests/test_imaging.py::test_free_space_of_a_disc_and_of_a_large_picture
+0.30s call     tests/test_rays_posed.py::test_coatings_against_interfaces_stack
+0.29s call     tests/test_imaging.py::test_rays_going_backwards_reach_no_screen_behind_the_lens
+0.29s call     tests/test_imaging_mirrors.py::test_a_screen_beside_an_off_axis_object
+0.23s call     tests/test_codes.py::test_fit_codes
+0.20s call     tests/test_rays.py::test_seidel_sums_against_exact_rays[finite]
+373 passed in 23.96s

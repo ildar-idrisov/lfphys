@@ -1,0 +1,38 @@
+review   tau_value              with digest KILLED    without KILLED    | a transposed digit in RG610's tau_i at 610 nm | test_filter_spot_values_as_printed
+review   tau_value_vg9          with digest KILLED    without KILLED    | a transposed digit in VG9's tau_i at its peak (530 nm) | test_filter_spot_values_as_printed
+review   tau_bg25               with digest unchanged without unchanged | (control: no change) | 
+review   rubin_k                with digest KILLED    without KILLED    | a transposed digit in Rubin's clear-glass kappa at 0.65 um | test_rubin_kappa_spot_values_as_printed
+review   rubin_k_exp            with digest KILLED    without KILLED    | a wrong exponent in Rubin's kappa at 1.00 um | test_rubin_kappa_spot_values_as_printed,test_soda_lime_absorption_of_a_mirror_glass
+review   boro_node              with digest KILLED    without KILLED    | BOROFLOAT 33's three-decimal node at 1014 nm off by one unit | test_borofloat_brochure_nodes_as_printed
+review   chart_value            with digest KILLED    without SURVIVED  | a transposed digit in the red patch's reflectance | test_the_tables_are_the_checked_ones
+review   chart_swap_rows        with digest KILLED    without KILLED    | two patch names swapped (magenta, cyan) | test_chart_patches_identified_by_their_names,test_chart_spot_values_as_in_the_workbook
+review   pol_single             with digest KILLED    without KILLED    | a digit error in the polariser's single curve at 633 nm | test_polariser_against_an_independent_reading,test_polariser_three_curves_one_pair
+review   pol_crossed            with digest KILLED    without KILLED    | a digit error in the crossed curve at 633 nm | test_polariser_against_an_independent_reading
+review   pol_k2                 with digest SURVIVED  without SURVIVED  | k2 by the cancelling root (round-off) | 
+review   hg_line*               with digest KILLED    without KILLED    | a transposed digit in Hg's green line | test_lamp_lines_api,test_lamp_lines_spot_values_as_printed
+review   he_line                with digest KILLED    without KILLED    | a transposed digit in He's d line | test_lamp_lines_spot_values_as_printed
+review   laser                  with digest KILLED    without KILLED    | the design's 650 nm back in | test_lasers
+review   pd_formula             with digest KILLED    without KILLED    | P as one face's transmittance instead of the slab's | test_reflection_factor_and_indices
+review   bouguer                with digest KILLED    without KILLED    | the ratio inverted | test_filter_colour_under_illuminant_a,test_filter_nodes_and_bouguer
+review   below_limit            with digest KILLED    without KILLED    | the bound flag of an interval taken from its left node only | test_filter_below_limit_reads_both_nodes_of_an_interval
+review   sellmeier_B1           with digest KILLED    without KILLED    | a transposed digit in RG610's B1 | test_filter_spot_values_as_printed
+review   colour_A               with digest KILLED    without KILLED    | a transposed digit in RG610's printed x under A at 3 mm | test_filter_colour_under_illuminant_a
+review   power_deriv            with digest KILLED    without KILLED    | the derivative of the 1/lambda^2 term dropped | test_power_form_derivative_against_the_complex_step
+review   table_n_prec           with digest KILLED    without KILLED    | the three-decimal nodes given five-decimal precision | test_borofloat_nodes_carry_their_printed_precision
+review   lamp_range*            with digest KILLED    without KILLED    | the lamp range's refusal loosened | test_lamp_lines_api
+response s1_row_dropped         with digest KILLED    without KILLED    | RG610's first printed row dropped again | test_filter_tables_start_at_the_sheets_first_row
+response s1_bound_text          with digest KILLED    without KILLED    | GG495's 200 nm row read without its «<» | test_filter_tables_start_at_the_sheets_first_row
+response line_class             with digest KILLED    without KILLED    | Hg's green line's class changed | test_lamp_lines_api
+response line_component         with digest KILLED    without KILLED    | a component of He's d line dropped | test_lamp_lines_spot_values_as_printed
+response he_r_digit             with digest KILLED    without KILLED    | a transposed digit in He's r line | test_lamp_lines_spot_values_as_printed,test_schott_lines_are_nists_lines
+response na_d1                  with digest KILLED    without KILLED    | a transposed digit in Na's D1 line | test_lamp_lines_api,test_lamp_lines_spot_values_as_printed,test_schott_lines_are_nists_lines
+response below_limit_d0         with digest KILLED    without KILLED    | a bound reported with no glass (d = 0) | test_filter_below_limit_between_nodes_and_without_glass
+response empty_range            with digest KILLED    without KILLED    | an empty lamp range returns no lines | test_lamp_lines_api
+response chart_swap_sky_flower  with digest KILLED    without KILLED    | blue sky and blue flower swapped | test_chart_patches_identified_by_their_names,test_chart_spot_values_as_in_the_workbook
+response chart_value_white      with digest KILLED    without SURVIVED  | a transposed digit in white 9.5 | test_the_tables_are_the_checked_ones
+response sellmeier_C2           with digest KILLED    without KILLED    | a transposed digit in GG495's C2 | test_filter_spot_values_as_printed
+response rubin_k_250            with digest KILLED    without KILLED    | a transposed digit in Rubin's kappa at 2.50 um | test_rubin_kappa_spot_values_as_printed
+response pol_crossed_450        with digest KILLED    without KILLED    | a transposed digit in the crossed curve at 450 nm | test_polariser_against_an_independent_reading
+response rubin_k_clear_low_iron with digest KILLED    without KILLED    | the low-iron glass's kappa at 0.55 um | test_rubin_kappa_spot_values_as_printed,test_soda_lime_absorption_of_a_mirror_glass
+review: 21 mutants; killed with the digest test 20/21, without it 19/21
+response: 14 mutants; killed with the digest test 14/14, without it 13/14

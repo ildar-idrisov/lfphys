@@ -1,0 +1,13 @@
+P01 no Rayleigh limit (the plain solve at an anomaly): killed (1 failed, 30 passed in 14.40s) FAILED lfphys/tests/test_gratings.py::test_a_rayleigh_anomaly_returns_the_continuous_limit[incidence-s]
+P02 the grazing order's efficiency kept: killed (1 failed, 30 passed in 14.44s) FAILED lfphys/tests/test_gratings.py::test_a_rayleigh_anomaly_returns_the_continuous_limit[incidence-s]
+P03 the limit from one side only: SURVIVED (41 passed in 27.73s) 
+P04 no floor of beta inside layers: killed (1 failed, 34 passed in 14.68s) FAILED lfphys/tests/test_gratings.py::test_an_order_grazing_inside_a_layer_is_continuous[s]
+P05 a window leaving out propagating orders accepted: killed (1 failed, 36 passed in 15.51s) FAILED lfphys/tests/test_gratings.py::test_the_window_holds_every_propagating_order
+P06 no margin in the default window: killed (1 failed, 36 passed in 14.53s) FAILED lfphys/tests/test_gratings.py::test_the_window_holds_every_propagating_order
+P07 the default window from the incidence medium only: killed (1 failed, 36 passed in 14.18s) FAILED lfphys/tests/test_gratings.py::test_the_window_holds_every_propagating_order
+P08 the estimate on fewer than five orders as before (0.0): killed (1 failed, 29 passed in 13.18s) FAILED lfphys/tests/test_gratings.py::test_convergence_with_the_orders_and_the_estimate
+P09 a negative Re n accepted: killed (1 failed, 37 passed in 13.66s) FAILED lfphys/tests/test_gratings.py::test_refusals - Failed: DID NOT RAISE V...
+P10 a singular interface solve escapes uncoded: killed (1 failed, 37 passed in 13.93s) FAILED lfphys/tests/test_gratings.py::test_refusals - AssertionError: assert ...
+P12 grating equation sign in the solve (the review's M07, whose line now occurs twice): killed (1 failed, 6 passed in 0.48s) FAILED lfphys/tests/test_gratings.py::test_the_orders_leave_by_the_grating_equation
+P13 grating equation sign in the Rayleigh test: killed (1 failed, 30 passed in 13.37s) FAILED lfphys/tests/test_gratings.py::test_a_rayleigh_anomaly_returns_the_continuous_limit[incidence-s]
+P11 the exit's propagating orders not required in a window: killed (1 failed, 36 passed in 13.96s) FAILED lfphys/tests/test_gratings.py::test_the_window_holds_every_propagating_order

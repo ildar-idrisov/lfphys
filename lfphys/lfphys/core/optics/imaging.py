@@ -69,6 +69,29 @@ screen's pixel (diffraction would show: ``core.optics.pupil_psf``'s).
 **Colour** (``to_xyz``): sum over lam of E_lam cmf(lam) dlam with the band each sample stands for (the midpoints
 between samples; the ends half a spacing out); the colour-matching functions are the caller's (``tools.colour``: the
 core does not import tools).
+
+**Mirrors, tilted surfaces, screens on any side** (``image_screens``; AB4-b, step E-RP). ``image_planes`` takes centred
+systems without mirrors (unchanged). ``image_screens`` takes a ``rays.Scene`` of posed surfaces traced
+non-sequentially (``rays.trace_scene``: Fresnel's split down to a floor, real metal mirrors): the same radiance
+theorem ray by ray, each pixel's rays aimed at a disc normal to the line from its point to a sphere that bounds the
+entrance surface (dP = L dA cos(theta) (A_disc / N) cos(theta_d) / r^2, theta_d the ray's angle to the disc's
+normal; every ray that can meet the entrance passes the disc), two independent halves as above. The screens
+(``Screens``) stand along any axis — on the reflected side of a mirror, where the light travels back and the image's
+sense is reversed, or beside an off-axis object when a bench tilts its mirror — and each screen position is its own
+set-up: its opaque area catches every segment that crosses it, from the front (its image) or from the back (its own
+shadow on the incoming light), and the light it intercepts is removed with every ray that light would have become.
+Only the light that meets the entrance surface first is followed: the launch samples the cone to the entrance's
+bounding sphere, so the light that passes beside the entrance (and any other light of the picture that meets no
+surface) is sampled only in a margin of that cone, and keeping it would put a ring of computed-looking light on the
+screens. It is taken as stopped by an opaque mount around the entrance, as ``image_planes``' lens mounts: the
+picture's direct light on the screens is not included (a mirror's screens face the mirror, so it would reach only
+their backs; behind a lens the mount stops it; where a world needs it and nothing stands between, it is the exact
+view factor of ``free_space_planes``). With an ``entrance`` sphere (a caller's opening) the light that meets no
+surface is left out likewise. The image of the light split off by Fresnel reflections at refracting surfaces is kept
+apart (``E_ghost``; a total reflection is not a ghost: a prism used as a mirror forms the main image). The tests: a
+concave mirror's point and extended images against the étendue's closed form, the shadow against the view factor of
+the screen's rectangle, a lens against ``image_planes`` (on a window wider than its image: no light outside it), a
+plane mirror's fold against the unfolded image.
 """
 
 from __future__ import annotations
@@ -90,11 +113,15 @@ ABOUT = {
                    "radiance theorem), and a screen's irradiance is the power landing in each pixel over its area. "
                    "One trace gives every screen position behind a surface; the image's sampling error is estimated "
                    "from two independent half-samples; a second method sums point-spread functions. Before the "
-                   "lens a screen receives light from the whole picture: the exact view factor of every pixel."),
+                   "lens a screen receives light from the whole picture: the exact view factor of every pixel. "
+                   "Through mirrors and tilted surfaces (a posed scene) the screens stand on any side — on the "
+                   "reflected side, beside an off-axis object — each casting its own shadow on the incoming light."),
     "validity": T("incoherent light (the picture's points add in power); geometrical optics, valid while the Airy "
-                  "radius is small against the screen's pixel (checked; else the wave PSF); a centred system "
-                  "without mirrors; the picture a perfect Lambertian emitter; ghosts of two reflections on screens "
-                  "behind the last surface"),
+                  "radius is small against the screen's pixel (checked; else the wave PSF); the picture a perfect "
+                  "Lambertian emitter; a centred system without mirrors (ghosts of two reflections on screens behind "
+                  "the last surface), or a posed scene with mirrors and screens on any side traced non-sequentially "
+                  "down to a power floor, each screen opaque over its stated area, only the light that first meets "
+                  "the entrance surface followed (the picture's direct light on the screens not included)"),
     "basis": [T("the radiance theorem (conservation of the étendue) and Lambert's law; Born & Wolf, Principles of "
                 "Optics, §4.8"),
               T("the view factor of a rectangle from a point in a parallel plane, derived from Lambert's law and "
@@ -764,3 +791,303 @@ def to_xyz(E, lams, cmf, axis: int = 1) -> np.ndarray:
     E = np.moveaxis(np.asarray(E, float), axis, -1)
     c = np.asarray(cmf, float) * band_weights(lams)[:, None]
     return E @ c
+
+
+# --- posed scenes: mirrors, tilted surfaces, screens on any side (AB4-b, step E-RP) ---------------------------------
+@dataclass(frozen=True)
+class Screens:
+    """A line of screen positions: the planes through ``origin`` + s ``axis`` for s in ``distances`` (mm), normal to
+    ``axis``, which is the direction the light travels when it reaches them (a mirror's screens: the reflected
+    axis). The pixels' x, y are the screen's local axes seen against the light (from behind a translucent screen):
+    y along ``up`` (its part normal to the axis; default the global y, or x for an axis within 0.08 degrees of y:
+    ``rays.Pose``) and x = y x axis — for the axis (0, 0, 1) the global x, y of ``image_planes``. Where the image's
+    orientation is shown and the axis may pass near y, give ``up``. A mirror reverses the sense of the light, so the
+    image on a reflected screen is the mirror image of the one an unfolded system gives (tests)."""
+    origin: tuple
+    axis: tuple
+    distances: tuple
+    up: tuple | None = None
+
+    def __post_init__(self):
+        pose = R.Pose(tuple(self.origin), tuple(self.axis), self.up)
+        object.__setattr__(self, "distances", tuple(float(s) for s in np.atleast_1d(self.distances)))
+        if not self.distances or not all(math.isfinite(s) for s in self.distances):
+            raise ValueError("screens need one or more finite distances")
+        object.__setattr__(self, "_pose", pose)
+
+    @property
+    def frame(self) -> tuple:
+        """(origin, ex, ey, axis): the screens' frame in global coordinates."""
+        M = self._pose.matrix
+        return self._pose.origin, M[:, 0], M[:, 1], M[:, 2]
+
+    def centres(self) -> np.ndarray:
+        o, _, _, a = self.frame
+        return o[None, :] + np.asarray(self.distances)[:, None] * a[None, :]
+
+
+def _bounding_sphere(srf: R.PosedSurface) -> tuple:
+    """(centre (3,), radius): a sphere that contains the surface's part that light can meet (its aperture region)."""
+    sh = srf.shape
+    if isinstance(sh, R.Sphere):
+        return srf.pose.origin, sh.radius
+    if isinstance(sh, R.Cylinder):
+        return srf.pose.origin, math.hypot(sh.radius, sh.half_length)
+    if srf.aperture is None or not math.isfinite(srf.aperture.rmax):
+        raise coded(ValueError(T("the entrance surface needs a finite clear aperture (it bounds the light "
+                                 "accepted)")), "imaging.entrance")
+    (cu, cv), ra = srf.aperture.bounds()
+    r = np.linspace(0.0, math.hypot(cu, cv) + ra, 257)
+    z = sh.sag(r)
+    if sh.c != 0.0:
+        ok = 1.0 - (1.0 + sh.K) * sh.c ** 2 * r ** 2 > 0
+        z = z[ok]
+    zc = 0.5 * (float(np.min(z)) + float(np.max(z)))
+    rad = math.hypot(ra, 0.5 * (float(np.max(z)) - float(np.min(z)))) * (1.0 + 1e-9) + 1e-9
+    return srf.pose.points_to_global(np.array([[cu, cv, zc]]))[0], rad
+
+
+def _entrance_sphere(scene: R.Scene, entrance) -> tuple:
+    """(centre, radius) of the sphere the rays are aimed at: the bounding sphere of the surface of index
+    ``entrance``, or ``entrance`` itself as (centre (x, y, z), radius) (an opening the caller knows, e.g. an iris's)."""
+    if isinstance(entrance, (int, np.integer)):
+        return _bounding_sphere(scene.surfaces[int(entrance)])
+    c, rho = entrance
+    c = np.asarray(c, float).reshape(3)
+    if not (np.all(np.isfinite(c)) and float(rho) > 0 and math.isfinite(float(rho))):
+        raise ValueError("entrance is a surface index or ((x, y, z), radius > 0)")
+    return c, float(rho)
+
+
+def _scene_launch(C, rho, O, ux, uy):
+    """Rays from the points O (n, 3) towards a disc normal to C - O through C that contains the cone tangent to the
+    sphere (C, rho): P, D and g = cos(theta) dOmega times the cells' number (the picture emits into +z)."""
+    a = C[None, :] - O
+    Dc = np.sqrt(np.einsum("ij,ij->i", a, a))
+    if np.any(Dc <= rho):
+        raise coded(ValueError(T("the picture must lie outside the entrance surface's bounding sphere (radius "
+                                 "{r:.4g} mm)", r=rho)), "imaging.entrance")
+    a /= Dc[:, None]
+    rd = Dc * rho / np.sqrt(Dc * Dc - rho * rho)
+    e1 = R._orthonormal_to(a)
+    e2 = R._cross(a, e1)
+    Q = C[None, :] + rd[:, None] * (ux[:, None] * e1 + uy[:, None] * e2)
+    d = Q - O
+    r = np.sqrt(np.einsum("ij,ij->i", d, d))
+    D = d / r[:, None]
+    g = math.pi * rd * rd * Dc / (r * r * r) * np.maximum(D[:, 2], 0.0)
+    return O, D, g
+
+
+def _followed(r: R.SceneRays, entrance) -> np.ndarray:
+    """The segments of the rays ``image_screens`` follows: those whose launched segment ends on the entrance surface
+    (an index; any other first meeting passes beside the entrance), or, for an ``entrance`` sphere, those whose
+    launched segment meets a surface (the rest is the picture's direct light, not included)."""
+    first = r.gen == 0  # the launched segments, one per ray, in the launch order
+    if isinstance(entrance, (int, np.integer)):
+        ok = r.surface[first] == int(entrance)
+    else:
+        ok = r.surface[first] >= 0
+    keep = np.zeros(int(r.origin.max()) + 1 if len(r.origin) else 0, bool)
+    keep[r.origin[first]] = ok
+    return keep[r.origin]
+
+
+def airy_radius_scene(scene: R.Scene, lam_nm: float, point, entrance: int = 0, rays=(16, 32)) -> float:
+    """0.61 lam / (n' sin U') (mm) for an object point: U' the largest angle between the forward path's outgoing rays
+    of the point (a stratified grid over the entrance; the light followed as by ``image_screens``) and their
+    power-weighted mean direction (the image-space cone)."""
+    C, rho = _entrance_sphere(scene, entrance)
+    ux, uy = disc_cells(int(rays[0]), int(rays[1]), np.random.default_rng(0), jitter=False)
+    O = np.repeat(np.asarray(point, float).reshape(1, 3), ux.shape[1], axis=0)
+    P, D, g = _scene_launch(C, rho, O, ux[0], uy[0])
+    r = R.trace_scene(scene, lam_nm, P, D, split=False)
+    e = r.escaping & (r.medium == 0) & _followed(r, entrance)  # the light that met the entrance first
+    if not e.any():
+        raise coded(ValueError(T("no ray of the axial point passes the system")), "rays.no_light")
+    w = r.power0[e] * g[r.origin[e]]
+    m = (r.D[e] * w[:, None]).sum(0)
+    m /= np.linalg.norm(m)
+    sinU = float(np.max(np.linalg.norm(np.cross(r.D[e], m), axis=1)))
+    return 0.61 * lam_nm * 1e-6 / (scene.ambient.n(lam_nm) * sinU)
+
+
+def image_screens(scene: R.Scene, picture: LambertianPicture, screens: Screens, *, window, pixels, rays=(24, 48),
+                  seed: int = 0, entrance: int = 0, split: bool = True, floor: float = 1e-6, max_events: int = 64,
+                  shadow="window", window_centre=(0.0, 0.0), check_diffraction: bool = True, arrival: bool = False,
+                  chunk: int = 100_000) -> ImagePlanes:
+    """The spectral images of ``picture`` on the screens of ``screens`` through a ``rays.Scene`` (mirrors, tilted and
+    decentred surfaces; the module docstring's radiance theorem ray by ray, by the non-sequential trace
+    ``rays.trace_scene``). Every pixel's rays are aimed (stratified, two independent halves) at a disc that contains
+    the cone from the pixel's point to a sphere bounding the surface ``entrance`` (the first the light meets), or to
+    the sphere ``entrance`` = ((x, y, z), radius) itself (an opening that bounds every ray that matters, e.g. an
+    iris's: the light outside it is the caller's to have stopped); the picture emits into +z. Only the light whose
+    first surface (in the trace without the screens) is the entrance is followed; with an ``entrance`` sphere, only
+    the light that meets a surface: the rest of the launched light passes beside the entrance and is sampled only in
+    the margin of the cone, so it is taken as stopped (an opaque mount around the entrance, as ``image_planes``' lens
+    mounts; the picture's direct light on the screens is not included — module docstring); its power per wavelength
+    is ``info["flux_missed"]``. ``split``, ``floor``, ``max_events``: as ``trace_scene`` (the light split off by
+    Fresnel reflections at refracting surfaces is in ``E`` and apart in ``E_ghost``: the light of the rays with one
+    or more partial Fresnel reflections, ``SceneRays.n_partial``; a total reflection makes no ghost).
+
+    **The screens.** Each screen position is its own set-up: its plane (``Screens``) catches every segment of every
+    ray that crosses its opaque area — ``shadow``: "window" (the screen is as large as its window), (width, height)
+    in mm about the window's centre, or None (an idealisation: a screen that casts no shadow, which catches the light
+    only in its window) — and nothing of that ray goes on: the light from the front side (moving along the axis)
+    lands on it (binned when inside the window), the light from the back side is its shadow (a screen between the
+    picture and a mirror shades the mirror). The segments are those of the trace without the screen; the light a
+    screen intercepts is removed with every ray it would have become, so a screen anywhere — before a mirror, beside
+    an off-axis object — is exact. Light that does not reach the screen's plane through its area is not affected.
+
+    ``ImagePlanes`` as ``image_planes`` (``z`` the screens' distances; ``flux_out`` the followed light that leaves
+    the scene), with ``info``: ``ledger`` (per wavelength, the trace's balance in the picture's power unit, the light
+    not followed included), ``flux_shadow`` (n_z, n_lam: the followed light — launched toward the entrance and meeting
+    it — that each screen stops from its back), ``flux_missed`` (n_lam: the light not followed), ``screens``,
+    ``entrance``. Refused: ``imaging.entrance`` (a picture point inside the entrance's bounding sphere),
+    ``imaging.window`` (no followed light reaches any screen, from either side), ``imaging.diffraction_limited``
+    (with ``check_diffraction``)."""
+    n_r, n_a = map(int, rays)
+    if n_r < 1 or n_a < 2 or n_a % 2:
+        raise ValueError("rays = (n_r, n_a) with n_a even (two halves of n_r x n_a / 2 cells)")
+    wx, wy, px, py, x0, y1, xs, ys = _screen_grid(window, pixels, window_centre)
+    if shadow is None:
+        sh = None
+    elif isinstance(shadow, str):
+        if shadow != "window":
+            raise ValueError("shadow is 'window', (width, height) or None")
+        sh = (wx, wy)
+    else:
+        sh = tuple(float(v) for v in shadow)
+        if not (len(sh) == 2 and sh[0] >= wx and sh[1] >= wy):
+            raise ValueError("a screen's shadow (width, height) covers at least its window")
+    O_s, ex, ey, ax = screens.frame
+    dist = np.asarray(screens.distances)
+    lams = picture.lams
+    nz, nl = len(dist), len(lams)
+    airy_ratio = None
+    C, rho = _entrance_sphere(scene, entrance)
+    if check_diffraction:
+        rA = airy_radius_scene(scene, float(lams.max()), (picture.centre[0], picture.centre[1], picture.z), entrance)
+        airy_ratio = rA / min(wx / px, wy / py)
+        if airy_ratio > 0.25:
+            raise coded(ValueError(T("the Airy radius {r:.3g} mm is {q:.2g} of the screen's pixel (above 0.25): "
+                                     "diffraction shows, the image needs the wave PSF", r=rA, q=airy_ratio)),
+                        "imaging.diffraction_limited")
+    acc = np.zeros((2, nz * nl * py * px))
+    accg = np.zeros(nz * nl * py * px)
+    arr = np.full(nz * py * px, np.inf) if arrival else None
+    f_launch, f_out, f_ghost, f_missed = np.zeros(nl), np.zeros(nl), np.zeros(nl), np.zeros(nl)
+    f_shadow = np.zeros((nz, nl))
+    ledgers = [dict() for _ in range(nl)]
+    L = picture.radiance
+    lit = np.argwhere(L.max(axis=0) > 0)
+    xc, yc = picture.pixel_centres()
+    dxp, dyp = picture.pixel
+    dA = dxp * dyp
+    n_half = n_r * n_a // 2
+    k1, k2 = _grid2(n_half)
+    rng = np.random.default_rng(seed)
+    per = max(1, chunk // n_half)
+    wcx, wcy = float(window_centre[0]), float(window_centre[1])
+    npix = py * px
+    for c0 in range(0, len(lit), per):
+        idx = lit[c0:c0 + per]
+        npx = len(idx)
+        for h in range(2):
+            ux, uy = disc_cells(n_r, n_a // 2, rng, n_sets=npx)
+            O = np.empty((npx, n_half, 3))
+            cell = np.argsort(rng.random((npx, n_half)), axis=1)
+            a_, b_ = cell // k2, cell % k2
+            O[..., 0] = xc[idx[:, 1]][:, None] - dxp / 2 + (a_ + rng.random(a_.shape)) / k1 * dxp
+            O[..., 1] = yc[idx[:, 0]][:, None] - dyp / 2 + (b_ + rng.random(b_.shape)) / k2 * dyp
+            O[..., 2] = picture.z
+            P0, D0, g = _scene_launch(C, rho, O.reshape(-1, 3), ux.ravel(), uy.ravel())
+            g = g * (dA / n_half)
+            for il, lam in enumerate(lams):
+                p0 = np.repeat(L[il, idx[:, 0], idx[:, 1]], n_half) * g
+                f_launch[il] += 0.5 * p0.sum()
+                keep = p0 > 0  # a ray the picture does not emit (backwards, or a dark wavelength) carries nothing
+                e1 = R._orthonormal_to(D0[keep])
+                Ef = np.stack([e1, R._cross(D0[keep], e1)], axis=1) * np.sqrt(p0[keep])[:, None, None]
+                r = R.trace_scene(scene, lam, P0[keep], D0[keep], fields=Ef, split=split, floor=floor,
+                                  max_events=max_events)
+                led = ledgers[il]
+                for k, v in r.ledger.items():  # the trace's powers are the picture's: its ledger is in that unit
+                    led[k] = led.get(k, 0.0) + 0.5 * v
+                pw_seg = r.power0
+                fol = _followed(r, entrance)  # the light that met the entrance first (the rest: module docstring)
+                esc = r.escaping & (r.medium == 0) & fol  # the followed light that left the scene
+                ghost = r.n_partial > 0
+                f_out[il] += 0.5 * pw_seg[esc].sum()
+                f_missed[il] += 0.5 * pw_seg[(r.gen == 0) & ~fol].sum()
+                f_ghost[il] += 0.5 * pw_seg[esc & ghost].sum()
+                kap = np.array([m.kappa(lam) for m in r.media])[r.medium]
+                ng = np.array([m.group_index(lam) for m in r.media])[r.medium]
+                s0 = (r.P0 - O_s) @ ax
+                da = r.D @ ax
+                u0, v0 = (r.P0 - O_s) @ ex, (r.P0 - O_s) @ ey
+                du, dv = r.D @ ex, r.D @ ey
+                gen, par = r.gen, r.parent
+                gmax = int(gen.max()) if len(gen) else 0
+                has_kid = np.zeros(len(gen), bool)
+                has_kid[par[par >= 0]] = True
+                for kz, s in enumerate(dist):
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        t = (s - s0) / da
+                    ci = np.flatnonzero(fol & np.isfinite(t) & (t > R._T_AHEAD) & (t <= r.length))  # the crossings
+                    if ci.size == 0:
+                        continue
+                    tt = t[ci]
+                    u, v = u0[ci] + tt * du[ci] - wcx, v0[ci] + tt * dv[ci] - wcy
+                    in_win = (np.abs(u) <= wx / 2) & (np.abs(v) <= wy / 2)
+                    front = da[ci] > 0
+                    cut_c = (in_win & front) if sh is None else ((np.abs(u) <= sh[0] / 2) & (np.abs(v) <= sh[1] / 2))
+                    excl_c = np.zeros(ci.size, bool)
+                    if (cut_c & has_kid[ci]).any():  # the light a screen intercepts never becomes its children
+                        cut = np.zeros(len(gen), bool)
+                        cut[ci] = cut_c
+                        excl = np.zeros(len(gen), bool)
+                        for gg in range(1, gmax + 1):
+                            sel = gen == gg
+                            pp = par[sel]
+                            excl[sel] = excl[pp] | cut[pp]
+                        excl_c = excl[ci]
+                    land = in_win & front & ~excl_c
+                    back = cut_c & ~front & ~excl_c
+                    kc = kap[ci]
+                    att = np.where(kc > 0, np.exp(-4.0 * math.pi * kc * (tt * 1e6) / lam), 1.0)
+                    pw = pw_seg[ci] * att
+                    f_shadow[kz, il] += 0.5 * pw[back].sum()
+                    if not land.any():
+                        continue
+                    ix = np.floor((u[land] + wx / 2) * (px / wx)).astype(np.int64).clip(0, px - 1)
+                    iy = np.floor((wy / 2 - v[land]) * (py / wy)).astype(np.int64).clip(0, py - 1)
+                    flat = iy * px + ix
+                    off = (kz * nl + il) * npix
+                    acc[h, off:off + npix] += np.bincount(flat, pw[land], minlength=npix)
+                    gl = ghost[ci][land]
+                    if gl.any():
+                        accg[off:off + npix] += 0.5 * np.bincount(flat[gl], pw[land][gl], minlength=npix)
+                    if arr is not None:
+                        gp = r.gpl0[ci][land] + ng[ci][land] * tt[land]
+                        np.minimum.at(arr[kz * npix:(kz + 1) * npix], flat, gp)
+    area = (wx / px) * (wy / py)
+    A = acc.reshape(2, nz, nl, py, px) / area
+    E = 0.5 * (A[0] + A[1])
+    half = 0.5 * (A[0] - A[1])
+    flux_window = E.sum(axis=(2, 3)) * area
+    if f_out.sum() > 0 and not np.any(flux_window > 0) and not np.any(f_shadow > 0):  # a total shadow is an image
+        raise coded(ValueError(T("no light reaches the screen's window on any plane (window {w:.4g} mm)",
+                                 w=max(wx, wy))), "imaging.window")
+    if arr is not None:
+        arr = arr.reshape(nz, py, px)
+        arr[~np.isfinite(arr)] = np.nan
+    fates = {k: float(np.sum([l.get(k, 0.0) for l in ledgers], axis=0).sum()) for k in ledgers[0]} if ledgers[0] else {}
+    return ImagePlanes(E=E, half_diff=half, z=dist.copy(), lams=lams.copy(), x=xs, y=ys, pixel=(wx / px, wy / py),
+                       flux_launched=f_launch, flux_out=f_out, flux_ghost=f_ghost, flux_window=flux_window,
+                       fates=fates, rays=n_r * n_a, E_ghost=accg.reshape(nz, nl, py, px) / area,
+                       airy_ratio=airy_ratio, arrival=arr, method="scene",
+                       info={"ledger": ledgers, "flux_shadow": f_shadow, "flux_missed": f_missed, "screens": screens,
+                             "entrance": entrance,
+                             "shadow": sh})
+
