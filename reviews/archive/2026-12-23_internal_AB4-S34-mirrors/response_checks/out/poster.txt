@@ -1,0 +1,1 @@
+{"id":"s34_mirrors","bytes":52837,"quality":85,"width":1200,"height":635,"key":"6539ce9c16c57d90","from":"s34_mirrors/flash","poster_frame":520,"t":7.800000000000084e-10}

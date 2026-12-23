@@ -248,6 +248,11 @@ PLAN = {
     "s04_circular_motion": (None, None, None, False),
     # AB4: likewise no live parameters, no actions, no slice planes
     "s12_oscillations": (None, None, None, False),
+    # AB4-b: likewise no live parameters, no actions, no slice planes
+    "s37_dispersion": (None, None, None, False),
+    "s38_wave_optics": (None, None, None, False),
+    # AB4-b: likewise
+    "s34_mirrors": (None, None, None, False),
 }
 
 

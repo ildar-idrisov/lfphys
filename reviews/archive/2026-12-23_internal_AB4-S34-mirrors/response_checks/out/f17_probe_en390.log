@@ -1,0 +1,8 @@
+# F-17 probe (processing of review AB4-S34): demo_screens.mjs with a probe before «the plot is drawn» of lab part 2,
+# 390x844, EN, against the private server with W34's build and the code before the processing (POINT_MEM 2.2 GB).
+# The probe samples the step's .dm-plot twelve times (6 at once, then every 150 ms): n canvases, an id kept on the
+# element, its size and the colours sampled as the check samples them. The check's lines and every failure follow.
+{"check":"en 390x844 «curved» explore (server): an off-grid value (d_mm 175) is computed live","ok":false,"cpuPt":144}
+{"check":"en 390x844 «curved» explore (server): no page error","ok":false,"errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"probe":[{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7483},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7487},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7489},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7492},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7494},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7496},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7499},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7650},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7801},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":7953},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":8105},{"n":1,"id":"z8t5n","w":368,"h":218,"cw":368,"col":59,"t":8257}]}
+{"check":"en 390x844 lab part 2: the plot is drawn","ok":true,"colours":59}

@@ -763,7 +763,7 @@ VIZ = {
         {"text": T("Bohren & Huffman, Absorption and Scattering of Light by Small Particles"), "chapters": ""},
         {"text": T("Hecht, Optics"), "chapters": ""},
     ],
-    "related": ["S37"],
+    "related": ["S37", "s37_dispersion"],
     "recordings": [
         {"id": "rainbow", "preset": "rainbow", "seconds": 40, "fps": 10, "speed": None, "seed": 1, "script": [], "poster": 30},
         {"id": "supernumerary", "preset": "supernumerary", "seconds": 40, "fps": 10, "speed": None, "seed": 1, "script": [], "poster": 30},

@@ -1186,7 +1186,7 @@ VIZ = {
          "url": "https://arxiv.org/abs/1505.01510"},
     ],
     "status": "hypothesis",
-    "related": ["u32_double_slit", "S38"],
+    "related": ["u32_double_slit", "S38", "s38_wave_optics"],
     # what the public site plays (DESIGN §4.1): ~8-9 kB of gzip per frame measured
     "recordings": [
         {"id": "narrow", "preset": "narrow", "seconds": 20, "fps": 10,

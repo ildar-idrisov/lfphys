@@ -1,0 +1,291 @@
+{"check":"en s37_dispersion has its screens, recordings and atlases","ok":true}
+{"check":"en 390x844 tabs","ok":true,"tabs":["▷ Watch","◎ Prism","✎ Lab work"],"want":["Watch","Prism","Lab work"]}
+{"check":"en 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"en 390x844 explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 62 positions, named for positions (F-L1)","ok":true,"n":62,"max":61,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 explore: at every position the slider's label is «Incidence value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 explore: the readout of the position follows the slider","ok":true,"label":"Incidence 85.00°","readout":"85.00°"}
+{"check":"en 390x844 explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 explore: a change of «prism_glass» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":55,"i":31,"want":31,"t":55}
+{"check":"en 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 explore: an overlay toggles (rays)","ok":true}
+{"check":"en 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"sio2_malitson","playing":false,"pressed":"true"}
+{"check":"en 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[2,0,0,2,2,0,2,2]}
+{"check":"en 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 the tab is in the address","ok":true}
+{"check":"en 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 «colours» tabs","ok":true,"tabs":["▷ Watch","◎ Colours and filters","✎ Lab work"],"want":["Watch","Colours and filters","Lab work"]}
+{"check":"en 390x844 «colours» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"en 390x844 «colours» explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"en 390x844 «colours» explore: ▶ plays the point to its end","ok":true}
+{"check":"en 390x844 «colours» circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 «colours» explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 «colours» explore: an overlay toggles (spectra)","ok":true}
+{"check":"en 390x844 «colours» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"red","playing":false,"pressed":"true"}
+{"check":"en 390x844 «colours» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 «colours» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 «colours» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[2,10,2,2]}
+{"check":"en 390x844 «colours» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 «colours» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 1 check agrees with "}
+{"check":"en 390x844 «colours» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «colours» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «colours» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «colours» explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «colours» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «colours» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «colours» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «colours» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «colours» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «colours» the tab is in the address","ok":true}
+{"check":"en 390x844 «colours» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 «rainbow» tabs","ok":true,"tabs":["▷ Watch","◎ Rainbow","✎ Lab work"],"want":["Watch","Rainbow","Lab work"]}
+{"check":"en 390x844 «rainbow» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"en 390x844 «rainbow» explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"en 390x844 «rainbow» explore: ▶ plays the point to its end","ok":true}
+{"check":"en 390x844 «rainbow» circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 «rainbow» explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 «rainbow» explore: an overlay toggles (orders)","ok":true}
+{"check":"en 390x844 «rainbow» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"flask_bf33","playing":false,"pressed":"true"}
+{"check":"en 390x844 «rainbow» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 «rainbow» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 «rainbow» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[0,3,0,0]}
+{"check":"en 390x844 «rainbow» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 «rainbow» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 5 checks agree with "}
+{"check":"en 390x844 «rainbow» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «rainbow» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «rainbow» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «rainbow» explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «rainbow» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «rainbow» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «rainbow» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «rainbow» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «rainbow» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «rainbow» the tab is in the address","ok":true}
+{"check":"en 390x844 «rainbow» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"en 390x844 F3-1: the Explore screens fold into the select at 390 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":true,"value":"prism","on":true,"text":"◎ Prism","options":[["prism","◎ Prism"],["colours","◎ Colours and filters"],["rainbow","◎ Rainbow"]],"exTabs":["watch","lab"],"inBar":true,"screen":"prism"}
+{"check":"en 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["prism","◎ Prism"],["colours","◎ Colours and filters"],["rainbow","◎ Rainbow"]],"want":[["prism","◎ Prism"],["colours","◎ Colours and filters"],["rainbow","◎ Rainbow"]]}
+{"check":"en 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"prism","on":true,"text":"◎ Prism","options":[["prism","◎ Prism"],["colours","◎ Colours and filters"],["rainbow","◎ Rainbow"]],"exTabs":["watch","lab"],"inBar":true,"screen":"prism"}
+{"check":"en 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"colours","on":true,"text":"◎ Colours and filters","options":[["prism","◎ Prism"],["colours","◎ Colours and filters"],["rainbow","◎ Rainbow"]],"exTabs":["watch","lab"],"inBar":true,"screen":"colours"}
+{"check":"en 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":130.29296875,"box":157}
+{"check":"en 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Explore","options":[["prism","◎ Prism"],["colours","◎ Colours and filters"],["rainbow","◎ Rainbow"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"en 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"colours","on":true,"text":"◎ Colours and filters","options":[["prism","◎ Prism"],["colours","◎ Colours and filters"],["rainbow","◎ Rainbow"]],"exTabs":["watch","lab"],"inBar":true,"screen":"colours"}
+{"check":"en 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"colours","on":true,"text":"◎ Explore: Colours and filters","options":[["prism","◎ Explore: Prism"],["colours","◎ Explore: Colours and filters"],["rainbow","◎ Explore: Rainbow"]],"exTabs":["watch","prism","colours","rainbow","lab"],"inBar":false,"screen":"colours"}
+{"check":"en 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 F3-1: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"en 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"en 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"en 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 390x844 watch: the caption as of chapter 0","ok":true,"got":"The lamp flashes for an instant behind the slit; the lens gathers the light toward an image of the slit on the screen.","want":"The lamp flashes for an instant behind the slit; the lens gathers the light toward an image of the slit on the screen."}
+{"check":"en 390x844 watch: the caption as of chapter 1","ok":true,"got":"In the prism of N-F2 flint glass every colour has its own speed and its own refractive index: violet light is turned most. Slow motion.","want":"In the prism of N-F2 flint glass every colour has its own speed and its own refractive index: violet light is turned most. Slow motion."}
+{"check":"en 390x844 watch: the caption as of chapter 2","ok":true,"got":"The colours leave the prism in different directions: the yellow d line turned by 48.197°.","want":"The colours leave the prism in different directions: the yellow d line turned by 48.197°."}
+{"check":"en 390x844 watch: the caption as of chapter 3","ok":true,"got":"On the screen 1 m away the spectrum, 63.2 mm from red (656.3 nm) to violet (404.7 nm), each colour an image of the slit. The violet light arrives 16.2 ps after the red: in glass it is slower.","want":"On the screen 1 m away the spectrum, 63.2 mm from red (656.3 nm) to violet (404.7 nm), each colour an image of the slit. The violet light arrives 16.2 ps after the red: in glass it is slower."}
+{"check":"en 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 6.828 ns · slow motion ×3.6·10⁹ · 21.00 s / 29.95 s"}
+{"check":"en 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0 ns · slow motion ×2.4·10⁹ · 0.00 s / 29.95 s","world 3.28 ns · slow motion ×4.5·10⁹ · 8.00 s / 29.95 s","world 3.504 ns · slow motion ×3.4·10⁹ · 15.00 s / 29.95 s","world 6.828 ns · slow motion ×3.6·10⁹ · 21.00 s / 29.95 s","world 6.855 ns · slow motion ×3.3·10¹¹ · 29.95 s / 29.95 s","world 0 ns · slow motion ×9.8·10⁹ · 0.00 s / 29.95 s"]}
+{"check":"en 390x844 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":420,"after":{"k":427,"playing":true,"btn":"❚❚"},"at":420,"hold":3}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"recombine","fastId":"newton","st":{"rec":"newton","sel":"newton","story":true}}
+{"check":"en 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"This recording could not be loaded: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"en 390x844 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← School\nDispersion: the prism, the spectrum, colour and the rainbow\n▷ Watch\n◎ Explore\n◎ Prism\n◎ Colours and filters\n◎ Rainbow\n✎ Lab work\nEN | RU\n☰\n1\n2\n3\nPart 1"}
+{"check":"en 390x844 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Measured: row 1","n0":1}
+{"check":"en 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 53 positions, named for positions (F-L1)","ok":true,"n":53,"max":52,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 lab part 1: at every position the slider's label is «Incidence value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 lab part 1: the readout of the position follows the slider","ok":true,"label":"Incidence 82.00°","readout":"82.00°"}
+{"check":"en 390x844 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 lab part 1: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[31,40,48,56,65,73,82],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 390x844 lab part 1: 4 set-ups measured, one row each","ok":true,"rows":10,"before0":7,"n":4,"said":["sio2_malitson: Measured: row 8","schott_n_bk7: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","schott_n_f2: Measured: row 9","schott_n_sf11: Measured: row 10"]}
+{"check":"en 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":10,"rows2":10,"m2":"Row 10 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\tN-BK7 (crown)\t31.0 ± 0.5\t53.05 ± 0.05\t51.80 ± 0.05\t49.45 ± 0.05\t49.10 ± 0.05\t1.66825 ± 0.00048\t1.63278 ± 0.00050\t1.62924 ± 0.00051\t\t✕"}
+{"check":"en 390x844 lab part 1: each row shows its set-up (min_glass) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Glass","i, °"],"wantHead":["Glass"],"bad":[],"csvHead":["Glass","i, °"]}
+{"check":"en 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Glass","i, °","σ i, °","δ violet, °"],"bad":[]}
+{"check":"en 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 1: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 1: the plot is drawn","ok":true,"colours":65}
+{"check":"en 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 1 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":380},"measure":{"top":663.953125,"bottom":707.953125},"bar":{"top":762.625,"bottom":844},"ctl":{"top":470.546875,"bottom":566.921875},"stop":null}
+{"check":"en 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 10 positions, named for positions (F-L1)","ok":true,"n":10,"max":9,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 lab part 2: at every position the slider's label is «Slit value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 lab part 2: the readout of the position follows the slider","ok":true,"label":"Slit 2.000 mm","readout":"2.000 mm"}
+{"check":"en 390x844 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 lab part 2: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.1,0.2,0.3,0.5,0.7,1.4,2],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 390x844 lab part 2: 4 set-ups measured, one row each","ok":true,"rows":10,"before0":7,"n":4,"said":["schott_n_bk7: Measured: row 8","schott_n_f2: Measured: row 9","schott_n_sf11: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","schott_n_sf66: Measured: row 10"]}
+{"check":"en 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":10,"rows2":10,"m2":"Row 10 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\tN-SF11 (dense flint)\ta mercury lamp\t0.10 ± 0.01\t0.8 ± 0.1\t100 ± 1\t\t✕"}
+{"check":"en 390x844 lab part 2: each row shows its set-up (slit_glass, slit_light) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Glass","Light","w, mm"],"wantHead":["Glass","Light"],"bad":[],"csvHead":["Glass","Light","w, mm"]}
+{"check":"en 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Glass","Light","w, mm","σ w, mm"],"bad":[]}
+{"check":"en 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 2: the rows of the plot and the fit chosen by the set-up («slit_light») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 10 of 11 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 9 of 11 rows (the set-up chosen above, the rows ticked «in the fit»)","k":10,"n":11}
+{"check":"en 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 2: the plot is drawn","ok":true,"colours":80}
+{"check":"en 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":380},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":381.359375,"bottom":477.734375},"stop":null}
+{"check":"en 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 3: 5 set-ups measured, one row each","ok":true,"rows":5,"before0":0,"n":5,"said":["none: Measured: row 1","red: Measured: row 2","green: Measured: row 3","blue: Measured: row 4","yellow: Measured: row 5"]}
+{"check":"en 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":5,"rows2":5,"m2":"Row 5 replaced: this set-up was already measured; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\tno filter\tred paper\tthe lamp (2856 K)\t17.6 ± 0.1\t0.648 ± 0.001\t0.328 ± 0.001\t\t✕"}
+{"check":"en 390x844 lab part 3: each row shows its set-up (filter_c, paper_c, clight_c) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Colour filter","Paper","Light","brightness, %"],"wantHead":["Colour filter","Paper","Light"],"bad":[],"csvHead":["Colour filter","Paper","Light","brightness, %"]}
+{"check":"en 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Colour filter","Paper","Light","brightness, %"],"bad":[]}
+{"check":"en 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 3: the rows of the plot and the fit chosen by the set-up («paper_c») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 5 of 6 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 4 of 6 rows (the set-up chosen above, the rows ticked «in the fit»)","k":5,"n":6}
+{"check":"en 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 3: the plot is drawn","ok":true,"colours":52}
+{"check":"en 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 3 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":380},"measure":{"top":690.8125,"bottom":734.8125},"bar":{"top":734.8125,"bottom":844},"ctl":{"top":380.765625,"bottom":494.359375},"stop":null}
+{"check":"en 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"en 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «prism» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «prism» (EX2): the compound control «prism_glass» names its values","ok":true,"names":["fused silica","N-BK7 (crown)","N-F2 (flint)","N-SF11 (dense flint)","N-SF66 (densest flint)"]}
+{"check":"en 390x844 explore «prism» (EX2): «prism_glass» = \"schott_n_f2\" sets {\"glass\":\"schott_n_f2\"} in the point shown","ok":true,"params":{"bench":"prism","mode":"turn","glass":"schott_n_f2","layout":"one","light":"lamp","turn_range":"all","slit_mm":0.5,"clight":"lamp","paper":"red","filter":"green","body":"drop","rlight":"sun"},"want":{"glass":"schott_n_f2"}}
+{"check":"en 390x844 explore «prism» (EX2): the compound control «prism_light» names its values","ok":true,"names":["the lamp's white light","a mercury lamp"]}
+{"check":"en 390x844 explore «prism» (EX2): «prism_light» = \"hg\" sets {\"light\":\"hg\"} in the point shown","ok":true,"params":{"bench":"prism","mode":"turn","glass":"schott_n_f2","layout":"one","light":"hg","turn_range":"all","slit_mm":0.5,"clight":"lamp","paper":"red","filter":"green","body":"drop","rlight":"sun"},"want":{"light":"hg"}}
+{"check":"en 390x844 explore «prism» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"en 390x844 explore «prism» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «prism» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «prism» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «prism» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «prism» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «prism» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «prism» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «prism» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «prism» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «prism» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «prism» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «colours» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «colours» (EX2): the compound control «filter_c» names its values","ok":true,"names":["no filter","red filter (RG610)","green filter (VG9)","blue filter (BG25)","yellow filter (GG495)"]}
+{"check":"en 390x844 explore «colours» (EX2): «filter_c» = \"red\" sets {\"filter\":\"red\"} in the point shown","ok":true,"params":{"bench":"colours","mode":"turn","glass":"schott_n_bk7","layout":"one","light":"lamp","turn_range":"all","slit_mm":0.5,"clight":"lamp","paper":"red","filter":"red","body":"drop","rlight":"sun"},"want":{"filter":"red"}}
+{"check":"en 390x844 explore «colours» (EX2): the compound control «paper_c» names its values","ok":true,"names":["white paper","red paper","green paper","blue paper"]}
+{"check":"en 390x844 explore «colours» (EX2): «paper_c» = \"green\" sets {\"paper\":\"green\"} in the point shown","ok":true,"params":{"bench":"colours","mode":"turn","glass":"schott_n_bk7","layout":"one","light":"lamp","turn_range":"all","slit_mm":0.5,"clight":"lamp","paper":"green","filter":"red","body":"drop","rlight":"sun"},"want":{"paper":"green"}}
+{"check":"en 390x844 explore «colours» (EX2): the compound control «clight_c» names its values","ok":true,"names":["the lamp (2856 K)","sunlight"]}
+{"check":"en 390x844 explore «colours» (EX2): «clight_c» = \"sun\" sets {\"clight\":\"sun\"} in the point shown","ok":true,"params":{"bench":"colours","mode":"turn","glass":"schott_n_bk7","layout":"one","light":"lamp","turn_range":"all","slit_mm":0.5,"clight":"sun","paper":"green","filter":"red","body":"drop","rlight":"sun"},"want":{"clight":"sun"}}
+{"check":"en 390x844 explore «colours» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"en 390x844 explore «colours» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «colours» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «colours» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «colours» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «colours» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «colours» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «colours» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «colours» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «colours» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «colours» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «colours» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «rainbow» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «rainbow» (EX2): the compound control «body_c» names its values","ok":true,"names":["a raindrop","a flask of water (wall n_d 1.4714)","a flask of water (wall n_d 1.4735)"]}
+{"check":"en 390x844 explore «rainbow» (EX2): «body_c» = \"flask_bf33\" sets {\"body\":\"flask_bf33\"} in the point shown","ok":true,"params":{"bench":"rainbow","mode":"turn","glass":"schott_n_bk7","layout":"one","light":"lamp","turn_range":"all","slit_mm":0.5,"clight":"lamp","paper":"red","filter":"green","body":"flask_bf33","rlight":"sun"},"want":{"body":"flask_bf33"}}
+{"check":"en 390x844 explore «rainbow» (EX2): the compound control «rlight_c» names its values","ok":true,"names":["sunlight","the lamp (2856 K)","a sodium lamp"]}
+{"check":"en 390x844 explore «rainbow» (EX2): «rlight_c» = \"lamp\" sets {\"rlight\":\"lamp\"} in the point shown","ok":true,"params":{"bench":"rainbow","mode":"turn","glass":"schott_n_bk7","layout":"one","light":"lamp","turn_range":"all","slit_mm":0.5,"clight":"lamp","paper":"red","filter":"green","body":"flask_bf33","rlight":"lamp"},"want":{"rlight":"lamp"}}
+{"check":"en 390x844 explore «rainbow» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"en 390x844 explore «rainbow» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «rainbow» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «rainbow» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «rainbow» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «rainbow» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «rainbow» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «rainbow» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «rainbow» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «rainbow» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «rainbow» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «rainbow» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 2 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"en 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 3 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"en 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=flint opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"minimum","values":{"min_glass":"schott_n_f2"},"shown":{"min_glass":"schott_n_f2"}},"want":{"min_glass":"schott_n_f2"}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s37_dispersion&variant=flint&lang=en"}
+{"check":"en 390x844 lab variant flint: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant flint: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant flint: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant flint: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant flint: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant flint: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant flint: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant flint: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant flint: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=sodium opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"slit","values":{"slit_glass":"schott_n_sf66","slit_light":"na"},"shown":{"slit_light":"na","slit_glass":"schott_n_sf66"}},"want":{"slit_light":"na","slit_glass":"schott_n_sf66"}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s37_dispersion&variant=sodium&lang=en"}
+{"check":"en 390x844 lab variant sodium: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant sodium: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant sodium: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant sodium: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant sodium: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant sodium: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant sodium: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant sodium: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant sodium: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=grade9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"filters","values":{"filter_c":"none","paper_c":"red","clight_c":"lamp"},"shown":{"clight_c":"lamp","paper_c":"red","filter_c":"none"}},"want":{}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s37_dispersion&variant=grade9&lang=en"}
+{"check":"en 390x844 lab variant grade9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant grade9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant grade9: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant grade9: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant grade9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant grade9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant grade9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

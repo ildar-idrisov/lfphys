@@ -998,7 +998,11 @@
    }
   ],
   "batch": "AB4",
-  "state": "planned"
+  "state": "planned",
+  "related": [
+   "s37_dispersion",
+   "s38_wave_optics"
+  ]
  },
  {
   "id": "S35",
@@ -1081,7 +1085,9 @@
   ],
   "related": [
    "u44_mie_scattering",
-   "s36_lenses"
+   "s36_lenses",
+   "s38_wave_optics",
+   "s34_mirrors"
   ],
   "batch": "AB4",
   "state": "planned"
@@ -1111,12 +1117,26 @@
    {
     "system": "AP2",
     "unit": 14
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.3.1.2"
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.3.2.1"
+   },
+   {
+    "system": "AQA-7408",
+    "section": "3.3.2.2"
    }
   ],
   "related": [
    "u32_double_slit",
    "u38_wave_3d",
-   "r12_double_slit_2d"
+   "r12_double_slit_2d",
+   "s37_dispersion",
+   "s34_mirrors"
   ],
   "batch": "AB4",
   "state": "planned"

@@ -656,7 +656,7 @@ VIZ = {
     "teaser": T("A picture, a lens and a screen: slide the screen and watch the image form, turn over and blur."),
     "curriculum": [{"system": "FRP-OOO-2025-base", "grade": 9}, {"system": "FRP-SOO-2025-base", "grade": 11},
                    {"system": "AP2", "unit": 13}],
-    "related": ["u35_optics_bench", "S35", "S37", "p05"],
+    "related": ["u35_optics_bench", "S35", "S37", "s37_dispersion", "s34_mirrors", "p05"],
     "recordings": [
         {"id": "flash", "preset": "flash", "seconds": 30, "fps": 20, "speed": _FLASH_SPEEDS[0], "seed": 1,
          "poster": 27.0,

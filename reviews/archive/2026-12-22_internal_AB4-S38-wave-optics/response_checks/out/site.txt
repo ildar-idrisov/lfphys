@@ -1,0 +1,23 @@
+00:43:00 waiting: mem 20248368 load 10.52 io 0.51
+00:43:30 waiting: mem 20134292 load 14.64 io 0.37
+00:44:00 waiting: mem 20150172 load 18.96 io 0.22
+00:44:30 waiting: mem 20687068 load 16.94 io 0.22
+00:45:00 waiting: mem 20488744 load 17.42 io 0.13
+00:45:30 waiting: mem 20531108 load 19.61 io 0.07
+00:46:00 waiting: mem 20695496 load 23.25 io 0.04
+00:46:30 waiting: mem 20528184 load 16.93 io 0.13
+00:47:00 waiting: mem 20642540 load 15.91 io 0.07
+00:47:30 waiting: mem 21892740 load 16.40 io 0.64
+00:48:00 waiting: mem 21940880 load 15.47 io 0.78
+00:48:30 waiting: mem 21985888 load 11.16 io 0.58
+00:49:00 started (small class): mem 21492112 load 9.56 io 0.65
+site: 320 files, 12.3 MB, 1 of 81 recordings and 6 of 88 atlases present, base /lfphys/
+WARN u45_power_electronics/atlas transformer: missing
+WARN u45_power_electronics/atlas inverter: missing
+WARN u45_power_electronics/atlas soft: missing
+WARN u45_power_electronics/atlas lab.inductances: missing
+WARN u46_electrons_in_wire/story: missing
+WARN u46_electrons_in_wire/atlas explore: missing
+WARN u46_electrons_in_wire/atlas lab.hall: missing
+# 0 failures, 163 warnings; the site is 12.3 MB
+00:49:17 exit 0

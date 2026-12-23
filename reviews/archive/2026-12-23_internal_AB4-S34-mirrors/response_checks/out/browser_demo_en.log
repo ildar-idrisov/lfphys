@@ -1,0 +1,738 @@
+{"check":"en s34_mirrors has its screens, recordings and atlases","ok":true}
+{"check":"en 1280x800 tabs","ok":true,"tabs":["▷ Watch","◎ Law of reflection","◎ Plane mirror","◎ Concave and convex","✎ Lab work"],"want":["Watch","Law of reflection","Plane mirror","Concave and convex","Lab work"]}
+{"check":"en 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"8","step":"1"}]}
+{"check":"en 1280x800 explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"en 1280x800 explore: ▶ plays the point to its end","ok":true}
+{"check":"en 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 explore: traces (none declared)","skipped":true}
+{"check":"en 1280x800 explore: an overlay toggles (rays)","ok":true}
+{"check":"en 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"silvered","playing":false,"pressed":"true"}
+{"check":"en 1280x800 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":30,"v":40,"clock":0,"vt":"40°"}
+{"check":"en 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,12,13,4,4,3,3]}
+{"check":"en 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 the tab is in the address","ok":true}
+{"check":"en 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 «plane» tabs","ok":true,"tabs":["▷ Watch","◎ Law of reflection","◎ Plane mirror","◎ Concave and convex","✎ Lab work"],"want":["Watch","Law of reflection","Plane mirror","Concave and convex","Lab work"]}
+{"check":"en 1280x800 «plane» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"}]}
+{"check":"en 1280x800 «plane» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 10 positions, named for positions (F-L1)","ok":true,"n":10,"max":9,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 «plane» explore: at every position the slider's label is «Screen value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 «plane» explore: the readout of the position follows the slider","ok":true,"label":"Screen 307.0 mm","readout":"307.0 mm"}
+{"check":"en 1280x800 «plane» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 «plane» explore: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":10}
+{"check":"en 1280x800 «plane» explore: a change of «d_mm» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":67,"i":4,"want":4,"t":67}
+{"check":"en 1280x800 «plane» circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 «plane» explore: traces (none declared)","skipped":true}
+{"check":"en 1280x800 «plane» explore: an overlay toggles (rays)","ok":true}
+{"check":"en 1280x800 «plane» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"s2","playing":false,"pressed":"true"}
+{"check":"en 1280x800 «plane» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":100,"v":200,"clock":0,"vt":"200 mm"}
+{"check":"en 1280x800 «plane» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 1280x800 «plane» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[1,0,0,1,1,4,5,2,2,1,1]}
+{"check":"en 1280x800 «plane» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 «plane» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 1280x800 «plane» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «plane» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «plane» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «plane» explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «plane» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «plane» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «plane» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «plane» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «plane» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «plane» the tab is in the address","ok":true}
+{"check":"en 1280x800 «plane» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 «curved» tabs","ok":true,"tabs":["▷ Watch","◎ Law of reflection","◎ Plane mirror","◎ Concave and convex","✎ Lab work"],"want":["Watch","Law of reflection","Plane mirror","Concave and convex","Lab work"]}
+{"check":"en 1280x800 «curved» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"en 1280x800 «curved» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 32 positions, named for positions (F-L1)","ok":true,"n":32,"max":31,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 «curved» explore: at every position the slider's label is «Screen value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 «curved» explore: the readout of the position follows the slider","ok":true,"label":"Screen 209.0 mm","readout":"209.0 mm"}
+{"check":"en 1280x800 «curved» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 «curved» explore: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":32}
+{"check":"en 1280x800 «curved» explore: a change of «curve» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":148,"i":15,"want":15,"t":148}
+{"check":"en 1280x800 «curved» circuit: no schematic on this screen","skipped":true}
+{"check":"en 1280x800 «curved» explore: traces (none declared)","skipped":true}
+{"check":"en 1280x800 «curved» explore: an overlay toggles (rays)","ok":true}
+{"check":"en 1280x800 «curved» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"parabolic","playing":false,"pressed":"true"}
+{"check":"en 1280x800 «curved» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 1280x800 «curved» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,9,9,3,3,9,3,3]}
+{"check":"en 1280x800 «curved» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 1280x800 «curved» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 5 checks agree with "}
+{"check":"en 1280x800 «curved» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «curved» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «curved» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «curved» explore: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «curved» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «curved» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «curved» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «curved» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «curved» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «curved» the tab is in the address","ok":true}
+{"check":"en 1280x800 «curved» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"en 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":false,"value":"disc","on":true,"text":"◎ Explore: Law of reflection","options":[["disc","◎ Explore: Law of reflection"],["plane","◎ Explore: Plane mirror"],["curved","◎ Explore: Concave and convex"]],"exTabs":["watch","disc","plane","curved","lab"],"inBar":false,"screen":"disc"}
+{"check":"en 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"disc","on":true,"text":"◎ Law of reflection","options":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]],"exTabs":["watch","lab"],"inBar":true,"screen":"disc"}
+{"check":"en 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 F3-1: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 1280x800 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":10,"want":20,"st1":{"v":20,"shown":20,"live":false,"focus":true},"st2":{"v":10,"shown":10,"live":false}}
+{"check":"en 1280x800 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 1280x800 explore (server): an off-grid value (alpha 15) is computed live","ok":true,"cpuPt":0}
+{"check":"en 1280x800 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with the laws\n\n✓ light accounted for\nthe trace's ledger: the launched light less what left, was absorbed or fell below the floor, of 20 launched rays\n✓ angle of reflection: the traced direction\nthe reflect","lp":{"key":"27b9c5a15ef90d88","code":"c88042a8157a","made":"2026-12-23T07:26:12+00:00","source":"computed"}}
+{"check":"en 1280x800 explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 «plane» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 1280x800 «plane» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":100,"want":200,"st1":{"v":200,"shown":200,"live":false,"focus":true},"st2":{"v":100,"shown":100,"live":false}}
+{"check":"en 1280x800 «plane» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 1280x800 «plane» explore (server): an off-grid value (d_mm 150) is computed live","ok":true,"cpuPt":206}
+{"check":"en 1280x800 «plane» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with the laws\n\n✓ image of near-axis rays: the mirror formula\npairs of exact rays near the pole crossed and extrapolated to it, against 1/d + 1/d′ = 2/R (a plane mirror: d′ = −d); for a tilted plane mirror ","lp":{"key":"619d3c8c7725f0cd","code":"c88042a8157a","made":"2026-12-23T07:27:11+00:00","source":"computed"}}
+{"check":"en 1280x800 «plane» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 «plane» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 «plane» explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 «plane» explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 «plane» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 «plane» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 «plane» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 «plane» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 «plane» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"en 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":8}
+{"check":"en 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"en 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 1280x800 watch: the caption as of chapter 0","ok":true,"got":"The ray box flashes: a short pulse of light runs along the ray towards the mirror at the disc's centre.","want":"The ray box flashes: a short pulse of light runs along the ray towards the mirror at the disc's centre."}
+{"check":"en 1280x800 watch: the caption as of chapter 1","ok":true,"got":"The glass's front face reflects 5.4 % at once; the rest enters the glass, slower there.","want":"The glass's front face reflects 5.4 % at once; the rest enters the glass, slower there."}
+{"check":"en 1280x800 watch: the caption as of chapter 2","ok":true,"got":"The silver behind the glass reflects the main ray: it leaves 2.96 mm beside the first and 37 ps later.","want":"The silver behind the glass reflects the main ray: it leaves 2.96 mm beside the first and 37 ps later."}
+{"check":"en 1280x800 watch: the caption as of chapter 3","ok":true,"got":"Inside the glass the light is reflected again and again: fainter rays, each farther aside. Every ray leaves at the angle the light came in.","want":"Inside the glass the light is reflected again and again: fainter rays, each farther aside. Every ray leaves at the angle the light came in."}
+{"check":"en 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 540 ps · slow motion ×3.3·10¹⁰ · 18.00 s / 27.95 s"}
+{"check":"en 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0 ps · slow motion ×3.3·10¹⁰ · 0.00 s / 27.95 s","world 345 ps · slow motion ×3.3·10¹⁰ · 11.50 s / 27.95 s","world 420 ps · slow motion ×3.3·10¹⁰ · 14.00 s / 27.95 s","world 540 ps · slow motion ×3.3·10¹⁰ · 18.00 s / 27.95 s","world 838.5 ps · slow motion ×3.3·10¹⁰ · 27.95 s / 27.95 s","world 0 ps · slow motion ×1.3·10¹¹ · 0.00 s / 27.95 s"]}
+{"check":"en 1280x800 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 watch: «More recordings» (none)","skipped":true}
+{"check":"en 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← School\n·\nMirrors: the law of reflection, plane and curved mirrors\n▷ Watch\n◎ Law of reflection\n◎ Plane mirror\n◎ Concave and convex\n✎ Lab work\nHow we know this "}
+{"check":"en 1280x800 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Measured: row 1","n0":1}
+{"check":"en 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 9 positions, named for positions (F-L1)","ok":true,"n":9,"max":8,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 lab part 1: at every position the slider's label is «Angle of incidence value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 1280x800 lab part 1: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,30,40,50,70,80],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 1280x800 lab part 1: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["al: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","silvered: Measured: row 8","gold: Measured: row 9"]}
+{"check":"en 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\tfront-surface aluminium\t0.0 ± 0.5\t0.0 ± 0.5\t1.0 ± 0.5\t90.0 ± 0.5\t91.30 ± 0.05\t\t✕"}
+{"check":"en 1280x800 lab part 1: each row shows its set-up (kind) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Mirror","α, °"],"wantHead":["Mirror"],"bad":[],"csvHead":["Mirror","α, °"]}
+{"check":"en 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Mirror","α, °","σ α, °","β, °"],"bad":[]}
+{"check":"en 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 1: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 1280x800 lab part 1: law 1's plot (b against a, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 1.0028 ± 0.0041","res":{"birge":0.4412143482941499,"unit":false,"p":0.9917138107875259},"wantLines":[1]}
+{"check":"en 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 1: the plot is drawn","ok":true,"colours":69}
+{"check":"en 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"en 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"kind","top":51,"bottom":128,"H":800,"seen":true},{"what":"measure","top":148,"bottom":192,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 9 positions, named for positions (F-L1)","ok":true,"n":9,"max":8,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 lab part 2: at every position the slider's label is «Angle of incidence value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 1280x800 lab part 2: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,30,40,50,70,80],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 1280x800 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["2: Measured: row 8","4: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","6: Measured: row 9"]}
+{"check":"en 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\t4\t0.0 ± 0.5\t0.0 ± 0.5\t0.0 ± 0.5\t84.40 ± 0.05\t4.30 ± 0.05\t0.00 ± 0.25\t\t✕"}
+{"check":"en 1280x800 lab part 2: each row shows its set-up (t_mm) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Glass thickness, mm","α, °"],"wantHead":["Glass thickness, mm"],"bad":[],"csvHead":["Glass thickness, mm","α, °"]}
+{"check":"en 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Glass thickness, mm","α, °","σ α, °","β silver, °"],"bad":[]}
+{"check":"en 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 2: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 1280x800 lab part 2: law 1's plot (s against a, quadratic): the fit prints its output, no verdict","ok":true,"txt":"parabola y = c0 + c1·x + c2·x²: c0 = −0.09 ± 0.22, c1 = 0.134 ± 0.012, c2 = −0.00148 ± 0.00013, x* = 45.3 ± 1.0","res":{"birge":1.762554948788351,"unit":false,"p":0.004817634303038772},"wantLines":[1]}
+{"check":"en 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 2: the plot is drawn","ok":true,"colours":80}
+{"check":"en 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"en 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"t_mm","top":51,"bottom":138,"H":800,"seen":true},{"what":"measure","top":158,"bottom":202,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 3: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 69 positions, named for positions (F-L1)","ok":true,"n":69,"max":68,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 lab part 3: at every position the slider's label is «Second candle value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 lab part 3: the readout of the position follows the slider","ok":true,"label":"Second candle 124.0 mm","readout":"124.0 mm"}
+{"check":"en 1280x800 lab part 3: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 lab part 3: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 1280x800 lab part 3: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[90,95.5,101.5,107,112.5,118.5,124],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 1280x800 lab part 3: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["2: Measured: row 8","4: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","6: Measured: row 9"]}
+{"check":"en 1280x800 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 3: a reading carries its error","ok":true,"cell":"1\t4\t15\t100.0 ± 0.5\t90.0 ± 0.5\t4.00 ± 0.05\t10.4 ± 1.0\t14.9 ± 1.0\t88.00 ± 0.50\t\t✕"}
+{"check":"en 1280x800 lab part 3: each row shows its set-up (t_mm, view_deg) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Plate's thickness, mm","The eye from the plate's normal, °","a, mm"],"wantHead":["Plate's thickness, mm","The eye from the plate's normal, °"],"bad":[],"csvHead":["Plate's thickness, mm","The eye from the plate's normal, °","a, mm"]}
+{"check":"en 1280x800 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Plate's thickness, mm","The eye from the plate's normal, °","a, mm","σ a, mm"],"bad":[]}
+{"check":"en 1280x800 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 3: the rows of the plot and the fit chosen by the set-up («view_deg») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 9 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 8 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","k":9,"n":10}
+{"check":"en 1280x800 lab part 3: law 1's plot (b against p1, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 101.92 ± 0.52, b = −1.151 ± 0.039","res":{"birge":0.412854399253309,"unit":false,"p":0.9910839615976182},"wantLines":[1]}
+{"check":"en 1280x800 lab part 3: law 2's plot (b against p2, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 107.02 ± 0.44, b = −1.156 ± 0.040","res":{"birge":1.426848725211729,"unit":false,"p":0.04688836369577256},"wantLines":[1]}
+{"check":"en 1280x800 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 3: the plot is drawn","ok":true,"colours":77}
+{"check":"en 1280x800 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 3: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"en 1280x800 lab part 3 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"t_mm","top":51,"bottom":139,"H":800,"seen":true},{"what":"view_deg","top":153,"bottom":240,"H":800,"seen":true},{"what":"measure","top":260,"bottom":304,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 1280x800 lab part 4: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 23 positions, named for positions (F-L1)","ok":true,"n":23,"max":22,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 1280x800 lab part 4: at every position the slider's label is «Screen value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 1280x800 lab part 4: the readout of the position follows the slider","ok":true,"label":"Screen 127.5 mm","readout":"127.5 mm"}
+{"check":"en 1280x800 lab part 4: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 1280x800 lab part 4: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":23}
+{"check":"en 1280x800 lab part 4: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[78.5,99.5,101,103,105,106.5,127.5],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 1280x800 lab part 4: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["1000: Measured: row 8","3000: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","5000: Measured: row 9"]}
+{"check":"en 1280x800 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 1280x800 lab part 4: a reading carries its error","ok":true,"cell":"1\t0\t0\t3,000.0 ± 0.5\t78.50 ± 0.25\t3.126 ± 0.001\t3.125 ± 0.001\t0.000333333 ± 0.000000056\t78.50 ± 0.25\t76.50 ± 0.24\t\t✕"}
+{"check":"en 1280x800 lab part 4: each row shows its set-up (iris_mm, tilt) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Iris radius (0: none), mm","Mirror turned by, °","d, mm"],"wantHead":["Iris radius (0: none), mm","Mirror turned by, °"],"bad":[],"csvHead":["Iris radius (0: none), mm","Mirror turned by, °","d, mm"]}
+{"check":"en 1280x800 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Iris radius (0: none), mm","Mirror turned by, °","d, mm","σ d, mm"],"bad":[]}
+{"check":"en 1280x800 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 1280x800 lab part 4: the rows of the plot and the fit chosen by the set-up («iris_mm») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 9 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 8 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","k":9,"n":10}
+{"check":"en 1280x800 lab part 4: law 1's plot (f1 against inv_d, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 95.36 ± 0.17, b = 35,310 ± 380","res":{"birge":66.85205088760085,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 1280x800 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 1280x800 lab part 4: the plot is drawn","ok":true,"colours":98}
+{"check":"en 1280x800 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"en 1280x800 lab part 4: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"en 1280x800 lab part 4 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"d_mm","top":51,"bottom":138,"H":800,"seen":true},{"what":"iris_mm","top":152,"bottom":239,"H":800,"seen":true},{"what":"tilt","top":253,"bottom":341,"H":800,"seen":true},{"what":"measure","top":361,"bottom":405,"H":800,"seen":true}]}
+{"check":"en 1280x800 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"en 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"en 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «disc» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 1280x800 explore «disc» (EX2): the compound control «kind» names its values","ok":true,"names":["front-surface aluminium","back-silvered glass","gold"]}
+{"check":"en 1280x800 explore «disc» (EX2): «kind» = \"silvered\" sets {\"mirror\":\"silvered\"} in the point shown","ok":true,"params":{"bench":"disc","mirror":"silvered","t_mm":4,"alpha":30,"sweep":false,"d_mm":300,"tilt":0,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"mirror":"silvered"}}
+{"check":"en 1280x800 explore «disc» (EX2): the passport names the parameters «kind» set","ok":true,"setNames":["Mirror"],"dr":" nm\nPhysics of this world\nEvents: 0\nWhere these data come from\n\nComputed by the engine when the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nMirror back-silvered glass (Mirror back-silvered glass), Angle of incidence 30°\nPoint's index\n12 / 27\nAtlas\ndisc · key 25692fa9861373b9\nCode\nc88042a8157a\nRandom seed\n1\nThe atlas was built\n2026-12-23 06:14:29 UTC"}
+{"check":"en 1280x800 explore «disc» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"en 1280x800 explore «disc» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «disc» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «disc» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «disc» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «disc» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «disc» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «disc» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «disc» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «disc» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «disc» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «disc» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «plane» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 1280x800 explore «plane» (EX2): the compound control «plane» names its values","ok":true,"names":["front-surface aluminium","back-silvered, 2 mm glass","back-silvered, 4 mm glass","back-silvered, 6 mm glass"]}
+{"check":"en 1280x800 explore «plane» (EX2): «plane» = \"s2\" sets {\"mirror\":\"silvered\",\"t_mm\":2} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"silvered","t_mm":2,"alpha":30,"sweep":false,"d_mm":100,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"coarse","a_mm":100,"view_deg":15},"want":{"mirror":"silvered","t_mm":2}}
+{"check":"en 1280x800 explore «plane» (EX2): the passport names the parameters «plane» set","ok":true,"setNames":["Mirror","Glass thickness"],"dr":"Where these data come from\n\nComputed by the engine when the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nMirror back-silvered, 2 mm glass (Mirror back-silvered glass, Glass thickness 2 mm), Picture from the mirror 100 mm\nPoint's index\n4 / 12\nAtlas\nplane · key 43ed9ea0d84b7866\nCode\nc88042a8157a\nRandom seed\n1\nThe atlas was built\n2026-12-23 06:35:23 UTC"}
+{"check":"en 1280x800 explore «plane» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"screen_s":"Screen from the mirror 307.0 mm","light":"Light on the screen 2.723 mlm","s_t":"Image of near-axis rays, in the plane of the tilt −102.52 mm (mirror formula −100.00 mm)","s_front":"Image by the glass's front face −100.0 mm","sep2":"Distance between the two images, across 0.4516 mm"}
+{"check":"en 1280x800 explore «plane» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «plane» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «plane» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «plane» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «plane» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «plane» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «plane» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «plane» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «plane» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «plane» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «plane» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 explore «curved» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 1280x800 explore «curved» (EX2): the compound control «curve» names its values","ok":true,"names":["concave sphere","concave paraboloid","convex sphere"]}
+{"check":"en 1280x800 explore «curved» (EX2): «curve» = \"parabolic\" sets {\"mirror\":\"parabolic\"} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"parabolic","t_mm":4,"alpha":30,"sweep":false,"d_mm":300,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"mirror":"parabolic"}}
+{"check":"en 1280x800 explore «curved» (EX2): the passport names the parameters «curve» set","ok":true,"setNames":["Mirror"],"dr":"hen the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nMirror concave paraboloid (Mirror concave paraboloid), Picture from the mirror 300 mm, the mirror turned by 10° (Picture from the mirror 300 mm, Mirror turned by 10°)\nPoint's index\n9 / 18\nAtlas\ncurved · key 7c055a52e647b01b\nCode\nc88042a8157a\nRandom seed\n1\nThe atlas was built\n2026-12-23 07:00:30 UTC"}
+{"check":"en 1280x800 explore «curved» (EX2): the compound control «setup» names its values","ok":true,"names":["60 mm, the mirror turned by 10°","150 mm, the mirror turned by 10°","200 mm, the mirror turned by 10°","300 mm, the mirror turned by 10°","500 mm, the mirror turned by 10°","300 mm, the mirror straight"]}
+{"check":"en 1280x800 explore «curved» (EX2): «setup» = \"d500\" sets {\"d_mm\":500,\"tilt\":10} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"parabolic","t_mm":4,"alpha":30,"sweep":false,"d_mm":500,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"d_mm":500,"tilt":10}}
+{"check":"en 1280x800 explore «curved» (EX2): the passport names the parameters «setup» set","ok":true,"setNames":["Picture from the mirror","Mirror turned by"],"dr":"en the site was built: every slider position is such a point; nothing between them is drawn.\n\nPoint\nMirror concave paraboloid (Mirror concave paraboloid), Picture from the mirror 500 mm, the mirror turned by 10° (Picture from the mirror 500 mm, Mirror turned by 10°)\nPoint's index\n10 / 18\nAtlas\ncurved · key 7c055a52e647b01b\nCode\nc88042a8157a\nRandom seed\n1\nThe atlas was built\n2026-12-23 07:00:30 UTC"}
+{"check":"en 1280x800 explore «curved» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"screen_s":"Screen from the mirror 184.0 mm","light":"Light on the screen 1.796 mlm","blur":"Blur of the picture's centre (RMS) 8.389 mm","s_best":"Sharpest image 125.52 mm (mirror formula 125.00 mm)","s_t":"Image of near-axis rays, in the plane of the tilt 122.64 mm (mirror formula 125.00 mm)"}
+{"check":"en 1280x800 explore «curved» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 1280x800 explore «curved» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 1280x800 explore «curved» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 explore «curved» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 explore «curved» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 explore «curved» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 explore «curved» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 explore «curved» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «curved» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 explore «curved» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 explore «curved» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab part 1 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"en 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":3,"evs":[],"nCk":3,"nEv":0}
+{"check":"en 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"one","text":"slope of β, ° against α, °: 1; the slope by the law of reflectionthe law of reflection β = α, both counted from the normal: a line through the origin with the slope 1"}],"want":1}
+{"check":"en 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 2 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"en 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":5,"evs":[],"nCk":5,"nEv":0}
+{"check":"en 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"a_widest","text":"vertex of gap, mm against α, °: 49.0151°; the angle at which the two rays leave farthest apartthe engine's rays for the back-silvered mirror of 4 mm glass: the angle of incidence at which the silver's ray and the front face's leave farthest apart (2.990 mm), by a golden-section search on the traced distance at 560 nm"}],"want":1}
+{"check":"en 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 3 (EX2): the fit «line» of b against p1 on the counted and computed columns","ok":true,"params":{"a":85.60000000000001,"b":-2},"s":{"a":28.013865614489305,"b":1.4577379737113252}}
+{"check":"en 1280x800 lab part 3 (EX2): the fit «line» of b against p2 on the counted and computed columns","ok":true,"params":{"a":149.6799239815495,"b":1.7390467707595603},"s":{"a":16.46205310083185,"b":1.1125645493647627}}
+{"check":"en 1280x800 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 3 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":3,"evs":[],"nCk":3,"nEv":0}
+{"check":"en 1280x800 lab part 3 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"b0_front","text":"intercept of b, mm against parallax, bright, ′: 101.481 mm; b without parallax, the brighter image (the front face)the engine's rays for the two eyes, a secant iteration on b until the parallax of the brighter image (the front face) against the second candle vanishes: the plate 4 mm, the candle 100 mm before it, the eye 15° from its normal"},{"law":"b0_back","text":"intercept of b, mm against parallax, faint, ′: 106.521 mm; b without parallax, the fainter image (the back face)the engine's rays for the two eyes, a secant iteration on b until the parallax of the fainter image (the back face) against the second candle vanishes: the plate 4 mm, the candle 100 mm before it, the eye 15° from its normal"}],"want":2}
+{"check":"en 1280x800 lab part 3 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 1280x800 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 1280x800 lab part 4 (EX2): the fit «line» of f1 against inv_d on the counted and computed columns","ok":true,"params":{"a":123.95968700347933,"b":11491.90116399833},"s":{"a":0.25549201092076473,"b":412.51478669039824}}
+{"check":"en 1280x800 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 1280x800 lab part 4 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":6,"evs":[],"nCk":6,"nEv":0}
+{"check":"en 1280x800 lab part 4 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"f_far","text":"intercept of f₁ = d′, mm against 1/d, 1/mm: 99.46 mm; the sharpest image of an infinitely far picturethe engine's exact rays for a picture 10 km away, the mirror straight and without the iris: the white light's smallest spot at 99.460 mm from the pole, while near-axis rays focus at 100.001 mm (R/2: the mirror formula's focal length)"}],"want":1}
+{"check":"en 1280x800 lab part 4 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"en 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=gold opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"angle","values":{"kind":"gold"},"shown":{"kind":"gold"}},"want":{"kind":"gold"}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=gold&lang=en"}
+{"check":"en 1280x800 lab variant gold: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant gold: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant gold: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant gold: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant gold: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant gold: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant gold: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant gold: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant gold: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=thick opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"plate","values":{"t_mm":6,"view_deg":15},"shown":{"view_deg":15,"t_mm":6}},"want":{"t_mm":6}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=thick&lang=en"}
+{"check":"en 1280x800 lab variant thick: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant thick: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant thick: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant thick: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant thick: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant thick: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant thick: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant thick: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant thick: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 1280x800 lab: &variant=grade11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"focal","values":{"d_mm":3000,"iris_mm":12.7,"tilt":0},"shown":{"tilt":0,"iris_mm":12.7,"d_mm":3000}},"want":{"iris_mm":12.7}}
+{"check":"en 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=grade11&lang=en"}
+{"check":"en 1280x800 lab variant grade11: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab variant grade11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"en 1280x800 lab variant grade11: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 1280x800 lab variant grade11: no page error","ok":true,"errs":[]}
+{"check":"en 1280x800 lab variant grade11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 1280x800 lab variant grade11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 1280x800 lab variant grade11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 1280x800 lab variant grade11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"en task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"en task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"en task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Instruments: Disc's scale: the incident ray — division 1°, error ±0.5° (half a division: where the ray's middle crosses the rim); Disc's scale: the reflected ray's middle — division 1°, error ±0.5° (half a division; a back-silvered mirror: the ray from the silver); Disc's scale: the reflected ray's "}
+{"check":"en worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[12,12,12,12],"want":12}
+{"check":"en task sheet: no Cyrillic but the programme's own wording","ok":true}
+{"check":"en task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"en worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet part","sheet part","sheet part stack","sheet part"]}
+{"check":"en worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":6,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"en worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Computed for this bench\n\nThe world's own values for this bench, from its laws: what a measurement done the right way comes to. Everyone sees them in Lab work's drawer «How we know this is right».\n\nThe angle of reflection\nslope of β, ° against α, °: 1; the slope by the law of reflection (the law of r","nLaws":5}
+{"check":"en worksheet variant gold: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet variant gold: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant gold: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nThe gold mirror (gold)\nA thick plate (thick)\nGrade 11: the focal length with an iris (grade11)\nComputed for this bench\nRestore the original\n🖨 Print\n"}
+{"check":"en task sheet variant gold: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: Mirror gold"],"miss":[],"head":"Variant: The gold mirror"}
+{"check":"en worksheet variant thick: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"en worksheet variant thick: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant thick: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nThe gold mirror (gold)\nA thick plate (thick)\nGrade 11: the focal length with an iris (grade11)\nComputed for this bench\nRestore the original\n🖨 Print\n"}
+{"check":"en task sheet variant thick: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: Plate's thickness 6 mm"],"miss":[],"head":"Variant: A thick plate"}
+{"check":"en worksheet variant grade11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0}]}
+{"check":"en worksheet variant grade11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"en task sheet variant grade11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← Back to the lab work\nVariant:\nThe whole lab work\nThe gold mirror (gold)\nA thick plate (thick)\nGrade 11: the focal length with an iris (grade11)\nComputed for this bench\nRestore the original\n🖨 Print\n"}
+{"check":"en task sheet variant grade11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["This variant's set-up: Iris radius (0: none) 12.7 mm"],"miss":[],"head":"Variant: Grade 11: the focal length with an iris"}
+{"check":"en worksheet: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 tabs","ok":true,"tabs":["▷ Watch","◎ Law of reflection","✎ Lab work"],"want":["Watch","Law of reflection","Lab work"]}
+{"check":"en 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"8","step":"1"}]}
+{"check":"en 390x844 explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"en 390x844 explore: ▶ plays the point to its end","ok":true}
+{"check":"en 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 explore: an overlay toggles (rays)","ok":true}
+{"check":"en 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"silvered","playing":false,"pressed":"true"}
+{"check":"en 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":30,"v":40,"clock":0,"vt":"40°"}
+{"check":"en 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,12,13,4,4,3,3]}
+{"check":"en 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 the tab is in the address","ok":true}
+{"check":"en 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 «plane» tabs","ok":true,"tabs":["▷ Watch","◎ Plane mirror","✎ Lab work"],"want":["Watch","Plane mirror","Lab work"]}
+{"check":"en 390x844 «plane» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"}]}
+{"check":"en 390x844 «plane» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 10 positions, named for positions (F-L1)","ok":true,"n":10,"max":9,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 «plane» explore: at every position the slider's label is «Screen value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 «plane» explore: the readout of the position follows the slider","ok":true,"label":"Screen 307.0 mm","readout":"307.0 mm"}
+{"check":"en 390x844 «plane» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 «plane» explore: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":10}
+{"check":"en 390x844 «plane» explore: a change of «d_mm» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":67,"i":4,"want":4,"t":67}
+{"check":"en 390x844 «plane» circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 «plane» explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 «plane» explore: an overlay toggles (rays)","ok":true}
+{"check":"en 390x844 «plane» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"s2","playing":false,"pressed":"true"}
+{"check":"en 390x844 «plane» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":100,"v":200,"clock":0,"vt":"200 mm"}
+{"check":"en 390x844 «plane» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 «plane» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 «plane» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[1,0,0,1,1,4,5,2,2,1,1]}
+{"check":"en 390x844 «plane» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 «plane» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with "}
+{"check":"en 390x844 «plane» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «plane» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «plane» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «plane» explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «plane» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «plane» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «plane» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «plane» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «plane» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «plane» the tab is in the address","ok":true}
+{"check":"en 390x844 «plane» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 «curved» tabs","ok":true,"tabs":["▷ Watch","◎ Concave and convex","✎ Lab work"],"want":["Watch","Concave and convex","Lab work"]}
+{"check":"en 390x844 «curved» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"en 390x844 «curved» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 32 positions, named for positions (F-L1)","ok":true,"n":32,"max":31,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 «curved» explore: at every position the slider's label is «Screen value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 «curved» explore: the readout of the position follows the slider","ok":true,"label":"Screen 209.0 mm","readout":"209.0 mm"}
+{"check":"en 390x844 «curved» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 «curved» explore: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":32}
+{"check":"en 390x844 «curved» explore: a change of «curve» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":148,"i":15,"want":15,"t":148}
+{"check":"en 390x844 «curved» circuit: no schematic on this screen","skipped":true}
+{"check":"en 390x844 «curved» explore: traces (none declared)","skipped":true}
+{"check":"en 390x844 «curved» explore: an overlay toggles (rays)","ok":true}
+{"check":"en 390x844 «curved» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"parabolic","playing":false,"pressed":"true"}
+{"check":"en 390x844 «curved» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"en 390x844 «curved» explore: a refused point (the grid has none)","skipped":true}
+{"check":"en 390x844 «curved» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,9,9,3,3,9,3,3]}
+{"check":"en 390x844 «curved» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"en 390x844 «curved» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 5 checks agree with "}
+{"check":"en 390x844 «curved» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «curved» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «curved» explore: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «curved» explore: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «curved» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «curved» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «curved» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «curved» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «curved» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «curved» the tab is in the address","ok":true}
+{"check":"en 390x844 «curved» switching tabs keeps Explore's controls","ok":true}
+{"check":"en 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"en 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"en 390x844 F3-1: the Explore screens fold into the select at 390 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":true,"value":"disc","on":true,"text":"◎ Law of reflection","options":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]],"exTabs":["watch","lab"],"inBar":true,"screen":"disc"}
+{"check":"en 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]],"want":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]]}
+{"check":"en 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"disc","on":true,"text":"◎ Law of reflection","options":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]],"exTabs":["watch","lab"],"inBar":true,"screen":"disc"}
+{"check":"en 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"plane","on":true,"text":"◎ Plane mirror","options":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]],"exTabs":["watch","lab"],"inBar":true,"screen":"plane"}
+{"check":"en 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":91.998046875,"box":157}
+{"check":"en 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Explore","options":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"en 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"plane","on":true,"text":"◎ Plane mirror","options":[["disc","◎ Law of reflection"],["plane","◎ Plane mirror"],["curved","◎ Concave and convex"]],"exTabs":["watch","lab"],"inBar":true,"screen":"plane"}
+{"check":"en 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"plane","on":true,"text":"◎ Explore: Plane mirror","options":[["disc","◎ Explore: Law of reflection"],["plane","◎ Explore: Plane mirror"],["curved","◎ Explore: Concave and convex"]],"exTabs":["watch","disc","plane","curved","lab"],"inBar":false,"screen":"plane"}
+{"check":"en 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 F3-1: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":10,"want":20,"st1":{"v":20,"shown":20,"live":false,"focus":true},"st2":{"v":10,"shown":10,"live":false}}
+{"check":"en 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 390x844 explore (server): an off-grid value (alpha 15) is computed live","ok":true,"cpuPt":0}
+{"check":"en 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 3 checks agree with the laws\n\n✓ light accounted for\nthe trace's ledger: the launched light less what left, was absorbed or fell below the floor, of 20 launched rays\n✓ angle of reflection: the traced direction\nthe reflect","lp":{"key":"27b9c5a15ef90d88","code":"c88042a8157a","made":"2026-12-23T07:26:12+00:00","source":"cache"}}
+{"check":"en 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 «plane» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"en 390x844 «plane» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":100,"want":200,"st1":{"v":200,"shown":200,"live":false,"focus":true},"st2":{"v":100,"shown":100,"live":false}}
+{"check":"en 390x844 «plane» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"en 390x844 «plane» explore (server): an off-grid value (d_mm 150) is computed live","ok":true,"cpuPt":206}
+{"check":"en 390x844 «plane» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Checks: computed ↔ reference\n\nEach check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.\n\n✓ 2 checks agree with the laws\n\n✓ image of near-axis rays: the mirror formula\npairs of exact rays near the pole crossed and extrapolated to it, against 1/d + 1/d′ = 2/R (a plane mirror: d′ = −d); for a tilted plane mirror ","lp":{"key":"619d3c8c7725f0cd","code":"c88042a8157a","made":"2026-12-23T07:27:11+00:00","source":"cache"}}
+{"check":"en 390x844 «plane» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 «plane» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 «plane» explore (server): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 «plane» explore (server): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 «plane» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 «plane» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 «plane» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 «plane» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 «plane» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"en 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":8}
+{"check":"en 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"en 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"en 390x844 watch: the caption as of chapter 0","ok":true,"got":"The ray box flashes: a short pulse of light runs along the ray towards the mirror at the disc's centre.","want":"The ray box flashes: a short pulse of light runs along the ray towards the mirror at the disc's centre."}
+{"check":"en 390x844 watch: the caption as of chapter 1","ok":true,"got":"The glass's front face reflects 5.4 % at once; the rest enters the glass, slower there.","want":"The glass's front face reflects 5.4 % at once; the rest enters the glass, slower there."}
+{"check":"en 390x844 watch: the caption as of chapter 2","ok":true,"got":"The silver behind the glass reflects the main ray: it leaves 2.96 mm beside the first and 37 ps later.","want":"The silver behind the glass reflects the main ray: it leaves 2.96 mm beside the first and 37 ps later."}
+{"check":"en 390x844 watch: the caption as of chapter 3","ok":true,"got":"Inside the glass the light is reflected again and again: fainter rays, each farther aside. Every ray leaves at the angle the light came in.","want":"Inside the glass the light is reflected again and again: fainter rays, each farther aside. Every ray leaves at the angle the light came in."}
+{"check":"en 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"en 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"en 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"en 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"world 540 ps · slow motion ×3.3·10¹⁰ · 18.00 s / 27.95 s"}
+{"check":"en 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["world 0 ps · slow motion ×3.3·10¹⁰ · 0.00 s / 27.95 s","world 345 ps · slow motion ×3.3·10¹⁰ · 11.50 s / 27.95 s","world 420 ps · slow motion ×3.3·10¹⁰ · 14.00 s / 27.95 s","world 540 ps · slow motion ×3.3·10¹⁰ · 18.00 s / 27.95 s","world 838.5 ps · slow motion ×3.3·10¹⁰ · 27.95 s / 27.95 s","world 0 ps · slow motion ×1.3·10¹¹ · 0.00 s / 27.95 s"]}
+{"check":"en 390x844 watch: a caption's hold (none declared)","skipped":true}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 watch: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 watch: «More recordings» (none)","skipped":true}
+{"check":"en 390x844 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Measured: row 1","n0":1}
+{"check":"en 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 9 positions, named for positions (F-L1)","ok":true,"n":9,"max":8,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 lab part 1: at every position the slider's label is «Angle of incidence value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 lab part 1: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,30,40,50,70,80],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 390x844 lab part 1: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["al: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","silvered: Measured: row 8","gold: Measured: row 9"]}
+{"check":"en 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\tfront-surface aluminium\t0.0 ± 0.5\t0.0 ± 0.5\t1.0 ± 0.5\t90.0 ± 0.5\t91.30 ± 0.05\t\t✕"}
+{"check":"en 390x844 lab part 1: each row shows its set-up (kind) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Mirror","α, °"],"wantHead":["Mirror"],"bad":[],"csvHead":["Mirror","α, °"]}
+{"check":"en 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Mirror","α, °","σ α, °","β, °"],"bad":[]}
+{"check":"en 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 1: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 390x844 lab part 1: law 1's plot (b against a, line0): the fit prints its output, no verdict","ok":true,"txt":"line through the origin y = b·x: b = 1.0028 ± 0.0041","res":{"birge":0.4412143482941499,"unit":false,"p":0.9917138107875259},"wantLines":[1]}
+{"check":"en 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 1: the plot is drawn","ok":true,"colours":64}
+{"check":"en 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 1 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":663.953125,"bottom":707.953125},"bar":{"top":762.625,"bottom":844},"ctl":{"top":430.171875,"bottom":506.953125},"stop":null}
+{"check":"en 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 9 positions, named for positions (F-L1)","ok":true,"n":9,"max":8,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 lab part 2: at every position the slider's label is «Angle of incidence value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 lab part 2: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,30,40,50,70,80],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 390x844 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["2: Measured: row 8","4: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","6: Measured: row 9"]}
+{"check":"en 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\t4\t0.0 ± 0.5\t0.0 ± 0.5\t0.0 ± 0.5\t84.40 ± 0.05\t4.30 ± 0.05\t0.00 ± 0.25\t\t✕"}
+{"check":"en 390x844 lab part 2: each row shows its set-up (t_mm) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Glass thickness, mm","α, °"],"wantHead":["Glass thickness, mm"],"bad":[],"csvHead":["Glass thickness, mm","α, °"]}
+{"check":"en 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Glass thickness, mm","α, °","σ α, °","β silver, °"],"bad":[]}
+{"check":"en 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 2: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"en 390x844 lab part 2: law 1's plot (s against a, quadratic): the fit prints its output, no verdict","ok":true,"txt":"parabola y = c0 + c1·x + c2·x²: c0 = −0.09 ± 0.22, c1 = 0.134 ± 0.012, c2 = −0.00148 ± 0.00013, x* = 45.3 ± 1.0","res":{"birge":1.762554948788351,"unit":false,"p":0.004817634303038772},"wantLines":[1]}
+{"check":"en 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 2: the plot is drawn","ok":true,"colours":59}
+{"check":"en 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":663.953125,"bottom":707.953125},"bar":{"top":762.625,"bottom":844},"ctl":{"top":419.359375,"bottom":518.546875},"stop":null}
+{"check":"en 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 3: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 69 positions, named for positions (F-L1)","ok":true,"n":69,"max":68,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 lab part 3: at every position the slider's label is «Second candle value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 lab part 3: the readout of the position follows the slider","ok":true,"label":"Second candle 124.0 mm","readout":"124.0 mm"}
+{"check":"en 390x844 lab part 3: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 lab part 3: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"en 390x844 lab part 3: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[90,95.5,101.5,107,112.5,118.5,124],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 390x844 lab part 3: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["2: Measured: row 8","4: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","6: Measured: row 9"]}
+{"check":"en 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\t4\t15\t100.0 ± 0.5\t90.0 ± 0.5\t4.00 ± 0.05\t10.4 ± 1.0\t14.9 ± 1.0\t88.00 ± 0.50\t\t✕"}
+{"check":"en 390x844 lab part 3: each row shows its set-up (t_mm, view_deg) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Plate's thickness, mm","The eye from the plate's normal, °","a, mm"],"wantHead":["Plate's thickness, mm","The eye from the plate's normal, °"],"bad":[],"csvHead":["Plate's thickness, mm","The eye from the plate's normal, °","a, mm"]}
+{"check":"en 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Plate's thickness, mm","The eye from the plate's normal, °","a, mm","σ a, mm"],"bad":[]}
+{"check":"en 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 3: the rows of the plot and the fit chosen by the set-up («view_deg») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 9 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 8 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","k":9,"n":10}
+{"check":"en 390x844 lab part 3: law 1's plot (b against p1, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 101.92 ± 0.52, b = −1.151 ± 0.039","res":{"birge":0.412854399253309,"unit":false,"p":0.9910839615976182},"wantLines":[1]}
+{"check":"en 390x844 lab part 3: law 2's plot (b against p2, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 107.02 ± 0.44, b = −1.156 ± 0.040","res":{"birge":1.426848725211729,"unit":false,"p":0.04688836369577256},"wantLines":[1]}
+{"check":"en 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 3: the plot is drawn","ok":true,"colours":74}
+{"check":"en 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 3 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":282.359375,"bottom":381.546875},"stop":null}
+{"check":"en 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"en 390x844 lab part 4: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 23 positions, named for positions (F-L1)","ok":true,"n":23,"max":22,"play":false,"reset":false,"speed":false,"aria":"The position shown: every step is a computed position"}
+{"check":"en 390x844 lab part 4: at every position the slider's label is «Screen value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"en 390x844 lab part 4: the readout of the position follows the slider","ok":true,"label":"Screen 127.5 mm","readout":"127.5 mm"}
+{"check":"en 390x844 lab part 4: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"en 390x844 lab part 4: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":23}
+{"check":"en 390x844 lab part 4: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[78.5,99.5,101,103,105,106.5,127.5],"mRep":"Row 2 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","nRep":7}
+{"check":"en 390x844 lab part 4: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["1000: Measured: row 8","3000: Row 7 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point","5000: Measured: row 9"]}
+{"check":"en 390x844 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Row 9 replaced: this set-up was already measured at this position; the bench repeats exactly, so a repeat is not a new independent point"}
+{"check":"en 390x844 lab part 4: a reading carries its error","ok":true,"cell":"1\t0\t0\t3,000.0 ± 0.5\t78.50 ± 0.25\t3.126 ± 0.001\t3.125 ± 0.001\t0.000333333 ± 0.000000056\t78.50 ± 0.25\t76.50 ± 0.24\t\t✕"}
+{"check":"en 390x844 lab part 4: each row shows its set-up (iris_mm, tilt) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Iris radius (0: none), mm","Mirror turned by, °","d, mm"],"wantHead":["Iris radius (0: none), mm","Mirror turned by, °"],"bad":[],"csvHead":["Iris radius (0: none), mm","Mirror turned by, °","d, mm"]}
+{"check":"en 390x844 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «,» between the fields, the decimal point (R2-P F18)","ok":true,"bom":true,"head":["Iris radius (0: none), mm","Mirror turned by, °","d, mm","σ d, mm"],"bad":[]}
+{"check":"en 390x844 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"en 390x844 lab part 4: the rows of the plot and the fit chosen by the set-up («iris_mm») and row by row (R2-P F7)","ok":true,"msg1":"The plot and the fit use 9 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","msg2":"The plot and the fit use 8 of 10 rows (the set-up chosen above, the rows ticked «in the fit»)","k":9,"n":10}
+{"check":"en 390x844 lab part 4: law 1's plot (f1 against inv_d, line): the fit prints its output, no verdict","ok":true,"txt":"line y = a + b·x: a = 95.36 ± 0.17, b = 35,310 ± 380","res":{"birge":66.85205088760085,"unit":false,"p":0},"wantLines":[1]}
+{"check":"en 390x844 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"en 390x844 lab part 4: the plot is drawn","ok":true,"colours":86}
+{"check":"en 390x844 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"en 390x844 lab part 4 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":281.953125,"bottom":381.140625},"stop":null}
+{"check":"en 390x844 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"en 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"en 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «disc» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «disc» (EX2): the compound control «kind» names its values","ok":true,"names":["front-surface aluminium","back-silvered glass","gold"]}
+{"check":"en 390x844 explore «disc» (EX2): «kind» = \"silvered\" sets {\"mirror\":\"silvered\"} in the point shown","ok":true,"params":{"bench":"disc","mirror":"silvered","t_mm":4,"alpha":30,"sweep":false,"d_mm":300,"tilt":0,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"mirror":"silvered"}}
+{"check":"en 390x844 explore «disc» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"en 390x844 explore «disc» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «disc» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «disc» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «disc» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «disc» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «disc» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «disc» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «disc» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «disc» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «disc» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «disc» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «plane» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «plane» (EX2): the compound control «plane» names its values","ok":true,"names":["front-surface aluminium","back-silvered, 2 mm glass","back-silvered, 4 mm glass","back-silvered, 6 mm glass"]}
+{"check":"en 390x844 explore «plane» (EX2): «plane» = \"s2\" sets {\"mirror\":\"silvered\",\"t_mm\":2} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"silvered","t_mm":2,"alpha":30,"sweep":false,"d_mm":100,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"coarse","a_mm":100,"view_deg":15},"want":{"mirror":"silvered","t_mm":2}}
+{"check":"en 390x844 explore «plane» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"screen_s":"Screen from the mirror 307.0 mm","light":"Light on the screen 2.723 mlm","s_t":"Image of near-axis rays, in the plane of the tilt −102.52 mm (mirror formula −100.00 mm)","s_front":"Image by the glass's front face −100.0 mm","sep2":"Distance between the two images, across 0.4516 mm"}
+{"check":"en 390x844 explore «plane» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «plane» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «plane» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «plane» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «plane» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «plane» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «plane» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «plane» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «plane» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «plane» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «plane» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 explore «curved» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"en 390x844 explore «curved» (EX2): the compound control «curve» names its values","ok":true,"names":["concave sphere","concave paraboloid","convex sphere"]}
+{"check":"en 390x844 explore «curved» (EX2): «curve» = \"parabolic\" sets {\"mirror\":\"parabolic\"} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"parabolic","t_mm":4,"alpha":30,"sweep":false,"d_mm":300,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"mirror":"parabolic"}}
+{"check":"en 390x844 explore «curved» (EX2): the compound control «setup» names its values","ok":true,"names":["60 mm, the mirror turned by 10°","150 mm, the mirror turned by 10°","200 mm, the mirror turned by 10°","300 mm, the mirror turned by 10°","500 mm, the mirror turned by 10°","300 mm, the mirror straight"]}
+{"check":"en 390x844 explore «curved» (EX2): «setup» = \"d500\" sets {\"d_mm\":500,\"tilt\":10} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"parabolic","t_mm":4,"alpha":30,"sweep":false,"d_mm":500,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"d_mm":500,"tilt":10}}
+{"check":"en 390x844 explore «curved» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"screen_s":"Screen from the mirror 184.0 mm","light":"Light on the screen 1.796 mlm","blur":"Blur of the picture's centre (RMS) 8.389 mm","s_best":"Sharpest image 125.52 mm (mirror formula 125.00 mm)","s_t":"Image of near-axis rays, in the plane of the tilt 122.64 mm (mirror formula 125.00 mm)"}
+{"check":"en 390x844 explore «curved» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"en 390x844 explore «curved» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"en 390x844 explore «curved» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 explore «curved» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 explore «curved» (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 explore «curved» (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 explore «curved» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 explore «curved» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «curved» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 explore «curved» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 explore «curved» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab part 1 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"en 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 2 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"en 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 3 (EX2): the fit «line» of b against p1 on the counted and computed columns","ok":true,"params":{"a":85.60000000000001,"b":-2},"s":{"a":28.013865614489305,"b":1.4577379737113252}}
+{"check":"en 390x844 lab part 3 (EX2): the fit «line» of b against p2 on the counted and computed columns","ok":true,"params":{"a":149.6799239815495,"b":1.7390467707595603},"s":{"a":16.46205310083185,"b":1.1125645493647627}}
+{"check":"en 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"en 390x844 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"en 390x844 lab part 4 (EX2): the fit «line» of f1 against inv_d on the counted and computed columns","ok":true,"params":{"a":123.95968700347933,"b":11491.90116399833},"s":{"a":0.25549201092076473,"b":412.51478669039824}}
+{"check":"en 390x844 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"en 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab (EX2): no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=gold opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"angle","values":{"kind":"gold"},"shown":{"kind":"gold"}},"want":{"kind":"gold"}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=gold&lang=en"}
+{"check":"en 390x844 lab variant gold: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant gold: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant gold: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant gold: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant gold: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant gold: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant gold: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant gold: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant gold: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=thick opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"plate","values":{"t_mm":6,"view_deg":15},"shown":{"view_deg":15,"t_mm":6}},"want":{"t_mm":6}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=thick&lang=en"}
+{"check":"en 390x844 lab variant thick: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant thick: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant thick: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant thick: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant thick: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant thick: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant thick: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant thick: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant thick: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 lab: &variant=grade11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"focal","values":{"d_mm":3000,"iris_mm":12.7,"tilt":0},"shown":{"tilt":0,"iris_mm":12.7,"d_mm":3000}},"want":{"iris_mm":12.7}}
+{"check":"en 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=grade11&lang=en"}
+{"check":"en 390x844 lab variant grade11: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab variant grade11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"en 390x844 lab variant grade11: no Cyrillic in the visible text","ok":true,"sample":""}
+{"check":"en 390x844 lab variant grade11: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 lab variant grade11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"en 390x844 lab variant grade11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"en 390x844 lab variant grade11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"en 390x844 lab variant grade11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"en 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"en 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

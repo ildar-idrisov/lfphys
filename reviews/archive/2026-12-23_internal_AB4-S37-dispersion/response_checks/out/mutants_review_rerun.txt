@@ -1,0 +1,29 @@
+C1   code   killed   a medium line's assumed power | 1 failed, 16 passed in 165.54s (0:02:45) E   AssertionError: assert ({'strong': 1.0, 'medium': 0.5} == {'strong': 1.0, 'medium': 0.2}
+C2   code   killed   the dip's search window | 1 failed, 18 passed in 179.40s (0:02:59) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_pairs_dip_looks_beyond_each_centroid
+C3   code   killed   «Light on the screen» without the ghosts | 1 failed, 14 passed in 152.37s (0:02:32) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_luminous_share_is_weighted_by_the_light
+C4   code   killed   the white light's interpolation grid 32x coarser | 1 failed, 11 passed in 86.08s (0:01:26) E   AssertionError: np.float64(13.257106711141402)
+C5   code   killed   the line images' blend reversed | 1 failed, 30 passed in 192.07s (0:03:12) E   AssertionError: (405.46288181692563, 408.0660774934287, 420.8644050917626)
+C6   code   NOT APPLIED (found 0 times) — white light's ghosts not drawn
+C7   code   killed   the screen's illuminance doubled | 1 failed, 12 passed in 116.87s (0:01:56) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_ledger_closes_and_the_binning_keeps_a_lines_power
+C8   code   killed   the Sun's disc twice as large | 1 failed, 26 passed in 155.47s (0:02:35) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_suns_disc_and_the_skys_solid_angle
+C9   code   killed   the sky's bins' solid angle | 1 failed, 26 passed in 136.74s (0:02:16) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_suns_disc_and_the_skys_solid_angle
+C10  code   killed   sunlight's temperature | 1 failed, 35 passed in 210.14s (0:03:30) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_colours_readme_tables
+C11  code   killed   brightness relative to the filtered white | 1 failed, 35 passed in 174.30s (0:02:54) E   AssertionError: | white | 100 | 100.00 | 100.00 | 100.00 | 100.00 |
+C12  code   killed   the goniometer's yellow line is the other of the pair | 1 failed, 16 passed in 108.27s (0:01:48) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_line_lamps_lines_and_their_assumed_powers
+C13  code   SURVIVED Lab part 1 turns over the shortest lit run | 41 passed, 10 skipped in 204.47s (0:03:24) 
+C14  code   NOT APPLIED (found 0 times) — the interpolation check 100x looser
+C15  code   NOT APPLIED (found 0 times) — the Watch caption's lag
+C16  code   NOT APPLIED (found 0 times) — the Watch caption's two-prism spread
+C17  code   NOT APPLIED (found 0 times) — the sodium lines' weights in the rainbow
+C18  code   killed   the vertical magnification ignored | 1 failed, 15 passed in 113.36s (0:01:53) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_irises_diffraction_is_a_round_pupils
+R1   readme killed   README: N-BK7's spectrum width | 1 failed, 46 passed in 191.24s (0:03:11) E   AssertionError: | 24.8 mm |
+R2   readme killed   README: the white paper's row (lamp) | 1 failed, 35 passed in 170.06s (0:02:50) E   AssertionError: | white | 100 | 19.82 | 20.94 | 0.65 | 88.54 |
+R3   readme killed   README: the white paper's chromaticity | 1 failed, 35 passed in 167.19s (0:02:47) E   AssertionError: x 0.4483, y 0.4105
+R4   readme killed   README: the blue filter's luminous transmittance | 1 failed, 35 passed in 190.42s (0:03:10) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_colours_readme_tables
+R5   readme killed   README: the wall's sensitivity | 1 failed, 25 passed in 120.95s (0:02:00) E   AssertionError: 0.729°
+R6   readme killed   README: the glass bow's share | 1 failed, 25 passed in 145.72s (0:02:25) E   AssertionError: (42.946°, 5.10 %
+R7   readme killed   README: way 1's precision | 1 failed, 46 passed in 191.82s (0:03:11) E   AssertionError: 3.4·10⁻⁵
+R8   readme killed   README: way 3's range | 1 failed, 46 passed in 209.94s (0:03:29) E   AssertionError: 1.23–4.20°
+R9   readme killed   README: part 1's range | 1 failed, 50 passed in 197.26s (0:03:17) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_built_part_1_turns_over_the_lit_angles
+R10  readme killed   README: N-SF11's incidence at the minimum | 1 failed, 20 passed in 125.18s (0:02:05) E   AssertionError: | 1.78472 | 63.17° |
+R11  readme killed   README.ru: N-BK7's spectrum width | 1 failed, 46 passed in 201.66s (0:03:21) E   AssertionError: | 24,8 мм |

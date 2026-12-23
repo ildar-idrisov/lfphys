@@ -483,7 +483,7 @@ VIZ = {
         {"text": T("Halliday, Resnick & Walker, Fundamentals of Physics"), "chapters": "36"},
         {"text": T("Hecht, Optics"), "chapters": "10"},
     ],
-    "related": ["S38"],
+    "related": ["S38", "s38_wave_optics"],
     "recordings": [
         {"id": "double", "preset": "double", "seconds": 20, "fps": 10, "speed": None, "seed": 1, "script": [], "poster": 15},
     ],

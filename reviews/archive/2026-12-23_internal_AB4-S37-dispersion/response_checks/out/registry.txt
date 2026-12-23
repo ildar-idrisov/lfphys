@@ -1,0 +1,16 @@
+gate wait mem=21 load=10 io=0
+........................................................................ [ 18%]
+..F..................................................................... [ 37%]
+........................................................................ [ 56%]
+........................................................................ [ 75%]
+........................................................................ [ 93%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+______________ test_related_links_point_somewhere_and_are_mutual _______________
+tests/test_site_registry.py:189: in test_related_links_point_somewhere_and_are_mutual
+    assert not one_sided, f"one-sided related links (both ends exist): {one_sided}"
+E   AssertionError: one-sided related links (both ends exist): [('s37_dispersion', 'u44_mie_scattering'), ('s37_dispersion', 's36_lenses')]
+E   assert not [('s37_dispersion', 'u44_mie_scattering'), ('s37_dispersion', 's36_lenses')]
+=========================== short test summary info ============================
+FAILED tests/test_site_registry.py::test_related_links_point_somewhere_and_are_mutual
+1 failed, 382 passed in 31.84s

@@ -200,6 +200,13 @@ SMALL = {
     # families' presets run to their end when built)
     "r03_sorkin_plate_2d": {"a": 1.0, "d": 2.5, "w": 1.0, "L": 6.0, "sigma_x": 2.0, "sigma_z": 1.0, "x_free": 7.0,
                             "n_bohm": 100, "n_tracks": 10, "companion": False},
+    # s37 (AB4-b): every preset in the sodium lamp's light, each in its own mode (the turn's 62 angles, the flash, the
+    # slit's axis: their notes «totally reflected inside the prism», «misses the screen» are sent; review AB4-S37 N10);
+    # about 45 s of one CPU (its default in white light, the table's 62 angles, would take about 8 min)
+    "s37_dispersion": {"light": "na"},
+    # s34 (AB4-b): the mirror bench's presets with 512 rays per picture pixel (their atlases' 1152: about 4.5 min of CPU
+    # a world in full)
+    "s34_mirrors": {"quality": "coarse"},
 }
 
 

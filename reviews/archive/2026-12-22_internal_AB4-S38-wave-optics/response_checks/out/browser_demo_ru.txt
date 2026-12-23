@@ -1,0 +1,826 @@
+{"check":"ru s38_wave_optics has its screens, recordings and atlases","ok":true}
+{"check":"ru 1280x800 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Щели","◎ Решётки","◎ Мыльная плёнка","◎ Поляризаторы","✎ Лабораторная работа"],"want":["Наблюдение","Щели","Решётки","Мыльная плёнка","Поляризаторы","Лабораторная работа"]}
+{"check":"ru 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 1280x800 explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 1280x800 explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 1280x800 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"d85_025","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":1,"v":2,"clock":0,"vt":"2 м"}
+{"check":"ru 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[4,0,1,5,5,4,4]}
+{"check":"ru 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 the tab is in the address","ok":true}
+{"check":"ru 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «gratings» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Щели","◎ Решётки","◎ Мыльная плёнка","◎ Поляризаторы","✎ Лабораторная работа"],"want":["Наблюдение","Щели","Решётки","Мыльная плёнка","Поляризаторы","Лабораторная работа"]}
+{"check":"ru 1280x800 «gratings» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 «gratings» explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 1280x800 «gratings» explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 1280x800 «gratings» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «gratings» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «gratings» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 «gratings» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"ld_46998","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «gratings» explore: a refused point says why and ▶ is off","ok":true,"values":{"li":"he_ne","pr":"sine","gr":"ld_46998"},"ref":"LD 469 98 — решётка из алюминиевых штрихов (амплитудная). Что изменить: возьмите штрихи или, для рельефа, решётку 100, 300 или 600 штрихов/мм","want":"LD 469 98 — решётка из алюминиевых штрихов (амплитудная). Что изменить: возьмите штрихи или, для рельефа, решётку 100, 300 или 600 штрихов/мм"}
+{"check":"ru 1280x800 «gratings» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[18,0,0,3,21,21,18,18]}
+{"check":"ru 1280x800 «gratings» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «gratings» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 1280x800 «gratings» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «gratings» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «gratings» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «gratings» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «gratings» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «gratings» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «gratings» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «gratings» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «gratings» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «gratings» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «gratings» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «gratings» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «film» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Щели","◎ Решётки","◎ Мыльная плёнка","◎ Поляризаторы","✎ Лабораторная работа"],"want":["Наблюдение","Щели","Решётки","Мыльная плёнка","Поляризаторы","Лабораторная работа"]}
+{"check":"ru 1280x800 «film» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 1280x800 «film» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 301 positions, named for positions (F-L1)","ok":true,"n":301,"max":300,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 «film» explore: at every position the slider's label is «Толщина плёнки value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 «film» explore: the readout of the position follows the slider","ok":true,"label":"Толщина плёнки 1 500 нм","readout":"1 500 нм"}
+{"check":"ru 1280x800 «film» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 «film» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 «film» explore: a change of «film_angle» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":750,"i":150,"want":150,"t":750}
+{"check":"ru 1280x800 «film» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «film» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «film» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 «film» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"lamp","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «film» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":0,"v":45,"clock":0,"vt":"45°"}
+{"check":"ru 1280x800 «film» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «film» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[0,1,1,0,0,2,3,1,1,0,0]}
+{"check":"ru 1280x800 «film» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «film» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 1 проверк"}
+{"check":"ru 1280x800 «film» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «film» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «film» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «film» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «film» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «film» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «film» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «film» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «film» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «film» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «film» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «film» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «polar» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Щели","◎ Решётки","◎ Мыльная плёнка","◎ Поляризаторы","✎ Лабораторная работа"],"want":["Наблюдение","Щели","Решётки","Мыльная плёнка","Поляризаторы","Лабораторная работа"]}
+{"check":"ru 1280x800 «polar» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 «polar» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 73 positions, named for positions (F-L1)","ok":true,"n":73,"max":72,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 «polar» explore: at every position the slider's label is «Анализатор value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 «polar» explore: the readout of the position follows the slider","ok":true,"label":"Анализатор 360,0°","readout":"360,0°"}
+{"check":"ru 1280x800 «polar» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 «polar» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 «polar» explore: a change of «su» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":180,"i":36,"want":36,"t":180}
+{"check":"ru 1280x800 «polar» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 1280x800 «polar» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «polar» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 «polar» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"three","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «polar» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «polar» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[0,4,4,0,0,4,0,0]}
+{"check":"ru 1280x800 «polar» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «polar» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 1 проверк"}
+{"check":"ru 1280x800 «polar» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «polar» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «polar» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «polar» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «polar» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «polar» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «polar» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «polar» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «polar» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «polar» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «polar» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «polar» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (6 tabs, 4 Explore)","ok":true,"has":true,"shown":false,"value":"slits","on":true,"text":"◎ Исследование: Щели","options":[["slits","◎ Исследование: Щели"],["gratings","◎ Исследование: Решётки"],["film","◎ Исследование: Мыльная плёнка"],["polar","◎ Исследование: Поляризаторы"]],"exTabs":["watch","slits","gratings","film","polar","lab"],"inBar":false,"screen":"slits"}
+{"check":"ru 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"slits","on":true,"text":"◎ Щели","options":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]],"exTabs":["watch","lab"],"inBar":true,"screen":"slits"}
+{"check":"ru 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":1,"want":2,"st1":{"v":2,"shown":2,"live":false,"focus":true},"st2":{"v":1,"shown":1,"live":false}}
+{"check":"ru 1280x800 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 explore (server): an off-grid value (L_m 1.5) is computed live","ok":true,"cpuPt":1}
+{"check":"ru 1280x800 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверки согласуются с законами\n\n✓ картина по интегралу Рэлея — Зоммерфельда\nнаибольшая разница интенсивности в 81 точке экрана между угловым спектром и точным интегралом Рэлея — Зоммерфельда того же поля в ","lp":{"key":"5b74821baa87d517","code":"2939c36f420a","made":"2026-12-22T22:45:11+00:00","source":"cache"}}
+{"check":"ru 1280x800 explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"measured"}
+{"check":"ru 1280x800 explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Исследование: Щели | ◎ Исследование: Решётки | ◎ Исследование: Мыльная плёнка | ◎ Исследование: Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «film» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 «film» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0,"want":45,"st1":{"v":45,"shown":45,"live":false,"focus":true},"st2":{"v":0,"shown":0,"live":false}}
+{"check":"ru 1280x800 «film» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 «film» explore (server): an off-grid value (film_angle 22.5) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 1280x800 «film» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 1 проверка согласуется с законами\n\n✓ Формула Эйри против матриц слоёв\nнаибольшая разница R_s и R_p при 450, 550 и 650 нм и толщинах 5, 300 и 1500 нм между формулой Эйри и характеристическими матрицами\nФизика э","lp":{"key":"7bf071372795c235","code":"2939c36f420a","made":"2026-12-22T22:45:16+00:00","source":"cache"}}
+{"check":"ru 1280x800 «film» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «film» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"measured"}
+{"check":"ru 1280x800 «film» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Исследование: Щели | ◎ Исследование: Решётки | ◎ Исследование: Мыльная плёнка | ◎ Исследование: Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «film» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «film» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «film» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «film» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «film» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «film» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «film» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2}
+{"check":"ru 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"ru 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":6}
+{"check":"ru 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 1280x800 watch: the caption as of chapter 0","ok":true,"got":"Свет лампы проходит поляризатор с вертикальной осью, затем анализатор, который делает оборот за 10 с; люксметр измеряет прошедший свет.","want":"Свет лампы проходит поляризатор с вертикальной осью, затем анализатор, который делает оборот за 10 с; люксметр измеряет прошедший свет."}
+{"check":"ru 1280x800 watch: the caption as of chapter 1","ok":true,"got":"Скрещённые, они пропускают 0,0049 %, а не 0: реальная плёнка пропускает немного света поперёк своей оси.","want":"Скрещённые, они пропускают 0,0049 %, а не 0: реальная плёнка пропускает немного света поперёк своей оси."}
+{"check":"ru 1280x800 watch: the caption as of chapter 2","ok":true,"got":"Снова параллельные, две реальные плёнки пропускают 29,96 % света лампы, а не идеальные 50 %.","want":"Снова параллельные, две реальные плёнки пропускают 29,96 % света лампы, а не идеальные 50 %."}
+{"check":"ru 1280x800 watch: the caption as of chapter 3","ok":true,"got":"Анализатор останавливается скрещённым с поляризатором: почти темно.","want":"Анализатор останавливается скрещённым с поляризатором: почти темно."}
+{"check":"ru 1280x800 watch: the caption as of chapter 4","ok":true,"got":"Между ними под углом 45° вставлена третья плёнка: свет возвращается, 5,72 % (идеальные плёнки: 12,5 %).","want":"Между ними под углом 45° вставлена третья плёнка: свет возвращается, 5,72 % (идеальные плёнки: 12,5 %)."}
+{"check":"ru 1280x800 watch: the caption as of chapter 5","ok":true,"got":"Средняя плёнка вращается: свет наибольший, когда она стоит под 45° к обеим, и гаснет, когда она совпадает с любой из них.","want":"Средняя плёнка вращается: свет наибольший, когда она стоит под 45° к обеим, и гаснет, когда она совпадает с любой из них."}
+{"check":"ru 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 15,00 с · в реальном времени · 15,00 с / 23,95 с"}
+{"check":"ru 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · в реальном времени · 0,00 с / 23,95 с","мир 2,50 с · в реальном времени · 2,50 с / 23,95 с","мир 5,00 с · в реальном времени · 5,00 с / 23,95 с","мир 12,50 с · в реальном времени · 12,50 с / 23,95 с","мир 13,00 с · в реальном времени · 13,00 с / 23,95 с","мир 15,00 с · в реальном времени · 15,00 с / 23,95 с"]}
+{"check":"ru 1280x800 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":50,"after":{"k":57,"playing":true,"btn":"❚❚"},"at":50,"hold":2}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: «More recordings» (none)","skipped":true}
+{"check":"ru 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← Школа\n·\nИнтерференция, дифракция и поляризация света\n▷ Наблюдение\n◎ Щели\n◎ Решётки\n◎ Мыльная плёнка\n◎ Поляризаторы\n✎ Лабораторная работа\nПочему этому можно ве"}
+{"check":"ru 1280x800 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Измерено: строка 1","n0":1}
+{"check":"ru 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 6 positions, named for positions (F-L1)","ok":true,"n":6,"max":5,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 lab part 1: at every position the slider's label is «Расстояние до экрана value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 lab part 1: one set-up measured at 6 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.5,0.6,0.7,0.8,0.9,1],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":6}
+{"check":"ru 1280x800 lab part 1: 4 set-ups measured, one row each","ok":true,"rows":9,"before0":6,"n":4,"said":["ld_46998: Измерено: строка 7","g100: Измерено: строка 8","g300: Строка 6 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","g600: Измерено: строка 9"]}
+{"check":"ru 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Строка 9 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\t300 штрихов/мм\tгелий-неоновый лазер LD 471 830, 632,8 нм\t3,333\t0,500 ± 0,002\t0,5150 ± 0,0005\t97,0 ± 0,5\t193,0 ± 0,5\t0,1904 ± 0,0012\t634,8 ± 4,0\t646,6 ± 4,2\t0,3000\t\t✕"}
+{"check":"ru 1280x800 lab part 1: each row shows its set-up (gl, ll) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Решётка","Лазер","d, мкм"],"wantHead":["Решётка","Лазер"],"bad":[],"csvHead":["Решётка","Лазер","d, мкм"]}
+{"check":"ru 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Решётка","Лазер","d, мкм","σ d, мкм"],"bad":[]}
+{"check":"ru 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («ll») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 9 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 8 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":9,"n":10}
+{"check":"ru 1280x800 lab part 1: law 1's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 1280x800 lab part 1: law 2's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 1280x800 lab part 1: law 3's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 3's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 1280x800 lab part 1: law 4's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 4's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 1: the plot is drawn","ok":true,"colours":73}
+{"check":"ru 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"ru 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"gl","top":51,"bottom":167,"H":800,"seen":true},{"what":"ll","top":181,"bottom":395,"H":800,"seen":true},{"what":"measure","top":415,"bottom":459,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 5 positions, named for positions (F-L1)","ok":true,"n":5,"max":4,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 lab part 2: at every position the slider's label is «Расстояние до экрана value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 lab part 2: one set-up measured at 5 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[1,1.25,1.5,1.75,2],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":5}
+{"check":"ru 1280x800 lab part 2: 4 set-ups measured, one row each","ok":true,"rows":8,"before0":5,"n":4,"said":["d85_025: Измерено: строка 6","d85_050: Строка 5 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","d85_075: Измерено: строка 7","d85_100: Измерено: строка 8"]}
+{"check":"ru 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":8,"rows2":8,"m2":"Строка 8 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\tLD 469 85: две щели на расстоянии 0.50 мм\tдиодный лазер LD 471 791, 635 нм\t0,50\t0,20\t1,000 ± 0,002\t1,00 ± 0,25\t7,50 ± 0,25\t5\t1,500 ± 0,050\t750 ± 25\t500 ± 130\t2,000\t1,500 ± 0,050\t\t✕"}
+{"check":"ru 1280x800 lab part 2: each row shows its set-up (dl, las) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Диафрагма","Лазер","g, мм"],"wantHead":["Диафрагма","Лазер"],"bad":[],"csvHead":["Диафрагма","Лазер","g, мм"]}
+{"check":"ru 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Диафрагма","Лазер","g, мм","σ g, мм"],"bad":[]}
+{"check":"ru 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 2: the rows of the plot and the fit chosen by the set-up («las») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 8 из 9 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 7 из 9 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":8,"n":9}
+{"check":"ru 1280x800 lab part 2: law 1's plot (a against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051","res":{"birge":7.171968529719263,"unit":false,"p":8.645793820176304e-74},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051"}
+{"check":"ru 1280x800 lab part 2: law 2's plot (a against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051","res":{"birge":7.171968529719263,"unit":false,"p":8.645793820176304e-74},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051"}
+{"check":"ru 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 2: the plot is drawn","ok":true,"colours":71}
+{"check":"ru 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"ru 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"dl","top":51,"bottom":265,"H":800,"seen":true},{"what":"las","top":279,"bottom":375,"H":800,"seen":true},{"what":"measure","top":395,"bottom":439,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 3: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 73 positions, named for positions (F-L1)","ok":true,"n":73,"max":72,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 lab part 3: at every position the slider's label is «Анализатор value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 3: the readout of the position follows the slider","ok":true,"label":"Анализатор 360,0°","readout":"360,0°"}
+{"check":"ru 1280x800 lab part 3: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 lab part 3: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 lab part 3: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,60,120,180,240,300,360],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 1280x800 lab part 3: 5 set-ups measured, one row each","ok":true,"rows":11,"before0":7,"n":5,"said":["two: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","three: Измерено: строка 8","brewster: Измерено: строка 9","fifty: Измерено: строка 10","analyser: Измерено: строка 11"]}
+{"check":"ru 1280x800 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":11,"rows2":11,"m2":"Строка 11 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 3: a reading carries its error","ok":true,"cell":"1\tполяризатор и анализатор\tреальные плёнки (типа HN38)\tлампа (2856 K)\t0 ± 1\t29,9620\t1,00000 ± 0,00043\t\t✕"}
+{"check":"ru 1280x800 lab part 3: each row shows its set-up (su, sh, pl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Установка","Плёнки","Свет","α, °"],"wantHead":["Установка","Плёнки","Свет"],"bad":[],"csvHead":["Установка","Плёнки","Свет","α, °"]}
+{"check":"ru 1280x800 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Установка","Плёнки","Свет","α, °"],"bad":[]}
+{"check":"ru 1280x800 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 3: the rows of the plot and the fit chosen by the set-up («sh») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 11 из 12 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 10 из 12 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":11,"n":12}
+{"check":"ru 1280x800 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 3: the plot is drawn","ok":true,"colours":70}
+{"check":"ru 1280x800 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 3: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"ru 1280x800 lab part 3 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"su","top":51,"bottom":278,"H":800,"seen":true},{"what":"sh","top":292,"bottom":369,"H":800,"seen":true},{"what":"pl","top":383,"bottom":479,"H":800,"seen":true},{"what":"measure","top":499,"bottom":543,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «slits» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «slits» (EX2): the compound control «dia» names its values","ok":true,"names":["LD 469 85: две щели на расстоянии 0.25 мм","LD 469 85: две щели на расстоянии 0.50 мм","LD 469 85: две щели на расстоянии 0.75 мм","LD 469 85: две щели на расстоянии 1.00 мм","LD 469 86: 2 щелей на расстоянии 0,25 мм","LD 469 86: 3 щелей на расстоянии 0,25 мм","LD 469 86: 4 щелей на расстоянии 0,25 мм","LD 469 86: 5 щелей на расстоянии 0,25 мм","LD 469 86: 40 щелей на расстоянии 0,25 мм"]}
+{"check":"ru 1280x800 explore «slits» (EX2): «dia» = \"d85_075\" sets {\"diaphragm\":\"d85_075\"} in the point shown","ok":true,"params":{"bench":"slits","laser":"diode","diaphragm":"d85_075","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"diaphragm":"d85_075"}}
+{"check":"ru 1280x800 explore «slits» (EX2): the passport names the parameters «dia» set","ok":true,"setNames":["Диафрагма"],"dr":"унка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nДиафрагма LD 469 85: две щели на расстоянии 0.75 мм (Диафрагма LD 469 85: две щели на расстоянии 0.75 мм), Лазер диодный лазер LD 471 791, 635 нм (Лазер диодный лазер LD 471 791, 635 нм), Расстояние до экрана 1 м\nНомер точки\n8 / 36\nАтлас\nslits · ключ 71e516afcab66cbf\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:34:24 UTC"}
+{"check":"ru 1280x800 explore «slits» (EX2): the compound control «las» names its values","ok":true,"names":["диодный лазер LD 471 791, 635 нм","гелий-неоновый лазер LD 471 830, 632,8 нм"]}
+{"check":"ru 1280x800 explore «slits» (EX2): «las» = \"he_ne\" sets {\"laser\":\"he_ne\"} in the point shown","ok":true,"params":{"bench":"slits","laser":"he_ne","diaphragm":"d85_075","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"laser":"he_ne"}}
+{"check":"ru 1280x800 explore «slits» (EX2): the passport names the parameters «las» set","ok":true,"setNames":["Лазер"],"dr":" между ними ничего не дорисовывается.\n\nТочка\nДиафрагма LD 469 85: две щели на расстоянии 0.75 мм (Диафрагма LD 469 85: две щели на расстоянии 0.75 мм), Лазер гелий-неоновый лазер LD 471 830, 632,8 нм (Лазер гелий-неоновый лазер LD 471 830, 632,8 нм), Расстояние до экрана 1 м\nНомер точки\n10 / 36\nАтлас\nslits · ключ 71e516afcab66cbf\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:34:24 UTC"}
+{"check":"ru 1280x800 explore «slits» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"x1":"Первый максимум рядом с центром 0,91100 мм (λL/g 0,84376 мм)","w_ref":"λL/g 0,8438 мм","x_last":"От центра до последней видимой светлой полосы 8,684 мм","n_last":"Видимых светлых полос с одной стороны 8","I_c":"Ярчайшая точка, от центра открытого пучка 3,066 %","P_pass":"Свет через диафрагму 5,921 %"}
+{"check":"ru 1280x800 explore «slits» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «slits» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «slits» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «slits» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «slits» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «slits» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «slits» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «slits» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «slits» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «slits» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «slits» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «slits» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «gratings» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «gratings» (EX2): the compound control «gr» names its values","ok":true,"names":["LD 469 98: 80 штрихов/см","100 штрихов/мм","300 штрихов/мм","600 штрихов/мм"]}
+{"check":"ru 1280x800 explore «gratings» (EX2): «gr» = \"g600\" sets {\"grating\":\"g600\"} in the point shown","ok":true,"params":{"bench":"grating","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g600","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"grating":"g600"}}
+{"check":"ru 1280x800 explore «gratings» (EX2): the passport names the parameters «gr» set","ok":true,"setNames":["Решётка"],"dr":" не дорисовывается.\n\nТочка\nРешётка 600 штрихов/мм (Решётка 600 штрихов/мм), Профиль решётки алюминиевые штрихи (амплитудная) (Профиль решётки алюминиевые штрихи (амплитудная)), Свет гелий-неоновый лазер LD 471 830, 632,8 нм (Свет гелий-неоновый лазер LD 471 830, 632,8 нм)\nНомер точки\n27 / 36\nАтлас\ngratings · ключ ce5223f34b93581b\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:38:04 UTC"}
+{"check":"ru 1280x800 explore «gratings» (EX2): the compound control «pr» names its values","ok":true,"names":["алюминиевые штрихи (амплитудная)","синусоидальный рельеф (фазовая)","ламельный рельеф (фазовая)"]}
+{"check":"ru 1280x800 explore «gratings» (EX2): «pr» = \"sine\" sets {\"profile\":\"sine\"} in the point shown","ok":true,"params":{"bench":"grating","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g600","profile":"sine","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"profile":"sine"}}
+{"check":"ru 1280x800 explore «gratings» (EX2): the passport names the parameters «pr» set","ok":true,"setNames":["Профиль решётки"],"dr":"го не дорисовывается.\n\nТочка\nРешётка 600 штрихов/мм (Решётка 600 штрихов/мм), Профиль решётки синусоидальный рельеф (фазовая) (Профиль решётки синусоидальный рельеф (фазовая)), Свет гелий-неоновый лазер LD 471 830, 632,8 нм (Свет гелий-неоновый лазер LD 471 830, 632,8 нм)\nНомер точки\n30 / 36\nАтлас\ngratings · ключ ce5223f34b93581b\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:38:04 UTC"}
+{"check":"ru 1280x800 explore «gratings» (EX2): the compound control «li» names its values","ok":true,"names":["гелий-неоновый лазер LD 471 830, 632,8 нм","диодный лазер LD 471 791, 635 нм","лампа (2856 K) через щель"]}
+{"check":"ru 1280x800 explore «gratings» (EX2): «li» = \"diode\" sets {\"light\":\"diode\"} in the point shown","ok":true,"params":{"bench":"grating","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g600","profile":"sine","light":"diode","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"light":"diode"}}
+{"check":"ru 1280x800 explore «gratings» (EX2): the passport names the parameters «li» set","ok":true,"setNames":["Свет"],"dr":"а; между ними ничего не дорисовывается.\n\nТочка\nРешётка 600 штрихов/мм (Решётка 600 штрихов/мм), Профиль решётки синусоидальный рельеф (фазовая) (Профиль решётки синусоидальный рельеф (фазовая)), Свет диодный лазер LD 471 791, 635 нм (Свет диодный лазер LD 471 791, 635 нм)\nНомер точки\n31 / 36\nАтлас\ngratings · ключ ce5223f34b93581b\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:38:04 UTC"}
+{"check":"ru 1280x800 explore «gratings» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"x1":"Порядок +1 от центра 411,9 мм","th1":"Угол порядка +1 22,40°","P0":"Свет в порядке 0 7,754 %","P1":"Свет в порядке +1 37,903 % (теория тонкой решётки 33,856 %)","P1s":"Порядок +1, свет s 40,25 %","P1p":"Порядок +1, свет p 35,56 %","P1_scalar":"Порядок +1 по теории тонкой решётки 33,86 %","n_on":"Порядков на экране 3","x1_400":"Порядок +1 при 400 нм —","x1_700":"Порядок +1 при 700 нм —"}
+{"check":"ru 1280x800 explore «gratings» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «gratings» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «gratings» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «gratings» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «gratings» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «gratings» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «gratings» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «gratings» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «gratings» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «gratings» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «gratings» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «gratings» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «film» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «film» (EX2): the compound control «fl» names its values","ok":true,"names":["дневной свет (6504 K)","лампа (2856 K)"]}
+{"check":"ru 1280x800 explore «film» (EX2): «fl» = \"lamp\" sets {\"film_light\":\"lamp\"} in the point shown","ok":true,"params":{"bench":"film","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"lamp","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"film_light":"lamp"}}
+{"check":"ru 1280x800 explore «film» (EX2): the passport names the parameters «fl» set","ok":true,"setNames":["Свет на плёнке"],"dr":"актеристическими матрицами\nФизика этого мира\nСобытия: 0\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nСвет на плёнке лампа (2856 K) (Свет на плёнке лампа (2856 K)), Угол наблюдения 0°\nНомер точки\n2 / 4\nАтлас\nfilm · ключ d2e33da86768b9eb\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:38:07 UTC"}
+{"check":"ru 1280x800 explore «film» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «film» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «film» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «film» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «film» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «film» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «film» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «film» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «film» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «film» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «film» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «film» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «film» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «polar» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «polar» (EX2): the compound control «su» names its values","ok":true,"names":["поляризатор и анализатор","три плёнки, средняя под 45°","свет, отражённый стеклом под углом Брюстера","свет, отражённый стеклом под 50°","свет прямо на анализатор"]}
+{"check":"ru 1280x800 explore «polar» (EX2): «su» = \"three\" sets {\"setup\":\"three\"} in the point shown","ok":true,"params":{"bench":"polar","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"three","sheet":"hn38","plight":"lamp"},"want":{"setup":"three"}}
+{"check":"ru 1280x800 explore «polar» (EX2): the passport names the parameters «su» set","ok":true,"setNames":["Установка"],"dr":"ждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nУстановка три плёнки, средняя под 45° (Установка три плёнки, средняя под 45°), Плёнки реальные плёнки (типа HN38) (Плёнки реальные плёнки (типа HN38)), Свет лампа (2856 K) (Свет лампа (2856 K))\nНомер точки\n4 / 20\nАтлас\npolar · ключ f523b16b4da24fa9\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:38:24 UTC"}
+{"check":"ru 1280x800 explore «polar» (EX2): the compound control «sh» names its values","ok":true,"names":["реальные плёнки (типа HN38)","идеальные плёнки"]}
+{"check":"ru 1280x800 explore «polar» (EX2): «sh» = \"ideal\" sets {\"sheet\":\"ideal\"} in the point shown","ok":true,"params":{"bench":"polar","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"three","sheet":"ideal","plight":"lamp"},"want":{"sheet":"ideal"}}
+{"check":"ru 1280x800 explore «polar» (EX2): the passport names the parameters «sh» set","ok":true,"setNames":["Плёнки"],"dr":"м при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nУстановка три плёнки, средняя под 45° (Установка три плёнки, средняя под 45°), Плёнки идеальные плёнки (Плёнки идеальные плёнки), Свет лампа (2856 K) (Свет лампа (2856 K))\nНомер точки\n6 / 20\nАтлас\npolar · ключ f523b16b4da24fa9\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:38:24 UTC"}
+{"check":"ru 1280x800 explore «polar» (EX2): the compound control «pl» names its values","ok":true,"names":["лампа (2856 K)","диодный лазер (100 : 1, вертикально)"]}
+{"check":"ru 1280x800 explore «polar» (EX2): «pl» = \"laser\" sets {\"plight\":\"laser\"} in the point shown","ok":true,"params":{"bench":"polar","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"three","sheet":"ideal","plight":"laser"},"want":{"plight":"laser"}}
+{"check":"ru 1280x800 explore «polar» (EX2): the passport names the parameters «pl» set","ok":true,"setNames":["Свет"],"dr":"а — такая точка; между ними ничего не дорисовывается.\n\nТочка\nУстановка три плёнки, средняя под 45° (Установка три плёнки, средняя под 45°), Плёнки идеальные плёнки (Плёнки идеальные плёнки), Свет диодный лазер (100 : 1, вертикально) (Свет диодный лазер (100 : 1, вертикально))\nНомер точки\n7 / 20\nАтлас\npolar · ключ f523b16b4da24fa9\nКод\n2939c36f420a\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-22 22:38:24 UTC"}
+{"check":"ru 1280x800 explore «polar» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"alpha":"Анализатор от вертикали 360,0°","I":"Люксметр за анализатором 24,752 % (с идеальными плёнками 24,752 %)","I_ideal":"То же с идеальными плёнками 24,75 %","I_max":"Наибольший свет за оборот 49,51 %","I_min":"Наименьший свет за оборот 0,00000000 %"}
+{"check":"ru 1280x800 explore «polar» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «polar» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «polar» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «polar» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «polar» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «polar» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «polar» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «polar» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «polar» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «polar» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «polar» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «polar» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":4,"evs":[],"nCk":4,"nEv":0}
+{"check":"ru 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"lam_he_ne","text":"угловой коэффициент зависимости sin θ = x/√(x² + L²) от 1/d, 1/мкм: 0,632816 мкм; наклон sin θ от 1/d: λ — гелий-неоновый лазер LD 471 830, 632,8 нмуравнение решётки d·sin θ = mλ при нормальном падении, m = 1: наклон sin θ от 1/d равен λ = 632,82 нм; x/L вместо sin θ даёт значение на 8,09 % больше при 600 штрихах/мм (θ = 22,31°)"},{"law":"lam_630","text":"угловой коэффициент зависимости sin θ = x/√(x² + L²) от 1/d, 1/мкм: 0,63 мкм; наклон sin θ от 1/d: λ — экземпляр диода, генерирующий на 630 нмуравнение решётки d·sin θ = mλ при нормальном падении, m = 1: наклон sin θ от 1/d равен λ = 630,00 нм; x/L вместо sin θ даёт значение на 8,01 % больше при 600 штрихах/мм (θ = 22,21°)"},{"law":"lam_635","text":"угловой коэффициент зависимости sin θ = x/√(x² + L²) от 1/d, 1/мкм: 0,635 мкм; наклон sin θ от 1/d: λ — экземпляр диода, генерирующий на 635 нмуравнение решётки d·sin θ = mλ при нормальном падении, m = 1: наклон sin θ от 1/d равен λ = 635,00 нм; x/L вместо sin θ даёт значение на 8,16 % больше при 600 штрихах/мм (θ = 22,40°)"}],"want":4}
+{"check":"ru 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line0» of a against inv on the counted and computed columns","ok":true,"params":{"b":0.7863644873003012},"s":{"b":0.006170119639658393}}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line0» of a against inv on the counted and computed columns","ok":true,"params":{"b":0.7863644873003012},"s":{"b":0.006170119639658393}}
+{"check":"ru 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":6,"evs":[],"nCk":6,"nEv":0}
+{"check":"ru 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"young_diode","text":"угловой коэффициент зависимости w/L, мрад от 1/g, 1/мм: 0,635 мкм; наклон w/L от 1/g: λ — диодпериод полос Юнга w = λL/g для двух узких щелей в дальней зоне: у w/L в мрад от 1/g в 1/мм наклон λ = 635,0 нм; рассчитанные максимумы лежат в нескольких процентах от этого там, где их тянет картина одной щели, а пропавшая и неверно учтённая полоса смещает w"},{"law":"young_he_ne","text":"угловой коэффициент зависимости w/L, мрад от 1/g, 1/мм: 0,632816 мкм; наклон w/L от 1/g: λ — He-Neпериод полос Юнга w = λL/g для двух узких щелей в дальней зоне: у w/L в мрад от 1/g в 1/мм наклон λ = 632,8 нм; рассчитанные максимумы лежат в нескольких процентах от этого там, где их тянет картина одной щели, а пропавшая и неверно учтённая полоса смещает w"}],"want":2}
+{"check":"ru 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 3 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":2,"evs":[],"nCk":2,"nEv":0}
+{"check":"ru 1280x800 lab part 3 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"ru 1280x800 lab part 3 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=lambda11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lambda","values":{"gl":"g300","ll":"he_ne"},"shown":{"ll":"he_ne","gl":"g300"}},"want":{"ll":"he_ne"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s38_wave_optics&variant=lambda11&lang=ru"}
+{"check":"ru 1280x800 lab variant lambda11: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant lambda11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant lambda11: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant lambda11: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant lambda11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant lambda11: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant lambda11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant lambda11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant lambda11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant lambda11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=diode11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lambda","values":{"gl":"g300","ll":"d640"},"shown":{"ll":"d640","gl":"g300"}},"want":{"ll":"d640"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s38_wave_optics&variant=diode11&lang=ru"}
+{"check":"ru 1280x800 lab variant diode11: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant diode11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant diode11: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant diode11: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant diode11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant diode11: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant diode11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant diode11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant diode11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant diode11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"ru task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"ru task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"ru task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Приборы: Надпись на решётке: её период — цена деления 0,001 мкм; значение точное: как указывает производитель; Рулетка: от поверхности решётки до экрана — цена деления 0,001 м, погрешность ±0,002 м (рулетка, натянутая вдоль стенда: около 2 мм); Шкала скамьи: от метки рейтера до экрана — цена деления"}
+{"check":"ru worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[16,16,16],"want":16}
+{"check":"ru task sheet: no Latin unit or raw id in the Russian text (F7)","ok":true,"sample":""}
+{"check":"ru task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"ru worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet part stack","sheet part stack","sheet part"]}
+{"check":"ru worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"ru worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Рассчитано для этого стенда\n\nСобственные значения мира для этого стенда, по его законам: то, к чему приводит измерение, сделанное правильным путём. Их видит каждый в панели лабораторной работы «Почему этому можно верить».\n\nДлина волны лазера\nугловой коэффициент зависимости sin θ = x/√(x² + L²) от 1/","nLaws":6}
+{"check":"ru worksheet variant lambda11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant lambda11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant lambda11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n11 класс: длина волны лазера с помощью решётки (lambda11)\n11 класс: даёт ли этот диодный лазер 635 нм? (diode11)\n11 класс: закон Малюса (malus1"}
+{"check":"ru task sheet variant lambda11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Лазер гелий-неоновый лазер LD 471 830, 632,8 нм"],"miss":[],"head":"Вариант: 11 класс: длина волны лазера с помощью решётки"}
+{"check":"ru worksheet variant diode11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant diode11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant diode11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n11 класс: длина волны лазера с помощью решётки (lambda11)\n11 класс: даёт ли этот диодный лазер 635 нм? (diode11)\n11 класс: закон Малюса (malus1"}
+{"check":"ru task sheet variant diode11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Лазер диодный LD 471 791, этот экземпляр — 640 нм"],"miss":[],"head":"Вариант: 11 класс: даёт ли этот диодный лазер 635 нм?"}
+{"check":"ru worksheet variant malus11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part","over":0}]}
+{"check":"ru worksheet variant malus11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant malus11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n11 класс: длина волны лазера с помощью решётки (lambda11)\n11 класс: даёт ли этот диодный лазер 635 нм? (diode11)\n11 класс: закон Малюса (malus1"}
+{"check":"ru task sheet variant malus11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":[],"miss":[],"head":"Вариант: 11 класс: закон Малюса"}
+{"check":"ru worksheet: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Щели","✎ Лабораторная работа"],"want":["Наблюдение","Щели","Лабораторная работа"]}
+{"check":"ru 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 390x844 explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 390x844 explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"d85_025","playing":false,"pressed":"true"}
+{"check":"ru 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":1,"v":2,"clock":0,"vt":"2 м"}
+{"check":"ru 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[4,0,1,5,5,4,4]}
+{"check":"ru 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 the tab is in the address","ok":true}
+{"check":"ru 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «gratings» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Решётки","✎ Лабораторная работа"],"want":["Наблюдение","Решётки","Лабораторная работа"]}
+{"check":"ru 390x844 «gratings» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 «gratings» explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 390x844 «gratings» explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 390x844 «gratings» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «gratings» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «gratings» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 «gratings» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"ld_46998","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «gratings» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «gratings» explore: a refused point says why and ▶ is off","ok":true,"values":{"li":"he_ne","pr":"sine","gr":"ld_46998"},"ref":"LD 469 98 — решётка из алюминиевых штрихов (амплитудная). Что изменить: возьмите штрихи или, для рельефа, решётку 100, 300 или 600 штрихов/мм","want":"LD 469 98 — решётка из алюминиевых штрихов (амплитудная). Что изменить: возьмите штрихи или, для рельефа, решётку 100, 300 или 600 штрихов/мм"}
+{"check":"ru 390x844 «gratings» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[18,0,0,3,21,21,18,18]}
+{"check":"ru 390x844 «gratings» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «gratings» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 390x844 «gratings» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «gratings» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «gratings» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «gratings» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «gratings» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «gratings» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «gratings» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «gratings» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «gratings» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «gratings» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «gratings» the tab is in the address","ok":true}
+{"check":"ru 390x844 «gratings» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «film» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Мыльная плёнка","✎ Лабораторная работа"],"want":["Наблюдение","Мыльная плёнка","Лабораторная работа"]}
+{"check":"ru 390x844 «film» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 390x844 «film» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 301 positions, named for positions (F-L1)","ok":true,"n":301,"max":300,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «film» explore: at every position the slider's label is «Толщина плёнки value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «film» explore: the readout of the position follows the slider","ok":true,"label":"Толщина плёнки 1 500 нм","readout":"1 500 нм"}
+{"check":"ru 390x844 «film» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «film» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 «film» explore: a change of «film_angle» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":750,"i":150,"want":150,"t":750}
+{"check":"ru 390x844 «film» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «film» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «film» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 «film» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"lamp","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «film» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":0,"v":45,"clock":0,"vt":"45°"}
+{"check":"ru 390x844 «film» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «film» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «film» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[0,1,1,0,0,2,3,1,1,0,0]}
+{"check":"ru 390x844 «film» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «film» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 1 проверк"}
+{"check":"ru 390x844 «film» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «film» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «film» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «film» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «film» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «film» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «film» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «film» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «film» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «film» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «film» the tab is in the address","ok":true}
+{"check":"ru 390x844 «film» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «polar» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Поляризаторы","✎ Лабораторная работа"],"want":["Наблюдение","Поляризаторы","Лабораторная работа"]}
+{"check":"ru 390x844 «polar» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 «polar» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 73 positions, named for positions (F-L1)","ok":true,"n":73,"max":72,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «polar» explore: at every position the slider's label is «Анализатор value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «polar» explore: the readout of the position follows the slider","ok":true,"label":"Анализатор 360,0°","readout":"360,0°"}
+{"check":"ru 390x844 «polar» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «polar» explore: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 «polar» explore: a change of «su» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":180,"i":36,"want":36,"t":180}
+{"check":"ru 390x844 «polar» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «polar» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «polar» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 «polar» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"three","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «polar» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «polar» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «polar» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[0,4,4,0,0,4,0,0]}
+{"check":"ru 390x844 «polar» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «polar» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 1 проверк"}
+{"check":"ru 390x844 «polar» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «polar» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «polar» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «polar» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «polar» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «polar» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «polar» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «polar» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «polar» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «polar» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «polar» the tab is in the address","ok":true}
+{"check":"ru 390x844 «polar» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 390x844 F3-1: the Explore screens fold into the select at 390 px (6 tabs, 4 Explore)","ok":true,"has":true,"shown":true,"value":"slits","on":true,"text":"◎ Щели","options":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]],"exTabs":["watch","lab"],"inBar":true,"screen":"slits"}
+{"check":"ru 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]],"want":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]]}
+{"check":"ru 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"slits","on":true,"text":"◎ Щели","options":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]],"exTabs":["watch","lab"],"inBar":true,"screen":"slits"}
+{"check":"ru 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"gratings","on":true,"text":"◎ Решётки","options":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]],"exTabs":["watch","lab"],"inBar":true,"screen":"gratings"}
+{"check":"ru 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":75.236328125,"box":149}
+{"check":"ru 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Исследование","options":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"ru 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"gratings","on":true,"text":"◎ Решётки","options":[["slits","◎ Щели"],["gratings","◎ Решётки"],["film","◎ Мыльная плёнка"],["polar","◎ Поляризаторы"]],"exTabs":["watch","lab"],"inBar":true,"screen":"gratings"}
+{"check":"ru 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"gratings","on":true,"text":"◎ Исследование: Решётки","options":[["slits","◎ Исследование: Щели"],["gratings","◎ Исследование: Решётки"],["film","◎ Исследование: Мыльная плёнка"],["polar","◎ Исследование: Поляризаторы"]],"exTabs":["watch","slits","gratings","film","polar","lab"],"inBar":false,"screen":"gratings"}
+{"check":"ru 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":1,"want":2,"st1":{"v":2,"shown":2,"live":false,"focus":true},"st2":{"v":1,"shown":1,"live":false}}
+{"check":"ru 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 explore (server): an off-grid value (L_m 1.5) is computed live","ok":true,"cpuPt":1}
+{"check":"ru 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверки согласуются с законами\n\n✓ картина по интегралу Рэлея — Зоммерфельда\nнаибольшая разница интенсивности в 81 точке экрана между угловым спектром и точным интегралом Рэлея — Зоммерфельда того же поля в ","lp":{"key":"5b74821baa87d517","code":"2939c36f420a","made":"2026-12-22T22:45:11+00:00","source":"cache"}}
+{"check":"ru 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «film» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 «film» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0,"want":45,"st1":{"v":45,"shown":45,"live":false,"focus":true},"st2":{"v":0,"shown":0,"live":false}}
+{"check":"ru 390x844 «film» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 «film» explore (server): an off-grid value (film_angle 22.5) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 390x844 «film» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 1 проверка согласуется с законами\n\n✓ Формула Эйри против матриц слоёв\nнаибольшая разница R_s и R_p при 450, 550 и 650 нм и толщинах 5, 300 и 1500 нм между формулой Эйри и характеристическими матрицами\nФизика э","lp":{"key":"7bf071372795c235","code":"2939c36f420a","made":"2026-12-22T22:45:16+00:00","source":"cache"}}
+{"check":"ru 390x844 «film» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «film» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «film» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «film» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «film» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «film» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «film» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «film» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «film» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «film» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2}
+{"check":"ru 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"ru 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":6}
+{"check":"ru 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 390x844 watch: the caption as of chapter 0","ok":true,"got":"Свет лампы проходит поляризатор с вертикальной осью, затем анализатор, который делает оборот за 10 с; люксметр измеряет прошедший свет.","want":"Свет лампы проходит поляризатор с вертикальной осью, затем анализатор, который делает оборот за 10 с; люксметр измеряет прошедший свет."}
+{"check":"ru 390x844 watch: the caption as of chapter 1","ok":true,"got":"Скрещённые, они пропускают 0,0049 %, а не 0: реальная плёнка пропускает немного света поперёк своей оси.","want":"Скрещённые, они пропускают 0,0049 %, а не 0: реальная плёнка пропускает немного света поперёк своей оси."}
+{"check":"ru 390x844 watch: the caption as of chapter 2","ok":true,"got":"Снова параллельные, две реальные плёнки пропускают 29,96 % света лампы, а не идеальные 50 %.","want":"Снова параллельные, две реальные плёнки пропускают 29,96 % света лампы, а не идеальные 50 %."}
+{"check":"ru 390x844 watch: the caption as of chapter 3","ok":true,"got":"Анализатор останавливается скрещённым с поляризатором: почти темно.","want":"Анализатор останавливается скрещённым с поляризатором: почти темно."}
+{"check":"ru 390x844 watch: the caption as of chapter 4","ok":true,"got":"Между ними под углом 45° вставлена третья плёнка: свет возвращается, 5,72 % (идеальные плёнки: 12,5 %).","want":"Между ними под углом 45° вставлена третья плёнка: свет возвращается, 5,72 % (идеальные плёнки: 12,5 %)."}
+{"check":"ru 390x844 watch: the caption as of chapter 5","ok":true,"got":"Средняя плёнка вращается: свет наибольший, когда она стоит под 45° к обеим, и гаснет, когда она совпадает с любой из них.","want":"Средняя плёнка вращается: свет наибольший, когда она стоит под 45° к обеим, и гаснет, когда она совпадает с любой из них."}
+{"check":"ru 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 15,00 с · в реальном времени · 15,00 с / 23,95 с"}
+{"check":"ru 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · в реальном времени · 0,00 с / 23,95 с","мир 2,50 с · в реальном времени · 2,50 с / 23,95 с","мир 5,00 с · в реальном времени · 5,00 с / 23,95 с","мир 12,50 с · в реальном времени · 12,50 с / 23,95 с","мир 13,00 с · в реальном времени · 13,00 с / 23,95 с","мир 15,00 с · в реальном времени · 15,00 с / 23,95 с"]}
+{"check":"ru 390x844 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":50,"after":{"k":57,"playing":true,"btn":"❚❚"},"at":50,"hold":2}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: «More recordings» (none)","skipped":true}
+{"check":"ru 390x844 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Измерено: строка 1","n0":1}
+{"check":"ru 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 6 positions, named for positions (F-L1)","ok":true,"n":6,"max":5,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 1: at every position the slider's label is «Расстояние до экрана value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 1: one set-up measured at 6 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.5,0.6,0.7,0.8,0.9,1],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":6}
+{"check":"ru 390x844 lab part 1: 4 set-ups measured, one row each","ok":true,"rows":9,"before0":6,"n":4,"said":["ld_46998: Измерено: строка 7","g100: Измерено: строка 8","g300: Строка 6 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","g600: Измерено: строка 9"]}
+{"check":"ru 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Строка 9 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\t300 штрихов/мм\tгелий-неоновый лазер LD 471 830, 632,8 нм\t3,333\t0,500 ± 0,002\t0,5150 ± 0,0005\t97,0 ± 0,5\t193,0 ± 0,5\t0,1904 ± 0,0012\t634,8 ± 4,0\t646,6 ± 4,2\t0,3000\t\t✕"}
+{"check":"ru 390x844 lab part 1: each row shows its set-up (gl, ll) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Решётка","Лазер","d, мкм"],"wantHead":["Решётка","Лазер"],"bad":[],"csvHead":["Решётка","Лазер","d, мкм"]}
+{"check":"ru 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Решётка","Лазер","d, мкм","σ d, мкм"],"bad":[]}
+{"check":"ru 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 1: the rows of the plot and the fit chosen by the set-up («ll») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 9 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 8 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":9,"n":10}
+{"check":"ru 390x844 lab part 1: law 1's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 390x844 lab part 1: law 2's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 390x844 lab part 1: law 3's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 3's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 390x844 lab part 1: law 4's plot (s against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080","res":{"birge":0.45252387896372587,"unit":false,"p":0.9901679738678896},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 4's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,63239 ± 0,00080"}
+{"check":"ru 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 1: the plot is drawn","ok":true,"colours":70}
+{"check":"ru 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 1 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":380},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":381.046875,"bottom":497.015625},"stop":null}
+{"check":"ru 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 5 positions, named for positions (F-L1)","ok":true,"n":5,"max":4,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 2: at every position the slider's label is «Расстояние до экрана value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 2: one set-up measured at 5 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[1,1.25,1.5,1.75,2],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":5}
+{"check":"ru 390x844 lab part 2: 4 set-ups measured, one row each","ok":true,"rows":8,"before0":5,"n":4,"said":["d85_025: Измерено: строка 6","d85_050: Строка 5 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","d85_075: Измерено: строка 7","d85_100: Измерено: строка 8"]}
+{"check":"ru 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":8,"rows2":8,"m2":"Строка 8 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\tLD 469 85: две щели на расстоянии 0.50 мм\tдиодный лазер LD 471 791, 635 нм\t0,50\t0,20\t1,000 ± 0,002\t1,00 ± 0,25\t7,50 ± 0,25\t5\t1,500 ± 0,050\t750 ± 25\t500 ± 130\t2,000\t1,500 ± 0,050\t\t✕"}
+{"check":"ru 390x844 lab part 2: each row shows its set-up (dl, las) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Диафрагма","Лазер","g, мм"],"wantHead":["Диафрагма","Лазер"],"bad":[],"csvHead":["Диафрагма","Лазер","g, мм"]}
+{"check":"ru 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Диафрагма","Лазер","g, мм","σ g, мм"],"bad":[]}
+{"check":"ru 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 2: the rows of the plot and the fit chosen by the set-up («las») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 8 из 9 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 7 из 9 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":8,"n":9}
+{"check":"ru 390x844 lab part 2: law 1's plot (a against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051","res":{"birge":7.171968529719263,"unit":false,"p":8.645793820176304e-74},"wantLines":[1]}
+{"check":"ru 390x844 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051"}
+{"check":"ru 390x844 lab part 2: law 2's plot (a against inv, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051","res":{"birge":7.171968529719263,"unit":false,"p":8.645793820176304e-74},"wantLines":[1]}
+{"check":"ru 390x844 lab part 2: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 0,7795 ± 0,0051"}
+{"check":"ru 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 2: the plot is drawn","ok":true,"colours":71}
+{"check":"ru 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":380},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":381.453125,"bottom":556.203125},"stop":null}
+{"check":"ru 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 3: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 73 positions, named for positions (F-L1)","ok":true,"n":73,"max":72,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 3: at every position the slider's label is «Анализатор value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 3: the readout of the position follows the slider","ok":true,"label":"Анализатор 360,0°","readout":"360,0°"}
+{"check":"ru 390x844 lab part 3: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 3: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 3: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,60,120,180,240,300,360],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 390x844 lab part 3: 5 set-ups measured, one row each","ok":true,"rows":11,"before0":7,"n":5,"said":["two: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","three: Измерено: строка 8","brewster: Измерено: строка 9","fifty: Измерено: строка 10","analyser: Измерено: строка 11"]}
+{"check":"ru 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":11,"rows2":11,"m2":"Строка 11 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\tполяризатор и анализатор\tреальные плёнки (типа HN38)\tлампа (2856 K)\t0 ± 1\t29,9620\t1,00000 ± 0,00043\t\t✕"}
+{"check":"ru 390x844 lab part 3: each row shows its set-up (su, sh, pl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Установка","Плёнки","Свет","α, °"],"wantHead":["Установка","Плёнки","Свет"],"bad":[],"csvHead":["Установка","Плёнки","Свет","α, °"]}
+{"check":"ru 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Установка","Плёнки","Свет","α, °"],"bad":[]}
+{"check":"ru 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 3: the rows of the plot and the fit chosen by the set-up («sh») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 11 из 12 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 10 из 12 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":11,"n":12}
+{"check":"ru 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 3: the plot is drawn","ok":true,"colours":73}
+{"check":"ru 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 3 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":380},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":380.640625,"bottom":505.015625},"stop":null}
+{"check":"ru 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «slits» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «slits» (EX2): the compound control «dia» names its values","ok":true,"names":["LD 469 85: две щели на расстоянии 0.25 мм","LD 469 85: две щели на расстоянии 0.50 мм","LD 469 85: две щели на расстоянии 0.75 мм","LD 469 85: две щели на расстоянии 1.00 мм","LD 469 86: 2 щелей на расстоянии 0,25 мм","LD 469 86: 3 щелей на расстоянии 0,25 мм","LD 469 86: 4 щелей на расстоянии 0,25 мм","LD 469 86: 5 щелей на расстоянии 0,25 мм","LD 469 86: 40 щелей на расстоянии 0,25 мм"]}
+{"check":"ru 390x844 explore «slits» (EX2): «dia» = \"d85_075\" sets {\"diaphragm\":\"d85_075\"} in the point shown","ok":true,"params":{"bench":"slits","laser":"diode","diaphragm":"d85_075","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"diaphragm":"d85_075"}}
+{"check":"ru 390x844 explore «slits» (EX2): the compound control «las» names its values","ok":true,"names":["диодный лазер LD 471 791, 635 нм","гелий-неоновый лазер LD 471 830, 632,8 нм"]}
+{"check":"ru 390x844 explore «slits» (EX2): «las» = \"he_ne\" sets {\"laser\":\"he_ne\"} in the point shown","ok":true,"params":{"bench":"slits","laser":"he_ne","diaphragm":"d85_075","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"laser":"he_ne"}}
+{"check":"ru 390x844 explore «slits» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"x1":"Первый максимум рядом с центром 0,91100 мм (λL/g 0,84376 мм)","w_ref":"λL/g 0,8438 мм","x_last":"От центра до последней видимой светлой полосы 8,684 мм","n_last":"Видимых светлых полос с одной стороны 8","I_c":"Ярчайшая точка, от центра открытого пучка 3,066 %","P_pass":"Свет через диафрагму 5,921 %"}
+{"check":"ru 390x844 explore «slits» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «slits» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «slits» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «slits» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «slits» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «slits» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «slits» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «slits» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «slits» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «slits» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «slits» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «slits» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «gratings» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «gratings» (EX2): the compound control «gr» names its values","ok":true,"names":["LD 469 98: 80 штрихов/см","100 штрихов/мм","300 штрихов/мм","600 штрихов/мм"]}
+{"check":"ru 390x844 explore «gratings» (EX2): «gr» = \"g600\" sets {\"grating\":\"g600\"} in the point shown","ok":true,"params":{"bench":"grating","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g600","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"grating":"g600"}}
+{"check":"ru 390x844 explore «gratings» (EX2): the compound control «pr» names its values","ok":true,"names":["алюминиевые штрихи (амплитудная)","синусоидальный рельеф (фазовая)","ламельный рельеф (фазовая)"]}
+{"check":"ru 390x844 explore «gratings» (EX2): «pr» = \"sine\" sets {\"profile\":\"sine\"} in the point shown","ok":true,"params":{"bench":"grating","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g600","profile":"sine","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"profile":"sine"}}
+{"check":"ru 390x844 explore «gratings» (EX2): the compound control «li» names its values","ok":true,"names":["гелий-неоновый лазер LD 471 830, 632,8 нм","диодный лазер LD 471 791, 635 нм","лампа (2856 K) через щель"]}
+{"check":"ru 390x844 explore «gratings» (EX2): «li» = \"diode\" sets {\"light\":\"diode\"} in the point shown","ok":true,"params":{"bench":"grating","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g600","profile":"sine","light":"diode","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"light":"diode"}}
+{"check":"ru 390x844 explore «gratings» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"x1":"Порядок +1 от центра 411,9 мм","th1":"Угол порядка +1 22,40°","P0":"Свет в порядке 0 7,754 %","P1":"Свет в порядке +1 37,903 % (теория тонкой решётки 33,856 %)","P1s":"Порядок +1, свет s 40,25 %","P1p":"Порядок +1, свет p 35,56 %","P1_scalar":"Порядок +1 по теории тонкой решётки 33,86 %","n_on":"Порядков на экране 3","x1_400":"Порядок +1 при 400 нм —","x1_700":"Порядок +1 при 700 нм —"}
+{"check":"ru 390x844 explore «gratings» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «gratings» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «gratings» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «gratings» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «gratings» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «gratings» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «gratings» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «gratings» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «gratings» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «gratings» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «gratings» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «gratings» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «film» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «film» (EX2): the compound control «fl» names its values","ok":true,"names":["дневной свет (6504 K)","лампа (2856 K)"]}
+{"check":"ru 390x844 explore «film» (EX2): «fl» = \"lamp\" sets {\"film_light\":\"lamp\"} in the point shown","ok":true,"params":{"bench":"film","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"lamp","film_angle":0,"setup":"two","sheet":"hn38","plight":"lamp"},"want":{"film_light":"lamp"}}
+{"check":"ru 390x844 explore «film» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 390x844 explore «film» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «film» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «film» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «film» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «film» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «film» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «film» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «film» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «film» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «film» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «film» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «film» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «polar» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «polar» (EX2): the compound control «su» names its values","ok":true,"names":["поляризатор и анализатор","три плёнки, средняя под 45°","свет, отражённый стеклом под углом Брюстера","свет, отражённый стеклом под 50°","свет прямо на анализатор"]}
+{"check":"ru 390x844 explore «polar» (EX2): «su» = \"three\" sets {\"setup\":\"three\"} in the point shown","ok":true,"params":{"bench":"polar","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"three","sheet":"hn38","plight":"lamp"},"want":{"setup":"three"}}
+{"check":"ru 390x844 explore «polar» (EX2): the compound control «sh» names its values","ok":true,"names":["реальные плёнки (типа HN38)","идеальные плёнки"]}
+{"check":"ru 390x844 explore «polar» (EX2): «sh» = \"ideal\" sets {\"sheet\":\"ideal\"} in the point shown","ok":true,"params":{"bench":"polar","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"three","sheet":"ideal","plight":"lamp"},"want":{"sheet":"ideal"}}
+{"check":"ru 390x844 explore «polar» (EX2): the compound control «pl» names its values","ok":true,"names":["лампа (2856 K)","диодный лазер (100 : 1, вертикально)"]}
+{"check":"ru 390x844 explore «polar» (EX2): «pl» = \"laser\" sets {\"plight\":\"laser\"} in the point shown","ok":true,"params":{"bench":"polar","laser":"diode","diaphragm":"d85_050","L_m":1,"positions":"one","grating":"g300","profile":"lines","light":"he_ne","diode_nm":635,"film_light":"daylight","film_angle":0,"setup":"three","sheet":"ideal","plight":"laser"},"want":{"plight":"laser"}}
+{"check":"ru 390x844 explore «polar» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"alpha":"Анализатор от вертикали 360,0°","I":"Люксметр за анализатором 24,752 % (с идеальными плёнками 24,752 %)","I_ideal":"То же с идеальными плёнками 24,75 %","I_max":"Наибольший свет за оборот 49,51 %","I_min":"Наименьший свет за оборот 0,00000000 %"}
+{"check":"ru 390x844 explore «polar» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «polar» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «polar» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «polar» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «polar» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «polar» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «polar» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «polar» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «polar» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «polar» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «polar» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «polar» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line0» of s against inv on the counted and computed columns","ok":true,"params":{"b":0.6320161195699766},"s":{"b":0.001047200770083487}}
+{"check":"ru 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 2 (EX2): the fit «line0» of a against inv on the counted and computed columns","ok":true,"params":{"b":0.7863644873003012},"s":{"b":0.006170119639658393}}
+{"check":"ru 390x844 lab part 2 (EX2): the fit «line0» of a against inv on the counted and computed columns","ok":true,"params":{"b":0.7863644873003012},"s":{"b":0.006170119639658393}}
+{"check":"ru 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=lambda11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lambda","values":{"gl":"g300","ll":"he_ne"},"shown":{"ll":"he_ne","gl":"g300"}},"want":{"ll":"he_ne"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s38_wave_optics&variant=lambda11&lang=ru"}
+{"check":"ru 390x844 lab variant lambda11: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant lambda11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant lambda11: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant lambda11: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant lambda11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant lambda11: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant lambda11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant lambda11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant lambda11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant lambda11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=diode11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lambda","values":{"gl":"g300","ll":"d640"},"shown":{"ll":"d640","gl":"g300"}},"want":{"ll":"d640"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s38_wave_optics&variant=diode11&lang=ru"}
+{"check":"ru 390x844 lab variant diode11: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant diode11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant diode11: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Щели | ◎ Решётки | ◎ Мыльная плёнка | ◎ Поляризаторы | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant diode11: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant diode11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant diode11: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant diode11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant diode11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant diode11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant diode11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

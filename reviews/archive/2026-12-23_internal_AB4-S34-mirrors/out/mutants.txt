@@ -1,0 +1,27 @@
+M01 the slit 2.2 mm: killed | 1 failed, 26 passed in 14.77s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_ways_of_the_angle - assert...
+M02 a ghost counted as the silver's ray: killed | 1 failed, 4 passed in 0.74s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_disc_against_closed_forms[0.0-silvered]
+M03 the film a quarter wave: killed | 1 failed, 26 passed in 14.95s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_ways_of_the_angle - Assert...
+M04 the face reading from the direction: killed | 1 failed, 24 passed in 14.55s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_disc_world_and_its_sweep
+M05 the smallest blur refined at 0.1 mm: SURVIVED | 29 passed, 10 skipped in 95.90s (0:01:35) | 
+M06 no Richardson step: killed | 1 failed, 15 passed in 1.10s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_near_pole_images_against_the_mirror_formula_and_coddington[concave-300.0-0.0]
+M07 the lightbox margin beyond the picture: SURVIVED | 29 passed, 10 skipped in 95.60s (0:01:35) | 
+M08 the direct-light test needs 10 mm along the axis: SURVIVED | 29 passed, 10 skipped in 95.11s (0:01:35) | 
+M09 spots without cos at the picture: SURVIVED | 29 passed, 10 skipped in 95.44s (0:01:35) | 
+M10 the eyes 20 mm apart: SURVIVED | 29 passed, 10 skipped in 95.68s (0:01:35) | 
+M11 the back image by the second inner reflection: SURVIVED | 29 passed, 10 skipped in 95.47s (0:01:35) | 
+M12 the far picture at 10 m: SURVIVED | 29 passed, 10 skipped in 97.13s (0:01:37) | 
+M13 the law check cannot fail: SURVIVED | 29 passed, 10 skipped in 99.68s (0:01:39) | 
+M14 the flash caption's gap: SURVIVED | 29 passed, 10 skipped in 98.54s (0:01:38) | 
+M15 the lamp at 3200 K: killed | 1 failed, 1 passed in 0.74s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_picture_is_s36_s - Ass...
+M16 the meter reads 560 nm only: killed | 1 failed, 26 passed in 15.51s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_ways_of_the_angle - Assert...
+M17 the near-pole rays 10x farther out: killed | 1 failed, 17 passed in 1.12s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_near_pole_images_against_the_mirror_formula_and_coddington[convex-150.0-10.0]
+M18 the card half as large in the spots' shadow: SURVIVED | 29 passed, 10 skipped in 99.22s (0:01:39) | 
+M19 the edge reading: the farther edge: killed | 1 failed, 26 passed in 15.31s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_ways_of_the_angle - assert...
+M20 the lab references swapped: SURVIVED | 29 passed, 10 skipped in 96.68s (0:01:36) | 
+M21 the iris at the mirror's pole: SURVIVED | 29 passed, 10 skipped in 98.83s (0:01:38) | 
+M22 the screens' sampling check cannot fail: SURVIVED | 29 passed, 10 skipped in 96.79s (0:01:36) | 
+M23 the Airy check cannot fail: SURVIVED | 29 passed, 10 skipped in 95.56s (0:01:35) | 
+M24 the strip's rays per pixel 512 in the atlas: SURVIVED | 29 passed, 10 skipped in 95.37s (0:01:35) | 
+M25 the plane's resolution: always 64: SURVIVED | 29 passed, 10 skipped in 95.44s (0:01:35) | 
+M26 the near-axis images' sagittal pair across the tilt dropped: killed | 1 failed, 16 passed in 1.11s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_near_pole_images_against_the_mirror_formula_and_coddington[concave-300.0-10.0]
+done

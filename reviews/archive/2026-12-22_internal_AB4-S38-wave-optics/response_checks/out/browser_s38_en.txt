@@ -1,0 +1,46 @@
+{"check":"en 1280x800 watch: no caption covers a sheet or the plot; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 1280x800: the tabs in the language","ok":true,"tabs":["▷ Watch","◎ Explore","◎ Explore: Slits","◎ Explore: Gratings","◎ Explore: Soap film","◎ Explore: Polarisers","◎ Slits","◎ Gratings","◎ Soap film","◎ Polarisers","✎ Lab work"]}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 slits: at every computed point the bench's parts inside its box, the plot inside its own","ok":true,"n":36,"bad":[],"nbad":0}
+{"check":"en 1280x800 slits: every refused set-up says why","ok":true,"refusedSaid":0}
+{"check":"en 1280x800 slits: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 slits: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 gratings: at every computed point the bench's parts inside its box, the plot inside its own","ok":true,"n":30,"bad":[],"nbad":0}
+{"check":"en 1280x800 gratings: every refused set-up says why","ok":true,"refusedSaid":6}
+{"check":"en 1280x800 gratings: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 gratings: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 film: at every computed point and position the bench inside its box, the plot inside its own","ok":true,"n":4,"bad":[],"nbad":0}
+{"check":"en 1280x800 film: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 film: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 polar: at every computed point and position the bench inside its box, the plot inside its own, the points up to the angle shown","ok":true,"n":20,"bad":[],"nbad":0}
+{"check":"en 1280x800 polar: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 polar: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800 lab: every part opens and draws its bench (grating, slits, polar)","ok":true,"kinds":["grating","slits","polar"]}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":1280,"W":1280,"wide":[]}
+{"check":"en 1280x800: no page error","ok":true,"errs":[]}
+{"check":"en 390x844 watch: no caption covers a sheet or the plot; the bench and the plot inside their boxes","ok":true,"bad":[]}
+{"check":"en 390x844: the tabs in the language","ok":true,"tabs":["▷ Watch","◎ Explore","◎ Slits","◎ Gratings","◎ Soap film","◎ Polarisers","◎ Slits","◎ Gratings","◎ Soap film","◎ Polarisers","✎ Lab work"]}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 slits: at every computed point the bench's parts inside its box, the plot inside its own","ok":true,"n":36,"bad":[],"nbad":0}
+{"check":"en 390x844 slits: every refused set-up says why","ok":true,"refusedSaid":0}
+{"check":"en 390x844 slits: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 slits: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 gratings: at every computed point the bench's parts inside its box, the plot inside its own","ok":true,"n":30,"bad":[],"nbad":0}
+{"check":"en 390x844 gratings: every refused set-up says why","ok":true,"refusedSaid":6}
+{"check":"en 390x844 gratings: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 gratings: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 film: at every computed point and position the bench inside its box, the plot inside its own","ok":true,"n":4,"bad":[],"nbad":0}
+{"check":"en 390x844 film: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 film: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 polar: at every computed point and position the bench inside its box, the plot inside its own, the points up to the angle shown","ok":true,"n":20,"bad":[],"nbad":0}
+{"check":"en 390x844 polar: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 polar: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844 lab: every part opens and draws its bench (grating, slits, polar)","ok":true,"kinds":["grating","slits","polar"]}
+{"check":"en 390x844 lab (phone): the view, the step's control and «Measure» on the screen together","ok":true,"H":844,"canvas":{"top":49,"bottom":429},"measure":{"top":718.625,"bottom":762.625},"ctl":{"top":614.765625,"bottom":711.140625}}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: no text out of its box (the controls, the readouts, the buttons)","ok":true,"sw":390,"W":390,"wide":[]}
+{"check":"en 390x844: no page error","ok":true,"errs":[]}
+all passed

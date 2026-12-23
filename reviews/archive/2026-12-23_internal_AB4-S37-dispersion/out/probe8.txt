@@ -1,0 +1,4 @@
+== 8. the interpolated place against direct traces (mm; half a bin is 0.025)
+   schott_n_sf66 at 74.04°: 395 nm: dark; 475 nm: -3.2175; 485 nm: +0.2773; 505 nm: -0.0166; 655 nm: -0.0000
+   schott_n_sf11 at 52.00°: 535 nm: +2.6056; 545 nm: -0.1310; 575 nm: +0.0776; 705 nm: -0.0000
+   schott_n_bk7 at 30.00°: 425 nm: +0.3000; 435 nm: +0.6128; 585 nm: +0.0000

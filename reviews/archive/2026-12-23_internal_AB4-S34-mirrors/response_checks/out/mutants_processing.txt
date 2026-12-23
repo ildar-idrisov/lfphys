@@ -1,0 +1,15 @@
+P01 (M09's successor) no cos at the picture in the exact weight: killed | 1 failed, 31 passed in 5.65s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_spots_weight_is_the_projected_solid_angle[concave]
+P02 (F-4 undone) the weight without the surface's slope: killed | 1 failed, 31 passed in 5.53s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_spots_weight_is_the_projected_solid_angle[concave]
+P03 (F-1 undone) the last lit position taken for the sharpest: SURVIVED | 54 passed, 11 skipped in 182.98s (0:03:02) | 
+P04 (F-1) the refined minimum at the stop kept: SURVIVED | 54 passed, 11 skipped in 173.26s (0:02:53) | 
+P05 (F-2 undone) the estimate a constant 60 positions: killed | 1 failed, 42 passed in 19.91s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_a_live_point_is_sized_by_its_own_positions
+P06 (F-2) no cap on the positions: killed | 1 failed, 42 passed in 20.78s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_a_live_point_is_sized_by_its_own_positions
+P07 (F-3) the dark strip not recognised: killed | 1 failed, 44 passed in 22.98s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_a_strip_run_straight_and_turned[0.0-True]
+P08 (F-9) the glass plate's back-face ray inside the glass not «main»: killed | 1 failed, 38 passed in 18.89s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_disc_s_segment_groups
+P09 (F-3) the drawn rays' card half as large: killed | 1 failed, 44 passed in 22.78s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_a_strip_run_straight_and_turned[0.0-True]
+P10 (F-17) the golden section finds the narrowest gap: killed | 1 failed, 48 passed in 86.38s (0:01:26) | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_widest_gap - assert (3...
+P11 (F-1) the reason «end» for a stop: killed | 1 failed, 26 passed in 3.48s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_lightbox_cut_bites - A...
+P13 (F-3) the Airy check on a dark strip: SURVIVED | 54 passed, 11 skipped in 173.47s (0:02:53) | 
+P14 (F-3) the sharpest place compared with the formula on a dark strip: killed | 1 failed, 44 passed in 22.64s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_a_strip_run_straight_and_turned[0.0-True]
+P12 (F-3) the readouts of a dark strip kept: killed | 1 failed, 41 passed in 18.81s | FAILED s34_mirrors/tests/test_s34_mirrors.py::test_the_readouts_say_why_they_are_empty
+done 2026-12-23T08:42:24+02:00

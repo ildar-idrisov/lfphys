@@ -1,0 +1,62 @@
+{"check":"en 1280x800 prism at the first position: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 prism at the first position: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,538.6999999999999,573],"close":[546.6999999999999,8,931,573],"screen":[8,581,931,691]}
+{"check":"en 1280x800 prism at the first position: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 1280x800 prism at the first position: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 prism at the middle position: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 prism at the middle position: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,538.6999999999999,573],"close":[546.6999999999999,8,931,573],"screen":[8,581,931,691]}
+{"check":"en 1280x800 prism at the middle position: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 1280x800 prism at the middle position: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 prism at the last position: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 prism at the last position: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,538.6999999999999,573],"close":[546.6999999999999,8,931,573],"screen":[8,581,931,691]}
+{"check":"en 1280x800 prism at the last position: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 1280x800 prism at the last position: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 colours: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 colours: swatches, spectra drawn inside the canvas","ok":true,"swatches":[10,14,480,193],"spectra":[10,200,929,739]}
+{"check":"en 1280x800 colours: swatches, spectra clear of each other","ok":true,"pairs":[]}
+{"check":"en 1280x800 colours: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 rainbow: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 rainbow: sky, strip drawn inside the canvas","ok":true,"sky":[10,24,929,513.5],"strip":[10,669,929,739]}
+{"check":"en 1280x800 rainbow: sky, strip clear of each other","ok":true,"pairs":[]}
+{"check":"en 1280x800 rainbow: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 lab: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,538.6999999999999,564],"close":[546.6999999999999,8,931,564],"screen":[8,572,931,682]}
+{"check":"en 1280x800 lab: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 1280x800 lab: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 watch: no caption over the bench, the prism or the screen's image","ok":true,"bad":[],"captions":4}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"en 1280x800 watch: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,538.6999999999999,395],"close":[546.6999999999999,8,931,395],"screen":[8,403,931,513]}
+{"check":"en 1280x800 watch: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 1280x800 watch: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 1280x800 no page error","ok":true,"errs":[]}
+{"check":"en 390x844 prism at the first position: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 prism at the first position: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,382,147],"close":[8,155,382,294],"screen":[8,302,382,372]}
+{"check":"en 390x844 prism at the first position: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 390x844 prism at the first position: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 prism at the middle position: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 prism at the middle position: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,382,147],"close":[8,155,382,294],"screen":[8,302,382,372]}
+{"check":"en 390x844 prism at the middle position: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 390x844 prism at the middle position: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 prism at the last position: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 prism at the last position: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,382,147],"close":[8,155,382,294],"screen":[8,302,382,372]}
+{"check":"en 390x844 prism at the last position: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 390x844 prism at the last position: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 colours: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 colours: swatches, spectra drawn inside the canvas","ok":true,"swatches":[10,14,380.00000000000006,159.66666666666669],"spectra":[10,166.66666666666669,380,370]}
+{"check":"en 390x844 colours: swatches, spectra clear of each other","ok":true,"pairs":[]}
+{"check":"en 390x844 colours: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 rainbow: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 rainbow: sky, strip drawn inside the canvas","ok":true,"sky":[10,24,380,239],"strip":[10,301.6,380,370]}
+{"check":"en 390x844 rainbow: sky, strip clear of each other","ok":true,"pairs":[]}
+{"check":"en 390x844 rainbow: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 lab: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,382,147],"close":[8,155,382,294],"screen":[8,302,382,372]}
+{"check":"en 390x844 lab: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 390x844 lab: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 lab: the view, a control and «Measure» on the screen together","ok":true,"view":true,"measure":true,"control":true}
+{"check":"en 390x844 watch: no caption over the bench, the prism or the screen's image","ok":true,"bad":[],"captions":4}
+{"check":"en 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"en 390x844 watch: bench, close, screen drawn inside the canvas","ok":true,"bench":[8,8,382,147],"close":[8,155,382,294],"screen":[8,302,382,372]}
+{"check":"en 390x844 watch: bench, close, screen clear of each other","ok":true,"pairs":[]}
+{"check":"en 390x844 watch: every label of the canvas inside it","ok":true,"out":[]}
+{"check":"en 390x844 no page error","ok":true,"errs":[]}
+all passed

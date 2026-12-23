@@ -1,0 +1,19 @@
+(A) concave sphere R 200, picture 300 mm, turned 10°
+  Coddington s_t 146.608, s_s 153.498; mirror formula 150.000
+  own rays: sharpest (RMS) 149.817, narrowest along 146.469, across 153.379   [README: 149.80, 146.46, 153.38]
+  with the world's weight |D·e_z|: RMS 149.807, along 146.456, across 153.373
+
+(B) Lab part 3: the picture 3 m away
+  iris  0.0, tilt  0.0: near-axis 103.448/103.448 (diff 0.000); RMS best 102.941 (near-axis − best 0.508; world weight 0.508); along 102.941, across 102.941 (across − along 0.000)
+  iris 12.7, tilt  0.0: near-axis 103.448/103.448 (diff 0.000); RMS best 103.323 (near-axis − best 0.126; world weight 0.126); along 103.323, across 103.323 (across − along 0.000)
+  iris  0.0, tilt 10.0: near-axis 101.823/105.100 (diff 3.277); RMS best 102.956 (near-axis − best -1.133; world weight -1.120); along 101.336, across 104.631 (across − along 3.295)
+  iris 12.7, tilt 10.0: near-axis 101.823/105.100 (diff 3.277); RMS best 103.429 (near-axis − best -1.605; world weight -1.603); along 101.781, across 105.014 (across − along 3.233)
+  marginal ray at h = 25.4: crosses the axis at 102.6875 (LSA 0.7608 mm; 2/3 of it 0.5072)
+  marginal ray at h = 12.7: crosses the axis at 103.2598 (LSA 0.1885 mm; 2/3 of it 0.1257)
+
+(C) the picture 10 km away: sharpest (RMS) 99.456 mm   [README/drawer: 99.46]
+
+(D) the back-silvered plate, picture 100 mm, turned 10°: images by near-pole rays (own Snell)
+  t 2 mm: front image s_t -100.0000; silver s_t -102.5152, s_s -102.5611 (farther by 2.515 mm tangential, 2.561 sagittal; paraxial normal 2t/n 2.624); across 0.4516 mm
+  t 4 mm: front image s_t -100.0000; silver s_t -105.0303, s_s -105.1222 (farther by 5.030 mm tangential, 5.122 sagittal; paraxial normal 2t/n 5.247); across 0.9032 mm
+  t 6 mm: front image s_t -100.0000; silver s_t -107.5455, s_s -107.6834 (farther by 7.545 mm tangential, 7.683 sagittal; paraxial normal 2t/n 7.871); across 1.3548 mm

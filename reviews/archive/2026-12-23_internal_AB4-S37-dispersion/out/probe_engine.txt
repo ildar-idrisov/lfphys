@@ -1,0 +1,35 @@
+== 1. N-SF66, 435.8 nm, by the world's chief ray
+   incidence 75°: fate trapped; last segment's turn from +z 164.15°
+   incidence 79°: fate trapped; last segment's turn from +z 168.67°
+   incidence 80°: fate missed; last segment's turn from +z 106.40°
+   incidence 82°: fate missed; last segment's turn from +z 105.02°
+   incidence 85°: fate missed; last segment's turn from +z 105.63°
+== 2. the slit's place
+   sio2_malitson: z_slit -1002.27 mm; before the lens's middle 942.27 mm
+   schott_n_bk7: z_slit -1003.33 mm; before the lens's middle 943.33 mm
+   schott_n_f2: z_slit -1005.10 mm; before the lens's middle 945.10 mm
+   schott_n_sf11: z_slit -1007.68 mm; before the lens's middle 947.68 mm
+   schott_n_sf66: z_slit -1009.66 mm; before the lens's middle 949.66 mm
+== 3. Watch «newton»: the violet's lag
+   chief rays: 16.20 ps (u 54.691 / -8.504 mm)
+   violet: the arrival map at its chief point 2052.2230 mm; earliest within ±0.35 mm 2052.1932 mm
+   red: the arrival map at its chief point 2048.2776 mm; earliest within ±0.35 mm 2048.2693 mm
+   arrival map: violet after red 13.16 ps at the chief points, 13.09 ps by the earliest within ±0.35 mm
+== 4. «Light on the screen»: V only (the world) against radiance × V
+   schott_n_bk7 lamp: the world's 81.08 %; weighted by the light 81.12 %
+   schott_n_sf11 lamp: the world's 66.07 %; weighted by the light 66.46 %
+   schott_n_sf66 lamp: the world's 43.95 %; weighted by the light 45.88 %
+   schott_n_sf66 hg: the world's 45.95 %; weighted by the light 44.57 %
+   schott_n_bk7 hg: the world's 81.14 %; weighted by the light 81.14 %
+== 5. white light at total-reflection edges: shares traced every 1 nm against the 10 nm nodes
+   schott_n_bk7 at incidence 30.00°: light reaches the screen at 420-780 nm (1 nm), the world draws 420-780 nm (10 nm nodes); luminous flux on the screen: traced 654.2, the world's blend 654.1 (-0.0 %)
+      chief rays at the ends: 420 nm trapped; 420 nm trapped; 780 nm u 200.5; 780 nm u 200.5
+   sio2_malitson at incidence 26.00°: light reaches the screen at 380-780 nm (1 nm), the world draws 380-780 nm (10 nm nodes); luminous flux on the screen: traced 779.8, the world's blend 779.8 (-0.0 %)
+      chief rays at the ends: 380 nm missed; 380 nm missed; 780 nm u 196.4; 780 nm u 196.4
+   schott_n_sf66 at incidence 74.04°: light reaches the screen at 469-780 nm (1 nm), the world draws 470-780 nm (10 nm nodes); luminous flux on the screen: traced 671, the world's blend 670.6 (-0.1 %)
+      chief rays at the ends: 469 nm trapped; 470 nm trapped; 780 nm u -85.0; 780 nm u -85.0
+   schott_n_sf11 at incidence 52.00°: light reaches the screen at 529-780 nm (1 nm), the world draws 530-780 nm (10 nm nodes); luminous flux on the screen: traced 394, the world's blend 393.7 (-0.1 %)
+      chief rays at the ends: 529 nm trapped; 530 nm trapped; 780 nm u 46.1; 780 nm u 46.1
+== 6. the slit image's horizontal size: d line, slit 0.5 mm, its centroid shift per mm of the slit
+   schott_n_bk7: horizontal magnification 1.1337; vertical (world) 1.1412
+   schott_n_sf66: horizontal magnification 1.1177; vertical (world) 1.1299

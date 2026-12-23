@@ -155,7 +155,9 @@ jobs:
         # "s3 s4" (s32_ac_filter, s36_lenses, s46_oscillating_circuit; s46's tests without recordings about 7 min of
         # one CPU, EX4 W46); u45, u46 are in "u4", r14 in "r1", r01 and r03 (RB1; their tests without recordings about
         # 3.3 min each) in "r0"; the AB4-a worlds (2026-12-21): s04_circular_motion with tests/ in "tests s0",
-        # s11_satellites and s12_oscillations in "s1 s2" (their tests without recordings about 2.4 and 4.5 min of one CPU)
+        # s11_satellites and s12_oscillations in "s1 s2" (their tests without recordings about 2.4 and 4.5 min of one CPU);
+        # the AB4-b worlds (2026-12-23): s34_mirrors, s37_dispersion and s38_wave_optics in "s3 s4" (their tests without
+        # recordings about 3, 4 and 0.5 min of one CPU)
         shard: ["tests s0", "s1 s2", "s3 s4", "u3", "u4 r0 r1 p0"]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
@@ -316,13 +318,14 @@ jobs:
       # stale one fails; review R-W, W-4; STATUS V57 (i)) run them on the recordings this build takes, after the merge
       # (moved here from the record job on 2026-12-20: a split world is whole only here; option C); each one's env var
       # names the folder. A world not in rec/ is left to the check.
-      - name: The built worlds' own tests of their recordings and atlases (r01, r03, r14, s04, s11, s12; seconds)
+      - name: The built worlds' own tests of their recordings and atlases (r01, r03, r14, s04, s11, s12, s34, s37, s38; seconds)
         if: ${{ !cancelled() }}
         run: |
           rc=0
           for spec in r01_ab_switch_2d:LFVIZ_R01_ATLAS r03_sorkin_plate_2d:LFVIZ_R03_ATLAS \
                       r14_long_circuit:LFVIZ_R14_ATLAS s04_circular_motion:LFVIZ_S04_ATLAS \
-                      s11_satellites:LFVIZ_S11_ATLAS s12_oscillations:LFVIZ_S12_ATLAS; do
+                      s11_satellites:LFVIZ_S11_ATLAS s12_oscillations:LFVIZ_S12_ATLAS \
+                      s34_mirrors:LFVIZ_S34_ATLAS s37_dispersion:LFVIZ_S37_ATLAS s38_wave_optics:LFVIZ_S38_ATLAS; do
             world=${spec%%:*}
             var=${spec#*:}
             if [ ! -f "rec/$world/index.json" ]; then

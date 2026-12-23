@@ -1,0 +1,372 @@
+{"check":"ru s34_mirrors has its screens, recordings and atlases","ok":true}
+{"check":"ru 390x844 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Закон отражения","✎ Лабораторная работа"],"want":["Наблюдение","Закон отражения","Лабораторная работа"]}
+{"check":"ru 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"8","step":"1"}]}
+{"check":"ru 390x844 explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 390x844 explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 390x844 circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 explore: an overlay toggles (rays)","ok":true}
+{"check":"ru 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"silvered","playing":false,"pressed":"true"}
+{"check":"ru 390x844 explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":30,"v":40,"clock":0,"vt":"40°"}
+{"check":"ru 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,12,13,4,4,3,3]}
+{"check":"ru 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 the tab is in the address","ok":true}
+{"check":"ru 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «plane» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Плоское зеркало","✎ Лабораторная работа"],"want":["Наблюдение","Плоское зеркало","Лабораторная работа"]}
+{"check":"ru 390x844 «plane» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"}]}
+{"check":"ru 390x844 «plane» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 10 positions, named for positions (F-L1)","ok":true,"n":10,"max":9,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «plane» explore: at every position the slider's label is «Экран value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «plane» explore: the readout of the position follows the slider","ok":true,"label":"Экран 307,0 мм","readout":"307,0 мм"}
+{"check":"ru 390x844 «plane» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «plane» explore: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":10}
+{"check":"ru 390x844 «plane» explore: a change of «d_mm» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":67,"i":4,"want":4,"t":67}
+{"check":"ru 390x844 «plane» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «plane» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «plane» explore: an overlay toggles (rays)","ok":true}
+{"check":"ru 390x844 «plane» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"s2","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «plane» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":100,"v":200,"clock":0,"vt":"200 мм"}
+{"check":"ru 390x844 «plane» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «plane» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «plane» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[1,0,0,1,1,4,5,2,2,1,1]}
+{"check":"ru 390x844 «plane» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «plane» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 390x844 «plane» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «plane» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «plane» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «plane» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «plane» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «plane» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «plane» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «plane» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «plane» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «plane» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «plane» the tab is in the address","ok":true}
+{"check":"ru 390x844 «plane» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «curved» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Вогнутое и выпуклое","✎ Лабораторная работа"],"want":["Наблюдение","Вогнутое и выпуклое","Лабораторная работа"]}
+{"check":"ru 390x844 «curved» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 «curved» explore: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 32 positions, named for positions (F-L1)","ok":true,"n":32,"max":31,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 «curved» explore: at every position the slider's label is «Экран value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 «curved» explore: the readout of the position follows the slider","ok":true,"label":"Экран 209,0 мм","readout":"209,0 мм"}
+{"check":"ru 390x844 «curved» explore: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 «curved» explore: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":32}
+{"check":"ru 390x844 «curved» explore: a change of «curve» opens the new point at its position nearest the one shown (F-L1)","ok":true,"t0":148,"i":15,"want":15,"t":148}
+{"check":"ru 390x844 «curved» circuit: no schematic on this screen","skipped":true}
+{"check":"ru 390x844 «curved» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «curved» explore: an overlay toggles (rays)","ok":true}
+{"check":"ru 390x844 «curved» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"parabolic","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «curved» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «curved» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «curved» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,9,9,3,3,9,3,3]}
+{"check":"ru 390x844 «curved» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «curved» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 5 проверо"}
+{"check":"ru 390x844 «curved» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «curved» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «curved» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «curved» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «curved» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «curved» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «curved» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «curved» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «curved» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «curved» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «curved» the tab is in the address","ok":true}
+{"check":"ru 390x844 «curved» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 390x844 F3-1: the Explore screens fold into the select at 390 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":true,"value":"disc","on":true,"text":"◎ Закон отражения","options":[["disc","◎ Закон отражения"],["plane","◎ Плоское зеркало"],["curved","◎ Вогнутое и выпуклое"]],"exTabs":["watch","lab"],"inBar":true,"screen":"disc"}
+{"check":"ru 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["disc","◎ Закон отражения"],["plane","◎ Плоское зеркало"],["curved","◎ Вогнутое и выпуклое"]],"want":[["disc","◎ Закон отражения"],["plane","◎ Плоское зеркало"],["curved","◎ Вогнутое и выпуклое"]]}
+{"check":"ru 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"disc","on":true,"text":"◎ Закон отражения","options":[["disc","◎ Закон отражения"],["plane","◎ Плоское зеркало"],["curved","◎ Вогнутое и выпуклое"]],"exTabs":["watch","lab"],"inBar":true,"screen":"disc"}
+{"check":"ru 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"plane","on":true,"text":"◎ Плоское зеркало","options":[["disc","◎ Закон отражения"],["plane","◎ Плоское зеркало"],["curved","◎ Вогнутое и выпуклое"]],"exTabs":["watch","lab"],"inBar":true,"screen":"plane"}
+{"check":"ru 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":133.669921875,"box":149}
+{"check":"ru 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Исследование","options":[["disc","◎ Закон отражения"],["plane","◎ Плоское зеркало"],["curved","◎ Вогнутое и выпуклое"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"ru 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"plane","on":true,"text":"◎ Плоское зеркало","options":[["disc","◎ Закон отражения"],["plane","◎ Плоское зеркало"],["curved","◎ Вогнутое и выпуклое"]],"exTabs":["watch","lab"],"inBar":true,"screen":"plane"}
+{"check":"ru 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"plane","on":true,"text":"◎ Исследование: Плоское зеркало","options":[["disc","◎ Исследование: Закон отражения"],["plane","◎ Исследование: Плоское зеркало"],["curved","◎ Исследование: Вогнутое и выпуклое"]],"exTabs":["watch","disc","plane","curved","lab"],"inBar":false,"screen":"plane"}
+{"check":"ru 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":10,"want":20,"st1":{"v":20,"shown":20,"live":false,"focus":true},"st2":{"v":10,"shown":10,"live":false}}
+{"check":"ru 390x844 explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 explore (server): an off-grid value (alpha 15) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 390x844 explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверки согласуются с законами\n\n✓ учёт света\nбаланс трассировки: испущенный свет минус ушедший, поглощённый и оказавшийся ниже порога, по 20 испущенным лучам\n✓ угол отражения: прослеженное направление\nнапра","lp":{"key":"27b9c5a15ef90d88","code":"c88042a8157a","made":"2026-12-23T07:26:12+00:00","source":"cache"}}
+{"check":"ru 390x844 explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «plane» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 «plane» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":100,"want":200,"st1":{"v":200,"shown":200,"live":false,"focus":true},"st2":{"v":100,"shown":100,"live":false}}
+{"check":"ru 390x844 «plane» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 «plane» explore (server): an off-grid value (d_mm 150) is computed live","ok":true,"cpuPt":206}
+{"check":"ru 390x844 «plane» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверки согласуются с законами\n\n✓ изображение приосевых лучей: формула зеркала\nпары точных лучей у полюса, их пересечения, экстраполированные к полюсу, против 1/d + 1/d′ = 2/R (плоское зеркало: d′ = −d); дл","lp":{"key":"619d3c8c7725f0cd","code":"c88042a8157a","made":"2026-12-23T07:27:11+00:00","source":"cache"}}
+{"check":"ru 390x844 «plane» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «plane» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «plane» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «plane» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «plane» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «plane» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «plane» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «plane» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «plane» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «plane» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2.5}
+{"check":"ru 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"ru 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 390x844 watch: the caption as of chapter 0","ok":true,"got":"Осветитель вспыхивает: короткий импульс света бежит вдоль луча к зеркалу в центре шайбы.","want":"Осветитель вспыхивает: короткий импульс света бежит вдоль луча к зеркалу в центре шайбы."}
+{"check":"ru 390x844 watch: the caption as of chapter 1","ok":true,"got":"Передняя грань стекла сразу отражает 5,4 %; остальной свет входит в стекло и идёт в нём медленнее.","want":"Передняя грань стекла сразу отражает 5,4 %; остальной свет входит в стекло и идёт в нём медленнее."}
+{"check":"ru 390x844 watch: the caption as of chapter 2","ok":true,"got":"Серебро за стеклом отражает главный луч: он выходит в 2,96 мм от первого и на 37 пс позже.","want":"Серебро за стеклом отражает главный луч: он выходит в 2,96 мм от первого и на 37 пс позже."}
+{"check":"ru 390x844 watch: the caption as of chapter 3","ok":true,"got":"Внутри стекла свет отражается снова и снова: всё более слабые лучи, каждый дальше в сторону. Каждый луч уходит под тем же углом, под которым свет пришёл.","want":"Внутри стекла свет отражается снова и снова: всё более слабые лучи, каждый дальше в сторону. Каждый луч уходит под тем же углом, под которым свет пришёл."}
+{"check":"ru 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 540 пс · замедление ×3,3·10¹⁰ · 18,00 с / 27,95 с"}
+{"check":"ru 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0 пс · замедление ×3,3·10¹⁰ · 0,00 с / 27,95 с","мир 345 пс · замедление ×3,3·10¹⁰ · 11,50 с / 27,95 с","мир 420 пс · замедление ×3,3·10¹⁰ · 14,00 с / 27,95 с","мир 540 пс · замедление ×3,3·10¹⁰ · 18,00 с / 27,95 с","мир 838,5 пс · замедление ×3,3·10¹⁰ · 27,95 с / 27,95 с","мир 0 пс · замедление ×1,3·10¹¹ · 0,00 с / 27,95 с"]}
+{"check":"ru 390x844 watch: a caption's hold (none declared)","skipped":true}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: «More recordings» (none)","skipped":true}
+{"check":"ru 390x844 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← Школа\nЗеркала: закон отражения, плоские и сферические зеркала\n▷ Наблюдение\n◎ Исследование\n◎ Закон отражения\n◎ Плоское зеркало\n◎ Вогнутое и выпуклое\n✎ Лаборато"}
+{"check":"ru 390x844 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Измерено: строка 1","n0":1}
+{"check":"ru 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 9 positions, named for positions (F-L1)","ok":true,"n":9,"max":8,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 1: at every position the slider's label is «Угол падения value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 1: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,30,40,50,70,80],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 390x844 lab part 1: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["al: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","silvered: Измерено: строка 8","gold: Измерено: строка 9"]}
+{"check":"ru 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Строка 9 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\tалюминиевое с внешним покрытием\t0,0 ± 0,5\t0,0 ± 0,5\t1,0 ± 0,5\t90,0 ± 0,5\t91,30 ± 0,05\t\t✕"}
+{"check":"ru 390x844 lab part 1: each row shows its set-up (kind) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Зеркало","α, °"],"wantHead":["Зеркало"],"bad":[],"csvHead":["Зеркало","α, °"]}
+{"check":"ru 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Зеркало","α, °","σ α, °","β, °"],"bad":[]}
+{"check":"ru 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 1: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"ru 390x844 lab part 1: law 1's plot (b against a, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0028 ± 0,0041","res":{"birge":0.4412143482941499,"unit":false,"p":0.9917138107875259},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,0028 ± 0,0041"}
+{"check":"ru 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 1: the plot is drawn","ok":true,"colours":64}
+{"check":"ru 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 1 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":663.953125,"bottom":707.953125},"bar":{"top":762.625,"bottom":844},"ctl":{"top":420.046875,"bottom":516.421875},"stop":null}
+{"check":"ru 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 9 positions, named for positions (F-L1)","ok":true,"n":9,"max":8,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 2: at every position the slider's label is «Угол падения value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 2: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,30,40,50,70,80],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 390x844 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["2: Измерено: строка 8","4: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","6: Измерено: строка 9"]}
+{"check":"ru 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Строка 9 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\t4\t0,0 ± 0,5\t0,0 ± 0,5\t0,0 ± 0,5\t84,40 ± 0,05\t4,30 ± 0,05\t0,00 ± 0,25\t\t✕"}
+{"check":"ru 390x844 lab part 2: each row shows its set-up (t_mm) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Толщина стекла, мм","α, °"],"wantHead":["Толщина стекла, мм"],"bad":[],"csvHead":["Толщина стекла, мм","α, °"]}
+{"check":"ru 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Толщина стекла, мм","α, °","σ α, °","β серебро, °"],"bad":[]}
+{"check":"ru 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 2: rows of the fit by the set-up (no set-up control besides the measured one)","skipped":true}
+{"check":"ru 390x844 lab part 2: law 1's plot (s against a, quadratic): the fit prints its output, no verdict","ok":true,"txt":"парабола y = c0 + c1·x + c2·x²: c0 = −0,09 ± 0,22, c1 = 0,134 ± 0,012, c2 = −0,00148 ± 0,00013, x* = 45,3 ± 1,0","res":{"birge":1.762554948788351,"unit":false,"p":0.004817634303038772},"wantLines":[1]}
+{"check":"ru 390x844 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"парабола y = c0 + c1·x + c2·x²: c0 = −0,09 ± 0,22, c1 = 0,134 ± 0,012, c2 = −0,00148 ± 0,00013, x* = 45,3 ± 1,0"}
+{"check":"ru 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 2: the plot is drawn","ok":true,"colours":58}
+{"check":"ru 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":663.953125,"bottom":707.953125},"bar":{"top":762.625,"bottom":844},"ctl":{"top":419.03125,"bottom":518.21875},"stop":null}
+{"check":"ru 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 3: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 69 positions, named for positions (F-L1)","ok":true,"n":69,"max":68,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 3: at every position the slider's label is «Вторая свеча value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 3: the readout of the position follows the slider","ok":true,"label":"Вторая свеча 124,0 мм","readout":"124,0 мм"}
+{"check":"ru 390x844 lab part 3: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 3: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 3: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[90,95.5,101.5,107,112.5,118.5,124],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 390x844 lab part 3: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["2: Измерено: строка 8","4: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","6: Измерено: строка 9"]}
+{"check":"ru 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Строка 9 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\t4\t15\t100,0 ± 0,5\t90,0 ± 0,5\t4,00 ± 0,05\t10,4 ± 1,0\t14,9 ± 1,0\t88,00 ± 0,50\t\t✕"}
+{"check":"ru 390x844 lab part 3: each row shows its set-up (t_mm, view_deg) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Толщина пластины, мм","Глаз от нормали к пластине, °","a, мм"],"wantHead":["Толщина пластины, мм","Глаз от нормали к пластине, °"],"bad":[],"csvHead":["Толщина пластины, мм","Глаз от нормали к пластине, °","a, мм"]}
+{"check":"ru 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Толщина пластины, мм","Глаз от нормали к пластине, °","a, мм","σ a, мм"],"bad":[]}
+{"check":"ru 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 3: the rows of the plot and the fit chosen by the set-up («view_deg») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 9 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 8 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":9,"n":10}
+{"check":"ru 390x844 lab part 3: law 1's plot (b against p1, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 101,92 ± 0,52, b = −1,151 ± 0,039","res":{"birge":0.412854399253309,"unit":false,"p":0.9910839615976182},"wantLines":[1]}
+{"check":"ru 390x844 lab part 3: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 101,92 ± 0,52, b = −1,151 ± 0,039"}
+{"check":"ru 390x844 lab part 3: law 2's plot (b against p2, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 107,02 ± 0,44, b = −1,156 ± 0,040","res":{"birge":1.426848725211729,"unit":false,"p":0.04688836369577256},"wantLines":[1]}
+{"check":"ru 390x844 lab part 3: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 107,02 ± 0,44, b = −1,156 ± 0,040"}
+{"check":"ru 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 3: the plot is drawn","ok":true,"colours":84}
+{"check":"ru 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 3 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":281.625,"bottom":380.8125},"stop":null}
+{"check":"ru 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 4: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 23 positions, named for positions (F-L1)","ok":true,"n":23,"max":22,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 4: at every position the slider's label is «Экран value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 4: the readout of the position follows the slider","ok":true,"label":"Экран 127,5 мм","readout":"127,5 мм"}
+{"check":"ru 390x844 lab part 4: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 4: a tap on the strip's thumbnail 3 shows that position; the view holds every position's image (F-L1)","ok":true,"thumbs":23}
+{"check":"ru 390x844 lab part 4: one set-up measured at 7 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[78.5,99.5,101,103,105,106.5,127.5],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":7}
+{"check":"ru 390x844 lab part 4: 3 set-ups measured, one row each","ok":true,"rows":9,"before0":7,"n":3,"said":["1000: Измерено: строка 8","3000: Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","5000: Измерено: строка 9"]}
+{"check":"ru 390x844 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":9,"rows2":9,"m2":"Строка 9 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 4: a reading carries its error","ok":true,"cell":"1\t0\t0\t3 000,0 ± 0,5\t78,50 ± 0,25\t3,126 ± 0,001\t3,125 ± 0,001\t0,000333333 ± 0,000000056\t78,50 ± 0,25\t76,50 ± 0,24\t\t✕"}
+{"check":"ru 390x844 lab part 4: each row shows its set-up (iris_mm, tilt) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Радиус диафрагмы (0: без неё), мм","Зеркало повёрнуто на, °","d, мм"],"wantHead":["Радиус диафрагмы (0: без неё), мм","Зеркало повёрнуто на, °"],"bad":[],"csvHead":["Радиус диафрагмы (0: без неё), мм","Зеркало повёрнуто на, °","d, мм"]}
+{"check":"ru 390x844 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Радиус диафрагмы (0: без неё), мм","Зеркало повёрнуто на, °","d, мм","σ d, мм"],"bad":[]}
+{"check":"ru 390x844 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 4: the rows of the plot and the fit chosen by the set-up («iris_mm») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 9 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 8 из 10 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":9,"n":10}
+{"check":"ru 390x844 lab part 4: law 1's plot (f1 against inv_d, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = 95,36 ± 0,17, b = 35 310 ± 380","res":{"birge":66.85205088760085,"unit":false,"p":0},"wantLines":[1]}
+{"check":"ru 390x844 lab part 4: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = 95,36 ± 0,17, b = 35 310 ± 380"}
+{"check":"ru 390x844 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 4: the plot is drawn","ok":true,"colours":90}
+{"check":"ru 390x844 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 4 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":280},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":282.21875,"bottom":381.40625},"stop":null}
+{"check":"ru 390x844 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «disc» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «disc» (EX2): the compound control «kind» names its values","ok":true,"names":["алюминиевое с внешним покрытием","стекло с задним серебрением","золотое"]}
+{"check":"ru 390x844 explore «disc» (EX2): «kind» = \"silvered\" sets {\"mirror\":\"silvered\"} in the point shown","ok":true,"params":{"bench":"disc","mirror":"silvered","t_mm":4,"alpha":30,"sweep":false,"d_mm":300,"tilt":0,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"mirror":"silvered"}}
+{"check":"ru 390x844 explore «disc» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 390x844 explore «disc» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «disc» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «disc» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «disc» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «disc» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «disc» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «disc» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «disc» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «disc» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «disc» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «disc» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «disc» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «plane» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «plane» (EX2): the compound control «plane» names its values","ok":true,"names":["алюминиевое с внешним покрытием","с задним серебрением, стекло 2 мм","с задним серебрением, стекло 4 мм","с задним серебрением, стекло 6 мм"]}
+{"check":"ru 390x844 explore «plane» (EX2): «plane» = \"s2\" sets {\"mirror\":\"silvered\",\"t_mm\":2} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"silvered","t_mm":2,"alpha":30,"sweep":false,"d_mm":100,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"coarse","a_mm":100,"view_deg":15},"want":{"mirror":"silvered","t_mm":2}}
+{"check":"ru 390x844 explore «plane» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"screen_s":"Экран от зеркала 307,0 мм","light":"Свет на экране 2,723 млм","s_t":"Изображение приосевых лучей, в плоскости поворота −102,52 мм (формула зеркала −100,00 мм)","s_front":"Изображение в передней грани стекла −100,0 мм","sep2":"Расстояние между двумя изображениями поперёк 0,4516 мм"}
+{"check":"ru 390x844 explore «plane» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «plane» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «plane» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «plane» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «plane» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «plane» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «plane» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «plane» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «plane» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «plane» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «plane» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «plane» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «curved» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «curved» (EX2): the compound control «curve» names its values","ok":true,"names":["вогнутая сфера","вогнутый параболоид","выпуклая сфера"]}
+{"check":"ru 390x844 explore «curved» (EX2): «curve» = \"parabolic\" sets {\"mirror\":\"parabolic\"} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"parabolic","t_mm":4,"alpha":30,"sweep":false,"d_mm":300,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"mirror":"parabolic"}}
+{"check":"ru 390x844 explore «curved» (EX2): the compound control «setup» names its values","ok":true,"names":["60 мм, зеркало повёрнуто на 10°","150 мм, зеркало повёрнуто на 10°","200 мм, зеркало повёрнуто на 10°","300 мм, зеркало повёрнуто на 10°","500 мм, зеркало повёрнуто на 10°","300 мм, зеркало стоит прямо"]}
+{"check":"ru 390x844 explore «curved» (EX2): «setup» = \"d500\" sets {\"d_mm\":500,\"tilt\":10} in the point shown","ok":true,"params":{"bench":"mirror","mirror":"parabolic","t_mm":4,"alpha":30,"sweep":false,"d_mm":500,"tilt":10,"iris_mm":0,"screen":"card","strip":"bench","quality":"atlas","a_mm":100,"view_deg":15},"want":{"d_mm":500,"tilt":10}}
+{"check":"ru 390x844 explore «curved» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"screen_s":"Экран от зеркала 184,0 мм","light":"Свет на экране 1,796 млм","blur":"Размытие центра картинки (СКО) 8,389 мм","s_best":"Самое резкое изображение 125,52 мм (формула зеркала 125,00 мм)","s_t":"Изображение приосевых лучей, в плоскости поворота 122,64 мм (формула зеркала 125,00 мм)"}
+{"check":"ru 390x844 explore «curved» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «curved» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «curved» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «curved» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «curved» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «curved» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «curved» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «curved» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «curved» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «curved» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «curved» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «curved» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab part 1 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"ru 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 2 (EX2): counters, the run's σ and formula columns (none)","skipped":true}
+{"check":"ru 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 3 (EX2): the fit «line» of b against p1 on the counted and computed columns","ok":true,"params":{"a":85.60000000000001,"b":-2},"s":{"a":28.013865614489305,"b":1.4577379737113252}}
+{"check":"ru 390x844 lab part 3 (EX2): the fit «line» of b against p2 on the counted and computed columns","ok":true,"params":{"a":149.6799239815495,"b":1.7390467707595603},"s":{"a":16.46205310083185,"b":1.1125645493647627}}
+{"check":"ru 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 4 (EX2): the fit «line» of f1 against inv_d on the counted and computed columns","ok":true,"params":{"a":123.95968700347933,"b":11491.90116399833},"s":{"a":0.25549201092076473,"b":412.51478669039824}}
+{"check":"ru 390x844 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=gold opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"angle","values":{"kind":"gold"},"shown":{"kind":"gold"}},"want":{"kind":"gold"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=gold&lang=ru"}
+{"check":"ru 390x844 lab variant gold: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant gold: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant gold: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant gold: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant gold: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant gold: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant gold: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant gold: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant gold: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant gold: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=thick opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"plate","values":{"t_mm":6,"view_deg":15},"shown":{"view_deg":15,"t_mm":6}},"want":{"t_mm":6}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=thick&lang=ru"}
+{"check":"ru 390x844 lab variant thick: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant thick: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant thick: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant thick: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant thick: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant thick: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant thick: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant thick: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant thick: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant thick: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=grade11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"focal","values":{"d_mm":3000,"iris_mm":12.7,"tilt":0},"shown":{"tilt":0,"iris_mm":12.7,"d_mm":3000}},"want":{"iris_mm":12.7}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s34_mirrors&variant=grade11&lang=ru"}
+{"check":"ru 390x844 lab variant grade11: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant grade11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant grade11: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Закон отражения | ◎ Плоское зеркало | ◎ Вогнутое и выпуклое | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant grade11: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant grade11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant grade11: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant grade11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant grade11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant grade11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant grade11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

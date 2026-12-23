@@ -34,6 +34,9 @@ SMALL = {  # worlds that are heavy at their defaults: the geometries of their ow
     # families' presets run to their end when built)
     "r03_sorkin_plate_2d": {"a": 1.0, "d": 2.5, "w": 1.0, "L": 6.0, "sigma_x": 2.0, "sigma_z": 1.0, "x_free": 7.0,
                             "n_bohm": 100, "n_tracks": 10, "companion": False},
+    # s37 (AB4-b): the slit's axis in the sodium lamp's light (its default, the table's 62 angles in white light, about
+    # 2.5 min of one CPU)
+    "s37_dispersion": {"mode": "slit", "light": "na"},
     # playgrounds start empty: a scene with something in it (a preset's)
     "p01_gravity": dict(registry.load("p01_gravity")["schema"].presets["hole_stars"]["params"]),
     "p02_quantum": {**registry.load("p02_quantum")["schema"].presets["tunnel"]["params"], "n2": "192"},

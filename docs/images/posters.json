@@ -35,11 +35,11 @@
   "width": 1200
  },
  "r03_sorkin_plate_2d": {
-  "key": "87c69365d1e2c14e",
-  "from": "r03_sorkin_plate_2d/eight",
   "bytes": 73025,
-  "width": 1200,
-  "quality": 85
+  "from": "r03_sorkin_plate_2d/eight",
+  "key": "87c69365d1e2c14e",
+  "quality": 85,
+  "width": 1200
  },
  "r11_thomas_3d": {
   "bytes": 89745,
@@ -132,10 +132,31 @@
   "quality": 85,
   "width": 1200
  },
+ "s34_mirrors": {
+  "bytes": 52837,
+  "from": "s34_mirrors/flash",
+  "key": "6539ce9c16c57d90",
+  "quality": 85,
+  "width": 1200
+ },
  "s36_lenses": {
   "bytes": 63941,
   "from": "s36_lenses/flash",
   "key": "7d33640e46969476",
+  "quality": 85,
+  "width": 1200
+ },
+ "s37_dispersion": {
+  "bytes": 51687,
+  "from": "s37_dispersion/newton",
+  "key": "080c8deb1eb1d843",
+  "quality": 85,
+  "width": 1200
+ },
+ "s38_wave_optics": {
+  "bytes": 35211,
+  "from": "s38_wave_optics/turning",
+  "key": "dfebb024f034eb72",
   "quality": 85,
   "width": 1200
  },

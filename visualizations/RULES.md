@@ -1520,7 +1520,7 @@ summaries (`../STATUS.md` V56).
   (`line.not_free`, `line.face_reflects`). The world's `mode` selects the simulation (`run`: r12's Simulation
   subclassed, Watch and the full player; `family`). Its record is the longest of the research worlds (2.34 h of wall in CI's parts on twelve hardware threads).
 
-**The AB4 worlds on these rules** (design `../lfphys/sources/explore_AB4_2026-12-19_design.md`; `../STATUS.md` V58).
+**The AB4 worlds on these rules** (design `../lfphys/sources/explore_AB4_2026-12-19_design.md`; `../STATUS.md` V58, V59).
 * **S11** (`s11_satellites`; W11, processed review R-a): Newton's cannon on `theories.approx.newton`'s launch from a
   turning sphere. Its points' durations span 43 s to 5.8 days, so each point sets `self.default_speed` to its story (to
   the landing, one turn or the far distance) in 8 s and the screens use `fps: 24, speed: "world"` (as u34); its Watch
@@ -1580,6 +1580,78 @@ summaries (`../STATUS.md` V56).
   not to the position shown (a live run's «step» asks a time past the nearest position, and the runner's loop `while
   sim.t < target` never ends otherwise), and a time world's clock goes on past its computed span, its frames held at the
   span's end (a recording a few ulps longer than the span loops likewise).
+* **S34** (`s34_mirrors`; W34, review R-S34 processed by P34) holds three benches in one world
+  (`viz.Simulation.__new__` dispatches by `bench`; `worlds.py`): the optical disc (static, or an axis over α with
+  `sweep`; the flash in time), the mirror bench (an axis over the screen's position along the reflected axis) and the
+  glass plate with the second candle (an axis over the candle's place). It is the first world on E-RP's posed surfaces
+  and `image_screens`: **a screen that faces a mirror casts its own shadow** on the incoming light (the card is its own
+  window): straight, the 60 mm card is wider than the 50.8 mm mirror and stops all the light at every position, so
+  «Concave and convex» keeps one straight point per mirror, where the image readouts say that no light reaches the card
+  instead of a value, and the side view ends every drawn ray where the card stops it (the run's crossings per position);
+  a real bench turns its mirror (10°: the reflected axis at 20°). **No screen sees the picture directly**
+  (`bench.direct_light`, tested against its closed form: such positions are not built, the header counts them;
+  straight, the screens stop at the picture's lightbox), since `image_screens` follows only the light that meets the
+  mirror first. **A sharpest place is a minimum in front of where the light stops**: the scan's smallest spot at the
+  last lit position (straight, the lightbox) is no value, and the readout says why. The images are shown as seen from
+  the mirror's side (mirrored against the engine's view from behind the screen). The near-axis image is two ray pairs
+  near the pole crossed and **Richardson-extrapolated** (h and 2h), against the mirror formula or Coddington's
+  equations; the single points' rays are weighted by the picture's cos θ and the exact solid angle of the mirror's patch
+  (its slope included). The disc draws the slit's middle ray as a band of the slit's width and its edges, on a dark
+  disc, coloured against the lamp's white, each segment in the group the run sends; a back-silvered mirror's two rays
+  are named by their origin (the glass's front face, the silver), never by brightness (at grazing incidence the front
+  face's is the brighter). Lab part 1a is an axis step over the angle (`../STATUS.md` V59 (bk)); part 1b's law is the angle of
+  the widest gap (the engine's search; the framework's plot check otherwise raced the plot's first frame: V59 (bl)); Lab
+  part 3's RMS columns are the bench's computed values, labelled so. The images' sampling check is S36's (≤ 3 %
+  relative, coarsening down to 8²) or, at 8², the noise as the strip shows it ≤ 1 % of the strip's white. **A live point
+  of the mirror bench** is sized by its own screen positions (its estimate 0.75 GB and 7.3 MB a position, 0.8–1.2 GB; a
+  set-up over 60 positions is refused before tracing, with the world's words): the server's default live-point budget
+  on a 4 GB container (1.2 GB, 1.02 GB askable) refuses points of more than about 38 positions at once; set
+  `LFVIZ_POINT_MEM_GB=1.5` or give the server 6 GB to take them all.
+* Measured on 2026-12-23 by R-S34's processing P34 (a private build, Docker, CPU, `--jobs 1`, the wavelengths on two
+  threads, 2 CPUs of a shared host): **S34** 1.58 MB (1 580 407 B; design 2.46: Watch `flash` 0.01 MB, 560 frames;
+  Explore «Law of reflection» 27 points 0.12 MB; «Plane mirror» 12 points 0.18 MB; «Concave and convex» 18 points
+  0.74 MB, largest point 235.0 kB (two over the 150 kB target: 213.5, 235.0 kB); Lab `lab.angle` 0.03 MB, `lab.double`
+  0.03 MB, `lab.plate` 0.04 MB, `lab.focal` 0.42 MB; 0 refused); 2.00 h of CPU, 1.06 h of wall.
+* **S37** (`s37_dispersion`; W37, review R-AB4b-S37 processed by P37) holds three benches in one world
+  (`viz.Simulation.__new__` dispatches by `bench`): the prism (`engine/prism_bench.py`) is the first world on E-RP's
+  posed, non-sequential tracer: a lens, a prism of `rays.prism` and a screen as posed surfaces, every wavelength's rays
+  split by Fresnel's law down to 10⁻⁴ and binned on the screen by cloud in cell, each line image then convolved with
+  the iris's line-spread function (the engine's `pupil_psf.airy_pattern` integrated along the slit, at the traced
+  beam's own aperture across the table). **White light is traced every 10 nm and refined where the interpolation
+  differs from a direct trace** (every interval's middle traced: the place within half a bin or 1/20 of the image's rms
+  width, the power within 2 %, halved down to 0.3125 nm; the world's check `interp` over every position: the light left
+  outside at that step below 1 %), since a 5 nm grid banded a dense flint's spectrum into separate slit images and a
+  10 nm grid misplaced the light by millimetres next to a total-reflection edge. Its Explore «Prism» is an axis over
+  the prism table's angle (the incidence 25–85° by 1° plus the d line's minimum exactly, so the minimum is a position);
+  the view draws the screen in one window per point, fixed in the room (the union of every position's lit part), and
+  below it an enlarged strip that follows the light; a wavelength whose chief ray ends in the glass is a null readout
+  with the note «totally reflected inside the prism». Lab part 1 turns only over the angles at which every goniometer
+  reads: `demo_screens.mjs` measures an axis lab step at its first, last and seven positions between (`../STATUS.md`
+  V59 (am)). Its screen images are 1-row `rgb6sqrt` images (the lamp's weak blue banded at `rgb6`), its Watch's arrival
+  map NaN where dark (a 10⁹ sentinel quantised at `u16` lost the arrival times). «Colours and filters» and «Rainbow» are
+  static (as S25); the rainbow's sky is binned by the angle from the antisolar point and by the reflections inside (the
+  second bow an overlay). Costs (private build 2026-12-23, 4 CPUs): 1.48 MB (Prism 529 kB, Colours 268 kB, Rainbow
+  317 kB, lab.minimum 262 kB, lab.slit 65 kB, two recordings 38 kB), about 0.88 CPU h (the Prism atlas 2553 s), largest
+  point 69.7 kB.
+* **S38** (`s38_wave_optics`; W38, review R-S38 processed by P38) holds five benches in one world
+  (`viz.Simulation.__new__` dispatches by `bench`): slits and gratings static on Explore, the film and the polarisers on axes over the thickness and the
+  analyser's angle, the Watch's turning analyser in time. **A static bench measured in Lab work is an axis over a
+  position** (`positions: "steps"`: the screen moved along the bench, 0.5–1.0 m behind a grating, 1.0–2.0 m behind the
+  slits; the axis's measurable `screen`): a static step in time cannot say «nothing to measure yet» before its launch,
+  as `demo_screens.mjs` asks; each position sends its own pattern (`pattern`, `replace`, keyed by its distance) and its
+  own checks. Its slits are Kirchhoff's boundary values of a laser's Gaussian beam propagated by the exact angular
+  spectrum with the Rayleigh–Sommerfeld integral as the second method. **An assumed eye is one rule with a band:** a
+  fringe is seen when its height and its topographic prominence reach 1 % of the brightest point (a band of two humps
+  with a shallower dip is one fringe), and every point shows the counts at 0.3 % and 3 % beside it. Its gratings show the
+  orders that leave the plate's back face (Fresnel's transmission per order and polarisation), the trapped ones listed;
+  a spot narrower than 2.5 px is drawn 2.5 px wide (said in the help). A drawn set-up is the computed one: the Brewster
+  plate stands at one angle for every colour and is drawn at it, the light reflected to the analyser. The view's layout
+  writes the screen's box under `screen` where the player's screen id also sits: its browser test reads the box only
+  where it is an array.
+* Measured on 2026-12-23 by R-S38's processing (a private build, Docker, CPU, `--jobs 2`): **S38** 0.89 MB (894 950 B;
+  Watch `turning` 16.8 kB, 480 frames; Explore «Slits» 36 points 196 kB, «Gratings» 30 + 6 refused 76 kB, «Soap film»
+  4 × 301 thicknesses 283 kB, «Polarisers» 20 × 73 angles 43 kB; Lab parts 45 and 186 kB; largest point 70.2 kB); 592 s
+  of CPU (the gratings 433 s: the lamp on LD 469 98, 31 wavelengths × 2 polarisations × 600–1000 orders), 326 s of wall.
 * Tests: `s04_circular_motion/tests/test_s04_circular_motion.py` (with `LFVIZ_S04_ATLAS`: every built point, every way
   on the built atlas with the gate's fresh, kept and missing periods, Explore's two forces at every frame, the checks'
   ranges, the captions against the recordings) and `s04_screens.mjs`; `s12_oscillations/tests/test_s12_oscillations.py`
@@ -1587,7 +1659,28 @@ summaries (`../STATUS.md` V56).
   the bench on the built atlas with `LFVIZ_S12_ATLAS` pinned to the README's printed digits in both languages, the Watch
   numbers, the README's ranges over the built grid) and `s12_screens.mjs` (the bench and the plot inside their boxes at
   every computed point and frequency, the stroboscope's coil from the drawn support and its end where the run's height
-  puts it, the drawn water clear of the mass, the captions clear of them, the phone layout).
+  puts it, the drawn water clear of the mass, the captions clear of them, the phone layout);
+  `s34_mirrors/tests/test_s34_mirrors.py` (without a build: the closed forms, every README number the cheap runs give,
+  the checks fed wrong numbers, a cheap run of the strip; with `LFVIZ_S34_ATLAS`: every built point's checks, the ways
+  and the README §5's table on the built atlases in both languages, the flash's captions) and `s34_screens.mjs` (the
+  bench, the image, the strip's thumbnails and every label inside the canvas, the card drawn across the reflected axis,
+  with the mirror straight every drawn ray ending at the card and the readouts saying that no light reaches it, the
+  phone layout);
+  `s37_dispersion/tests/test_s37_dispersion.py` (the prism against the closed-form minimum deviation and the design's
+  spreads, the white light's refinement against direct traces, the light's ledger, the iris's diffraction against a
+  round pupil's line-spread function, the sodium doublet's band, the rainbow against Descartes and the flask's limits,
+  the filters against SCHOTT's printed colours, the Watch captions against runs of their presets, with
+  `LFVIZ_S37_ATLAS` every built point's checks and the bench's ways on the built atlases, the README's numbers) and
+  `s37_screens.mjs` (the bench, the screen's image and its enlarged strip inside the canvas, the screen's window the
+  same at every position of the table, the swatches and the rainbow's sky inside the canvas, the phone layout);
+  `s38_wave_optics/tests/test_s38_wave_optics.py` (the kit, the slits against the far field and the
+  Rayleigh–Sommerfeld integral, the missing orders, the rule of the fringes seen and its band, the gratings against
+  E-GR's table, the back face and a ±400 window, the orders' powers, spots and colours, the film against the single
+  film's closed form and the design's colours, the polarisers against the closed forms with the Brewster plate at its
+  one angle and the laser straight into the analyser, the colours behind three sheets, the Watch's numbers, every way of
+  the bench on the built atlas with `LFVIZ_S38_ATLAS`, the README's numbers in both languages) and `s38_screens.mjs`
+  (the bench's parts and the plot inside their boxes at every computed point and position, the slits' screen to scale,
+  the glass plate at its computed angle, the refusals said, the phone layout).
 
 **What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
 so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the

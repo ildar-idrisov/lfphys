@@ -1,0 +1,29 @@
+C1   code   SURVIVED a medium line's assumed power | 24 passed, 9 skipped in 20.46s 
+C2   code   SURVIVED the dip's search window | 24 passed, 9 skipped in 20.74s 
+C3   code   SURVIVED «Light on the screen» without the ghosts | 24 passed, 9 skipped in 20.64s 
+C4   code   SURVIVED the white light's interpolation grid 32x coarser | 24 passed, 9 skipped in 20.23s 
+C5   code   SURVIVED the line images' blend reversed | 24 passed, 9 skipped in 20.66s 
+C6   code   SURVIVED white light's ghosts not drawn | 24 passed, 9 skipped in 22.74s 
+C7   code   killed   the screen's illuminance doubled | 1 failed, 8 passed in 6.12s FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_ledger_closes_and_the_binning_keeps_a_lines_power
+C8   code   SURVIVED the Sun's disc twice as large | 24 passed, 9 skipped in 20.51s 
+C9   code   SURVIVED the sky's bins' solid angle | 24 passed, 9 skipped in 18.30s 
+C10  code   SURVIVED sunlight's temperature | 24 passed, 9 skipped in 19.63s 
+C11  code   SURVIVED brightness relative to the filtered white | 24 passed, 9 skipped in 21.97s 
+C12  code   SURVIVED the goniometer's yellow line is the other of the pair | 24 passed, 9 skipped in 21.37s 
+C13  code   SURVIVED Lab part 1 turns over the shortest lit run | 24 passed, 9 skipped in 21.85s 
+C14  code   SURVIVED the interpolation check 100x looser | 24 passed, 9 skipped in 22.40s 
+C15  code   SURVIVED the Watch caption's lag | 24 passed, 9 skipped in 21.96s 
+C16  code   SURVIVED the Watch caption's two-prism spread | 24 passed, 9 skipped in 20.68s 
+C17  code   SURVIVED the sodium lines' weights in the rainbow | 24 passed, 9 skipped in 21.73s 
+C18  code   SURVIVED the vertical magnification ignored | 24 passed, 9 skipped in 22.21s 
+R1   readme SURVIVED README: N-BK7's spectrum width | 33 passed in 23.64s 
+R2   readme SURVIVED README: the white paper's row (lamp) | 33 passed in 22.67s 
+R3   readme SURVIVED README: the white paper's chromaticity | 33 passed in 23.83s 
+R4   readme SURVIVED README: the blue filter's luminous transmittance | 33 passed in 24.95s 
+R5   readme SURVIVED README: the wall's sensitivity | 33 passed in 23.09s 
+R6   readme SURVIVED README: the glass bow's share | 33 passed in 22.68s 
+R7   readme SURVIVED README: way 1's precision | 33 passed in 24.37s 
+R8   readme SURVIVED README: way 3's range | 33 passed in 25.04s 
+R9   readme killed   README: part 1's range | 1 failed, 32 passed in 23.12s FAILED s37_dispersion/tests/test_s37_dispersion.py::test_built_part_1_turns_over_the_lit_angles
+R10  readme SURVIVED README: N-SF11's incidence at the minimum | 33 passed in 22.70s 
+R11  readme SURVIVED README.ru: N-BK7's spectrum width | 33 passed in 27.33s 

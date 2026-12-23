@@ -1,0 +1,17 @@
+C6   code   killed   white light's ghosts not drawn (new line) | 1 failed, 13 passed in 93.30s (0:01:33) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_white_lights_ghosts_are_drawn
+C14  code   killed   the interpolation check 100x looser (new check) | 1 failed, 29 passed in 189.09s (0:03:09) E   AssertionError: {'type': 'check', 't': 0.0, 'id': 'interp', 'label': T("white light between the traced wavelengths: light outside the interpolatio
+C15  code   killed   the Watch caption's lag | 1 failed, 11 passed in 104.50s (0:01:44) E   AssertionError: np.float64(13.168491118776863)
+C16  code   killed   the Watch caption's two-prism spread | 1 failed, 11 passed in 110.03s (0:01:50) E   AssertionError: assert '0.6' == '9.6'
+C17  code   killed   the sodium lines' weights in the rainbow (new line) | 1 failed, 27 passed in 124.08s (0:02:04) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_sodium_lamps_rainbow_uses_the_doublets_ratio
+P1   code   killed   the sodium doublet at 1 : 1 | 1 failed, 16 passed in 96.37s (0:01:36) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_line_lamps_lines_and_their_assumed_powers
+P2   code   killed   the diffraction kernel 2π times too wide | 1 failed, 11 passed in 93.99s (0:01:33) E   AssertionError: np.float64(12.427147097214371)
+P3   code   killed   the beam's aperture halved | 1 failed, 11 passed in 89.34s (0:01:29) E   AssertionError: np.float64(12.99766435994801)
+P4   code   killed   the refinement's power tolerance 25x looser | 1 failed, 7 passed in 12.24s FAILED s37_dispersion/tests/test_s37_dispersion.py::test_white_light_refinement_agrees_with_direct_traces[schott_n_sf66-None-lams0]
+P5   code   killed   the refinement stops at 2.5 nm | 1 failed, 7 passed in 11.14s FAILED s37_dispersion/tests/test_s37_dispersion.py::test_white_light_refinement_agrees_with_direct_traces[schott_n_sf66-None-lams0]
+P6   code   killed   the place's tolerance 10x looser for wide images | 1 failed, 7 passed in 12.26s FAILED s37_dispersion/tests/test_s37_dispersion.py::test_white_light_refinement_agrees_with_direct_traces[schott_n_sf66-None-lams0]
+P7   code   killed   «Light on the screen» weighted by V(λ) alone again | 1 failed, 14 passed in 92.43s (0:01:32) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_luminous_share_is_weighted_by_the_light
+P8   code   killed   the turn's positions in the wrong order | 1 failed, 28 passed in 186.47s (0:03:06) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_part_1s_range_and_its_axis
+P9   code   killed   the second prism 100 mm away again | 1 failed, 11 passed in 76.03s (0:01:16) E   AssertionError: assert '7.1' == '0.6'
+P10  code   killed   light deposited up to the window's edges (its blur leaves the window) | 1 failed, 12 passed in 109.11s (0:01:49) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_the_ledger_closes_and_the_binning_keeps_a_lines_power
+P11  readme killed   README: the parabola's offset | 1 failed, 47 passed in 213.26s (0:03:33) FAILED s37_dispersion/tests/test_s37_dispersion.py::test_built_parabola_of_part_1
+P12  readme killed   README: the slit table's sodium row at 1 : 1 again | 1 failed, 48 passed in 207.59s (0:03:27) E   AssertionError: | N-SF11, Na (0.201 mm) | 25.9 | 0.2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 | 0.1 |

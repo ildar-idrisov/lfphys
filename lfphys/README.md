@@ -274,7 +274,10 @@ phase factor; it is fixed in `core.optics.scalar`.
 | s26 a lamp in a circuit | approx.circuits, models.circuit_devices, models.instruments_electric, models.free_electrons, data (copper), tools.colour |
 | s27 EMF and internal resistance of a cell | approx.circuits, models.cell, models.circuit_parts, models.instruments_electric, data (copper) |
 | s32 alternating current, a diode and a capacitor | approx.circuits, models.circuit_devices, models.instruments_electric, tools.colour |
+| s34 mirrors: the law of reflection, plane and curved mirrors | optics (rays: posed surfaces, `trace_scene`, the metal mirrors' `Coating`, `plate`; imaging: `image_screens`, `airy_radius_scene`; interfaces: the checks of the coatings and the glass faces; materials, radiation), approx.ray_optics (the mirror formula), data (aluminium with its SiO₂ film, silver, gold, soda-lime glass), tools.colour |
 | s36 lenses | optics (rays, imaging, interfaces, materials, radiation, pupil_psf), approx.ray_optics, models.eye, tools.colour |
+| s37 dispersion: the prism, the spectrum, colour and the rainbow | optics (rays: posed surfaces, `trace_scene`, `prism`; materials, pupil_psf: the iris's line-spread function; radiation), data (the five glasses, water, BOROFLOAT 33), data_optics (filter glasses, the ColorChecker, lamp lines), approx.rainbow (its checks), tools.colour |
+| s38 interference, diffraction and polarisation of light | optics (angular_spectrum, scalar: the slits; gratings: RCWA, the aluminium lines' window at least ±80; thin_films, interfaces, polarization, materials, radiation), approx.thin_gratings, data_optics (the polariser sheet, the lasers), data (water), tools.colour |
 | s46 the oscillating circuit, resonance and the transformer | approx.circuits, models.iron_core, em.magnetostatics (its tables computed offline), models.circuit_parts, models.instruments_electric |
 | u45 transformer, inverter and soft switching | approx.circuits, models.circuit_devices, models.instruments_electric, data (N87) |
 | u46 electrons in a wire | models.free_electrons, models.instruments_electric, data (copper) |

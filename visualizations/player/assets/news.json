@@ -30,7 +30,10 @@
     "r03_sorkin_plate_2d": "2026-12-21",
     "s11_satellites": "2026-12-21",
     "s04_circular_motion": "2026-12-21",
-    "s12_oscillations": "2026-12-21"
+    "s12_oscillations": "2026-12-21",
+    "s37_dispersion": null,
+    "s38_wave_optics": null,
+    "s34_mirrors": null
   },
   "known": [
     "p01_gravity",

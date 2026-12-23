@@ -1,0 +1,15 @@
+== 7. «recombine» (N-F2, two prisms, slit 0.5 mm): the screen's colour across u, every 0.25 mm
+   lit (Y > 2 % of its peak): -0.97 to 1.92 mm
+   u  -0.97 mm: Y/Ymax 0.028, x 0.672, y 0.328
+   u  -0.73 mm: Y/Ymax 0.156, x 0.711, y 0.289
+   u  -0.48 mm: Y/Ymax 0.442, x 0.693, y 0.307
+   u  -0.22 mm: Y/Ymax 0.790, x 0.641, y 0.359
+   u   0.03 mm: Y/Ymax 0.989, x 0.556, y 0.444
+   u   0.28 mm: Y/Ymax 0.952, x 0.434, y 0.563
+   u   0.53 mm: Y/Ymax 0.758, x 0.301, y 0.686
+   u   0.78 mm: Y/Ymax 0.509, x 0.177, y 0.770
+   u   1.03 mm: Y/Ymax 0.289, x 0.078, y 0.748
+   u   1.28 mm: Y/Ymax 0.140, x 0.036, y 0.536
+   u   1.53 mm: Y/Ymax 0.064, x 0.067, y 0.258
+   u   1.78 mm: Y/Ymax 0.031, x 0.107, y 0.108
+   (the lamp's own white: x 0.448, y 0.408 for a 2856 K black body)

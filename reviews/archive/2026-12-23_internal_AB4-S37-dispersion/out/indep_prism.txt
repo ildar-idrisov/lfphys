@@ -1,0 +1,70 @@
+== README §1 «Prism»: at the d line's minimum (chief rays; the screen 1000 mm from the d exit point)
+glass        n_d      i_min    δ(d)     δ405     δ546     δ656    spread405-656  T_chief(prism+lens)  h-r     F-C     |δd - closed|
+fused silica 1.45846   46.82  33.644   34.585   33.779   33.469       19.59 mm    83.54 %      1.218  0.567  1.4e-14
+N-BK7        1.51680   49.32  38.647   39.841   38.816   38.429       24.75 mm    81.53 %      1.537  0.710  2.1e-14
+N-F2         1.62005   54.10  48.197   51.318   48.592   47.712       63.20 mm    77.39 %      3.873  1.676  3.6e-14
+N-SF11       1.78472   63.17  66.343   74.921   67.271   65.250      170.13 mm    68.21 %     10.249  4.001  0.0e+00
+N-SF66       1.92286   74.04  88.070        —   90.392   85.647           — mm    51.53 %  h trapped  11.639  0.0e+00
+N-SF66 n at 404.6563 nm: 2.00921 (>= 2: no transmission at any incidence of a 60° prism)
+N-SF66 n at 435.8328 nm: 1.98285 (>= 2: no transmission at any incidence of a 60° prism)
+
+== N-SF66's g line (435.8 nm) at large table angles (chief ray, forward path)
+incidence 75°: trapped, turned 164.15°, transmitted 69 % (Fresnel), on the screen: trapped
+incidence 79°: trapped, turned 168.67°, transmitted 60 % (Fresnel), on the screen: trapped
+incidence 80°: leaves the prism, turned 106.40°, transmitted 20 % (Fresnel), on the screen: missed
+incidence 82°: leaves the prism, turned 105.02°, transmitted 28 % (Fresnel), on the screen: missed
+incidence 85°: leaves the prism, turned 105.63°, transmitted 25 % (Fresnel), on the screen: missed
+
+== the table's angles 25-85° by 1° (+ the d minimum): the green chief ray on the screen; Lab part 1 'lit' run (all of 405/436/546/577 that ever reach)
+fused silica green on screen 26-81°; lab run 27-81° (56 positions); lines that ever reach: ['h', 'g', 'e', 'y1']
+             d line first leaves the prism at 25°
+N-BK7        green on screen 30-82°; lab run 31-82° (53 positions); lines that ever reach: ['h', 'g', 'e', 'y1']
+             d line first leaves the prism at 30°
+N-F2         green on screen 38-83°; lab run 40-83° (45 positions); lines that ever reach: ['h', 'g', 'e', 'y1']
+             d line first leaves the prism at 38°
+N-SF11       green on screen 52-85°; lab run 58-84° (28 positions); lines that ever reach: ['h', 'g', 'e', 'y1']
+             d line first leaves the prism at 52°
+N-SF66       green on screen 69-85°; lab run 69-85° (18 positions); lines that ever reach: ['e', 'y1']
+             d line first leaves the prism at 68°
+
+== Lab part 1 ways (Hg lines; chief-ray deviations on the 25-85° grid + the d minimum; exact data)
+fused silica way1  h: min at 47° n err +1.4e-05; g: min at 47° n err +4.5e-06; e: min at 46.822° n err +7.2e-07; y1: min at 46.822° n err +4.0e-08
+             way2  violet read at green's min (46.822°): n err +3.55e-05; violet's own grid min at 47° (exact 47.29°)
+             way3  at 57° (green min + 10°): δ larger by 1.23°, n err +0.0145
+             parabola over all 57 lit points 26-81°: vertex 50.35° (δ there by fit 33.777° vs true min 33.779°) against the exact minimum 46.89°; over ±5° around the grid min: vertex 46.98°
+N-BK7        way1  h: min at 50° n err +1.2e-06; g: min at 50° n err +1.0e-05; e: min at 49.3233° n err +1.3e-06; y1: min at 49.3233° n err +7.0e-08
+             way2  violet read at green's min (49.3233°): n err +6.35e-05; violet's own grid min at 50° (exact 49.92°)
+             way3  at 59° (green min + 10°): δ larger by 1.27°, n err +0.0143
+             parabola over all 54 lit points 30-82°: vertex 53.02° (δ there by fit 38.848° vs true min 38.816°) against the exact minimum 49.41°; over ±5° around the grid min: vertex 49.52°
+N-F2         way1  h: min at 56° n err +2.8e-05; g: min at 55° n err +7.6e-06; e: min at 54.0985° n err +8.0e-06; y1: min at 54.0985° n err +4.3e-07
+             way2  violet read at green's min (54.0985°): n err +5.17e-04; violet's own grid min at 56° (exact 55.63°)
+             way3  at 64° (green min + 10°): δ larger by 1.63°, n err +0.0165
+             parabola over all 47 lit points 38-83°: vertex 57.71° (δ there by fit 48.705° vs true min 48.592°) against the exact minimum 54.30°; over ±5° around the grid min: vertex 54.44°
+N-SF11       way1  h: min at 67° n err +2.6e-06; g: min at 66° n err +4.0e-06; e: min at 64° n err +3.4e-05; y1: min at 63.1713° n err +2.8e-06
+             way2  violet read at green's min (64°): n err +2.90e-03; violet's own grid min at 67° (exact 67.10°)
+             way3  at 74° (green min + 10°): δ larger by 2.73°, n err +0.0207
+             parabola over all 35 lit points 52-85°: vertex 66.85° (δ there by fit 67.337° vs true min 67.264°) against the exact minimum 63.63°; over ±5° around the grid min: vertex 63.92°
+N-SF66       way1  h: never; g: never; e: min at 75° n err +6.8e-06; y1: min at 74.035° n err +1.8e-05
+             way3  at 85° (green min + 10°): δ larger by 4.20°, n err +0.0175
+             parabola over all 18 lit points 69-85°: vertex 76.83° (δ there by fit 90.198° vs true min 90.305°) against the exact minimum 75.15°; over ±5° around the grid min: vertex 75.76°
+
+== the goniometer's 0.05° in n: dn/dδ = cos((A+δ)/2) / (2 sin(A/2))
+fused silica 0.05° -> 6.0e-04 in n (±0.025°: 3.0e-04)
+N-BK7        0.05° -> 5.7e-04 in n (±0.025°: 2.8e-04)
+N-F2         0.05° -> 5.1e-04 in n (±0.025°: 2.6e-04)
+N-SF11       0.05° -> 3.9e-04 in n (±0.025°: 2.0e-04)
+N-SF66       0.05° -> 2.4e-04 in n (±0.025°: 1.2e-04)
+
+== two prisms (N-F2, the second inverted, faces parallel; GAP2 placement as the bench's code)
+spread 404.7-656.3 on the screen: 4.77 mm; exit directions dev 6.36e-15/0.00e+00°
+d ray's vertices: (-55.0,0.0), (0.0,0.0), (22.8,-10.2), (64.9,-57.2), (103.6,-74.5)
+air gap along the d ray between the prisms: 63.1 mm
+
+== the full bench in the table's plane (lens, iris, prism): focus, horizontal magnification, group delay
+N-BK7    slit at z = -1003.33 (943.33 mm before the lens's middle); horizontal magnification 1.1337
+N-F2     slit at z = -1005.10 (945.10 mm before the lens's middle); horizontal magnification 1.1292
+   h (404.6563 nm): n_g 1.78292; group path chief 2053.5106 mm, earliest over the iris 2052.3087 mm (iris y +6.00); u chief 54.691
+   C (656.2725 nm): n_g 1.65531; group path chief 2048.6530 mm, earliest over the iris 2048.2657 mm (iris y +6.00); u chief -8.504
+   violet later than red: chief 16.20 ps; earliest 13.49 ps
+N-SF11   slit at z = -1007.68 (947.68 mm before the lens's middle); horizontal magnification 1.1226
+N-SF66   slit at z = -1009.66 (949.66 mm before the lens's middle); horizontal magnification 1.1177

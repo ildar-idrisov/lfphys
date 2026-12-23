@@ -78,6 +78,10 @@ MINUTES = {
     "r12_double_slit_2d": 16, "r03_sorkin_plate_2d.recordings": 14, "r01_ab_switch_2d.ramp": 11,
     "u45_power_electronics.recordings": 11, "u45_power_electronics.inverter": 10, "s26_lamp_circuit": 9,
     "s12_oscillations": 7, "u45_power_electronics.transformer": 5, "r14_long_circuit.recordings": 1,
+    # s34 (AB4-b, the private build of the processed code, review AB4-S34, 2026-12-23: 2.00 h of CPU, 1.06 h of wall at
+    # --jobs 1 on two threads; S36's ratio of CI minutes to CPU hours, about 12.5, gives ~25, the CPU over the record
+    # job's four processes ~30): a conservative estimate until a CI run measures it
+    "s34_mirrors": 34,
     "r14_long_circuit.lenz": 0, "u45_power_electronics.lab.inductances": 0,
 }
 

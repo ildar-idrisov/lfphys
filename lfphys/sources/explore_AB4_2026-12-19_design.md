@@ -620,6 +620,24 @@ approximated»): a far object; the ways: the full aperture's best focus 0.545 mm
 an iris halves it (computed by the world), the mirror turned 10° to keep the screen out of the beam gives two foci
 3.06 mm apart (astigmatism: “the sharpest image” depends on whether lines run across or along).
 
+*Note after the implementation (step W34, 2026-12-22/23; review R-S34 processed by P34, 2026-12-23).* S34 is built as
+§3.2 designs it, with these changes: (1) [error in earlier] Lab part 3's «an iris halves it»: an iris of half the radius
+brings the best focus within a quarter of the shift (spherical aberration ∝ h²; at 3 m 0.51 → 0.13 mm; 0.54 mm at
+infinity, the design's 0.545); (2) [neutral] the turned mirror's two foci at 3 m are 3.30 mm apart (RMS spots;
+near-axis 3.28 mm), the 3.06 mm of (M) being the parallel beam's; (3) [neutral] the plane mirror's Explore is on the
+mirror bench turned by 10° (the reflected light beside the picture) rather than the disc, the eye of S36 not composed
+with a mirror (`STATUS.md` V59 (g), (bj)): the virtual images are located by near-axis rays' lines; (4) [useful] Lab
+part 2 (the glass plate) computes the parallax of two eyes: the second candle seen through the plate appears nearer,
+so the no-parallax place is 100.7–102.7 mm behind the front face for the candle 100 mm before it (99.2–99.9 mm from
+the plate's middle over the six set-ups: the design's «read from the front face instead of its middle» is a computed
+way, and neither reading point gives a for every plate) — views 15° and 30° (at 45° a far candle is seen beside a
+200 mm plate); (5) [weakens → settled] straight, the 60 mm card stops all the light at every position: «Concave and
+convex» keeps one straight point per mirror with the readouts saying so (the design's «0° with the screen's shadow»
+lesson, 3 of the screen's 18 points); (6) [neutral] the plane mirror's strip uses 512 rays per pixel and its dim far
+patches are held to ≤ 1 % of the strip's white at 8² (S36's 3 % relative not reachable there); (7) [useful] Lab part
+1b's law: the back-silvered mirror's two rays are farthest apart at 49.0° for every thickness; (8) budget: 1.58 MB and
+2.00 h of CPU against §5's 2.46 MB and 4.77 h; the CI estimate 34 min of the record job (within §5's 72–143).
+
 ### 3.3 `s37_dispersion` “Dispersion: the prism, the spectrum, colour and the rainbow”
 
 **The bench.** S36's lamp (a 2856 K black body) behind a slit (0.2–2 mm); 60° prisms of fused silica, N-BK7, N-F2,
@@ -663,6 +681,26 @@ the deviation grows by a computed amount), a slit too wide (the colours overlap:
 angle read on the screen without the prism's position. Part 2 “Colours through filters” (FRP 9 lab): the ways are
 which filter, which paper, under which light (the computed colours; no judgement).
 
+*Note after the implementation (step W37, 2026-12-22; review R-AB4b-S37 processed by P37, 2026-12-23).* S37 is built as
+§3.3 says with these changes: Explore «Prism» is an axis over the table's angle (10 points × 62 positions) instead of 50
+static points; the rainbow's orders are an overlay and its third control is the wall's index band (9 points); lab part 2
+reads the slit's width on the mercury and sodium yellow pairs (dip of light between the lines); the way «the angle read
+on the screen without the prism's position» is not built; lab part 1 turns only over the angles at which all four lines
+reach the screen (the browser harness measures an axis step at both ends: `STATUS.md` V59 (am)); the two prisms of the
+recombination stand nearly in contact (2 mm of air on the d ray), the slit 2 mm, so that the colours fall together
+(white with coloured edges; 100 mm apart they only displaced the spectrum by 4.8 mm [error in earlier]). Computed by the
+world: (P) reproduced (δ_min within 10⁻¹⁵ of the closed form, the spreads to the printed digits, N-SF66's h trapped at
+every angle, its g leaving only at grazing incidence beside the screen; the spectrum 404.7–656.3 nm on the screen 19.6,
+24.8, 63.2, 170.1 mm); the design's «a 1 mm slit at 1 m spans 15.6 nm (N-BK7)» shows as the Hg yellow pair (2.1 nm)
+resolved only at 0.1 mm through N-BK7, with the iris's diffraction (about 0.05 mm on the screen) computed; the sodium
+doublet at the optically thin 2 : 1 with the band to 1 : 1; (B) reproduced (the drop's bows = Descartes within
+3.3·10⁻⁸; the flask with E-DATA's band n_d 1.4714–1.4735: 42.946–42.960° against 41.834°, 1.112–1.126° [useful], the
+design's hypothesis confirmed for its 1.5 mm wall, while 1 and 2 mm walls give 0.729° and 1.507°: the wall's thickness,
+not its index, decides it — a hypothesis for a real flask until its wall is measured); the colours of SCHOTT's filters
+under a 2856 K lamp agree with SCHOTT's printed illuminant-A coordinates within 0.005 (0.0004 with the CIE's tabulated
+functions; the engine's fit takes the rest). [weakens] §5's estimate for S37 (0.08 CPU h, 1.81 MB) became 0.88 CPU h and
+1.48 MB (the white-light prism points, their refinement near total-reflection edges and the diffraction).
+
 ### 3.4 `s38_wave_optics` “Interference, diffraction and polarisation of light”
 
 **The bench.** A He-Ne laser (632.8 nm) and a red diode laser (650 nm nominal: its sheet read in E-DATA); LD's
@@ -700,6 +738,28 @@ orders taken for x, L to the grating's holder instead of its face (computed by t
 a missing order (g/b = 5), the slit width taken for the spacing. Part 3 “Malus's law” (FRP 11 «Наблюдение поляризации
 света»): the readings against cos²; the ways: an ideal sheet assumed (the crossed light 0.091 %, the third sheet 5.08 %
 not 12.5 %), the lamp's light through the sheet's k₁ taken as 1.
+
+*Note after the implementation (step W38, 2026-12-22; review R-S38 processed 2026-12-23).* `s38_wave_optics` is built as
+§3.4 with these changes. (1) The lasers: LD's diode 471 791 is 635 nm (E-DATA) and the He-Ne is LD 471 830 (its
+instruction sheet: 0.48 mm, 1.7 mrad, TEM00, 500 : 1), both as Gaussian beams 0.20 m before the diaphragm. [useful] The
+He-Ne's beam (0.29 mm) lights LD 469 85's 1.00 mm pair with 0.63 % of its power; the diode lights about eight of
+469 86's 40 slits. (2) The orders shown are those leaving the plate's back face (`STATUS.md` V59 (p)); 600/mm's +3 is
+trapped. (3) [weakens] The aluminium lines need a window of at least ±80 orders: the default window leaves up to
+9.9·10⁻³ against ±400 in p light; at ±80 the change is ≤ 8.7·10⁻⁴ at the lasers' lines, ≤ 1.7·10⁻³ over 400–700 nm.
+(4) [neutral] x/L for sin θ is +8.05 % on the bench (the plate's millimetre moves the spot 0.15 mm in; 1/cos θ − 1 =
+8.09 %). (5) [weakens] «w = λD/s over ten fringes» with b = 0.20 mm and the diode: ten fringes on one side are seen only
+by an eye that sees 0.3 % of the centre (the 0.75 mm pair at 2 m, the 1.00 mm pair), across the centre ten spacings or
+more with g ≥ 0.50 mm (0.3 %, 1 %) or g ≥ 0.75 mm (3 %); the fringes counted are not consecutive orders, so λ from the
+last one counted is −3.9 … +59.8 % off; the bench offers the first fringe (−20.4 … −0.5 %) and the last one seen with
+the count, and shows the counts at 0.3, 1 and 3 %. (6) The polarisers: [error in earlier] «k₂ 0.0012» replaced by the
+real sheet (E-DATA): two crossed 0.0021 % with the laser along the polariser (the sheets' k₁k₂), 0.0049 % in the
+lamp's light; three crossed 5.72 % of the lamp's light (ideal 12.5 %); [neutral] the laser straight into the analyser
+(added) shows its own 100 : 1 setting the minimum, 0.75 % (`STATUS.md` V59 (ac)); the Brewster plate stands at one angle,
+Brewster's for 550 nm (56.6°), drawn reflecting the light. (7) Lab parts 1 and 2 are axes over the screen's distance
+(`RULES.md` §10); the «L to the holder» way rests on an assumed 15 mm offset (10–20 mm: −0.88 … −1.72 % at 600/mm); the
+diode units 630/635/640 nm are an assumption of ±5 nm. (8) Measured: 0.89 MB (design 2.34), 592 s of CPU (design
+0.93 h); the soap film's colours of (T) reproduced. (9) With the lamp orders 2 and 3 overlap at every period
+(2·700 nm > 3·400 nm), not only from 300 lines/mm on [error in earlier, minor].
 
 ---
 

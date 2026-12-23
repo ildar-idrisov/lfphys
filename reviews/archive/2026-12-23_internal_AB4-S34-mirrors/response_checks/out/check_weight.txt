@@ -1,0 +1,12 @@
+concave   d    150: π sin²β 0.08943759; exact weight -3.48e-11; W34's -1.07e-02
+concave   d    300: π sin²β 0.02260167; exact weight -4.33e-11; W34's -5.39e-03
+concave   d   3000: π sin²β 0.00022543; exact weight -8.02e-12; W34's -5.41e-04
+parabolic d    150: π sin²β 0.08942992; exact weight +9.70e-11; W34's -1.07e-02
+parabolic d    300: π sin²β 0.02260069; exact weight +2.55e-11; W34's -5.36e-03
+parabolic d   3000: π sin²β 0.00022543; exact weight -1.12e-12; W34's -5.38e-04
+convex    d    150: π sin²β 0.08576045; exact weight -3.47e-09; W34's +1.07e-02
+convex    d    300: π sin²β 0.02212227; exact weight -3.84e-10; W34's +5.39e-03
+convex    d   3000: π sin²β 0.00022494; exact weight +5.27e-12; W34's +5.41e-04
+concave 300 mm, 10°, seed 1: s_best exact 149.82 mm, W34's weight 149.80 mm
+concave 300 mm, 10°, seed 1: s_by exact 146.46 mm, W34's weight 146.46 mm
+concave 300 mm, 10°, seed 1: s_bx exact 153.38 mm, W34's weight 153.38 mm

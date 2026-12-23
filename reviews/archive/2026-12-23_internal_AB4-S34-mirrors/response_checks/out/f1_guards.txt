@@ -1,0 +1,8 @@
+concave   d  200.00: both guards 200.0000000000005 (a value); refined guard only 200.0000000000005 (a value); lightbox plane 200.50
+parabolic d  200.00: both guards None (stopped); refined guard only None (stopped); lightbox plane 200.50
+concave   d  150.00: both guards None (stopped); refined guard only None (stopped); lightbox plane 150.50
+parabolic d  150.00: both guards None (stopped); refined guard only None (stopped); lightbox plane 150.50
+parabolic d  200.00: both guards None (stopped); refined guard only None (stopped); lightbox plane 200.50
+concave   d  110.00: both guards None (stopped); refined guard only None (stopped); lightbox plane 110.50
+concave   d  300.00: both guards 149.86000000000044 (a value); refined guard only 149.86000000000044 (a value); lightbox plane 300.50
+0 of 207 set-ups differ

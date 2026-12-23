@@ -1,0 +1,33 @@
+sha256 main_Al_nk_Rakic.yml: e93b31fe82155183
+sha256 main_Ag_nk_Johnson.yml: 8c79d5e2529e4d3a
+sha256 main_Au_nk_Johnson.yml: 9f4bdab6bd49f7c6
+sha256 main_SiO2_nk_Gao.yml: 18803e6bde85b356
+sha256 glass_misc_soda-lime_nk_Rubin-clear.yml: 73139b7cc4ed0af9
+
+(1) SiO2 (Gao) n(550) = 1.47909: half wave 185.92 nm, quarter wave 92.96 nm
+  Al bare     R(450/550/650) = 92.19 / 91.54 / 90.56 %
+  Al quarter  R(450/550/650) = 88.44 / 83.60 / 80.96 %
+  Al half     R(450/550/650) = 88.22 / 91.54 / 90.26 %
+  Au bare R(450/550/650) = 40.82 / 79.16 / 95.65 %
+  Ag bare R(450/550/650) = 98.02 / 98.31 / 98.98 %
+
+(2) luminous shares (lamp 2856 K × ȳ): the world's nine samples 440–680 nm | a 1 nm integral 380–780 nm
+  Al+half wave, 40°             90.88 % |  90.87 %
+  Au, 40°                       81.68 % |  81.75 %
+  silvered 4 mm silver, 40°     82.95 % |  82.89 %
+  silvered 4 mm front, 40°       4.90 % |   4.90 %
+  silvered 4 mm silver, 80°     35.60 % |  35.57 %
+  silvered 4 mm front, 80°      39.16 % |  39.16 %
+  silvered 4 mm silver, 45°     82.09 % |  82.03 %
+  silvered 4 mm front, 45°       5.36 % |   5.36 %
+  at 560 nm, 45°: front 5.370 %, silver 83.396 %
+
+  the crossover (front face brighter than the silver, 4 mm, nine samples):
+    first at 80°: front 39.16 % > silver 35.60 %
+
+(3) geometry at 560 nm (n soda-lime 1.52464, n_g 1.55190)
+  t 4 mm, α 40°: separation 2.8493 mm, the silver's ray on the 100 mm rim 41.633° (+1.633°), group delay 37.69 ps
+  t 4 mm, α 45°: separation 2.9613 mm, the silver's ray on the 100 mm rim 46.697° (+1.697°), group delay 36.87 ps
+  t 2 mm, α 40°: separation 1.4247 mm, the silver's ray on the 100 mm rim 40.816° (+0.816°), group delay 18.85 ps
+  t 6 mm, α 40°: separation 4.2740 mm, the silver's ray on the 100 mm rim 42.450° (+2.450°), group delay 56.54 ps
+  the ray's edge at the rim: asin(1/100) = 0.5730°

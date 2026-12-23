@@ -1,0 +1,1 @@
+{"id":"s37_dispersion","bytes":51687,"quality":85,"width":1200,"height":635,"key":"080c8deb1eb1d843","from":"s37_dispersion/newton","poster_frame":580,"t":6.851999999999972e-9}

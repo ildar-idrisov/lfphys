@@ -1,0 +1,22 @@
+== IAPWS R9-97 here against the release's Table 3 (0 °C, 0.1 MPa, 589 nm: 1.334344; ρ 999.8432)
+   1.334344
+== the drop (20 °C; λ in air used as vacuum λ, as the world)
+   400 nm: n 1.34356; primary traced 40.5670° closed 40.5670°; secondary traced 53.6206° closed 53.6206°
+   550 nm: n 1.33468; primary traced 41.8341° closed 41.8341°; secondary traced 51.3308° closed 51.3308°
+   700 nm: n 1.33052; primary traced 42.4403° closed 42.4403°; secondary traced 50.2383° closed 50.2383°
+   primary width 400-700: 1.873°; Alexander's band at 550: 9.497°
+   air n 1.00028: primary at 550 41.8882° (shift +0.0541°)
+   vacuum vs air wavelength (550 nm in air = 550.15 nm in vacuum): primary 41.8349° (shift +0.0008°)
+== the flask (water sphere 40 mm, glass wall t; BOROFLOAT 33 printed indices, or + 0.0021)
+   shift 0.0000 wall 0.0001 mm at 550 nm (n_wall 1.47295): ga 41.8341° (share 5.105 %), water 41.8344° (share 0.218 %)
+   shift 0.0000 wall      1 mm at 550 nm (n_wall 1.47295): ga 42.5632° (share 5.099 %), water 44.6651° (share 0.223 %)
+   shift 0.0000 wall    1.5 mm at 550 nm (n_wall 1.47295): ga 42.9458° (share 5.096 %), water 46.1315° (share 0.226 %)
+   shift 0.0000 wall      2 mm at 550 nm (n_wall 1.47295): ga 43.3416° (share 5.092 %), water 47.6347° (share 0.229 %)
+   shift 0.0000 wall 1.5 mm at 400 nm (n_wall 1.48463, extrapolated): ga 41.6522°
+   shift 0.0000 wall 1.5 mm at 700 nm (n_wall 1.46823, extrapolated): ga 43.5700°
+   shift 0.0021 wall 0.0001 mm at 550 nm (n_wall 1.47505): ga 41.8341° (share 5.118 %), water 41.8344° (share 0.224 %)
+   shift 0.0021 wall      1 mm at 550 nm (n_wall 1.47505): ga 42.5724° (share 5.112 %), water 44.6698° (share 0.229 %)
+   shift 0.0021 wall    1.5 mm at 550 nm (n_wall 1.47505): ga 42.9598° (share 5.108 %), water 46.1387° (share 0.232 %)
+   shift 0.0021 wall      2 mm at 550 nm (n_wall 1.47505): ga 43.3607° (share 5.105 %), water 47.6445° (share 0.235 %)
+   shift 0.0021 wall 1.5 mm at 400 nm (n_wall 1.48673, extrapolated): ga 41.6657°
+   shift 0.0021 wall 1.5 mm at 700 nm (n_wall 1.47033, extrapolated): ga 43.5843°

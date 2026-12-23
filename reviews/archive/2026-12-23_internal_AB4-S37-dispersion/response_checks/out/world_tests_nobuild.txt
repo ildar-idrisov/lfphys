@@ -1,0 +1,4 @@
+gate wait mem=21 load=10 io=0
+gate wait mem=20 load=11 io=0
+.........................................ssssssssss                      [100%]
+41 passed, 10 skipped in 232.58s (0:03:52)

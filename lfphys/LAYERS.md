@@ -242,7 +242,19 @@ New refusal codes (`lfphys/codes.py`, frozen in `tests/test_codes.py`): `oscilla
 **Added for AB4-b (2026-12-21/22; design `sources/explore_AB4_2026-12-19_design.md` §3.1 with its notes after the
 implementation, the engine steps E-RP, E-GR and E-DATA and the processing steps PRP, P-GR and PDATA of the reviews
 R-AB4b-RP, R-GR and R-AB4b-DATA; sources `sources/gratings_2026-12-22.md`, `sources/optics_data_2026-12-21.md`), by
-layer (each layer and kind as the module's `ABOUT` declares it).** The worlds S34, S37, S38 are not built yet.
+layer (each layer and kind as the module's `ABOUT` declares it).** S37 (`s37_dispersion`, W37) uses
+`core.optics.rays` (posed surfaces, `trace_scene`, `prism`), `core.optics.materials`, `core.optics.pupil_psf` (the Airy
+pattern, for the iris's line-spread function), `core.data` (the five glasses, water, BOROFLOAT 33), `core.data_optics`
+(filters, the ColorChecker, lamp lines), `core.optics.radiation`, `theories.approx.rainbow` (its checks) and
+`tools.colour`; no engine change. S38 (`s38_wave_optics`) uses `core.optics.gratings` (RCWA; the aluminium lines' window
+at least ±80; the default window computed in the world by the engine's documented rule, not by a solve),
+`theories.approx.thin_gratings`, `core.data_optics` (the sheet, the lasers), `core.optics.angular_spectrum`,
+`core.optics.scalar`, `thin_films`, `interfaces`, `polarization` and `radiation`; it adds no engine code. S34
+(`s34_mirrors`) uses `core.optics.rays` (posed surfaces, `trace_scene`, the metal mirrors' `Coating`, `plate`),
+`core.optics.imaging` (`image_screens`, `airy_radius_scene`), `core.optics.interfaces` (the checks of the coatings and
+the glass faces), `core.optics.materials`, `core.optics.radiation`, `theories.approx.ray_optics` (the mirror formula),
+`core.data` (aluminium with its protective SiO₂ film, silver, gold, soda-lime glass) and `tools.colour`; it adds no
+engine code.
 
 | module | layer, kind | what it adds | why in this layer |
 |---|---|---|---|

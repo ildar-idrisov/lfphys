@@ -1,0 +1,632 @@
+{
+ "summary": {
+  "review_killed": 35,
+  "review_total": 36,
+  "own_killed": 12,
+  "own_total": 12,
+  "survived": [
+   "M10"
+  ],
+  "note": "two runs on the same copy: the first ran all 48; M24 and P06 survived it, and two assertions were added (a 550 nm line's drawn colour; the lamp's colour behind the analyser alone); P12 was redefined (5.0 -> 5.5 s: its first form, 1.0 s, broke the captions' order and was killed by the registry, not by a test); the second run repeated M10, M24, P06 and P12 with the final tests. M10 is the review's own equivalent mutant (the bench mirrored about the vertical)."
+ },
+ "mutants": [
+  {
+   "id": "M01",
+   "file": "visualizations/s38_wave_optics/engine/kit.py",
+   "what": "the diaphragm 0.25 m from the laser",
+   "status": "killed",
+   "moved": false,
+   "seconds": 5.2,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_seen_rule_counts_a_band_of_two_humps_once",
+    "1 failed, 5 passed in 4.40s"
+   ]
+  },
+  {
+   "id": "M02",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the printed diameter taken as the waist radius",
+   "status": "killed",
+   "moved": false,
+   "seconds": 2.2,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_he_ne_beam_is_the_tem00_beam_of_its_printed_diameter",
+    "1 failed, 1 passed in 1.29s"
+   ]
+  },
+  {
+   "id": "M03",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the plate's path at the air angle",
+   "status": "killed",
+   "moved": false,
+   "seconds": 15.5,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_x_over_l_for_sin_theta_at_600_lines_per_mm",
+    "1 failed, 20 passed in 14.64s"
+   ]
+  },
+  {
+   "id": "M04",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the back face's s transmission taken for p",
+   "status": "killed",
+   "moved": false,
+   "seconds": 14.5,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_back_face_and_the_trapped_order",
+    "1 failed, 19 passed in 13.74s"
+   ]
+  },
+  {
+   "id": "M05",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "a trapped order let out",
+   "status": "killed",
+   "moved": false,
+   "seconds": 7.7,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_orders_in_the_glass_are_e_gr_s[key0]",
+    "1 failed, 12 passed in 6.83s"
+   ]
+  },
+  {
+   "id": "M06",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "an order's power = its s power only",
+   "status": "killed",
+   "moved": false,
+   "seconds": 26.7,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_an_order_s_power_is_the_mean_of_s_and_p",
+    "1 failed, 26 passed in 25.97s"
+   ]
+  },
+  {
+   "id": "M07",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "film: p as s",
+   "status": "killed",
+   "moved": false,
+   "seconds": 31.0,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_film_against_the_single_film_formula[1000.0-45.0]",
+    "1 failed, 31 passed in 30.32s"
+   ]
+  },
+  {
+   "id": "M08",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "film: water at 25 °C",
+   "status": "killed",
+   "moved": false,
+   "seconds": 34.9,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_film_against_the_single_film_formula[100.0-0.0]",
+    "1 failed, 29 passed in 34.30s"
+   ]
+  },
+  {
+   "id": "M09",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the laser horizontal",
+   "status": "killed",
+   "moved": false,
+   "seconds": 29.4,
+   "tail": [
+    "E             comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_matrices_against_the_closed_forms[laser-ideal-two]",
+    "1 failed, 33 passed in 28.79s"
+   ]
+  },
+  {
+   "id": "M10",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the bench's angles counted the other way (expected equivalent)",
+   "status": "survived",
+   "moved": false,
+   "seconds": 60.8,
+   "tail": [
+    "64 passed, 7 skipped in 60.19s (0:01:00)"
+   ],
+   "first_run": {
+    "status": "survived",
+    "tail": [
+     "64 passed, 7 skipped in 77.62s (0:01:17)"
+    ]
+   }
+  },
+  {
+   "id": "M11",
+   "file": "visualizations/s38_wave_optics/engine/kit.py",
+   "what": "«seen» at 0.5 %",
+   "status": "killed",
+   "moved": false,
+   "seconds": 4.1,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_band_of_the_eye[d85_025]",
+    "1 failed, 6 passed in 3.46s"
+   ]
+  },
+  {
+   "id": "M12",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "«seen» without the rise above the dark",
+   "status": "killed",
+   "moved": true,
+   "seconds": 3.7,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_missing_orders_where_g_is_five_b",
+    "1 failed, 4 passed in 3.00s"
+   ]
+  },
+  {
+   "id": "M13",
+   "file": "visualizations/s38_wave_optics/engine/kit.py",
+   "what": "the rider's offset 10 mm",
+   "status": "killed",
+   "moved": false,
+   "seconds": 43.9,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_ways_of_the_wavelength",
+    "1 failed, 59 passed in 43.29s"
+   ]
+  },
+  {
+   "id": "M14",
+   "file": "visualizations/s38_wave_optics/engine/kit.py",
+   "what": "the aluminium lines' window ±30",
+   "status": "killed",
+   "moved": false,
+   "seconds": 11.2,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_metal_lines_window_is_wide_enough",
+    "1 failed, 21 passed in 10.50s"
+   ]
+  },
+  {
+   "id": "M15",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "fewer orders kept on the screen",
+   "status": "killed",
+   "moved": false,
+   "seconds": 22.8,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_orders_on_the_screen_and_the_trapped_ones",
+    "1 failed, 27 passed in 22.21s"
+   ]
+  },
+  {
+   "id": "M16",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "the analyser turns slower",
+   "status": "killed",
+   "moved": false,
+   "seconds": 32.7,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_colour_behind_three_sheets",
+    "1 failed, 56 passed in 32.21s"
+   ]
+  },
+  {
+   "id": "M17",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "the third sheet later",
+   "status": "killed",
+   "moved": false,
+   "seconds": 31.4,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_colour_behind_three_sheets",
+    "1 failed, 56 passed in 30.89s"
+   ]
+  },
+  {
+   "id": "M18",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the film's colour exposure",
+   "status": "killed",
+   "moved": false,
+   "seconds": 22.6,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_film_s_colours_are_the_design_s",
+    "1 failed, 32 passed in 22.09s"
+   ]
+  },
+  {
+   "id": "M19",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the meter weighs by x̄ in polar_reading only",
+   "status": "killed",
+   "moved": false,
+   "seconds": 23.8,
+   "tail": [
+    "E             comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_matrices_against_the_closed_forms[lamp-ideal-brewster]",
+    "1 failed, 45 passed in 23.00s"
+   ]
+  },
+  {
+   "id": "M20",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "polar_reading's Brewster angle 0.57° off",
+   "status": "killed",
+   "moved": true,
+   "seconds": 23.6,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_brewster_s_plate_stands_at_one_angle",
+    "1 failed, 54 passed in 23.08s"
+   ]
+  },
+  {
+   "id": "M21",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "the grating's ruler reads order +1 0.3 % long",
+   "status": "killed",
+   "moved": false,
+   "seconds": 40.2,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_ways_of_the_wavelength",
+    "1 failed, 59 passed in 39.71s"
+   ]
+  },
+  {
+   "id": "M22",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "one fringe more counted",
+   "status": "killed",
+   "moved": false,
+   "seconds": 44.2,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_ways_of_young_s_slits",
+    "1 failed, 60 passed in 43.73s"
+   ]
+  },
+  {
+   "id": "M23",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the lamp's slit image 4 mm",
+   "status": "killed",
+   "moved": false,
+   "seconds": 21.5,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_lamp_s_slit_image_and_a_laser_s_colour",
+    "1 failed, 28 passed in 20.97s"
+   ]
+  },
+  {
+   "id": "M24",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "a laser line's drawn colour",
+   "status": "killed",
+   "moved": false,
+   "seconds": 23.4,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_lamp_s_slit_image_and_a_laser_s_colour",
+    "1 failed, 28 passed in 22.92s"
+   ],
+   "first_run": {
+    "status": "survived",
+    "tail": [
+     "64 passed, 7 skipped in 54.50s"
+    ]
+   }
+  },
+  {
+   "id": "M25",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the coupling bound 10× smaller",
+   "status": "killed",
+   "moved": false,
+   "seconds": 4.1,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_coupling_bound_and_the_screens_width",
+    "1 failed, 11 passed in 3.62s"
+   ]
+  },
+  {
+   "id": "M26",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "the spots' footprint without 1/cos²θ",
+   "status": "killed",
+   "moved": false,
+   "seconds": 18.7,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_an_order_s_power_is_the_mean_of_s_and_p",
+    "1 failed, 26 passed in 18.21s"
+   ]
+  },
+  {
+   "id": "M27",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "aluminium over 45 %",
+   "status": "killed",
+   "moved": false,
+   "seconds": 7.8,
+   "tail": [
+    "E         comparison failed. Mismatched elements: 2 / 2:",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_orders_in_the_glass_are_e_gr_s[key5]",
+    "1 failed, 17 passed in 7.36s"
+   ]
+  },
+  {
+   "id": "M28",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the thin sinusoid's amplitude doubled",
+   "status": "killed",
+   "moved": false,
+   "seconds": 63.5,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_readme_s_numbers_are_the_bench_s",
+    "1 failed, 63 passed, 7 skipped in 63.03s (0:01:03)"
+   ]
+  },
+  {
+   "id": "M29",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the lamp's colour behind three sheets drawn as behind two (polar_reading_mono)",
+   "status": "killed",
+   "moved": false,
+   "seconds": 25.4,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_colour_behind_three_sheets",
+    "1 failed, 56 passed in 24.83s"
+   ]
+  },
+  {
+   "id": "M30",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "trapped orders above 2 not listed",
+   "status": "killed",
+   "moved": false,
+   "seconds": 21.2,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_orders_on_the_screen_and_the_trapped_ones",
+    "1 failed, 27 passed in 20.71s"
+   ]
+  },
+  {
+   "id": "M31",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "the light sent back shows the absorbed",
+   "status": "killed",
+   "moved": false,
+   "seconds": 21.8,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_an_order_s_power_is_the_mean_of_s_and_p",
+    "1 failed, 26 passed in 21.16s"
+   ]
+  },
+  {
+   "id": "M32",
+   "file": "visualizations/s38_wave_optics/engine/kit.py",
+   "what": "the 50° plate at 55° (polar_reading)",
+   "status": "killed",
+   "moved": true,
+   "seconds": 64.2,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_readme_s_numbers_are_the_bench_s",
+    "1 failed, 63 passed, 7 skipped in 63.61s (0:01:03)"
+   ]
+  },
+  {
+   "id": "M33",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the open beam's reference 0.2 mm off centre",
+   "status": "killed",
+   "moved": false,
+   "seconds": 2.0,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_slits_pattern_against_the_rayleigh_sommerfeld_integral",
+    "1 failed, 2 passed in 1.46s"
+   ]
+  },
+  {
+   "id": "M34",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the first maximum searched from 0.9 λL/g",
+   "status": "killed",
+   "moved": false,
+   "seconds": 63.4,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_readme_s_numbers_are_the_bench_s",
+    "1 failed, 63 passed, 7 skipped in 62.87s (0:01:02)"
+   ]
+  },
+  {
+   "id": "M35",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "the Watch's colour behind three sheets as behind two",
+   "status": "killed",
+   "moved": false,
+   "seconds": 33.4,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_colour_behind_three_sheets",
+    "1 failed, 56 passed in 32.88s"
+   ]
+  },
+  {
+   "id": "M36",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the polar bench's laser at 632.8 nm in polar_reading only",
+   "status": "killed",
+   "moved": false,
+   "seconds": 23.9,
+   "tail": [
+    "E             comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_matrices_against_the_closed_forms[laser-ideal-brewster]",
+    "1 failed, 35 passed in 23.37s"
+   ]
+  },
+  {
+   "id": "P01",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the rule's prominence at half the threshold",
+   "status": "killed",
+   "moved": false,
+   "seconds": 4.1,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_band_of_the_eye[d85_075]",
+    "1 failed, 8 passed in 3.54s"
+   ]
+  },
+  {
+   "id": "P02",
+   "file": "visualizations/s38_wave_optics/engine/kit.py",
+   "what": "the sharper eye at 0.2 %",
+   "status": "killed",
+   "moved": false,
+   "seconds": 4.1,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_band_of_the_eye[d85_075]",
+    "1 failed, 8 passed in 3.49s"
+   ]
+  },
+  {
+   "id": "P03",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the band's spacing over n + 1",
+   "status": "killed",
+   "moved": false,
+   "seconds": 3.4,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_band_of_the_eye[d85_025]",
+    "1 failed, 6 passed in 2.86s"
+   ]
+  },
+  {
+   "id": "P04",
+   "file": "visualizations/s38_wave_optics/engine/kit.py",
+   "what": "the plate set for the laser's 635 nm",
+   "status": "killed",
+   "moved": false,
+   "seconds": 25.4,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_brewster_s_plate_stands_at_one_angle",
+    "1 failed, 54 passed in 24.93s"
+   ]
+  },
+  {
+   "id": "P05",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "a polariser before the analyser alone (polar_reading)",
+   "status": "killed",
+   "moved": false,
+   "seconds": 23.8,
+   "tail": [
+    "E             comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_matrices_against_the_closed_forms[laser-ideal-analyser]",
+    "1 failed, 37 passed in 23.31s"
+   ]
+  },
+  {
+   "id": "P06",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "a polariser before the analyser alone (the lamp's colour, polar_reading_mono)",
+   "status": "killed",
+   "moved": false,
+   "seconds": 26.7,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_laser_straight_into_the_analyser",
+    "1 failed, 55 passed in 26.10s"
+   ],
+   "first_run": {
+    "status": "survived",
+    "tail": [
+     "64 passed, 7 skipped in 59.21s"
+    ]
+   }
+  },
+  {
+   "id": "P07",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the analyser alone's closed form with the parts swapped",
+   "status": "killed",
+   "moved": false,
+   "seconds": 23.6,
+   "tail": [
+    "E             comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_matrices_against_the_closed_forms[laser-ideal-analyser]",
+    "1 failed, 37 passed in 23.01s"
+   ]
+  },
+  {
+   "id": "P08",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the edge cells' power squared again (N1)",
+   "status": "killed",
+   "moved": false,
+   "seconds": 4.3,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_he_ne_s_narrow_beam_misses_the_wide_pair",
+    "1 failed, 10 passed in 3.75s"
+   ]
+  },
+  {
+   "id": "P09",
+   "file": "visualizations/s38_wave_optics/engine/optics.py",
+   "what": "the default window one order wider",
+   "status": "killed",
+   "moved": false,
+   "seconds": 21.3,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_default_window_without_a_solve[ld_46998-632.8]",
+    "1 failed, 22 passed in 20.75s"
+   ]
+  },
+  {
+   "id": "P10",
+   "file": "visualizations/s38_wave_optics/engine/worlds.py",
+   "what": "the Watch's plot range fixed again (N8)",
+   "status": "killed",
+   "moved": false,
+   "seconds": 32.5,
+   "tail": [
+    "E         comparison failed",
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_colour_behind_three_sheets",
+    "1 failed, 56 passed in 32.03s"
+   ]
+  },
+  {
+   "id": "P11",
+   "file": "visualizations/s38_wave_optics/viz.py",
+   "what": "the poster at the dim 18 s",
+   "status": "killed",
+   "moved": false,
+   "seconds": 38.9,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_watch_numbers_are_the_world_s",
+    "1 failed, 57 passed in 38.34s"
+   ]
+  },
+  {
+   "id": "P12",
+   "file": "visualizations/s38_wave_optics/viz.py",
+   "what": "the «parallel» caption off the parallel moment (N3)",
+   "status": "killed",
+   "moved": false,
+   "seconds": 39.9,
+   "tail": [
+    "FAILED visualizations/s38_wave_optics/tests/test_s38_wave_optics.py::test_the_watch_numbers_are_the_world_s",
+    "1 failed, 57 passed in 39.36s"
+   ],
+   "first_run": {
+    "status": "killed",
+    "tail": []
+   }
+  }
+ ]
+}

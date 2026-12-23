@@ -1,0 +1,348 @@
+{
+ "index": {
+  "recordings": [
+   {
+    "id": "newton",
+    "bytes_gz": 21787,
+    "cpu_s": 11.5,
+    "frames_recorded": 600,
+    "key": "080c8deb1eb1d843"
+   },
+   {
+    "id": "recombine",
+    "bytes_gz": 17145,
+    "cpu_s": 72.9,
+    "frames_recorded": 600,
+    "key": "d9e9eff5f749fffe"
+   }
+  ],
+  "atlases": [
+   {
+    "id": "prism",
+    "bytes_gz": 528826,
+    "cpu_s": 2552.6,
+    "points": 10,
+    "largest_gz": null,
+    "key": "0944492710819f52"
+   },
+   {
+    "id": "colours",
+    "bytes_gz": 268274,
+    "cpu_s": 0.1,
+    "points": 40,
+    "largest_gz": null,
+    "key": "339702108a256a47"
+   },
+   {
+    "id": "rainbow",
+    "bytes_gz": 316762,
+    "cpu_s": 138.7,
+    "points": 9,
+    "largest_gz": null,
+    "key": "88cf0b03fe240561"
+   },
+   {
+    "id": "lab.minimum",
+    "bytes_gz": 261977,
+    "cpu_s": 279.7,
+    "points": 4,
+    "largest_gz": null,
+    "key": "c853c287a2628450"
+   },
+   {
+    "id": "lab.slit",
+    "bytes_gz": 64735,
+    "cpu_s": 117.0,
+    "points": 8,
+    "largest_gz": null,
+    "key": "d792f26370aeace5"
+   }
+  ]
+ },
+ "checks": {
+  "prism:min_dev": {
+   "n": 10,
+   "failed": 0,
+   "max": 88.07006263865748
+  },
+  "prism:ledger": {
+   "n": 10,
+   "failed": 0,
+   "max": 7.894919286223335e-16
+  },
+  "prism:interp": {
+   "n": 5,
+   "failed": 0,
+   "max": 0.09956605958205422,
+   "notes": [
+    "every interval between two traced wavelengths that reach the screen traced at its middle (2570 direct traces over the positions) and compared with the interpolation: the place within half a bin (0.025 mm) or 1/20 of the line image's rms width where it is wider, the power within 2 %; else halved, down to 0.3125 nm. 1 intervals at that step stay outside (next to a total-reflection edge); the light in them, of the image's at that position: below 1 %",
+    "every interval between two traced wavelengths that reach the screen traced at its middle (2406 direct traces over the positions) and compared with the interpolation: the place within half a bin (0.025 mm) or 1/20 of the line image's rms width where it is wider, the power within 2 %; else halved, down to 0.3125 nm. 1 intervals at that step stay outside (next to a total-reflection edge); the light in them, of the image's at that position: below 1 %",
+    "every interval between two traced wavelengths that reach the screen traced at its middle (2143 direct traces over the positions) and compared with the interpolation: the place within half a bin (0.025 mm) or 1/20 of the line image's rms width where it is wider, the power within 2 %; else halved, down to 0.3125 nm. 6 intervals at that step stay outside (next to a total-reflection edge); the light in them, of the image's at that position: below 1 %",
+    "every interval between two traced wavelengths that reach the screen traced at its middle (1567 direct traces over the positions) and compared with the interpolation: the place within half a bin (0.025 mm) or 1/20 of the line image's rms width where it is wider, the power within 2 %; else halved, down to 0.3125 nm. 9 intervals at that step stay outside (next to a total-reflection edge); the light in them, of the image's at that position: below 1 %",
+    "every interval between two traced wavelengths that reach the screen traced at its middle (907 direct traces over the positions) and compared with the interpolation: the place within half a bin (0.025 mm) or 1/20 of the line image's rms width where it is wider, the power within 2 %; else halved, down to 0.3125 nm. 12 intervals at that step stay outside (next to a total-reflection edge); the light in them, of the image's at that position: below 1 %"
+   ]
+  },
+  "prism:image_h": {
+   "n": 10,
+   "failed": 0,
+   "max": 1.1432157791941575
+  },
+  "colours:white": {
+   "n": 40,
+   "failed": 0,
+   "max": 100.0
+  },
+  "colours:schott_A": {
+   "n": 32,
+   "failed": 0,
+   "max": 0.6862488631589584
+  },
+  "rainbow:descartes_400": {
+   "n": 3,
+   "failed": 0,
+   "max": 40.567013161703244
+  },
+  "rainbow:descartes_550": {
+   "n": 3,
+   "failed": 0,
+   "max": 41.83408187195434
+  },
+  "rainbow:descartes_700": {
+   "n": 3,
+   "failed": 0,
+   "max": 42.440257779228375
+  },
+  "rainbow:descartes_sec": {
+   "n": 3,
+   "failed": 0,
+   "max": 51.33077268873407
+  },
+  "rainbow:air": {
+   "n": 3,
+   "failed": 0,
+   "max": 41.88816244590171
+  },
+  "rainbow:ledger": {
+   "n": 9,
+   "failed": 0,
+   "max": 1.0610771520684164e-15
+  },
+  "rainbow:thin_wall": {
+   "n": 6,
+   "failed": 0,
+   "max": 41.83435899801006
+  },
+  "rainbow:wall_1": {
+   "n": 6,
+   "failed": 0,
+   "max": 42.572349760250745
+  },
+  "rainbow:wall_2": {
+   "n": 6,
+   "failed": 0,
+   "max": 43.36053434705448
+  },
+  "lab.minimum:min_dev": {
+   "n": 4,
+   "failed": 0,
+   "max": 66.34262882135214
+  },
+  "lab.minimum:ledger": {
+   "n": 4,
+   "failed": 0,
+   "max": 5.684341886080802e-16
+  },
+  "lab.minimum:image_h": {
+   "n": 4,
+   "failed": 0,
+   "max": 1.1432157791941575
+  },
+  "lab.slit:min_dev": {
+   "n": 8,
+   "failed": 0,
+   "max": 88.07006263865748
+  },
+  "lab.slit:ledger": {
+   "n": 8,
+   "failed": 0,
+   "max": 6.315935428978669e-16
+  },
+  "lab.slit:image_h": {
+   "n": 8,
+   "failed": 0,
+   "max": 1.1412289329695116
+  }
+ },
+ "slit_rows": [
+  "| N-BK7, Hg (0.142 mm) | 8.9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |",
+  "| N-BK7, Na (0.038 mm) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |",
+  "| N-F2, Hg (0.328 mm) | 92.5 | 85.5 | 70.6 | 0 | 0 | 0 | 0 | 0 | 0.1 | 0.1 |",
+  "| N-F2, Na (0.087 mm) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |",
+  "| N-SF11, Hg (0.761 mm) | 99.0 | 98.8 | 98.5 | 97.4 | 94.2 | 80.6 | 0 | 0 | 0 | 0.1 |",
+  "| N-SF11, Na (0.201 mm) | 25.9 | 0.2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.1 | 0.1 |",
+  "| N-SF66, Hg (1.830 mm) | 99.7 | 99.7 | 99.6 | 99.5 | 99.4 | 99.3 | 98.9 | 94.2 | 60.5 | 0.2 |",
+  "| N-SF66, Na (0.469 mm) | 84.7 | 80.9 | 72.7 | 46.1 | 0 | 0 | 0 | 0 | 0 | 0.1 |"
+ ],
+ "part1": {
+  "sio2_malitson": {
+   "first": 27.0,
+   "last": 81.0,
+   "n": 56,
+   "rows_all_four": 55,
+   "i_min_green": 46.88966998068534,
+   "vertex_all": 48.83553622331835,
+   "vertex_5": 47.01168365266221,
+   "off_all": 1.9458662426330093,
+   "off_5": 0.12201367197686608,
+   "gone_first_at": {
+    "405": null,
+    "436": null,
+    "546": null,
+    "577": null
+   }
+  },
+  "schott_n_bk7": {
+   "first": 31.0,
+   "last": 82.0,
+   "n": 53,
+   "rows_all_four": 52,
+   "i_min_green": 49.40789727476584,
+   "vertex_all": 51.39034580266002,
+   "vertex_5": 49.56511292434318,
+   "off_all": 1.982448527894185,
+   "off_5": 0.15721564957734557,
+   "gone_first_at": {
+    "405": null,
+    "436": null,
+    "546": null,
+    "577": null
+   }
+  },
+  "schott_n_f2": {
+   "first": 40.0,
+   "last": 83.0,
+   "n": 45,
+   "rows_all_four": 44,
+   "i_min_green": 54.295757348316236,
+   "vertex_all": 55.84364159534115,
+   "vertex_5": 54.47100432565791,
+   "off_all": 1.5478842470249106,
+   "off_5": 0.17524697734167205,
+   "gone_first_at": {
+    "405": null,
+    "436": null,
+    "546": null,
+    "577": null
+   }
+  },
+  "schott_n_sf11": {
+   "first": 58.0,
+   "last": 84.0,
+   "n": 28,
+   "rows_all_four": 28,
+   "i_min_green": 63.63185568998198,
+   "vertex_all": 63.89135751705453,
+   "vertex_5": 63.83616730491479,
+   "off_all": 0.25950182707254754,
+   "off_5": 0.2043116149328057,
+   "gone_first_at": {
+    "405": null,
+    "436": null,
+    "546": null,
+    "577": null
+   }
+  }
+ },
+ "prism": {
+  "table": {
+   "sio2_malitson": {
+    "inc": 46.822,
+    "dev_588": 33.644071,
+    "dev_405": 34.585084,
+    "dev_546": 33.7794,
+    "dev_656": 33.46872,
+    "spread": 19.5873,
+    "light": 83.5425,
+    "green_lit": [
+     26.0,
+     81.0
+    ]
+   },
+   "sio2_malitson hg light": 83.5152,
+   "schott_n_bk7": {
+    "inc": 49.3233,
+    "dev_588": 38.646699,
+    "dev_405": 39.840985,
+    "dev_546": 38.815905,
+    "dev_656": 38.429316,
+    "spread": 24.7524,
+    "light": 81.1153,
+    "green_lit": [
+     30.0,
+     82.0
+    ]
+   },
+   "schott_n_bk7 hg light": 81.1408,
+   "schott_n_f2": {
+    "inc": 54.0985,
+    "dev_588": 48.197055,
+    "dev_405": 51.317856,
+    "dev_546": 48.5923,
+    "dev_656": 47.71156,
+    "spread": 63.1957,
+    "light": 76.6489,
+    "green_lit": [
+     38.0,
+     83.0
+    ]
+   },
+   "schott_n_f2 hg light": 76.6125,
+   "schott_n_sf11": {
+    "inc": 63.1713,
+    "dev_588": 66.342629,
+    "dev_405": 74.920546,
+    "dev_546": 67.270673,
+    "dev_656": 65.249562,
+    "spread": 170.126,
+    "light": 66.4609,
+    "green_lit": [
+     52.0,
+     85.0
+    ]
+   },
+   "schott_n_sf11 hg light": 66.2129,
+   "schott_n_sf66": {
+    "inc": 74.035,
+    "dev_588": 88.070063,
+    "dev_405": null,
+    "dev_546": 90.392324,
+    "dev_656": 85.647274,
+    "spread": null,
+    "light": 45.8846,
+    "green_lit": [
+     69.0,
+     85.0
+    ]
+   },
+   "schott_n_sf66 hg light": 44.5699
+  },
+  "way1_max": 3.356044107327705e-05,
+  "way2": {
+   "sio2_malitson": 3.549141788994348e-05,
+   "schott_n_bk7": 6.35001209998709e-05,
+   "schott_n_f2": 0.0005171040802842697,
+   "schott_n_sf11": 0.002904915834373689
+  },
+  "way3_dd": [
+   1.225047999999994,
+   4.201661000000001
+  ],
+  "way3": {
+   "sio2_malitson": 0.014528969335831254,
+   "schott_n_bk7": 0.014303315988563714,
+   "schott_n_f2": 0.016486395718666058,
+   "schott_n_sf11": 0.020691350643290862,
+   "schott_n_sf66": 0.017493261494888834
+  }
+ }
+}
