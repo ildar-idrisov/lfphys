@@ -56,8 +56,10 @@ import sitelib as L  # noqa: E402
 SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_power_electronics")
 
 #: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 50713204486 (2026-12-21, every
-#: world recorded on new keys, the split worlds in parts for the first time), each job's wall less ~2 minutes of set-up.
-#: In that run the record jobs ended 156 minutes after they started, bound by u45's «soft» alone; r03's parts took
+#: world recorded on new keys, the split worlds in parts for the first time), each job's wall less ~2 minutes of set-up;
+#: the jobs that recorded again in deploy run 51295021266 (2026-12-23: s34, s36, s37, s38, r01's and r03's parts, r12,
+#: r13, u32) from that run, the same way (its record jobs ended 64 minutes after they started, bound by r01's «switch»).
+#: In run 50713204486 the record jobs ended 156 minutes after they started, bound by u45's «soft» alone; r03's parts took
 #: 14–34 minutes, 2–7 times less than the estimates from its private builds (push run 49668654829 and those builds
 #: gave the first table). Every part of a split world has a value (0: under a minute), and every key names an entry of
 #: the matrix (``minutes_problems``, tested); a whole world not listed counts as 0 and keeps the registry's order after
@@ -71,18 +73,15 @@ SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_pow
 #: the longest ends at ~126, so a few more job-minutes make the slots, not the longest job, the bound); in another order
 #: at most ~229 (2000 random orders; review RFC, RFC-7), every job still far within its 340 minutes.
 MINUTES = {
-    "u45_power_electronics.soft": 154, "r14_long_circuit.geometry": 79, "r01_ab_switch_2d.switch": 70,
-    "r14_long_circuit.circuit": 69, "s36_lenses": 55, "s46_oscillating_circuit": 50, "s32_ac_filter": 35,
-    "r03_sorkin_plate_2d.window": 34, "r03_sorkin_plate_2d.wall": 31, "r03_sorkin_plate_2d.closing": 27,
-    "r03_sorkin_plate_2d.width": 19, "r01_ab_switch_2d.real": 18, "r01_ab_switch_2d.recordings": 18,
-    "r12_double_slit_2d": 16, "r03_sorkin_plate_2d.recordings": 14, "r01_ab_switch_2d.ramp": 11,
-    "u45_power_electronics.recordings": 11, "u45_power_electronics.inverter": 10, "s26_lamp_circuit": 9,
-    "s12_oscillations": 7, "u45_power_electronics.transformer": 5, "r14_long_circuit.recordings": 1,
-    # s34 (AB4-b, the private build of the processed code, review AB4-S34, 2026-12-23: 2.00 h of CPU, 1.06 h of wall at
-    # --jobs 1 on two threads; S36's ratio of CI minutes to CPU hours, about 12.5, gives ~25, the CPU over the record
-    # job's four processes ~30): a conservative estimate until a CI run measures it
-    "s34_mirrors": 34,
-    "r14_long_circuit.lenz": 0, "u45_power_electronics.lab.inductances": 0,
+    "u45_power_electronics.soft": 154, "r14_long_circuit.geometry": 79, "r14_long_circuit.circuit": 69,
+    "r01_ab_switch_2d.switch": 57, "s46_oscillating_circuit": 50, "s36_lenses": 43, "s34_mirrors": 42,
+    "s32_ac_filter": 35, "r03_sorkin_plate_2d.window": 30, "r01_ab_switch_2d.recordings": 29,
+    "r03_sorkin_plate_2d.closing": 25, "r03_sorkin_plate_2d.wall": 25, "r12_double_slit_2d": 22, "s37_dispersion": 22,
+    "r01_ab_switch_2d.real": 18, "r03_sorkin_plate_2d.width": 18, "r01_ab_switch_2d.ramp": 15,
+    "u45_power_electronics.recordings": 11, "r03_sorkin_plate_2d.recordings": 10,
+    "u45_power_electronics.inverter": 10, "s26_lamp_circuit": 9, "s12_oscillations": 7, "s38_wave_optics": 5,
+    "u45_power_electronics.transformer": 5, "r13_arrival_times_2d": 3, "u32_double_slit": 2,
+    "r14_long_circuit.recordings": 1, "r14_long_circuit.lenz": 0, "u45_power_electronics.lab.inductances": 0,
 }
 
 RECORDINGS = "recordings"  # the part of a split world that holds its recordings (no atlas may have this id)

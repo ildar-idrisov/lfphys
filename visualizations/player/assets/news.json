@@ -31,9 +31,9 @@
     "s11_satellites": "2026-12-21",
     "s04_circular_motion": "2026-12-21",
     "s12_oscillations": "2026-12-21",
-    "s37_dispersion": null,
-    "s38_wave_optics": null,
-    "s34_mirrors": null
+    "s37_dispersion": "2026-12-23",
+    "s38_wave_optics": "2026-12-23",
+    "s34_mirrors": "2026-12-23"
   },
   "known": [
     "p01_gravity",
