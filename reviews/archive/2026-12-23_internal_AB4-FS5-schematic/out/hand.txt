@@ -1,0 +1,30 @@
+ok   tangent between pulleys (1,1): 302.2829800038368 vs 302.28298000383677
+ok   tangent from a point (1,1): 222.7105745132009 vs 222.71057451320087
+ok   tangent between pulleys (1,-1): 297.6155237886626 vs 297.6155237886626
+ok   tangent from a point (1,-1): 222.7105745132009 vs 222.71057451320087
+info  2+2 tackle (all pulleys in one column pairs): F-S5 1962.559645 px; arcs 187.662, 176.494, 176.494, 187.662°
+ok   2+2 length = pieces + arcs: 1962.5596447055248 vs 1962.5596447055248
+ok   arc 0 arrival on rim: 20 vs 20
+ok   arc 0 departure on rim: 20 vs 20
+ok   arc 1 arrival on rim: 20 vs 20
+ok   arc 1 departure on rim: 20 vs 20
+ok   arc 2 arrival on rim: 20 vs 20
+ok   arc 2 departure on rim: 20 vs 20
+ok   arc 3 arrival on rim: 19.999999999999993 vs 20
+ok   arc 3 departure on rim: 20 vs 20
+ok   f1 sweep by hand (crossed tangents): 3.08040455664082 vs 3.08040455664082
+info  1 N / 0.02 N: 51 ticks, majors 0 0.2 0.4 0.6 0.8 1; majorStep(1,5) 0.2
+ok   pointer 0.37 N: 0.37 × 150 mm from the zero mark: 55.5 vs 55.5
+info  5 N by 0.1 N: 51 ticks, majors 0 1 2 3 4 5
+info  10 N by 0.2 N: 51 ticks, majors 0 2 4 6 8 10
+info  2 N by 0.05 N: 41 ticks, majors 0 0.5 1 1.5 2
+info  3 N by 0.1 N: 31 ticks, majors 0 1 2 3
+info  0.5 N by 0.01 N: 51 ticks, majors 0 0.1 0.2 0.3 0.4 0.5
+ok   coil, axis up, left side: -1 vs -1
+ok   coil, axis left, top side: 1 vs 1
+ok   ring axis east: top flow south x: 0 vs 0
+ok   ring axis east: top flow south y: 1 vs 1
+ok   lever arm (horizontal) at 0.2 rad: 147.00998667618623 vs 147.00998667618623
+ok   left hole's arm: -294.01997335237246 vs -294.01997335237246
+ok   block's lower back corner height: 121.39989541341879 vs 121.39989541341879
+ok   board's upper end height (support): 342.0201433256687 vs 342.0201433256687

@@ -1,0 +1,22 @@
+== M2 Fourier-Bessel: check the loop formula vs Maxwell's elliptic form first
+   loop a 0.01 r 0.015 z 0.003: Fourier 1.512189145497e-07, Maxwell 1.512189145497e-07, engine loop_A 1.512189145497e-07
+   loop a 0.006 r 0.0065 z 0.0: Fourier 5.014254649972e-07, Maxwell 5.014254649972e-07, engine loop_A 5.014254649972e-07
+== eddy drag K/sigma: Fourier-Bessel vs engine wall_drag (quadrature of the exact B_r)
+   Ø12x12 in 6.5-7.5: Br 1.3000 T; Fourier 4.09633797e-08, engine 4.09633797e-08, rel diff +1.78e-14 (1 s)
+   Ø10x20 in 6.5-7.5: Br 1.3000 T; Fourier 2.09615584e-08, engine 2.09615584e-08, rel diff +1.24e-14 (0 s)
+   Ø12x12 in 6.5-8.5: Br 1.3000 T; Fourier 6.63100577e-08, engine 6.63100577e-08, rel diff +1.29e-14 (0 s)
+   Ø10x20 in 6.0-7.5: Br 1.3000 T; Fourier 3.51972949e-08, engine 3.51972949e-08, rel diff +1.42e-14 (0 s)
+   MacLatchy: Br 1.0551 T; Fourier 9.96450411e-09, engine 9.96450411e-09, rel diff +1.67e-14 (0 s)
+   Levin n=1: Br 1.1116 T; Fourier 1.71318531e-08, engine 1.71318531e-08, rel diff +9.77e-15 (0 s)
+   Levin n=2: Br 1.1203 T; Fourier 3.57078662e-08, engine 3.57078662e-08, rel diff +1.04e-14 (0 s)
+   Levin n=3: Br 1.0878 T; Fourier 4.25444519e-08, engine 4.25444519e-08, rel diff +1.38e-14 (0 s)
+== consequences
+   Levin n=1: v(57.1 MS/m) 6.012 cm/s, v(43) 7.990, measured 7.3999999999999995; sigma that fits 46.4 MS/m
+   Levin n=2: v(57.1 MS/m) 5.769 cm/s, v(43) 7.667, measured 6.4; sigma that fits 51.5 MS/m
+   Levin n=3: v(57.1 MS/m) 7.263 cm/s, v(43) 9.652, measured 7.199999999999999; sigma that fits 57.6 MS/m
+   MacLatchy: v = 11.853 cm/s (Partovi & Morris 11.9 ± 0.5, measured 12.7 ± 0.4)
+   Ø12x12 in 6.5-7.5: terminal speed at 1.30 T: 41 MS/m 5.946 cm/s, 46 5.299, 58 4.203
+   Ø10x20 in 6.5-7.5: terminal speed at 1.30 T: 41 MS/m 13.448 cm/s, 46 11.986, 58 9.506
+   Ø10x20 in 6.0-7.5: terminal speed at 1.30 T: 41 MS/m 8.009 cm/s, 46 7.138, 58 5.661
+   dipole thick wall: direct 5.7623355595e-08, closed 45mu0^2m^2(r_in^-3 - r_out^-3)/3072 5.7623355595e-08, engine 5.7623355595e-08
+total 4 s

@@ -1,0 +1,23 @@
+{"check":"en 1280x800 watch: at every caption and the end the bench drawn as computed, the captions in the language","ok":true,"bad":[]}
+{"check":"en 1280x800 watch slow_fall: at every caption and the end the bench drawn as computed, the captions in the language","ok":true,"bad":[]}
+{"check":"en 1280x800 watch: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"en 1280x800 coil: at every computed point (ten moments) the bench drawn as computed: sizes, places, poles, currents, leads, the readings, the scope's trace","ok":true,"n":60,"bad":[],"nbad":0}
+{"check":"en 1280x800 coil: no label over another, over a body drawn or past the edge","ok":true,"over":[],"nover":0}
+{"check":"en 1280x800 coil: two cursors set on the scope, «Clear cursors» clears them","ok":true,"cleared":[{"mo":"p10","two":2,"after":null},{"mo":"d20","two":2,"after":null}]}
+{"check":"en 1280x800 coil: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"en 1280x800 rings: at every computed point (ten moments) the bench drawn as computed: sizes, places, poles, currents, leads, the readings, no scope","ok":true,"n":8,"bad":[],"nbad":0}
+{"check":"en 1280x800 rings: no label over another, over a body drawn or past the edge","ok":true,"over":[],"nover":0}
+{"check":"en 1280x800 rings: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"en 1280x800 pipe: at every computed point (ten moments) the bench drawn as computed: sizes, places, poles, currents, leads, the readings, no scope","ok":true,"n":7,"bad":[],"nbad":0}
+{"check":"en 1280x800 pipe: no label over another, over a body drawn or past the edge","ok":true,"over":[],"nover":0}
+{"check":"en 1280x800 pipe: every refused set-up says why","ok":true,"refused":1,"refusedSaid":1}
+{"check":"en 1280x800 pipe: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"en 1280x800 generator: at every computed point (ten moments) the bench drawn as computed: sizes, places, poles, currents, leads, the readings, the scope's trace","ok":true,"n":18,"bad":[],"nbad":0}
+{"check":"en 1280x800 generator: no label over another, over a body drawn or past the edge","ok":true,"over":[],"nover":0}
+{"check":"en 1280x800 generator: two cursors set on the scope, «Clear cursors» clears them","ok":true,"cleared":[{"two":2,"after":null}]}
+{"check":"en 1280x800 generator: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"en 1280x800 lab: every part (4) opens and draws its bench as computed, on either ground clip, no label over another","ok":true,"nSteps":4,"labBad":[]}
+{"check":"en 1280x800 lab: no horizontal scroll","ok":true,"sw":1280,"W":1280}
+{"check":"en 1280x800: no page error","ok":true,"errs":[]}
+all passed
+exit 0

@@ -215,6 +215,12 @@ CODES: dict[str, str] = {
     "mechanics.bad_gravity": "the gravitational acceleration is not > 0",
     "mechanics.no_landing": "the body has not landed within the time limit",
     "mechanics.medium_mismatch": "a declared force is computed for another fluid than the flight's medium",
+    # induction by permanent magnets (core.em.induction; AB4 E-IND)
+    "induction.bad_input": "a value of an induction set-up (a magnet, a winding, a wall, a ring, a motion) is not "
+                           "admissible",
+    "induction.inside_source": "a field point or a wall lies on or inside a magnet's surface current (or closer to "
+                               "it than the quadrature resolves), where the formula used does not apply",
+    "induction.out_of_table": "a position outside a linkage table's range",
     # oscillators (core.mechanics.oscillators, theories.models.drag_cylinder; AB4 E-OSC)
     "oscillator.bad_input": "a value of an oscillator's set-up is not admissible (non-finite, out of range, a "
                             "pendulum that floats)",
@@ -223,6 +229,11 @@ CODES: dict[str, str] = {
     "oscillator.coils_closed": "a close-wound spring's coil closes: its tension falls to the initial tension",
     "oscillator.spring_slack": "an open-coiled spring's tension falls to zero: hung by its ends it cannot push",
     "oscillator.no_steady_state": "no driven steady state: without damping the amplitude grows without bound",
+    # rigid bodies with dry friction (core.mechanics.rigid, AB4 E-RIG)
+    "rigid.bad_input": "a value of a rigid body's, a pulley's or an incline's set-up is not admissible (non-finite, "
+                       "out of range, an impossible layout)",
+    "rigid.slack": "a rope's tension would fall to zero or below in a pulley system: a rope cannot push",
+    "rigid.max_load": "a load exceeds a pulley system's printed max. load",
     "drag_cylinder.re_range": "a Reynolds number above the cylinder drag correlation's range (no drag crisis in it)",
     # relativity, kinematics, gravity
     "kinematics.superluminal": "a speed at or above the speed of light",

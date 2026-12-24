@@ -1,0 +1,10 @@
+d12x12 cu10 within 10% from depth 14.4 mm of the lower face, centre 8.4 mm below the top, t since top gate 113.3 ms
+d12x12 cu10 within 1% from depth 19.0 mm of the lower face, centre 13.0 mm below the top, t since top gate 196.9 ms
+d10x20 cu10 within 10% from depth 26.1 mm of the lower face, centre 16.1 mm below the top, t since top gate 102.1 ms
+d10x20 cu10 within 1% from depth 30.2 mm of the lower face, centre 20.2 mm below the top, t since top gate 134.8 ms
+d10x20 cu15 within 10% from depth 23.0 mm of the lower face, centre 13.0 mm below the top, t since top gate 145.5 ms
+d10x20 cu15 within 1% from depth 27.8 mm of the lower face, centre 17.8 mm below the top, t since top gate 210.1 ms
+d12x12 al10 within 10% from depth 15.4 mm of the lower face, centre 9.4 mm below the top, t since top gate 76.2 ms
+d12x12 al10 within 1% from depth 19.2 mm of the lower face, centre 13.2 mm below the top, t since top gate 123.0 ms
+d10x20 al10 within 10% from depth 31.5 mm of the lower face, centre 21.5 mm below the top, t since top gate 95.9 ms
+d10x20 al10 within 1% from depth 39.3 mm of the lower face, centre 29.3 mm below the top, t since top gate 138.7 ms

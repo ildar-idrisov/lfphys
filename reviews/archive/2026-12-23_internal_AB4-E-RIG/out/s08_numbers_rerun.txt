@@ -1,0 +1,77 @@
+(1) the design's (L), reproduced (g = 9.81 as there)
+   movable 100 g on a 20 g pulley: F = 0.5886 N (design 0.5886, diff +1.1e-16 N), efficiency 83.3 % (design 83.3 %)
+   movable 100 g on a 20 g pulley, «5 % axle loss»: design 0.6196 N, 79.2 %: a parametrisation, see (2)
+   movable 100 g on a 50 g pulley: F = 0.7358 N (design 0.7358, diff -5.0e-05 N), efficiency 66.7 % (design 66.7 %)
+   movable 100 g on a 50 g pulley, «5 % axle loss»: design 0.7745 N, 63.3 %: a parametrisation, see (2)
+   movable 200 g on a 20 g pulley: F = 1.0791 N (design 1.0791, diff +2.2e-16 N), efficiency 90.9 % (design 90.9 %)
+   movable 200 g on a 50 g pulley: F = 1.2263 N (design 1.2263, diff -5.0e-05 N), efficiency 80.0 % (design 80.0 %)
+   movable 500 g on a 20 g pulley: F = 2.5506 N (design 2.5506, diff +0.0e+00 N), efficiency 96.2 % (design 96.2 %)
+   movable 500 g on a 50 g pulley: F = 2.6978 N (design 2.6978, diff -5.0e-05 N), efficiency 90.9 % (design 90.9 %)
+   incline mu 0.25, 10 deg: efficiency 41.36 % (design 41.4 %)
+   incline mu 0.25, 20 deg: efficiency 59.28 % (design 59.3 %)
+   incline mu 0.25, 30 deg: efficiency 69.78 % (design 69.8 %)
+   incline mu 0.25, 45 deg: efficiency 80.00 % (design 80.0 %)
+   incline mu 0.35, 10 deg: efficiency 33.50 % (design 33.5 %)
+   incline mu 0.35, 20 deg: efficiency 50.98 % (design 51.0 %)
+   incline mu 0.35, 30 deg: efficiency 62.26 % (design 62.3 %)
+   incline mu 0.35, 45 deg: efficiency 74.07 % (design 74.1 %)
+   lever 1.0 N and 1.0 N, a 2 mm pin at mu 0.2 (+ the bar's 0.5 N): the band +-0.981 mm of the second arm (design +-1.00 mm, -1.94 %: mu r N against the friction circle r mu/sqrt(1+mu^2)); a run-in pin +-1.249 mm (x 4/pi)
+   lever 2.0 N and 1.0 N, a 2 mm pin at mu 0.2 (+ the bar's 0.5 N): the band +-1.373 mm of the second arm (design +-1.40 mm, -1.94 %: mu r N against the friction circle r mu/sqrt(1+mu^2)); a run-in pin +-1.748 mm (x 4/pi)
+
+(2) the kit: LD 340 911 (effective diameter 50 mm, «friction bearing», a 4 mm plug-in pin), its mass and mu not printed: ASSUMED 20-50 g and plastic on steel mu 0.2-0.4, the line contact (and the run-in pin x 4/pi)
+   movable pulley 20 g, mu 0.0 (line), load 100 g: F 0.5886 N (+0.00 % for the axle), efficiency 83.3 %; with a fixed one above it (the pull down) 0.5886 N, 83.3 %
+   movable pulley 20 g, mu 0.2 (line), load 100 g: F 0.5963 N (+1.31 % for the axle), efficiency 82.3 %; with a fixed one above it (the pull down) 0.6184 N, 79.3 %
+   movable pulley 20 g, mu 0.2 (worn), load 100 g: F 0.5984 N (+1.66 % for the axle), efficiency 82.0 %; with a fixed one above it (the pull down) 0.6268 N, 78.3 %
+   movable pulley 20 g, mu 0.4 (line), load 100 g: F 0.6032 N (+2.48 % for the axle), efficiency 81.3 %; with a fixed one above it (the pull down) 0.6461 N, 75.9 %
+   movable pulley 20 g, mu 0.4 (worn), load 100 g: F 0.6072 N (+3.15 % for the axle), efficiency 80.8 %; with a fixed one above it (the pull down) 0.6626 N, 74.0 %
+   movable pulley 50 g, mu 0.0 (line), load 100 g: F 0.7358 N (+0.00 % for the axle), efficiency 66.7 %; with a fixed one above it (the pull down) 0.7358 N, 66.7 %
+   movable pulley 50 g, mu 0.2 (line), load 100 g: F 0.7434 N (+1.05 % for the axle), efficiency 66.0 %; with a fixed one above it (the pull down) 0.7750 N, 63.3 %
+   movable pulley 50 g, mu 0.2 (worn), load 100 g: F 0.7455 N (+1.33 % for the axle), efficiency 65.8 %; with a fixed one above it (the pull down) 0.7859 N, 62.4 %
+   movable pulley 50 g, mu 0.4 (line), load 100 g: F 0.7503 N (+1.98 % for the axle), efficiency 65.4 %; with a fixed one above it (the pull down) 0.8113 N, 60.5 %
+   movable pulley 50 g, mu 0.4 (worn), load 100 g: F 0.7543 N (+2.52 % for the axle), efficiency 65.0 %; with a fixed one above it (the pull down) 0.8329 N, 58.9 %
+   so the movable pulley's axle adds 1.0-3.2 % to the pull for a 2 mm pin in a 25 mm sheave, against the design's «5 % axle loss» (+5.26 %); the pulley's own weight dominates (66.7 % at 50 g)
+   block and tackle 2 + 2 (LD 342 23: 50 and 100 mm pulleys, ASSUMED 20/40 g, mu 0.3), load 100 g: F 0.4247 N (ideal 0.2453), efficiency 57.7 %; it holds between 0.3615 and 0.4247 N
+   block and tackle 2 + 2 (LD 342 23: 50 and 100 mm pulleys, ASSUMED 20/40 g, mu 0.3), load 200 g: F 0.6887 N (ideal 0.4905), efficiency 71.2 %; it holds between 0.5889 and 0.6887 N
+   block and tackle 2 + 2 (LD 342 23: 50 and 100 mm pulleys, ASSUMED 20/40 g, mu 0.3), load 400 g: F 1.2167 N (ideal 0.9810), efficiency 80.6 %; it holds between 1.0436 and 1.2167 N
+   block and tackle 2 + 2 (LD 342 23: 50 and 100 mm pulleys, ASSUMED 50/100 g, mu 0.3), load 100 g: F 0.6657 N (ideal 0.2453), efficiency 36.8 %; it holds between 0.5628 and 0.6657 N
+   block and tackle 2 + 2 (LD 342 23: 50 and 100 mm pulleys, ASSUMED 50/100 g, mu 0.3), load 200 g: F 0.9297 N (ideal 0.4905), efficiency 52.8 %; it holds between 0.7902 and 0.9297 N
+   block and tackle 2 + 2 (LD 342 23: 50 and 100 mm pulleys, ASSUMED 50/100 g, mu 0.3), load 400 g: F 1.4577 N (ideal 0.9810), efficiency 67.3 %; it holds between 1.2449 and 1.4577 N
+
+(3) the lever: LD 342 60 (1.04 m, ball bearing «reacts at a torque of approx. 0.2 N/cm», read 0.2 N cm); the aluminium lever 340 841 on the 4 mm axle 340 811 (its 23.8 g DERIVED from 2.70 g/cm3, an aluminium pin hole on steel mu ASSUMED 0.3-0.6)
+   LD 342 60, 1 N at 20 cm and 0.5 N: balance at 40.00 cm, the band +-4.00 mm (the threshold alone: 0.002 / W2)
+   LD 342 60, 1 N at 20 cm and 1.0 N: balance at 20.00 cm, the band +-2.00 mm (the threshold alone: 0.002 / W2)
+   LD 342 60, 1 N at 20 cm and 2.0 N: balance at 10.00 cm, the band +-1.00 mm (the threshold alone: 0.002 / W2)
+   340 841 on 340 811, mu 0.3: 100 g at 10 cm and 50 g: balance 20.00 cm, band +-1.998 mm (lines 1 cm apart: invisible; the scale's 1 cm is the student's limit)
+   340 841 on 340 811, mu 0.6: 100 g at 10 cm and 50 g: balance 20.00 cm, band +-3.577 mm (lines 1 cm apart: invisible; the scale's 1 cm is the student's limit)
+   the same lever hung 5 cm off its centre (its own weight's moment 0.0238 g 0.05): balance 17.62 cm instead of 20.00 (the «lever's own weight» way)
+   a dynamometer pulling up at 5 cm on the load's side, 0 deg from the vertical: F 1.9620 N (band 1.9535-1.9707); F cos phi 1.9620 N
+   a dynamometer pulling up at 5 cm on the load's side, 20 deg from the vertical: F 2.0879 N (band 2.0754-2.1007); F cos phi 1.9620 N
+   a dynamometer pulling up at 5 cm on the load's side, 40 deg from the vertical: F 2.5612 N (band 2.5344-2.5887); F cos phi 1.9620 N
+
+(4) the incline with the read friction (DF: wood on wood nominal 0.40/0.30, band mu_k 0.17-0.48; wood on felt 0.29/0.22, band +-30 % ASSUMED): the efficiency with mu_k (the mean reading) and with mu_s (the start's reading)
+   wood_wood 10 deg: efficiency 37.0 % (mu_k band 26.9-50.9 %), read at the start 30.6 %; holds by itself: yes
+   wood_wood 20 deg: efficiency 54.8 % (mu_k band 43.1-68.2 %), read at the start 47.6 %; holds by itself: yes
+   wood_wood 30 deg: efficiency 65.8 % (mu_k band 54.6-77.3 %), read at the start 59.1 %; holds by itself: no
+   wood_wood 45 deg: efficiency 76.9 % (mu_k band 67.6-85.5 %), read at the start 71.4 %; holds by itself: no
+   wood_felt 10 deg: efficiency 44.5 % (mu_k band 38.1-53.4 %), read at the start 37.8 %; holds by itself: yes
+   wood_felt 20 deg: efficiency 62.3 % (mu_k band 56.0-70.3 %), read at the start 55.7 %; holds by itself: no
+   wood_felt 30 deg: efficiency 72.4 % (mu_k band 66.9-78.9 %), read at the start 66.6 %; holds by itself: no
+   wood_felt 45 deg: efficiency 82.0 % (mu_k band 77.8-86.7 %), read at the start 77.5 %; holds by itself: no
+
+(5) the dynamometer's start jump and stick-slip (§4.3 Watch): the PASCO block (110 g, wood and felt) and FIPI's block (50 g) + loads, dragged up the board at 5 cm/s through the school 4 N (k 40 N/m, ASSUMED scale 10 cm, moving 6 g + spring 2 g) and LD 314 161 (k 50 N/m), zeroed hanging, held along the board
+   school_4n, wood_wood, 110 g, 0 deg: first slip at 0.216 s, reading then 0.363 N, its peak 0.408 N (closed form 0.408), trough 0.102 N; period 0.3625 s (closed form 0.3625), the slide per cycle 18.12 mm; mean 0.255 N (W_t + mu_k N - w = 0.255); swing 0.305 N = 3.1 divisions
+   school_4n, wood_felt, 110 g, 0 deg: first slip at 0.156 s, reading then 0.244 N, its peak 0.301 N (closed form 0.301), trough 0.037 N; period 0.3489 s (closed form 0.3489), the slide per cycle 17.45 mm; mean 0.169 N (W_t + mu_k N - w = 0.169); swing 0.264 N = 2.6 divisions
+   school_4n, wood_wood, 250 g, 0 deg: first slip at 0.490 s, reading then 0.912 N, its peak 0.960 N (closed form 0.960), trough 0.374 N; period 0.5896 s (closed form 0.5896), the slide per cycle 29.48 mm; mean 0.667 N (W_t + mu_k N - w = 0.667); swing 0.586 N = 5.9 divisions
+   school_4n, wood_wood, 250 g, 20 deg: first slip at 0.892 s, reading then 1.714 N, its peak 1.765 N (closed form 1.765), trough 1.203 N; period 0.5794 s (closed form 0.5794), the slide per cycle 28.97 mm; mean 1.484 N (W_t + mu_k N - w = 1.484); swing 0.561 N = 5.6 divisions
+   school_4n, wood_wood, 110 g, 30 deg: first slip at 0.374 s, reading then 0.877 N, its peak 0.927 N (closed form 0.927), trough 0.641 N; period 0.3557 s (closed form 0.3557), the slide per cycle 17.79 mm; mean 0.784 N (W_t + mu_k N - w = 0.784); swing 0.286 N = 2.9 divisions
+   ld_314161, wood_wood, 110 g, 0 deg: first slip at 0.173 s, reading then 0.324 N, its peak 0.379 N (closed form 0.379), trough 0.052 N; period 0.3242 s (closed form 0.3242), the slide per cycle 16.21 mm; mean 0.216 N (W_t + mu_k N - w = 0.216); swing 0.327 N = 6.5 divisions
+   ld_314161, wood_felt, 110 g, 0 deg: first slip at 0.125 s, reading then 0.205 N, its peak 0.274 N (closed form 0.274), trough -0.015 N; period 0.3149 s (closed form 0.3149), the slide per cycle 15.75 mm; mean 0.129 N (W_t + mu_k N - w = 0.129); swing 0.288 N = 5.8 divisions
+   ld_314161, wood_wood, 250 g, 0 deg: first slip at 0.392 s, reading then 0.873 N, its peak 0.932 N (closed form 0.932), trough 0.323 N; period 0.5147 s (closed form 0.5147), the slide per cycle 25.73 mm; mean 0.628 N (W_t + mu_k N - w = 0.628); swing 0.609 N = 12.2 divisions
+   ld_314161, wood_wood, 250 g, 20 deg: first slip at 0.719 s, reading then 1.689 N, its peak 1.751 N (closed form 1.751), trough 1.165 N; period 0.5072 s (closed form 0.5072), the slide per cycle 25.36 mm; mean 1.458 N (W_t + mu_k N - w = 1.458); swing 0.585 N = 11.7 divisions
+   ld_314161, wood_wood, 110 g, 30 deg: first slip at 0.299 s, reading then 0.858 N, its peak 0.919 N (closed form 0.919), trough 0.610 N; period 0.3195 s (closed form 0.3195), the slide per cycle 15.98 mm; mean 0.764 N (W_t + mu_k N - w = 0.764); swing 0.309 N = 6.2 divisions
+
+(6) a dynamometer held otherwise than zeroed (w = (m_h + m_s/2) g; ASSUMED masses with their bands)
+   school_4n: w 0.0687 N (band 0.0343-0.1177) = 0.69 divisions; zeroed hanging and used horizontally it reads low by w, pulled upwards over a fixed pulley (hook up) by 2w = 0.1373 N
+   school_1n: w 0.0441 N (band 0.0221-0.0883) = 2.21 divisions; zeroed hanging and used horizontally it reads low by w, pulled upwards over a fixed pulley (hook up) by 2w = 0.0883 N
+   ld_314141: w 0.1030 N (band 0.0515-0.2060) = 10.30 divisions; zeroed hanging and used horizontally it reads low by w, pulled upwards over a fixed pulley (hook up) by 2w = 0.2060 N
+   ld_314161: w 0.1079 N (band 0.0540-0.2158) = 2.16 divisions; zeroed hanging and used horizontally it reads low by w, pulled upwards over a fixed pulley (hook up) by 2w = 0.2158 N

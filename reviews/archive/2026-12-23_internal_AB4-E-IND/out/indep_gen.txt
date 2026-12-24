@@ -1,0 +1,17 @@
+== the design's (G) device read as a diametrically magnetised Ø15 × 30 spinning about its own axis (normal to the coil's axis); the flux is Psi_zz cos(theta) exactly (by the mirror symmetry the M_y part links nothing)
+   562_15 (N 1000, p 21.925 mm, t 9.163 mm), centre 52.5 mm: axial magnet Psi 22.7507 (charges 22.7507) mWb; diametric: axis along x (a side) 20.6490; axis along x (a side) M_perp 0.0000; axis along a diagonal 20.6694; axis along a diagonal M_perp 0.0000
+      5 rev/s, axis along x (a side): EMF amplitude 648.71 mV (design 714.74 = axial Psi omega; ratio 0.9076)
+      5 rev/s, axis along a diagonal: EMF amplitude 649.35 mV (design 714.74 = axial Psi omega; ratio 0.9085)
+      20 rev/s, axis along x (a side): EMF amplitude 2594.83 mV (design 2858.94 = axial Psi omega; ratio 0.9076)
+      20 rev/s, axis along a diagonal: EMF amplitude 2597.39 mV (design 2858.94 = axial Psi omega; ratio 0.9085)
+   562_13 (N 250, p 21.925 mm, t 10.519 mm), centre 52.5 mm: axial magnet Psi 5.7500 (charges 5.7500) mWb; diametric: axis along x (a side) 5.2457; axis along x (a side) M_perp 0.0000; axis along a diagonal 5.2506; axis along a diagonal M_perp 0.0000
+      5 rev/s, axis along x (a side): EMF amplitude 164.80 mV (design 180.64 = axial Psi omega; ratio 0.9123)
+      5 rev/s, axis along a diagonal: EMF amplitude 164.95 mV (design 180.64 = axial Psi omega; ratio 0.9131)
+      20 rev/s, axis along x (a side): EMF amplitude 659.20 mV (design 722.56 = axial Psi omega; ratio 0.9123)
+      20 rev/s, axis along a diagonal: EMF amplitude 659.81 mV (design 722.56 = axial Psi omega; ratio 0.9131)
+== tumbling axially magnetised Ø15 × 30 (axis (sin t, 0, cos t)) before 562 15: charges vs engine A-path
+   centre 52.5 mm: max |engine - charges| / Psi(0) = 2.85e-11; Psi(0) 23.15581 mWb
+   harmonics c1 22.35347, c3/c1 +0.0369, c5/c1 -0.00096; max|dPsi/dtheta| 19.81899 mWb/rad = 0.8559 Psi(0); 5 rev/s amplitude 622.63 mV
+   centre 66.8 mm: max |engine - charges| / Psi(0) = 2.90e-13; Psi(0) 12.42903 mWb
+   harmonics c1 11.95209, c3/c1 +0.0396, c5/c1 +0.00030; max|dPsi/dtheta| 10.55245 mWb/rad = 0.8490 Psi(0); 5 rev/s amplitude 331.52 mV
+total 17 s

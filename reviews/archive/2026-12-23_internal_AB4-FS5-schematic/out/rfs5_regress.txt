@@ -1,0 +1,2 @@
+720x480@2: 632 (old) / 632 (new); per world [drawn, refused]: {"s46_oscillating_circuit":[492,8],"u45_power_electronics":[27,0],"s96_circuit_toy":[12,0],"s32_ac_filter":[93,0]}; 0 differ
+390x500@1: 632 (old) / 632 (new); per world [drawn, refused]: {"s46_oscillating_circuit":[492,8],"u45_power_electronics":[27,0],"s96_circuit_toy":[12,0],"s32_ac_filter":[93,0]}; 0 differ

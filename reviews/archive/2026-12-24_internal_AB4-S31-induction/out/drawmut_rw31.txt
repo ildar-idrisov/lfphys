@@ -1,0 +1,19 @@
+SURVIVED | 0 | coil bench: the magnet's poles drawn swapped (the Lab check failed only by nSteps 0: the race of F-21)
+SURVIVED | 1 | rings: the closed ring drawn at the magnet when the cut one is chosen
+killed | 2 | coil bench: the mA meter's leads swapped (the Lab check failed only by nSteps 0: the race of F-21)
+SURVIVED | 3 | the ground clip drawn on terminal 1 always (the Lab check failed only by nSteps 0: the race of F-21)
+SURVIVED | 4 | the coil's winding sense reversed
+SURVIVED | 5 | generator: poles swapped
+SURVIVED | 6 | pipe: materials swapped
+SURVIVED | 7 | rings: the magnet comes from the other side
+SURVIVED | 8 | generator: the magnet drawn 3 cm further (the Lab check failed only by nSteps 0: the race of F-21)
+SURVIVED | 9 | coil drawn as long as its casing
+SURVIVED | 10 | pipe: the magnet's length and diameter swapped
+SURVIVED | 11 | drop: the upright coil's axis upside down (the magnet drawn rising) (the Lab check failed only by nSteps 0: the race of F-21)
+SURVIVED | 12 | the scope's time stretched
+SURVIVED | 13 | the scope's trace inverted
+SURVIVED | 14 | the meter's reading x10 (the Lab check failed only by nSteps 0: the race of F-21)
+SURVIVED | 15 | pipe: every tube labelled as the first
+unmutated copy: 1 failed (only nSteps 0: the race of F-21)
+0 and 3 again, waiting for the Lab's buttons: all passed; all passed
+killed 1 of 16

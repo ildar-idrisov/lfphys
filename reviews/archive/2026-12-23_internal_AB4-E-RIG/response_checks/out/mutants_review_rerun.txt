@@ -1,0 +1,52 @@
+baseline: rc 0 55 passed, 18 deselected in 2.03s
+M01 KILLED   rigid.py: rho: /(1+mu^2) | 1 failed, 18 deselected in 0.63s
+M02 NOT APPLICABLE (0 matches): worn factor pi/2
+M03 KILLED   rigid.py: threshold doubled | 1 failed, 18 deselected in 0.64s
+M04 KILLED   rigid.py: mu_s while moving | 1 failed, 18 deselected in 0.64s
+M05 KILLED   rigid.py: rod inertia /6 | 1 failed, 9 passed, 18 deselected in 0.65s
+M06 KILLED   rigid.py: pull torque: off-axis part dropped | 1 failed, 8 passed, 18 deselected in 0.65s
+M07 KILLED   rigid.py: pull direction from horizontal | 1 failed, 7 passed, 18 deselected in 0.65s
+M08 KILLED   rigid.py: rotation sign | 1 failed, 9 passed, 18 deselected in 0.67s
+M09 NOT APPLICABLE (0 matches): force band not clipped at 0
+M10 KILLED   rigid.py: lever motion with mu_s | 1 failed, 11 passed, 18 deselected in 0.84s
+M11 KILLED   rigid.py: lever always rests at a turn | 1 failed, 9 passed, 18 deselected in 0.64s
+M12 NOT APPLICABLE (0 matches): lever ledger heat sign
+M13 KILLED   rigid.py: bearing: in-rope sign | 1 failed, 12 passed, 18 deselected in 0.84s
+M14 KILLED   rigid.py: sheave friction sign | 1 failed, 12 passed, 18 deselected in 0.85s
+M15 KILLED   rigid.py: pull angle from the upward vertical | 1 failed, 12 passed, 18 deselected in 0.84s
+M16 KILLED   rigid.py: block frame mass dropped | 1 failed, 14 passed, 18 deselected in 0.85s
+M17 KILLED   rigid.py: holding band lower with mu_k | 1 failed, 12 passed, 18 deselected in 0.84s
+M18 KILLED   rigid.py: ledger: block's energy dropped | 1 failed, 15 passed, 18 deselected in 0.89s
+M19 KILLED   rigid.py: Atwood start with mu_k | 1 failed, 33 passed, 18 deselected in 1.83s
+M20 KILLED   rigid.py: Atwood ledger: sheave KE dropped | 1 failed, 19 passed, 18 deselected in 0.87s
+M21 KILLED   rigid.py: Atwood heat unit | 1 failed, 19 passed, 18 deselected in 0.87s
+M22 NOT APPLICABLE (0 matches): steady pull: abs instead of clip
+M23 NOT APPLICABLE (0 matches): normal force sign
+M24 NOT APPLICABLE (0 matches): default start with mu_k
+M25 NOT APPLICABLE (0 matches): stick ends at mu_k N
+M26 NOT APPLICABLE (0 matches): slip friction sign
+M27 NOT APPLICABLE (0 matches): stick test with mu_k
+M28 KILLED   rigid.py: thread can push | 1 failed, 26 passed, 18 deselected in 1.14s
+M29 KILLED   rigid.py: ledger: initial spring energy dropped | 1 failed, 30 passed, 18 deselected in 1.38s
+M30 NOT APPLICABLE (0 matches): mean force unit
+M31 KILLED   rigid.py: cycle F_end | 1 failed, 22 passed, 18 deselected in 0.89s
+M32 KILLED   rigid.py: cycle always taut | 1 failed, 26 passed, 18 deselected in 1.14s
+M33 KILLED   rigid.py: cycle advance | 1 failed, 35 passed, 18 deselected in 1.86s
+M34 NOT APPLICABLE (0 matches): cart: wheel inertia in N
+M35 NOT APPLICABLE (0 matches): N with sin
+M36 NOT APPLICABLE (0 matches): angle on a movable pull admitted
+M37 KILLED   rigid.py: sheave inertia zero | 1 failed, 19 passed, 18 deselected in 0.87s
+M38 KILLED   instruments_mechanical.py: zero tilt ignored | 1 failed, 42 passed, 18 deselected in 1.92s
+M39 KILLED   instruments_mechanical.py: no stop at zero | 1 failed, 43 passed, 18 deselected in 1.95s
+M40 KILLED   instruments_mechanical.py: overload stop 10 % late | 1 failed, 49 passed, 18 deselected in 1.97s
+M41 KILLED   instruments_mechanical.py: zero slide limit unit | 1 failed, 44 passed, 18 deselected in 1.93s
+M42 KILLED   instruments_mechanical.py: k 2 % low | 1 failed, 41 passed, 18 deselected in 1.89s
+M43 NOT APPLICABLE (0 matches): trace ignores zero tilt
+M44 NOT APPLICABLE (0 matches): drag without the spring's mass
+M45 KILLED   instruments_mechanical.py: LD 5 N error 1 % | 1 failed, 41 passed, 18 deselected in 1.91s
+M46 KILLED   instruments_mechanical.py: school 4 N scale 8 cm | 1 failed, 41 passed, 18 deselected in 2.00s
+M47 NOT APPLICABLE (0 matches): PASCO block 100 g
+M48 KILLED   data_friction.py: felt mu_s = mu_k | 1 failed, 46 passed, 18 deselected in 1.94s
+M49 NOT APPLICABLE (0 matches): pair low/high swapped
+M50 KILLED   data_friction.py: FIPI guide 0.3 | 1 failed, 46 passed, 18 deselected in 2.01s
+killed 33 of 50

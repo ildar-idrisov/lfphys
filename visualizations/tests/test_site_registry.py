@@ -84,7 +84,14 @@ RATE_KB = {"u31_light_travel": 0.33, "u32_double_slit": 1.6, "u33_quantum_1d": 9
            "s38_wave_optics": 0.06,
            # AB4-b (2026-12-23, W34's private build; bytes_gz / frames_recorded): s34 «flash» 13 261 B / 560, with a
            # margin
-           "s34_mirrors": 0.03}
+           "s34_mirrors": 0.03,
+           # AB4-c (2026-12-23, P-08's private build after review R-W08; the largest recording's bytes_gz /
+           # frames_recorded): s08 «pulled_felt» 46 591 B / 500 = 0.093 kB (the pointer's samples sent with every
+           # frame), with a margin
+           "s08_simple_machines": 0.12,
+           # AB4-c (2026-12-24, the private build of R-W31's processing; bytes_gz / frames_recorded): s31 «faraday»
+           # 58 469 B / 400 = 0.146 kB, with a margin
+           "s31_induction": 0.2}
 BASE_KB = {"u38_wave_3d": 6300.0}
 #: the hard limits of the design §4.3 (the site's check fails above them; the targets are 3 MB and 12 MB)
 FILE_LIMIT_KB, WORLD_LIMIT_KB = 10_000.0, 25_000.0

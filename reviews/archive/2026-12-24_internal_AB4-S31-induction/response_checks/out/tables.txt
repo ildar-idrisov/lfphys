@@ -1,0 +1,10 @@
+coil 562_13: 42.8 s, Ψ(0) 0.017993 Wb, errors {'quadrature_psi': 1.8227692272221319e-10, 'quadrature_dpsi': 5.256706566147962e-07, 'interpolation_psi': 1.648503156898018e-10, 'interpolation_dpsi': 2.951560246211571e-09, 'psi_scale': 0.01799303000248595, 'dpsi_scale': 0.33475190288679973}
+coil 562_14: 42.6 s, Ψ(0) 0.0363021 Wb, errors {'quadrature_psi': 4.053567273509806e-10, 'quadrature_dpsi': 1.1809944787666282e-06, 'interpolation_psi': 3.4648372365664315e-10, 'interpolation_dpsi': 6.3500309455122306e-09, 'psi_scale': 0.03630205005688593, 'dpsi_scale': 0.6824131181781345}
+coil 562_15: 51.6 s, Ψ(0) 0.0727061 Wb, errors {'quadrature_psi': 8.251102440182123e-10, 'quadrature_dpsi': 2.409331133490511e-06, 'interpolation_psi': 6.986231489147787e-10, 'interpolation_dpsi': 1.2853005548763008e-08, 'psi_scale': 0.07270611725008877, 'dpsi_scale': 1.3690427751394423}
+ring: 90.8 s, errors {'interpolation_phi': 1.6018217174155742e-09, 'interpolation_dalpha': 8.06049451831253e-08, 'interpolation_dy': 1.7396711833529872e-07, 'quadrature_phi': np.float64(7.753348202181598e-13), 'phi_scale': 0.00011018174193651106}
+wall d12x12/13: 11.4 s, K∞/σ 4.09634e-08
+wall d10x20/13: 16.3 s, K∞/σ 2.09616e-08
+wall d10x20/12: 9.6 s, K∞/σ 3.51973e-08
+generator 562_13: Ψ(0) 0.00346006 Wb, errors {'interpolation_psi': 7.155734338404329e-17, 'quadrature_psi': 5.619203019557872e-15, 'psi_scale': 0.0034600639848475197}
+generator 562_15: Ψ(0) 0.0136654 Wb, errors {'interpolation_psi': 3.157196726277789e-16, 'quadrature_psi': 2.8158031462055533e-14, 'psi_scale': 0.013665383100904965}
+byte for byte the same

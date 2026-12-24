@@ -1,0 +1,42 @@
+killed | 0 engine/worlds.py pulled out through the far side  | E         comparison failed FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_the_direction_of_the_induced_current 1 failed, 8 passed in 9.27s 
+killed | 1 engine/worlds.py coil's force: sign (pushes)  | FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_closed_coil_current_force_and_ledger 1 failed, 6 passed in 5.89s 
+SURVIVED | 2 engine/worlds.py hold: decay time x4  | 16 passed, 1 skipped in 44.50s 
+killed | 3 engine/worlds.py display shows its input  | E             comparison failed FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_the_meter_s_display_as_it_reads 1 failed, 5 passed in 4.20s 
+killed | 4 engine/worlds.py scope Min = -Max  | E         comparison failed FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_ways_of_part_1_the_display_and_the_ground 1 failed, 13 passed in 37.79s 
+killed | 5 engine/worlds.py negative area = -positive area  | FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_the_drop_lobes_and_free_fall 1 failed, 7 passed in 6.84s 
+SURVIVED | 6 engine/worlds.py V/div by the positive lobe only  | 16 passed, 1 skipped in 43.50s 
+killed | 7 engine/worlds.py time base cuts the run  | E         comparison failed FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_pushed_through_the_lobes_and_their_signs 1 failed, 2 passed in 1.40s 
+SURVIVED | 8 engine/worlds.py readout F: unit  | 16 passed, 1 skipped in 44.73s 
+SURVIVED | 9 engine/worlds.py readout Q shows W  | 16 passed, 1 skipped in 44.58s 
+SURVIVED | 10 engine/worlds.py readout z: mm as cm  | 16 passed, 1 skipped in 43.90s 
+SURVIVED | 11 engine/worlds.py areas shown before they are recorded (causality)  | 16 passed, 1 skipped in 43.99s 
+SURVIVED | 12 engine/worlds.py MIN MAX shown before it happens (causality)  | 16 passed, 1 skipped in 43.46s 
+SURVIVED | 13 engine/worlds.py meter's current arrow reversed  | 16 passed, 1 skipped in 43.45s 
+SURVIVED | 14 engine/worlds.py terminal voltage sign in the frame  | 16 passed, 1 skipped in 43.56s 
+killed | 15 engine/worlds.py the hand stops 3 cm short of the ring  | FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_lenz_rings_signs_and_the_cut_ring 1 failed, 9 passed in 19.47s 
+killed | 16 engine/worlds.py ring's run ends 0.5 s after the hand  | FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_lenz_rings_signs_and_the_cut_ring 1 failed, 9 passed in 14.73s 
+SURVIVED | 17 engine/worlds.py ring current readout: sign  | 16 passed, 1 skipped in 44.37s 
+SURVIVED | 18 engine/worlds.py bar drawn turning the other way  | 16 passed, 1 skipped in 43.78s 
+SURVIVED | 19 engine/worlds.py ring torque unit  | 16 passed, 1 skipped in 43.32s 
+SURVIVED | 20 engine/worlds.py Rm: the entry left out  | 16 passed, 1 skipped in 43.74s 
+killed | 21 engine/worlds.py gates triggered by the upper face  | FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_pipe_terminal_speed_refusal_and_free_fall 1 failed, 10 passed in 18.32s 
+SURVIVED | 22 engine/worlds.py pipe: magnet drawn rising  | 16 passed, 1 skipped in 43.17s 
+SURVIVED | 23 engine/worlds.py pipe: speed unit  | 16 passed, 1 skipped in 43.48s 
+SURVIVED | 24 engine/worlds.py pipe: gate time shown at the top gate (causality)  | 16 passed, 1 skipped in 43.69s 
+SURVIVED | 25 engine/worlds.py pipe: heat unit  | 16 passed, 1 skipped in 43.10s 
+killed | 26 engine/worlds.py generator: no run-in  | E         comparison failed FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_generator_amplitudes_and_the_motor_s_power 1 failed, 11 passed in 27.13s 
+SURVIVED | 27 engine/worlds.py generator: torque unit  | 16 passed, 1 skipped in 42.08s 
+SURVIVED | 28 engine/worlds.py generator: magnet drawn turning backwards  | 16 passed, 1 skipped in 43.32s 
+SURVIVED | 29 engine/worlds.py generator: the meter's inputs swapped in the reading  | 16 passed, 1 skipped in 43.30s 
+killed | 30 engine/kit.py tube 0.9 m  | FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_watch_numbers_are_the_worlds 1 failed, 12 passed in 34.70s 
+killed | 31 engine/kit.py aluminium at its band's top  | E         comparison failed FAILED visualizations/s31_induction/tests/test_s31_induction.py::test_pipe_terminal_speed_refusal_and_free_fall 1 failed, 10 passed in 19.55s 
+SURVIVED | 32 engine/kit.py generator load 100 ohm  | 16 passed, 1 skipped in 42.21s 
+SURVIVED | 33 viz.py Lab part 4: mean radius in the student's dipole column  | 16 passed, 1 skipped in 43.29s 
+SURVIVED | 34 viz.py Lab part 3: ratio's sign  | 16 passed, 1 skipped in 42.77s 
+SURVIVED | 35 viz.py Lab part 2: share inverted  | 16 passed, 1 skipped in 43.55s 
+SURVIVED | 36 viz.py Lab: the negative area's instrument reads the positive one  | 16 passed, 1 skipped in 43.30s 
+SURVIVED | 37 viz.py Lab: Peak MIN reads MIN MAX  | 16 passed, 1 skipped in 42.66s 
+SURVIVED | 38 viz.py Lab: ground clip labels swapped  | 16 passed, 1 skipped in 43.14s 
+SURVIVED | 39 viz.py Explore: speeds swapped against their labels  | 16 passed, 1 skipped in 43.54s 
+SURVIVED | 40 viz.py curriculum grade  | 16 passed, 1 skipped in 42.94s 
+killed 12 of 41

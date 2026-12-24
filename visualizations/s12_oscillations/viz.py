@@ -456,9 +456,8 @@ VIZ = {
     "curriculum": [{"system": "FRP-OOO-2025-base", "grade": 9}, {"system": "FRP-SOO-2025-base", "grade": 11},
                    {"system": "AP1", "unit": 7}, {"system": "IB-2025", "topic": "C.1"},
                    {"system": "AQA-7408", "section": "3.6.1.3"}, {"system": "AQA-7408", "section": "3.6.1.4"}],
-    # the mutual links (s04_circular_motion of AB4-a; s46_oscillating_circuit, whose own VIZ must link back) are made at
-    # the integration (design §9 Q7): a link to a folder this snapshot has not, or a one-sided one, fails the registry test
-    "related": ["S04", "s04_circular_motion"],
+    # mutual (design §1.1, §9 Q7): s04 (AB4-a), s31 (AB4-c)
+    "related": ["S04", "s04_circular_motion", "s31_induction"],
     "recordings": [
         {"id": "decay", "preset": "decay", "seconds": 45, "fps": 20, "speed": 2.0, "seed": 1, "poster": 6,
          "quantize": {"swing.s": "u16:col"},

@@ -1,0 +1,58 @@
+baseline: rc 0 55 passed, 18 deselected in 1.99s
+KILLED   S01 (M02) worn factor pi/2 | 1 failed, 1 passed, 18 deselected in 0.62s
+KILLED   S02 (M09) force band: no floor at 0 | 1 failed, 32 passed, 18 deselected in 1.83s
+KILLED   S03 (M12) lever ledger heat sign | 1 failed, 10 passed, 18 deselected in 0.79s
+KILLED   S04 (M22) hold: no «by itself» zero | 1 failed, 20 passed, 18 deselected in 0.87s
+KILLED   S05 (M23) normal force sign | 1 failed, 34 passed, 18 deselected in 1.78s
+KILLED   S06 (M24) default start with mu_k | 1 failed, 23 passed, 18 deselected in 1.01s
+KILLED   S07 (M25) stick ends at mu_k N | 1 failed, 22 passed, 18 deselected in 0.89s
+KILLED   S08 (M26) slip friction sign | 1 failed, 21 passed, 18 deselected in 0.87s
+KILLED   S09 (M27) stick test after a slip with mu_k | 1 failed, 35 passed, 18 deselected in 1.83s
+KILLED   S10 (M30) mean force unit | 1 failed, 22 passed, 18 deselected in 0.96s
+KILLED   S11 (M34) cart: wheel inertia in N | 1 failed, 21 passed, 18 deselected in 0.87s
+KILLED   S12 (M35) N with sin | 1 failed, 21 passed, 18 deselected in 0.86s
+KILLED   S13 (M36) slanted pull admitted for a block and tackle | 1 failed, 36 passed, 18 deselected in 1.84s
+KILLED   S14 (M43) trace ignores the zero angle | 1 failed, 49 passed, 18 deselected in 2.04s
+KILLED   S15 (M44) drag without the spring's mass | 1 failed, 45 passed, 18 deselected in 1.95s
+KILLED   S16 (M47) PASCO block 100 g | 1 failed, 47 passed, 18 deselected in 2.01s
+KILLED   S17 (M49) pair low/high swapped | 1 failed, 46 passed, 18 deselected in 1.96s
+KILLED   A01 worn factor 1.25 | 1 failed, 1 passed, 18 deselected in 0.62s
+KILLED   A02 efficiency without cos beta | 1 failed, 20 passed, 18 deselected in 0.89s
+KILLED   A03 W_t without the moving parts | 1 failed, 24 passed, 18 deselected in 1.06s
+KILLED   A04 N with the moving parts | 1 failed, 24 passed, 18 deselected in 1.06s
+KILLED   A05 slip's mass without the wheels' inertia | 1 failed, 21 passed, 18 deselected in 0.85s
+KILLED   A06 heat with mu_s | 1 failed, 21 passed, 18 deselected in 0.87s
+KILLED   A07 stick work x 2 | 1 failed, 22 passed, 18 deselected in 0.96s
+KILLED   A08 steady pull: the denominator's sign | 1 failed, 20 passed, 18 deselected in 0.86s
+KILLED   A09 kinetic energy x 2 | 1 failed, 21 passed, 18 deselected in 0.87s
+KILLED   A10 the spring's inertia share m_s/2 | 1 failed, 45 passed, 18 deselected in 2.01s
+KILLED   A11 trace's zero: the offset only | 1 failed, 45 passed, 18 deselected in 1.95s
+KILLED   A12 wood mu_k 0.25 | 1 failed, 46 passed, 18 deselected in 1.96s
+KILLED   P01 E-1: rest test without tolerance | 1 failed, 30 passed, 18 deselected in 1.53s
+KILLED   P02 S-1: the old default stops at +-pi | 1 failed, 29 passed, 18 deselected in 1.17s
+KILLED   P03 S-1: impact not in the ledger | 1 failed, 29 passed, 18 deselected in 1.38s
+KILLED   P04 S-3: fitted pin 4/pi | 1 failed, 28 passed, 18 deselected in 1.13s
+KILLED   P05 S-8a: slanted pulley, the sense ignored | 1 failed, 36 passed, 18 deselected in 1.84s
+KILLED   P06 S-8a: slanted pulley, the bearing carries the sheave | 1 failed, 36 passed, 18 deselected in 1.85s
+KILLED   P07 S-8a: dead end at the pull's angle | 1 failed, 36 passed, 18 deselected in 1.80s
+KILLED   P08 N-6: no guard on cos b - mu sin b | 1 failed, 34 passed, 18 deselected in 1.79s
+KILLED   P09 S-6: the weight share m_s/3 | 1 failed, 50 passed, 18 deselected in 1.97s
+KILLED   P10 S-8b: extension without cos beta | 1 failed, 37 passed, 18 deselected in 1.87s
+KILLED   P11 S-8b: heat with the static normal force | 1 failed, 39 passed, 18 deselected in 1.92s
+KILLED   P12 S-8b: ledger's kinetic mass without cos^2 | 1 failed, 39 passed, 18 deselected in 2.02s
+KILLED   P13 S-8b: slip's mass without the friction term | 1 failed, 37 passed, 18 deselected in 1.88s
+KILLED   P14 S-8b: the parts' weight along the plane, not the axis | 1 failed, 37 passed, 18 deselected in 1.87s
+KILLED   P15 S-8b: no lift before the slip | 1 failed, 40 passed, 18 deselected in 1.96s
+KILLED   P16 S-8b: no lift during a slip | 1 failed, 40 passed, 18 deselected in 1.97s
+KILLED   P17 N-3: LD zeroed hanging after all | 1 failed, 48 passed, 18 deselected in 1.98s
+KILLED   P18 N-5: friction_band low/high swapped | 1 failed, 46 passed, 18 deselected in 1.98s
+KILLED   P19 N-5: felt band +30 % again | 1 failed, 46 passed, 18 deselected in 1.95s
+KILLED   P20 N-7: pair's refusal removed | 1 failed, 46 passed, 18 deselected in 1.98s
+KILLED   P21 S-4: wood 0.40 / 0.30 again | 1 failed, 46 passed, 18 deselected in 1.93s
+KILLED   P22 S-8b: stick end at the hand's speed | 1 failed, 37 passed, 18 deselected in 1.89s
+KILLED   P23 S-8b: stick work at the hand's speed | 1 failed, 37 passed, 18 deselected in 1.86s
+KILLED   P24 S-8b: hand's power without cos beta | 1 failed, 37 passed, 18 deselected in 1.84s
+KILLED   P25 S-8b: the dynamometer's tilt with -beta | 1 failed, 52 passed, 18 deselected in 2.06s
+KILLED   P26 S-8b: default start without the angle's factor | 1 failed, 39 passed, 18 deselected in 1.99s
+KILLED   P27 E-1/N-6: lift at the start ignored | 1 failed, 40 passed, 18 deselected in 2.03s
+killed 56 of 56 applied (56 listed)

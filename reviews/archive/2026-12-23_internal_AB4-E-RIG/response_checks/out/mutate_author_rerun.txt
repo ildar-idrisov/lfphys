@@ -1,0 +1,38 @@
+KILLED   rigid.py | rho = self.radius * mu
+NOT FOUND/AMBIGUOUS: return rho if self.contact == "line" else 4.0 / math.pi * rho
+KILLED   rigid.py | return self.threshold + self.rho(moving) * abs(load) * 2.0
+KILLED   rigid.py | tau += m * self.g * _rot(theta, p)[0]
+KILLED   rigid.py | tau += r[0] * F[1] + r[1] * F[0]
+KILLED   rigid.py | return ma + self.external()
+KILLED   rigid.py | ma += m * (alpha * np.array([-r[1], r[0]]) + omega * omega * r)
+KILLED   rigid.py | new = (tau - s * (self.pivot.threshold + 2 * rho * R)) / I
+KILLED   rigid.py | return self.bar.i_c + sum(m * float(p @ p) for m, p in self._masses()[1:])
+KILLED   rigid.py | return self.mass * self.length ** 2 / 3.0 if
+KILLED   rigid.py | return self.mass * self.radius ** 2 if
+KILLED   rigid.py | - t_out * np.asarray(e_out, float) - np.array([0.0, self.mass * g])
+KILLED   rigid.py | moving) - I * rope_accel * R
+KILLED   rigid.py | self.n = 1 if nm == 0 else nm
+KILLED   rigid.py | heat = [tq * j * height / sh.radius
+KILLED   rigid.py | return sh.tension_out(light * (g - a), _DOWN, _DOWN
+NOT FOUND/AMBIGUOUS:         out["efficiency"] = W * self.sin / (out["drag"] * cb)
+NOT FOUND/AMBIGUOUS:         self.Wt = (block.mass + m_mov) * g * incline.sin
+NOT FOUND/AMBIGUOUS:         self.N = block.mass * g * incline.cos
+SURVIVED rigid.py | self.M = block.mass + m_mov
+KILLED   rigid.py | t_slip = (math.pi + math.atan2(speed / w, D)) / w
+KILLED   rigid.py | t_stick = D / speed
+NOT FOUND/AMBIGUOUS:                 return [y[1], a, F * self.V, self.Fk * abs(y[1])]
+NOT FOUND/AMBIGUOUS:         return self.k * self.V * (u0 + u1) * 0.5 * (t1 - t0)
+KILLED   rigid.py | lim = self.pivot.limit(float(np.hypot(*self.reaction(theta))), True)
+NOT FOUND/AMBIGUOUS:             F = W * (self.sin + sgn * mu * self.cos) / (cb + sgn * mu 
+KILLED   rigid.py | return float(self.mu_s if moving else self.mu_k)
+NOT FOUND/AMBIGUOUS:         Ek = 0.5 * self.M * v * v
+KILLED   rigid.py | kA = k * math.hypot(D, speed * w)
+KILLED   instruments_mechanical.py | return self.range * self.scale_length * 100.0
+KILLED   instruments_mechanical.py | return self.moving_mass * self.g + 2.0 * self.spring.self_stretch(self.g) * self.k
+KILLED   instruments_mechanical.py | e = self.error + self.division
+NOT FOUND/AMBIGUOUS: moving_mass=self.moving_mass + self.spring_mass / 3.0, **kw)
+KILLED   instruments_mechanical.py | return self.w * (math.cos(math.radians(tilt)) - math.cos(math.radians(self.zero_tilt))) + 
+KILLED   instruments_mechanical.py | n = math.floor(x / self.division)
+NOT FOUND/AMBIGUOUS:         zero = self.w * math.cos(math.radians(self.zero_tilt)) + self.
+NOT FOUND/AMBIGUOUS:     "wood_wood": {"mu_s": 0.40, "mu_k": 0.30,
+killed 25 of 37

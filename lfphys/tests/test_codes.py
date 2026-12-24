@@ -30,7 +30,7 @@ FROZEN = {
     "film.too_many_nodes", "fit.no_convergence", "fit.singular", "geometry.zero_normal", "glass.model_parameters",
     "gr.inside_horizon",
     "gr.not_timelike", "hydrogen.level", "imaging.diffraction_limited", "imaging.entrance", "imaging.window",
-    "inspiral.q_range",
+    "induction.bad_input", "induction.inside_source", "induction.out_of_table", "inspiral.q_range",
     "gratings.singular_system", "gr.inside_horizon",
     "gr.not_timelike", "hydrogen.level", "imaging.diffraction_limited", "imaging.window", "inspiral.q_range",
     "inspiral.separatrix", "instrument.bad_setting", "jp.irregular", "jp.no_bound_orbit",
@@ -71,6 +71,7 @@ FROZEN = {
     "oscillator.bad_input", "oscillator.slack", "oscillator.max_load", "oscillator.coils_closed",  # AB4 E-OSC
     "oscillator.no_steady_state", "drag_cylinder.re_range",  # AB4 E-OSC
     "oscillator.spring_slack",  # AB4 PA3 (review R-S12, S-2: an open coil)
+    "rigid.bad_input", "rigid.slack", "rigid.max_load",  # AB4 E-RIG
 }
 
 
@@ -358,3 +359,14 @@ def test_oscillator_codes():
     assert e.data["t"] > 0
     e = _raises("drag_cylinder.re_range", DC.cd_cross, 3e5)
     assert e.data["re"] == 3e5
+
+
+def test_rigid_codes():
+    """AB4 E-RIG: the refusals of core.mechanics.rigid (one condition each)."""
+    from lfphys.core.mechanics import rigid as RB
+    e = _raises("rigid.bad_input", RB.Friction, 0.2, 0.3)
+    assert e.data == {"s": 0.2, "k": 0.3}
+    e = _raises("rigid.slack", RB.Tackle(fixed=[RB.Sheave(0.025, 0.0, RB.Pivot(threshold=0.01))]).pull, 0.01, sense=-1)
+    assert e.data["i"] == 1 and e.data["F"] < 0
+    e = _raises("rigid.max_load", RB.Tackle(moving=[RB.Sheave(0.025)], max_load=5.0).pull, 0.6)
+    assert e.data["max"] == 5.0

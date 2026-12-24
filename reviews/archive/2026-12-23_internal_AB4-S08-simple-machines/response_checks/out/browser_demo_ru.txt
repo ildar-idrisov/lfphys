@@ -1,0 +1,873 @@
+{"check":"ru s08_simple_machines has its screens, recordings and atlases","ok":true}
+{"check":"ru 1280x800 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Рычаг","◎ Блоки","◎ Наклонная плоскость","✎ Лабораторная работа"],"want":["Наблюдение","Рычаг","Блоки","Наклонная плоскость","Лабораторная работа"]}
+{"check":"ru 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 1280x800 explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 0)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 1)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 2)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 3)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 4)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 5)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 6)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 7)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 8)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 9)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 10)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 11)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 12)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 13)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 14)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 15)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 16)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 17)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 18)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 19)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 20)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 21)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 22)","ok":true,"problems":[]}
+{"check":"ru 1280x800 bodies: the bodies are drawn as computed (point 23)","ok":true,"problems":[]}
+{"check":"ru 1280x800 circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 1280x800 explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 explore: overlays (none)","skipped":true}
+{"check":"ru 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"0.1","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,0,0,1,1,3,3,2,2,3,3,7,7,5,5,4,4,5,5,7,7,6,6,7,7,11,11,9,9,8,8,9,9,11,11,10,10,11,11,15,15,13,13,12,12,13,13,15,15,14,14,15,15,19,19,17,17,16,16,17,17,19,19,18,18,19,19,23,23,21,21,20,20,21,21,23,23,22,22,23,23,3,11,11,9,9,8,8]}
+{"check":"ru 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 the tab is in the address","ok":true}
+{"check":"ru 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «pulleys» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Рычаг","◎ Блоки","◎ Наклонная плоскость","✎ Лабораторная работа"],"want":["Наблюдение","Рычаг","Блоки","Наклонная плоскость","Лабораторная работа"]}
+{"check":"ru 1280x800 «pulleys» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 1280x800 «pulleys» explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 1280x800 «pulleys» explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 0)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 1)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 2)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 3)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 4)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 5)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 6)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 7)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 8)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 9)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 10)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 11)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 12)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 13)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 14)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 15)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 16)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» bodies: the bodies are drawn as computed (point 17)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «pulleys» circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 1280x800 «pulleys» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «pulleys» explore: overlays (none)","skipped":true}
+{"check":"ru 1280x800 «pulleys» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"100.0","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «pulleys» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":50,"v":20,"clock":0,"vt":"20 г"}
+{"check":"ru 1280x800 «pulleys» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «pulleys» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,1,1,0,0,1,1,3,3,2,2,3,3,5,5,4,4,5,5,11,11,7,7,6,6,7,7,9,9,8,8,9,9,11,11,10,10,11,11,17,17,13,13,12,12,13,13,15,15,14,14,15,15,17,17,16,16,17,17,5,4,2,2,3,3]}
+{"check":"ru 1280x800 «pulleys» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «pulleys» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 1280x800 «pulleys» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «pulleys» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «pulleys» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «pulleys» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «pulleys» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «pulleys» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «pulleys» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «pulleys» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «pulleys» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «pulleys» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «pulleys» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «pulleys» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «incline» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Рычаг","◎ Блоки","◎ Наклонная плоскость","✎ Лабораторная работа"],"want":["Наблюдение","Рычаг","Блоки","Наклонная плоскость","Лабораторная работа"]}
+{"check":"ru 1280x800 «incline» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"3","step":"1"}]}
+{"check":"ru 1280x800 «incline» explore: a readout is «—» before its event","ok":true,"ro":"F_start","before":"—"}
+{"check":"ru 1280x800 «incline» explore: the readout «F_start» is filled once its event is reached","ok":true,"after":"0,80094 Н"}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 0)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 1)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 2)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 3)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 4)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 5)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 6)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 7)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 8)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 9)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 10)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 11)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 12)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 13)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 14)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 15)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 16)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 17)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 18)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 19)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 20)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 21)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 22)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» bodies: the bodies are drawn as computed (point 23)","ok":true,"problems":[]}
+{"check":"ru 1280x800 «incline» circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 1280x800 «incline» explore: earlier shots stay as traces (at most 1)","ok":true,"traces":1}
+{"check":"ru 1280x800 «incline» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 1280x800 «incline» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «incline» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":20,"v":30,"clock":270.7738000000219,"vt":"30°"}
+{"check":"ru 1280x800 «incline» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «incline» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[12,0,0,1,1,2,2,5,5,3,3,4,4,5,5,11,11,8,8,6,6,7,7,8,8,11,11,9,9,10,10,11,11,17,17,14,14,12,12,13,13,14,14,17,17,15,15,16,16,17,17,23,23,20,20,18,18,19,19,20,20,23,23,21,21,22,22,23,23,5,5,11,11,8,14,12,12]}
+{"check":"ru 1280x800 «incline» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «incline» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 6 проверо"}
+{"check":"ru 1280x800 «incline» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «incline» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «incline» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «incline» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «incline» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «incline» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «incline» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «incline» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «incline» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «incline» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «incline» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «incline» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":false,"value":"lever","on":true,"text":"◎ Исследование: Рычаг","options":[["lever","◎ Исследование: Рычаг"],["pulleys","◎ Исследование: Блоки"],["incline","◎ Исследование: Наклонная плоскость"]],"exTabs":["watch","lever","pulleys","incline","lab"],"inBar":false,"screen":"lever"}
+{"check":"ru 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"lever","on":true,"text":"◎ Рычаг","options":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]],"exTabs":["watch","lab"],"inBar":true,"screen":"lever"}
+{"check":"ru 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «pulleys» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 «pulleys» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":20,"want":50,"st1":{"v":50,"shown":50,"live":false,"focus":true},"st2":{"v":20,"shown":20,"live":false}}
+{"check":"ru 1280x800 «pulleys» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 «pulleys» explore (server): an off-grid value (pulley_g 35) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 1280x800 «pulleys» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверки согласуются с законами\n\n✓ энергия: работа руки против полезной работы, подъёма блоков и теплоты\nn·F·h = W·h + W_подв·h + Σ τ_f·(j + 1)·h/R: баланс сил каждого блока и баланс энергии согласуются (rig","lp":{"key":"f40e717047a2af4c","code":"af992d8765ae","made":"2026-12-23T20:38:24+00:00","source":"cache"}}
+{"check":"ru 1280x800 «pulleys» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «pulleys» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «pulleys» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «pulleys» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «pulleys» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «pulleys» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «pulleys» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «pulleys» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «pulleys» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «pulleys» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «incline» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 «incline» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":20,"want":30,"st1":{"v":30,"shown":30,"live":false,"focus":true},"st2":{"v":20,"shown":20,"live":false}}
+{"check":"ru 1280x800 «incline» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 «incline» explore (server): an off-grid value (angle_deg 25) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 1280x800 «incline» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 6 проверок согласуются с законами\n\n✓ ноль динамометра и то, как его держат\nноль в рабочем положении, вдоль доски под 25°: он показывает силу пружины за вычетом веса своих подвижных частей вдоль доски плюс w·(s","lp":{"key":"01a8709a7720d030","code":"af992d8765ae","made":"2026-12-23T20:38:27+00:00","source":"cache"}}
+{"check":"ru 1280x800 «incline» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «incline» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «incline» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «incline» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «incline» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «incline» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «incline» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «incline» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «incline» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «incline» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":9,"btn":"❚❚"},"hold0":2}
+{"check":"ru 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":9}
+{"check":"ru 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 1280x800 watch: the caption as of chapter 0","ok":true,"got":"Рука тянет брусок PASCO массой 110 г вверх по доске, наклонённой на 30°, через школьный динамометр на 4 Н со скоростью 5 см/с; ноль динамометра выставлен в вертикальном положении. Замедление: вдвое.","want":"Рука тянет брусок PASCO массой 110 г вверх по доске, наклонённой на 30°, через школьный динамометр на 4 Н со скоростью 5 см/с; ноль динамометра выставлен в вертикальном положении. Замедление: вдвое."}
+{"check":"ru 1280x800 watch: the caption as of chapter 1","ok":true,"got":"Брусок стоит, пока сила пружины не достигнет предела трения покоя: через 0,26 с динамометр показывает 0,77 Н, затем рывком 0,81 Н (+0,046 Н, 6 %), пока брусок разгоняется.","want":"Брусок стоит, пока сила пружины не достигнет предела трения покоя: через 0,26 с динамометр показывает 0,77 Н, затем рывком 0,81 Н (+0,046 Н, 6 %), пока брусок разгоняется."}
+{"check":"ru 1280x800 watch: the caption as of chapter 2","ok":true,"got":"Затем брусок то останавливается, то проскальзывает: стрелка качается между 0,51 и 0,81 Н с периодом 0,36 с, середина — около 0,66 Н: это трение скольжения.","want":"Затем брусок то останавливается, то проскальзывает: стрелка качается между 0,51 и 0,81 Н с периодом 0,36 с, середина — около 0,66 Н: это трение скольжения."}
+{"check":"ru 1280x800 watch: the caption as of chapter 3","ok":true,"got":"С точностью до деления середина размаха — 0,7 Н, показание при трогании — 0,8 Н: при W = 1,1 Н и h/l = sin 30° КПД W·h/(F·l) получается 78,6 % и 68,8 % (неокруглённые 0,664 Н и 0,767 Н дают 81,2 % и 70,4 %). С нулём, выставленным вертикально, вдоль доски динамометр занижает показание на 0,034 Н, 0,34 деления: с нулём вдоль доски середина по-прежнему 0,7 Н (неокруглённо 77,3 %).","want":"С точностью до деления середина размаха — 0,7 Н, показание при трогании — 0,8 Н: при W = 1,1 Н и h/l = sin 30° КПД W·h/(F·l) получается 78,6 % и 68,8 % (неокруглённые 0,664 Н и 0,767 Н дают 81,2 % и 70,4 %). С нулём, выставленным вертикально, вдоль доски динамометр занижает показание на 0,034 Н, 0,34 деления: с нулём вдоль доски середина по-прежнему 0,7 Н (неокруглённо 77,3 %)."}
+{"check":"ru 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 5,50 с · замедление ×2 · 11,00 с / 19,96 с"}
+{"check":"ru 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · замедление ×2 · 0,00 с / 19,96 с","мир 0,30 с · замедление ×2 · 0,60 с / 19,96 с","мир 2,00 с · замедление ×2 · 4,00 с / 19,96 с","мир 5,50 с · замедление ×2 · 11,00 с / 19,96 с","мир 9,98 с · замедление ×2 · 19,96 с / 19,96 с","мир 0,00 с · замедление ×8 · 0,00 с / 19,96 с"]}
+{"check":"ru 1280x800 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":15,"after":{"k":24,"playing":true,"btn":"❚❚"},"at":15,"hold":3}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"pulled_felt","fastId":"pulled","st":{"rec":"pulled","sel":"pulled","story":true}}
+{"check":"ru 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← Школа\n·\nПростые механизмы: рычаг, блоки и наклонная плоскость\n▷ Наблюдение\n◎ Рычаг\n◎ Блоки\n◎ Наклонная плоскость\n✎ Лабораторная работа\nПочему этому можно вери"}
+{"check":"ru 1280x800 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Измерено: строка 1","n0":1}
+{"check":"ru 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 5 positions, named for positions (F-L1)","ok":true,"n":5,"max":4,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 lab part 1: at every position the slider's label is «Угол динамометра value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 1: the readout of the position follows the slider","ok":true,"label":"Угол динамометра 40,00°","readout":"40,00°"}
+{"check":"ru 1280x800 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 lab part 1: one set-up measured at 5 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,20,30,40],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":5}
+{"check":"ru 1280x800 lab part 1: 6 set-ups measured, one row each","ok":true,"rows":10,"before0":5,"n":6,"said":["0.1: Измерено: строка 6","0.15: Измерено: строка 7","0.2: Строка 5 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","0.25: Измерено: строка 8","0.3: Измерено: строка 9","0.4: Измерено: строка 10"]}
+{"check":"ru 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":10,"rows2":10,"m2":"Строка 10 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\t0,20 м\t2 × 50 г\tсреднее отверстие\t0,20\t0,50\t100\t0,4 ± 0,1\t0,0 ± 2,5\t0,9807\t0,1961\t0,200 ± 0,050\t0,200 ± 0,050\t\t✕"}
+{"check":"ru 1280x800 lab part 1: each row shows its set-up (ar, ld, pv) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Плечо груза от оси","Груз","Положение шарикоподшипника","a (груз), м"],"wantHead":["Плечо груза от оси","Груз","Положение шарикоподшипника"],"bad":[],"csvHead":["Плечо груза от оси","Груз","Положение шарикоподшипника","a (груз), м"]}
+{"check":"ru 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Плечо груза от оси","Груз","Положение шарикоподшипника","a (груз), м"],"bad":[]}
+{"check":"ru 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («ld») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 10 из 11 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 9 из 11 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":10,"n":11}
+{"check":"ru 1280x800 lab part 1: law 1's plot (MF against MW, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21","res":{"birge":0.5734923213286739,"unit":false,"p":0.9553345877120257},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21"}
+{"check":"ru 1280x800 lab part 1: law 2's plot (MF against MW, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21","res":{"birge":0.5734923213286739,"unit":false,"p":0.9553345877120257},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 1: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21"}
+{"check":"ru 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 1: the plot is drawn","ok":true,"colours":72}
+{"check":"ru 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"ru 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"ar","top":51,"bottom":145,"H":800,"seen":true},{"what":"ld","top":159,"bottom":218,"H":800,"seen":true},{"what":"pv","top":232,"bottom":312,"H":800,"seen":true},{"what":"measure","top":332,"bottom":376,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 5 positions, named for positions (F-L1)","ok":true,"n":5,"max":4,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 1280x800 lab part 2: at every position the slider's label is «Подъём груза value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 1280x800 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 1280x800 lab part 2: one set-up measured at 5 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.02,0.04,0.06,0.08,0.1],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":5}
+{"check":"ru 1280x800 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":7,"before0":5,"n":3,"said":["100.0: Строка 5 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","200.0: Измерено: строка 6","300.0: Измерено: строка 7"]}
+{"check":"ru 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":7,"rows2":7,"m2":"Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\t1 × 100 г\tподвижный блок\t50\tноль в вертикальном положении\t100\t0,0200 ± 0,0005\t0,0400 ± 0,0005\t0,8 ± 0,1\t0,9807\t0,01961 ± 0,00049\t0,0320 ± 0,0040\t61,3 ± 8,0\t2,000 ± 0,056\t\t✕"}
+{"check":"ru 1280x800 lab part 2: each row shows its set-up (lp, mc, pulley_g, zr) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Груз","Блоки","Масса каждого блока","Динамометр","m, г"],"wantHead":["Груз","Блоки","Масса каждого блока","Динамометр"],"bad":[],"csvHead":["Груз","Блоки","Масса каждого блока","Динамометр","m, г"]}
+{"check":"ru 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Груз","Блоки","Масса каждого блока","Динамометр"],"bad":[]}
+{"check":"ru 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 2: the rows of the plot and the fit chosen by the set-up («mc») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 7 из 8 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 6 из 8 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":7,"n":8}
+{"check":"ru 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 2: the plot is drawn","ok":true,"colours":68}
+{"check":"ru 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[]}
+{"check":"ru 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"lp","top":51,"bottom":111,"H":800,"seen":true},{"what":"mc","top":125,"bottom":202,"H":800,"seen":true},{"what":"pulley_g","top":216,"bottom":303,"H":800,"seen":true},{"what":"zr","top":317,"bottom":413,"H":800,"seen":true},{"what":"measure","top":433,"bottom":477,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 3: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["10: Измерено: строка 1","20: Измерено: строка 2","30: Измерено: строка 3","45: Измерено: строка 4"]}
+{"check":"ru 1280x800 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Строка 4 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 3: a reading carries its error","ok":true,"cell":"1\t10\tдерево по дереву\tноль в вертикальном положении\tбез груза\t1,1 ± 0,1\t0,5 ± 0,1\t0,3 ± 0,1\t0,4950 ± 0,0005\t0,0860 ± 0,0005\t1,0000 ± 0,0005\t0,1930 ± 0,0005\t64 ± 24\t71 ± 27\t0,1737 ± 0,0010\t\t✕"}
+{"check":"ru 1280x800 lab part 3: each row shows its set-up (angle_deg, sf, zr, lb) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске","W, Н"],"wantHead":["Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске"],"bad":[],"csvHead":["Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске","W, Н"]}
+{"check":"ru 1280x800 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске"],"bad":[]}
+{"check":"ru 1280x800 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 3: the rows of the plot and the fit chosen by the set-up («sf») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 4 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 3 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":4,"n":5}
+{"check":"ru 1280x800 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 3: the plot is drawn","ok":true,"colours":68}
+{"check":"ru 1280x800 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 3: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с рука начинает тянуть со скоростью 5 см/с; динамометр показывает 0,53 Н (пружина удерживает брусок)"}]}
+{"check":"ru 1280x800 lab part 3 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"angle_deg","top":51,"bottom":138,"H":800,"seen":true},{"what":"sf","top":152,"bottom":212,"H":800,"seen":true},{"what":"zr","top":226,"bottom":322,"H":800,"seen":true},{"what":"lb","top":336,"bottom":396,"H":800,"seen":true},{"what":"measure","top":416,"bottom":460,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «lever» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «lever» (EX2): the compound control «ar» names its values","ok":true,"names":["0,10 м","0,15 м","0,20 м","0,25 м","0,30 м","0,40 м"]}
+{"check":"ru 1280x800 explore «lever» (EX2): «ar» = \"0.25\" sets {\"arm_m\":0.25} in the point shown","ok":true,"params":{"bench":"lever","pivot":"centre","arm_m":0.25,"load_g":100,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"arm_m":0.25}}
+{"check":"ru 1280x800 explore «lever» (EX2): the passport names the parameters «ar» set","ok":true,"setNames":["Плечо груза от оси"],"dr":"и сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nПлечо груза от оси 0,25 м (Плечо груза от оси 0,25 м), Груз 2 × 50 г (Груз 100 г), Положение шарикоподшипника среднее отверстие (Положение шарикоподшипника среднее отверстие)\nНомер точки\n12 / 24\nАтлас\nlever · ключ 34ed3cf8e877e76c\nКод\naf992d8765ae\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-23 20:26:34 UTC"}
+{"check":"ru 1280x800 explore «lever» (EX2): the compound control «ld» names its values","ok":true,"names":["2 × 50 г","4 × 50 г"]}
+{"check":"ru 1280x800 explore «lever» (EX2): «ld» = \"200.0\" sets {\"load_g\":200} in the point shown","ok":true,"params":{"bench":"lever","pivot":"centre","arm_m":0.25,"load_g":200,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"load_g":200}}
+{"check":"ru 1280x800 explore «lever» (EX2): the passport names the parameters «ld» set","ok":true,"setNames":["Груз"],"dr":"и сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nПлечо груза от оси 0,25 м (Плечо груза от оси 0,25 м), Груз 4 × 50 г (Груз 200 г), Положение шарикоподшипника среднее отверстие (Положение шарикоподшипника среднее отверстие)\nНомер точки\n14 / 24\nАтлас\nlever · ключ 34ed3cf8e877e76c\nКод\naf992d8765ae\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-23 20:26:34 UTC"}
+{"check":"ru 1280x800 explore «lever» (EX2): the compound control «pv» names its values","ok":true,"names":["среднее отверстие","крайнее отверстие"]}
+{"check":"ru 1280x800 explore «lever» (EX2): «pv» = \"end\" sets {\"pivot\":\"end\"} in the point shown","ok":true,"params":{"bench":"lever","pivot":"end","arm_m":0.25,"load_g":200,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"pivot":"end"}}
+{"check":"ru 1280x800 explore «lever» (EX2): the passport names the parameters «pv» set","ok":true,"setNames":["Положение шарикоподшипника"],"dr":"и сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nПлечо груза от оси 0,25 м (Плечо груза от оси 0,25 м), Груз 4 × 50 г (Груз 200 г), Положение шарикоподшипника крайнее отверстие (Положение шарикоподшипника крайнее отверстие)\nНомер точки\n15 / 24\nАтлас\nlever · ключ 34ed3cf8e877e76c\nКод\naf992d8765ae\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-23 20:26:34 UTC"}
+{"check":"ru 1280x800 explore «lever» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"F_div":"Динамометр: отсчёт до деления и погрешность 2,70 ± 0,10 Н","F_pull":"Сила, поднимающая рычаг до горизонтали 2,7381 Н ((W·a + M·g·d)/(l·cos φ) 2,7361 Н)","F_lo":"Нижняя граница полосы (ниже неё рычаг опускается) 2,734 Н","F_hi":"Верхняя граница полосы (выше неё рычаг поднимается) 2,738 Н","F_naive":"W·a/l: без собственного веса рычага 0,4903 Н","M_load":"Момент груза W·a 0,4903 Н·м","M_bar":"Момент веса рычага M·g·d 2,246 Н·м"}
+{"check":"ru 1280x800 explore «lever» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «lever» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «lever» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «lever» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «lever» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «lever» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «lever» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «lever» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «lever» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «lever» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «lever» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «lever» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «pulleys» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 1280x800 explore «pulleys» (EX2): the compound control «lp» names its values","ok":true,"names":["1 × 100 г","2 × 100 г","3 × 100 г"]}
+{"check":"ru 1280x800 explore «pulleys» (EX2): «lp» = \"200.0\" sets {\"load_g\":200} in the point shown","ok":true,"params":{"bench":"pulleys","pivot":"centre","arm_m":0.2,"load_g":200,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"load_g":200}}
+{"check":"ru 1280x800 explore «pulleys» (EX2): the passport names the parameters «lp» set","ok":true,"setNames":["Груз"],"dr":"518 Н\nФизика этого мира\nСобытия: 0\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nГруз 2 × 100 г (Груз 200 г), Блоки подвижный блок (Блоки подвижный блок), Масса каждого блока 50 г\nНомер точки\n9 / 18\nАтлас\npulleys · ключ 7d430aca6b9cae78\nКод\naf992d8765ae\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-23 20:26:34 UTC"}
+{"check":"ru 1280x800 explore «pulleys» (EX2): the compound control «mc» names its values","ok":true,"names":["неподвижный блок","подвижный блок","полиспаст 2 + 2"]}
+{"check":"ru 1280x800 explore «pulleys» (EX2): «mc» = \"tackle\" sets {\"machine\":\"tackle\"} in the point shown","ok":true,"params":{"bench":"pulleys","pivot":"centre","arm_m":0.2,"load_g":200,"phi_deg":0,"positions":"one","machine":"tackle","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"machine":"tackle"}}
+{"check":"ru 1280x800 explore «pulleys» (EX2): the passport names the parameters «mc» set","ok":true,"setNames":["Блоки"],"dr":" Н\nФизика этого мира\nСобытия: 0\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nГруз 2 × 100 г (Груз 200 г), Блоки полиспаст 2 + 2 (Блоки полиспаст 2 + 2), Масса каждого блока 50 г\nНомер точки\n11 / 18\nАтлас\npulleys · ключ 7d430aca6b9cae78\nКод\naf992d8765ae\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-23 20:26:34 UTC"}
+{"check":"ru 1280x800 explore «pulleys» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"F_div":"Динамометр: отсчёт до деления и погрешность 0,80 ± 0,10 Н","F_pull":"Сила натяжения нити на крючке 0,82514 Н (W/n 0,49033 Н)","F_ideal":"W/n: без трения, невесомые блоки 0,4903 Н","F_massless":"(W + W_подв)/n: без трения 0,7355 Н","hold_lo":"Нижняя граница удержания (ниже неё груз опускается) 0,6536 Н","hold_hi":"Верхняя граница удержания (выше неё груз поднимается) 0,8251 Н","eta":"КПД W·h/(F·s) 59,42 %","lost_block":"Работа руки на подъём подвижных блоков 29,71 %","lost_axle":"Работа руки, потерянная в осях 10,86 %"}
+{"check":"ru 1280x800 explore «pulleys» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «pulleys» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «pulleys» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «pulleys» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «pulleys» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «pulleys» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «pulleys» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «pulleys» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «pulleys» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «pulleys» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «pulleys» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «pulleys» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «incline» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · в реальном времени · 0,00 с / 10,00 с","l2":"мир 0,00 с · замедление ×4 · 0,00 с / 10,00 с"}
+{"check":"ru 1280x800 explore «incline» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":1}
+{"check":"ru 1280x800 explore «incline» (EX2): the compound control «sf» names its values","ok":true,"names":["дерево по дереву","дерево по войлоку"]}
+{"check":"ru 1280x800 explore «incline» (EX2): «sf» = \"felt\" sets {\"surface\":\"felt\"} in the point shown","ok":true,"params":{"bench":"incline","pivot":"centre","arm_m":0.2,"load_g":100,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"felt","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"surface":"felt"}}
+{"check":"ru 1280x800 explore «incline» (EX2): the passport names the parameters «sf» set","ok":true,"setNames":["Поверхности"],"dr":"куда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nУгол наклона доски 30°, Поверхности дерево по войлоку (Поверхности дерево по войлоку), Грузы на бруске без груза (Грузы на бруске 0 г)\nНомер точки\n15 / 24\nАтлас\nincline · ключ f93ec119bce55f2b\nКод\naf992d8765ae\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-23 20:26:41 UTC"}
+{"check":"ru 1280x800 explore «incline» (EX2): the compound control «lb» names its values","ok":true,"names":["без груза","1 × 100 г","2 × 100 г"]}
+{"check":"ru 1280x800 explore «incline» (EX2): «lb» = \"100.0\" sets {\"block_load_g\":100} in the point shown","ok":true,"params":{"bench":"incline","pivot":"centre","arm_m":0.2,"load_g":100,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"felt","block_load_g":100,"speed_cm_s":5,"t_end":10},"want":{"block_load_g":100}}
+{"check":"ru 1280x800 explore «incline» (EX2): the passport names the parameters «lb» set","ok":true,"setNames":["Грузы на бруске"],"dr":"да эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nУгол наклона доски 30°, Поверхности дерево по войлоку (Поверхности дерево по войлоку), Грузы на бруске 1 × 100 г (Грузы на бруске 100 г)\nНомер точки\n16 / 24\nАтлас\nincline · ключ f93ec119bce55f2b\nКод\naf992d8765ae\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-23 20:26:41 UTC"}
+{"check":"ru 1280x800 explore «incline» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"F":"Динамометр 1,229 Н","F_start":"Динамометр при трогании бруска 1,5469 Н (μ_s·N + W·sin α (формула для покоя) 1,5469 Н)","F_peak":"Пик динамометра при рывке на старте 1,615 Н","F_mean":"Среднее показание динамометра за целые циклы 1,4221 Н (μ_k·N + W·sin α 1,4221 Н)","eta":"КПД по среднему показанию 72,409 % (sin α/(sin α + μ_k·cos α) 72,409 %)","eta_start":"КПД по показанию при трогании 66,56 %","s":"Путь бруска вдоль доски 0,4821 м"}
+{"check":"ru 1280x800 explore «incline» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 1280x800 explore «incline» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «incline» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «incline» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «incline» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «incline» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «incline» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «incline» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «incline» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «incline» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «incline» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «incline» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line» of MF against MW on the counted and computed columns","ok":true,"params":{"a":-0.014999999999999902,"b":1.3401984513424199},"s":{"a":0.052440442408507586,"b":0.2111013116637244}}
+{"check":"ru 1280x800 lab part 1 (EX2): the fit «line» of MF against MW on the counted and computed columns","ok":true,"params":{"a":-0.014999999999999902,"b":1.3401984513424199},"s":{"a":0.052440442408507586,"b":0.2111013116637244}}
+{"check":"ru 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":4,"evs":[],"nCk":4,"nEv":0}
+{"check":"ru 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"slope_one","text":"угловой коэффициент зависимости F·l, Н·м от W·a, Н·м: 1; наклон F·l от W·a: правило моментовформула F·l = W·a + M·g·d для рычага в покое (моменты относительно оси) при вертикальном динамометре; трение подшипника смещает F на ±0,0040 Н при оси в среднем отверстии (полоса сил, принято τ₀ = 0,002 Н·м) — намного меньше деления"},{"law":"bar_end","text":"свободный член зависимости F·l, Н·м от W·a, Н·м: 2,24572 Н·м; свободный член F·l от W·a: момент собственного веса рычага, подшипник в крайнем отверстииM·g·d при M = 0,458 кг (паспорт 3B: «4,49 Н») и d = 0,5 м от крайнего отверстия до середины рычага: 2,2457 Н·м; с подшипником в среднем отверстии свободный член равен 0"}],"want":2}
+{"check":"ru 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":5,"evs":[],"nCk":5,"nEv":0}
+{"check":"ru 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"ru 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 3 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":8,"evs":[{"mono":true,"text":"0 с рука начинает тянуть со скоростью 5 см/с; динамометр показывает 0,53 Н (пружина удерживает брусок)"},{"mono":true,"text":"0,214 с брусок трогается через 0,214 с: динамометр показывает 0,956 Н, а на 0,053 Н больше через 0,263 с, когда брусок рывком срывается"},{"mono":true,"text":"10 с рука останавливается через 10 с: брусок прошёл 0,493 м"}],"nCk":8,"nEv":3}
+{"check":"ru 1280x800 lab part 3 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"ru 1280x800 lab part 3 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=lever7 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lever","values":{"ar":"0.2","ld":"100.0","pv":"centre"},"shown":{"pv":"centre","ld":"100.0","ar":"0.2"}},"want":{"pv":"centre","ld":"100.0"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=lever7&lang=ru"}
+{"check":"ru 1280x800 lab variant lever7: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant lever7: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant lever7: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant lever7: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant lever7: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant lever7: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant lever7: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant lever7: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant lever7: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant lever7: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=incline7 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"incline","values":{"angle_deg":30,"sf":"wood","zr":"used","lb":"0.0"},"shown":{"lb":"0.0","zr":"used","sf":"wood","angle_deg":30}},"want":{"sf":"wood","zr":"used"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=incline7&lang=ru"}
+{"check":"ru 1280x800 lab variant incline7: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant incline7: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant incline7: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant incline7: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant incline7: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant incline7: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant incline7: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant incline7: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant incline7: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant incline7: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=pulleys9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"pulleys","values":{"lp":"100.0","mc":"movable","pulley_g":50,"zr":"used"},"shown":{"zr":"used","pulley_g":50,"mc":"movable","lp":"100.0"}},"want":{"zr":"used"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=pulleys9&lang=ru"}
+{"check":"ru 1280x800 lab variant pulleys9: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant pulleys9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant pulleys9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant pulleys9: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant pulleys9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant pulleys9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant pulleys9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant pulleys9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant pulleys9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant pulleys9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=rigid10 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lever","values":{"ar":"0.2","ld":"100.0","pv":"end"},"shown":{"pv":"end","ld":"100.0","ar":"0.2"}},"want":{"pv":"end"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=rigid10&lang=ru"}
+{"check":"ru 1280x800 lab variant rigid10: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant rigid10: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant rigid10: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant rigid10: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant rigid10: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant rigid10: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant rigid10: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant rigid10: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant rigid10: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant rigid10: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"ru task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"ru task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"ru task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Приборы: Шкала рычага: отверстие груза от оси — цена деления 0,01 м; значение точное: отверстия через 50 мм, как указано изготовителем: груз висит в центре отверстия; Шкала рычага: отверстие динамометра от оси — цена деления 0,01 м; значение точное: отверстия через 50 мм, как указано изготовителем: "}
+{"check":"ru worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[20,20,20],"want":20}
+{"check":"ru task sheet: no Latin unit or raw id in the Russian text (F7)","ok":true,"sample":""}
+{"check":"ru task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"ru worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":4,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet part stack","sheet part stack","sheet part stack"]}
+{"check":"ru worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"ru worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Рассчитано для этого стенда\n\nСобственные значения мира для этого стенда, по его законам: то, к чему приводит измерение, сделанное правильным путём. Их видит каждый в панели лабораторной работы «Почему этому можно верить».\n\nРавновесие рычага\nугловой коэффициент зависимости F·l, Н·м от W·a, Н·м: 1; на","nLaws":2}
+{"check":"ru worksheet variant lever7: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant lever7: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant lever7: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n7 класс: правило рычага (lever7)\n7 класс: КПД наклонной плоскости (incline7)\n9 класс: работа с неподвижным и подвижным блоком (pulleys9)\n10 кла"}
+{"check":"ru task sheet variant lever7: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Груз 2 × 50 г, Положение шарикоподшипника среднее отверстие"],"miss":[],"head":"Вариант: 7 класс: правило рычага"}
+{"check":"ru worksheet variant incline7: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant incline7: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant incline7: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n7 класс: правило рычага (lever7)\n7 класс: КПД наклонной плоскости (incline7)\n9 класс: работа с неподвижным и подвижным блоком (pulleys9)\n10 кла"}
+{"check":"ru task sheet variant incline7: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Поверхности дерево по дереву, Динамометр ноль в рабочем положении"],"miss":[],"head":"Вариант: 7 класс: КПД наклонной плоскости"}
+{"check":"ru worksheet variant pulleys9: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant pulleys9: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant pulleys9: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n7 класс: правило рычага (lever7)\n7 класс: КПД наклонной плоскости (incline7)\n9 класс: работа с неподвижным и подвижным блоком (pulleys9)\n10 кла"}
+{"check":"ru task sheet variant pulleys9: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Динамометр ноль в рабочем положении"],"miss":[],"head":"Вариант: 9 класс: работа с неподвижным и подвижным блоком"}
+{"check":"ru worksheet variant rigid10: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant rigid10: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant rigid10: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n7 класс: правило рычага (lever7)\n7 класс: КПД наклонной плоскости (incline7)\n9 класс: работа с неподвижным и подвижным блоком (pulleys9)\n10 кла"}
+{"check":"ru task sheet variant rigid10: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Положение шарикоподшипника крайнее отверстие"],"miss":[],"head":"Вариант: 10 класс: тело с осью вращения и его собственный вес"}
+{"check":"ru worksheet: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Рычаг","✎ Лабораторная работа"],"want":["Наблюдение","Рычаг","Лабораторная работа"]}
+{"check":"ru 390x844 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 390x844 explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 390x844 explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 0)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 1)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 2)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 3)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 4)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 5)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 6)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 7)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 8)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 9)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 10)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 11)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 12)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 13)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 14)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 15)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 16)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 17)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 18)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 19)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 20)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 21)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 22)","ok":true,"problems":[]}
+{"check":"ru 390x844 bodies: the bodies are drawn as computed (point 23)","ok":true,"problems":[]}
+{"check":"ru 390x844 circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 390x844 explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 explore: overlays (none)","skipped":true}
+{"check":"ru 390x844 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"0.1","playing":false,"pressed":"true"}
+{"check":"ru 390x844 explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[8,0,0,1,1,3,3,2,2,3,3,7,7,5,5,4,4,5,5,7,7,6,6,7,7,11,11,9,9,8,8,9,9,11,11,10,10,11,11,15,15,13,13,12,12,13,13,15,15,14,14,15,15,19,19,17,17,16,16,17,17,19,19,18,18,19,19,23,23,21,21,20,20,21,21,23,23,22,22,23,23,3,11,11,9,9,8,8]}
+{"check":"ru 390x844 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 2 проверк"}
+{"check":"ru 390x844 explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 the tab is in the address","ok":true}
+{"check":"ru 390x844 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «pulleys» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Блоки","✎ Лабораторная работа"],"want":["Наблюдение","Блоки","Лабораторная работа"]}
+{"check":"ru 390x844 «pulleys» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 390x844 «pulleys» explore: readouts before and after their event (no readout or not a flight)","skipped":true}
+{"check":"ru 390x844 «pulleys» explore: ▶ plays the point to its end","ok":true}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 0)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 1)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 2)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 3)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 4)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 5)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 6)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 7)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 8)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 9)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 10)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 11)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 12)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 13)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 14)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 15)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 16)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» bodies: the bodies are drawn as computed (point 17)","ok":true,"problems":[]}
+{"check":"ru 390x844 «pulleys» circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 390x844 «pulleys» explore: traces (none declared)","skipped":true}
+{"check":"ru 390x844 «pulleys» explore: overlays (none)","skipped":true}
+{"check":"ru 390x844 «pulleys» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"100.0","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «pulleys» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":50,"v":20,"clock":0,"vt":"20 г"}
+{"check":"ru 390x844 «pulleys» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «pulleys» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «pulleys» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[3,1,1,0,0,1,1,3,3,2,2,3,3,5,5,4,4,5,5,11,11,7,7,6,6,7,7,9,9,8,8,9,9,11,11,10,10,11,11,17,17,13,13,12,12,13,13,15,15,14,14,15,15,17,17,16,16,17,17,5,4,2,2,3,3]}
+{"check":"ru 390x844 «pulleys» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «pulleys» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 390x844 «pulleys» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «pulleys» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «pulleys» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «pulleys» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «pulleys» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «pulleys» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «pulleys» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «pulleys» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «pulleys» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «pulleys» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «pulleys» the tab is in the address","ok":true}
+{"check":"ru 390x844 «pulleys» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 «incline» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Наклонная плоскость","✎ Лабораторная работа"],"want":["Наблюдение","Наклонная плоскость","Лабораторная работа"]}
+{"check":"ru 390x844 «incline» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"3","step":"1"}]}
+{"check":"ru 390x844 «incline» explore: a readout is «—» before its event","ok":true,"ro":"F_start","before":"—"}
+{"check":"ru 390x844 «incline» explore: the readout «F_start» is filled once its event is reached","ok":true,"after":"0,80094 Н"}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 0)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 1)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 2)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 3)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 4)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 5)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 6)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 7)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 8)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 9)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 10)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 11)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 12)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 13)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 14)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 15)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 16)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 17)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 18)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 19)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 20)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 21)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 22)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» bodies: the bodies are drawn as computed (point 23)","ok":true,"problems":[]}
+{"check":"ru 390x844 «incline» circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 390x844 «incline» explore: earlier shots stay as traces (at most 1)","ok":true,"traces":1}
+{"check":"ru 390x844 «incline» explore: an overlay toggles (plot)","ok":true}
+{"check":"ru 390x844 «incline» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"wood","playing":false,"pressed":"true"}
+{"check":"ru 390x844 «incline» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":20,"v":30,"clock":270.37510000004403,"vt":"30°"}
+{"check":"ru 390x844 «incline» explore (phone): each control on the screen together with the view and the time bar (D12)","ok":true,"bad":[]}
+{"check":"ru 390x844 «incline» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 390x844 «incline» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[12,0,0,1,1,2,2,5,5,3,3,4,4,5,5,11,11,8,8,6,6,7,7,8,8,11,11,9,9,10,10,11,11,17,17,14,14,12,12,13,13,14,14,17,17,15,15,16,16,17,17,23,23,20,20,18,18,19,19,20,20,23,23,21,21,22,22,23,23,5,5,11,11,8,14,12,12]}
+{"check":"ru 390x844 «incline» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 390x844 «incline» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 6 проверо"}
+{"check":"ru 390x844 «incline» explore: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «incline» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «incline» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «incline» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «incline» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «incline» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «incline» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «incline» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «incline» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «incline» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «incline» the tab is in the address","ok":true}
+{"check":"ru 390x844 «incline» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 390x844 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 390x844 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 390x844 F3-1: the Explore screens fold into the select at 390 px (5 tabs, 3 Explore)","ok":true,"has":true,"shown":true,"value":"lever","on":true,"text":"◎ Рычаг","options":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]],"exTabs":["watch","lab"],"inBar":true,"screen":"lever"}
+{"check":"ru 390x844 F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)","ok":true,"got":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]],"want":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]]}
+{"check":"ru 390x844 F3-1: the select shows the Explore screen open, accented, inside the bar","ok":true,"has":true,"shown":true,"value":"lever","on":true,"text":"◎ Рычаг","options":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]],"exTabs":["watch","lab"],"inBar":true,"screen":"lever"}
+{"check":"ru 390x844 F3-1: choosing an option opens that screen (the address follows)","ok":true,"has":true,"shown":true,"value":"pulleys","on":true,"text":"◎ Блоки","options":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pulleys"}
+{"check":"ru 390x844 F3-1: the select's name is shown whole (not cut with an ellipsis)","ok":true,"text":59.158203125,"box":149}
+{"check":"ru 390x844 F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented","ok":true,"has":true,"shown":true,"value":"","on":false,"text":"◎ Исследование","options":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]],"exTabs":["watch","lab"],"inBar":true,"screen":"watch"}
+{"check":"ru 390x844 F3-1: → on the tab before reaches the select and opens the Explore screen last shown","ok":true,"foc":true,"has":true,"shown":true,"value":"pulleys","on":true,"text":"◎ Блоки","options":[["lever","◎ Рычаг"],["pulleys","◎ Блоки"],["incline","◎ Наклонная плоскость"]],"exTabs":["watch","lab"],"inBar":true,"screen":"pulleys"}
+{"check":"ru 390x844 F3-1: at 1280 px the fold goes as the width changes","ok":true,"has":true,"shown":false,"value":"pulleys","on":true,"text":"◎ Исследование: Блоки","options":[["lever","◎ Исследование: Рычаг"],["pulleys","◎ Исследование: Блоки"],["incline","◎ Исследование: Наклонная плоскость"]],"exTabs":["watch","lever","pulleys","incline","lab"],"inBar":false,"screen":"pulleys"}
+{"check":"ru 390x844 F3-1: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «pulleys» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 «pulleys» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":20,"want":50,"st1":{"v":50,"shown":50,"live":false,"focus":true},"st2":{"v":20,"shown":20,"live":false}}
+{"check":"ru 390x844 «pulleys» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 «pulleys» explore (server): an off-grid value (pulley_g 35) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 390x844 «pulleys» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверки согласуются с законами\n\n✓ энергия: работа руки против полезной работы, подъёма блоков и теплоты\nn·F·h = W·h + W_подв·h + Σ τ_f·(j + 1)·h/R: баланс сил каждого блока и баланс энергии согласуются (rig","lp":{"key":"f40e717047a2af4c","code":"af992d8765ae","made":"2026-12-23T20:38:24+00:00","source":"cache"}}
+{"check":"ru 390x844 «pulleys» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «pulleys» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «pulleys» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «pulleys» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «pulleys» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «pulleys» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «pulleys» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «pulleys» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «pulleys» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «pulleys» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 «incline» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 390x844 «incline» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":20,"want":30,"st1":{"v":30,"shown":30,"live":false,"focus":true},"st2":{"v":20,"shown":20,"live":false}}
+{"check":"ru 390x844 «incline» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 390x844 «incline» explore (server): an off-grid value (angle_deg 25) is computed live","ok":true,"cpuPt":0}
+{"check":"ru 390x844 «incline» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 6 проверок согласуются с законами\n\n✓ ноль динамометра и то, как его держат\nноль в рабочем положении, вдоль доски под 25°: он показывает силу пружины за вычетом веса своих подвижных частей вдоль доски плюс w·(s","lp":{"key":"01a8709a7720d030","code":"af992d8765ae","made":"2026-12-23T20:38:27+00:00","source":"cache"}}
+{"check":"ru 390x844 «incline» explore (server): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 «incline» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 «incline» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 «incline» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 «incline» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 «incline» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 «incline» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 «incline» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 «incline» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 «incline» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":9,"btn":"❚❚"},"hold0":2}
+{"check":"ru 390x844 watch: the recording plays from its start","ok":true,"s0":0,"s1":9}
+{"check":"ru 390x844 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 390x844 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 390x844 watch: the caption as of chapter 0","ok":true,"got":"Рука тянет брусок PASCO массой 110 г вверх по доске, наклонённой на 30°, через школьный динамометр на 4 Н со скоростью 5 см/с; ноль динамометра выставлен в вертикальном положении. Замедление: вдвое.","want":"Рука тянет брусок PASCO массой 110 г вверх по доске, наклонённой на 30°, через школьный динамометр на 4 Н со скоростью 5 см/с; ноль динамометра выставлен в вертикальном положении. Замедление: вдвое."}
+{"check":"ru 390x844 watch: the caption as of chapter 1","ok":true,"got":"Брусок стоит, пока сила пружины не достигнет предела трения покоя: через 0,26 с динамометр показывает 0,77 Н, затем рывком 0,81 Н (+0,046 Н, 6 %), пока брусок разгоняется.","want":"Брусок стоит, пока сила пружины не достигнет предела трения покоя: через 0,26 с динамометр показывает 0,77 Н, затем рывком 0,81 Н (+0,046 Н, 6 %), пока брусок разгоняется."}
+{"check":"ru 390x844 watch: the caption as of chapter 2","ok":true,"got":"Затем брусок то останавливается, то проскальзывает: стрелка качается между 0,51 и 0,81 Н с периодом 0,36 с, середина — около 0,66 Н: это трение скольжения.","want":"Затем брусок то останавливается, то проскальзывает: стрелка качается между 0,51 и 0,81 Н с периодом 0,36 с, середина — около 0,66 Н: это трение скольжения."}
+{"check":"ru 390x844 watch: the caption as of chapter 3","ok":true,"got":"С точностью до деления середина размаха — 0,7 Н, показание при трогании — 0,8 Н: при W = 1,1 Н и h/l = sin 30° КПД W·h/(F·l) получается 78,6 % и 68,8 % (неокруглённые 0,664 Н и 0,767 Н дают 81,2 % и 70,4 %). С нулём, выставленным вертикально, вдоль доски динамометр занижает показание на 0,034 Н, 0,34 деления: с нулём вдоль доски середина по-прежнему 0,7 Н (неокруглённо 77,3 %).","want":"С точностью до деления середина размаха — 0,7 Н, показание при трогании — 0,8 Н: при W = 1,1 Н и h/l = sin 30° КПД W·h/(F·l) получается 78,6 % и 68,8 % (неокруглённые 0,664 Н и 0,767 Н дают 81,2 % и 70,4 %). С нулём, выставленным вертикально, вдоль доски динамометр занижает показание на 0,034 Н, 0,34 деления: с нулём вдоль доски середина по-прежнему 0,7 Н (неокруглённо 77,3 %)."}
+{"check":"ru 390x844 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 390x844 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 390x844 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 390x844 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 5,50 с · замедление ×2 · 11,00 с / 19,96 с"}
+{"check":"ru 390x844 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · замедление ×2 · 0,00 с / 19,96 с","мир 0,30 с · замедление ×2 · 0,60 с / 19,96 с","мир 2,00 с · замедление ×2 · 4,00 с / 19,96 с","мир 5,50 с · замедление ×2 · 11,00 с / 19,96 с","мир 9,98 с · замедление ×2 · 19,96 с / 19,96 с","мир 0,00 с · замедление ×8 · 0,00 с / 19,96 с"]}
+{"check":"ru 390x844 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":15,"after":{"k":24,"playing":true,"btn":"❚❚"},"at":15,"hold":3}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"pulled_felt","fastId":"pulled","st":{"rec":"pulled","sel":"pulled","story":true}}
+{"check":"ru 390x844 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 390x844 lab: on an axis step «Measure» reads at the position shown, nothing to launch first (F-L1)","ok":true,"msg0":"Измерено: строка 1","n0":1}
+{"check":"ru 390x844 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 1: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 5 positions, named for positions (F-L1)","ok":true,"n":5,"max":4,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 1: at every position the slider's label is «Угол динамометра value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 1: the readout of the position follows the slider","ok":true,"label":"Угол динамометра 40,00°","readout":"40,00°"}
+{"check":"ru 390x844 lab part 1: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 1: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 1: one set-up measured at 5 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0,10,20,30,40],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":5}
+{"check":"ru 390x844 lab part 1: 6 set-ups measured, one row each","ok":true,"rows":10,"before0":5,"n":6,"said":["0.1: Измерено: строка 6","0.15: Измерено: строка 7","0.2: Строка 5 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","0.25: Измерено: строка 8","0.3: Измерено: строка 9","0.4: Измерено: строка 10"]}
+{"check":"ru 390x844 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":10,"rows2":10,"m2":"Строка 10 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 1: a reading carries its error","ok":true,"cell":"1\t0,20 м\t2 × 50 г\tсреднее отверстие\t0,20\t0,50\t100\t0,4 ± 0,1\t0,0 ± 2,5\t0,9807\t0,1961\t0,200 ± 0,050\t0,200 ± 0,050\t\t✕"}
+{"check":"ru 390x844 lab part 1: each row shows its set-up (ar, ld, pv) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Плечо груза от оси","Груз","Положение шарикоподшипника","a (груз), м"],"wantHead":["Плечо груза от оси","Груз","Положение шарикоподшипника"],"bad":[],"csvHead":["Плечо груза от оси","Груз","Положение шарикоподшипника","a (груз), м"]}
+{"check":"ru 390x844 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Плечо груза от оси","Груз","Положение шарикоподшипника","a (груз), м"],"bad":[]}
+{"check":"ru 390x844 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 1: the rows of the plot and the fit chosen by the set-up («ld») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 10 из 11 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 9 из 11 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":10,"n":11}
+{"check":"ru 390x844 lab part 1: law 1's plot (MF against MW, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21","res":{"birge":0.5734923213286739,"unit":false,"p":0.9553345877120257},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21"}
+{"check":"ru 390x844 lab part 1: law 2's plot (MF against MW, line): the fit prints its output, no verdict","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21","res":{"birge":0.5734923213286739,"unit":false,"p":0.9553345877120257},"wantLines":[1]}
+{"check":"ru 390x844 lab part 1: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая y = a + b·x: a = −0,048 ± 0,047, b = 1,40 ± 0,21"}
+{"check":"ru 390x844 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 1: the plot is drawn","ok":true,"colours":69}
+{"check":"ru 390x844 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 1 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":200},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":271.234375,"bottom":384.828125},"stop":null}
+{"check":"ru 390x844 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 2: an axis screen: no ▶, ⟲ or speed; the time bar a slider over its 5 positions, named for positions (F-L1)","ok":true,"n":5,"max":4,"play":false,"reset":false,"speed":false,"aria":"Показанное положение: каждый шаг — рассчитанное положение"}
+{"check":"ru 390x844 lab part 2: at every position the slider's label is «Подъём груза value unit», the axis's measurable there (F-L1)","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 2: → / ← move a position, Space plays nothing, Home goes to the first (F-L1)","ok":true,"k1":2,"k2":2,"k3":1,"k4":0}
+{"check":"ru 390x844 lab part 2: the view's strip (the view reports no thumbnails, or 3-D is shown)","skipped":true}
+{"check":"ru 390x844 lab part 2: one set-up measured at 5 positions: a row each; at a position again its row is replaced (F-L1)","ok":true,"rowsA":[0.02,0.04,0.06,0.08,0.1],"mRep":"Строка 2 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","nRep":5}
+{"check":"ru 390x844 lab part 2: 3 set-ups measured, one row each","ok":true,"rows":7,"before0":5,"n":3,"said":["100.0: Строка 5 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка","200.0: Измерено: строка 6","300.0: Измерено: строка 7"]}
+{"check":"ru 390x844 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":7,"rows2":7,"m2":"Строка 7 заменена: эта установка уже измерена в этом положении; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 2: a reading carries its error","ok":true,"cell":"1\t1 × 100 г\tподвижный блок\t50\tноль в вертикальном положении\t100\t0,0200 ± 0,0005\t0,0400 ± 0,0005\t0,8 ± 0,1\t0,9807\t0,01961 ± 0,00049\t0,0320 ± 0,0040\t61,3 ± 8,0\t2,000 ± 0,056\t\t✕"}
+{"check":"ru 390x844 lab part 2: each row shows its set-up (lp, mc, pulley_g, zr) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Груз","Блоки","Масса каждого блока","Динамометр","m, г"],"wantHead":["Груз","Блоки","Масса каждого блока","Динамометр"],"bad":[],"csvHead":["Груз","Блоки","Масса каждого блока","Динамометр","m, г"]}
+{"check":"ru 390x844 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Груз","Блоки","Масса каждого блока","Динамометр"],"bad":[]}
+{"check":"ru 390x844 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 2: the rows of the plot and the fit chosen by the set-up («mc») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 7 из 8 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 6 из 8 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":7,"n":8}
+{"check":"ru 390x844 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 2: the plot is drawn","ok":true,"colours":74}
+{"check":"ru 390x844 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 2 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":200},"measure":{"top":718.625,"bottom":762.625},"bar":{"top":762.625,"bottom":844},"ctl":{"top":311.640625,"bottom":381.234375},"stop":null}
+{"check":"ru 390x844 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 390x844 lab part 3: 4 set-ups measured, one row each","ok":true,"rows":4,"before0":0,"n":4,"said":["10: Измерено: строка 1","20: Измерено: строка 2","30: Измерено: строка 3","45: Измерено: строка 4"]}
+{"check":"ru 390x844 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":4,"rows2":4,"m2":"Строка 4 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 390x844 lab part 3: a reading carries its error","ok":true,"cell":"1\t10\tдерево по дереву\tноль в вертикальном положении\tбез груза\t1,1 ± 0,1\t0,5 ± 0,1\t0,3 ± 0,1\t0,4950 ± 0,0005\t0,0860 ± 0,0005\t1,0000 ± 0,0005\t0,1930 ± 0,0005\t64 ± 24\t71 ± 27\t0,1737 ± 0,0010\t\t✕"}
+{"check":"ru 390x844 lab part 3: each row shows its set-up (angle_deg, sf, zr, lb) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске","W, Н"],"wantHead":["Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске"],"bad":[],"csvHead":["Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске","W, Н"]}
+{"check":"ru 390x844 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Угол наклона доски, °","Поверхности","Динамометр","Грузы на бруске"],"bad":[]}
+{"check":"ru 390x844 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 390x844 lab part 3: the rows of the plot and the fit chosen by the set-up («sf») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 4 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 3 из 5 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":4,"n":5}
+{"check":"ru 390x844 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 390x844 lab part 3: the plot is drawn","ok":true,"colours":71}
+{"check":"ru 390x844 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 390x844 lab part 3 (phone): the view, a control, «Measure» and the time bar on the screen together (D12)","ok":true,"H":844,"canvas":{"top":0,"bottom":200},"measure":{"top":640.8125,"bottom":684.8125},"bar":{"top":684.8125,"bottom":844},"ctl":{"top":320.640625,"bottom":419.828125},"stop":null}
+{"check":"ru 390x844 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":390,"W":390}
+{"check":"ru 390x844 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 390x844: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 390x844 lab: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «lever» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «lever» (EX2): the compound control «ar» names its values","ok":true,"names":["0,10 м","0,15 м","0,20 м","0,25 м","0,30 м","0,40 м"]}
+{"check":"ru 390x844 explore «lever» (EX2): «ar» = \"0.25\" sets {\"arm_m\":0.25} in the point shown","ok":true,"params":{"bench":"lever","pivot":"centre","arm_m":0.25,"load_g":100,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"arm_m":0.25}}
+{"check":"ru 390x844 explore «lever» (EX2): the compound control «ld» names its values","ok":true,"names":["2 × 50 г","4 × 50 г"]}
+{"check":"ru 390x844 explore «lever» (EX2): «ld» = \"200.0\" sets {\"load_g\":200} in the point shown","ok":true,"params":{"bench":"lever","pivot":"centre","arm_m":0.25,"load_g":200,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"load_g":200}}
+{"check":"ru 390x844 explore «lever» (EX2): the compound control «pv» names its values","ok":true,"names":["среднее отверстие","крайнее отверстие"]}
+{"check":"ru 390x844 explore «lever» (EX2): «pv» = \"end\" sets {\"pivot\":\"end\"} in the point shown","ok":true,"params":{"bench":"lever","pivot":"end","arm_m":0.25,"load_g":200,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"pivot":"end"}}
+{"check":"ru 390x844 explore «lever» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"F_div":"Динамометр: отсчёт до деления и погрешность 2,70 ± 0,10 Н","F_pull":"Сила, поднимающая рычаг до горизонтали 2,7381 Н ((W·a + M·g·d)/(l·cos φ) 2,7361 Н)","F_lo":"Нижняя граница полосы (ниже неё рычаг опускается) 2,734 Н","F_hi":"Верхняя граница полосы (выше неё рычаг поднимается) 2,738 Н","F_naive":"W·a/l: без собственного веса рычага 0,4903 Н","M_load":"Момент груза W·a 0,4903 Н·м","M_bar":"Момент веса рычага M·g·d 2,246 Н·м"}
+{"check":"ru 390x844 explore «lever» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «lever» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «lever» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «lever» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «lever» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «lever» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «lever» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «lever» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «lever» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «lever» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «lever» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «lever» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «pulleys» (EX2): the time label (no speed declared)","skipped":true}
+{"check":"ru 390x844 explore «pulleys» (EX2): the compound control «lp» names its values","ok":true,"names":["1 × 100 г","2 × 100 г","3 × 100 г"]}
+{"check":"ru 390x844 explore «pulleys» (EX2): «lp» = \"200.0\" sets {\"load_g\":200} in the point shown","ok":true,"params":{"bench":"pulleys","pivot":"centre","arm_m":0.2,"load_g":200,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"load_g":200}}
+{"check":"ru 390x844 explore «pulleys» (EX2): the compound control «mc» names its values","ok":true,"names":["неподвижный блок","подвижный блок","полиспаст 2 + 2"]}
+{"check":"ru 390x844 explore «pulleys» (EX2): «mc» = \"tackle\" sets {\"machine\":\"tackle\"} in the point shown","ok":true,"params":{"bench":"pulleys","pivot":"centre","arm_m":0.2,"load_g":200,"phi_deg":0,"positions":"one","machine":"tackle","pulley_g":50,"zero":"used","angle_deg":30,"surface":"wood","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"machine":"tackle"}}
+{"check":"ru 390x844 explore «pulleys» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"F_div":"Динамометр: отсчёт до деления и погрешность 0,80 ± 0,10 Н","F_pull":"Сила натяжения нити на крючке 0,82514 Н (W/n 0,49033 Н)","F_ideal":"W/n: без трения, невесомые блоки 0,4903 Н","F_massless":"(W + W_подв)/n: без трения 0,7355 Н","hold_lo":"Нижняя граница удержания (ниже неё груз опускается) 0,6536 Н","hold_hi":"Верхняя граница удержания (выше неё груз поднимается) 0,8251 Н","eta":"КПД W·h/(F·s) 59,42 %","lost_block":"Работа руки на подъём подвижных блоков 29,71 %","lost_axle":"Работа руки, потерянная в осях 10,86 %"}
+{"check":"ru 390x844 explore «pulleys» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «pulleys» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «pulleys» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «pulleys» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «pulleys» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «pulleys» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «pulleys» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «pulleys» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «pulleys» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «pulleys» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «pulleys» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «pulleys» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 explore «incline» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · в реальном времени · 0,00 с / 10,00 с","l2":"мир 0,00 с · замедление ×4 · 0,00 с / 10,00 с"}
+{"check":"ru 390x844 explore «incline» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":1,"want":1}
+{"check":"ru 390x844 explore «incline» (EX2): the compound control «sf» names its values","ok":true,"names":["дерево по дереву","дерево по войлоку"]}
+{"check":"ru 390x844 explore «incline» (EX2): «sf» = \"felt\" sets {\"surface\":\"felt\"} in the point shown","ok":true,"params":{"bench":"incline","pivot":"centre","arm_m":0.2,"load_g":100,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"felt","block_load_g":0,"speed_cm_s":5,"t_end":10},"want":{"surface":"felt"}}
+{"check":"ru 390x844 explore «incline» (EX2): the compound control «lb» names its values","ok":true,"names":["без груза","1 × 100 г","2 × 100 г"]}
+{"check":"ru 390x844 explore «incline» (EX2): «lb» = \"100.0\" sets {\"block_load_g\":100} in the point shown","ok":true,"params":{"bench":"incline","pivot":"centre","arm_m":0.2,"load_g":100,"phi_deg":0,"positions":"one","machine":"movable","pulley_g":50,"zero":"used","angle_deg":30,"surface":"felt","block_load_g":100,"speed_cm_s":5,"t_end":10},"want":{"block_load_g":100}}
+{"check":"ru 390x844 explore «incline» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"F":"Динамометр 1,229 Н","F_start":"Динамометр при трогании бруска 1,5469 Н (μ_s·N + W·sin α (формула для покоя) 1,5469 Н)","F_peak":"Пик динамометра при рывке на старте 1,615 Н","F_mean":"Среднее показание динамометра за целые циклы 1,4221 Н (μ_k·N + W·sin α 1,4221 Н)","eta":"КПД по среднему показанию 72,409 % (sin α/(sin α + μ_k·cos α) 72,409 %)","eta_start":"КПД по показанию при трогании 66,56 %","s":"Путь бруска вдоль доски 0,4821 м"}
+{"check":"ru 390x844 explore «incline» (EX2): a stop by counted events (none)","skipped":true}
+{"check":"ru 390x844 explore «incline» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 390x844 explore «incline» (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 explore «incline» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 explore «incline» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 explore «incline» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 explore «incline» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «incline» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 explore «incline» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «incline» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 explore «incline» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 explore «incline» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab part 1 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 1 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line» of MF against MW on the counted and computed columns","ok":true,"params":{"a":-0.014999999999999902,"b":1.3401984513424199},"s":{"a":0.052440442408507586,"b":0.2111013116637244}}
+{"check":"ru 390x844 lab part 1 (EX2): the fit «line» of MF against MW on the counted and computed columns","ok":true,"params":{"a":-0.014999999999999902,"b":1.3401984513424199},"s":{"a":0.052440442408507586,"b":0.2111013116637244}}
+{"check":"ru 390x844 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 390x844 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 390x844 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 390x844 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=lever7 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lever","values":{"ar":"0.2","ld":"100.0","pv":"centre"},"shown":{"pv":"centre","ld":"100.0","ar":"0.2"}},"want":{"pv":"centre","ld":"100.0"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=lever7&lang=ru"}
+{"check":"ru 390x844 lab variant lever7: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant lever7: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant lever7: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant lever7: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant lever7: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant lever7: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant lever7: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant lever7: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant lever7: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant lever7: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=incline7 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"incline","values":{"angle_deg":30,"sf":"wood","zr":"used","lb":"0.0"},"shown":{"lb":"0.0","zr":"used","sf":"wood","angle_deg":30}},"want":{"sf":"wood","zr":"used"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=incline7&lang=ru"}
+{"check":"ru 390x844 lab variant incline7: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant incline7: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant incline7: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant incline7: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant incline7: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant incline7: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant incline7: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant incline7: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant incline7: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant incline7: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=pulleys9 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"pulleys","values":{"lp":"100.0","mc":"movable","pulley_g":50,"zr":"used"},"shown":{"zr":"used","pulley_g":50,"mc":"movable","lp":"100.0"}},"want":{"zr":"used"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=pulleys9&lang=ru"}
+{"check":"ru 390x844 lab variant pulleys9: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant pulleys9: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant pulleys9: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant pulleys9: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant pulleys9: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant pulleys9: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant pulleys9: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant pulleys9: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant pulleys9: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant pulleys9: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 lab: &variant=rigid10 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"lever","values":{"ar":"0.2","ld":"100.0","pv":"end"},"shown":{"pv":"end","ld":"100.0","ar":"0.2"}},"want":{"pv":"end"}}
+{"check":"ru 390x844 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s08_simple_machines&variant=rigid10&lang=ru"}
+{"check":"ru 390x844 lab variant rigid10: no horizontal scroll","ok":true,"scrollWidth":390,"width":390}
+{"check":"ru 390x844 lab variant rigid10: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"rule"}
+{"check":"ru 390x844 lab variant rigid10: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Рычаг | ◎ Блоки | ◎ Наклонная плоскость | ✎ Лабораторная работа"}
+{"check":"ru 390x844 lab variant rigid10: no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lab variant rigid10: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant rigid10: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 390x844 lab variant rigid10: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant rigid10: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 390x844 lab variant rigid10: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 390x844 lab variant rigid10: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 390x844 worksheet: no horizontal scroll","ok":true,"sw":390}
+{"check":"ru 390x844 worksheet: each field's label on a line of its own (R2-P F16)","ok":true,"fl":[]}
+all passed

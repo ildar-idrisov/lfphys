@@ -33,7 +33,9 @@
     "s12_oscillations": "2026-12-21",
     "s37_dispersion": "2026-12-23",
     "s38_wave_optics": "2026-12-23",
-    "s34_mirrors": "2026-12-23"
+    "s34_mirrors": "2026-12-23",
+    "s08_simple_machines": null,
+    "s31_induction": null
   },
   "known": [
     "p01_gravity",

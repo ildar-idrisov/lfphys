@@ -1,0 +1,19 @@
+s31_induction/faraday: 20 s × 20 fps, preset faraday
+  400 frames, cpu 2 s, stride 1: 0.40 MB, gzip 0.06 MB
+s31_induction/slow_fall: 24 s × 20 fps, preset slow_fall
+  480 frames, cpu 0 s, stride 1: 0.22 MB, gzip 0.03 MB
+s31_induction/coil: 60 points (3 × 5 × 2 × 2), default p44
+s31_induction/coil: 60 points, 0 refused, 1221 kB gzip (largest point 23.4 kB), cpu 57.7 s
+s31_induction/rings: 8 points (2 × 2 × 2), default p1
+s31_induction/rings: 8 points, 0 refused, 34 kB gzip (largest point 7.4 kB), cpu 19.8 s
+s31_induction/pipe: 8 points (2 × 4), default p4
+s31_induction/pipe: 7 points, 1 refused, 31 kB gzip (largest point 5.3 kB), cpu 1.1 s
+s31_induction/generator: 18 points (2 × 3 × 3), default p12
+s31_induction/generator: 18 points, 0 refused, 335 kB gzip (largest point 19.5 kB), cpu 104.8 s
+s31_induction/lab.direction: 48 points (3 × 2 × 2 × 2 × 2), default p32
+s31_induction/lab.direction: 48 points, 0 refused, 1025 kB gzip (largest point 23.1 kB), cpu 54.9 s
+s31_induction/lab.rate: 18 points (6 × 3), default p8
+s31_induction/lab.rate: 18 points, 0 refused, 377 kB gzip (largest point 22.4 kB), cpu 5.4 s
+s31_induction/lab.drop: 15 points (5 × 3), default p5
+s31_induction/lab.drop: 15 points, 0 refused, 252 kB gzip (largest point 17.7 kB), cpu 7.5 s
+s31_induction: done in 141 s: faraday 0.06 MB, slow_fall 0.03 MB, coil 1.22 MB, rings 0.03 MB, pipe 0.03 MB, generator 0.34 MB, lab.direction 1.02 MB, lab.rate 0.38 MB, lab.drop 0.25 MB

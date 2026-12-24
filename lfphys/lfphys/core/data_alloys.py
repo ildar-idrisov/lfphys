@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 """Measured data for a heated resistance wire (EX4 design §2.3, step E-W): the resistance alloys ISOTAN (constantan,
 CuNi44) and CuZn37 (brass) as their makers' and the copper institute's data sheets print them, dry air's transport
-properties at atmospheric pressure from 250 to 1000 K, and the total emittance of copper-alloy surfaces.
+properties at atmospheric pressure from 250 to 1000 K, and the total emittance of copper-alloy surfaces. Added for
+S31 (AB4 step E-IND, ``lfphys/sources/induction_2026-12-23.md``): the NdFeB grade N42 (two sellers' remanence bands, a
+named seller's cylinders), copper Cu-DHP (plumbing tubes) and aluminium EN AW-6060, each as a conductivity band.
 
 Every number below is transcribed from a downloaded text (the file's sha256 prefix in the comment); digitised curves
 say how they were read. The record of the step (downloads, scripts, outputs): the EX4 E-W notes, see
@@ -309,6 +311,59 @@ def air_at(T_K: float, p: float = D.P_ATM) -> dict:
 EMITTANCE_COPPER_ALLOYS = {"low": 0.03, "dull": 0.22, "high": 0.56, "range_C": (40.0, 260.0)}
 
 
+# ------------------------------------------------------------------------------------------------------------------
+# AB4 step E-IND (2026-12-23): a school magnet and the conductors of S31's tubes and rings. Every value transcribed
+# from a downloaded text (sha256 prefix given); the texts are kept outside the repository (the step's notes).
+#
+# NdFeB grade N42, sintered. supermagnete (Webcraft GmbH), «Physical magnet data» (www.supermagnete.de/eng/
+# physical-magnet-data, sha256 a6a1a7180e6bf1b4…), the table's row «N42 | 12900-13200 | 1.29-1.32 | 10.8-12.0 | 860-955
+# | ≥12 | ≥955 | 40-42 | 318-334 | ≤80» (remanence G and T, coercivity bHc kOe and kA/m, iHc kOe and kA/m, BHmax MGOe
+# and kJ/m³, max. working temperature °C). Eclipse Magnetics, «Sintered NdFeB magnets — Characteristic magnetic
+# properties at room temperature (20°C)» (PDF of 2011, sha256 815e17f867f00da1…): «N42 1300 1330 870 920 955 318 334
+# 80» (B_R min and typ in mT, Hcb min and typ, Hcj min in kA/m, BH(max) min and typ in kJ/m³, max. operating temp. °C),
+# «Temp. Coeff. Of Br −0.11%/°C», «Density 7.5/cm³» (sic, g/cm³). The cylinder Ø15 × 30 mm of a named seller: ALB
+# Materials Inc, item ALB-D15x30mm (albmaterials.com, sha256 db407a1967213a23…): «D15x30mm Neodymium Magnet, 15 x 30mm
+# Cylinder Magnet is made of Grade N42 NdFeB, Nickel Plated. … Axial magnetized. Pull force is approximately 40.47 lbs
+# (18.40kg).», «Tolerance +/-0.004"(+/-0.1mm)», «Weight 39.761g»; the same seller's D12x12 (N42, «10.179g», sha256
+# af9a7f42c5c403af…) and C-D10H20-N42 (N42, «11.781g», sha256 a5065b962224f676…). The three weights are the nominal
+# volumes × 7.50 g/cm³ to the printed digits (tests): computed from the nominal density, not weighed. No seller prints
+# a magnet's own magnetisation; B_r's band (1.29–1.33 T over the two sheets) is the band of µ₀M (core.em.induction's
+# idealisation: the recoil permeability and the demagnetising field neglected).
+NDFEB_N42 = {"Br_band": (1.29, 1.32), "Br_eclipse": (1.300, 1.330), "Br_estimate": 1.30, "Br_tc_per_K": -0.0011,
+             "density": 7500.0, "Hcj_min": 955e3, "max_temp_C": 80.0}
+NDFEB_N42_CYLINDERS = {  # ALB Materials, grade N42, axial, nickel plated: diameter, length (m), mass (kg), ±0.1 mm
+    "ALB-D15x30mm": {"d": 0.015, "l": 0.030, "mass": 39.761e-3, "tol": 1e-4},
+    "ALB-D12x12mm": {"d": 0.012, "l": 0.012, "mass": 10.179e-3, "tol": 1e-4},
+    "C-D10H20-N42": {"d": 0.010, "l": 0.020, "mass": 11.781e-3, "tol": 1e-4},
+}
+
+# Copper Cu-DHP (CW024A, C12200), the material of plumbing tubes (EN 1057). Deutsches Kupferinstitut, «DKI
+# Werkstoff-Datenblätter: Cu-DHP» (2005; kupferinstitut.de, sha256 b4b1d58a0556e5d3…): «3.6 Spezifische elektrische
+# Leitfähigkeit» «20 43 0,042» (°C, MS/m, % P), «100 37», «200 30»; «3.7 Spezifischer elektrischer Widerstand» «20 0,022
+# 0,024» (Ω mm²/m at 0.024 % P: 45.5 MS/m); «3.8 Temperaturkoeffizient …» «20 0,00275 bis 0,00354 1)» «Gültig von 0 bis
+# 100 °C.», «1) je nach Leitfähigkeit»; density «20 8,94»; «Installationsrohre aus Cu-DHP sind speziell in DIN EN 1057
+# genormt. Dort werden für Zustände R220, R250 sowie R290 … Maße und Toleranzen angegeben.» Aurubis, «Material Datasheet
+# Cu-DHP» PNA 219 (EN_2026_01, sha256 f7cea30b33cb7418…): «≥46 ≥79» (MS/m, % IACS), «Note: The specified conductivity
+# applies to the soft condition only.», «A high level of deformation as well as a small grain size decrease the
+# conductivity.» Wieland, K19 (06.21, sha256 403130d7ab17793b…): «Electrical conductivity 46 MS/m 79 %IACS»,
+# «Coefficient of electrical resistance* 3.4 10-3/K» «* Between 0 and 300 °C», «Density 8.94 g/cm 3». Copper Development
+# Association, alloy C12200 (alloys.copper.org, sha256 f6ac9ae75092985f…): «Electrical Conductivity / % IACS at 68°F /
+# 85» (49.3 MS/m; temper not stated). Wieland, plumbing tube catalogue (2026, sha256 373c5bcdee89011e…): «15 x 1.0
+# 435315101 435215101 82 0.391 0.133» (half-hard R250 and hard R290; kg/m, l/m: bore 13.0 mm), «15 x 1.5 … 0.566 0.113»
+# (bore 12.0 mm), «… made from the standardized material Cu-DHP». No sheet prints the conductivity of a half-hard or
+# hard tube: the band 43 (DKI, high P) to 49.3 MS/m (CDA) is taken, Wieland's 46 as typical (an assumption, stated).
+CU_DHP = {"sigma_band": (43e6, 49.3e6), "sigma_typical": 46e6, "density": 8940.0, "tcr_band": (0.00275, 0.00354),
+          "tubes": {"15x1.0": (0.0065, 0.0075), "15x1.5": (0.0060, 0.0075)}}
+
+# Aluminium EN AW-6060 (AlMgSi). Hydro, «Werkstoffdatenblatt … EN AW-6060» (Rev.4 03/2023, sha256 5466142969dd6050…):
+# «T6 200 32» (thermal conductivity W/(m K), electrical resistivity nΩm: 31.25 MS/m), density «2,70», «Quelle: MNC
+# Handbok nr 12, version 2, SIS, 1989. Typische Eigenschaften bei Raumtemperatur 20°C». thyssenkrupp Materials
+# Services, «Werkstoffdatenblatt EN AW-6060» (03.2020, sha256 590597e7b58296f1…): «2,70 34–38 200–220 898 69500 26100»
+# (kg/dm³, MS/m, …; no temper named). Aalco, «6060 - T5 Extrusions» (datasheet 144, sha256 0c214f3c0783830a…): «54 %
+# IACS», «0.032 x10^-6 Ω .m» (31.3 MS/m). The band 31–38 MS/m (temper unknown), 31.25 MS/m typical for T5/T6.
+AL_6060 = {"sigma_band": (31.0e6, 38.0e6), "sigma_typical": 31.25e6, "density": 2700.0}
+
+
 DATASETS = {
     "isotan": {
         "title": T("ISOTAN (constantan, CuNi44): resistivity and its temperature dependence, thermal data"),
@@ -361,5 +416,42 @@ DATASETS = {
                       "assumed"),
         "basis": ["Lienhard and Lienhard, A Heat Transfer Textbook, 6th ed., Table 10.1 (Sparrow and Cess 1978)"],
         "checked": T("against the downloaded text (lfphys/tests/test_resistance_wire.py)"),
+    },
+    "ndfebn42": {
+        "title": T("NdFeB grade N42 (sintered): remanence band, density; cylinders of a named seller"),
+        "statement": T("Remanence 1.29–1.32 T (supermagnete) and 1.30 T min, 1.33 T typical (Eclipse Magnetics), its "
+                       "temperature coefficient −0.11 %/K, density 7.5 g/cm³, max. working temperature 80 °C; ALB "
+                       "Materials' axially magnetised N42 cylinders Ø15 × 30, Ø12 × 12 and Ø10 × 20 mm with their "
+                       "printed masses 39.761, 10.179 and 11.781 g and ±0.1 mm."),
+        "validity": T("a grade's band, not a measured magnet; the printed masses are the nominal volume × 7.50 g/cm³; "
+                      "µ₀M of a magnet taken as its remanence (core.em.induction's idealisation)"),
+        "basis": [T("supermagnete: physical magnet data (N42 row)"),
+                  T("Eclipse Magnetics: sintered NdFeB magnets, characteristic properties (2011)"),
+                  T("ALB Materials: cylinder magnets D15x30mm, D12x12mm, C-D10H20-N42")],
+        "checked": T("transcribed and searched in the downloaded pages in step E-IND; the test checks the masses "
+                     "against the nominal volumes (lfphys/tests/test_induction.py)"),
+    },
+    "cu_dhp": {
+        "title": T("Copper Cu-DHP (CW024A, C12200), plumbing tube copper: conductivity band, density"),
+        "statement": T("Conductivity 43 MS/m at 20 °C (Deutsches Kupferinstitut, 0.042 % P) to 49.3 MS/m (85 % IACS, "
+                       "Copper Development Association), 46 MS/m typical (Wieland; Aurubis ≥ 46 MS/m soft); the "
+                       "temperature coefficient 0.00275–0.00354 K⁻¹; density 8.94 g/cm³; EN 1057 tubes 15 × 1.0 and "
+                       "15 × 1.5 mm (Wieland's catalogue)."),
+        "validity": T("no sheet prints a half-hard or hard tube's conductivity (cold work lowers it): the band is the "
+                      "sheets' spread, an assumption"),
+        "basis": [T("Deutsches Kupferinstitut: Werkstoff-Datenblatt Cu-DHP (2005)"),
+                  T("Aurubis PNA 219; Wieland K19 and plumbing tube catalogue; Copper Development Association C12200")],
+        "checked": T("transcribed and searched in the downloaded sheets in step E-IND; the test checks the "
+                     "derived values' consistency (lfphys/tests/test_induction.py)"),
+    },
+    "al_6060": {
+        "title": T("Aluminium EN AW-6060: conductivity band, density"),
+        "statement": T("Resistivity 32 nΩ m in T6 (Hydro: 31.25 MS/m), 54 % IACS in T5 (Aalco), 34–38 MS/m without "
+                       "a temper (thyssenkrupp); density 2.70 g/cm³."),
+        "validity": T("the band 31–38 MS/m: a tube's temper is not known"),
+        "basis": [T("Hydro: Werkstoffdatenblatt EN AW-6060 (Rev.4 2023); thyssenkrupp Materials Services (2020); "
+                    "Aalco 6060-T5")],
+        "checked": T("transcribed and searched in the downloaded sheets in step E-IND; the test checks the "
+                     "derived values' consistency (lfphys/tests/test_induction.py)"),
     },
 }

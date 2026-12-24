@@ -253,6 +253,9 @@ PLAN = {
     "s38_wave_optics": (None, None, None, False),
     # AB4-b: likewise
     "s34_mirrors": (None, None, None, False),
+    # AB4-c: likewise no live parameters, no actions, no slice planes
+    "s08_simple_machines": (None, None, None, False),
+    "s31_induction": (None, None, None, False),
 }
 
 

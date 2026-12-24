@@ -1,0 +1,712 @@
+{"check":"ru s31_induction has its screens, recordings and atlases","ok":true}
+{"check":"ru 1280x800 tabs","ok":true,"tabs":["▷ Наблюдение","◎ Магнит и катушка","◎ Кольца Ленца","◎ Трубка","◎ Генератор","✎ Лабораторная работа"],"want":["Наблюдение","Магнит и катушка","Кольца Ленца","Трубка","Генератор","Лабораторная работа"]}
+{"check":"ru 1280x800 explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 explore: a readout is «—» before its event","ok":true,"ro":"lobe1","before":"—"}
+{"check":"ru 1280x800 explore: the readout «lobe1» is filled once its event is reached","ok":true,"after":"−0,411 ± 0,033 В"}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[0.00006893624231452122]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[0.00005177918137633242]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[-0.00006893624231452122]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[-0.00005177918137633242]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0.000689362408593297]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0.0005248546367511153]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[-0.000689362408593297]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[-0.0005248546367511153]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[0.000132460001623258]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[0.00005563768354477361]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[-0.000132460001623258]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[-0.00005563768354477361]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0.001324599958024919]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0.0005741740460507572]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[-0.001324599958024919]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[-0.0005741740460507572]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[0.0002632046234793961]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[0.00004214481305098161]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[-0.0002632046234793961]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":5,"v":[-0.00004214481305098161]},"t":5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":2.5,"v":[0]},"t":2.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0.0026320461183786392]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0.0004424831422511488]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[-0.0026320461183786392]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[-0.0004424831422511488]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"open","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"open\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"circuit":"closed","ground":"t1"}}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 circuit {\"circuit\":\"closed\",\"ground\":\"t1\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.5,"v":[0]},"t":0.5}
+{"check":"ru 1280x800 circuit: scrubbed back, the scope's moment is the frame's","ok":true,"tNow":0.02,"at":0.02,"t":0.02}
+{"check":"ru 1280x800 circuit: two clicks place the cursors A and B, with Δt between their samples","ok":true,"cursors":[0.14803639061549576,0.35190658383705903],"delta":{"dt":0.20379999999999998,"dv":[0.030797367333434522],"ta":0.14800000000000002,"tb":0.3518}}
+{"check":"ru 1280x800 circuit: «Clear cursors» clears them","ok":true}
+{"check":"ru 1280x800 circuit: the scope beside or under the schematic, not over it","ok":true,"s":[0,51,512.046875,747],"o":[520.046875,51,939,730.8125]}
+{"check":"ru 1280x800 circuit: the scope's reading against the nodes (its probes are the instrument's: the world's own test)","skipped":true}
+{"check":"ru 1280x800 explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 explore: overlays (none)","skipped":true}
+{"check":"ru 1280x800 explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"562_13","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[44,4,4,0,0,1,1,3,3,2,2,3,3,7,7,5,5,4,4,5,5,7,7,6,6,7,7,11,11,9,9,8,8,9,9,11,11,10,10,11,11,15,15,13,13,12,12,13,13,15,15,14,14,15,15,19,19,17,17,16,16,17,17,19,19,18,18,19,19,39,39,23,23,21,21,20,20,21,21,23,23,22,22,23,23,27,27,25,25,24,24,25,25,27,27,26,26,27,27,31,31,29,29,28,28,29,29,31,31,30,30,31,31,35,35,33,33,32,32,33,33,35,35,34,34,35,35,39,39,37,37,36,36,37,37,39,39,38,38,39,39,59,59,43,43,41,41,40,40,41,41,43,43,42,42,43,43,47,47,45,45,44,44,45,45,47,47,46,46,47,47,51,51,49,49,48,48,49,49,51,51,50,50,51,51,55,55,53,53,52,52,53,53,55,55,54,54,55,55,59,59,57,57,56,56,57,57,59,59,58,58,59,59,19,59,59,47,47,45,45,44,44]}
+{"check":"ru 1280x800 explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 5 проверо"}
+{"check":"ru 1280x800 explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 the tab is in the address","ok":true}
+{"check":"ru 1280x800 switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «rings» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Магнит и катушка","◎ Кольца Ленца","◎ Трубка","◎ Генератор","✎ Лабораторная работа"],"want":["Наблюдение","Магнит и катушка","Кольца Ленца","Трубка","Генератор","Лабораторная работа"]}
+{"check":"ru 1280x800 «rings» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"1","step":"1"}]}
+{"check":"ru 1280x800 «rings» explore: a readout is «—» before its event","ok":true,"ro":"a_stop","before":"—"}
+{"check":"ru 1280x800 «rings» explore: the readout «a_stop» is filled once its event is reached","ok":true,"after":"0,9591°"}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «rings» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «rings» circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 1280x800 «rings» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «rings» explore: overlays (none)","skipped":true}
+{"check":"ru 1280x800 «rings» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"closed","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «rings» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":1,"v":0.2,"clock":74.77355000002008,"vt":"0,2 м/с"}
+{"check":"ru 1280x800 «rings» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «rings» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[1,0,0,1,1,3,3,2,2,3,3,7,7,5,5,4,4,5,5,7,7,6,6,7,7,3,2,0,0,1,1]}
+{"check":"ru 1280x800 «rings» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «rings» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 1280x800 «rings» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «rings» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «rings» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «rings» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «rings» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «rings» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «rings» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «rings» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «rings» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «rings» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «rings» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «rings» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «pipe» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Магнит и катушка","◎ Кольца Ленца","◎ Трубка","◎ Генератор","✎ Лабораторная работа"],"want":["Наблюдение","Магнит и катушка","Кольца Ленца","Трубка","Генератор","Лабораторная работа"]}
+{"check":"ru 1280x800 «pipe» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[]}
+{"check":"ru 1280x800 «pipe» explore: a readout is «—» before its event","ok":true,"ro":"gate","before":"—"}
+{"check":"ru 1280x800 «pipe» explore: the readout «gate» is filled once its event is reached","ok":true,"after":"8,218 с"}
+{"check":"ru 1280x800 «pipe» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «pipe» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «pipe» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «pipe» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «pipe» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «pipe» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «pipe» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «pipe» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «pipe» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «pipe» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «pipe» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «pipe» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «pipe» circuit {} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{}}
+{"check":"ru 1280x800 «pipe» circuit {} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «pipe» circuit: the oscilloscope's checks (no scope on this screen)","skipped":true}
+{"check":"ru 1280x800 «pipe» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «pipe» explore: overlays (none)","skipped":true}
+{"check":"ru 1280x800 «pipe» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"d12x12","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «pipe» explore: a refused point says why and ▶ is off","ok":true,"values":{"tb":"cu15","mg":"d12x12"},"ref":"магнит Ø12 × 12 мм не проходит в трубку медь 15 × 1,5: её внутренний диаметр 12,0 мм. Что изменить: выберите другой магнит или трубку с большим внутренним диаметром","want":"магнит Ø12 × 12 мм не проходит в трубку медь 15 × 1,5: её внутренний диаметр 12,0 мм. Что изменить: выберите другой магнит или трубку с большим внутренним диаметром"}
+{"check":"ru 1280x800 «pipe» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[4,0,0,2,2,3,3,7,7,4,4,5,5,6,6,7,7,3,3,1,5,5,4,4]}
+{"check":"ru 1280x800 «pipe» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «pipe» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверк"}
+{"check":"ru 1280x800 «pipe» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «pipe» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «pipe» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «pipe» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «pipe» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «pipe» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «pipe» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «pipe» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «pipe» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «pipe» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «pipe» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «pipe» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 «generator» tabs","ok":true,"tabs":["▷ Наблюдение","◎ Магнит и катушка","◎ Кольца Ленца","◎ Трубка","◎ Генератор","✎ Лабораторная работа"],"want":["Наблюдение","Магнит и катушка","Кольца Ленца","Трубка","Генератор","Лабораторная работа"]}
+{"check":"ru 1280x800 «generator» explore (site): the sliders' positions are the grid's values only","ok":true,"sl":[{"min":"0","max":"2","step":"1"}]}
+{"check":"ru 1280x800 «generator» explore: a readout is «—» before its event","ok":true,"ro":"tq_mean","before":"—"}
+{"check":"ru 1280x800 «generator» explore: the readout «tq_mean» is filled once its event is reached","ok":true,"after":"0,00000117 мН·м"}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"open"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.8,"v":[0.10870112478733063]},"t":0.8}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"r10"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.8,"v":[0.10343813896179199]},"t":0.8}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"short"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.8,"v":[0.005114686209708452]},"t":0.8}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"open"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.4,"v":[0]},"t":0.4}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"r10"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.4,"v":[0.002306068316102028]},"t":0.4}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"short"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.4,"v":[0.0021671399008482695]},"t":0.4}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"open"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.2,"v":[0]},"t":0.2}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"r10"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.2,"v":[-0.009220187552273273]},"t":0.2}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"short"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.2,"v":[-0.007618789095431566]},"t":0.2}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"open"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.8,"v":[0.42930999398231506]},"t":0.8}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"r10"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.8,"v":[0.2371651828289032]},"t":0.8}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"short"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.8,"v":[0.0013326815096661448]},"t":0.8}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"open"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.4,"v":[0]},"t":0.4}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"r10"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.4,"v":[0.04994981735944748]},"t":0.4}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"short"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.4,"v":[0.0006073240656405687]},"t":0.4}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"open"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"open\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.2,"v":[0]},"t":0.2}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"r10"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"r10\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.2,"v":[-0.1933344304561615]},"t":0.2}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the drawing matches the circuit computed (F-S)","ok":true,"problems":[],"chosen":{"load":"short"}}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: every part's arrow and value are the frame's current","ok":true,"bad":[],"missing":[]}
+{"check":"ru 1280x800 «generator» circuit {\"load\":\"short\"} U=: the scope's cursor is at the frame's sample (its trace the instrument's: header.scope)","ok":true,"at":{"t":0.2,"v":[-0.0020942192059010267]},"t":0.2}
+{"check":"ru 1280x800 «generator» circuit: scrubbed back, the scope's moment is the frame's","ok":true,"tNow":0.008,"at":0.008,"t":0.008}
+{"check":"ru 1280x800 «generator» circuit: two clicks place the cursors A and B, with Δt between their samples","ok":true,"cursors":[0.059214556246198306,0.14076263353482363],"delta":{"dt":0.08150000000000002,"dv":[-0.008073348784819245],"ta":0.0592,"tb":0.14070000000000002}}
+{"check":"ru 1280x800 «generator» circuit: «Clear cursors» clears them","ok":true}
+{"check":"ru 1280x800 «generator» circuit: the scope beside or under the schematic, not over it","ok":true,"s":[0,51,512.046875,747],"o":[520.046875,51,939,730.8125]}
+{"check":"ru 1280x800 «generator» circuit: the scope's reading against the nodes (its probes are the instrument's: the world's own test)","skipped":true}
+{"check":"ru 1280x800 «generator» explore: traces (none declared)","skipped":true}
+{"check":"ru 1280x800 «generator» explore: overlays (none)","skipped":true}
+{"check":"ru 1280x800 «generator» explore: Space on a focused toggle presses it, not ▶ (D7)","ok":true,"v":"562_13","playing":false,"pressed":"true"}
+{"check":"ru 1280x800 «generator» explore: → on a focused slider moves it, not the time; it tells its value, not its index (D7, F10)","ok":true,"v0":20,"v":10,"clock":9.02547866666402,"vt":"10 об/с"}
+{"check":"ru 1280x800 «generator» explore: a refused point (the grid has none)","skipped":true}
+{"check":"ru 1280x800 «generator» explore: only the points shown and their neighbours were fetched","ok":true,"outside":[],"shown":[12,3,3,0,0,1,1,2,2,5,5,3,3,4,4,5,5,8,8,6,6,7,7,8,8,17,17,11,11,9,9,10,10,11,11,14,14,12,12,13,13,14,14,17,17,15,15,16,16,17,17,8,5,14,14,12,12]}
+{"check":"ru 1280x800 «generator» explore: no request to the API's live endpoint on the site","ok":true}
+{"check":"ru 1280x800 «generator» explore: the drawer lists the point's checks ✓","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 5 проверо"}
+{"check":"ru 1280x800 «generator» explore: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «generator» explore: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 «generator» explore: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «generator» explore: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «generator» explore: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «generator» explore: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «generator» explore: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «generator» explore: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «generator» explore: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «generator» explore: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «generator» the tab is in the address","ok":true}
+{"check":"ru 1280x800 «generator» switching tabs keeps Explore's controls","ok":true}
+{"check":"ru 1280x800 F-L2: the view switch (the view declares no MODES)","skipped":true}
+{"check":"ru 1280x800 I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)","ok":true,"mFold":false}
+{"check":"ru 1280x800 F3-1: the Explore screens keep their tabs at 1280 px (6 tabs, 4 Explore)","ok":true,"has":true,"shown":false,"value":"coil","on":true,"text":"◎ Исследование: Магнит и катушка","options":[["coil","◎ Исследование: Магнит и катушка"],["rings","◎ Исследование: Кольца Ленца"],["pipe","◎ Исследование: Трубка"],["generator","◎ Исследование: Генератор"]],"exTabs":["watch","coil","rings","pipe","generator","lab"],"inBar":false,"screen":"coil"}
+{"check":"ru 1280x800 F3-1: at 390 px the fold appears as the width changes","ok":true,"has":true,"shown":true,"value":"coil","on":true,"text":"◎ Магнит и катушка","options":[["coil","◎ Магнит и катушка"],["rings","◎ Кольца Ленца"],["pipe","◎ Трубка"],["generator","◎ Генератор"]],"exTabs":["watch","lab"],"inBar":true,"screen":"coil"}
+{"check":"ru 1280x800 F3-1: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 F3-1: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 F3-1: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 F3-1: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 F3-1: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 F3-1: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 F3-1: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 F3-1: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «rings» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 «rings» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":0.2,"want":1,"st1":{"v":1,"shown":1,"live":false,"focus":true},"st2":{"v":0.2,"shown":0.2,"live":false}}
+{"check":"ru 1280x800 «rings» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 «rings» explore (server): an off-grid value (ring_v 0.6) is computed live","ok":true,"cpuPt":8}
+{"check":"ru 1280x800 «rings» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 3 проверки согласуются с законами\n\n✓ баланс энергии: работа руки = кинетическая энергия коромысла + теплота в кольце + ½Li²\nнаибольшее изменение суммы за прогон относительно её наибольшего слагаемого (лаборато","lp":{"key":"672956a659b9bcce","code":"354b3015d84b","made":"2026-12-24T07:32:04+00:00","source":"cache"}}
+{"check":"ru 1280x800 «rings» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «rings» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"measured"}
+{"check":"ru 1280x800 «rings» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Исследование: Магнит и катушка | ◎ Исследование: Кольца Ленца | ◎ Исследование: Трубка | ◎ Исследование: Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «rings» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «rings» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «rings» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «rings» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «rings» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «rings» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «rings» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 «generator» explore (server): a value near a detent snaps to it","ok":true}
+{"check":"ru 1280x800 «generator» explore (server): → / ← and PageUp / PageDown on a focused slider go to the next detent, the atlas's point (D7, R2-P F2)","ok":true,"v0":10,"want":20,"st1":{"v":20,"shown":20,"live":false,"focus":true},"st2":{"v":10,"shown":10,"live":false}}
+{"check":"ru 1280x800 «generator» explore (server): «Another sample» (time not \"buildup\")","skipped":true}
+{"check":"ru 1280x800 «generator» explore (server): an off-grid value (rate 15) is computed live","ok":true,"cpuPt":6}
+{"check":"ru 1280x800 «generator» explore (server): the passport says «computed live», with the point's own key, code and time with its zone (D13)","ok":true,"dr":"Проверки: вычислено ↔ эталон\n\nКаждая проверка сравнивает величину, вычисленную в этом запуске, с общепринятой формулой (или со вторым методом). ✓ — совпадение в пределах точности расчёта.\n\n✓ 5 проверок согласуются с законами\n\n✓ амплитуда тока в сравнении с Ψ₀ω/|R + jωL|\nустановившаяся синусоида цепи (Ψ(θ) = Ψ₀ cos θ, Ψ₀ = 13,6654 мВб, R = 5 000 010 Ом вместе с прибором и нагрузкой, L = 36 мГн по п","lp":{"key":"2c680ab1e90b6385","code":"354b3015d84b","made":"2026-12-24T07:32:30+00:00","source":"cache"}}
+{"check":"ru 1280x800 «generator» explore (server): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 «generator» explore (server): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":"measured"}
+{"check":"ru 1280x800 «generator» explore (server): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Исследование | ◎ Исследование: Магнит и катушка | ◎ Исследование: Кольца Ленца | ◎ Исследование: Трубка | ◎ Исследование: Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 «generator» explore (server): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 «generator» explore (server): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 «generator» explore (server): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 «generator» explore (server): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «generator» explore (server): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 «generator» explore (server): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 «generator» explore (server): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: the first caption's hold keeps the start; ▶ during it goes on at once","ok":true,"held":0,"after":{"k":7,"btn":"❚❚"},"hold0":2}
+{"check":"ru 1280x800 watch: the recording plays from its start","ok":true,"s0":0,"s1":7}
+{"check":"ru 1280x800 watch: at least three captions, the first shown at the start","ok":true,"n":4}
+{"check":"ru 1280x800 watch: a chapter tick per caption on the timeline","ok":true}
+{"check":"ru 1280x800 watch: the caption as of chapter 0","ok":true,"got":"Магнит вдвигают в катушку LD 562 15 со скоростью 0,3 м/с и снова выдвигают; к катушке подключены осциллограф и вольтметр 87V.","want":"Магнит вдвигают в катушку LD 562 15 со скоростью 0,3 м/с и снова выдвигают; к катушке подключены осциллограф и вольтметр 87V."}
+{"check":"ru 1280x800 watch: the caption as of chapter 1","ok":true,"got":"ЭДС достигает 0,4107 В, когда магнит входит, и меняет знак, когда он выходит; площадь каждого импульса сохранённой записи 72,51 мВ·с — изменение потокосцепления, 72,49 мВб, с точностью дискретизации записи.","want":"ЭДС достигает 0,4107 В, когда магнит входит, и меняет знак, когда он выходит; площадь каждого импульса сохранённой записи 72,51 мВ·с — изменение потокосцепления, 72,49 мВб, с точностью дискретизации записи."}
+{"check":"ru 1280x800 watch: the caption as of chapter 2","ok":true,"got":"Индикатор 87V инерционен: его наибольший отклик — 81 % от пика.","want":"Индикатор 87V инерционен: его наибольший отклик — 81 % от пика."}
+{"check":"ru 1280x800 watch: the caption as of chapter 3","ok":true,"got":"Теперь катушку замыкает вход мА мультиметра 87V: течёт ток 36,31 мА, его сила противодействует руке, и работа руки, 3,560 мДж, превращается в теплоту в катушке и приборе.","want":"Теперь катушку замыкает вход мА мультиметра 87V: течёт ток 36,31 мА, его сила противодействует руке, и работа руки, 3,560 мДж, превращается в теплоту в катушке и приборе."}
+{"check":"ru 1280x800 watch: before a caption's frame, the earlier caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ goes to the previous caption","ok":true}
+{"check":"ru 1280x800 watch: ◀◀ again, the one before","ok":true}
+{"check":"ru 1280x800 watch: ▶▶ goes to the next caption","ok":true}
+{"check":"ru 1280x800 watch: the time label states the world's time and the playback factor","ok":true,"tl":"мир 0,00 с · замедление ×2 · 10,00 с / 19,95 с"}
+{"check":"ru 1280x800 watch: the time label as Explore's: the frame's world time on its scale, the factor in powers of ten, normal and slow (EX2 F12)","ok":true,"bad":[],"seen":["мир 0,00 с · замедление ×2 · 0,00 с / 19,95 с","мир 1,00 с · замедление ×2 · 2,00 с / 19,95 с","мир 3,00 с · замедление ×2 · 6,00 с / 19,95 с","мир 0,00 с · замедление ×2 · 10,00 с / 19,95 с","мир 4,98 с · замедление ×2 · 19,95 с / 19,95 с","мир 0,00 с · замедление ×8 · 0,00 с / 19,95 с"]}
+{"check":"ru 1280x800 watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so","ok":true,"held":200,"after":{"k":207,"playing":true,"btn":"❚❚"},"at":200,"hold":2}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 watch: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 watch: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 watch: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 watch: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 watch: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 watch: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 watch: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 watch: «More recordings»: a slow earlier choice does not replace a later one (R2-P F10)","ok":true,"slowId":"slow_fall","fastId":"faraday","st":{"rec":"faraday","sel":"faraday","story":true}}
+{"check":"ru 1280x800 watch: a recording that cannot be loaded says so, no page error (R2-P F10)","ok":true,"cap":"Не удалось загрузить эту запись: 503 Service Unavailable","errs":["console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"]}
+{"check":"ru 1280x800 lab: opens without this browser's storage (R2-P F4)","ok":true,"opened":true,"errs":[],"txt":"← Школа\n·\nЭлектромагнитная индукция: опыты Фарадея, правило Ленца, генератор\n▷ Наблюдение\n◎ Магнит и катушка\n◎ Кольца Ленца\n◎ Трубка\n◎ Генератор\n✎ Лабораторная "}
+{"check":"ru 1280x800 lab: «Measure» before the landing says there is nothing to measure yet","ok":true,"msg0":"Измерять пока нечего: у величины «87V Peak MIN MAX: MAX» к этому моменту ещё нет значения"}
+{"check":"ru 1280x800 lab part 1: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 1: 3 set-ups measured, one row each","ok":true,"rows":3,"before0":0,"n":3,"said":["562_13: Измерено: строка 1","562_14: Измерено: строка 2","562_15: Измерено: строка 3"]}
+{"check":"ru 1280x800 lab part 1: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":3,"rows2":3,"m2":"Строка 3 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 1: a reading carries its error","ok":true,"cell":"1\tLD 562 13 (250 витков)\tвдвигают в катушку\tсеверный\t0,1\tна выводе 1\t250\t0,10\t0,000 ± 0,040\t−13,410 ± 0,067\t0,0 ± 1,0\t−13,9 ± 1,0\t0,0000 ± 0,0020\t−0,0251 ± 0,0027\t\t✕"}
+{"check":"ru 1280x800 lab part 1: each row shows its set-up (cl, dr, pl, v, gr) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Катушка","Магнит","Полюс к катушке","Скорость руки, м/с","Зажим «земли» щупа","N, витков"],"wantHead":["Катушка","Магнит","Полюс к катушке","Скорость руки, м/с","Зажим «земли» щупа"],"bad":[],"csvHead":["Катушка","Магнит","Полюс к катушке","Скорость руки, м/с","Зажим «земли» щупа","N, витков"]}
+{"check":"ru 1280x800 lab part 1: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Катушка","Магнит","Полюс к катушке","Скорость руки, м/с"],"bad":[]}
+{"check":"ru 1280x800 lab part 1: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 1: the rows of the plot and the fit chosen by the set-up («dr») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 3 из 4 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 2 из 4 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":3,"n":4}
+{"check":"ru 1280x800 lab part 1: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 1: the plot is drawn","ok":true,"colours":87}
+{"check":"ru 1280x800 lab part 1: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 1: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с магнит Ø15 × 30 мм вдвигают в катушку: LD 562 15 (1000 витков), цепь замкнута через вход мА мультиметра 87V"}]}
+{"check":"ru 1280x800 lab part 1 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"cl","top":51,"bottom":147,"H":800,"seen":true},{"what":"dr","top":161,"bottom":238,"H":800,"seen":true},{"what":"pl","top":252,"bottom":311,"H":800,"seen":true},{"what":"v","top":325,"bottom":412,"H":800,"seen":true},{"what":"gr","top":426,"bottom":486,"H":800,"seen":true},{"what":"measure","top":506,"bottom":550,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 1: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 2: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 2: 6 set-ups measured, one row each","ok":true,"rows":6,"before0":0,"n":6,"said":["0.1: Измерено: строка 1","0.2: Измерено: строка 2","0.3: Измерено: строка 3","0.5: Измерено: строка 4","0.7: Измерено: строка 5","1: Измерено: строка 6"]}
+{"check":"ru 1280x800 lab part 2: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":6,"rows2":6,"m2":"Строка 6 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 2: a reading carries its error","ok":true,"cell":"1\t0,1\tLD 562 15 (1000 витков)\t0,10\t1 000\t0,137 ± 0,010\t−0,137 ± 0,010\t72,5 ± 2,2\t−72,5 ± 2,2\t0,13100 ± 0,00023\t0,957 ± 0,071\t\t✕"}
+{"check":"ru 1280x800 lab part 2: each row shows its set-up (v, cl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Скорость руки, м/с","Катушка","v, м/с"],"wantHead":["Скорость руки, м/с","Катушка"],"bad":[],"csvHead":["Скорость руки, м/с","Катушка","v, м/с"]}
+{"check":"ru 1280x800 lab part 2: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Скорость руки, м/с","Катушка","v, м/с","σ v, м/с"],"bad":[]}
+{"check":"ru 1280x800 lab part 2: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 2: the rows of the plot and the fit chosen by the set-up («cl») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 6 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 5 из 7 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":6,"n":7}
+{"check":"ru 1280x800 lab part 2: law 1's plot (Vmax against vh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,369 ± 0,040","res":{"birge":2.5237577463894576e-15,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 1's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,369 ± 0,040"}
+{"check":"ru 1280x800 lab part 2: law 2's plot (Vmax against vh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,369 ± 0,040","res":{"birge":2.5237577463894576e-15,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 2's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,369 ± 0,040"}
+{"check":"ru 1280x800 lab part 2: law 3's plot (Vmax against vh, line0): the fit prints its output, no verdict","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,369 ± 0,040","res":{"birge":2.5237577463894576e-15,"unit":false,"p":1},"wantLines":[1]}
+{"check":"ru 1280x800 lab part 2: law 3's fit output has no Latin word (F7)","ok":true,"txt":"прямая через начало координат y = b·x: b = 1,369 ± 0,040"}
+{"check":"ru 1280x800 lab part 2: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 2: the plot is drawn","ok":true,"colours":86}
+{"check":"ru 1280x800 lab part 2: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 2: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с магнит Ø15 × 30 мм проводят сквозь катушку: LD 562 15 (1000 витков), цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V"}]}
+{"check":"ru 1280x800 lab part 2 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"v","top":51,"bottom":138,"H":800,"seen":true},{"what":"cl","top":152,"bottom":249,"H":800,"seen":true},{"what":"measure","top":269,"bottom":313,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 2: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 3: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 3: 5 set-ups measured, one row each","ok":true,"rows":5,"before0":0,"n":5,"said":["0.05: Измерено: строка 1","0.1: Измерено: строка 2","0.15: Измерено: строка 3","0.2: Измерено: строка 4","0.25: Измерено: строка 5"]}
+{"check":"ru 1280x800 lab part 3: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":5,"rows2":5,"m2":"Строка 5 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 3: a reading carries its error","ok":true,"cell":"1\t0,05\tLD 562 15 (1000 витков)\t5,00 ± 0,05\t1 000\t0,826 ± 0,076\t−1,79 ± 0,10\t47,0 ± 1,4\t−72,5 ± 2,2\t2,17 ± 0,24\t1,544 ± 0,066\t\t✕"}
+{"check":"ru 1280x800 lab part 3: each row shows its set-up (h, cl) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Высота над центром катушки","Катушка","h, см"],"wantHead":["Высота над центром катушки","Катушка"],"bad":[],"csvHead":["Высота над центром катушки","Катушка","h, см"]}
+{"check":"ru 1280x800 lab part 3: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Высота над центром катушки","Катушка","h, см","σ h, см"],"bad":[]}
+{"check":"ru 1280x800 lab part 3: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 3: the rows of the plot and the fit chosen by the set-up («cl») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 5 из 6 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 4 из 6 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":5,"n":6}
+{"check":"ru 1280x800 lab part 3: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 3: the plot is drawn","ok":true,"colours":66}
+{"check":"ru 1280x800 lab part 3: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 3: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с магнит Ø15 × 30 мм падает сквозь катушку: LD 562 15 (1000 витков), цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V"}]}
+{"check":"ru 1280x800 lab part 3 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"h","top":51,"bottom":138,"H":800,"seen":true},{"what":"cl","top":152,"bottom":248,"H":800,"seen":true},{"what":"measure","top":268,"bottom":312,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 3: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab part 4: a manual stopwatch refuses «slow»","ok":true}
+{"check":"ru 1280x800 lab part 4: 2 set-ups measured, one row each","ok":true,"rows":2,"before0":0,"n":2,"said":["d12x12: Измерено: строка 1","d10x20: Измерено: строка 2"]}
+{"check":"ru 1280x800 lab part 4: «Measure» again on the same set-up replaces its row and says so (D5)","ok":true,"rows":2,"rows2":2,"m2":"Строка 2 заменена: эта установка уже измерена; стенд повторяет опыт точно, поэтому повтор — не новая независимая точка"}
+{"check":"ru 1280x800 lab part 4: a reading carries its error","ok":true,"cell":"1\tØ12 × 12 мм\tмедь 15 × 1,0\t18,689 ± 0,001\t1,0000 ± 0,0005\t10,179 ± 0,001\t12,00 ± 0,10\t12,00 ± 0,10\t13,00 ± 0,05\t1,00 ± 0,05\t1,30 ± 0,02\t46,0 ± 3,1\t5,3507 ± 0,0027\t46,0 ± 3,9\t0,186890 ± 0,000094\t3,81 ± 0,35\t0,45139 ± 0,00011\t\t✕"}
+{"check":"ru 1280x800 lab part 4: each row shows its set-up (mg, tb) in the table and the CSV (R2-P F7)","ok":true,"head":["№","Магнит","Трубка","t, с"],"wantHead":["Магнит","Трубка"],"bad":[],"csvHead":["Магнит","Трубка","t, с"]}
+{"check":"ru 1280x800 lab part 4: the CSV for a spreadsheet in the language: the byte order mark, «;» between the fields, the decimal comma (R2-P F18)","ok":true,"bom":true,"head":["Магнит","Трубка","t, с","σ t, с"],"bad":[]}
+{"check":"ru 1280x800 lab part 4: a value and its error to the same decimals, no «0.000000…» (R2-P F13, F14)","ok":true,"badDec":[],"zeros":[]}
+{"check":"ru 1280x800 lab part 4: the rows of the plot and the fit chosen by the set-up («tb») and row by row (R2-P F7)","ok":true,"msg1":"График и аппроксимация используют 2 из 3 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","msg2":"График и аппроксимация используют 1 из 3 строк (выбранная выше установка, строки с отметкой «в аппроксимации»)","k":2,"n":3}
+{"check":"ru 1280x800 lab part 4: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)","ok":true}
+{"check":"ru 1280x800 lab part 4: the plot is drawn","ok":true,"colours":74}
+{"check":"ru 1280x800 lab part 4: the CSV has the rows and the errors","ok":true}
+{"check":"ru 1280x800 lab part 4: the drawer's events have their times in Lab work, as in Explore","ok":true,"evs":[{"mono":true,"text":"0 с магнит Ø10 × 20 мм отпущен над трубкой (медь 15 × 1,0)"}]}
+{"check":"ru 1280x800 lab part 4 (wide): the step's controls and «Measure» on the screen together (R2-P F11)","ok":true,"vis":[{"what":"mg","top":51,"bottom":111,"H":800,"seen":true},{"what":"tb","top":125,"bottom":221,"H":800,"seen":true},{"what":"measure","top":241,"bottom":285,"H":800,"seen":true}]}
+{"check":"ru 1280x800 lab part 4: a long column name in the plot's selects does not widen the page (W37b)","ok":true,"wide":1280,"W":1280}
+{"check":"ru 1280x800 lab: the table scrolls inside its box","ok":true}
+{"check":"ru 1280x800: Space on a focused tab opens that tab (D7)","ok":true}
+{"check":"ru 1280x800 lab: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «coil» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · замедление ×2 · 0,00 с / 5,07 с","l2":"мир 0,00 с · замедление ×8 · 0,00 с / 5,07 с"}
+{"check":"ru 1280x800 explore «coil» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":0.5,"want":"world"}
+{"check":"ru 1280x800 explore «coil» (EX2): the compound control «cl» names its values","ok":true,"names":["LD 562 13 (250 витков)","LD 562 14 (500 витков)","LD 562 15 (1000 витков)"]}
+{"check":"ru 1280x800 explore «coil» (EX2): «cl» = \"562_13\" sets {\"coil\":\"562_13\"} in the point shown","ok":true,"params":{"bench":"coil","coil":"562_13","motion":"push","v":0.3,"h":0.1,"pole":"N","circuit":"open","ground":"t1","ring":"closed","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_15","rate":10,"load":"open"},"want":{"coil":"562_13"}}
+{"check":"ru 1280x800 explore «coil» (EX2): the passport names the parameters «cl» set","ok":true,"setNames":["Катушка"],"dr":"(Магнит проводят сквозь катушку, Скорость руки 0,3 м/с, Высота над центром катушки 0,1 м), Полюс к катушке северный (Полюс к катушке северный), Цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V (Цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V)\nНомер точки\n4 / 60\nАтлас\ncoil · ключ 6cba5c83dbe6e230\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:11:50 UTC"}
+{"check":"ru 1280x800 explore «coil» (EX2): the compound control «mo» names its values","ok":true,"names":["проводят насквозь со скоростью 0,1 м/с","проводят насквозь со скоростью 0,3 м/с","проводят насквозь со скоростью 1,0 м/с","падает с высоты 10 см","падает с высоты 20 см"]}
+{"check":"ru 1280x800 explore «coil» (EX2): «mo» = \"p10\" sets {\"motion\":\"push\",\"v\":1,\"h\":0.1} in the point shown","ok":true,"params":{"bench":"coil","coil":"562_13","motion":"push","v":1,"h":0.1,"pole":"N","circuit":"open","ground":"t1","ring":"closed","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_15","rate":10,"load":"open"},"want":{"motion":"push","v":1,"h":0.1}}
+{"check":"ru 1280x800 explore «coil» (EX2): the passport names the parameters «mo» set","ok":true,"setNames":["Магнит","Скорость руки","Высота над центром катушки"],"dr":"с (Магнит проводят сквозь катушку, Скорость руки 1 м/с, Высота над центром катушки 0,1 м), Полюс к катушке северный (Полюс к катушке северный), Цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V (Цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V)\nНомер точки\n8 / 60\nАтлас\ncoil · ключ 6cba5c83dbe6e230\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:11:50 UTC"}
+{"check":"ru 1280x800 explore «coil» (EX2): the compound control «pl» names its values","ok":true,"names":["северный","южный"]}
+{"check":"ru 1280x800 explore «coil» (EX2): «pl» = \"S\" sets {\"pole\":\"S\"} in the point shown","ok":true,"params":{"bench":"coil","coil":"562_13","motion":"push","v":1,"h":0.1,"pole":"S","circuit":"open","ground":"t1","ring":"closed","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_15","rate":10,"load":"open"},"want":{"pole":"S"}}
+{"check":"ru 1280x800 explore «coil» (EX2): the passport names the parameters «pl» set","ok":true,"setNames":["Полюс к катушке"],"dr":",0 м/с (Магнит проводят сквозь катушку, Скорость руки 1 м/с, Высота над центром катушки 0,1 м), Полюс к катушке южный (Полюс к катушке южный), Цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V (Цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V)\nНомер точки\n10 / 60\nАтлас\ncoil · ключ 6cba5c83dbe6e230\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:11:50 UTC"}
+{"check":"ru 1280x800 explore «coil» (EX2): the compound control «ci» names its values","ok":true,"names":["разомкнута: к катушке подключены осциллограф и вольтметр 87V","замкнута через вход мА мультиметра 87V"]}
+{"check":"ru 1280x800 explore «coil» (EX2): «ci» = \"closed\" sets {\"circuit\":\"closed\"} in the point shown","ok":true,"params":{"bench":"coil","coil":"562_13","motion":"push","v":1,"h":0.1,"pole":"S","circuit":"closed","ground":"t1","ring":"closed","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_15","rate":10,"load":"open"},"want":{"circuit":"closed"}}
+{"check":"ru 1280x800 explore «coil» (EX2): the passport names the parameters «ci» set","ok":true,"setNames":["Цепь"],"dr":"в)), Магнит проводят насквозь со скоростью 1,0 м/с (Магнит проводят сквозь катушку, Скорость руки 1 м/с, Высота над центром катушки 0,1 м), Полюс к катушке южный (Полюс к катушке южный), Цепь замкнута через вход мА мультиметра 87V (Цепь замкнута через вход мА мультиметра 87V)\nНомер точки\n11 / 60\nАтлас\ncoil · ключ 6cba5c83dbe6e230\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:11:50 UTC"}
+{"check":"ru 1280x800 explore «coil» (EX2): a readout with the run's error shows «±», one with a reference names it (F7)","ok":true,"lobe1":"Осциллограф: пик первого импульса 0,251 ± 0,018 В","z":"Центр магнита от центра катушки 25,00 см","emf":"ЭДС в витках −0,0006894 В","Spos":"Запись: площадь выше нуля 13,45 ± 0,40 мВ·с","Sneg":"Запись: площадь ниже нуля −13,45 ± 0,40 мВ·с","I":"Ток −0,2916 мА","D":"Индикатор 87V −4,330 ± 0,049 мА","Q":"Теплота в катушке и приборе 3,377 мДж"}
+{"check":"ru 1280x800 explore «coil» (EX2): the point stops after_s after the first counted event kind (F2)","ok":true,"out":{"end":[0.5]},"tEnd":0.506666666666666,"dt":0.006666666666666667,"stopT":0.5,"own":true,"lo":0.5066666656666667,"hi":0.5133333343333333}
+{"check":"ru 1280x800 explore «coil» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «coil» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «coil» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «coil» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «coil» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «coil» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «coil» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «coil» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «coil» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «coil» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «coil» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «rings» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · замедление ×2 · 0,00 с / 20,35 с","l2":"мир 0,00 с · замедление ×8 · 0,00 с / 20,35 с"}
+{"check":"ru 1280x800 explore «rings» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":0.5,"want":"world"}
+{"check":"ru 1280x800 explore «rings» (EX2): the compound control «rg» names its values","ok":true,"names":["сплошное кольцо","кольцо с прорезью"]}
+{"check":"ru 1280x800 explore «rings» (EX2): «rg» = \"cut\" sets {\"ring\":\"cut\"} in the point shown","ok":true,"params":{"bench":"rings","coil":"562_15","motion":"push","v":0.3,"h":0.1,"pole":"N","circuit":"open","ground":"t1","ring":"cut","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_15","rate":10,"load":"open"},"want":{"ring":"cut"}}
+{"check":"ru 1280x800 explore «rings» (EX2): the passport names the parameters «rg» set","ok":true,"setNames":["Кольцо"],"dr":"События: 1\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nКольцо кольцо с прорезью (Кольцо кольцо с прорезью), Магнит вдвигают в кольцо (Магнит вдвигают в кольцо), Скорость руки 1 м/с\nНомер точки\n5 / 8\nАтлас\nrings · ключ dc96524d14f8b9fd\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:12:28 UTC"}
+{"check":"ru 1280x800 explore «rings» (EX2): the compound control «rm» names its values","ok":true,"names":["вдвигают в кольцо","выдвигают из кольца"]}
+{"check":"ru 1280x800 explore «rings» (EX2): «rm» = \"out\" sets {\"ring_move\":\"out\"} in the point shown","ok":true,"params":{"bench":"rings","coil":"562_15","motion":"push","v":0.3,"h":0.1,"pole":"N","circuit":"open","ground":"t1","ring":"cut","ring_move":"out","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_15","rate":10,"load":"open"},"want":{"ring_move":"out"}}
+{"check":"ru 1280x800 explore «rings» (EX2): the passport names the parameters «rm» set","ok":true,"setNames":["Магнит"],"dr":"тия: 1\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nКольцо кольцо с прорезью (Кольцо кольцо с прорезью), Магнит выдвигают из кольца (Магнит выдвигают из кольца), Скорость руки 1 м/с\nНомер точки\n7 / 8\nАтлас\nrings · ключ dc96524d14f8b9fd\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:12:28 UTC"}
+{"check":"ru 1280x800 explore «rings» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «rings» (EX2): the point stops after_s after the first counted event kind (F2)","ok":true,"out":{"end":[10.15]},"tEnd":10.175000000000077,"dt":0.025,"stopT":10.15,"own":true,"lo":10.17499998985,"hi":10.200000010150001}
+{"check":"ru 1280x800 explore «rings» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «rings» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «rings» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «rings» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «rings» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «rings» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «rings» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «rings» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «rings» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «rings» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «rings» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «pipe» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · ускорение ×2,5 · 0,00 с / 3,43 с","l2":"мир 0,00 с · замедление ×1,6 · 0,00 с / 3,43 с"}
+{"check":"ru 1280x800 explore «pipe» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":2.5,"want":"world"}
+{"check":"ru 1280x800 explore «pipe» (EX2): the compound control «mg» names its values","ok":true,"names":["Ø12 × 12 мм","Ø10 × 20 мм"]}
+{"check":"ru 1280x800 explore «pipe» (EX2): «mg» = \"d12x12\" sets {\"magnet\":\"d12x12\"} in the point shown","ok":true,"params":{"bench":"pipe","coil":"562_15","motion":"push","v":0.3,"h":0.1,"pole":"N","circuit":"open","ground":"t1","ring":"closed","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_15","rate":10,"load":"open"},"want":{"magnet":"d12x12"}}
+{"check":"ru 1280x800 explore «pipe» (EX2): the passport names the parameters «mg» set","ok":true,"setNames":["Магнит"],"dr":" магнита в узкой трубке\nФизика этого мира\nСобытия: 1\nОткуда эти данные\n\nРассчитано движком при сборке сайта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nМагнит Ø12 × 12 мм (Магнит Ø12 × 12 мм), Трубка медь 15 × 1,0 (Трубка медь 15 × 1,0)\nНомер точки\n0 / 8\nАтлас\npipe · ключ 3decf0d4be08277a\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:12:29 UTC"}
+{"check":"ru 1280x800 explore «pipe» (EX2): the compound control «tb» names its values","ok":true,"names":["медь 15 × 1,0","медь 15 × 1,5","алюминий 15 × 1,0","акрил 22 × 16"]}
+{"check":"ru 1280x800 explore «pipe» (EX2): «tb» = \"cu15\" sets {\"tube\":\"cu15\"} in the point shown","ok":true,"params":null,"want":{"tube":"cu15"}}
+{"check":"ru 1280x800 explore «pipe» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «pipe» (EX2): the point stops after_s after the first counted event kind (F2)","ok":true,"out":{"gate_bottom":[18.743149440053884]},"tEnd":19.043149440053885,"dt":0.25,"stopT":19.043149440053885,"own":false,"lo":19.043149421010735,"hi":19.293149459097034}
+{"check":"ru 1280x800 explore «pipe» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «pipe» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «pipe» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «pipe» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «pipe» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «pipe» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «pipe» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «pipe» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «pipe» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «pipe» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «pipe» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 explore «generator» (EX2): the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)","ok":true,"l1":"мир 0,00 с · замедление ×13 · 0,00 с / 5,07 с","l2":"мир 0,00 с · замедление ×50 · 0,00 с / 5,07 с"}
+{"check":"ru 1280x800 explore «generator» (EX2): the point knows the world's default speed (its state message), for a «world» speed","ok":true,"speed":0.08,"want":"world"}
+{"check":"ru 1280x800 explore «generator» (EX2): the compound control «gc» names its values","ok":true,"names":["LD 562 13 (250 витков)","LD 562 15 (1000 витков)"]}
+{"check":"ru 1280x800 explore «generator» (EX2): «gc» = \"562_13\" sets {\"gen_coil\":\"562_13\"} in the point shown","ok":true,"params":{"bench":"generator","coil":"562_15","motion":"push","v":0.3,"h":0.1,"pole":"N","circuit":"open","ground":"t1","ring":"closed","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_13","rate":10,"load":"open"},"want":{"gen_coil":"562_13"}}
+{"check":"ru 1280x800 explore «generator» (EX2): the passport names the parameters «gc» set","ok":true,"setNames":["Катушка"],"dr":"ение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nКатушка LD 562 13 (250 витков) (Катушка LD 562 13 (250 витков)), Частота вращения мотора 10 об/с, Нагрузка разомкнута (осциллограф и вольтметр 87V) (Нагрузка разомкнута (осциллограф и вольтметр 87V))\nНомер точки\n3 / 18\nАтлас\ngenerator · ключ 6df4d9c7a739598e\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:13:23 UTC"}
+{"check":"ru 1280x800 explore «generator» (EX2): the compound control «ld» names its values","ok":true,"names":["разомкнута (осциллограф и вольтметр 87V)","10 Ом и вход мА мультиметра 87V","замкнута накоротко через вход A мультиметра 87V"]}
+{"check":"ru 1280x800 explore «generator» (EX2): «ld» = \"r10\" sets {\"load\":\"r10\"} in the point shown","ok":true,"params":{"bench":"generator","coil":"562_15","motion":"push","v":0.3,"h":0.1,"pole":"N","circuit":"open","ground":"t1","ring":"closed","ring_move":"in","ring_v":1,"tube":"cu10","magnet":"d12x12","compare":"none","gen_coil":"562_13","rate":10,"load":"r10"},"want":{"load":"r10"}}
+{"check":"ru 1280x800 explore «generator» (EX2): the passport names the parameters «ld» set","ok":true,"setNames":["Нагрузка"],"dr":"айта: каждое положение ползунка — такая точка; между ними ничего не дорисовывается.\n\nТочка\nКатушка LD 562 13 (250 витков) (Катушка LD 562 13 (250 витков)), Частота вращения мотора 10 об/с, Нагрузка 10 Ом и вход мА мультиметра 87V (Нагрузка 10 Ом и вход мА мультиметра 87V)\nНомер точки\n4 / 18\nАтлас\ngenerator · ключ 6df4d9c7a739598e\nКод\n354b3015d84b\nЗатравка ГСЧ\n1\nАтлас собран\n2026-12-24 07:13:23 UTC"}
+{"check":"ru 1280x800 explore «generator» (EX2): readouts with an error or a reference (none)","skipped":true}
+{"check":"ru 1280x800 explore «generator» (EX2): the point stops after_s after the first counted event kind (F2)","ok":true,"out":{"end":[0.4]},"tEnd":0.4053333333333339,"dt":0.005333333333333333,"stopT":0.4,"own":true,"lo":0.40533333233333335,"hi":0.4106666676666667}
+{"check":"ru 1280x800 explore «generator» (EX2): no «CSV of this point» at school","ok":true}
+{"check":"ru 1280x800 explore «generator» (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 explore «generator» (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 explore «generator» (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 explore «generator» (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 explore «generator» (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «generator» (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 explore «generator» (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «generator» (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 explore «generator» (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 explore «generator» (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab part 1 (EX2): the readout «am_max» carries the run's own error (F4)","ok":true,"texts":["0,000 ± 0,040","0,000 ± 0,040","0,000 ± 0,040"]}
+{"check":"ru 1280x800 lab part 1 (EX2): the readout «am_min» carries the run's own error (F4)","ok":true,"texts":["−13,410 ± 0,067","−15,250 ± 0,070","−11,640 ± 0,063"]}
+{"check":"ru 1280x800 lab part 1 (EX2): the readout «pk_max» carries the run's own error (F4)","ok":true,"texts":["0,0 ± 1,0","0,0 ± 1,0","0,0 ± 1,0"]}
+{"check":"ru 1280x800 lab part 1 (EX2): the readout «pk_min» carries the run's own error (F4)","ok":true,"texts":["−13,9 ± 1,0","−15,9 ± 1,0","−12,1 ± 1,0"]}
+{"check":"ru 1280x800 lab part 1 (EX2): the readout «sc_max» carries the run's own error (F4)","ok":true,"texts":["0,0000 ± 0,0020","0,0000 ± 0,0020","0,0000 ± 0,0020"]}
+{"check":"ru 1280x800 lab part 1 (EX2): the readout «sc_min» carries the run's own error (F4)","ok":true,"texts":["−0,0251 ± 0,0027","−0,0286 ± 0,0029","−0,0218 ± 0,0027"]}
+{"check":"ru 1280x800 lab part 1 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 1 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":8,"evs":[{"mono":true,"text":"0 с магнит Ø15 × 30 мм вдвигают в катушку: LD 562 15 (1000 витков), цепь замкнута через вход мА мультиметра 87V"},{"mono":true,"text":"2,14 с экстремум ЭДС −0,1369 В при центре магнита в −36,2 мм"},{"mono":true,"text":"2,5 с рука останавливается: центр магнита в 0 мм"}],"nCk":8,"nEv":4}
+{"check":"ru 1280x800 lab part 1 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"ru 1280x800 lab part 1 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): the readout «sc_max» carries the run's own error (F4)","ok":true,"texts":["0,137 ± 0,010","0,274 ± 0,019","0,411 ± 0,033","0,684 ± 0,042","0,958 ± 0,080","1,369 ± 0,092"]}
+{"check":"ru 1280x800 lab part 2 (EX2): the readout «sc_min» carries the run's own error (F4)","ok":true,"texts":["−0,137 ± 0,010","−0,274 ± 0,019","−0,411 ± 0,033","−0,684 ± 0,042","−0,958 ± 0,080","−1,369 ± 0,092"]}
+{"check":"ru 1280x800 lab part 2 (EX2): the readout «sc_pos» carries the run's own error (F4)","ok":true,"texts":["72,5 ± 2,2","72,5 ± 2,2","72,5 ± 2,2","72,5 ± 2,2","72,5 ± 2,2","72,5 ± 2,2"]}
+{"check":"ru 1280x800 lab part 2 (EX2): the readout «sc_neg» carries the run's own error (F4)","ok":true,"texts":["−72,5 ± 2,2","−72,5 ± 2,2","−72,5 ± 2,2","−72,5 ± 2,2","−72,5 ± 2,2","−72,5 ± 2,2"]}
+{"check":"ru 1280x800 lab part 2 (EX2): the readout «vm_max» carries the run's own error (F4)","ok":true,"texts":["0,13100 ± 0,00023","0,23600 ± 0,00034","0,31100 ± 0,00041","0,39000 ± 0,00049","0,41600 ± 0,00052","0,41500 ± 0,00052"]}
+{"check":"ru 1280x800 lab part 2 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 2 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line0» of Vmax against vh on the counted and computed columns","ok":true,"params":{"b":1.3689999999999998},"s":{"b":0.03990787983017738}}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line0» of Vmax against vh on the counted and computed columns","ok":true,"params":{"b":1.3689999999999998},"s":{"b":0.03990787983017738}}
+{"check":"ru 1280x800 lab part 2 (EX2): the fit «line0» of Vmax against vh on the counted and computed columns","ok":true,"params":{"b":1.3689999999999998},"s":{"b":0.03990787983017738}}
+{"check":"ru 1280x800 lab part 2 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 2 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":6,"evs":[{"mono":true,"text":"0 с магнит Ø15 × 30 мм проводят сквозь катушку: LD 562 15 (1000 витков), цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V"},{"mono":true,"text":"0,214 с экстремум ЭДС −1,369 В при центре магнита в −36,2 мм"},{"mono":true,"text":"0,286 с экстремум ЭДС 1,369 В при центре магнита в 36,2 мм"}],"nCk":6,"nEv":5}
+{"check":"ru 1280x800 lab part 2 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[{"law":"slope_562_13","text":"угловой коэффициент зависимости Max осциллографа, В от v, м/с: 0,334775 В·с/м; наклон зависимости пика от скорости: LD 562 13 (250 витков)наибольший dΨ/dz таблицы потокосцепления катушки в движке (намотанные витки, B_r 1,30 Тл), 0,33478 Вб/м, умноженный на долю ЭДС на 5 МОм осциллографа и прибора, 0,9999999: пик −Ψ'(z)·v при постоянной скорости равен этому наклону, умноженному на v"},{"law":"slope_562_14","text":"угловой коэффициент зависимости Max осциллографа, В от v, м/с: 0,682438 В·с/м; наклон зависимости пика от скорости: LD 562 14 (500 витков)наибольший dΨ/dz таблицы потокосцепления катушки в движке (намотанные витки, B_r 1,30 Тл), 0,68244 Вб/м, умноженный на долю ЭДС на 5 МОм осциллографа и прибора, 0,9999995: пик −Ψ'(z)·v при постоянной скорости равен этому наклону, умноженному на v"},{"law":"slope_562_15","text":"угловой коэффициент зависимости Max осциллографа, В от v, м/с: 1,36908 В·с/м; наклон зависимости пика от скорости: LD 562 15 (1000 витков)наибольший dΨ/dz таблицы потокосцепления катушки в движке (намотанные витки, B_r 1,30 Тл), 1,3691 Вб/м, умноженный на долю ЭДС на 5 МОм осциллографа и прибора, 0,9999981: пик −Ψ'(z)·v при постоянной скорости равен этому наклону, умноженному на v"}],"want":3}
+{"check":"ru 1280x800 lab part 2 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): the readout «sc_max» carries the run's own error (F4)","ok":true,"texts":["0,826 ± 0,076","1,55 ± 0,15","2,05 ± 0,16","2,46 ± 0,17","2,81 ± 0,18"]}
+{"check":"ru 1280x800 lab part 3 (EX2): the readout «sc_min» carries the run's own error (F4)","ok":true,"texts":["−1,79 ± 0,10","−2,24 ± 0,17","−2,62 ± 0,18","−2,95 ± 0,19","−3,25 ± 0,20"]}
+{"check":"ru 1280x800 lab part 3 (EX2): the readout «sc_pos» carries the run's own error (F4)","ok":true,"texts":["47,0 ± 1,4","69,1 ± 2,1","71,7 ± 2,1","72,3 ± 2,2","72,5 ± 2,2"]}
+{"check":"ru 1280x800 lab part 3 (EX2): the readout «sc_neg» carries the run's own error (F4)","ok":true,"texts":["−72,5 ± 2,2","−72,5 ± 2,2","−72,5 ± 2,2","−72,5 ± 2,2","−72,5 ± 2,2"]}
+{"check":"ru 1280x800 lab part 3 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 3 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 3 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 3 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":6,"evs":[{"mono":true,"text":"0 с магнит Ø15 × 30 мм падает сквозь катушку: LD 562 15 (1000 витков), цепь разомкнута: к катушке подключены осциллограф и вольтметр 87V"},{"mono":true,"text":"0,209 с экстремум ЭДС 2,808 В при центре магнита в 35,2 мм"},{"mono":true,"text":"0,242 с экстремум ЭДС −3,247 В при центре магнита в −36,9 мм"}],"nCk":6,"nEv":5}
+{"check":"ru 1280x800 lab part 3 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"ru 1280x800 lab part 3 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab part 4 (EX2): the readout «sheet_s» carries the run's own error (F4)","ok":true,"texts":["46,0 ± 3,1","46,0 ± 3,1"]}
+{"check":"ru 1280x800 lab part 4 (EX2): formula columns have values with errors, an undefined cell is empty with its reason (F5)","ok":true,"undef":[]}
+{"check":"ru 1280x800 lab part 4 (EX2): the CSV leaves an undefined cell empty, never «null» (F5)","ok":true}
+{"check":"ru 1280x800 lab part 4 (EX2): no «MODIFIED PHYSICS» band on accepted physics","ok":true,"shown":false,"text":"","body":false}
+{"check":"ru 1280x800 lab part 4 (EX2): the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)","ok":true,"rows":0,"items":5,"evs":[{"mono":true,"text":"0 с магнит Ø10 × 20 мм отпущен над трубкой (медь 15 × 1,0)"},{"mono":true,"text":"0,0458 с верхние ворота: магнит входит в трубку (медь 15 × 1,0)"},{"mono":true,"text":"8,26 с нижние ворота: магнит выходит из трубки (медь 15 × 1,0) через 8,218 с между воротами"}],"nCk":5,"nEv":3}
+{"check":"ru 1280x800 lab part 4 (EX2): «Computed for this bench» lists the step's laws with the world's values (F6 (d))","ok":true,"comp":[],"want":0}
+{"check":"ru 1280x800 lab part 4 (EX2): the computed values are not beside the student's fit","ok":true}
+{"check":"ru 1280x800 lab (EX2): no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab (EX2): the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab (EX2): the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab (EX2): no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab (EX2): no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab (EX2): every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab (EX2): a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab (EX2): no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=grade8 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"direction","values":{"cl":"562_15","dr":"in","pl":"N","v":0.1,"gr":"t1"},"shown":{"gr":"t1","v":0.1,"pl":"N","dr":"in","cl":"562_15"}},"want":{"cl":"562_15","v":0.1}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s31_induction&variant=grade8&lang=ru"}
+{"check":"ru 1280x800 lab variant grade8: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant grade8: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant grade8: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant grade8: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant grade8: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant grade8: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant grade8: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant grade8: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant grade8: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant grade8: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru 1280x800 lab: &variant=rate11 opens its first step with its controls preselected, the point shown (nothing locked)","ok":true,"got":{"step":"rate","values":{"v":0.3,"cl":"562_15"},"shown":{"cl":"562_15","v":0.3}},"want":{"cl":"562_15"}}
+{"check":"ru 1280x800 lab: the task sheet's link keeps the variant","ok":true,"href":"/worksheet.html?demo=s31_induction&variant=rate11&lang=ru"}
+{"check":"ru 1280x800 lab variant rate11: no horizontal scroll","ok":true,"scrollWidth":1280,"width":1280}
+{"check":"ru 1280x800 lab variant rate11: the top bar's items lie within the window, each action on the bar or in its ☰ menu (I-F)","ok":true,"over":[],"lost":[],"compact":"0","fold":""}
+{"check":"ru 1280x800 lab variant rate11: the tabs in Russian","ok":true,"bar":"▷ Наблюдение | ◎ Магнит и катушка | ◎ Кольца Ленца | ◎ Трубка | ◎ Генератор | ✎ Лабораторная работа"}
+{"check":"ru 1280x800 lab variant rate11: no page error","ok":true,"errs":[]}
+{"check":"ru 1280x800 lab variant rate11: no raw value («true», «undefined», «[object», «{x}») in the visible text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant rate11: no English word in the Russian text","ok":true,"sample":null}
+{"check":"ru 1280x800 lab variant rate11: every value of a select or a toggle as the control names it, a raw value as it is (R2-P F9)","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant rate11: every value of a select inside its box","ok":true,"clipped":[]}
+{"check":"ru 1280x800 lab variant rate11: a tap at a detent's place chooses that detent","ok":true,"wrong":[]}
+{"check":"ru 1280x800 lab variant rate11: no two detent labels overlap","ok":true,"overlap":[]}
+{"check":"ru task sheet: the goal, the bench, the procedure and the record list in the language, the parts' titles","ok":true,"missing":[]}
+{"check":"ru task sheet: the programme's lab by its name (no raw id)","ok":true}
+{"check":"ru task sheet: no questions, answers or teacher's pages (the owner, 2026-11-18)","ok":true}
+{"check":"ru task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)","ok":true,"instrTxt":"Приборы: Надпись на катушке: число витков — цена деления 1; значение точное: число витков указано изготовителем LD; Скорость руки — цена деления 0,01 м/с; значение точное: стенд перемещает магнит с заданной скоростью (идеализация); 87V: индикатор — цена деления 0,01 мА; погрешность — погрешность пок"}
+{"check":"ru worksheet: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a sheet per part, record_rows blank rows each","ok":true,"rows":[12,12,12,12],"want":12}
+{"check":"ru task sheet: no Latin unit or raw id in the Russian text (F7)","ok":true,"sample":""}
+{"check":"ru task sheet: an edit is kept in this browser and prints; «Restore the original» restores the original","ok":true,"kept":true,"restored":true}
+{"check":"ru worksheet (a teacher's task of 14 lines): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":5,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet (a teacher's task of 14 lines): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: a teacher's task of 14 lines is printed whole, every line on a printed sheet (R2-P F5)","ok":true,"lost":[],"sheets":["sheet task first","sheet part stack","sheet part stack","sheet part stack","sheet part stack"]}
+{"check":"ru worksheet (computed): one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":6,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet part stack","over":0},{"cls":"sheet computed","over":0}]}
+{"check":"ru worksheet (computed): every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet: &computed=1 prints the world's computed values for the bench on a page of their own","ok":true,"comp":"Рассчитано для этого стенда\n\nСобственные значения мира для этого стенда, по его законам: то, к чему приводит измерение, сделанное правильным путём. Их видит каждый в панели лабораторной работы «Почему этому можно верить».\n\nЭДС и скорость изменения потока\nугловой коэффициент зависимости Max осциллогр","nLaws":3}
+{"check":"ru worksheet variant grade8: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant grade8: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant grade8: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n8 класс: направление индукционного тока (grade8)\n11 класс: ЭДС и скорость изменения потока (rate11)\n11 класс: магнитное торможение (braking11)\n"}
+{"check":"ru task sheet variant grade8: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Катушка LD 562 15 (1000 витков), Скорость руки 0,1 м/с"],"miss":[],"head":"Вариант: 8 класс: направление индукционного тока"}
+{"check":"ru worksheet variant rate11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant rate11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant rate11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n8 класс: направление индукционного тока (grade8)\n11 класс: ЭДС и скорость изменения потока (rate11)\n11 класс: магнитное торможение (braking11)\n"}
+{"check":"ru task sheet variant rate11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":["Установка этого варианта: Катушка LD 562 15 (1000 витков)"],"miss":[],"head":"Вариант: 11 класс: ЭДС и скорость изменения потока"}
+{"check":"ru worksheet variant braking11: one A4 page per sheet, none overflowing, each with the attribution line","ok":true,"pages":2,"sheets":[{"cls":"sheet task first","over":0},{"cls":"sheet part stack","over":0}]}
+{"check":"ru worksheet variant braking11: every element of a sheet inside its page box, above the attribution line (R2-P F1, F5)","ok":true,"outside":[]}
+{"check":"ru task sheet variant braking11: its label, its steps, its goal, the set-up it preselects","ok":true,"vt":"← К лабораторной работе\nВариант:\nВся лабораторная работа\n8 класс: направление индукционного тока (grade8)\n11 класс: ЭДС и скорость изменения потока (rate11)\n11 класс: магнитное торможение (braking11)\n"}
+{"check":"ru task sheet variant braking11: its set-up as the controls write it, its heading by its name (R2-P F6)","ok":true,"presets":[],"miss":[],"head":"Вариант: 11 класс: магнитное торможение"}
+{"check":"ru worksheet: no page error","ok":true,"errs":[]}
+all passed
+exit 0

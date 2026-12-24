@@ -1,0 +1,45 @@
+in 0.2 T1 0.7499999999999999 t_stop 2.75 left [] I 0.00020452689897402287
+  t 0.375 y -0.075 a 0.003 deg w 0.0008 i -0.135 torque 2.84 uNm Ek 0.00 uJ Wh 0.3
+  t 0.600 y -0.030 a 0.220 deg w 0.0833 i -1.466 torque 350.42 uNm Ek 0.71 uJ Wh 31.7
+  t 0.675 y -0.015 a 0.953 deg w 0.2718 i -1.749 torque 556.88 uNm Ek 7.56 uJ Wh 103.5
+  t 0.750 y -0.000 a 2.448 deg w 0.3928 i -0.561 torque 71.56 uNm Ek 15.78 uJ Wh 149.3
+  t 0.800 y 0.000 a 3.564 deg w 0.3852 i 0.238 torque -42.71 uNm Ek 15.17 uJ Wh 149.4
+  t 0.850 y 0.000 a 4.650 deg w 0.3720 i 0.288 torque -64.63 uNm Ek 14.15 uJ Wh 149.4
+  t 0.950 y 0.000 a 6.674 deg w 0.3320 i 0.330 torque -95.06 uNm Ek 11.27 uJ Wh 149.4
+  t 1.250 y 0.000 a 11.176 deg w 0.1992 i 0.220 torque -70.31 uNm Ek 4.06 uJ Wh 149.4
+  t 1.750 y 0.000 a 15.167 deg w 0.0985 i 0.087 torque -22.42 uNm Ek 0.99 uJ Wh 149.4
+  t 2.250 y 0.000 a 17.397 deg w 0.0623 i 0.046 torque -9.62 uNm Ek 0.40 uJ Wh 149.4
+  t 2.750 y 0.000 a 18.911 deg w 0.0451 i 0.028 torque -5.16 uNm Ek 0.21 uJ Wh 149.4
+  max|i| 1.8243483562357528 max w 0.39282257921872593 max Ek 15.780229811254395 final 18.91057340391595 0.04508438502923766
+in 1.0 T1 0.15 t_stop 2.15 left [] I 0.00020452689897402287
+  t 0.075 y -0.075 a 0.001 deg w 0.0008 i -0.669 torque 14.09 uNm Ek 0.00 uJ Wh 1.5
+  t 0.120 y -0.030 a 0.045 deg w 0.0856 i -7.654 torque 1858.59 uNm Ek 0.75 uJ Wh 162.9
+  t 0.135 y -0.015 a 0.200 deg w 0.2924 i -9.716 torque 3016.29 uNm Ek 8.75 uJ Wh 556.5
+  t 0.150 y -0.000 a 0.513 deg w 0.3965 i -0.672 torque 33.61 uNm Ek 16.08 uJ Wh 754.2
+  t 0.200 y 0.000 a 1.648 deg w 0.3954 i 0.118 torque -10.26 uNm Ek 15.99 uJ Wh 754.4
+  t 0.250 y 0.000 a 2.776 deg w 0.3909 i 0.193 torque -27.51 uNm Ek 15.63 uJ Wh 754.4
+  t 0.350 y 0.000 a 4.957 deg w 0.3669 i 0.299 torque -70.43 uNm Ek 13.77 uJ Wh 754.4
+  t 0.650 y 0.000 a 10.119 deg w 0.2314 i 0.260 torque -84.43 uNm Ek 5.48 uJ Wh 754.4
+  t 1.150 y 0.000 a 14.652 deg w 0.1086 i 0.100 torque -26.73 uNm Ek 1.21 uJ Wh 754.4
+  t 1.650 y 0.000 a 17.070 deg w 0.0665 i 0.050 torque -10.91 uNm Ek 0.45 uJ Wh 754.4
+  t 2.150 y 0.000 a 18.668 deg w 0.0472 i 0.030 torque -5.68 uNm Ek 0.23 uJ Wh 754.4
+  max|i| 10.097261491519008 max w 0.3966105262117669 max Ek 16.08603134966665 final 18.66848489472976 0.04720827541481097
+out 0.2 T1 0.7499999999999999 t_stop 1.0028333333333332 left ['alpha below the table'] I 0.00020452689897402287
+  t 0.375 y -0.075 a -5.759 deg w -0.3951 i 0.184 torque -6.61 uNm Ek 15.96 uJ Wh 150.1
+  t 0.600 y -0.120 a -10.871 deg w -0.3971 i 0.038 torque -0.25 uNm Ek 16.12 uJ Wh 150.9
+  t 0.675 y -0.135 a -12.577 deg w -0.3971 i 0.025 torque -0.10 uNm Ek 16.13 uJ Wh 150.9
+  t 0.750 y -0.150 a -14.284 deg w -0.3972 i 0.015 torque -0.04 uNm Ek 16.13 uJ Wh 150.9
+  t 0.800 y -0.150 a -15.422 deg w -0.3972 i -0.004 torque 0.01 uNm Ek 16.13 uJ Wh 150.9
+  t 0.850 y -0.150 a -16.560 deg w -0.3972 i -0.004 torque 0.01 uNm Ek 16.13 uJ Wh 150.9
+  t 0.950 y -0.150 a -18.835 deg w -0.3972 i -0.004 torque 0.01 uNm Ek 16.13 uJ Wh 150.9
+  max|i| 1.9125731711590463 max w 0.397174868667228 max Ek 16.131841979773238 final -20.037558359717057 -0.3971605765268947
+out 1.0 T1 0.15 t_stop 0.9044333333333333 left ['alpha below the table'] I 0.00020452689897402287
+  t 0.075 y -0.075 a -1.175 deg w -0.3957 i 0.728 torque -17.03 uNm Ek 16.01 uJ Wh 752.6
+  t 0.120 y -0.120 a -2.197 deg w -0.3966 i 0.129 torque -0.53 uNm Ek 16.09 uJ Wh 754.4
+  t 0.135 y -0.135 a -2.538 deg w -0.3967 i 0.082 torque -0.21 uNm Ek 16.09 uJ Wh 754.5
+  t 0.150 y -0.150 a -2.879 deg w -0.3967 i 0.022 torque -0.04 uNm Ek 16.09 uJ Wh 754.5
+  t 0.200 y -0.150 a -4.015 deg w -0.3967 i -0.002 torque 0.00 uNm Ek 16.09 uJ Wh 754.5
+  t 0.250 y -0.150 a -5.151 deg w -0.3967 i -0.003 torque 0.00 uNm Ek 16.09 uJ Wh 754.5
+  t 0.350 y -0.150 a -7.424 deg w -0.3967 i -0.003 torque 0.01 uNm Ek 16.09 uJ Wh 754.5
+  t 0.650 y -0.150 a -14.242 deg w -0.3967 i -0.004 torque 0.01 uNm Ek 16.09 uJ Wh 754.5
+  max|i| 10.193940563381718 max w 0.39667637565836333 max Ek 16.091373336965145 final -20.02465442333793 -0.3966457227076619

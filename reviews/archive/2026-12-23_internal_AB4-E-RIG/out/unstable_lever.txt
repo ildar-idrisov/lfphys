@@ -1,0 +1,4 @@
+weights 3 cm above the centre line, released at 0.05 rad, stops=None: events [('stop', 4.1534, 3.1416)]; rest None
+   the rate just before the last event 2.9161 rad/s, kinetic energy 111.423 mJ, taken by the default «stop» at pi (no stop on a real lever)
+   ledger after the stop (t 20 s): balance -111.423 mJ (the lost kinetic energy is in no term)
+   with stops (-10, 10): events [('turn', 5.848, 5.6536), ('turn', 9.137, 0.8689), ('turn', 12.124, 5.2329), ('turn', 14.931, 1.2022), ('turn', 17.613, 4.9476)] ...; rest None (pi = 3.1416)

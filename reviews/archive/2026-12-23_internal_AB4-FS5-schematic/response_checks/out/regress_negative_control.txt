@@ -1,0 +1,21 @@
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"off"} false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"off"} i false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"off"} i v false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"on"} false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"on"} i false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"on"} i v false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"wire","ohmmeter":"off"} false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"wire","ohmmeter":"off"} i false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"wire","ohmmeter":"off"} i v false true
+720x480@2: 1495 (old) / 1495 (new); per world [drawn, refused]: {"s24_ohms_law":[153,0],"s25_connections":[252,98],"s26_lamp_circuit":[288,0],"s27_emf_internal_resistance":[72,0],"s46_oscillating_circuit":[492,8],"u45_power_electronics":[27,0],"s96_circuit_toy":[12,0],"s32_ac_filter":[93,0]}; 1281 differ
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"off"} false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"off"} i false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"off"} i v false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"on"} false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"on"} i false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"resistor","ohmmeter":"on"} i v false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"wire","ohmmeter":"off"} false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"wire","ohmmeter":"off"} i false true
+DIFFERS s24_ohms_law LAYOUT {"voltmeter":"series","ammeter":"series","element":"wire","ohmmeter":"off"} i v false true
+390x500@1: 1495 (old) / 1495 (new); per world [drawn, refused]: {"s24_ohms_law":[153,0],"s25_connections":[252,98],"s26_lamp_circuit":[288,0],"s27_emf_internal_resistance":[72,0],"s46_oscillating_circuit":[492,8],"u45_power_electronics":[27,0],"s96_circuit_toy":[12,0],"s32_ac_filter":[93,0]}; 1281 differ
+all: 2990 drawings per version, 2562 differ

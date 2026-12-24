@@ -1,0 +1,21 @@
+s08_simple_machines/pulled: 20 s × 25 fps, preset watch
+  500 frames, cpu 0 s, stride 1: 0.26 MB, gzip 0.04 MB
+s08_simple_machines/pulled_felt: 20 s × 25 fps, preset watch_felt
+  500 frames, cpu 0 s, stride 1: 0.26 MB, gzip 0.04 MB
+s08_simple_machines/lever: 24 points (6 × 2 × 2), default p8
+s08_simple_machines/lever: 24 points, 0 refused, 42 kB gzip (largest point 1.7 kB), cpu 0.1 s
+s08_simple_machines/pulleys: 24 points (4 × 3 × 2), default p3
+s08_simple_machines/pulleys: 24 points, 0 refused, 38 kB gzip (largest point 1.5 kB), cpu 0.2 s
+s08_simple_machines/incline: 24 points (4 × 2 × 3), default p12
+s08_simple_machines/incline: 24 points, 0 refused, 573 kB gzip (largest point 25.2 kB), cpu 4.4 s
+s08_simple_machines/lab.lever: 48 points (6 × 4 × 2), default p18
+s08_simple_machines/lab.lever: 48 points, 0 refused, 128 kB gzip (largest point 2.7 kB), cpu 0.7 s
+s08_simple_machines/lab.pulleys: 48 points (4 × 3 × 2 × 2), default p6
+s08_simple_machines/lab.pulleys: 48 points, 0 refused, 90 kB gzip (largest point 1.9 kB), cpu 0.8 s
+s08_simple_machines/lab.incline: 48 points (4 × 2 × 2 × 3), default p24
+s08_simple_machines/lab.incline: 48 points, 0 refused, 1140 kB gzip (largest point 25.3 kB), cpu 8.8 s
+s08_simple_machines: done in 21 s: pulled 0.04 MB, pulled_felt 0.04 MB, lever 0.04 MB, pulleys 0.04 MB, incline 0.57 MB, lab.lever 0.13 MB, lab.pulleys 0.09 MB, lab.incline 1.14 MB
+
+real	0m23.700s
+user	0m23.702s
+sys	0m0.144s

@@ -1,0 +1,8 @@
+table 18 s; Psi(0) 72.62033 mWb
+max |dPsi/dz| 1.366130 Wb/m at -36.17 mm
+push 0.3 m/s shorted 562 15: peak i 43.0725 mA, peak |F| 58.7962 mN, heat 4216.405 uJ; max F*v sign +6.65e-06 (Lenz: <= 0)
+push 0.1 m/s open: EMF peak 136.613 mV; lobe area 72.4021 mV s
+push 0.3 m/s open: EMF peak 409.839 mV; lobe area 72.4021 mV s
+push 1.0 m/s open: EMF peak 1366.130 mV; lobe area 72.4021 mV s
+drop from 10 cm open: entering lobe -1546.74 mV, leaving 2238.97 mV, ratio 1.4475
+drop from 20 cm open: entering lobe -2453.83 mV, leaving 2943.36 mV, ratio 1.1995

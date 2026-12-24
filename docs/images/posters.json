@@ -83,6 +83,13 @@
   "quality": 85,
   "width": 1200
  },
+ "s08_simple_machines": {
+  "bytes": 30515,
+  "from": "s08_simple_machines/pulled",
+  "key": "266b2a0f01e7bde4",
+  "quality": 85,
+  "width": 1200
+ },
  "s11_satellites": {
   "bytes": 36428,
   "from": "s11_satellites/cannon",
@@ -122,6 +129,13 @@
   "bytes": 34754,
   "from": "s27_emf_internal_resistance/story",
   "key": "48d15c1102b72355",
+  "quality": 85,
+  "width": 1200
+ },
+ "s31_induction": {
+  "bytes": 36525,
+  "from": "s31_induction/faraday",
+  "key": "4cfa63fa796057b4",
   "quality": 85,
   "width": 1200
  },

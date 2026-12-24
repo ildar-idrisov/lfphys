@@ -1,0 +1,721 @@
+{"check":"ru 1280x800 lever p0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p0: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p0: the dynamometer's pointer on the frame's reading 0.200133","ok":true,"x":2.873469220183487,"scalePx":71.78899082568813,"want":0.0400266}
+{"check":"ru 1280x800 lever p0: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p1: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p1: the dynamometer's pointer on the frame's reading 2.3457893","ok":true,"x":33.680369307339454,"scalePx":71.78899082568813,"want":0.46915786}
+{"check":"ru 1280x800 lever p1: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p2: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p2: the dynamometer's pointer on the frame's reading 0.396266","ok":true,"x":5.689507247706423,"scalePx":71.78899082568813,"want":0.0792532}
+{"check":"ru 1280x800 lever p2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p3: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p3: the dynamometer's pointer on the frame's reading 2.4438558","ok":true,"x":35.08838832110093,"scalePx":71.78899082568813,"want":0.48877116000000004}
+{"check":"ru 1280x800 lever p3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p4: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p4: the dynamometer's pointer on the frame's reading 0.2981995","ok":true,"x":4.281488233944955,"scalePx":71.78899082568807,"want":0.0596399}
+{"check":"ru 1280x800 lever p4: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p5: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p5: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p5: the dynamometer's pointer on the frame's reading 2.3948226","ok":true,"x":34.3843795321101,"scalePx":71.78899082568813,"want":0.47896452}
+{"check":"ru 1280x800 lever p5: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p5: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p6: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p6: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p6: the dynamometer's pointer on the frame's reading 0.592399","ok":true,"x":8.505545275229359,"scalePx":71.78899082568813,"want":0.1184798}
+{"check":"ru 1280x800 lever p6: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p6: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p7: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p7: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p7: the dynamometer's pointer on the frame's reading 2.5419223","ok":true,"x":36.4964073348624,"scalePx":71.78899082568813,"want":0.50838446}
+{"check":"ru 1280x800 lever p7: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p7: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p8: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p8: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p8: the dynamometer's pointer on the frame's reading 0.396266","ok":true,"x":5.689507247706423,"scalePx":71.78899082568813,"want":0.0792532}
+{"check":"ru 1280x800 lever p8: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p8: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p9: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p9: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p9: the dynamometer's pointer on the frame's reading 2.4438558","ok":true,"x":35.08838832110093,"scalePx":71.78899082568813,"want":0.48877116000000004}
+{"check":"ru 1280x800 lever p9: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p9: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p10: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p10: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p10: the dynamometer's pointer on the frame's reading 0.788532","ok":true,"x":11.321583302752297,"scalePx":71.78899082568813,"want":0.1577064}
+{"check":"ru 1280x800 lever p10: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p10: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p11: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p11: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p11: the dynamometer's pointer on the frame's reading 2.6399888","ok":true,"x":37.90442634862386,"scalePx":71.78899082568813,"want":0.52799776}
+{"check":"ru 1280x800 lever p11: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p11: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p12: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p12: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p12: the dynamometer's pointer on the frame's reading 0.4943325","ok":true,"x":7.097526261467891,"scalePx":71.78899082568807,"want":0.0988665}
+{"check":"ru 1280x800 lever p12: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p12: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p13: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p13: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p13: the dynamometer's pointer on the frame's reading 2.4928891","ok":true,"x":35.79239854587157,"scalePx":71.78899082568807,"want":0.49857782000000006}
+{"check":"ru 1280x800 lever p13: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p13: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p14: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p14: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p14: the dynamometer's pointer on the frame's reading 0.984665","ok":true,"x":14.137621330275232,"scalePx":71.78899082568807,"want":0.196933}
+{"check":"ru 1280x800 lever p14: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p14: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p15: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p15: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p15: the dynamometer's pointer on the frame's reading 2.7380553","ok":true,"x":39.31244536238533,"scalePx":71.78899082568807,"want":0.54761106}
+{"check":"ru 1280x800 lever p15: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p15: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p16: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p16: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p16: the dynamometer's pointer on the frame's reading 0.592399","ok":true,"x":8.505545275229359,"scalePx":71.78899082568813,"want":0.1184798}
+{"check":"ru 1280x800 lever p16: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p16: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p17: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p17: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p17: the dynamometer's pointer on the frame's reading 2.5419223","ok":true,"x":36.4964073348624,"scalePx":71.78899082568813,"want":0.50838446}
+{"check":"ru 1280x800 lever p17: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p17: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p18: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p18: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p18: the dynamometer's pointer on the frame's reading 1.180798","ok":true,"x":16.95365935779817,"scalePx":71.78899082568807,"want":0.2361596}
+{"check":"ru 1280x800 lever p18: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p18: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p19: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p19: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p19: the dynamometer's pointer on the frame's reading 2.8361218","ok":true,"x":40.72046437614679,"scalePx":71.78899082568813,"want":0.56722436}
+{"check":"ru 1280x800 lever p19: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p19: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p20: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p20: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p20: the dynamometer's pointer on the frame's reading 0.788532","ok":true,"x":11.321583302752297,"scalePx":71.78899082568813,"want":0.1577064}
+{"check":"ru 1280x800 lever p20: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p20: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p21: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p21: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p21: the dynamometer's pointer on the frame's reading 2.6399888","ok":true,"x":37.90442634862386,"scalePx":71.78899082568813,"want":0.52799776}
+{"check":"ru 1280x800 lever p21: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 lever p21: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p22: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p22: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p22: the dynamometer's pointer on the frame's reading 1.573064","ok":true,"x":22.585735412844045,"scalePx":71.78899082568807,"want":0.3146128}
+{"check":"ru 1280x800 lever p22: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p22: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever p23: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lever p23: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lever p23: the dynamometer's pointer on the frame's reading 3.0322548","ok":true,"x":43.536502403669736,"scalePx":71.78899082568813,"want":0.60645096}
+{"check":"ru 1280x800 lever p23: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lever p23: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lever: the drawn arms and the dynamometer's angle are the frame's at every point","ok":true,"bad":[]}
+{"check":"ru 1280x800 pulleys p0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p0: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p0: the dynamometer's pointer on the frame's reading 1.0291199","ok":true,"x":20.554954802666668,"scalePx":99.86666666666673,"want":0.20582398}
+{"check":"ru 1280x800 pulleys p0: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 pulleys p0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p1: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p1: the dynamometer's pointer on the frame's reading 1.0291199","ok":true,"x":20.554954802666668,"scalePx":99.86666666666673,"want":0.20582398}
+{"check":"ru 1280x800 pulleys p1: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 pulleys p1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p2: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p2: the dynamometer's pointer on the frame's reading 0.60079785","ok":true,"x":10.112305385393256,"scalePx":84.15730337078651,"want":0.12015957}
+{"check":"ru 1280x800 pulleys p2: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 pulleys p2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p3: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p3: the dynamometer's pointer on the frame's reading 0.7512791","ok":true,"x":12.64512462696629,"scalePx":84.15730337078651,"want":0.15025581999999998}
+{"check":"ru 1280x800 pulleys p3: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 pulleys p3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p4: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p4: the dynamometer's pointer on the frame's reading 0.38566686","ok":true,"x":5.349342187777778,"scalePx":69.35185185185185,"want":0.077133372}
+{"check":"ru 1280x800 pulleys p4: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 pulleys p4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p5: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p5: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p5: the dynamometer's pointer on the frame's reading 0.55046959","ok":true,"x":7.6352170909259245,"scalePx":69.35185185185185,"want":0.11009391799999999}
+{"check":"ru 1280x800 pulleys p5: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 1280x800 pulleys p5: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p6: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p6: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p6: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":41.06382513333334,"scalePx":99.86666666666673,"want":0.4111865}
+{"check":"ru 1280x800 pulleys p6: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 pulleys p6: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p7: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p7: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p7: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":41.06382513333334,"scalePx":99.86666666666673,"want":0.4111865}
+{"check":"ru 1280x800 pulleys p7: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 pulleys p7: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p8: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p8: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p8: the dynamometer's pointer on the frame's reading 1.102402","ok":true,"x":18.55503591011236,"scalePx":84.15730337078651,"want":0.22048040000000002}
+{"check":"ru 1280x800 pulleys p8: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 pulleys p8: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p9: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p9: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p9: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":21.087855993258426,"scalePx":84.15730337078651,"want":0.25057666}
+{"check":"ru 1280x800 pulleys p9: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 pulleys p9: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p10: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p10: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p10: the dynamometer's pointer on the frame's reading 0.66033808","ok":true,"x":9.159133739259259,"scalePx":69.35185185185185,"want":0.132067616}
+{"check":"ru 1280x800 pulleys p10: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 pulleys p10: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p11: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p11: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p11: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":11.445008503703704,"scalePx":69.35185185185185,"want":0.16502816}
+{"check":"ru 1280x800 pulleys p11: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 pulleys p11: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p12: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p12: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p12: the dynamometer's pointer on the frame's reading 3.082745","ok":true,"x":61.57269346666667,"scalePx":99.86666666666673,"want":0.616549}
+{"check":"ru 1280x800 pulleys p12: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 1280x800 pulleys p12: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p13: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p13: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p13: the dynamometer's pointer on the frame's reading 3.082745","ok":true,"x":61.57269346666667,"scalePx":99.86666666666673,"want":0.616549}
+{"check":"ru 1280x800 pulleys p13: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 1280x800 pulleys p13: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p14: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p14: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p14: the dynamometer's pointer on the frame's reading 1.6040062","ok":true,"x":26.997767276404492,"scalePx":84.15730337078651,"want":0.32080124}
+{"check":"ru 1280x800 pulleys p14: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 1280x800 pulleys p14: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p15: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p15: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p15: the dynamometer's pointer on the frame's reading 1.7544875","ok":true,"x":29.530587359550555,"scalePx":84.15730337078651,"want":0.3508975}
+{"check":"ru 1280x800 pulleys p15: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 1280x800 pulleys p15: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p16: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p16: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p16: the dynamometer's pointer on the frame's reading 0.93500929","ok":true,"x":12.968925152037036,"scalePx":69.35185185185185,"want":0.187001858}
+{"check":"ru 1280x800 pulleys p16: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 1280x800 pulleys p16: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys p17: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 pulleys p17: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 pulleys p17: the dynamometer's pointer on the frame's reading 1.099812","ok":true,"x":15.254799777777777,"scalePx":69.35185185185185,"want":0.2199624}
+{"check":"ru 1280x800 pulleys p17: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 1280x800 pulleys p17: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 pulleys: every piece of the rope vertical at every point","ok":true,"bad":[]}
+{"check":"ru 1280x800 incline {}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 incline {}: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 incline {}: the dynamometer's pointer on the frame's reading 0.4953808","ok":true,"x":7.9260928,"scalePx":64,"want":0.1238452}
+{"check":"ru 1280x800 incline {}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 1280x800 incline {}: the block where the frame puts it","ok":true,"drawn":0.16361548,"frame":0.16361548}
+{"check":"ru 1280x800 incline {}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.16361548,"s0":0.05,"s":0.11361548}
+{"check":"ru 1280x800 incline {}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,929,215],"n":631,"tLast":2.5199999809265137,"fmax":0.5902940130317067,"tEnd":10,"w":939,"h":237},"t":2.52}
+{"check":"ru 1280x800 incline {}: the plot reaches the moment shown","ok":true,"tLast":2.5199999809265137,"t":2.52}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: the dynamometer's pointer on the frame's reading 0.22553247","ok":true,"x":3.60851952,"scalePx":64,"want":0.0563831175}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: the block where the frame puts it","ok":true,"drawn":0.17836169,"frame":0.17836169}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.17836169,"s0":0.05,"s":0.12836169}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,929,215],"n":670,"tLast":2.675999879837036,"fmax":0.5902940130317067,"tEnd":10,"w":939,"h":237},"t":2.68}
+{"check":"ru 1280x800 incline {\"angle_deg\":10}: the plot reaches the moment shown","ok":true,"tLast":2.675999879837036,"t":2.68}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the dynamometer's pointer on the frame's reading 2.7924767","ok":true,"x":29.912441104642948,"scalePx":42.847184514940366,"want":0.698119175}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the block where the frame puts it","ok":true,"drawn":0.14488175,"frame":0.14488175}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.14488175,"s0":0.05,"s":0.094881749}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,929,215],"n":631,"tLast":2.5199999809265137,"fmax":3.1483518752804613,"tEnd":10,"w":939,"h":237},"t":2.52}
+{"check":"ru 1280x800 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the plot reaches the moment shown","ok":true,"tLast":2.5199999809265137,"t":2.52}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: the dynamometer's pointer on the frame's reading 0.32598687","ok":true,"x":5.21578992,"scalePx":63.99999999999996,"want":0.0814967175}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: the block where the frame puts it","ok":true,"drawn":0.16785033,"frame":0.16785033}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.16785033,"s0":0.05,"s":0.11785033}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,929,215],"n":631,"tLast":2.5199999809265137,"fmax":0.6184318783814804,"tEnd":10,"w":939,"h":237},"t":2.52}
+{"check":"ru 1280x800 incline {\"sf\":\"felt\"}: the plot reaches the moment shown","ok":true,"tLast":2.5199999809265137,"t":2.52}
+{"check":"ru 1280x800 lab part 1 position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 1 position 0: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 1 position 0: the dynamometer's pointer on the frame's reading 2.8361218","ok":true,"x":35.89666284535597,"scalePx":63.28476944353375,"want":0.56722436}
+{"check":"ru 1280x800 lab part 1 position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 1 position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lab part 1 position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 1 position 1: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 1 position 1: the dynamometer's pointer on the frame's reading 2.8788307","ok":true,"x":36.43722742329336,"scalePx":63.28476944353373,"want":0.57576614}
+{"check":"ru 1280x800 lab part 1 position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 1 position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lab part 1 position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 1 position 2: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 1 position 2: the dynamometer's pointer on the frame's reading 3.0139979","ok":true,"x":38.14803244095896,"scalePx":63.284769443533676,"want":0.60279958}
+{"check":"ru 1280x800 lab part 1 position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 1 position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lab part 1 position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 1 position 3: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 1 position 3: the dynamometer's pointer on the frame's reading 3.2656745","ok":true,"x":41.33349156202545,"scalePx":63.28476944353372,"want":0.6531349}
+{"check":"ru 1280x800 lab part 1 position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 1 position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lab part 1 position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 1 position 4: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 1 position 4: the dynamometer's pointer on the frame's reading 3.6862339","ok":true,"x":46.65649249528762,"scalePx":63.284769443533726,"want":0.73724678}
+{"check":"ru 1280x800 lab part 1 position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 1 position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 1280x800 lab part 1: the dynamometer drawn at each position's angle","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 2 fixed position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 fixed position 0: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 fixed position 0: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":37.829158,"scalePx":92,"want":0.4111865}
+{"check":"ru 1280x800 lab part 2 fixed position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 fixed position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 fixed position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 fixed position 1: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 fixed position 1: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":37.829158,"scalePx":92,"want":0.4111865}
+{"check":"ru 1280x800 lab part 2 fixed position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 fixed position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 fixed position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 fixed position 2: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 fixed position 2: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":37.829158,"scalePx":92,"want":0.4111865}
+{"check":"ru 1280x800 lab part 2 fixed position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 fixed position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 fixed position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 fixed position 3: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 fixed position 3: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":37.829158,"scalePx":92,"want":0.4111865}
+{"check":"ru 1280x800 lab part 2 fixed position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 fixed position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 fixed position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 fixed position 4: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 fixed position 4: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":37.829158,"scalePx":92,"want":0.4111865}
+{"check":"ru 1280x800 lab part 2 fixed position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 fixed position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 fixed: the rope vertical, s = n·h and the load drawn risen by h at every position","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 2 movable position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 movable position 0: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 movable position 0: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":19.426729820224722,"scalePx":77.52808988764048,"want":0.25057666}
+{"check":"ru 1280x800 lab part 2 movable position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 movable position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 movable position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 movable position 1: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 movable position 1: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":19.426729820224722,"scalePx":77.52808988764048,"want":0.25057666}
+{"check":"ru 1280x800 lab part 2 movable position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 movable position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 movable position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 movable position 2: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 movable position 2: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":19.426729820224722,"scalePx":77.52808988764048,"want":0.25057666}
+{"check":"ru 1280x800 lab part 2 movable position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 movable position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 movable position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 movable position 3: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 movable position 3: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":19.426729820224722,"scalePx":77.52808988764045,"want":0.25057666}
+{"check":"ru 1280x800 lab part 2 movable position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 movable position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 movable position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 movable position 4: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 movable position 4: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":19.426729820224722,"scalePx":77.52808988764048,"want":0.25057666}
+{"check":"ru 1280x800 lab part 2 movable position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 movable position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 movable: the rope vertical, s = n·h and the load drawn risen by h at every position","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 2 tackle position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 tackle position 0: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 tackle position 0: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":10.54346577777778,"scalePx":63.888888888888914,"want":0.16502816}
+{"check":"ru 1280x800 lab part 2 tackle position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 tackle position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 tackle position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 tackle position 1: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 tackle position 1: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":10.54346577777778,"scalePx":63.88888888888886,"want":0.16502816}
+{"check":"ru 1280x800 lab part 2 tackle position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 tackle position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 tackle position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 tackle position 2: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 tackle position 2: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":10.54346577777778,"scalePx":63.888888888888914,"want":0.16502816}
+{"check":"ru 1280x800 lab part 2 tackle position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 tackle position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 tackle position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 tackle position 3: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 tackle position 3: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":10.54346577777778,"scalePx":63.888888888888914,"want":0.16502816}
+{"check":"ru 1280x800 lab part 2 tackle position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 tackle position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 tackle position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 tackle position 4: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 tackle position 4: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":10.54346577777778,"scalePx":63.888888888888914,"want":0.16502816}
+{"check":"ru 1280x800 lab part 2 tackle position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 tackle position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 2 tackle: the rope vertical, s = n·h and the load drawn risen by h at every position","ok":true,"bad":[]}
+{"check":"ru 1280x800 lab part 2 fixed, zeroed hanging: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 2 fixed, zeroed hanging: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 2 fixed, zeroed hanging: the dynamometer's pointer on the frame's reading 1.9186394","ok":true,"x":35.302964960000004,"scalePx":92,"want":0.38372788}
+{"check":"ru 1280x800 lab part 2 fixed, zeroed hanging: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 1280x800 lab part 2 fixed, zeroed hanging: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 1280x800 lab part 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 1280x800 lab part 3: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 lab part 3: the dynamometer's pointer on the frame's reading 0.24346399","ok":true,"x":3.0692259938742987,"scalePx":50.42595406202451,"want":0.0608659975}
+{"check":"ru 1280x800 lab part 3: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 1280x800 lab part 3: the board's length L and its upper end's height H drawn","ok":true,"L":1.0000000000000002,"H":0.5173205080756887}
+{"check":"ru 1280x800 watch: no horizontal scroll","ok":true,"sw":1280,"iw":1280}
+{"check":"ru 1280x800 no page error","ok":true,"errs":[]}
+{"check":"ru 390x844 lever p0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p0: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p0: the dynamometer's pointer on the frame's reading 0.200133","ok":true,"x":0.9762585365853659,"scalePx":24.390243902439025,"want":0.0400266}
+{"check":"ru 390x844 lever p0: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p1: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p1: the dynamometer's pointer on the frame's reading 2.3457893","ok":true,"x":11.44287463414634,"scalePx":24.390243902439025,"want":0.46915786}
+{"check":"ru 390x844 lever p1: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p2: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p2: the dynamometer's pointer on the frame's reading 0.396266","ok":true,"x":1.9330048780487805,"scalePx":24.390243902439025,"want":0.0792532}
+{"check":"ru 390x844 lever p2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p3: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p3: the dynamometer's pointer on the frame's reading 2.4438558","ok":true,"x":11.92124780487805,"scalePx":24.390243902439025,"want":0.48877116000000004}
+{"check":"ru 390x844 lever p3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p4: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p4: the dynamometer's pointer on the frame's reading 0.2981995","ok":true,"x":1.4546317073170734,"scalePx":24.390243902439025,"want":0.0596399}
+{"check":"ru 390x844 lever p4: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p5: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p5: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p5: the dynamometer's pointer on the frame's reading 2.3948226","ok":true,"x":11.682061463414634,"scalePx":24.390243902439025,"want":0.47896452}
+{"check":"ru 390x844 lever p5: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p5: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p6: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p6: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p6: the dynamometer's pointer on the frame's reading 0.592399","ok":true,"x":2.889751219512195,"scalePx":24.390243902439025,"want":0.1184798}
+{"check":"ru 390x844 lever p6: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p6: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p7: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p7: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p7: the dynamometer's pointer on the frame's reading 2.5419223","ok":true,"x":12.399620975609757,"scalePx":24.390243902439025,"want":0.50838446}
+{"check":"ru 390x844 lever p7: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p7: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p8: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p8: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p8: the dynamometer's pointer on the frame's reading 0.396266","ok":true,"x":1.9330048780487805,"scalePx":24.390243902439025,"want":0.0792532}
+{"check":"ru 390x844 lever p8: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p8: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p9: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p9: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p9: the dynamometer's pointer on the frame's reading 2.4438558","ok":true,"x":11.92124780487805,"scalePx":24.390243902439025,"want":0.48877116000000004}
+{"check":"ru 390x844 lever p9: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p9: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p10: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p10: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p10: the dynamometer's pointer on the frame's reading 0.788532","ok":true,"x":3.84649756097561,"scalePx":24.390243902439025,"want":0.1577064}
+{"check":"ru 390x844 lever p10: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p10: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p11: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p11: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p11: the dynamometer's pointer on the frame's reading 2.6399888","ok":true,"x":12.877994146341463,"scalePx":24.390243902439025,"want":0.52799776}
+{"check":"ru 390x844 lever p11: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p11: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p12: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p12: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p12: the dynamometer's pointer on the frame's reading 0.4943325","ok":true,"x":2.4113780487804877,"scalePx":24.390243902439025,"want":0.0988665}
+{"check":"ru 390x844 lever p12: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p12: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p13: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p13: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p13: the dynamometer's pointer on the frame's reading 2.4928891","ok":true,"x":12.160434634146343,"scalePx":24.390243902439025,"want":0.49857782000000006}
+{"check":"ru 390x844 lever p13: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p13: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p14: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p14: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p14: the dynamometer's pointer on the frame's reading 0.984665","ok":true,"x":4.803243902439024,"scalePx":24.390243902439025,"want":0.196933}
+{"check":"ru 390x844 lever p14: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p14: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p15: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p15: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p15: the dynamometer's pointer on the frame's reading 2.7380553","ok":true,"x":13.356367317073172,"scalePx":24.390243902439025,"want":0.54761106}
+{"check":"ru 390x844 lever p15: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p15: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p16: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p16: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p16: the dynamometer's pointer on the frame's reading 0.592399","ok":true,"x":2.889751219512195,"scalePx":24.390243902439025,"want":0.1184798}
+{"check":"ru 390x844 lever p16: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p16: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p17: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p17: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p17: the dynamometer's pointer on the frame's reading 2.5419223","ok":true,"x":12.399620975609757,"scalePx":24.390243902439025,"want":0.50838446}
+{"check":"ru 390x844 lever p17: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p17: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p18: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p18: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p18: the dynamometer's pointer on the frame's reading 1.180798","ok":true,"x":5.759990243902439,"scalePx":24.390243902439025,"want":0.2361596}
+{"check":"ru 390x844 lever p18: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p18: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p19: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p19: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p19: the dynamometer's pointer on the frame's reading 2.8361218","ok":true,"x":13.834740487804877,"scalePx":24.390243902439025,"want":0.56722436}
+{"check":"ru 390x844 lever p19: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p19: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p20: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p20: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p20: the dynamometer's pointer on the frame's reading 0.788532","ok":true,"x":3.84649756097561,"scalePx":24.390243902439025,"want":0.1577064}
+{"check":"ru 390x844 lever p20: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p20: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p21: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p21: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p21: the dynamometer's pointer on the frame's reading 2.6399888","ok":true,"x":12.877994146341463,"scalePx":24.390243902439025,"want":0.52799776}
+{"check":"ru 390x844 lever p21: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 lever p21: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p22: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p22: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p22: the dynamometer's pointer on the frame's reading 1.573064","ok":true,"x":7.673482926829269,"scalePx":24.390243902439025,"want":0.3146128}
+{"check":"ru 390x844 lever p22: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p22: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever p23: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lever p23: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lever p23: the dynamometer's pointer on the frame's reading 3.0322548","ok":true,"x":14.791486829268292,"scalePx":24.390243902439025,"want":0.60645096}
+{"check":"ru 390x844 lever p23: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lever p23: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lever: the drawn arms and the dynamometer's angle are the frame's at every point","ok":true,"bad":[]}
+{"check":"ru 390x844 pulleys p0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p0: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p0: the dynamometer's pointer on the frame's reading 1.0291199","ok":true,"x":5.488639466666667,"scalePx":26.666666666666686,"want":0.20582398}
+{"check":"ru 390x844 pulleys p0: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 pulleys p0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p1: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p1: the dynamometer's pointer on the frame's reading 1.0291199","ok":true,"x":5.488639466666667,"scalePx":26.666666666666686,"want":0.20582398}
+{"check":"ru 390x844 pulleys p1: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 pulleys p1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p2: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p2: the dynamometer's pointer on the frame's reading 0.60079785","ok":true,"x":2.7002150561797755,"scalePx":22.471910112359552,"want":0.12015957}
+{"check":"ru 390x844 pulleys p2: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 pulleys p2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p3: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p3: the dynamometer's pointer on the frame's reading 0.7512791","ok":true,"x":3.3765352808988762,"scalePx":22.471910112359552,"want":0.15025581999999998}
+{"check":"ru 390x844 pulleys p3: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 pulleys p3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p4: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p4: the dynamometer's pointer on the frame's reading 0.38566686","ok":true,"x":1.4283957777777778,"scalePx":18.51851851851852,"want":0.077133372}
+{"check":"ru 390x844 pulleys p4: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 pulleys p4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p5: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p5: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p5: the dynamometer's pointer on the frame's reading 0.55046959","ok":true,"x":2.038776259259259,"scalePx":18.51851851851852,"want":0.11009391799999999}
+{"check":"ru 390x844 pulleys p5: the weights drawn are the frame's load 100 g","ok":true,"drawn":100,"m":100}
+{"check":"ru 390x844 pulleys p5: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p6: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p6: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p6: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":10.964973333333335,"scalePx":26.666666666666686,"want":0.4111865}
+{"check":"ru 390x844 pulleys p6: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 pulleys p6: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p7: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p7: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p7: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":10.964973333333335,"scalePx":26.666666666666686,"want":0.4111865}
+{"check":"ru 390x844 pulleys p7: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 pulleys p7: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p8: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p8: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p8: the dynamometer's pointer on the frame's reading 1.102402","ok":true,"x":4.954615730337079,"scalePx":22.471910112359552,"want":0.22048040000000002}
+{"check":"ru 390x844 pulleys p8: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 pulleys p8: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p9: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p9: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p9: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":5.630936179775281,"scalePx":22.471910112359552,"want":0.25057666}
+{"check":"ru 390x844 pulleys p9: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 pulleys p9: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p10: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p10: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p10: the dynamometer's pointer on the frame's reading 0.66033808","ok":true,"x":2.4456965925925926,"scalePx":18.51851851851852,"want":0.132067616}
+{"check":"ru 390x844 pulleys p10: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 pulleys p10: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p11: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p11: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p11: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":3.056077037037037,"scalePx":18.51851851851852,"want":0.16502816}
+{"check":"ru 390x844 pulleys p11: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 pulleys p11: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p12: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p12: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p12: the dynamometer's pointer on the frame's reading 3.082745","ok":true,"x":16.44130666666667,"scalePx":26.666666666666686,"want":0.616549}
+{"check":"ru 390x844 pulleys p12: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 390x844 pulleys p12: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p13: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p13: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p13: the dynamometer's pointer on the frame's reading 3.082745","ok":true,"x":16.44130666666667,"scalePx":26.666666666666686,"want":0.616549}
+{"check":"ru 390x844 pulleys p13: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 390x844 pulleys p13: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p14: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p14: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p14: the dynamometer's pointer on the frame's reading 1.6040062","ok":true,"x":7.209016629213483,"scalePx":22.471910112359552,"want":0.32080124}
+{"check":"ru 390x844 pulleys p14: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 390x844 pulleys p14: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p15: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p15: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p15: the dynamometer's pointer on the frame's reading 1.7544875","ok":true,"x":7.885337078651685,"scalePx":22.471910112359552,"want":0.3508975}
+{"check":"ru 390x844 pulleys p15: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 390x844 pulleys p15: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p16: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p16: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p16: the dynamometer's pointer on the frame's reading 0.93500929","ok":true,"x":3.4629973703703705,"scalePx":18.51851851851852,"want":0.187001858}
+{"check":"ru 390x844 pulleys p16: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 390x844 pulleys p16: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys p17: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 pulleys p17: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 pulleys p17: the dynamometer's pointer on the frame's reading 1.099812","ok":true,"x":4.073377777777778,"scalePx":18.51851851851852,"want":0.2199624}
+{"check":"ru 390x844 pulleys p17: the weights drawn are the frame's load 300 g","ok":true,"drawn":300,"m":300}
+{"check":"ru 390x844 pulleys p17: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 pulleys: every piece of the rope vertical at every point","ok":true,"bad":[]}
+{"check":"ru 390x844 incline {}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 incline {}: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 incline {}: the dynamometer's pointer on the frame's reading 0.4953808","ok":true,"x":3.6011369778341646,"scalePx":29.07772750041311,"want":0.1238452}
+{"check":"ru 390x844 incline {}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 390x844 incline {}: the block where the frame puts it","ok":true,"drawn":0.16361548,"frame":0.16361548}
+{"check":"ru 390x844 incline {}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.16361548,"s0":0.05,"s":0.11361548}
+{"check":"ru 390x844 incline {}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,380,98],"n":631,"tLast":2.5199999809265137,"fmax":0.5902940130317067,"tEnd":10,"w":390,"h":120},"t":2.52}
+{"check":"ru 390x844 incline {}: the plot reaches the moment shown","ok":true,"tLast":2.5199999809265137,"t":2.52}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: the dynamometer's pointer on the frame's reading 0.30046985","ok":true,"x":2.184245105097502,"scalePx":29.07772750041311,"want":0.0751174625}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: the block where the frame puts it","ok":true,"drawn":0.17848825,"frame":0.17848825}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.17848825,"s0":0.05,"s":0.12848825}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,380,98],"n":680,"tLast":2.7159998416900635,"fmax":0.5902940130317067,"tEnd":10,"w":390,"h":120},"t":2.72}
+{"check":"ru 390x844 incline {\"angle_deg\":10}: the plot reaches the moment shown","ok":true,"tLast":2.7159998416900635,"t":2.72}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the dynamometer's pointer on the frame's reading 2.7924767","ok":true,"x":13.03374340071588,"scalePx":18.669797174265963,"want":0.698119175}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the block where the frame puts it","ok":true,"drawn":0.14488175,"frame":0.14488175}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.14488175,"s0":0.05,"s":0.094881749}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,380,98],"n":631,"tLast":2.5199999809265137,"fmax":3.1483518752804613,"tEnd":10,"w":390,"h":120},"t":2.52}
+{"check":"ru 390x844 incline {\"angle_deg\":45,\"lb\":\"200.0\"}: the plot reaches the moment shown","ok":true,"tLast":2.5199999809265137,"t":2.52}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: the dynamometer's pointer on the frame's reading 0.32598687","ok":true,"x":2.3688192770362906,"scalePx":29.066437884891357,"want":0.0814967175}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: the block where the frame puts it","ok":true,"drawn":0.16785033,"frame":0.16785033}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: the block at its start s0 plus the frame's travel","ok":true,"drawn":0.16785033,"s0":0.05,"s":0.11785033}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: the plot's samples up to the moment shown","ok":true,"plot":{"plot":[46,18,380,98],"n":631,"tLast":2.5199999809265137,"fmax":0.6184318783814804,"tEnd":10,"w":390,"h":120},"t":2.52}
+{"check":"ru 390x844 incline {\"sf\":\"felt\"}: the plot reaches the moment shown","ok":true,"tLast":2.5199999809265137,"t":2.52}
+{"check":"ru 390x844 lab part 1 position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 1 position 0: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 1 position 0: the dynamometer's pointer on the frame's reading 2.8361218","ok":true,"x":13.826253885365823,"scalePx":24.37528226990431,"want":0.56722436}
+{"check":"ru 390x844 lab part 1 position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 1 position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lab part 1 position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 1 position 1: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 1 position 1: the dynamometer's pointer on the frame's reading 2.8788307","ok":true,"x":14.034462183953249,"scalePx":24.375282269904318,"want":0.57576614}
+{"check":"ru 390x844 lab part 1 position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 1 position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lab part 1 position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 1 position 2: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 1 position 2: the dynamometer's pointer on the frame's reading 3.0139979","ok":true,"x":14.69340991467977,"scalePx":24.375282269904314,"want":0.60279958}
+{"check":"ru 390x844 lab part 1 position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 1 position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lab part 1 position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 1 position 3: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 1 position 3: the dynamometer's pointer on the frame's reading 3.2656745","ok":true,"x":15.92034754782573,"scalePx":24.37528226990432,"want":0.6531349}
+{"check":"ru 390x844 lab part 1 position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 1 position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lab part 1 position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 1 position 4: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 1 position 4: the dynamometer's pointer on the frame's reading 3.6862339","ok":true,"x":17.97059836507805,"scalePx":24.375282269904343,"want":0.73724678}
+{"check":"ru 390x844 lab part 1 position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 1 position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"lever"}
+{"check":"ru 390x844 lab part 1: the dynamometer drawn at each position's angle","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 2 fixed position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 fixed position 0: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 fixed position 0: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":10.964973333333335,"scalePx":26.666666666666686,"want":0.4111865}
+{"check":"ru 390x844 lab part 2 fixed position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 fixed position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 fixed position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 fixed position 1: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 fixed position 1: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":10.964973333333335,"scalePx":26.666666666666686,"want":0.4111865}
+{"check":"ru 390x844 lab part 2 fixed position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 fixed position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 fixed position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 fixed position 2: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 fixed position 2: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":10.964973333333335,"scalePx":26.666666666666686,"want":0.4111865}
+{"check":"ru 390x844 lab part 2 fixed position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 fixed position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 fixed position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 fixed position 3: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 fixed position 3: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":10.964973333333335,"scalePx":26.666666666666686,"want":0.4111865}
+{"check":"ru 390x844 lab part 2 fixed position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 fixed position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 fixed position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 fixed position 4: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 fixed position 4: the dynamometer's pointer on the frame's reading 2.0559325","ok":true,"x":10.964973333333335,"scalePx":26.666666666666686,"want":0.4111865}
+{"check":"ru 390x844 lab part 2 fixed position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 fixed position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 fixed: the rope vertical, s = n·h and the load drawn risen by h at every position","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 2 movable position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 movable position 0: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 movable position 0: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":5.630936179775281,"scalePx":22.471910112359552,"want":0.25057666}
+{"check":"ru 390x844 lab part 2 movable position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 movable position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 movable position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 movable position 1: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 movable position 1: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":5.630936179775281,"scalePx":22.471910112359552,"want":0.25057666}
+{"check":"ru 390x844 lab part 2 movable position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 movable position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 movable position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 movable position 2: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 movable position 2: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":5.630936179775281,"scalePx":22.471910112359552,"want":0.25057666}
+{"check":"ru 390x844 lab part 2 movable position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 movable position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 movable position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 movable position 3: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 movable position 3: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":5.630936179775281,"scalePx":22.471910112359556,"want":0.25057666}
+{"check":"ru 390x844 lab part 2 movable position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 movable position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 movable position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 movable position 4: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 movable position 4: the dynamometer's pointer on the frame's reading 1.2528833","ok":true,"x":5.630936179775281,"scalePx":22.47191011235955,"want":0.25057666}
+{"check":"ru 390x844 lab part 2 movable position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 movable position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 movable: the rope vertical, s = n·h and the load drawn risen by h at every position","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 2 tackle position 0: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 tackle position 0: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 tackle position 0: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":3.056077037037037,"scalePx":18.51851851851852,"want":0.16502816}
+{"check":"ru 390x844 lab part 2 tackle position 0: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 tackle position 0: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 tackle position 1: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 tackle position 1: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 tackle position 1: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":3.056077037037037,"scalePx":18.51851851851852,"want":0.16502816}
+{"check":"ru 390x844 lab part 2 tackle position 1: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 tackle position 1: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 tackle position 2: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 tackle position 2: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 tackle position 2: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":3.056077037037037,"scalePx":18.518518518518533,"want":0.16502816}
+{"check":"ru 390x844 lab part 2 tackle position 2: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 tackle position 2: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 tackle position 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 tackle position 3: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 tackle position 3: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":3.056077037037037,"scalePx":18.518518518518533,"want":0.16502816}
+{"check":"ru 390x844 lab part 2 tackle position 3: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 tackle position 3: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 tackle position 4: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 tackle position 4: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 tackle position 4: the dynamometer's pointer on the frame's reading 0.8251408","ok":true,"x":3.056077037037037,"scalePx":18.518518518518533,"want":0.16502816}
+{"check":"ru 390x844 lab part 2 tackle position 4: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 tackle position 4: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 2 tackle: the rope vertical, s = n·h and the load drawn risen by h at every position","ok":true,"bad":[]}
+{"check":"ru 390x844 lab part 2 fixed, zeroed hanging: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 2 fixed, zeroed hanging: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 2 fixed, zeroed hanging: the dynamometer's pointer on the frame's reading 1.9186394","ok":true,"x":10.232743466666669,"scalePx":26.666666666666686,"want":0.38372788}
+{"check":"ru 390x844 lab part 2 fixed, zeroed hanging: the weights drawn are the frame's load 200 g","ok":true,"drawn":200,"m":200}
+{"check":"ru 390x844 lab part 2 fixed, zeroed hanging: «the plot» offered only on the incline","ok":true,"box":false,"kind":"pulleys"}
+{"check":"ru 390x844 lab part 3: every body inside the canvas, nothing said under the drawing","ok":true,"out":[],"warn":"","problems":[]}
+{"check":"ru 390x844 lab part 3: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 lab part 3: the dynamometer's pointer on the frame's reading 0.24346399","ok":true,"x":1.3491103269777136,"scalePx":22.165254532758045,"want":0.0608659975}
+{"check":"ru 390x844 lab part 3: «the plot» offered only on the incline","ok":true,"box":true,"kind":"incline"}
+{"check":"ru 390x844 lab part 3: the board's length L and its upper end's height H drawn","ok":true,"L":0.9999999999999999,"H":0.5173205080756887}
+{"check":"ru 390x844 watch: no horizontal scroll","ok":true,"sw":390,"iw":390}
+{"check":"ru 390x844 no page error","ok":true,"errs":[]}
+all passed

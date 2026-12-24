@@ -1,0 +1,72 @@
+r00 killed ring axis flipped
+r01 killed ring band x2
+r02 killed ring gap /2
+r03 killed ring bar into rings
+r04 killed ring overlap check off
+r05 killed ring currents swapped
+r06 killed ring cut flag ignored
+r07 killed ring angle deg as rad
+r08 killed lever hole check no radius
+r09 killed lever height x2
+r10 killed lever pin r/2
+r11 killed lever centre anchor = pivot
+r12 killed lever holes from pivot
+r13 BAD-FIND(0) masses disc order
+r14 killed masses disc d not /2
+r15 killed masses n not integer
+r16 BAD-FIND(0) masses hang up
+r17 BAD-FIND(0) pulley hook up
+r18 killed pulley frame_m ignored
+r19 killed rope turn swapped
+r20 killed rope straight length dropped
+r21 killed rope arc length /2
+r22 killed rope length_m unit
+r23 killed rope ends on pulley allowed
+r24 killed rope overlap check off
+r25 BAD-FIND(0) incline thick /2
+r26 killed incline foot at end
+r27 killed incline angle upper 90 incl
+r28 killed incline b y sign
+r29 killed block wheels 0.25/0.75
+r30 killed block top anchor at front
+r31 killed block back anchor at top
+r32 killed block on non-incline allowed
+r33 killed dyn z0 = sc
+r34 killed dyn pad not /2
+r35 killed dyn under threshold
+r36 killed dyn handle anchor mid
+r37 killed dyn major exact equality
+r38 killed dyn last tick dropped
+r39 BAD-FIND(0) dyn state axis ignored
+r40 BAD-FIND(0) dyn default axis down
+r41 killed dyn hook/handle xor off
+r42 killed dyn scale>body check off
+r43 killed dyn handle no shift
+r44 killed dyn major default 10
+r45 killed magnet diameter not /2
+r46 BAD-FIND(0) magnet v sign
+r47 BAD-FIND(0) magnet ignores host axis
+r48 killed magnet host kind check off
+r49 killed coil marks at rout
+r50 killed coil leadTo at tail
+r51 killed coil mark uses n
+r52 killed coil bore not /2
+r53 killed tube anchors swapped
+r54 killed tube bore not /2
+r55 killed shift x sign
+r56 killed need allows zero
+r57 killed bbox uses state-free ext of magnet only
+r58 BAD-FIND(0) layers off
+r59 BAD-FIND(0) draw coil ⊗/⊙ swapped
+r60 BAD-FIND(0) draw rope arcs long way
+r61 BAD-FIND(0) draw ring arrow flipped
+r62 BAD-FIND(0) draw dyn pointer never red
+r63 BAD-FIND(0) draw magnet poles' greys swapped
+r64 BAD-FIND(0) draw magnet z in m as cm
+r65 BAD-FIND(0) draw block s in m as cm
+r66 BAD-FIND(0) draw masses text no hanger
+r67 BAD-FIND(0) draw magnet velocity arrow flipped
+r68 BAD-FIND(0) draw coil current arrow toward terminal
+r69 BAD-FIND(0) draw ring theta deg text in rad
+r70 BAD-FIND(0) draw incline arc other side
+50/50 killed

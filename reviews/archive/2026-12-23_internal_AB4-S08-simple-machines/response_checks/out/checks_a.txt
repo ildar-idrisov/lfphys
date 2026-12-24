@@ -1,0 +1,39 @@
+........................................................................ [ 93%]
+.....                                                                    [100%]
+77 passed in 9.40s
+== registry/checkpoint/restore
+......                                                                   [100%]
+6 passed, 280 deselected in 5.03s
+== registry whole
+........................................................................ [ 46%]
+.............F.......................................................... [ 93%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+_______ test_the_readme_catalogue_is_the_registrys_in_every_language[ru] _______
+
+lang = 'ru'
+
+    @pytest.mark.parametrize("lang", i18n.LANGS)
+    def test_the_readme_catalogue_is_the_registrys_in_every_language(lang):
+        readme = _site_module("readme")
+        f = readme.readme_files()[lang]
+        assert f.is_file(), f"{f.name} is missing (LANGUAGES.md lists {lang})"
+        text = f.read_text(encoding="utf-8")
+        assert text.count(readme.BEGIN) == 1 and text.count(readme.END) == 1, f"{f.name}: the markers of the generated section"
+>       assert readme.apply(text, readme.generate(lang), f.name) == text, \
+            f"{f.name}: the generated section differs from the registry: run python3 site/readme.py"
+E       AssertionError: README.ru.md: the generated section differs from the registry: run python3 site/readme.py
+E       assert '# lfphys\n\n...ar Idrisov.\n' == '# lfphys\n\n...ar Idrisov.\n'
+E         
+E         Skipping 15195 identical leading characters in diff, use -v to show
+E         - .md)**<br>Динамометр рывком показывает больше, когда брусок трогается, а затем дрожит, пока брусок то застревает, то скользит.<br>▷ Смотреть на сайте: [Вверх по наклонной плоскости: дерево по дереву](https://ildar-idrisov.github.io/lfphys/run.html?rec=s08_simple_machines/pulled&lang=ru) · [Вверх по наклонной плоскости: дерево по войлоку](https://ildar-idrisov.github.io/lfphys/run.html?rec=s08_simple_machines/pulled_felt&lang=ru)<br>◎ На сайте: [Наблюдение](https://ildar-idrisov.github.io/lfphys/run.htm...
+E         
+E         ...Full output truncated (418 lines hidden), use '-vv' to show
+
+visualizations/tests/test_site_registry.py:286: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/tests/test_site_registry.py::test_the_readme_catalogue_is_the_registrys_in_every_language[ru]
+1 failed, 153 passed in 30.26s
+== readme --check
+README.ru.md: the generated section differs from the registry (run site/readme.py)
+readme exit 1

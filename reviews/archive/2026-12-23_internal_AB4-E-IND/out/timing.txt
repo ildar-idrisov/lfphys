@@ -1,0 +1,6 @@
+axial_table 1 mm, 501 nodes, wound: 42.4 s; errors {'quadrature_psi': 8.251102856515757e-10, 'quadrature_dpsi': 2.409331133490511e-06, 'interpolation_psi': 6.986231489147787e-10, 'interpolation_dpsi': 1.2853005548763008e-08, 'psi_scale': 0.07270611725008877, 'dpsi_scale': 1.3690427751394423}
+rotation_table n=32 at 66.8 mm: 6.1 s; errors {'interpolation_psi': 6.583943893551103e-12, 'quadrature_psi': 3.604755383079805e-15, 'psi_scale': 0.0124003840549205}
+rotation_table n=64 at 66.8 mm: 10.2 s; errors {'interpolation_psi': 6.938893903907228e-18, 'quadrature_psi': 3.604755383079805e-15, 'psi_scale': 0.0124003840549205}
+wall_drag finite tube one position: 0.29 s, K 1.8830e+00
+generator 562 15 at 20 rev/s, load 10.0 ohm, 8 periods: 4.3 s; last-period current amplitude 67.53 mA; ledger 6.4e-08
+generator 562 15 at 20 rev/s, load 1e-06 ohm, 8 periods: 4.0 s; last-period current amplitude 133.45 mA; ledger 5.9e-07

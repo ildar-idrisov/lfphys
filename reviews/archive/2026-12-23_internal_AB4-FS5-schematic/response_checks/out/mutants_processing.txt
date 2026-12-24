@@ -1,0 +1,66 @@
+s13 killed masses disc order
+s16 killed masses hang up
+s17 killed pulley hook up
+s25 killed incline thick /2
+s39 killed dyn state axis ignored
+s40 killed dyn default axis down
+s46 killed magnet v sign
+s47 killed magnet ignores host axis
+s58 killed layers off
+s59 killed  coil ⊗/⊙ swapped (view)
+s59 killed  coil ⊗/⊙ swapped (paint)
+s60 killed  rope arcs long way (view)
+s60 killed  rope arcs long way (paint)
+s61 killed ring arrow flipped
+s62 killed dyn pointer never red
+s63 killed magnet poles' greys swapped
+s64 killed magnet z in m as cm
+s65 killed block s in m as cm
+s66 killed masses text no hanger
+s67 killed magnet velocity arrow flipped
+s68 killed coil current arrow toward terminal
+s69 killed ring theta deg text in rad
+s70 killed incline arc other side
+p01 killed F-1 dynamometer's full range not in the poses
+p02 killed F-1 travel_m ignored
+p03 killed F-1 placement at rest only
+p04 killed F-1 turns at their ends only
+p05 killed F-1 never the combinations
+p06 killed F-10 a magnet's velocity drawn as a current
+p07 killed F-4 ring: always «away»
+p08 killed F-5 tube's wall at its scale
+p09 killed F-5 tube labelled at its lower end
+p10 killed F-6 the range read as a force
+p11 killed F-7 phi clockwise
+p12 killed F-7 a magnet turning inside a tube accepted
+p13 killed F-8 the rope's sheave index ignored
+p14 killed F-8 the sheaves not moved by d
+p15 killed F-8 overlapping sheaves accepted
+p16 killed F-9 dimension's offset to the right
+p17 killed F-9 along x measures y
+p18 killed F-9 holes numbered from the middle
+p19 killed F-11 the bore's edges at the outer diameter
+p20 killed F-13 a full loop round a sheave passed by
+p21 killed F-14 too many discs accepted
+p22 killed F-14 a block beyond its board's top not said
+p23 killed F-15 the leads' side by round-off
+p24 killed F-15 the layout's side ignored
+p25 killed F-17 a state axis accepted
+p26 killed F-18 a block at rest shows its arrow and 0 m/s
+p27 killed F-18 a shallow board's angle far along the table
+p28 killed F-18 a plain space before the unit
+p29 killed F-19 the felt's thickness ignored
+p30 killed F-19 masses on a block stand vertically
+p31 killed F-12 com_m across downward
+p32 killed F-10 the ring's arrow back on its axis
+p33 killed F-18 the coil's current label toward the coil
+p34 killed paint: a velocity in the accent colour
+p35 killed paint: a text's colour dropped
+p36 killed F-9 along y measures the line
+p37 killed lengthText: mm not scaled
+p38 killed a rope fixed at an anchor too
+p39 killed F-1 extent: the poses' errors not checked at compose
+p40 killed F-1 clipped bodies not checked
+p41 killed F-13 a refused frame: the bodies drawn at rest
+p42 killed F-13 a refused frame not said
+successors: 23/23 killed; processing: 42/42 killed

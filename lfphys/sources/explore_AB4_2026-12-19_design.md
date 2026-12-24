@@ -790,6 +790,75 @@ diode units 630/635/640 nm are an assumption of ±5 nm. (8) Measured: 0.89 MB (d
   (copper Cu-DHP for plumbing tubes, its conductivity from a sheet; *estimate* 41–52 MS/m here), aluminium tube 6060;
   friction coefficients of wood on wood and felt (a read handbook's band).
 
+*Note after the implementation (step E-IND, processed by P-IND after review R-IND, 2026-12-23).*
+`core.em.induction` is built as §4.1 says. Added: the sheet's B_r and the axial dΨ/dz exactly rather than by
+differences; `MagnetCoil` in `theories.approx.induction_circuit` (the core may not import the circuit's elements);
+the reciprocity integral as the second method for any pose; a **diametrically magnetised cylinder**
+(`DiametricCylinder`: K = M × n̂ on its side *and its end faces*, where M is tangential and the current is not
+zero) for §4.2's generator; **Lenz's rings** (the ring on a pivoted bar the moving body, the magnet on a hand's
+prescribed path, the tilted pose exact, the ledger in the lab frame) (`lfphys/sources/induction_2026-12-23.md`).
+
+**Tests.** All of §4.1's tests are met: Maxwell's M 10⁻⁹; `square_mutual` 10⁻⁷; the solenoid with its r⁴ term
+2·10⁻⁶; the dipole limit within 3·10⁻³ at 0.5–0.8 m; ∫ε dt = −ΔΨ 10⁻⁵; the ledgers 10⁻⁸; the thin- and thick-wall
+dipole forms; the published fall: Levin et al. 2006 (the conductivity each case implies, 46.4 / 51.5 / 57.6 MS/m, and
+the order of one, two and three magnets). Mutants: the review's 34 of 34, E-IND's 26 of 26, the processing's 29 of 30 (the survivor equivalent).
+
+**(C), (L), (P) reproduced** to within 0.15 % (the prototype's finite differences: the design's K/σ grid gives
+−3.3·10⁻⁴). **Wound vs square turns** (§6 row 8): +0.12 to +0.15 % in Ψ(0).
+
+**[error in earlier] (G).** For the device §4.2 describes (a diametric Ø15 × 30 spinning about its own axis at the
+coil's face + 10 mm + its radius) the cosine is exact and the place is clear of the casing, but the axial magnet's
+flux taken for it is 9.3 % (562 15) / 8.8 % (562 13) high: the EMF amplitudes are 0.67 / 2.66 V (562 15, 5 / 20
+rev/s; the table's 0.73 / 2.91 V) and 0.17 / 0.68 V (562 13), into a short 0.28 / 1.02 A (562 13; the table's 0.30 /
+1.11 A). A magnet tumbling about a diameter is a different bench (not a cosine; it would strike the casing at this
+place).
+
+**[error in earlier] The 15 × 2 tube** cannot take a Ø12 magnet and is not in the EN 1057 catalogue read. The
+15 × 1.5 tube takes the Ø10 × 20 magnet.
+
+**Data** (§9 Q8): N42 B_r 1.29–1.32 T (supermagnete), 1.30/1.33 T (Eclipse); the axial Ø15 × 30 mm magnet from ALB
+Materials, 39.761 g (nominal); a diametric Ø15 × 30 not yet found at a seller; Cu-DHP 43–49.3 MS/m (DKI, Aurubis,
+Wieland, CDA); EN AW-6060 31–38 MS/m.
+
+*Note after the implementation (step E-RIG and its review R-RIG, 2026-12-23).* `core.mechanics.rigid`,
+`core.data_friction` and `theories.models.instruments_mechanical` are built (`lfphys/sources/rigid_2026-12-23.md`;
+review `reviews/archive/2026-12-23_internal_AB4-E-RIG/`): the pivot's friction as the friction circle of a pin (ρ =
+rμ/√(1+μ²) for a line contact; a run-in bearing ×4/π, a fitted pin ×π/2: idealisations, none a bound), the lever's band
+and its motion stopping in the band, sheaves with mass, inertia and axle friction in any rope geometry, the fixed and
+movable pulley (also pulled at an angle), n + n tackles and the Atwood machine, the incline's steady pulls, and the
+block dragged through the dynamometer's spring along the board or at an angle above it, with stick and slip as events;
+every function against a closed form or a second method (the stick–slip period within 3·10⁻¹² of its closed form, the
+ledgers within 10⁻¹¹; the review's 50 and the processing's 56 mutants caught where they apply, the builder's 37 too but one now equivalent).
+§4.3's numbers: the movable pulley's 0.7358 N / 66.7 % and 96.2 % and the incline's efficiencies reproduced; [neutral]
+«63.3 % with 5 % axle loss» is the end of the estimate 0–5 %: with LD 340 911's 4 mm plug pin taken as the journal and μ
+0.2–0.4 (both assumed) the axle adds +1.05 to +2.52 % at 50 g (66.0–65.0 %); [neutral] the lever's ±1.00 mm lies within
+the contacts' ±0.981 (line) to ±1.540 mm (fitted). Data read: LD's precision dynamometers 314 141 / 314 161 (±0.5 % of
+the maximum, 10 cm scale, zero slide up to +2 cm; zeroed as used), FIPI's school dynamometers (4 N in the 2015 frontal
+kits, 1 N and 5 N in 2026, the tasks' ±0.1 N = the textbook's ±0.05 N plus half a division), LD's lever, pulleys,
+weights and trolleys, PASCO's wood-and-felt block; [weakens] wood on wood and wood on felt from one class measurement of
+both (0.28/0.17 and 0.29/0.22, felt the rougher; no method or spread printed), the wood band from every value read
+(0.25–0.62 / 0.17–0.48), the felt band assumed; no maker's scale length, moving masses, pulley masses or rolling
+resistance (assumptions with bands). [useful] For W08: the dynamometer's peak at the start lies k(A − Δ) above the
+start's reading (+18 % at 5 cm/s for 110 g on wood), the block slides by itself from 20° on both surfaces, a dynamometer
+zeroed hanging reads low by w held horizontally, and both slanted ways (a movable pulley pulled at an angle, the drag at
+an angle above the board) are computed.
+
+*Note after the implementation (step F-S5 and the processing of its review, 2026-12-23).* The schematic's kinds are
+built in `schematic.js` as F-S4's were, for both worlds of AB4-c, not only S31's three: the circuit element `coil` (LD's
+coil in section, ⊗/⊙ by its winding sense and the current computed) and eleven bodies without pins — `magnet` (turned
+by the frame's `phi` for the generator), `tube`, `ring_bar`, `lever`, `masses`, `pulley` (or a block of sheaves for the
+2 + 2 tackle), `rope`, `incline` (wood or felt), `block`, `dynamometer` and `dimension` (the Lab's arms, h and l) — each
+drawn from the world's sizes in metres at the layout's `scale.m` and its pose from the frame's `state.bodies` (angles in
+radians), the drawing placed over every body's stated travel (`travel_m`, `travel_rad`) and every dynamometer's full
+range, so the frames' motion stays on the canvas (`visualizations/RULES.md` «AB4-c's bodies»). Lenz's rings are seen
+from above (the ring's current said as flowing on its top away from or toward the pivot); the magnet's poles are greys
+with letters (NdFeB is plated; LD/UK and Russian school colours disagree). Every text, arrow, glyph and colour a student
+reads is decided by the pure `bodyView` and pinned by Node tests (the review's 71 mutants and their successors, F-S5's
+42 and the processing's 42 all killed); the existing circuit worlds draw pixel for pixel as before. The engine's angle
+conventions (E-RIG's `Pull.direction`, `Tackle.pull_angle`, `Incline.steady_pull`, `Bar.com`, E-IND's
+`rotation_table` θ) are mapped onto the schematic's in RULES' table; the worlds W31 and W08 apply it. The design's 0.5
+agent-day covered S31's kinds; S08's were added in the same step because nothing drew them.
+
 ### 4.2 `s31_induction` “Electromagnetic induction: Faraday's experiments, Lenz's rule, the generator”
 
 **The bench.** LD's coils 562 13, 14, 15 (the engine's printed N, R, L and EX4's winding geometry: a square bore of
@@ -828,6 +897,26 @@ comparison). Part 2 “EMF and the rate of change of flux” (FRP 11 demonstrati
 the drop's unequal lobes (×1.45 from 10 cm). Part 3 “Magnetic braking” (Lenz): the fall time over 1 m against the tube;
 the ways: the dipole formula for a long magnet (3.6 × off), the plastic tube's free fall.
 
+*Note after the implementation (steps W31 and P-31, 2026-12-23/24).* `s31_induction` is built as §4.2 says on E-IND's
+engine, with these changes. (1) [error in earlier] The generator's magnet: no seller of a diametric Ø15 × 30 mm N42
+was found; the bench spins ALB Materials' ALB-D8X0DIA (12.7 × 25.4 mm, diametric N42), so (G) is recomputed for it: Ψ₀
+13.665 / 3.460 mWb, 0.43 / 0.86 / 1.72 V (562 15) and 0.11 / 0.22 / 0.43 V (562 13) at 5 / 10 / 20 rev/s; the loads
+are open, 10 Ω with the 87V's mA input and a short through its A input (632 mA, 1.00 mN·m for 562 13 at 20 rev/s); at
+these frequencies the 87V's manual gives its AC readings no accuracy, which the bench says. (2) [error in earlier] The
+tubes are E-IND's: copper 15 × 1.0 and 15 × 1.5 (no 15 × 2), Lemvigh-Müller's aluminium 15 × 1.0, RS PRO's acrylic 22
+× 16; the Ø12 magnet is refused in the 12.0 mm bore. (3) The closed circuit is the 87V's mA input (1.8 Ω), not a
+short: 12.11 / 36.31 / 119.7 mA in 562 15 at 0.1 / 0.3 / 1.0 m/s; the open circuit is the scope and the 87V's volts (5
+MΩ). (4) Reproduced [useful]: the display's 96 / 81 / 49 % (on the 87V's MIN MAX, the first lobe; the second lobe's
+MAX reads 76 / 30 % at 0.3 / 1.0 m/s), the lobe's area at every speed (72.49 mV·s), the drop's ×1.447, the dipole's
+×3.7 for Ø10 × 20 (×3.9 in 15 × 1.5, ×1.4 for Ø12 × 12). (5) [error in earlier, processed by P-31] Lenz's rings are
+Labbox's device as its photograph shows it: one strip with the rings curled under its ends, the arm 52.5 mm (the
+printed 160 mm read as the overall length), I = 535 g·cm² (1067 at skale.ru's 75 mm); the ring pushed away has turned
+the bar 4.6° (0.2 m/s) or 1.0° (1.0 m/s) when the hand stops, and the bar coasts on to 51° in 10 s, braked by the
+ring's own current; pulled out it follows to −31.5°, where the computed table ends: the size of the turn is a
+hypothesis until a real bar is weighed. (6) Lab work has a fourth part (the drop's lobes, §4.2's «Part 2» second way)
+on its own atlas; part 4 «Magnetic braking» is on Explore «Pipe»'s atlas. (7) Budget: 3.46 MB and 295 s of CPU against
+§5's 1.89 MB and 1.09 h (the tables made once offline, ~6 min, as S46's).
+
 ### 4.3 `s08_simple_machines` “Simple machines: the lever, pulleys and the inclined plane”
 
 **The bench.** A lever bar with holes (its mass and the pivot pin's radius from a maker's sheet, step W08), slotted
@@ -851,6 +940,29 @@ friction) and wavers (stick–slip), computed with the dynamometer's own spring)
 the lever's own weight with the pivot off centre, the pulley's mass forgotten (η 66.7 % read as «friction»), the
 dynamometer read at the jerk of the start (static friction), the incline's height and length taken from the board's
 ends rather than the block's path.
+
+*Note (E-RIG/R-RIG, 2026-12-23):* with the read friction (0.28/0.17 wood, 0.29/0.22 felt)
+the block slides by itself at 20°, 30° and 45° on both surfaces: the bench holds it with the dynamometer's spring
+(`Incline.drag`'s default start).
+
+*Note after the implementation (steps W08 and P-08, 2026-12-23/24).* S08 is built as §4.3 with these changes. (1)
+[useful] The lever is 3B Scientific's 1008539 (1 m, 0.458 kg, 21 holes 50 mm apart, a ball bearing fastened in any
+hole), whose own sheet asks for the arm's weight with the bearing in the last hole: the design's «pivot off centre» on
+a real kit; the bearing's starting torque assumed (2 mN·m, band 0–5). (2) [neutral] The lever's grid is load {100,
+200 g} × arm {0.10, 0.15, 0.20, 0.25, 0.30, 0.40 m} × the bearing {middle, last hole} (24); Lab part 1 an axis over
+the dynamometer's angle (0–40°). (3) [neutral] «Pulleys» is {fixed, movable, 2 + 2} × load {100, 200, 300 g: FIPI's
+three} × pulley mass {20, 50 g} = 18 (the design's 24 had a fourth load no kit of the bench has); the 2 + 2 tackle is
+four LD 340 911, drawn as one movable block of two sheaves; each pulley's mass is split into a 10 g sheave (5–20 g) and
+its frame, which hangs on the movable sheave's axle (review R-W08 F-6). (4) [useful] Every way of §4.3 computed on the
+built atlas and quoted as the instruments read (STATUS V60 (ad)): F at φ with F·l·cos φ constant within the reading;
+the arm's own moment 2.23 N·m as an intercept; the pulley's mass read as «friction» (0.8 N: 61 % read, 65.3 % run: the
+axle takes 2.1 %; the design's 0.7358 N / 66.7 % for a 50 g pulley without the axle's friction and without the frame on
+the axle); the jerk (η 68.8 % against 78.6 %); the board's ends (+11.3 % at 10°); plus two of the zero (η 109 % over a
+fixed pulley; along a 10° board 0.3 against 0.4 N, 63.7 % against 47.8 %). (5) [neutral] §4.3's «Incline» with the
+read friction: 50.9–85.5 % (wood), 44.5–82.0 % (felt), against the design's 41.4–80.0 % for μ 0.25; the block slides
+down by itself from 20° (above 15.6°), held by the spring; at 10° it holds by itself and the spring carries only the
+dynamometer's parts. (6) [weakens] With the 110 g block alone the school 4 N does not resolve felt from wood (0.7 N on
+both at 30°). (7) Budget: 2.23 MB and 18 s of CPU against §5's 1.12 MB and 0.04 h.
 
 ---
 

@@ -1,0 +1,9 @@
+36.43 deg, 110 g, k 40.0: k u0 - W_t + F_s = 5.551e-17 N; first events [('slip', 0.3472), ('stick', 0.6134), ('slip', 0.7002), ('stick', 0.9665)]; x at 0.05/0.1/0.2 s [np.float64(0.0), np.float64(0.0), np.float64(0.0)] mm; the hand at 0.2 s: 10 mm
+45.0 deg, 110 g, k 40.0: k u0 - W_t + F_s = 5.551e-17 N; first events [('slip', 0.3051), ('stick', 0.5781), ('slip', 0.6544), ('stick', 0.9273)]; x at 0.05/0.1/0.2 s [np.float64(0.0), np.float64(0.0), np.float64(0.0)] mm; the hand at 0.2 s: 10 mm
+30.0 deg, 110 g, k 40.0: k u0 - W_t + F_s = 0.000e+00 N; first events [('slip', 0.3737), ('stick', 0.636), ('slip', 0.7295), ('stick', 0.9918)]; x at 0.05/0.1/0.2 s [np.float64(0.0), np.float64(0.0), np.float64(0.0)] mm; the hand at 0.2 s: 10 mm
+45.0 deg, 250 g, k 50.0: k u0 - W_t + F_s = 0.000e+00 N; first events [('slip', 0.5547), ('stick', 0.8979)]; x at 0.05/0.1/0.2 s [np.float64(0.0), np.float64(0.0), np.float64(0.0)] mm; the hand at 0.2 s: 10 mm
+school 4 N, 45 deg, 110 g wood: events [('slip', 0.3051), ('stick', 0.578), ('slip', 0.6543), ('stick', 0.9272)]; reading [np.float64(0.438), np.float64(0.488), np.float64(0.538), np.float64(0.588), np.float64(0.638), np.float64(0.688), np.float64(0.738), np.float64(0.788), np.float64(0.838)] N at [np.float64(0.0), np.float64(0.025), np.float64(0.05), np.float64(0.075), np.float64(0.1), np.float64(0.125), np.float64(0.15), np.float64(0.175), np.float64(0.2)] s
+36.43 deg: extension0 one ulp larger: events []
+45.0 deg: extension0 one ulp larger: events []
+sweep 22-80 deg (step 0.37) x 4 masses x 3 springs: 0 of 1884 runs start by sliding DOWN at t = 0 (k u0 - W_t one ulp below -F_s); the deepest backward slide 0.00 mm at None
+first ten: 

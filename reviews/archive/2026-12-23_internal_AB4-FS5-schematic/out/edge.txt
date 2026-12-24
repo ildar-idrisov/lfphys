@@ -1,0 +1,15 @@
+centre y 20 s -1: sweep 0 length 200 (straight 200)
+centre y 20.000001 s -1: sweep 6.283185287179586 length 325.66370614359175 (straight 200)
+centre y 19.999999 s -1: sweep 1.999999987845058e-8 length 200 (straight 200)
+centre y -20 s 1: sweep 0 length 200 (straight 200)
+centre y 20 s 1: sweep 0.7895822393995235 length 215.79164478799044 (straight 200)
+quarter turn: sweep 90.000000°, length 231.41592653589794 vs 231.41592653589794
+block s 0.7 on a 0.5 m board: drawn (no refusal, no flag): back corner 650.9,-258.2
+magnet in ring_bar: refused: schematic: M is in Rb, not a tube or a coil
+Ø12 magnet in a 15 × 2 mm tube (bore 11 mm): refused: schematic: M (diameter 0.012 m) does not fit T's bore 0.011 m
+10 × 8 mm discs on a 60 mm rod: stack top -24.0 px, the loop at 0 px: the stack rises above the hanger's loop (accepted)
+coil axis 90, terminals symmetric about the axis line: side 1
+coil axis -90, terminals symmetric about the axis line: side 1
+coil axis 0, terminals symmetric about the axis line: side 1
+coil axis 180, terminals symmetric about the axis line: side 1
+coil axis 270, terminals symmetric about the axis line: side 1

@@ -1,0 +1,12 @@
+== the design's (G) device read as a diametrically magnetised Ø15 × 30 spinning about its own axis (normal to the coil's axis); the flux is Psi_zz cos(theta) exactly (by the mirror symmetry the M_y part links nothing)
+   562_15 (N 1000, p 22.908 mm, t 9.163 mm), centre 52.5 mm: axial magnet Psi 23.1558 (charges 23.1558) mWb; diametric: axis along x (a side) 21.1885; axis along x (a side) M_perp 0.0000; axis along a diagonal 21.2073; axis along a diagonal M_perp 0.0000
+      5 rev/s, axis along x (a side): EMF amplitude 665.66 mV (design 727.46 = axial Psi omega; ratio 0.9150); into a short 69.58 mA
+      5 rev/s, axis along a diagonal: EMF amplitude 666.25 mV (design 727.46 = axial Psi omega; ratio 0.9159); into a short 69.64 mA
+      20 rev/s, axis along x (a side): EMF amplitude 2662.62 mV (design 2909.85 = axial Psi omega; ratio 0.9150); into a short 253.05 mA
+      20 rev/s, axis along a diagonal: EMF amplitude 2664.98 mV (design 2909.85 = axial Psi omega; ratio 0.9159); into a short 253.27 mA
+   562_13 (N 250, p 22.908 mm, t 10.519 mm), centre 52.5 mm: axial magnet Psi 5.8467 (charges 5.8467) mWb; diametric: axis along x (a side) 5.3748; axis along x (a side) M_perp 0.0000; axis along a diagonal 5.3793; axis along a diagonal M_perp 0.0000
+      5 rev/s, axis along x (a side): EMF amplitude 168.85 mV (design 183.68 = axial Psi omega; ratio 0.9193); into a short 279.57 mA
+      5 rev/s, axis along a diagonal: EMF amplitude 168.99 mV (design 183.68 = axial Psi omega; ratio 0.9201); into a short 279.81 mA
+      20 rev/s, axis along x (a side): EMF amplitude 675.42 mV (design 734.72 = axial Psi omega; ratio 0.9193); into a short 1022.39 mA
+      20 rev/s, axis along a diagonal: EMF amplitude 675.98 mV (design 734.72 = axial Psi omega; ratio 0.9201); into a short 1023.23 mA
+total 2 s

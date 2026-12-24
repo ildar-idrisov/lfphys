@@ -1,0 +1,9 @@
+......................................                                   [100%]
+============================= slowest 6 durations ==============================
+51.07s call     visualizations/s31_induction/tests/test_s31_induction.py::test_no_text_has_an_unfilled_place
+31.72s call     visualizations/s31_induction/tests/test_s31_induction.py::test_lenz_rings_signs_and_the_cut_ring
+22.56s call     visualizations/s31_induction/tests/test_s31_induction.py::test_the_generator_s_reading_says_it_has_no_accuracy
+17.15s call     visualizations/s31_induction/tests/test_s31_induction.py::test_the_bar_coasts_after_the_hand_s_stop
+13.57s call     visualizations/s31_induction/tests/test_s31_induction.py::test_generator_amplitudes_and_the_motor_s_power
+10.54s call     visualizations/s31_induction/tests/test_s31_induction.py::test_the_generator_s_frames_balance_in_their_units[r10]
+38 passed in 197.61s (0:03:17)

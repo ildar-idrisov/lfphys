@@ -1,0 +1,27 @@
+== B_r of the cylinder: engine (end loops) vs charge model H (discs, Gauss-Legendre)
+   (r 6.5, z 0.0) mm: engine +0.000000000e+00 T, charges -8.493238334e-16 T
+   (r 6.5, z 7.0) mm: engine +3.413371504e-01 T, charges +3.413371504e-01 T
+   (r 7.5, z 5.5) mm: engine +2.599881385e-01 T, charges +2.599881385e-01 T
+   (r 7.0, z -20.0) mm: engine -1.423732482e-02 T, charges -1.423732482e-02 T
+   (r 10.0, z 30.0) mm: engine +4.075699277e-03 T, charges +4.075699277e-03 T
+   (r 3.0, z 9.0) mm: engine +1.070658933e-01 T, charges +1.070658933e-01 T
+== ring: GMD limits
+   square: 0.447049 (classic 0.447049)
+   thin strip 1 x 0.01: g = 0.225454 (limit e^-3/2 = 0.223130)
+   thin strip 1 x 0.001: g = 0.223364 (limit e^-3/2 = 0.223130)
+   circle b=1: 0.778801 (e^-1/4 0.778801)
+   ring a 25 mm, wire b 1 mm: engine 111.4737 nH; Rosa mu0 a (ln(8a/b) - 7/4) 111.4737 nH
+== M1 charge model vs engine: 562 15 (square, N 1000), magnet Ø15 × 30 Br 1.30, on the axis
+   z    0.0 mm: charges 72.6203267 mWb (winding x1.3: 72.6203267, discs x1.5: 72.6203267); engine 72.6203259; rel diff -1.14e-08
+   z   20.0 mm: charges 63.0874435 mWb (winding x1.3: 63.0874435, discs x1.5: 63.0874435); engine 63.0874439; rel diff +6.35e-09
+   z   36.0 mm: charges 43.5310357 mWb (winding x1.3: 43.5310357, discs x1.5: 43.5310357); engine 43.5310360; rel diff +6.60e-09
+   z   52.5 mm: charges 23.1558138 mWb (winding x1.3: 23.1558138, discs x1.5: 23.1558138); engine 23.1558138; rel diff -8.02e-13
+   z   66.8 mm: charges 12.4290317 mWb (winding x1.3: 12.4290317, discs x1.5: 12.4290317); engine 12.4290317; rel diff +2.90e-13
+   z  120.0 mm: charges 2.0781756 mWb (winding x1.3: 2.0781756, discs x1.5: 2.0781756); engine 2.0781756; rel diff -1.67e-15
+   z  -36.0 mm: charges 43.5310357 mWb (winding x1.3: 43.5310357, discs x1.5: 43.5310357); engine 43.5310360; rel diff +6.60e-09
+   dPsi/dz by Richardson of central differences on the charge model vs dlinkage_dz:
+   z   36.0 mm: charges -1.3660820 Wb/m, engine -1.3660817, rel diff -2.71e-07
+   z  -36.0 mm: charges 1.3660820 Wb/m, engine 1.3660817, rel diff -2.71e-07
+   z   52.5 mm: charges -0.9987683 Wb/m, engine -0.9987683, rel diff +9.58e-10
+   z   10.0 mm: charges -0.4741594 Wb/m, engine -0.4741625, rel diff +6.51e-06
+total 15 s

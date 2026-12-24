@@ -1,0 +1,317 @@
+ok   s31_coil en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 43.1 mA from 87V to 87V
+       · 87V mA: 43.1 mA from L to L
+       · M: z = −4.5 cm, v = 0.3 m/s
+ok   s31_coil ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 43,1 мА от 87V к 87V
+       · 87V мА: 43,1 мА от L к L
+       · M: z = −4,5 см, v = 0,3 м/с
+ok   s31_coil ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 43,1 мА от 87V к 87V
+       · 87V мА: 43,1 мА от L к L
+       · M: z = −4,5 см, v = 0,3 м/с
+ok   s31_coil en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 43.1 mA from 87V to 87V
+       · 87V mA: 43.1 mA from L to L
+       · M: z = −4.5 cm, v = 0.3 m/s
+ok   s31_rings en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: turned by −4.58°
+       · Lenz (1): 1.8 A, on the ring's top away from the pivot
+       · Lenz (2): 0 A
+       · M: z = 7 cm, v = −0.5 m/s
+ok   s31_rings ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: поворот на −4,58°
+       · Lenz (1): 1,8 А, по верху кольца от точки опоры
+       · Lenz (2): 0 А
+       · M: z = 7 см, v = −0,5 м/с
+ok   s31_rings ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: поворот на −4,58°
+       · Lenz (1): 1,8 А, по верху кольца от точки опоры
+       · Lenz (2): 0 А
+       · M: z = 7 см, v = −0,5 м/с
+ok   s31_rings en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: turned by −4.58°
+       · Lenz (1): 1.8 A, on the ring's top away from the pivot
+       · Lenz (2): 0 A
+       · M: z = 7 cm, v = −0.5 m/s
+ok   s31_pipes en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · 15 × 1: tube (copper), 1 m long, bore 13 mm
+       · Tp: tube (plastic), 1 m long, bore 13 mm
+       · M1: z = −42 cm, v = 0.042 m/s
+       · M2: z = 30 cm, v = 3.1 m/s
+ok   s31_pipes ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · 15 × 1: труба (медь), длина 1 м, внутренний диаметр 13 мм
+       · Tp: труба (пластик), длина 1 м, внутренний диаметр 13 мм
+       · M1: z = −42 см, v = 0,042 м/с
+       · M2: z = 30 см, v = 3,1 м/с
+ok   s31_pipes ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · 15 × 1: труба (медь), длина 1 м, внутренний диаметр 13 мм
+       · Tp: труба (пластик), длина 1 м, внутренний диаметр 13 мм
+       · M1: z = −42 см, v = 0,042 м/с
+       · M2: z = 30 см, v = 3,1 м/с
+ok   s31_pipes en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · 15 × 1: tube (copper), 1 m long, bore 13 mm
+       · Tp: tube (plastic), 1 m long, bore 13 mm
+       · M1: z = −42 cm, v = 0.042 m/s
+       · M2: z = 30 cm, v = 3.1 m/s
+ok   s08_lever en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lever: tilted by 2.01°
+       · W1: 110 g on its hanger
+       · W2: 160 g on its hanger
+       · F: reads 0.92 N
+       · l₁: 25 cm
+ok   s08_lever ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lever: наклон 2,01°
+       · W1: 110 г на подвесе
+       · W2: 160 г на подвесе
+       · F: показывает 0,92 Н
+       · l₁: 25 см
+ok   s08_lever ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lever: наклон 2,01°
+       · W1: 110 г на подвесе
+       · W2: 160 г на подвесе
+       · F: показывает 0,92 Н
+       · l₁: 25 см
+ok   s08_lever en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lever: tilted by 2.01°
+       · W1: 110 g on its hanger
+       · W2: 160 g on its hanger
+       · F: reads 0.92 N
+       · l₁: 25 cm
+ok   s08_pulleys en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: fixed pulley, radius 2.5 cm
+       · movable: movable pulley, radius 2.5 cm
+       · R: rope, 49 cm long
+       · W: 110 g on its hanger
+       · F: reads 0.736 N
+ok   s08_pulleys ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: неподвижный блок, радиус 2,5 см
+       · movable: подвижный блок, радиус 2,5 см
+       · R: нить, длина 49 см
+       · W: 110 г на подвесе
+       · F: показывает 0,736 Н
+ok   s08_pulleys ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: неподвижный блок, радиус 2,5 см
+       · movable: подвижный блок, радиус 2,5 см
+       · R: нить, длина 49 см
+       · W: 110 г на подвесе
+       · F: показывает 0,736 Н
+ok   s08_pulleys en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: fixed pulley, radius 2.5 cm
+       · movable: movable pulley, radius 2.5 cm
+       · R: rope, 49 cm long
+       · W: 110 g on its hanger
+       · F: reads 0.736 N
+ok   s08_incline en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: board 80 cm at 30° to the table, its surface wood
+       · I2: board 80 cm at 10° to the table, its surface wood
+       · block: 25 cm along the board, moving at 0.05 m/s
+       · D: reads 1.21 N
+       · cart: 30 cm along the board, moving at −0.2 m/s
+       · D2: 5.3 N: beyond its range 0 … 4 N
+ok   s08_incline ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: доска 80 см под углом 30° к столу, поверхность: дерево
+       · I2: доска 80 см под углом 10° к столу, поверхность: дерево
+       · block: 25 см вдоль доски, скорость 0,05 м/с
+       · D: показывает 1,21 Н
+       · cart: 30 см вдоль доски, скорость −0,2 м/с
+       · D2: 5,3 Н: за пределом шкалы 0 … 4 Н
+ok   s08_incline ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: доска 80 см под углом 30° к столу, поверхность: дерево
+       · I2: доска 80 см под углом 10° к столу, поверхность: дерево
+       · block: 25 см вдоль доски, скорость 0,05 м/с
+       · D: показывает 1,21 Н
+       · cart: 30 см вдоль доски, скорость −0,2 м/с
+       · D2: 5,3 Н: за пределом шкалы 0 … 4 Н
+ok   s08_incline en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: board 80 cm at 30° to the table, its surface wood
+       · I2: board 80 cm at 10° to the table, its surface wood
+       · block: 25 cm along the board, moving at 0.05 m/s
+       · D: reads 1.21 N
+       · cart: 30 cm along the board, moving at −0.2 m/s
+       · D2: 5.3 N: beyond its range 0 … 4 N
+ok   dropA en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 20 mA from 87V to 87V
+       · 87V: 20 mA from L to L
+       · M: z = 20 cm, v = −0.4 m/s
+ok   dropA ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 20 мА от 87V к 87V
+       · 87V: 20 мА от L к L
+       · M: z = 20 см, v = −0,4 м/с
+ok   dropA ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 20 мА от 87V к 87V
+       · 87V: 20 мА от L к L
+       · M: z = 20 см, v = −0,4 м/с
+ok   dropA en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 15: 20 mA from 87V to 87V
+       · 87V: 20 mA from L to L
+       · M: z = 20 cm, v = −0.4 m/s
+ok   hangB en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · F: 4.91 N: beyond its range 0 … 4 N
+       · W: 500 g on its hanger
+ok   hangB ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · F: 4,91 Н: за пределом шкалы 0 … 4 Н
+       · W: 500 г на подвесе
+ok   hangB ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · F: 4,91 Н: за пределом шкалы 0 … 4 Н
+       · W: 500 г на подвесе
+ok   hangB en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · F: 4.91 N: beyond its range 0 … 4 N
+       · W: 500 g on its hanger
+ok   tackleC en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: fixed block, pulleys: 2, radius 2 cm
+       · movable: movable block, pulleys: 2, radius 2 cm
+       · R: rope, 84 cm long
+       · W: 210 g on its hanger
+       · F: reads 0.6 N
+ok   tackleC ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: неподвижная обойма, блоков: 2, радиус 2 см
+       · movable: подвижная обойма, блоков: 2, радиус 2 см
+       · R: нить, длина 84 см
+       · W: 210 г на подвесе
+       · F: показывает 0,6 Н
+ok   tackleC ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: неподвижная обойма, блоков: 2, радиус 2 см
+       · movable: подвижная обойма, блоков: 2, радиус 2 см
+       · R: нить, длина 84 см
+       · W: 210 г на подвесе
+       · F: показывает 0,6 Н
+ok   tackleC en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · fixed: fixed block, pulleys: 2, radius 2 cm
+       · movable: movable block, pulleys: 2, radius 2 cm
+       · R: rope, 84 cm long
+       · W: 210 g on its hanger
+       · F: reads 0.6 N
+ok   leverD en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: tilted by 17.2°
+       · W: 210 g on its hanger
+       · F: reads 1.53 N
+ok   leverD ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: наклон 17,2°
+       · W: 210 г на подвесе
+       · F: показывает 1,53 Н
+ok   leverD ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: наклон 17,2°
+       · W: 210 г на подвесе
+       · F: показывает 1,53 Н
+ok   leverD en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: tilted by 17.2°
+       · W: 210 g on its hanger
+       · F: reads 1.53 N
+ok   ringsF en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: turned by 0°
+       · Lenz (1): 900 mA, on the ring's top toward the pivot
+       · Lenz (2): 0 A
+       · M: z = 0 cm, v = 0.5 m/s
+ok   ringsF ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: поворот на 0°
+       · Lenz (1): 900 мА, по верху кольца к точке опоры
+       · Lenz (2): 0 А
+       · M: z = 0 см, v = 0,5 м/с
+ok   ringsF ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: поворот на 0°
+       · Lenz (1): 900 мА, по верху кольца к точке опоры
+       · Lenz (2): 0 А
+       · M: z = 0 см, v = 0,5 м/с
+ok   ringsF en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: turned by 0°
+       · Lenz (1): 900 mA, on the ring's top toward the pivot
+       · Lenz (2): 0 A
+       · M: z = 0 cm, v = 0.5 m/s
+ok   inclI en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: board 80 cm at 5° to the table, its surface wood
+       · block: 65 cm along the board, moving at 0 m/s
+       · F: reads 0.8 N
+ok   inclI ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: доска 80 см под углом 5° к столу, поверхность: дерево
+       · block: 65 см вдоль доски, скорость 0 м/с
+       · F: показывает 0,8 Н
+ok   inclI ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: доска 80 см под углом 5° к столу, поверхность: дерево
+       · block: 65 см вдоль доски, скорость 0 м/с
+       · F: показывает 0,8 Н
+ok   inclI en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: board 80 cm at 5° to the table, its surface wood
+       · block: 65 cm along the board, moving at 0 m/s
+       · F: reads 0.8 N
+ok   pipesP en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Cu: tube (copper), 1 m long, bore 13 mm
+       · Al: tube (aluminium), 1 m long, bore 13 mm
+       · M1: z = −30 cm, v = 0.05 m/s
+       · M2: z = 10 cm, v = 0.1 m/s
+ok   pipesP ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Cu: труба (медь), длина 1 м, внутренний диаметр 13 мм
+       · Al: труба (алюминий), длина 1 м, внутренний диаметр 13 мм
+       · M1: z = −30 см, v = 0,05 м/с
+       · M2: z = 10 см, v = 0,1 м/с
+ok   pipesP ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Cu: труба (медь), длина 1 м, внутренний диаметр 13 мм
+       · Al: труба (алюминий), длина 1 м, внутренний диаметр 13 мм
+       · M1: z = −30 см, v = 0,05 м/с
+       · M2: z = 10 см, v = 0,1 м/с
+ok   pipesP en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Cu: tube (copper), 1 m long, bore 13 mm
+       · Al: tube (aluminium), 1 m long, bore 13 mm
+       · M1: z = −30 cm, v = 0.05 m/s
+       · M2: z = 10 cm, v = 0.1 m/s
+ok   generatorG en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 13: 310 mA from 87V to 87V
+       · 87V: 310 mA from L to L
+       · M: z = 0 cm, v = —; turned by 51.6°
+ok   generatorG ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 13: 310 мА от 87V к 87V
+       · 87V: 310 мА от L к L
+       · M: z = 0 см, v = —; поворот на 51,6°
+ok   generatorG ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 13: 310 мА от 87V к 87V
+       · 87V: 310 мА от L к L
+       · M: z = 0 см, v = —; поворот на 51,6°
+ok   generatorG en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · L 562 13: 310 mA from 87V to 87V
+       · 87V: 310 mA from L to L
+       · M: z = 0 cm, v = —; turned by 51.6°
+ok   feltF en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: board 80 cm at 20° to the table, its surface felt
+       · block: 35 cm along the board, moving at 0.04 m/s
+       · W: 300 g on its hanger
+       · F: reads 1.9 N
+       · h: 27.4 cm
+       · l: 80 cm
+ok   feltF ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: доска 80 см под углом 20° к столу, поверхность: войлок
+       · block: 35 см вдоль доски, скорость 0,04 м/с
+       · W: 300 г на подвесе
+       · F: показывает 1,9 Н
+       · h: 27,4 см
+       · l: 80 см
+ok   feltF ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: доска 80 см под углом 20° к столу, поверхность: войлок
+       · block: 35 см вдоль доски, скорость 0,04 м/с
+       · W: 300 г на подвесе
+       · F: показывает 1,9 Н
+       · h: 27,4 см
+       · l: 80 см
+ok   feltF en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · board: board 80 cm at 20° to the table, its surface felt
+       · block: 35 cm along the board, moving at 0.04 m/s
+       · W: 300 g on its hanger
+       · F: reads 1.9 N
+       · h: 27.4 cm
+       · l: 80 cm
+ok   noTravel en/light/720: 0 errors, 1 problems, 4 body points outside the canvas
+       ! M lies partly outside the drawing (its travel_m or travel_rad not stated)
+       · L 562 15: 0 A
+       · M: z = 40 cm, v = −2 m/s
+ok   noTravel ru/dark/720: 0 errors, 1 problems, 4 body points outside the canvas
+       ! M lies partly outside the drawing (its travel_m or travel_rad not stated)
+       · L 562 15: 0 А
+       · M: z = 40 см, v = −2 м/с
+ok   noTravel ru/light/360: 0 errors, 1 problems, 4 body points outside the canvas
+       ! M lies partly outside the drawing (its travel_m or travel_rad not stated)
+       · L 562 15: 0 А
+       · M: z = 40 см, v = −2 м/с
+ok   noTravel en/dark/360: 0 errors, 1 problems, 4 body points outside the canvas
+       ! M lies partly outside the drawing (its travel_m or travel_rad not stated)
+       · L 562 15: 0 A
+       · M: z = 40 cm, v = −2 m/s
+all drawn

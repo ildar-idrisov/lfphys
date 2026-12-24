@@ -458,12 +458,19 @@ async function circuitChecks(page, tag, X, mf, pickTo, play, W, axis = false) {
     await pickTo(valuesAt(mf, i));
     await play();
     await settle(page, 200);
-    const S = await state(), c = S.header.circuit, F = S.frame.circuit, pt = `${tag} circuit ${JSON.stringify(c.slots)} U=${S.values.U ?? ""}`;
+    const S = await state();
+    if (!S.header.circuit) {  // AB4-c (W08): a bench of bodies alone draws no circuit; its own browser test checks it
+      check(`${tag} bodies: the bodies are drawn as computed (point ${i})`, S.sch && S.sch.problems.length === 0, { problems: S.sch && S.sch.problems });
+      continue;
+    }
+    const c = S.header.circuit, F = S.frame.circuit, pt = `${tag} circuit ${JSON.stringify(c.slots)} U=${S.values.U ?? ""}`;
     check(`${pt}: the drawing matches the circuit computed (F-S)`, S.sch && S.sch.problems.length === 0
       && JSON.stringify(S.sch.chosen) === JSON.stringify(Object.fromEntries(Object.keys(S.sch.chosen).map((k) => [k, c.slots[k]]))), { problems: S.sch && S.sch.problems, chosen: S.sch && S.sch.chosen });
-    const bad = S.sch.parts.filter((q) => !q.wire && q.I !== null && q.text).filter((q) => { const x = curOf(F, q); return q.I !== x || q.dir !== Math.sign(x) || q.text !== siExp(Math.abs(x), "A"); })
+    // a body drawn to scale (F-S5: a magnet, Lenz's rings, a lever, …) is no element of the circuit: its values are the
+    // frame's state.bodies, which the world's own test checks
+    const bad = S.sch.parts.filter((q) => !q.wire && !q.body && q.I !== null && q.text).filter((q) => { const x = curOf(F, q); return q.I !== x || q.dir !== Math.sign(x) || q.text !== siExp(Math.abs(x), "A"); })
       .map((q) => `${q.id}: ${q.I} ${q.dir} «${q.text}» vs ${curOf(F, q)} «${siExp(Math.abs(curOf(F, q)), "A")}»`);
-    const parts = S.sch.parts.filter((q) => !q.wire && q.kind !== "ground");
+    const parts = S.sch.parts.filter((q) => !q.wire && !q.body && q.kind !== "ground");
     check(`${pt}: every part's arrow and value are the frame's current`, !bad.length && parts.every((q) => computed(F, q)), { bad: bad.slice(0, 4), missing: parts.filter((q) => !computed(F, q)).map((q) => q.id) });
     const amm = S.sch.parts.find((q) => q.kind === "ammeter");
     if (amm && c.slots.ammeter) drawnA[c.slots.ammeter] = `${amm.a}-${amm.b}`;

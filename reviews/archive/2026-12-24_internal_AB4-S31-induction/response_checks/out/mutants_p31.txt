@@ -1,0 +1,77 @@
+the world's tests without a build, -x; 0-40 the review's, 41-74 the processing's own (mutate_p31.py --list)
+killed | 0 engine/worlds.py pulled out through the far side  | E         comparison failed FAILED test_the_direction_of_the_induced_current 1 failed, 8 passed in 8.93s
+killed | 1 engine/worlds.py coil's force: sign (pushes)  | FAILED test_closed_coil_current_force_and_ledger 1 failed, 6 passed in 5.72s
+killed | 2 engine/worlds.py hold: decay time x4  | FAILED test_the_coil_bench_s_frames_balance_in_their_units[over1] 1 failed, 17 passed in 68.66s (0:01:08)
+killed | 3 engine/worlds.py display shows its input  | E             comparison failed FAILED test_the_meter_s_display_as_it_reads 1 failed, 5 passed in 4.02s
+killed | 4 engine/worlds.py scope Min = -Max  | E         comparison failed FAILED test_ways_of_part_1_the_display_and_the_ground 1 failed, 13 passed in 59.33s
+killed | 5 engine/worlds.py negative area = -positive area  | FAILED test_the_drop_lobes_and_free_fall 1 failed, 7 passed in 6.27s
+killed | 6 engine/worlds.py V/div by the positive lobe only  | FAILED test_the_screen_holds_the_run_and_both_lobes 1 failed, 21 passed in 74.96s (0:01:14)
+killed | 7 engine/worlds.py time base cuts the run  | E         comparison failed FAILED test_pushed_through_the_lobes_and_their_signs 1 failed, 2 passed in 1.52s
+killed | 8 engine/worlds.py readout F: unit  | FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 67.99s (0:01:07)
+killed | 9 engine/worlds.py readout Q shows W  | FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 67.57s (0:01:07)
+killed | 10 engine/worlds.py readout z: mm as cm  | FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 66.90s (0:01:06)
+killed | 11 engine/worlds.py areas shown before they are recorded (causality)  | FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 68.36s (0:01:08)
+killed | 12 engine/worlds.py MIN MAX shown before it happens (causality)  | FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 67.32s (0:01:07)
+killed | 13 engine/worlds.py meter's current arrow reversed  | E             comparison failed FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 66.77s (0:01:06)
+killed | 14 engine/worlds.py P-31: terminal voltage sign in the frame  | E             comparison failed FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 68.95s (0:01:08)
+killed | 15 engine/worlds.py the hand stops 3 cm short of the ring  | FAILED test_the_rings_frames_balance_in_their_units 1 failed, 22 passed in 90.12s (0:01:30)
+killed | 16 engine/worlds.py P-31: ring's run ends 0.5 s after the hand  |             arguments need to be passed if ``args`` is used (see documentation of             additional argument have to be passed if ``args`` is used (see             the additional arguments are passed to all user-defined functions.             Options passed to a chosen solver. All options available for already                   Additional arguments have to be passed if ``args`` is                 * -1: Integration step failed. FAILED test_lenz_rings_signs_and_the_cut_ring 1 failed, 9 passed in 9.97s
+killed | 17 engine/worlds.py ring current readout: sign  | FAILED test_the_rings_frames_balance_in_their_units 1 failed, 22 passed in 83.68s (0:01:23)
+killed | 18 engine/worlds.py bar drawn turning the other way  | E                 comparison failed FAILED test_the_rings_frames_balance_in_their_units 1 failed, 22 passed in 84.90s (0:01:24)
+killed | 19 engine/worlds.py ring torque unit  | FAILED test_the_rings_frames_balance_in_their_units 1 failed, 22 passed in 83.73s (0:01:23)
+killed | 20 engine/worlds.py P-31: Rm: the entry left out  |         magnet drawn falls as the height says; the gates are passed by the magnet's lower face, the time shown only after the E             comparison failed FAILED test_the_pipe_s_frames_balance_in_their_units[cu10-d12x12] 1 failed, 24 passed in 104.51s (0:01:44)
+killed | 21 engine/worlds.py gates triggered by the upper face  | FAILED test_pipe_terminal_speed_refusal_and_free_fall 1 failed, 10 passed in 40.45s
+killed | 22 engine/worlds.py pipe: magnet drawn rising  |         magnet drawn falls as the height says; the gates are passed by the magnet's lower face, the time shown only after the E             comparison failed FAILED test_the_pipe_s_frames_balance_in_their_units[cu10-d12x12] 1 failed, 24 passed in 103.96s (0:01:43)
+killed | 23 engine/worlds.py pipe: speed unit  |         magnet drawn falls as the height says; the gates are passed by the magnet's lower face, the time shown only after the E         comparison failed FAILED test_the_pipe_s_frames_balance_in_their_units[cu10-d12x12] 1 failed, 24 passed in 102.50s (0:01:42)
+killed | 24 engine/worlds.py pipe: gate time shown at the top gate (causality)  |         magnet drawn falls as the height says; the gates are passed by the magnet's lower face, the time shown only after the FAILED test_the_pipe_s_frames_balance_in_their_units[cu10-d12x12] 1 failed, 24 passed in 102.77s (0:01:42)
+killed | 25 engine/worlds.py pipe: heat unit  |         magnet drawn falls as the height says; the gates are passed by the magnet's lower face, the time shown only after the FAILED test_the_pipe_s_frames_balance_in_their_units[cu10-d12x12] 1 failed, 24 passed in 104.82s (0:01:44)
+killed | 26 engine/worlds.py generator: no run-in  | E         comparison failed FAILED test_generator_amplitudes_and_the_motor_s_power 1 failed, 11 passed in 48.93s
+killed | 27 engine/worlds.py generator: torque unit  | E         comparison failed FAILED test_the_generator_s_frames_balance_in_their_units[open] 1 failed, 27 passed in 104.84s (0:01:44)
+killed | 28 engine/worlds.py generator: magnet drawn turning backwards  | FAILED test_the_generator_s_frames_balance_in_their_units[open] 1 failed, 27 passed in 105.88s (0:01:45)
+killed | 29 engine/worlds.py P-31: generator: the meter's inputs swapped in the reading  | FAILED test_the_generator_s_frames_balance_in_their_units[r10] 1 failed, 28 passed in 117.22s (0:01:57)
+killed | 30 engine/kit.py tube 0.9 m  | FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.76s
+killed | 31 engine/kit.py aluminium at its band's top  | FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.74s
+killed | 32 engine/kit.py generator load 100 ohm  | FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.76s
+killed | 33 viz.py Lab part 4: mean radius in the student's dipole column  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 257.96s (0:04:17)
+killed | 34 viz.py Lab part 3: ratio's sign  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 259.63s (0:04:19)
+killed | 35 viz.py Lab part 2: share inverted  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 254.68s (0:04:14)
+killed | 36 viz.py Lab: the negative area's instrument reads the positive one  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 255.01s (0:04:15)
+killed | 37 viz.py Lab: Peak MIN reads MIN MAX  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 254.81s (0:04:14)
+killed | 38 viz.py Lab: ground clip labels swapped  |         the magnets, the rings and the loads (review R-W31 F-9: two speeds or two terminals exchanged passed every test).""" FAILED test_every_control_does_what_its_label_says 1 failed, 32 passed in 199.92s (0:03:19)
+killed | 39 viz.py Explore: speeds swapped against their labels  |         the magnets, the rings and the loads (review R-W31 F-9: two speeds or two terminals exchanged passed every test).""" FAILED test_every_control_does_what_its_label_says 1 failed, 32 passed in 198.65s (0:03:18)
+killed | 40 viz.py curriculum grade  | FAILED test_the_curriculum_s_grades 1 failed, 33 passed in 199.72s (0:03:19)
+killed | 41 engine/kit.py the arm of the first version, 107.5 mm  | E         comparison failed FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.73s
+killed | 42 engine/kit.py the strip's inertia about its end  | E         comparison failed FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.75s
+killed | 43 engine/kit.py one ring's inertia lost  | E         comparison failed FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.74s
+killed | 44 engine/kit.py the arm's band  | E         comparison failed E         comparison failed. Mismatched elements: 1 / 2: FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.74s
+killed | 45 engine/kit.py a tube's trade size  | FAILED test_the_kit_s_printed_and_assumed_values 1 failed in 0.80s
+killed | 46 engine/worlds.py the ring's pulse sampled coarsely  | FAILED test_the_rings_frames_balance_in_their_units 1 failed, 22 passed in 83.99s (0:01:23)
+killed | 47 engine/worlds.py Rm: only the solver's coarse steps at the entry  |         magnet drawn falls as the height says; the gates are passed by the magnet's lower face, the time shown only after the E             comparison failed FAILED test_the_pipe_s_frames_balance_in_their_units[cu10-d12x12] 1 failed, 24 passed in 104.10s (0:01:44)
+killed | 48 engine/worlds.py the table's end met 10 ms late  | E             comparison failed FAILED test_the_bar_coasts_after_the_hand_s_stop 1 failed, 23 passed in 102.11s (0:01:42)
+killed | 49 engine/worlds.py the hand drawn 4 ms late  | FAILED test_the_rings_frames_balance_in_their_units 1 failed, 22 passed in 85.46s (0:01:25)
+killed | 50 engine/worlds.py the turn at the stop shown before the stop (causality)  | FAILED test_the_bar_coasts_after_the_hand_s_stop 1 failed, 23 passed in 86.47s (0:01:26)
+killed | 51 engine/worlds.py the turn at the stop: the end's  | E             comparison failed FAILED test_the_bar_coasts_after_the_hand_s_stop 1 failed, 23 passed in 87.38s (0:01:27)
+killed | 52 engine/worlds.py the share of the largest rate  | E                 comparison failed FAILED test_the_bar_coasts_after_the_hand_s_stop 1 failed, 23 passed in 86.90s (0:01:26)
+killed | 53 engine/worlds.py the skin depth's frequency doubled  | E         comparison failed FAILED test_lenz_rings_signs_and_the_cut_ring 1 failed, 9 passed in 40.38s
+killed | 54 engine/worlds.py the skin depth's unit  | FAILED test_lenz_rings_signs_and_the_cut_ring 1 failed, 9 passed in 41.48s
+killed | 55 engine/worlds.py the 87V's units exchanged (coil)  | FAILED test_the_coil_bench_s_frames_balance_in_their_units[over0] 1 failed, 16 passed in 68.19s (0:01:08)
+killed | 56 engine/worlds.py the 87V's unit always volts (generator)  | FAILED test_the_generator_s_frames_balance_in_their_units[r10] 1 failed, 28 passed in 115.83s (0:01:55)
+killed | 57 engine/worlds.py the A input's reading in mA under A  | E         comparison failed FAILED test_the_generator_s_frames_balance_in_their_units[short] 1 failed, 29 passed in 123.07s (0:02:03)
+killed | 58 engine/worlds.py MIN MAX and Peak left without units  | FAILED test_the_open_coil_s_display_reads_volts 1 failed, 19 passed in 69.15s (0:01:09)
+killed | 59 engine/worlds.py the note in the reading's place  | FAILED test_the_generator_s_reading_says_it_has_no_accuracy 1 failed, 30 passed in 128.25s (0:02:08)
+killed | 60 engine/worlds.py the generator's note not shown  | FAILED test_the_generator_s_reading_says_it_has_no_accuracy 1 failed, 30 passed in 128.71s (0:02:08)
+killed | 61 engine/worlds.py the steepest slope at a node of the table  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 256.24s (0:04:16)
+killed | 62 engine/worlds.py the generator's trace off the screen  | FAILED test_the_generator_s_frames_balance_in_their_units[open] 1 failed, 27 passed in 107.45s (0:01:47)
+killed | 63 engine/worlds.py generator: the mean power doubled  | E         comparison failed FAILED test_the_generator_s_frames_balance_in_their_units[open] 1 failed, 27 passed in 107.62s (0:01:47)
+killed | 64 engine/worlds.py generator: the angle in radians under °  | FAILED test_the_generator_s_frames_balance_in_their_units[open] 1 failed, 27 passed in 108.32s (0:01:48)
+killed | 65 engine/worlds.py generator: the voltage after the load  | FAILED test_the_generator_s_frames_balance_in_their_units[r10] 1 failed, 28 passed in 114.53s (0:01:54)
+killed | 66 engine/worlds.py the first lobe's peak shown before it (causality)  | FAILED test_pushed_through_the_lobes_and_their_signs 1 failed, 2 passed in 1.51s
+killed | 67 engine/worlds.py the probe's current with the clip swapped  | E             comparison failed FAILED test_the_coil_bench_s_frames_balance_in_their_units[over2] 1 failed, 18 passed in 71.13s (0:01:11)
+killed | 68 engine/worlds.py the netlist's probe on the wrong terminals  |         the magnets, the rings and the loads (review R-W31 F-9: two speeds or two terminals exchanged passed every test).""" FAILED test_every_control_does_what_its_label_says 1 failed, 32 passed in 199.91s (0:03:19)
+killed | 69 engine/worlds.py the areas' error  | FAILED test_the_meter_s_display_as_it_reads 1 failed, 5 passed in 4.09s
+killed | 70 viz.py the ring's hand: another default speed  |         the magnets, the rings and the loads (review R-W31 F-9: two speeds or two terminals exchanged passed every test).""" FAILED test_every_control_does_what_its_label_says 1 failed, 32 passed in 198.70s (0:03:18)
+killed | 71 viz.py Lab part 3: the areas' ratio inverted  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 258.57s (0:04:18)
+killed | 72 viz.py Lab part 4: free fall without the 2  | FAILED test_every_number_of_the_readmes_section_1 1 failed, 34 passed in 258.12s (0:04:18)
+killed | 73 viz.py Lab part 4: σ·w  |         column's radius, an instrument on another quantity passed).""" E         comparison failed FAILED test_the_lab_s_columns_and_units 1 failed, 35 passed in 263.82s (0:04:23)
+killed | 74 viz.py Lab part 1: the display's instrument reads MAX  |         column's radius, an instrument on another quantity passed).""" FAILED test_the_lab_s_columns_and_units 1 failed, 35 passed in 263.92s (0:04:23)
+75 of 75 killed

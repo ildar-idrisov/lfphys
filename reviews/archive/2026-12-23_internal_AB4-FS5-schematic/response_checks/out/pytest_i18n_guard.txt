@@ -1,0 +1,27 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_every_msgid_of_the_code_is_translated[ru] ________________
+
+lang = 'ru'
+
+    @pytest.mark.parametrize("lang", OTHER)
+    def test_every_msgid_of_the_code_is_translated(lang):
+        """Static: T("...") in Python, t("...") in JavaScript, data-t / data-t-title in HTML — of the converted files."""
+        report = []
+        for rel, ids in _static_msgids().items():
+            miss = _missing([m for m, _ in ids], lang)
+            if miss:
+                lines = {m: ln for m, ln in ids}
+                report += [f"{rel}:{lines[m]}: {m!r}" for m in miss]
+>       assert not report, f"{len(report)} msgids without a {lang} translation:\n" + "\n".join(report[:60])
+E       AssertionError: 4 msgids without a ru translation:
+E         visualizations/player/js/schematic.js:1364: 'The bodies cannot be drawn as computed: {what}'
+E         visualizations/player/js/schematic.js:1142: 'felt'
+E         visualizations/player/js/schematic.js:1117: 'rope, {length} long'
+E         visualizations/player/js/schematic.js:1054: "{I}, on the ring's top toward the pivot"
+E       assert not ["visualizations/player/js/schematic.js:1364: 'The bodies cannot be drawn as computed: {what}'", "visualizations/playe...1117: 'rope, {length} long'", 'visualizations/player/js/schematic.js:1054: "{I}, on the ring\'s top toward the pivot"']
+
+visualizations/tests/test_i18n.py:153: AssertionError
+=========================== short test summary info ============================
+FAILED visualizations/tests/test_i18n.py::test_every_msgid_of_the_code_is_translated[ru]
+1 failed, 130 deselected in 21.41s

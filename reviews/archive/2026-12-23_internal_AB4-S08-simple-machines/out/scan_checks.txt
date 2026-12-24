@@ -1,0 +1,32 @@
+worst ('incline', 'ledger') 7.94e-09
+worst ('incline', 'mean') 9.06e-15
+worst ('incline', 'peak') 1.16e-12
+worst ('incline', 'period') 2.58e-13
+worst ('incline', 'start') 2.81e-16
+worst ('lab.incline', 'ledger') 7.94e-09
+worst ('lab.incline', 'mean') 9.06e-15
+worst ('lab.incline', 'peak') 1.16e-12
+worst ('lab.incline', 'period') 2.58e-13
+worst ('lab.incline', 'start') 2.81e-16
+worst ('lab.lever', 'balance') 1.67e-15
+worst ('lab.lever', 'band') 1.1e-13
+worst ('lab.lever', 'bar') 0.000322
+worst ('lab.lever', 'reading') 0
+worst ('lab.pulleys', 'frictionless') 1.62e-16
+worst ('lab.pulleys', 'ledger') 3.82e-16
+worst ('lever', 'balance') 5.66e-16
+worst ('lever', 'band') 1.1e-13
+worst ('lever', 'bar') 0.000322
+worst ('pulleys', 'frictionless') 1.62e-16
+worst ('pulleys', 'ledger') 2.1e-16
+lab ('lab.incline', 0, 0.31119189, 0.31119189, 0.42804964, 0.42804964, 1.0787315, 10.0)
+lab ('lab.incline', 1, 0.64566289, 0.64566289, 0.86875495, 0.86875495, 2.0593965, 10.0)
+lab ('lab.incline', 2, 0.98013388, 0.98013388, 1.3094603, 1.3094603, 3.0400614999999998, 10.0)
+lab ('lab.incline', 3, 0.36791809, 0.36791809, 0.48477584, 0.48477584, 1.0787315, 10.0)
+lab ('lab.incline', 4, 0.70238909, 0.70238909, 0.92548115, 0.92548115, 2.0593965, 10.0)
+lab ('lab.incline', 5, 1.0368601, 1.0368601, 1.3661865, 1.3661865, 3.0400614999999998, 10.0)
+lab ('lab.incline', 6, 0.36430905, 0.36430905, 0.43867307, 0.43867307, 1.0787315, 10.0)
+lab ('lab.incline', 7, 0.74706837, 0.74706837, 0.88903604, 0.88903604, 2.0593965, 10.0)
+........................................................................ [ 91%]
+.............                                                            [100%]
+157 passed, 129 deselected in 47.46s

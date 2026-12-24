@@ -1,0 +1,31 @@
+R, ohm 0.00028925149751721875 L, H 6.729180580915046e-08 I, g cm2 535.2005692312001
+in 0.2 m/s: hand's stop 0.7500 s, run's end 10.7500 s; (deg, rad/s) at the stop (4.594, 0.73552) +2 s (36.436, 0.08905) end (51.085, 0.01368)
+   max: i, A 1.8452 omega, rad/s 0.7356 torque, uN m 288.7824 Ek, uJ 14.4802 ; hand's work, uJ 149.4 heat, uJ 149.4 Ek end, uJ 0.005 ledger 4.172680827133258e-15
+    None None None | the magnet pushed into the closed ring at 0.2 m/s | 
+    skin 44.52382490946108 mm | the hand's speed sweeps the field over the ring's diameter in 0.27 s: at ω = πv/a the skin depth is 44.5 mm, far beyond the 1 mm wall (the current uniform over its section) | the ring's skin depth against its wall
+    swing 51.08476498114512 ° | the bar has turned 4.59° when the hand stops and coasts on, braked by the current of its own motion: at the end of the run it still turns at 0.014 rad/s, 1.9 % of its largest rate. The bar with its rings: I = 535.2 g·cm², arm 52.5 mm (the seller's photograph; another device read: 75 mm); the needle without friction. The size of the turn is a hypothesis until a real bar is weighed | the bar's turn 10 s after the hand stops
+    None None None | the hand stops: the magnet's centre 0 mm from the ring's centre; the bar has turned 4.59° and turns on | 
+    None None None | the run ends at 10.8 s | 
+in 1.0 m/s: hand's stop 0.1500 s, run's end 10.1500 s; (deg, rad/s) at the stop (0.959, 0.74047) +2 s (35.9, 0.09288) end (50.604, 0.01316)
+   max: i, A 10.1285 omega, rad/s 0.7405 torque, uN m 1593.9852 Ek, uJ 14.6743 ; hand's work, uJ 754.4 heat, uJ 754.4 Ek end, uJ 0.005 ledger 3.952370796372888e-14
+    None None None | the magnet pushed into the closed ring at 1 m/s | 
+    skin 19.911659823170677 mm | the hand's speed sweeps the field over the ring's diameter in 0.054 s: at ω = πv/a the skin depth is 19.9 mm, far beyond the 1 mm wall (the current uniform over its section) | the ring's skin depth against its wall
+    swing 50.60358446098508 ° | the bar has turned 0.959° when the hand stops and coasts on, braked by the current of its own motion: at the end of the run it still turns at 0.013 rad/s, 1.8 % of its largest rate. The bar with its rings: I = 535.2 g·cm², arm 52.5 mm (the seller's photograph; another device read: 75 mm); the needle without friction. The size of the turn is a hypothesis until a real bar is weighed | the bar's turn 10 s after the hand stops
+    None None None | the hand stops: the magnet's centre 0 mm from the ring's centre; the bar has turned 0.96° and turns on | 
+    None None None | the run ends at 10.2 s | 
+out 0.2 m/s: hand's stop 0.7500 s, run's end 0.8600 s; (deg, rad/s) at the stop (-26.783, -0.74404) +2 s None end (-31.472, -0.74404)
+   max: i, A 1.9256 omega, rad/s 0.744 torque, uN m 302.4802 Ek, uJ 14.8143 ; hand's work, uJ 151.0 heat, uJ 136.2 Ek end, uJ 14.814 ledger 3.949535343784388e-15
+    None None None | the magnet pulled out of the closed ring at 0.2 m/s | 
+    skin 44.52382490946108 mm | the hand's speed sweeps the field over the ring's diameter in 0.27 s: at ω = πv/a the skin depth is 44.5 mm, far beyond the 1 mm wall (the current uniform over its section) | the ring's skin depth against its wall
+    swing -31.472197328902947 ° | far from the magnet nothing brakes the frictionless bar: it still turns at 0.744 rad/s. The bar with its rings: I = 535.2 g·cm², arm 52.5 mm (the seller's photograph; another device read: 75 mm). The size of the turn is a hypothesis until a real bar is weighed | the bar's turn where the computed table ends
+    None None None | the hand stops: the magnet's centre 150 mm from the ring's centre; the bar has turned -26.78° and turns on | 
+    None None None | the run ends at 0.86 s | 
+    None None None | the bar has turned -31.5° toward the magnet's path: the computed table ends here (the bar turns on) | 
+out 1.0 m/s: hand's stop 0.1500 s, run's end 0.7650 s; (deg, rad/s) at the stop (-5.376, -0.7408) +2 s None end (-31.48, -0.74079)
+   max: i, A 10.2106 omega, rad/s 0.7408 torque, uN m 1607.8605 Ek, uJ 14.6856 ; hand's work, uJ 754.5 heat, uJ 739.8 Ek end, uJ 14.685 ledger 9.024134522292774e-14
+    None None None | the magnet pulled out of the closed ring at 1 m/s | 
+    skin 19.911659823170677 mm | the hand's speed sweeps the field over the ring's diameter in 0.054 s: at ω = πv/a the skin depth is 19.9 mm, far beyond the 1 mm wall (the current uniform over its section) | the ring's skin depth against its wall
+    swing -31.479756664273047 ° | far from the magnet nothing brakes the frictionless bar: it still turns at 0.741 rad/s. The bar with its rings: I = 535.2 g·cm², arm 52.5 mm (the seller's photograph; another device read: 75 mm). The size of the turn is a hypothesis until a real bar is weighed | the bar's turn where the computed table ends
+    None None None | the hand stops: the magnet's centre 150 mm from the ring's centre; the bar has turned -5.38° and turns on | 
+    None None None | the run ends at 0.765 s | 
+    None None None | the bar has turned -31.5° toward the magnet's path: the computed table ends here (the bar turns on) | 

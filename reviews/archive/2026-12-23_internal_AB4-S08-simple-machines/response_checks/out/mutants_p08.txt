@@ -1,0 +1,58 @@
+gate wait mem=35 load=10 io=0
+gate wait mem=39 load=11 io=0
+0 kit killed 1 failed in 0.96s
+1 kit killed 1 failed, 1 passed in 0.85s
+2 kit killed 1 failed, 5 passed in 0.82s
+3 kit killed 1 failed, 5 passed in 0.82s
+4 kit killed 1 failed, 1 passed in 0.87s
+5 kit killed 1 failed, 11 passed in 0.93s
+6 kit killed 1 failed, 55 passed in 10.33s
+7 kit killed 1 failed, 19 passed in 0.92s
+8 kit killed 1 failed in 0.81s
+9 kit killed 1 failed, 56 passed in 17.37s
+10 kit killed 1 failed in 1.44s
+11 kit killed 1 failed, 12 passed in 1.33s
+12 worlds killed 1 failed, 5 passed in 1.40s
+13 worlds killed 1 failed, 5 passed in 1.20s
+14 worlds killed 1 failed, 1 passed in 1.36s
+15 worlds killed 1 failed, 10 passed in 1.27s
+16 worlds killed 1 failed, 12 passed in 1.16s
+17 worlds killed 1 failed, 11 passed in 1.01s
+18 worlds killed 1 failed, 17 passed in 0.91s
+19 worlds killed 1 failed, 17 passed in 0.96s
+20 worlds killed 1 failed, 26 passed in 1.15s
+21 worlds killed 1 failed, 45 passed in 5.49s
+22 worlds killed 1 failed, 32 passed in 2.20s
+23 worlds killed 1 failed, 26 passed in 1.11s
+24 worlds killed 1 failed, 26 passed in 1.18s
+25 worlds killed 1 failed, 64 passed, 8 skipped in 12.51s
+26 worlds killed 1 failed, 55 passed in 19.21s
+27 worlds killed 1 failed, 5 passed in 1.76s
+28 worlds killed 1 failed, 26 passed in 2.56s
+29 worlds killed 1 failed, 41 passed in 8.12s
+30 worlds killed 1 failed, 26 passed in 2.59s
+31 worlds killed 1 failed, 67 passed, 8 skipped in 28.04s
+32 worlds killed 1 failed, 18 passed in 2.04s
+33 viz killed 1 failed, 47 passed in 13.46s
+34 viz killed 1 failed, 60 passed, 8 skipped in 22.99s
+35 viz killed 1 failed, 61 passed, 8 skipped in 16.80s
+36 viz killed 1 failed, 61 passed, 8 skipped in 16.07s
+37 viz killed 1 failed, 61 passed, 8 skipped in 12.64s
+38 viz killed 1 failed, 61 passed, 8 skipped in 12.48s
+39 viz killed 1 failed, 47 passed in 6.55s
+40 viz killed 1 failed, 54 passed in 9.65s
+41 viz killed 1 failed, 59 passed, 8 skipped in 11.83s
+42 viz killed 1 failed, 63 passed, 8 skipped in 12.50s
+43 viz killed 1 failed, 60 passed, 8 skipped in 12.82s
+44 viz killed 1 failed, 63 passed, 8 skipped in 12.24s
+45 worlds killed 1 failed, 40 passed in 3.66s
+46 worlds killed 1 failed, 40 passed in 3.55s
+47 kit killed 1 failed in 0.78s
+48 kit killed 1 failed, 13 passed in 0.82s
+49 worlds killed 1 failed, 26 passed in 1.27s
+50 worlds killed 1 failed, 32 passed in 2.22s
+51 worlds killed 1 failed, 41 passed in 3.92s
+52 worlds killed 1 failed, 67 passed, 8 skipped in 19.29s
+53 worlds killed 1 failed, 1 passed in 1.38s
+54 viz killed 1 failed, 54 passed in 9.89s
+killed 55 of 55 applicable; n/a []

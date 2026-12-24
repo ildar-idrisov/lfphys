@@ -1375,6 +1375,81 @@ does (W46's `demo_screens_ex4_kinds`, applied at EX4's integration). Two drawn n
 a wire between them are allowed only for the ground and for a node an earth symbol names. Open: the Russian accessible
 list names an end «земля» in the nominative after «от»/«к», and the symbols' ids were taken from the database's search
 summaries (`../STATUS.md` V56).
+**AB4-c's bodies** (step F-S5 and the processing of its review AB4-FS5; the AB4 design §4.1–§4.3; `schematic.js`
+`BODY_KINDS`, `bodyGeometry`, `bodyPoses`, `bodyView`): the benches of S31 and S08 draw their bodies to scale beside or
+instead of a circuit — `magnet` (a cylinder magnet, its poles two greys with their letters N and S: an NdFeB magnet is
+plated metal, and the school colours differ between LD's and UK kits and Russian school magnets; turned about its centre
+by the frame's `phi` for S31's generator, its spin axis marked), `tube` (in its section through the axis: copper,
+aluminium or plastic, its walls drawn at least 4 px wide in the material's colour beside the bore drawn to scale),
+`ring_bar` (Lenz's rings, closed or cut, on a pivoted bar seen from above, the bore's hidden edges dashed), `lever` (a
+bar with holes on a pivot pin, the holes numbered on request, its centre of mass marked on or off its line), `masses`
+(slotted masses hanging on a hanger or standing on a block along its surface's normal), `pulley` (a pulley, or a block
+of sheaves in one frame with one hook: S08's 2 + 2 tackle), `rope` (its straight pieces tangent to the sheaves it goes
+round, clockwise or counterclockwise; an end at a point drawn fixed), `incline` (wood, or with a felt strip), `block` (a
+block or, with wheels, a cart on an incline), `dynamometer` (a spring dynamometer: its divisions, its pointer on its
+reading's mark, at the stop and red beyond its range, its range written as «F, scale 0 … 4 N») and `dimension` (a
+measured length between two points or anchors, along its line, horizontally or vertically: S08's arms, h and l) — and
+the circuit element `coil` (a coil in its section through the axis, two terminals, each side of its winding marked ⊗ or
+⊙ for the current computed by its winding sense `sense`; its leads on the side of its terminals, the from terminal's
+when their middle is on the axis's line, or the layout's `side`). Each body is drawn from the world's data only: its
+sizes in metres at the layout's `scale.m` (grid units per metre, so the bodies of one drawing are to scale with one
+another), its point (`at`), and its pose and motion from the frame (`state.bodies[id]`: a magnet's `z`, `v` and `phi`, a
+bar's `theta`, the rings' currents `i`, a block's `s` and `v` along its board, a dynamometer's reading `F` and its
+`axis_rad`, a displacement `d` in metres with y up). **Angles:** the layout's are degrees (`angle`, `axis`,
+`angle_deg`), the frame's radians (`theta`, `phi`, `axis_rad`), all counterclockwise as seen, 0 to the right; a frame's
+`axis` is refused, not guessed. Positions along a bar (`holes_m`, `pivot_m`, `com_m`) are measured from its middle. A
+body hangs, stands or is measured on another's anchor (`{part, anchor}`: a lever's holes `h0`, `h1`, …, `pivot`,
+`centre`, a pulley's `axle`, `axle0`, …, `hook`, a block's `front`, `back`, `top`, an incline's `low`, `high`, a
+dynamometer's `hook`, `handle`), and a magnet `in` a tube or a coil takes its axis and is refused when wider than the
+bore or turned inside it. A body is no element of the circuit (no pins; `nodesOf` and `demo_screens.mjs` leave its
+records out). **The placement** takes the bodies over their travels (`bodyPoses`): at rest, every dynamometer at 0 and
+at its full range (whatever hangs on it follows) and every stated travel at its ends (`travel_m`: a magnet's z, a
+block's s, a displacement d; `travel_rad`: a lever's or a ring bar's theta, a magnet's phi, a dynamometer's axis, every
+5° between its ends), all their combinations up to 4096 poses; so the frame's motion neither rescales the drawing nor
+leaves the canvas, and `compose` refuses a layout one of whose poses cannot be drawn. A world states the travel of each
+body that moves. **What cannot be drawn as computed** is listed in `info.problems` and said under the drawing («The
+bodies cannot be drawn as computed: …»): a body partly outside the canvas (a travel not stated), a block off its board,
+a rope passing a sheave by, a frame the bodies cannot take (they are left out; the circuit and the coil are drawn).
+**What each body says** — every text, arrow, ⊗/⊙ and colour role — is decided by the pure `bodyView` and painted by
+`paintItems`, so the Node tests pin it (a velocity is a muted arrow with an open head, a current the filled accent
+arrow). The accessible list says each body: «M: z = −4.5 cm, v = 0.3 m/s», «F: reads 0.92 N», «Lenz (1): 900 mA, on
+the ring's top away from the pivot», «tube (copper), 1 m long, bore 13 mm», «board 80 cm at 30° to the table, its
+surface felt», «fixed pulley, radius 2.5 cm», «rope, 57.1 cm long», «h: 27.4 cm». A drawing without bodies draws as
+before: the layouts of s24, s25, s26, s27, s32, s46, u45 and s96, every slot combination, with no state, with currents
+on every element and pin and with node voltages, at 720 × 480 and 390 × 500, 2778 drawings pixel for pixel and record
+for record (review AB4-FS5's processing).
+
+**Added in the processing of review R-W31** (S31's benches as they look): a `magnet` with `end_on: true` is seen along its
+spin axis — a disc of its diameter with two half-disc poles, turned by the frame's `phi` (S31's generator; refused in a
+tube or a coil). A magnet in a bore too small for its letters has them outside the wall drawn, on the side of its
+velocity's value, the value beyond them; a magnet in a coil has its velocity's value on the side away from the leads,
+clear of the coil's name. A `tube` may have its name and material at the left of its upper end (`label_side: "left"`).
+`gate` is a light gate across a tube's end or a point: `at` a point or `{part, anchor}`, `span_m` (between its two
+housings; drawn at least 24 px to each side, room for a letter), `box_m: [along, across]`, its beam dashed, its record
+«light gate»; drawn behind the magnet. A `coil` may name its terminals (`ends: ["1", "2"]`: a ring at each and its text between them) and
+have its name on its leads' side (`name_side: "leads"`: the upright bench, where the falling magnet's speed is written on
+the other). A `ring_bar` with `strip: true` is one strip as wide as the rings, its two ends curled into the rings under it
+(the device sold): its length over all is 2·`arm_m` + `ring_d_m`, the rings' hidden edges dashed, a cut ring's slit
+`gap_m` at `slit_deg` from the ring's top toward the strip's end; a ring's current is written beyond its arrow, along the
+bar. `info.pxPerM` is the drawing's scale, for a world's browser test. **A world's own browser test compares the drawing with
+the frame** (`s31_induction/tests/s31_screens.mjs`, `compareDrawing` and `overlaps`): the sizes and places in metres, the
+poles, the currents' marks, the leads' nodes, the instruments' texts and the scope's trace, and no label over another or
+over a body; `demo_screens.mjs` leaves these to the world.
+
+**The engine's conventions mapped onto the schematic's** (the world steps W31 and W08 map them; `core.mechanics.rigid`
+of step E-RIG and `core.em.induction` of step E-IND):
+
+| engine | its convention | the schematic's |
+|---|---|---|
+| `rigid.Lever` θ | rad, counterclockwise, 0 level | lever `theta` (rad): the same |
+| `rigid.Weight.x`, `rigid.Pull.x` | m along the bar from the pivot | `holes_m` (from the bar's middle) = x + `pivot_m` |
+| `rigid.Bar.com` | (along, across) from the pivot, across up | `com_m` = (along + `pivot_m`, across) |
+| `rigid.Pull.direction` | degrees from the upward vertical, positive toward +x | dynamometer `axis` = 90° − direction; a frame's `axis_rad` = π/2 − direction·π/180 |
+| `rigid.Tackle.pull_angle` | degrees from the downward vertical | `axis` = pull_angle − 90° |
+| `rigid.Tackle` order m1, f1, m2, f2 | sheaves from the rope's dead end | `rope.path` from the dead end: `{pulley, sheave, turn: "ccw"}` under a movable sheave, `"cw"` over a fixed one (rope from the left) |
+| `rigid.Incline.steady_pull(pull_angle)` | degrees above the plane | `axis` = α + β (rising right), 180° − α − β (rising left) |
+| `induction.rotation_table` θ | the magnet's axis turned about y from +z: (sin θ, 0, cos θ) | magnet `phi` = θ when the screen shows the engine's +z along the magnet's layout `axis` and its +x turned +90° from it (−θ when turned −90°) |
+| a ring's current (the world's) | — | `i` positive right-handed about the ring's axis (the bar turned by +90°): on the ring's top it flows along the bar toward ring 0's end |
 
 **The EX3 worlds on these rules.**
 * **S36** (`s36_lenses`; W-S36a, W-S36b) is the first world on an axis screen: Explore «Lens and screen» (108 points),
@@ -1520,7 +1595,7 @@ summaries (`../STATUS.md` V56).
   (`line.not_free`, `line.face_reflects`). The world's `mode` selects the simulation (`run`: r12's Simulation
   subclassed, Watch and the full player; `family`). Its record is the longest of the research worlds (2.34 h of wall in CI's parts on twelve hardware threads).
 
-**The AB4 worlds on these rules** (design `../lfphys/sources/explore_AB4_2026-12-19_design.md`; `../STATUS.md` V58, V59).
+**The AB4 worlds on these rules** (design `../lfphys/sources/explore_AB4_2026-12-19_design.md`; `../STATUS.md` V58, V59, V60).
 * **S11** (`s11_satellites`; W11, processed review R-a): Newton's cannon on `theories.approx.newton`'s launch from a
   turning sphere. Its points' durations span 43 s to 5.8 days, so each point sets `self.default_speed` to its story (to
   the landing, one turn or the far distance) in 8 s and the screens use `fps: 24, speed: "world"` (as u34); its Watch
@@ -1652,6 +1727,44 @@ summaries (`../STATUS.md` V56).
   Watch `turning` 16.8 kB, 480 frames; Explore «Slits» 36 points 196 kB, «Gratings» 30 + 6 refused 76 kB, «Soap film»
   4 × 301 thicknesses 283 kB, «Polarisers» 20 × 73 angles 43 kB; Lab parts 45 and 186 kB; largest point 70.2 kB); 592 s
   of CPU (the gratings 433 s: the lamp on LD 469 98, 31 wavelengths × 2 polarisations × 600–1000 orders), 326 s of wall.
+* **S08** (`s08_simple_machines`; W08, processed P-08) holds three benches in one world (`viz.Simulation.__new__`
+  dispatches by `bench`) and is the first world drawn with AB4-c's bodies alone (no circuit): the lever and the pulleys
+  static on Explore and **axes in Lab work** (the dynamometer's angle φ; the load's rise h), the incline in time. **A
+  bench whose values exist only at marks takes them as selects** (a load hangs at a hole 50 mm apart and is a whole
+  number of weights). **The drawing keeps the engine's geometry** (the 2 + 2 tackle's sheaves at ±2R, the fixed block
+  2R aside, every rope segment vertical as `Tackle` assumes; the dynamometer's axis_rad = π/2 − φ). **What a reading's
+  reference says it is**: a readout's `ref` is the formula's value whatever the instrument's zero, and the reading by a
+  wrong way's closed form is a readout of its own (the incline zeroed hanging: μ_k·N + W·sin α − w·(1 − sin α)); a
+  readout read to the division carries the instrument's error as its `sigma` («0.80 ± 0.10 N»); captions quote what the
+  instrument reads to its division first, the unrounded value beside it. **A drag starts as the bench can**: a thread
+  cannot push, so where the block holds by itself the spring carries the dynamometer's moving parts (`extension0`). The
+  incline's pointer is the clipped `Dynamometer.trace`; its samples are sent with every frame (the plot reaches the
+  moment shown). Costs (private build 2026-12-23, after R-W08, 2 CPUs): 2.23 MB (Explore «Incline» 620 kB,
+  `lab.incline` 1 235 kB, the rest ≤ 131 kB; largest point 28.7 kB), 18 s of CPU.
+* **S31** (`s31_induction`; W31, processed P-31) holds four benches in one world (`viz.Simulation.__new__` dispatches by
+  `bench`): the magnet and LD's coils, Lenz's rings, the pipe and the generator. It is the first world on E-IND's
+  `core.em.induction` and the first to draw F-S5's bodies beside a circuit. **The engine's tables are made once
+  offline** (`engine/tables.py` →
+  `engine/table_data.py`, as S46's `ms_tables`: the coils' Ψ(z) every 1 mm, the ring's Φ(α, y), the tubes' end profiles, the
+  generator's Ψ(θ)), with the errors the engine measured, byte-reproducible, and recomputed at nodes by the tests. **A hand at a
+  constant speed** is the circuit's equation at the exact speed (DOP853), its second method `move` with the magnet free (a
+  10⁶ kg body); a drop is `move` itself. **A run goes on until what it shows is over**: the bar pushed by the ring coasts 10 s
+  after the hand stops; where a computed table ends first, the run is cut there and the event, the check and the README
+  say so. **The instruments are the engine's**: the scope's record (2500 points over the run's ten divisions, the frame's
+  circuit time the scope's sample at or before it, so the cursor and the frame agree), its Max/Min and the saved record's
+  areas; the 87V's display (one pole, 80 % in 100 ms, four updates a second), its MIN MAX (the response's extremes) and its
+  Peak MIN MAX (250 µs means, checked against `read_peak`). **A meter's reading carries the unit of the input in use**, set per
+  point in the header (`with_units`); **a reading the manual gives no accuracy** (the generator's AC at 5–20 Hz) keeps its value
+  and has the engine's note in the accuracy's place (`meas_note`). **A bodies-only bench in a circuit world** (the rings, the
+  pipe) carries an empty circuit in its header and frames. **A readout is null before its event** (the first lobe's peak, the bar's
+  turn when the hand stops, the gates' time, the motor's mean torque). **A parameter shown by one condition belongs to one bench**
+  (the rings' `ring_v` beside the hand's `v`). **A layout's change drops the old state first** (`sch.setState({})` before
+  `setLayout`): the old currents against the new circuit would raise the schematic's warning line for one drawing.
+* Measured on 2026-12-24 by P-31 (a private build, Docker, CPU, `--jobs 2`, 2 CPUs of a shared host): **S31** **3.46
+  MB** (3 460 553 B): Watch `faraday` 58 kB (400 frames), `slow_fall` 27 kB (480 frames); Explore «Magnet and coil» 60
+  points 1.24 MB, «Lenz's rings» 8 points 90 kB, «Pipe» 7 + 1 refused 32 kB, «Generator» 18 points 344 kB; Lab
+  `lab.direction` 48 points 1.02 MB, `lab.rate` 18 points 377 kB, `lab.drop` 15 points 252 kB; the largest point 26.3
+  kB; CPU 295 s (165 s of wall), plus the tables once offline, about 6 min.
 * Tests: `s04_circular_motion/tests/test_s04_circular_motion.py` (with `LFVIZ_S04_ATLAS`: every built point, every way
   on the built atlas with the gate's fresh, kept and missing periods, Explore's two forces at every frame, the checks'
   ranges, the captions against the recordings) and `s04_screens.mjs`; `s12_oscillations/tests/test_s12_oscillations.py`
@@ -1680,7 +1793,20 @@ summaries (`../STATUS.md` V56).
   one angle and the laser straight into the analyser, the colours behind three sheets, the Watch's numbers, every way of
   the bench on the built atlas with `LFVIZ_S38_ATLAS`, the README's numbers in both languages) and `s38_screens.mjs`
   (the bench's parts and the plot inside their boxes at every computed point and position, the slits' screen to scale,
-  the glass plate at its computed angle, the refusals said, the phone layout).
+  the glass plate at its computed angle, the refusals said, the phone layout);
+  `s08_simple_machines/tests/test_s08_simple_machines.py` (the kit; the three worlds against closed forms written in
+  the test — the moments, the movable and the fixed pulley's T₁ − T₀ with the frame on the axle, the stick–slip cycle,
+  the start with the thread just taut; the zero's orientation; the references; the instruments' measurables, the
+  formula columns, the controls' labels, the variants, the stops, the checks' tolerances and the info rows; every way
+  of README §3 and the Watch captions on the built atlas with `LFVIZ_S08_ATLAS`, pinned to the README's digits EN and
+  RU) and `s08_screens.mjs` (every body inside the canvas at every point and position, the pointer on the frame's
+  reading, the weights drawn the frame's load, the arms and the dynamometer's angle the frame's, the rope vertical, the
+  block at s0 plus its travel, the plot up to and reaching the moment, «the plot» only on the incline);
+  `s31_induction/tests/test_s31_induction.py` (the kit; the tables at their nodes; every bench against closed forms
+  with its signs; the frames alone balanced in the units their header prints; causality; no unfilled place in any text;
+  the controls' labels; every number of the README's section 1, EN and RU, from the built points; the Lab's columns)
+  and `s31_screens.mjs` (`compareDrawing`, `overlaps`: the drawing against the frame at every built point and ten
+  moments, no label over another or a body; both recordings; the Lab's parts, the ground clip on either terminal).
 
 **What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
 so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the
@@ -2205,7 +2331,12 @@ position after a change, an axis lab step measured at several positions, and the
 and a reload). Framework F-S: `player/js/tests/schematic.test.mjs` (the slots composed, the nodes named by the netlist
 and the drawing checked against it, the wires' currents by Kirchhoff's law with a junction, a lead, a ground, a loop
 and a wrong sum, the SI prefixes in both languages, the width's scale, the arrow's sign, the scale bar; the scope's
-1–2–5 knobs, «/div», the sweep's window, the sample at or before a moment, the peak detector),
+1–2–5 knobs, «/div», the sweep's window, the sample at or before a moment, the peak detector; F-S4's kinds; F-S5's
+bodies: their refusals, the right-hand rules of the winding's marks and the rings' currents, the ropes' tangents, arcs
+and lengths, the lever's holes and the hanging masses, the incline and the block, the dynamometer's pointer on its
+reading's mark; after review AB4-FS5 the placement over the travels, the turning magnet, the 2 + 2 tackle's rope
+against its closed form, the dimensions and the holes' numbers, felt and the masses on a block, and every text, arrow,
+glyph and colour role of `bodyView` and `paintItems` on a recording context),
 `tests/test_circuit_toy.py` (on `tests/site_worlds/s96_circuit_toy`: its screens pass the registry, every slot
 combination's checks hold — the capacitor against the closed form of the Thevenin equivalent, the lamp against its
 steady state, Tellegen's balance —, the header's netlist and slots, the scope's samples in order with every frame's

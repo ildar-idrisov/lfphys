@@ -1,0 +1,71 @@
+gate wait mem=20 load=13 io=8
+gate wait mem=19 load=9 io=9
+0 kit killed 1 failed in 4.32s
+1 kit killed 1 failed, 1 passed in 1.24s
+2 kit killed 1 failed, 5 passed in 1.68s
+3 kit killed 1 failed, 5 passed in 0.82s
+4 kit killed 1 failed, 1 passed in 0.94s
+5 kit killed 1 failed, 12 passed in 1.07s
+6 kit killed 1 failed, 50 passed in 6.76s
+7 kit killed 1 failed, 19 passed in 0.88s
+8 kit SURVIVED 54 passed, 8 skipped in 8.73s
+9 kit killed 1 failed, 51 passed in 11.62s
+10 kit killed 1 failed in 1.04s
+11 kit killed 1 failed, 12 passed in 1.21s
+12 worlds killed 1 failed, 5 passed in 1.57s
+13 worlds killed 1 failed, 5 passed in 0.78s
+14 worlds killed 1 failed, 1 passed in 0.74s
+15 worlds SURVIVED 54 passed, 8 skipped in 8.74s
+16 worlds killed 1 failed, 12 passed in 0.85s
+17 worlds killed 1 failed, 11 passed in 0.81s
+18 worlds killed 1 failed, 46 passed in 5.01s
+19 worlds SURVIVED 54 passed, 8 skipped in 9.12s
+20 worlds killed 1 failed, 26 passed in 1.27s
+21 worlds killed 1 failed, 41 passed in 3.73s
+22 worlds SURVIVED 54 passed, 8 skipped in 8.67s
+23 worlds SURVIVED 54 passed, 8 skipped in 8.89s
+24 worlds killed 1 failed, 26 passed in 1.11s
+25 worlds SURVIVED 54 passed, 8 skipped in 8.91s
+26 worlds killed 1 failed, 50 passed in 7.88s
+27 worlds SURVIVED 54 passed, 8 skipped in 9.38s
+28 worlds SURVIVED 54 passed, 8 skipped in 10.10s
+29 worlds SURVIVED 54 passed, 8 skipped in 8.65s
+30 worlds SURVIVED 54 passed, 8 skipped in 8.94s
+31 worlds SURVIVED 54 passed, 8 skipped in 8.82s
+32 worlds killed 1 failed, 18 passed in 1.79s
+33 viz SURVIVED 54 passed, 8 skipped in 8.65s
+34 viz SURVIVED 54 passed, 8 skipped in 9.63s
+35 viz SURVIVED 54 passed, 8 skipped in 10.88s
+36 viz SURVIVED 54 passed, 8 skipped in 8.65s
+37 viz SURVIVED 54 passed, 8 skipped in 8.56s
+38 viz SURVIVED 54 passed, 8 skipped in 9.60s
+39 viz SURVIVED 54 passed, 8 skipped in 8.68s
+40 viz SURVIVED 54 passed, 8 skipped in 8.98s
+41 viz SURVIVED 54 passed, 8 skipped in 9.73s
+42 viz SURVIVED 54 passed, 8 skipped in 9.34s
+43 viz SURVIVED 54 passed, 8 skipped in 8.74s
+44 viz SURVIVED 54 passed, 8 skipped in 8.93s
+killed 22 of 45 applicable; n/a []
+SURVIVED (8, 'kit', 'S0 = 0.10 ')
+SURVIVED (15, 'worlds', 'hole = self.arm')
+SURVIVED (19, 'worlds', 'bodies = {"D": {"F": _r(self.pl["F"], 8), "d": hand}}')
+SURVIVED (22, 'worlds', '"F_start_cf": _r(self.sl.Wt + self.sl.mu_s * self.sl.N + self.zero_off, 8)')
+SURVIVED (23, 'worlds', '"F_mean_cf": _r(self.sl.Wt + self.sl.mu_k * self.sl.N, 8)')
+SURVIVED (25, 'worlds', 'TOL_CF = 1e-3')
+SURVIVED (27, 'worlds', '"D": {"F": _r(s["hi"], 8),')
+SURVIVED (28, 'worlds', 'return {"meas": meas, "bodies": {"B": {"s": _r(x, 8)')
+SURVIVED (29, 'worlds', '"text": _shown(T("the hand starts pulling at {v:.0f} cm/s; the dynamometer reads {F:.2f} N')
+SURVIVED (30, 'worlds', 'MID_WINDOW = 0.3')
+SURVIVED (31, 'worlds', 'etas = [100 * self.inc.sin / (self.inc.sin + f.mu_s * self.inc.cos) for f in (hi, lo)]')
+SURVIVED (33, 'viz', 'u=WATCH["wood"]["eta_start"], lo=WATCH["wood"]["low_by"])')
+SURVIVED (34, 'viz', '"tape_h": {"kind": "readout", "label": T("Ruler upright: the block\'s rise"), "unit": "m", ')
+SURVIVED (35, 'viz', '"expr": "W * l"}')
+SURVIVED (36, 'viz', '"expr": "100 * Ah / Au"}')
+SURVIVED (37, 'viz', '"expr": "100 * W * h / (Fx * l)"}')
+SURVIVED (38, 'viz', '"expr": "100 * W * L / (Fm * H)"}')
+SURVIVED (39, 'viz', '{"id": "pulled", "preset": "watch", "seconds": 20, "fps": 25, "speed": 1.0,')
+SURVIVED (40, 'viz', '_INCLINE_CLOCK = {"frame_dt": 0.04, "stop": {"world_s": 6.0}')
+SURVIVED (41, 'viz', '"fixed": {"zero": "hanging"},\n         "controls": [_PULLEY_LOAD')
+SURVIVED (42, 'viz', '_LEVER_LOAD_L = _weights("ld", T("Load"), [50, 100, 150, 200], 100, 100)')
+SURVIVED (43, 'viz', '"protractor": {"kind": "readout", "label": T("Protractor: the dynamometer\'s angle from the')
+SURVIVED (44, 'viz', '"steps": ["incline"], "values": {"incline": {"sf": "felt", "zr": "used"}},')

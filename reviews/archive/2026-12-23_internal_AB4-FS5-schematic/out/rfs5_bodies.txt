@@ -1,0 +1,101 @@
+ok   dropA en/light/720: 0 errors, 0 problems, 4 body points outside the canvas
+       · L 562 15: 20 mA from 87V to 87V
+       · 87V: 20 mA from L to L
+       · M: z = 20 cm, v = −0.4 m/s
+ok   dropA ru/dark/720: 0 errors, 0 problems, 4 body points outside the canvas
+       · L 562 15: 20 мА от 87V к 87V
+       · 87V: 20 мА от L к L
+       · M: z = 20 см, v = −0,4 м/с
+ok   dropA ru/light/360: 0 errors, 0 problems, 4 body points outside the canvas
+       · L 562 15: 20 мА от 87V к 87V
+       · 87V: 20 мА от L к L
+       · M: z = 20 см, v = −0,4 м/с
+ok   dropA en/dark/360: 0 errors, 0 problems, 4 body points outside the canvas
+       · L 562 15: 20 mA from 87V to 87V
+       · 87V: 20 mA from L to L
+       · M: z = 20 cm, v = −0.4 m/s
+ok   hangB en/light/720: 0 errors, 0 problems, 3 body points outside the canvas
+       · F: 4.91 N: beyond its range 0 … 4 N
+       · W: 500 g on its hanger
+ok   hangB ru/dark/720: 0 errors, 0 problems, 3 body points outside the canvas
+       · F: 4,91 Н: за пределом шкалы 0 … 4 Н
+       · W: 500 г на подвесе
+ok   hangB ru/light/360: 0 errors, 0 problems, 3 body points outside the canvas
+       · F: 4,91 Н: за пределом шкалы 0 … 4 Н
+       · W: 500 г на подвесе
+ok   hangB en/dark/360: 0 errors, 0 problems, 3 body points outside the canvas
+       · F: 4.91 N: beyond its range 0 … 4 N
+       · W: 500 g on its hanger
+ok   tackleC en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · W: 210 g on its hanger
+       · F: reads 0.6 N
+ok   tackleC ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · W: 210 г на подвесе
+       · F: показывает 0,6 Н
+ok   tackleC ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · W: 210 г на подвесе
+       · F: показывает 0,6 Н
+ok   tackleC en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · W: 210 g on its hanger
+       · F: reads 0.6 N
+ok   leverD en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: tilted by 17.2°
+       · W: 210 g on its hanger
+       · F: reads 1.53 N
+ok   leverD ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: наклон 17,2°
+       · W: 210 г на подвесе
+       · F: показывает 1,53 Н
+ok   leverD ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: наклон 17,2°
+       · W: 210 г на подвесе
+       · F: показывает 1,53 Н
+ok   leverD en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lv: tilted by 17.2°
+       · W: 210 g on its hanger
+       · F: reads 1.53 N
+ok   ringsF en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: turned by 0°
+       · Lenz (1): 900 mA
+       · Lenz (2): 0 A
+       · M: z = 0 cm, v = 0.5 m/s
+ok   ringsF ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: поворот на 0°
+       · Lenz (1): 900 мА
+       · Lenz (2): 0 А
+       · M: z = 0 см, v = 0,5 м/с
+ok   ringsF ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: поворот на 0°
+       · Lenz (1): 900 мА
+       · Lenz (2): 0 А
+       · M: z = 0 см, v = 0,5 м/с
+ok   ringsF en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · Lenz: turned by 0°
+       · Lenz (1): 900 mA
+       · Lenz (2): 0 A
+       · M: z = 0 cm, v = 0.5 m/s
+ok   inclI en/light/720: 0 errors, 0 problems, 2 body points outside the canvas
+       · block: 65 cm along the board, moving at 0 m/s
+       · F: reads 0.8 N
+ok   inclI ru/dark/720: 0 errors, 0 problems, 2 body points outside the canvas
+       · block: 65 см вдоль доски, скорость 0 м/с
+       · F: показывает 0,8 Н
+ok   inclI ru/light/360: 0 errors, 0 problems, 2 body points outside the canvas
+       · block: 65 см вдоль доски, скорость 0 м/с
+       · F: показывает 0,8 Н
+ok   inclI en/dark/360: 0 errors, 0 problems, 2 body points outside the canvas
+       · block: 65 cm along the board, moving at 0 m/s
+       · F: reads 0.8 N
+ok   pipesP en/light/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · M1: z = −30 cm, v = 0.05 m/s
+       · M2: z = 10 cm, v = 0.1 m/s
+ok   pipesP ru/dark/720: 0 errors, 0 problems, 0 body points outside the canvas
+       · M1: z = −30 см, v = 0,05 м/с
+       · M2: z = 10 см, v = 0,1 м/с
+ok   pipesP ru/light/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · M1: z = −30 см, v = 0,05 м/с
+       · M2: z = 10 см, v = 0,1 м/с
+ok   pipesP en/dark/360: 0 errors, 0 problems, 0 body points outside the canvas
+       · M1: z = −30 cm, v = 0.05 m/s
+       · M2: z = 10 cm, v = 0.1 m/s
+all drawn

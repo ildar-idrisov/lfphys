@@ -1,0 +1,72 @@
+r00 killed ring axis flipped
+r01 killed ring band x2
+r02 killed ring gap /2
+r03 SURVIVED ring bar into rings
+r04 killed ring overlap check off
+r05 killed ring currents swapped
+r06 killed ring cut flag ignored
+r07 SURVIVED ring angle deg as rad
+r08 killed lever hole check no radius
+r09 SURVIVED lever height x2
+r10 killed lever pin r/2
+r11 SURVIVED lever centre anchor = pivot
+r12 killed lever holes from pivot
+r13 killed masses disc order
+r14 killed masses disc d not /2
+r15 killed masses n not integer
+r16 killed masses hang up
+r17 killed pulley hook up
+r18 SURVIVED pulley frame_m ignored
+r19 killed rope turn swapped
+r20 killed rope straight length dropped
+r21 killed rope arc length /2
+r22 killed rope length_m unit
+r23 killed rope ends on pulley allowed
+r24 killed rope overlap check off
+r25 killed incline thick /2
+r26 killed incline foot at end
+r27 SURVIVED incline angle upper 90 incl
+r28 killed incline b y sign
+r29 killed block wheels 0.25/0.75
+r30 SURVIVED block top anchor at front
+r31 SURVIVED block back anchor at top
+r32 SURVIVED block on non-incline allowed
+r33 killed dyn z0 = sc
+r34 killed dyn pad not /2
+r35 killed dyn under threshold
+r36 SURVIVED dyn handle anchor mid
+r37 SURVIVED dyn major exact equality
+r38 killed dyn last tick dropped
+r39 SURVIVED dyn state axis ignored
+r40 SURVIVED dyn default axis down
+r41 killed dyn hook/handle xor off
+r42 killed dyn scale>body check off
+r43 SURVIVED dyn handle no shift
+r44 killed dyn major default 10
+r45 killed magnet diameter not /2
+r46 killed magnet v sign
+r47 killed magnet ignores host axis
+r48 SURVIVED magnet host kind check off
+r49 killed coil marks at rout
+r50 killed coil leadTo at tail
+r51 killed coil mark uses n
+r52 killed coil bore not /2
+r53 SURVIVED tube anchors swapped
+r54 killed tube bore not /2
+r55 SURVIVED shift x sign
+r56 killed need allows zero
+r57 SURVIVED bbox uses state-free ext of magnet only
+r58 SURVIVED layers off
+r59 SURVIVED draw coil ⊗/⊙ swapped
+r60 SURVIVED draw rope arcs long way
+r61 SURVIVED draw ring arrow flipped
+r62 SURVIVED draw dyn pointer never red
+r63 SURVIVED draw magnet poles' greys swapped
+r64 SURVIVED draw magnet z in m as cm
+r65 SURVIVED draw block s in m as cm
+r66 SURVIVED draw masses text no hanger
+r67 SURVIVED draw magnet velocity arrow flipped
+r68 SURVIVED draw coil current arrow toward terminal
+r69 SURVIVED draw ring theta deg text in rad
+r70 SURVIVED draw incline arc other side
+40/71 killed

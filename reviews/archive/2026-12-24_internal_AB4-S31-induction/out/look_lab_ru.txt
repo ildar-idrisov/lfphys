@@ -1,0 +1,2 @@
+{"tag":"ru_1280x800","ground clip t1 -> t2: pixels of the schematic changed":{"same_size":true,"changed":234,"of":353280}}
+{"tag":"ru_390x844","ground clip t1 -> t2: pixels of the schematic changed":{"same_size":true,"changed":442,"of":234000}}

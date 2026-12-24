@@ -1,0 +1,43 @@
+m00 killed dirOf y
+m01 killed perp
+m02 killed circulation
+m03 killed topFlow
+m04 killed magnet half x2
+m05 killed magnet north
+m06 killed magnet fit
+m07 killed magnet z unit (successor)
+m08 killed tube wall/2
+m09 killed tube axis default
+m10 killed coil side (successor)
+m11 killed coil sense
+m12 killed coil leads ends
+m13 killed ring arm (successor)
+m14 killed ring theta
+m15 killed ring D
+m16 killed lever pivot
+m17 killed lever theta
+m18 killed lever hole r
+m19 killed masses base (successor)
+m20 killed masses hanger
+m21 killed masses line
+m22 killed rope acos
+m23 killed rope sweep
+m24 killed rope signed r
+m25 killed shift y
+m26 killed pulley frame
+m27 killed incline normal
+m28 killed incline rises
+m29 killed block s unit
+m30 killed block front h/2
+m31 killed cart wheel
+m32 killed dyn extension x2
+m33 killed dyn hook +x
+m34 killed dyn pointer
+m35 killed dyn ticks
+m36 killed dyn over
+m37 killed dyn handle
+m38 killed majorStep
+m39 killed nodesOf bodies
+m40 killed bbox bodies (successor)
+m41 killed compose validate (successor)
+42/42 killed
