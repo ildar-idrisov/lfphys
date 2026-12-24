@@ -49,7 +49,9 @@ TOL_CYCLE = 1e-6
 #: 110 g) left the energy ledger 8.1e-8 of the hand's work out (W08, 2026-12-23: the others ≤ 6.3e-9); at 1e-12 every run
 #: was within 7.9e-9 (20°, felt, 110 g the largest). With the start of review R-W08 F-4 (the spring carrying the
 #: dynamometer's parts where the block holds by itself) 1e-12 left 4.4e-8 at 10°, felt, 110 g (P-08, 2026-12-23); at
-#: 1e-13 every set-up of the bench is within 8.8e-12, for about 14 % more CPU than 1e-12 (0.17 s a run)
+#: 1e-13 every set-up of the bench is within 8.8e-12, for about 14 % more CPU than 1e-12 (0.17 s a run). The cause (kinks
+#: of |v| and k u^+ inside the last step of a slip) is gone from the engine since 2026-12-24 (STATUS V60 (af)); the
+#: tolerance is kept
 RTOL_DRAG = 1e-13
 
 

@@ -19,6 +19,7 @@ itself, swept (E-1); a slanted movable pulley against a simultaneous solve of it
 (S-8a); a drag at an angle above the board against its closed form and its ledger, and a pull that lifts the block
 (S-8b); the steady pulls' guards (N-6); one assertion for each of the review's surviving mutants (S-7)."""
 
+import itertools
 import math
 
 import numpy as np
@@ -184,6 +185,17 @@ def test_lever_turning_angles_under_a_threshold_torque():
     assert run.rest is not None and abs(M * G * d * math.sin(run.rest)) <= tau0
     assert len([1 for k, _, _ in run.events if k == "turn"]) >= 2
     assert abs(run.ledger(60.0)["balance"]) < 1e-9 * M * G * d
+
+
+@pytest.mark.parametrize("L,th0,mu,tau0", [(1.0, 0.6, 0.0, 1e-4), (0.5, 0.05, 0.05, 1e-4), (0.5, 0.6, 0.05, 1e-4),
+                                           (1.0, 2.0, 0.0, 1e-4)])
+def test_the_lever_ledger_holds_over_many_turns(L, th0, mu, tau0):
+    """The release's energy ledger over a minute of swings, at the set-ups where |omega| in the heat's rate (a kink at
+    every turn, inside the solver's last step) left 4e-9 to 7.9e-7 of the starting potential energy."""
+    M, d = 0.2, 0.01
+    lev = R.Lever(R.Bar(M, L, (0.0, -d)), R.Pivot(0.002, R.Friction(mu), threshold=tau0), [], g=G)
+    run = lev.release(th0, 60.0)
+    assert abs(run.ledger(60.0)["balance"]) < 1e-9 * M * G * d * (1.0 - math.cos(th0))
 
 
 def test_lever_with_pin_friction_ledger_and_neutral_rest():
@@ -394,6 +406,168 @@ def test_stick_slip_against_the_closed_form(angle, mm):
     assert abs(led["balance"]) < 1e-9 * led["hand"]
     # the first slip starts when the spring reaches W_t + mu_s N
     assert slips[0] == pytest.approx((Wt + 0.4 * N) / 50.0 / 0.05, rel=1e-12)
+
+
+@pytest.mark.parametrize("mu", [(0.4, 0.3), (0.28, 0.17), (0.05, 0.01)])
+@pytest.mark.parametrize("beta", [0.0, 20.0])
+def test_the_ledger_holds_at_the_default_tolerance_in_every_regime(mu, beta):
+    """The energy ledger at the default rtol over stick-slip with a taut and with a slackening thread, at four slopes,
+    three stiffnesses and two speeds: within 2e-10 of its largest term (2.1e-11 the largest of 864 runs, 2026-12-24).
+    With |v| and k u^+ in the equations the kinks at a segment's end cost the last step its order: up to 1.9e-6, more or
+    less by round-off, so that one run passed on one processor and failed on another."""
+    for angle, k, V in itertools.product((0.0, 5.0, 20.0, 47.0), (20.0, 50.0, 400.0), (0.05, 0.3)):
+        sl = R.Incline(angle, G).drag(R.Block(0.1, R.Friction(*mu)), k, V, 2.5, moving_mass=0.008, pull_angle=beta)
+        led = sl.ledger(min(2.5, sl.t_last))
+        big = max(abs(led[q]) for q in ("hand", "spring", "kinetic", "potential", "heat"))
+        assert abs(led["balance"]) < 2e-10 * big, (angle, k, V, led["balance"] / big)
+        assert len(sl.segments) < 400        # a segment that starts on u = 0 does not end there again
+
+
+@pytest.mark.parametrize("angle,mu,k,V", [(20.0, (0.3, 0.299), 50.0, 0.05), (20.0, (0.3, 0.299), 400.0, 0.05),
+                                          (33.0, (0.3, 0.299), 2000.0, 0.02), (12.0, (0.28, 0.27), 400.0, 0.05)])
+def test_no_stop_of_the_block_is_missed(angle, mu, k, V):
+    """A hand faster than omega Delta: v dips below zero for less than a solver's step once a cycle, and the block stops
+    there; every cycle of the closed form is found, at its period."""
+    N, Wt = 0.1 * G * math.cos(math.radians(angle)), 0.1 * G * math.sin(math.radians(angle))
+    cyc = R.stick_slip_cycle(0.1, k, V, N, *mu, Wt)
+    assert cyc["F_trough"] > 0.0             # the thread stays taut
+    sl = R.Incline(angle, G).drag(R.Block(0.1, R.Friction(*mu)), k, V, 2.5)
+    slips = [t for q, t in sl.events if q == "slip"]
+    assert len(slips) == int((2.5 - slips[0]) / cyc["period"] + 1e-6) + 1
+    assert np.diff(slips) == pytest.approx([cyc["period"]] * (len(slips) - 1), rel=1e-6)
+
+
+def test_a_thread_slack_for_less_than_a_step_is_seen():
+    """The hand's speed just above the one at which the closed form's trough reaches 0: the thread is slack for a sliver
+    of each slip, found every time (the slip is split at u = 0)."""
+    N, k = 0.1 * G, 50.0
+    trough = lambda V: R.stick_slip_cycle(0.1, k, V, N, 0.4, 0.3, 0.0)["F_trough"]
+    V0 = optimize.brentq(trough, 0.01, 1.0, xtol=1e-14)
+    for eps in (1e-3, 1e-4, 1e-5, 1e-6):
+        for V, split in ((V0 * (1 - eps), 1), (V0 * (1 + eps), 3)):
+            sl = R.Incline(0.0, G).drag(R.Block(0.1, R.Friction(0.4, 0.3)), k, V, 2.5)
+            whole = [p for p in sl.phases if p[1] < 2.5]
+            n = len([1 for q, _ in sl.events if q == "stick"])
+            assert n >= 5 and len([p for p in whole if p[2] == "slip"]) == split * n, (eps, split)
+
+
+def test_a_block_lifted_for_less_than_a_step_is_seen():
+    """A slanted pull whose peak just lifts the block: the hand's speed V* at which the lift appears, by bisection; just
+    below it the least normal force is just above 0 (a lift shorter than a step, not seen, would leave it below)."""
+    inc, blk = R.Incline(0.0, G), R.Block(0.1, R.Friction(0.4, 0.3))
+
+    def run(V):
+        sl = inc.drag(blk, 50.0, V, 1.0, pull_angle=60.0)
+        return sl, any(q == "lift" for q, _ in sl.events)
+
+    a, b = 0.05, 1.0
+    assert not run(a)[1] and run(b)[1]
+    for _ in range(40):
+        c = 0.5 * (a + b)
+        a, b = (a, c) if run(c)[1] else (c, b)
+    sl = run(a)[0]
+    ts = np.linspace(0.0, sl.t_last, 4001)
+    Ns = [sl.normal(t) for t in ts]
+    i = int(np.argmin(Ns))
+    low = optimize.minimize_scalar(sl.normal, bounds=(ts[i - 1], ts[min(i + 1, 4000)]), method="bounded",
+                                   options={"xatol": 1e-12}).fun
+    assert abs(low) < 1e-9 * 0.1 * G
+
+
+@pytest.mark.parametrize("angle,mu,k,V,kw,events", [
+    (60.0, (0.2, 0.02), 400.0, 0.85, {"rtol": 1e-3, "moving_mass": 0.03}, "slip stick slip stick slip stick slip"),
+    (20.0, (0.05, 0.0499), 400.0, 0.0836950861227004, {"pull_angle": 45.0}, "slip stick " * 7 + "slip"),
+    (40.0, (0.3, 0.2), 50.0, 0.05, {"extension0": -0.01}, "slip turn turn stick slip stick slip stick"),
+    (20.0, (0.4, 0.3), 50.0, 0.3, {"rtol": 1e-3}, None)])
+def test_the_events_do_not_depend_on_the_tolerance(angle, mu, k, V, kw, events):
+    """A step no longer than 1/omega on a taut thread, no leap over a slack arc, and the first of two ends inside a
+    step: the events of the run at rtol 1e-13, their times within 1e-4 (1e-2 where only the count is known)."""
+    inc, blk = R.Incline(angle, G), R.Block(0.1, R.Friction(*mu))
+    a, b = inc.drag(blk, k, V, 1.0, **kw), inc.drag(blk, k, V, 1.0, **{**kw, "rtol": 1e-13})
+    assert [q for q, _ in a.events] == [q for q, _ in b.events] and len(a.events) >= 2
+    assert events is None or [q for q, _ in a.events] == events.split()
+    assert [t for _, t in a.events] == pytest.approx([t for _, t in b.events], rel=1e-4 if events else 1e-2)
+
+
+def _frictionless_pull(angle, k, V, t):
+    """A block of 0.1 kg without friction, pulled from its rest on the spring: x = V t - (V/omega) sin(omega t)."""
+    w = math.sqrt(k / 0.1)
+    return V * t - V / w * math.sin(w * t), V * (1.0 - math.cos(w * t))
+
+
+def test_a_block_without_friction_only_touches_rest():
+    """mu = 0: v = V (1 - cos omega t) touches 0 once a cycle and never turns; the run reaches its end on the closed
+    form (review of 2026-12-24, F1: a round-off v < 0 was taken for a stop, and the run stood still there)."""
+    for angle, k, V in itertools.product((5.0, 20.0, 45.0), (20.0, 50.0, 400.0), (0.02, 0.05, 0.3)):
+        for fr in (R.Friction(), R.Friction(0.2, 0.2)):
+            sl = R.Incline(angle, G).drag(R.Block(0.1, fr), k, V, 5.0)
+            assert sl.t_last == 5.0 and len(sl.segments) < 1000, (angle, k, V)
+            led = sl.ledger(5.0)
+            assert abs(led["balance"]) < 1e-9 * max(abs(led["hand"]), led["spring"], abs(led["potential"]))
+            if fr.mu_s == 0.0 and V * math.sqrt(k * 0.1) < 0.1 * G * math.sin(math.radians(angle)):   # taut
+                x, v = _frictionless_pull(angle, k, V, 5.0)
+                assert sl.at(5.0)[0] == pytest.approx(x, abs=1e-7 * V) and sl.at(5.0)[1] == pytest.approx(v, abs=1e-6 * V)
+    # started a little short of its rest, and on a level board with the thread slack
+    for u in (1e-6, 1e-4, 1e-2):
+        assert R.Incline(20.0, G).drag(R.Block(0.1), 50.0, 0.05, 2.0, extension0=0.1 * G * math.sin(
+            math.radians(20.0)) / 50.0 * (1.0 - u)).t_last == 2.0
+    sl = R.Incline(0.0, G).drag(R.Block(0.1), 50.0, 0.05, 2.0, extension0=-0.01)
+    half = math.pi / math.sqrt(50.0 / 0.1)      # taut from 0.2 s for half a period, then free at 2 V
+    assert sl.at(0.2)[0] == 0.0 and sl.at(2.0)[0] == pytest.approx(0.05 * half + 0.1 * (1.8 - half), abs=1e-9)
+
+
+@pytest.mark.parametrize("V", [0.0, 1e-3])
+def test_an_end_beside_the_stop_is_seen(V):
+    """A resting (or slow) hand: the spring's least extension and its greatest pull lie at the block's stop itself. A
+    thread slack only just before the stop is seen (the ledger holds, u keeps its sign in a segment), and so is a lift
+    just before it (review of 2026-12-24, F2, F3)."""
+    inc, blk = R.Incline(30.0, G), R.Block(0.1, R.Friction(0.4, 0.3))
+    n = 0
+    for u0 in np.linspace(0.0290, 0.0310, 81):
+        sl = inc.drag(blk, 50.0, V, 0.6, extension0=float(u0))
+        led = sl.ledger(0.6)
+        assert abs(led["balance"]) < 2e-10 * max(abs(led[q]) for q in ("spring", "kinetic", "potential", "heat"))
+        for t0, t1, kind, _ in sl.phases:
+            us = [sl.extension(t) for t in np.linspace(t0, t1, 41)[1:-1]]
+            assert max(us) <= 1e-12 or min(us) >= -1e-12, (u0, t0, t1)
+            n += kind == "slip" and max(us) < 0.0
+    assert n >= 5
+    inc, blk = R.Incline(56.614, G), R.Block(0.1, R.Friction(0.237, 0.187))
+    seen = {True: 0, False: 0}
+    for u0 in np.linspace(0.0064, 0.0070, 61):
+        sl = inc.drag(blk, 50.0, V, 0.45, pull_angle=23.3, extension0=float(u0))
+        seen[any(q == "lift" for q, _ in sl.events)] += 1
+        assert min(sl.normal(t) for t in np.linspace(0.0, sl.t_last, 1501)) > -1e-9, u0
+    assert min(seen.values()) >= 5
+
+
+def test_a_long_run_of_short_stops_costs_in_proportion():
+    """The integration of a slip does not run on past the stop found inside a step: the solver's steps kept in the run's
+    segments grow with t_end, not with its square."""
+    n = [sum(p.t.size for _, _, kind, _, p in R.Incline(20.0, G).drag(
+        R.Block(0.1, R.Friction(0.3, 0.299)), 50.0, 0.05, T).segments if kind == "slip") for T in (4.0, 16.0)]
+    assert n[1] < 6 * n[0]
+
+
+def test_heavy_moving_parts_lift_the_block_as_it_starts():
+    """Moving parts heavier than the block, pulled down the slope with it by their thread at 13° above a steep board:
+    their inertia m_i a cos(beta) sin(beta) exceeds the block's weight on the board from the start."""
+    inc, blk = R.Incline(88.955, G), R.Block(2.5657)
+    sl = inc.drag(blk, 59.3136, 3.3e-5, 1.0, moving_mass=2.6485, moving_weight=0.0, pull_angle=13.0622, extension0=-0.0051)
+    cb, sb = math.cos(math.radians(13.0622)), math.sin(math.radians(13.0622))
+    a = 2.5657 * G * inc.sin / (2.5657 + 2.6485 * cb * cb)
+    assert 2.5657 * G * inc.cos - 2.6485 * a * cb * sb < 0.0
+    assert sl.events == [("slip", 0.0), ("lift", 0.0)] and sl.t_last == 0.0
+    light = inc.drag(blk, 59.3136, 3.3e-5, 0.1, moving_mass=0.1, moving_weight=0.0, pull_angle=1.0, extension0=-0.0051)
+    assert light.t_last == 0.1
+
+
+def test_no_consistent_slide_is_refused():
+    """A heavy moving mass, a steep pull and mu_k sin(beta) > cos(beta): the inertia along the plane would be negative."""
+    with pytest.raises(ValueError, match="too heavy") as e:
+        R.Incline(74.55, G).drag(R.Block(0.1, R.Friction(0.565)), 50.0, 0.05, 1.0, moving_mass=3.88, moving_weight=0.0,
+                                 pull_angle=81.9, extension0=0.0)
+    assert code_of(e.value) == "rigid.bad_input"
 
 
 def test_stick_slip_closed_form_numbers():

@@ -470,7 +470,7 @@ class Lever:
 
             def rhs(_t, y, s=s):
                 a, tf = self._alpha(y[0], y[1], s)
-                return [y[1], a, tf * abs(y[1])]
+                return [y[1], a, tf * (s * y[1])]   # s ω, not |ω|: smooth past the segment's end (``Slide._run``)
 
             def ev_stop(_t, y, s=s):
                 return y[1]
@@ -924,7 +924,8 @@ class Slide:
     J; the friction heat, J), ``extension(t)`` (m), ``spring_force(t)`` (N), ``normal(t)`` (N, the block's normal
     force), ``phases`` [(t0, t1, "stick" | "slip", sign)], ``events`` (kind, t): "slip" (it starts sliding), "stick"
     (it stops and holds), "turn" (it stops and slides back), "lift" (a pull at an angle lifts the block off the plane:
-    the run ends there), ``ledger(t)``.
+    the run ends there), ``ledger(t)``. One slip may be several phases in a row: it is split where the thread goes slack
+    or taut, and after each period 2 pi / omega.
 
     With q = k u^+ the spring's force, P_w = m_w g sin(alpha + beta) the moving parts' weight along its axis, the
     thread pulls the block with T = q - P_w - m_i x'' cos(beta), so that along the plane F_net = q cos(beta) - W_t
@@ -998,8 +999,6 @@ class Slide:
         if self.sb > 0.0 and self.Nq0 / self.sb < q_end:
             q_end, why = self.Nq0 / self.sb, "lift"
         u_need = q_end / self.k
-        if u_need <= 0:
-            return t0, why
         t1 = t0 + (u_need - self._u(t0, x0)) / (self.V * self.cb)
         return max(t0, t1), why
 
@@ -1007,6 +1006,7 @@ class Slide:
         t, x, v, W, Q = 0.0, 0.0, 0.0, 0.0, 0.0
         state = "rest"
         sign = 0
+        slack = None      # the thread within a slip: True slack, False taut, None to be told by its extension
         cb, sb, mk = self.cb, self.sb, self.mu_k
         for _ in range(_MAX_SEGMENTS):
             if t >= self.t_end:
@@ -1040,14 +1040,26 @@ class Slide:
             # slip with the sign `sign`
             s = sign
             Ms = (self.block.mass + self.block.inertia_extra) + self.m_mov * (cb * (cb + s * mk * sb))
+            if not Ms > 0.0:
+                raise _bad(T("the moving mass is too heavy for this pull angle and friction (μ_k sin β > cos β): Coulomb's "
+                             "friction gives the slide down no consistent acceleration"))
 
-            def rhs(tt, y, s=s, Ms=Ms):
-                F = self._force(tt, y[0])
+            # Within a segment the block moves with the sign s and the thread is taut or slack; the heat's rate and the
+            # spring's force go on smoothly past the segment's end (s v and k u, not |v| and k u^+): the solver's last
+            # step reaches past the event that ends the segment, and a kink inside that step costs it its order (up to
+            # 2e-6 of the energy at rtol 1e-11, more or less as the last step falls: found on 2026-12-24 by a test
+            # that passed on one processor and failed on another).
+            if slack is None:
+                slack = self._u(t, x) < 0.0
+            k_seg = 0.0 if slack else self.k
+
+            def rhs(tt, y, s=s, Ms=Ms, k_seg=k_seg):
+                F = k_seg * self._u(tt, y[0])
                 Fn = F * cb - self.Wt
                 Nn = self.Nq0 - F * sb
                 a = (Fn - s * (mk * Nn)) / Ms
                 Nr = Nn + self.m_mov * a * cb * sb if sb else Nn
-                return [y[1], a, F * self.V * cb, mk * Nr * abs(y[1])]
+                return [y[1], a, F * self.V * cb, mk * Nr * (s * y[1])]
 
             def ev_v(tt, y, s=s):
                 return y[1]
@@ -1056,37 +1068,85 @@ class Slide:
             def ev_u(tt, y):
                 return self._u(tt, y[0])
 
-            def ev_n(tt, y, s=s, Ms=Ms):
-                F = self._force(tt, y[0])
+            def ev_n(tt, y, s=s, Ms=Ms, k_seg=k_seg):
+                F = k_seg * self._u(tt, y[0])
                 Nn = self.Nq0 - F * sb
                 a = (F * cb - self.Wt - s * (mk * Nn)) / Ms
                 return Nn + self.m_mov * a * cb * sb
             ev_n.terminal, ev_n.direction = True, -1
-            # the thread's next change: taut -> slack (u falls through 0) or slack -> taut; at a restart on u = 0 the
-            # side is told by u' = (V - v) cos(beta), so the crossing just handled is not found again
-            u_now = self._u(t, x)
-            utol = 1e-12 * max(self.q_up / self.k, 1e-9) if self.k > 0 else 0.0
-            slack = u_now < -utol or (abs(u_now) <= utol and self.V - v < 0)
-            ev_u.terminal, ev_u.direction = True, (1 if slack else -1)
-            scale_v = max(self.V, abs(v), math.sqrt(max(self.Fs, self.Wt, 1e-12) / self.M * 1e-3), 1e-9)
-            evs = (ev_v, ev_u) if self.k > 0 else (ev_v,)
-            if sb > 0.0:
-                evs = evs + (ev_n,)
-            sol = integrate.solve_ivp(rhs, (t, self.t_end), [x, v, W, Q], method="DOP853", rtol=self.rtol,
-                                      atol=[self.rtol * scale_v * 1e-3, self.rtol * scale_v * 1e-3,
-                                            self.rtol * 1e-9, self.rtol * 1e-9], dense_output=True,
-                                      events=evs)
-            # an event at the segment's very start (u = 0 crossing just handled) is skipped by solve_ivp itself
-            self.segments.append((t, float(sol.t[-1]), "slip", s, sol))
-            t = float(sol.t[-1])
-            x, v, W, Q = (float(q) for q in sol.y[:, -1])
-            if sol.status != 1:
+            if sb > 0.0 and ev_n(t, [x, v]) < -1e-12 * (abs(self.Nq0) + abs(self._force(t, x))):
+                self.events.append(("lift", t))      # heavy moving parts, sliding down with the block, lift it at once
                 break
-            if sb > 0.0 and len(sol.t_events[-1]) and sol.t_events[-1][-1] == sol.t[-1]:
+            # the thread's next change: taut -> slack (u falls through 0) or slack -> taut (u rises through 0). A segment
+            # that starts on u = 0 must not end there again: a step may not leap over the whole arc of u to its next
+            # zero. Taut, u and v change on the time 1/omega; slack, x'' is constant, so u falls until v = V.
+            ev_u.terminal, ev_u.direction = True, (1 if slack else -1)
+            max_step = math.sqrt(Ms / self.k) if k_seg > 0.0 else math.inf
+            if slack:
+                a_s = rhs(t, [x, v, W, Q])[1]
+                if v > self.V and a_s < 0.0:
+                    max_step = (v - self.V) / -a_s
+            # one period at a time: a stop inside a step is found after the integration, which should not run far past it
+            window = 2.0 * math.pi * max_step if k_seg > 0.0 else math.inf
+            if v == 0.0 and s < 0 and k_seg > 0.0 and self.V > 0.0:
+                # it slides back for 2 |a| Ms / (k V cos^2 beta): not leapt over, and one of round-off's size (v only
+                # touched 0: mu_s = mu_k) is a rest of that size, after which it is judged anew
+                arc = -rhs(t, [x, v, W, Q])[1] * Ms / (self.k * self.V * cb * cb)
+                if arc < 1e-9 * max_step:
+                    t1 = min(t + 1e-9 * max_step, self.t_end)
+                    self.segments.append((t, t1, "stick", 0, (x, W, Q)))
+                    W += self._stick_work(t, t1, x)
+                    t, state = t1, "rest"
+                    continue
+                max_step = min(max_step, arc)
+            scale_v = max(self.V, abs(v), math.sqrt(max(self.Fs, self.Wt, 1e-12) / self.M * 1e-3), 1e-9)
+            ends = [ev_v] + ([ev_u] if self.k > 0 else []) + ([ev_n] if sb > 0.0 else [])
+
+            # On a taut thread the block may stop, the thread go slack or the block lift for less than one step (a hand
+            # much faster than omega (mu_s - mu_k) N/k: v dips below 0 by a sliver once a cycle): the ends' functions
+            # then have the same sign at both ends of the step and solve_ivp sees nothing. Their extrema are far from
+            # one another (half a period), so they are looked at instead: v's at a = 0, u's and N's at v = V, which may
+            # lie at or beyond the segment's end (V = 0: at the stop itself), so u and N are looked at there too.
+            def ex_a(tt, y, s=s):
+                return s * rhs(tt, y)[1]
+            ex_a.direction = 1
+
+            def ex_low(tt, y):
+                return self.V - y[1]
+            ex_low.direction = 1
+
+            def ex_high(tt, y):
+                return self.V - y[1]
+            ex_high.direction = -1
+            dips = []
+            if k_seg > 0.0:
+                dips = [(0, ex_a, s), (1, ex_low, 1)] + ([(2, ex_high, 1)] if sb > 0.0 else [])
+            sol = integrate.solve_ivp(rhs, (t, min(self.t_end, t + window)), [x, v, W, Q], method="DOP853",
+                                      rtol=self.rtol, atol=[self.rtol * scale_v * 1e-3, self.rtol * scale_v * 1e-3,
+                                                            self.rtol * 1e-9, self.rtol * 1e-9], dense_output=True,
+                                      events=ends + [d[1] for d in dips], max_step=max_step)
+            t1, end = float(sol.t[-1]), None      # the segment's end and which of ``ends`` made it (None: the window's)
+            if sol.status == 1:
+                end = next(i for i in range(len(ends)) if len(sol.t_events[i]) and sol.t_events[i][-1] == sol.t[-1])
+            for (i, _, sg), tx in zip(dips, sol.t_events[len(ends):]):
+                f = ends[i]
+                for te in [*tx, t1]:
+                    if t < te and (te < t1 or (te == t1 and i != end)) and sg * f(te, sol.sol(te)) < 0.0:
+                        lo = max([float(q) for q in sol.t if q < te and sg * f(q, sol.sol(q)) > 0.0], default=None)
+                        if lo is not None:
+                            t1, end = optimize.brentq(lambda q: f(q, sol.sol(q)), lo, float(te), xtol=1e-16,
+                                                      rtol=4 * np.finfo(float).eps), i
+                        break
+            self.segments.append((t, t1, "slip", s, sol))
+            t = t1
+            x, v, W, Q = (float(q) for q in sol.sol(t1))
+            if end is None:              # the window's or the run's end: the same slip goes on
+                continue
+            if ends[end] is ev_n:
                 self.events.append(("lift", t))
                 break
-            if len(sol.t_events[0]) and sol.t_events[0][-1] == sol.t[-1]:
-                v = 0.0
+            if ends[end] is ev_v:
+                v, slack = 0.0, None
                 q = self._force(t, x)
                 if self._holds(q):
                     state = "rest"
@@ -1094,7 +1154,11 @@ class Slide:
                 else:
                     sign = 1 if self._net(q)[0] > 0 else -1
                     self.events.append(("turn", t))
-            # else: the thread went slack or taut: continue the slip with the same sign
+            else:                        # the thread went slack or taut: the slip goes on with the same sign
+                slack = not slack
+        else:
+            raise coded(RuntimeError(T("the drag stopped advancing at t = {t:.6g} s ({n} segments)", t=t,
+                                       n=_MAX_SEGMENTS)), "rigid.bad_input")
         self.t_last = t
 
     def _stick_work(self, t0, t1, x):

@@ -550,7 +550,8 @@ def test_the_coil_bench_s_frames_balance_in_their_units(over):
     for f in fr[::400] + [fr[int(np.argmax(np.abs(i)))]]:
         c, vb = f["circuit"]["i"], f["circuit"]["v"]["b"] - f["circuit"]["v"]["a"]
         assert c["L"] == pytest.approx(c["AM"] + side * c["P1"], abs=2e-9) and 1e3 * c["L"] == pytest.approx(f["meas"].get("I", 0.0), abs=1e-4)
-        assert vb == pytest.approx(1.8 * c["L"], abs=1e-9) and f["bodies"]["M"]["z"] == pytest.approx(1e-2 * f["meas"]["z"], abs=1e-8)
+        # the frame rounds i and v_b to 9 significant digits (v_a is 0): below 1 A and 1 V at most 1.8 × 0.5e-9 + 0.5e-9
+        assert vb == pytest.approx(1.8 * c["L"], abs=2e-9) and f["bodies"]["M"]["z"] == pytest.approx(1e-2 * f["meas"]["z"], abs=1e-8)
         assert f["bodies"]["M"]["v"] == pytest.approx(f["meas"]["v"], abs=1e-5) and side * c["P1"] * vb >= 0
 
 
