@@ -254,6 +254,16 @@ only on a timeout), the owner answered on 2026-12-19:
 
 > продолжай делать все по плану без остановок, у тебя есть 3 дня, если будут проблемы, то принимай решения сам
 
+On 2026-12-25, after AB4-c was deployed (`STATUS.md` V60 (ba)), asked whether to start AB3 with S29 (the magnetic field
+of currents and magnets), S30 (the Ampère force and the electric motor) and S35 (refraction) and to publish them when
+their checks pass (S22, S23 with the new electrostatics after them), the owner answered:
+
+> да, начинай AB3 с S29, S30 и S35
+
+and the same day:
+
+> делай все самостоятельно и правильно
+
 ## 2. Layout
 
 | path | content |
