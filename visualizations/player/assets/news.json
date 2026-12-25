@@ -34,8 +34,8 @@
     "s37_dispersion": "2026-12-23",
     "s38_wave_optics": "2026-12-23",
     "s34_mirrors": "2026-12-23",
-    "s08_simple_machines": null,
-    "s31_induction": null
+    "s08_simple_machines": "2026-12-25",
+    "s31_induction": "2026-12-25"
   },
   "known": [
     "p01_gravity",

@@ -55,10 +55,10 @@ import sitelib as L  # noqa: E402
 #: could not be merged into what one job makes (``site/merge.py`` refuses that).
 SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_power_electronics")
 
-#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 50713204486 (2026-12-21, every
-#: world recorded on new keys, the split worlds in parts for the first time), each job's wall less ~2 minutes of set-up;
-#: the jobs that recorded again in deploy run 51295021266 (2026-12-23: s34, s36, s37, s38, r01's and r03's parts, r12,
-#: r13, u32) from that run, the same way (its record jobs ended 64 minutes after they started, bound by r01's «switch»).
+#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 51594870183 (2026-12-24, every
+#: world recorded on new keys after an engine change), each job's wall less ~2 minutes of set-up, the whole worlds from
+#: 2 minutes on (its record jobs ended 111 minutes after they started); a runner's speed varies: u45's «soft» took 154
+#: minutes in deploy run 50713204486 (2026-12-21) and 97 in this one, r14's «geometry» 79 and 104.
 #: In run 50713204486 the record jobs ended 156 minutes after they started, bound by u45's «soft» alone; r03's parts took
 #: 14–34 minutes, 2–7 times less than the estimates from its private builds (push run 49668654829 and those builds
 #: gave the first table). Every part of a split world has a value (0: under a minute), and every key names an entry of
@@ -73,15 +73,17 @@ SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_pow
 #: the longest ends at ~126, so a few more job-minutes make the slots, not the longest job, the bound); in another order
 #: at most ~229 (2000 random orders; review RFC, RFC-7), every job still far within its 340 minutes.
 MINUTES = {
-    "u45_power_electronics.soft": 154, "r14_long_circuit.geometry": 79, "r14_long_circuit.circuit": 69,
-    "r01_ab_switch_2d.switch": 57, "s46_oscillating_circuit": 50, "s36_lenses": 43, "s34_mirrors": 42,
-    "s32_ac_filter": 35, "r03_sorkin_plate_2d.window": 30, "r01_ab_switch_2d.recordings": 29,
-    "r03_sorkin_plate_2d.closing": 25, "r03_sorkin_plate_2d.wall": 25, "r12_double_slit_2d": 22, "s37_dispersion": 22,
-    "r01_ab_switch_2d.real": 18, "r03_sorkin_plate_2d.width": 18, "r01_ab_switch_2d.ramp": 15,
-    "u45_power_electronics.recordings": 11, "r03_sorkin_plate_2d.recordings": 10,
-    "u45_power_electronics.inverter": 10, "s26_lamp_circuit": 9, "s12_oscillations": 7, "s38_wave_optics": 5,
-    "u45_power_electronics.transformer": 5, "r13_arrival_times_2d": 3, "u32_double_slit": 2,
-    "r14_long_circuit.recordings": 1, "r14_long_circuit.lenz": 0, "u45_power_electronics.lab.inductances": 0,
+    "r14_long_circuit.geometry": 104, "u45_power_electronics.soft": 97, "r14_long_circuit.circuit": 71,
+    "r01_ab_switch_2d.switch": 58, "r03_sorkin_plate_2d.window": 44, "s32_ac_filter": 35, "s46_oscillating_circuit": 35,
+    "r03_sorkin_plate_2d.closing": 31, "u45_power_electronics.inverter": 29, "s36_lenses": 28, "s34_mirrors": 25,
+    "r03_sorkin_plate_2d.wall": 23, "r01_ab_switch_2d.recordings": 21, "r03_sorkin_plate_2d.width": 19,
+    "r01_ab_switch_2d.real": 17, "s37_dispersion": 15, "r01_ab_switch_2d.ramp": 14, "r12_double_slit_2d": 14,
+    "r03_sorkin_plate_2d.recordings": 13, "u45_power_electronics.recordings": 10,
+    "u45_power_electronics.transformer": 7, "s12_oscillations": 6, "s25_connections": 6, "s26_lamp_circuit": 6,
+    "s38_wave_optics": 4, "s03_projectile": 3, "s27_emf_internal_resistance": 3, "u35_optics_bench": 3,
+    "u42_kerr_shadow": 3, "r13_arrival_times_2d": 2, "s31_induction": 2, "u34_orbits": 2, "u37_bell_test": 2,
+    "u44_mie_scattering": 2, "u46_electrons_in_wire": 2, "r14_long_circuit.recordings": 1, "r14_long_circuit.lenz": 0,
+    "u45_power_electronics.lab.inductances": 0,
 }
 
 RECORDINGS = "recordings"  # the part of a split world that holds its recordings (no atlas may have this id)
