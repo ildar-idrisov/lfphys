@@ -1,0 +1,15 @@
+  a needle's 120 s at 20 frames/s, four points: 2.32 kB, 6.74 kB, 0.29 kB, 0.33 kB; CPU 1.37 s, 2.67 s, 0.08 s, 0.05 s
+  Explore wire and needle (120 s at 20 frames/s)            288 points x   5.42 kB =  1.52 MB;    1.04 s a point,    5.0 min
+  Explore field pictures (map 61 x 41 every 3 mm)           120 points x  21.55 kB =  2.53 MB;    0.01 s a point,    0.0 min
+  (the state and the force of two bars, 48 x 8 x 4 cells each: 1.18 s; the first approach in 11 steps to 1 mm costs as many times more, once a material)
+  (27 field lines at once, steps 0.1-3 mm by the distance to the magnets, 4880 field points: 4.31 s; from the lines of half the step nowhere farther than 0.001 mm, the median line 0.0009 mm; from the lines through the 48 x 8 x 4 cells 0.125 and 0.0102 mm)
+  Explore magnets (27 lines of 60 points)                   111 points x  21.44 kB =  2.32 MB;    8.79 s a point,   16.3 min
+  Explore coil (axis: 61 places of the probe)                50 points x   4.15 kB =  0.20 MB;    0.00 s a point,    0.0 min
+  Explore electromagnet (axis: 241 currents)                  8 points x   7.93 kB =  0.06 MB;    0.17 s a point,    0.0 min
+  Lab 1 needle (120 s at 10 frames/s, a long trace)         256 points x   4.82 kB =  1.20 MB;    2.74 s a point,   11.7 min
+  Lab 2 two magnets, estimate                               136 points x   4.00 kB =  0.53 MB;    3.00 s a point,    6.8 min
+  Lab 3 joining and splitting, estimate                      27 points x   4.00 kB =  0.11 MB;    3.00 s a point,    1.4 min
+  Lab 4 coil: tilt, sensor, zero, estimate                  240 points x   3.50 kB =  0.82 MB;    0.05 s a point,    0.2 min
+  Lab 5 coil and magnet, estimate                           231 points x   3.50 kB =  0.79 MB;    0.30 s a point,    1.2 min
+  Watch: two recordings (estimate)                            2 points x 300.00 kB =  0.59 MB;   60.00 s a point,    2.0 min
+  world: 10.67 MB, 45 min of CPU; 3-D tables of the electromagnet once offline

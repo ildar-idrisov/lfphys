@@ -1,0 +1,40 @@
+(R) the right-angle prism turns the light by 90° (635 nm, incidence on the long face 45°):
+      crown N-BK7: 90.90 % leaves turned by 90.000° (closed form (1 - R0)^2 = 91.79 %), balance -4e-16; the critical angle 41.30°: total while the ray is tilted by less than 5.60° outside (towards the long face's normal)
+        share against the tilt: -8°: 24.3, -6°: 51.6, -5°: 90.9, -4°: 90.9, -3°: 90.9, +0°: 90.9, +4°: 90.9 %
+        440 nm: critical 40.93°, limit of the tilt 6.21°
+        680 nm: critical 41.35°, limit of the tilt 5.53°
+        water behind the long face: critical 61.52°: reflected there 1.158 %, leaves turned 1.052 %, into the water 94.3 % (balance -2e-16)
+      acrylic: 92.39 % leaves turned by 90.000° (closed form (1 - R0)^2 = 92.39 %), balance 0e+00; the critical angle 42.13°: total while the ray is tilted by less than 4.28° outside (towards the long face's normal)
+        share against the tilt: -8°: 18.2, -6°: 29.5, -5°: 43.4, -4°: 92.4, -3°: 92.4, +0°: 92.4, +4°: 92.4 %
+        440 nm: critical 41.72°, limit of the tilt 4.93°
+        680 nm: critical 42.18°, limit of the tilt 4.21°
+        water behind the long face: critical 63.29°: reflected there 0.842 %, leaves turned 0.777 %, into the water 95.3 % (balance 4e-16)
+      a bare aluminium mirror at 45°, 635 nm: s 93.4, p 87.3, mean 90.3 %
+      into the long face at 0°: comes back with 90.5 %, turned by 180.000°, 24.0 mm aside
+      into the long face at 5°: comes back with 90.5 %, turned by 180.000°, 27.3 mm aside
+(S) apparent depth: a point 100 mm under the water (589 nm), seen at the angle theta from the vertical
+      n = 1.3330; straight down H/n = 75.02 mm
+         0°: up-down (tangential) image  75.02 mm deep,   0.00 mm nearer the eye's side; sideways (sagittal)  75.02 mm deep over the point; closed forms  75.02,   0.00,  75.02
+        15°: up-down (tangential) image  71.62 mm deep,   0.60 mm nearer the eye's side; sideways (sagittal)  73.87 mm deep over the point; closed forms  71.62,   0.60,  73.87
+        30°: up-down (tangential) image  61.17 mm deep,   5.15 mm nearer the eye's side; sideways (sagittal)  70.09 mm deep over the point; closed forms  61.17,   5.15,  70.09
+        45°: up-down (tangential) image  43.54 mm deep,  19.04 mm nearer the eye's side; sideways (sagittal)  62.58 mm deep over the point; closed forms  43.54,  19.04,  62.58
+        60°: up-down (tangential) image  21.34 mm deep,  48.49 mm nearer the eye's side; sideways (sagittal)  49.34 mm deep over the point; closed forms  21.34,  48.49,  49.34
+        75°: up-down (tangential) image   3.97 mm deep,  90.32 mm nearer the eye's side; sideways (sagittal)  28.17 mm deep over the point; closed forms   3.97,  90.32,  28.17
+      largest difference from the closed forms: 2.4e-05 mm
+(S1) the image for two pupils 65 mm apart at the distance L from the place where the light leaves the water (the lines of the two
+     rays continued back to their crossing), H = 100 mm; one above the other: depth, nearer; side by side: depth over the point
+      L = 250 mm: 20°: 68.7, 1.4; 72.8 | 45°: 42.7, 19.0; 62.4 | 60°: 20.0, 48.8; 49.1
+      L = 500 mm: 20°: 68.9, 1.4; 72.9 | 45°: 43.3, 19.0; 62.5 | 60°: 21.0, 48.5; 49.3
+      L = 1000 mm: 20°: 68.9, 1.4; 72.9 | 45°: 43.5, 19.0; 62.6 | 60°: 21.3, 48.5; 49.3
+      L = 1e+06 mm: 20°: 68.9, 1.5; 72.9 | 45°: 43.5, 19.0; 62.6 | 60°: 21.3, 48.5; 49.3
+(S3) a mark under a glass block 50 mm deep (N-BK7 for Eisco's unnamed optical glass, n = 1.5167): from straight above 32.97 mm; 45°: one above the other 16.8 mm, side by side 26.3 mm; 60°: one above the other 7.4 mm, side by side 20.1 mm; h read ±1 mm: n ±0.027 (one standard deviation, uniform)
+(S2) reading n from the depth: H = 100 mm, h read ±1 mm: n = H/h ±0.010 (one standard deviation, uniform); a small angle of view of 10° instead of 0° changes h by -0.50 mm (sagittal)
+(T) from under the water: the window's half-angle 48.61° (440 nm 48.27°, 680 nm 48.72°); its radius for an eye 300 mm deep 340 mm
+      a ray from below at 0°: out  98.0 % at 0.0°
+      a ray from below at 30°: out  97.4 % at 41.8°
+      a ray from below at 45°: out  86.1 % at 70.5°
+      a ray from below at 48°: out  56.7 % at 82.1°
+      a ray from below at 48.5°: out  30.0 % at 86.7°
+      a ray from below at 49°: out   0.0 % (total reflection)
+      a ray from below at 60°: out   0.0 % (total reflection)
+      through an acrylic wall the limit is the same: sin = 1/n_water; in the wall 42.07°, in the water 48.61°

@@ -1,0 +1,14 @@
+(2) does k hold where the current falls or is off? The 3-D core on its descending branch and on the rising curve, the same 5 mm grid. B: the limbs' mean flux over A in mid-limb and at the poles; k_f = the pull over B_pole^2 A/mu0
+  the source's own error, closed core with the current off: 3-D 0.3369 T, the curve's remanence 0.3963 T: so B below is read off the solution, not compared with the circuit where no current flows
+  gap 2 mm (H_c 43.4 A/m): falling, 0 A: 0.03235 N, B 0.0070 / 0.0057 T (0.816), k_f 0.773; rising, 0.048 A: 0.0712 N, B 0.0111 / 0.0085 T (0.768), k_f 0.773
+      falling, 0.25 A: 2.671 N, B 0.0674 / 0.0521 T (0.774), k_f 0.772; rising, 0.454 A: 6.622 N, B 0.1068 / 0.0820 T (0.768), k_f 0.773
+      falling, 1 A: 35.13 N, B 0.2454 / 0.1889 T (0.770), k_f 0.773; rising, 1.633 A: 88.8 N, B 0.3907 / 0.3004 T (0.769), k_f 0.773
+  gap 1 mm (H_c 60.2 A/m): falling, 0 A: 0.2417 N, B 0.0172 / 0.0155 T (0.901), k_f 0.793; rising, 0.062 A: 0.4114 N, B 0.0233 / 0.0202 T (0.869), k_f 0.790
+      falling, 0.25 A: 10.96 N, B 0.1192 / 0.1044 T (0.876), k_f 0.790; rising, 0.422 A: 20.37 N, B 0.1636 / 0.1423 T (0.870), k_f 0.790
+      falling, 1 A: 130.5 N, B 0.4131 / 0.3603 T (0.872), k_f 0.790; rising, 1.425 A: 234.5 N, B 0.5547 / 0.4828 T (0.870), k_f 0.790
+  gap 0.5 mm (H_c 80.9 A/m): falling, 0 A: 1.608 N, B 0.0415 / 0.0391 T (0.942), k_f 0.825; rising, 0.083 A: 2.347 N, B 0.0514 / 0.0473 T (0.921), k_f 0.823
+      falling, 0.25 A: 44.09 N, B 0.2214 / 0.2052 T (0.927), k_f 0.822; rising, 0.419 A: 68.88 N, B 0.2782 / 0.2564 T (0.922), k_f 0.823
+      falling, 1 A: 436.7 N, B 0.6994 / 0.6452 T (0.923), k_f 0.824; rising, 1.398 A: 583.5 N, B 0.8113 / 0.7460 T (0.920), k_f 0.823
+  gap 0.1 mm (H_c 81.9 A/m): falling, 0 A: 21.15 N, B 0.1419 / 0.1402 T (0.987), k_f 0.846; rising, 0.094 A: 25.4 N, B 0.1569 / 0.1537 T (0.979), k_f 0.845
+      falling, 0.25 A: 406.1 N, B 0.6262 / 0.6148 T (0.982), k_f 0.844; rising, 0.425 A: 449.7 N, B 0.6608 / 0.6465 T (0.978), k_f 0.845
+      falling, 1 A: 1425 N, B 1.1700 / 1.1408 T (0.975), k_f 0.860; rising, 1.735 A: 1497 N, B 1.2128 / 1.1743 T (0.968), k_f 0.852

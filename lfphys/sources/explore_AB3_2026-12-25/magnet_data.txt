@@ -1,0 +1,13 @@
+Alnico 5 as drawn: B_r 1.2455 T (printed 1250 mT), H_c 51.25 kA/m (printed 51), (BH)max 43.65 kJ/m3 (printed 43.8) at B 1.007 T (printed 1000 mT), B/(mu0 H) there 18.5 (printed 19.0)
+  H  -50.0 kA/m: B 0.3578 T, J 0.4206 T, dJ/dH/mu0    198.7
+  H  -48.0 kA/m: B 0.7488 T, J 0.8091 T, dJ/dH/mu0    106.4
+  H  -45.0 kA/m: B 0.9594 T, J 1.0160 T, dJ/dH/mu0     27.6
+  H  -40.0 kA/m: B 1.0638 T, J 1.1140 T, dJ/dH/mu0      9.2
+  H  -30.0 kA/m: B 1.1493 T, J 1.1870 T, dJ/dH/mu0      3.9
+  H  -20.0 kA/m: B 1.1982 T, J 1.2233 T, dJ/dH/mu0      2.2
+  H  -10.0 kA/m: B 1.2291 T, J 1.2416 T, dJ/dH/mu0      0.8
+  H    0.0 kA/m: B 1.2455 T, J 1.2455 T, dJ/dH/mu0     -0.0
+sintered Alnico 5, the scaled curve: (BH)max 37.7 kJ/m3 (printed 34)
+ferrite Y30, low: knee at 172.1 kA/m = 0.956 HcJ; B = 0 at 175.0 kA/m (printed 175); J = 0 at 180; (BH)max 24.8 kJ/m3 (printed 26-30, C5 27.0); a line without an end would give HcB 268
+ferrite Y30, C5: knee at 187.1 kA/m = 0.940 HcJ; B = 0 at 191.0 kA/m (printed 191); J = 0 at 199; (BH)max 26.1 kJ/m3 (printed 26-30, C5 27.0); a line without an end would give HcB 275
+ferrite Y30, high: knee at 205.9 kA/m = 0.936 HcJ; B = 0 at 210.0 kA/m (printed 210); J = 0 at 220; (BH)max 28.9 kJ/m3 (printed 26-30, C5 27.0); a line without an end would give HcB 289

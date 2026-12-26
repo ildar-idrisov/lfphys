@@ -1,0 +1,47 @@
+(H) the plate 30 mm, acrylic n(589) = 1.4925: alpha: gamma, the ray inside, the shift by the engine and by t sin(alpha - gamma)/cos(gamma); the light: through, off the first face, off the second
+      10°:  6.681°,  30.21 mm,  1.748 mm (1.748); 92.3 %, 3.9 %, 3.6 %
+      20°: 13.248°,  30.82 mm,  3.624 mm (3.624); 92.3 %, 3.9 %, 3.6 %
+      30°: 19.573°,  31.84 mm,  5.762 mm (5.762); 92.1 %, 4.1 %, 3.7 %
+      40°: 25.511°,  33.24 mm,  8.317 mm (8.317); 91.4 %, 4.5 %, 3.9 %
+      50°: 30.882°,  34.96 mm, 11.448 mm (11.448); 89.3 %, 5.7 %, 4.5 %
+      60°: 35.469°,  36.84 mm, 15.294 mm (15.294); 83.9 %, 8.8 %, 6.0 %
+      70°: 39.022°,  38.61 mm, 19.875 mm (19.875); 70.6 %, 17.0 %, 9.3 %
+      80°: 41.289°,  39.93 mm, 24.969 mm (24.969); 39.9 %, 38.6 %, 12.7 %
+      largest difference of the shift (mm) and of the direction (°): 3.6e-15
+      at 60° the blue (440) and the red (680) leave 0.28 mm apart on the face, parallel: 0.14 mm across the ray
+(H2) the index from the drawing at one angle, the reading errors (uniform): a ruler ±0.5 mm on chords of a
+     circle of 40 mm about the entry point (a half division), a protractor ±0.5° on both angles; 20000 draws
+      10°: chords 6.9 and 4.7 mm: n = 1.499 ± 0.112 (linear 0.111); protractor 1.495 ± 0.077; from the shift 1.7 mm ±0.5: 1.492 ± 0.125
+      20°: chords 13.7 and 9.2 mm: n = 1.493 ± 0.057 (linear 0.057); protractor 1.493 ± 0.038; from the shift 3.6 mm ±0.5: 1.491 ± 0.062
+      30°: chords 20.0 and 13.4 mm: n = 1.493 ± 0.039 (linear 0.039); protractor 1.493 ± 0.025; from the shift 5.8 mm ±0.5: 1.493 ± 0.042
+      40°: chords 25.7 and 17.2 mm: n = 1.493 ± 0.030 (linear 0.030); protractor 1.493 ± 0.018; from the shift 8.3 mm ±0.5: 1.493 ± 0.032
+      50°: chords 30.6 and 20.5 mm: n = 1.493 ± 0.025 (linear 0.025); protractor 1.492 ± 0.014; from the shift 11.4 mm ±0.5: 1.492 ± 0.027
+      60°: chords 34.6 and 23.2 mm: n = 1.492 ± 0.022 (linear 0.022); protractor 1.492 ± 0.011; from the shift 15.3 mm ±0.5: 1.492 ± 0.027
+      70°: chords 37.6 and 25.2 mm: n = 1.493 ± 0.021 (linear 0.021); protractor 1.492 ± 0.010; from the shift 19.9 mm ±0.5: 1.492 ± 0.031
+      the slope over six angles 20°…70° with the ruler: n = 1.4924 ± 0.0111
+(H3) wrong ways: n at 30° / 45° / 60° / 70° (true 1.492)
+      the outline drawn 0.5 mm wide of both faces (the pencil's line): 1.466 / 1.461 / 1.449 / 1.429
+      the outline 1 mm wide of both faces: 1.443 / 1.434 / 1.412 / 1.379
+      the block moved 3 mm along the normal after the outline: 1.492 / 1.492 / 1.492 / 1.492
+      the block turned by +2° after the outline: 1.430 / 1.434 / 1.422 / 1.401
+      the block turned by -2° after the outline: 1.564 / 1.561 / 1.580 / 1.617
+      angles counted from the face: 0.919 / 0.803 / 0.614 / 0.440
+      the ratio of the angles: 1.533 / 1.591 / 1.692 / 1.794
+      check, gap 1 mm: tan(gamma') = (t tan g + 2 w tan a)/(t + 2 w): 37.8188° / 37.8188°
+(H4) four pins, two before the block and two behind it, 50 mm apart in each pair, each set within ±0.3 mm (uniform) of the
+     ray (a pin 0.6 mm thick): n at 60° by the distance of the nearer pin from its face; the lines through the pins turn by ±0.28° (one standard deviation)
+      the nearer pin 0 mm from the face: n = 1.493 ± 0.025
+      the nearer pin 10 mm from the face: n = 1.493 ± 0.030
+      the nearer pin 25 mm from the face: n = 1.494 ± 0.039
+      the nearer pin 50 mm from the face: n = 1.495 ± 0.054
+(H5) the glass block, 50 mm between the faces, N-BK7 n(589) = 1.5167: the shift at 30°, 60°: 9.9 mm, 25.9 mm
+      the engine's shift against the closed form: 7.1e-15 mm
+      true outline: n at 30° / 45° / 60° / 70° 1.517 / 1.517 / 1.517 / 1.517
+      the outline drawn 0.5 mm wide of both faces (the pencil's line): n at 30° / 45° / 60° / 70° 1.500 / 1.496 / 1.488 / 1.474
+      the outline 1 mm wide of both faces: n at 30° / 45° / 60° / 70° 1.484 / 1.477 / 1.462 / 1.437
+      the block moved 3 mm along the normal after the outline: n at 30° / 45° / 60° / 70° 1.517 / 1.517 / 1.517 / 1.517
+      the block turned by +2° after the outline: n at 30° / 45° / 60° / 70° 1.451 / 1.455 / 1.443 / 1.420
+      the block turned by -2° after the outline: n at 30° / 45° / 60° / 70° 1.593 / 1.590 / 1.609 / 1.648
+      30°: chords ±0.040, protractor ±0.026, the shift ±0.026
+      60°: chords ±0.023, protractor ±0.012, the shift ±0.017
+(H6) errors of the drawn angle of refraction of 1.6° RMS (PASCO's Table 4.1, s35_disc (C2)), acrylic: 30°: n ±0.121, 60°: n ±0.059

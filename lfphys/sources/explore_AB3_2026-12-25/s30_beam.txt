@@ -1,0 +1,73 @@
+(1) the coils' constant k (mT/A): the maker's formula with R 147.5 mm (tube's sheet) 0.7559 ; R 150 mm (coils' sheet) 0.7433 ; the wound section (143.5-155.5 mm, 23.3 mm) 0.7442 ; the sheet's 3.7 mT at 5 A = 0.74
+    check loop_B vs a 4000-gon: B_z 2.963489045460126e-06 2.9634898352952805e-06  B_rho 7.842249389069148e-07 7.842255790405621e-07
+(2) the field over the orbit's plane: B_z(rho, 0)/B0 - 1 (%): {'1 cm': 0.0, '2 cm': -0.01, '3 cm': -0.062, '4 cm': -0.215, '5 cm': -0.56, '6 cm': -1.228, '7 cm': -2.407, '8 cm': -4.348}
+(3) uniform 1.2 mT, 300 V: 2r integrated 0.09735929236861715  closed form 2 gamma m v/(eB) 0.09735929236929619  non-relativistic 0.09734500596080241
+    core.spin_transport.charge_motion after half a turn: y = 0.09735929236929619
+    in the coils' field (300 V, r 5 cm, I 1.5801 A): the canonical angular momentum's drift 8.0e-11, |p| 7.7e-11
+    the full turn misses the gun by (x, y) mm: [-0.006  0.039]
+(4) IGRF-14 Moscow N E D uT [16.28  3.49 50.47] H 16.65 F 53.14 I deg 71.74
+(4) IGRF-14 Nicosia N E D uT [28.09  2.66 36.9 ] H 28.22 F 46.45 I deg 52.6
+(5) the current for the mark, A, and e/m by e/m = 2U/(k I r)^2 (1e11 C/kg; reference 1.7588)
+    r 2 cm U 200 V: I 3.2183; e/m with k centre 1.7432, k(150) 1.7475, k(147.5) 1.6897; Moscow axis N/S: I 3.1944/3.2393, e/m 1.769/1.721; Nicosia axis N/S: I 3.1794/3.2556, e/m 1.786/1.703
+    r 2 cm U 250 V: I 3.5982; e/m with k centre 1.7431, k(150) 1.7474, k(147.5) 1.6896; Moscow axis N/S: I 3.5745/3.6194, e/m 1.766/1.723; Nicosia axis N/S: I 3.5594/3.6356, e/m 1.781/1.707
+    r 2 cm U 300 V: I 3.9417; e/m with k centre 1.7430, k(150) 1.7473, k(147.5) 1.6895; Moscow axis N/S: I 3.9181/3.9630, e/m 1.764/1.724; Nicosia axis N/S: I 3.9030/3.9792, e/m 1.778/1.710
+    r 3 cm U 200 V: I 2.1445; e/m with k centre 1.7448, k(150) 1.7491, k(147.5) 1.6913; Moscow axis N/S: I 2.1199/2.1648, e/m 1.786/1.712; Nicosia axis N/S: I 2.1053/2.1814, e/m 1.810/1.686
+    r 3 cm U 250 V: I 2.3977; e/m with k centre 1.7447, k(150) 1.7490, k(147.5) 1.6912; Moscow axis N/S: I 2.3733/2.4182, e/m 1.781/1.715; Nicosia axis N/S: I 2.3586/2.4347, e/m 1.803/1.692
+    r 3 cm U 300 V: I 2.6266; e/m with k centre 1.7446, k(150) 1.7489, k(147.5) 1.6911; Moscow axis N/S: I 2.6024/2.6473, e/m 1.777/1.717; Nicosia axis N/S: I 2.5876/2.6637, e/m 1.798/1.696
+    r 4 cm U 200 V: I 1.6092; e/m with k centre 1.7430, k(150) 1.7473, k(147.5) 1.6896; Moscow axis N/S: I 1.5838/1.6288, e/m 1.799/1.701; Nicosia axis N/S: I 1.5696/1.6457, e/m 1.832/1.667
+    r 4 cm U 250 V: I 1.7992; e/m with k centre 1.7430, k(150) 1.7472, k(147.5) 1.6895; Moscow axis N/S: I 1.7741/1.8190, e/m 1.793/1.705; Nicosia axis N/S: I 1.7597/1.8359, e/m 1.822/1.674
+    r 4 cm U 300 V: I 1.9709; e/m with k centre 1.7429, k(150) 1.7472, k(147.5) 1.6894; Moscow axis N/S: I 1.9461/1.9910, e/m 1.788/1.708; Nicosia axis N/S: I 1.9316/2.0078, e/m 1.815/1.680
+    r 5 cm U 200 V: I 1.2901; e/m with k centre 1.7356, k(150) 1.7399, k(147.5) 1.6824; Moscow axis N/S: I 1.2639/1.3089, e/m 1.808/1.686; Nicosia axis N/S: I 1.2500/1.3263, e/m 1.849/1.642
+    r 5 cm U 250 V: I 1.4424; e/m with k centre 1.7355, k(150) 1.7398, k(147.5) 1.6823; Moscow axis N/S: I 1.4166/1.4616, e/m 1.799/1.690; Nicosia axis N/S: I 1.4025/1.4788, e/m 1.836/1.651
+    r 5 cm U 300 V: I 1.5801; e/m with k centre 1.7354, k(150) 1.7397, k(147.5) 1.6822; Moscow axis N/S: I 1.5546/1.5996, e/m 1.793/1.693; Nicosia axis N/S: I 1.5404/1.6167, e/m 1.826/1.658
+    r 6 cm U 200 V: I 1.0814; e/m with k centre 1.7155, k(150) 1.7198, k(147.5) 1.6629; Moscow axis N/S: I 1.0540/1.0993, e/m 1.806/1.660; Nicosia axis N/S: I 1.0405/1.1172, e/m 1.853/1.607
+    r 6 cm U 250 V: I 1.2090; e/m with k centre 1.7155, k(150) 1.7197, k(147.5) 1.6628; Moscow axis N/S: I 1.1822/1.2275, e/m 1.794/1.664; Nicosia axis N/S: I 1.1684/1.2452, e/m 1.837/1.617
+    r 6 cm U 300 V: I 1.3244; e/m with k centre 1.7154, k(150) 1.7196, k(147.5) 1.6628; Moscow axis N/S: I 1.2980/1.3433, e/m 1.786/1.668; Nicosia axis N/S: I 1.2840/1.3608, e/m 1.825/1.625
+(6) the makers' measured tables against the engine
+    3B, k(147.5) r 3 cm: e/m through 0 1.658, spread 1.632-1.698; I = s sqrt(U) + c: c -0.078 +- 0.089 A, e/m from s 1.56 +- 0.11; measured/engine current at 300 V 1.0127
+    3B, k(147.5) r 4 cm: e/m through 0 1.682, spread 1.674-1.705; I = s sqrt(U) + c: c -0.054 +- 0.029 A, e/m from s 1.59 +- 0.05; measured/engine current at 300 V 1.0046
+    3B, k(147.5) r 5 cm: e/m through 0 1.697, spread 1.666-1.792; I = s sqrt(U) + c: c -0.177 +- 0.077 A, e/m from s 1.35 +- 0.13; measured/engine current at 300 V 0.9999
+    3B, k(section) r 3 cm: e/m through 0 1.710, spread 1.683-1.752; I = s sqrt(U) + c: c -0.078 +- 0.089 A, e/m from s 1.61 +- 0.11; measured/engine current at 300 V 1.0127
+    3B, k(section) r 4 cm: e/m through 0 1.735, spread 1.727-1.759; I = s sqrt(U) + c: c -0.054 +- 0.029 A, e/m from s 1.64 +- 0.05; measured/engine current at 300 V 1.0046
+    3B, k(section) r 5 cm: e/m through 0 1.751, spread 1.719-1.849; I = s sqrt(U) + c: c -0.177 +- 0.077 A, e/m from s 1.39 +- 0.13; measured/engine current at 300 V 0.9999
+    PHYWE r 3 cm: e/m through 0 1.775, spread 1.753-1.783; I = s sqrt(U) + c: c +0.068 +- 0.037 A, e/m from s 1.87 +- 0.06; measured/engine current at 300 V 0.9944
+    PHYWE r 4 cm: e/m through 0 1.797, spread 1.734-1.878; I = s sqrt(U) + c: c +0.056 +- 0.175 A, e/m from s 1.91 +- 0.36; measured/engine current at 300 V 0.9942
+    PHYWE r 5 cm: e/m through 0 1.763, spread 1.695-1.873; I = s sqrt(U) + c: c -0.024 +- 0.198 A, e/m from s 1.71 +- 0.43; measured/engine current at 300 V 1.0054
+    LD, k 0.779 r 4 cm: e/m through 0 1.344, spread 1.326-1.354; I = s sqrt(U) + c: c -0.014 +- 0.032 A, e/m from s 1.33 +- 0.04; measured/engine current at 300 V 1.1420
+    LD, k 0.67 (LD's calibration) r 4 cm: e/m through 0 1.818, spread 1.794-1.832; I = s sqrt(U) + c: c -0.014 +- 0.032 A, e/m from s 1.79 +- 0.06; measured/engine current at 300 V 1.1420
+    LD's calibration 0.67 mT/A would be a pair of its coils at a spacing of 185.5 mm
+(7) errors at U 300 V, r 5 cm: +1 mm in r -> e/m -3.88 %; +0.01 A -> -1.25 %; +1 V -> 0.33 %; relativity -0.0294 % (at 10 kV -0.98 %)
+    gun at 50 mm below the centre: I(300 V, 5 cm) = 1.5787 A, I(300 V, 3 cm) = 2.6212 A
+    gun at 60 mm below the centre: I(300 V, 5 cm) = 1.5801 A, I(300 V, 3 cm) = 2.6266 A
+    gun at 70 mm below the centre: I(300 V, 5 cm) = 1.5847 A, I(300 V, 3 cm) = 2.6367 A
+    the gun turned by 2 deg out of the plane: the diameter reads 99.93 mm (100.00), the helix's pitch 9.5 mm
+    the gun turned by 5 deg out of the plane: the diameter reads 99.55 mm (100.00), the helix's pitch 24.3 mm
+    the gun turned by 10 deg out of the plane: the diameter reads 98.25 mm (100.00), the helix's pitch 51.6 mm
+(7b) one coil reversed (300 V, 1.58 A): the beam reaches the bulb at x 51.6, y -60.7, z -7.5 mm: not a circle, bent out of the plane by -7.5 mm
+     the current reversed: the beam bends down and meets the bulb at x 33.5, y -72.7 mm
+     300 V, 0.00 A: meets the bulb at x 52.9, y -60.0 mm
+     300 V, 0.25 A: meets the bulb at x 58.5, y -54.6 mm
+     300 V, 0.50 A: meets the bulb at x 65.5, y -45.9 mm
+     300 V, 0.75 A: meets the bulb at x 74.2, y -29.8 mm
+     300 V, 1.00 A: meets the bulb at x 79.3, y 10.5 mm
+     300 V, 1.25 A: closes inside the bulb, 2r 127.6 mm
+     200 V: the beam closes without touching the bulb from 0.94 A (2r = 140 mm)
+     300 V: the beam closes without touching the bulb from 1.16 A (2r = 139 mm)
+(8) the electron: v(300 V) = 1.027e+07 m/s = 0.0343 c; B(5 cm) = 1.176 mT; the turn 30.6 ns
+(9) lab 4, Moscow, the grid of 0.02 A: per voltage, mark: the five currents; the diameters (mm) with the axis N | S
+    200 V, 60 mm: [2.1, 2.12, 2.14, 2.16, 2.18]: [60.6 60.  59.4 58.9 58.4] | [61.9 61.3 60.7 60.1 59.6]
+    200 V, 80 mm: [1.56, 1.58, 1.6, 1.62, 1.64]: [81.2 80.2 79.2 78.2 77.3] | [83.6 82.5 81.5 80.4 79.4]
+    200 V, 100 mm: [1.26, 1.28, 1.3, 1.32, 1.34]: [100.3  98.8  97.2  95.8  94.4] | [104.  102.3 100.7  99.1  97.6]
+    250 V, 60 mm: [2.36, 2.38, 2.4, 2.42, 2.44]: [60.3 59.8 59.3 58.9 58.4] | [61.5 61.  60.5 60.  59.5]
+    250 V, 80 mm: [1.76, 1.78, 1.8, 1.82, 1.84]: [80.6 79.7 78.9 78.  77.2] | [82.7 81.8 80.9 80.  79.1]
+    250 V, 100 mm: [1.4, 1.42, 1.44, 1.46, 1.48]: [101.2  99.8  98.4  97.   95.7] | [104.5 103.  101.5 100.1  98.7]
+    300 V, 60 mm: [2.58, 2.6, 2.62, 2.64, 2.66]: [60.5 60.1 59.6 59.2 58.7] | [61.6 61.1 60.6 60.2 59.7]
+    300 V, 80 mm: [1.94, 1.96, 1.98, 2.0, 2.02]: [80.2 79.4 78.6 77.9 77.1] | [82.1 81.3 80.5 79.6 78.8]
+    300 V, 100 mm: [1.54, 1.56, 1.58, 1.6, 1.62]: [100.9  99.7  98.4  97.2  96. ] | [104.  102.6 101.3 100.   98.7]
+    k of the tube's sheet 0.756: e/m from the slope of 2U against (B r)^2: N 1.733, S 1.654, from the two directions' mean current 1.695 (point by point 1.682-1.709); single readings N 1.716-1.764, S 1.641-1.674
+    k of the coils' sheet 0.743: e/m from the slope of 2U against (B r)^2: N 1.793, S 1.710, from the two directions' mean current 1.753 (point by point 1.740-1.767); single readings N 1.775-1.824, S 1.697-1.731
+    the nearest current misses the mark by at most 0.71 mm in the diameter; 90 points
+    Explore's 0.1 A grid, 300 V, axis N: 2r 103.6 mm at 1.5 A, 97.2 at 1.6 A: between the marks
+(10) 200 V, 1.80 A: 2r 71.5 mm, speed 8.385e+06 m/s, the turn 26.88 ns
+(10) 250 V, 1.80 A: 2r 80.0 mm, speed 9.374e+06 m/s, the turn 26.89 ns
+(10) 300 V, 1.80 A: 2r 87.6 mm, speed 1.027e+07 m/s, the turn 26.91 ns

@@ -1,0 +1,116 @@
+horizontal field (WMM2025, 2026.0): Moscow 16.65 uT, Nicosia 28.21 uT
+
+(1) checks
+  uniform field: torque at 37 deg over H sin 37: 1.000000000000
+  infinite wire: |torque| at 50 deg against the closed form (logarithm): -7.5e-08
+  free swing at 60 deg: period 5.45713 s against (2/pi) K(sin 30) T0 = 5.45713 s
+
+(2) the needle's own period for M = 0.15 / 0.30 / 0.50 MA/m (assumption: no maker prints the moment)
+  100 mm Moscow   7.19 / 5.08 / 3.94 s
+  100 mm Nicosia  5.52 / 3.91 / 3.03 s
+  50 mm Moscow   3.60 / 2.54 / 1.97 s
+  50 mm Nicosia  2.76 / 1.95 / 1.51 s
+
+(3) deflection (deg), current to the north, wire over the needle by d (pivot plane to wire axis); leads aside
+  Moscow, needle 50 mm; columns I = 1 2 3 5 10 20 A; the last column: atan(B/H) of a point needle at 5 A
+    d   15 mm:  -30.90  -44.99  -53.77  -64.35  -75.68  -82.58   |  75.98
+    d   20 mm:  -27.30  -42.10  -51.45  -62.73  -74.78  -82.11   |  71.59
+    d   30 mm:  -20.75  -35.38  -45.42  -58.00  -71.91  -80.57   |  63.46
+    d   50 mm:  -12.99  -24.43  -33.83  -47.39  -64.63  -76.48   |  50.23
+    d  100 mm:   -6.02  -11.91  -17.53  -27.68  -46.12  -64.14   |  30.99
+  Moscow, needle 100 mm; columns I = 1 2 3 5 10 20 A; the last column: atan(B/H) of a point needle at 5 A
+    d   15 mm:  -24.20  -34.27  -41.10  -50.57  -63.83  -74.94   |  75.98
+    d   20 mm:  -22.79  -33.61  -40.91  -50.90  -64.56  -75.59   |  71.59
+    d   30 mm:  -19.06  -30.66  -38.64  -49.51  -64.06  -75.48   |  63.46
+    d   50 mm:  -12.74  -23.26  -31.51  -43.40  -59.86  -73.02   |  50.23
+    d  100 mm:   -5.98  -11.80  -17.31  -27.14  -44.83  -62.62   |  30.99
+  Nicosia, needle 50 mm; columns I = 1 2 3 5 10 20 A; the last column: atan(B/H) of a point needle at 5 A
+    d   15 mm:  -21.75  -34.08  -42.38  -53.41  -67.45  -77.70   |  67.06
+    d   20 mm:  -18.16  -30.60  -39.33  -51.07  -66.03  -76.94   |  60.57
+    d   30 mm:  -12.92  -23.83  -32.51  -44.99  -61.76  -74.44   |  49.76
+    d   50 mm:   -7.78  -15.19  -21.98  -33.41  -51.82  -68.01   |  35.33
+    d  100 mm:   -3.56   -7.10  -10.57  -17.26  -31.71  -50.76   |  19.52
+  Nicosia, needle 100 mm; columns I = 1 2 3 5 10 20 A; the last column: atan(B/H) of a point needle at 5 A
+    d   15 mm:  -17.85  -26.42  -32.34  -40.81  -53.76  -66.79   |  67.06
+    d   20 mm:  -16.05  -25.18  -31.55  -40.59  -54.23  -67.54   |  60.57
+    d   30 mm:  -12.37  -21.56  -28.41  -38.30  -53.10  -67.18   |  49.76
+    d   50 mm:   -7.71  -14.82  -21.06  -31.14  -47.42  -63.43   |  35.33
+    d  100 mm:   -3.54   -7.05  -10.48  -17.04  -31.01  -49.32   |  19.52
+
+(3b) the 40 cm wire against a long one: B at the pivot over mu0 I/(2 pi d), and what a point needle under the same wire shows at 5 A
+  d   20 mm: 0.9944 (closed form for the wire alone L/sqrt(L^2 + 4 d^2) = 0.9950); point needle 71.49 deg in Moscow, 60.43 in Nicosia; the 50 mm needle 62.73, 51.07; what the tangent rule makes of it, H tan(phi) over mu0 I/(2 pi d), Moscow: 0.646
+  d   30 mm: 0.9876 (closed form for the wire alone L/sqrt(L^2 + 4 d^2) = 0.9889); point needle 63.18 deg in Moscow, 49.40 in Nicosia; the 50 mm needle 58.00, 44.99; what the tangent rule makes of it, H tan(phi) over mu0 I/(2 pi d), Moscow: 0.799
+  d   50 mm: 0.9665 (closed form for the wire alone L/sqrt(L^2 + 4 d^2) = 0.9701); point needle 49.27 deg in Moscow, 34.42 in Nicosia; the 50 mm needle 47.39, 33.41; what the tangent rule makes of it, H tan(phi) over mu0 I/(2 pi d), Moscow: 0.905
+  d  100 mm: 0.8804 (closed form for the wire alone L/sqrt(L^2 + 4 d^2) = 0.8944); point needle 27.87 deg in Moscow, 17.33 in Nicosia; the 50 mm needle 27.68, 17.26; what the tangent rule makes of it, H tan(phi) over mu0 I/(2 pi d), Moscow: 0.873
+
+(4) over against under, current reversed, 50 mm needle, Moscow, 3 A, 30 mm; the leads; 40 cm against a long wire
+  over, north      -45.42 deg
+  over, south       45.42 deg
+  under, north      45.42 deg
+  under, south     -45.42 deg
+  over, north, return lead none      -45.45 deg
+  over, north, return lead aside     -45.42 deg
+  over, north, return lead under     -58.32 deg
+  over, north, return lead beside     -6.69 deg
+  over, north, a wire of 200 m     -45.78 deg
+
+(5) the wire across the meridian (east-west), 50 mm needle, d 30 mm
+  Moscow I +3 A towards the east: B of the wire at the pivot  +19.75 uT; equilibria ['0.0s'], torque slope at 0: +31.60 uT
+  Moscow I -3 A towards the east: B of the wire at the pivot  -19.75 uT; equilibria ['-138.5s', '-41.5u', '0.0s', '41.5u', '138.5s'], torque slope at 0: +1.70 uT
+  Moscow I +5 A towards the east: B of the wire at the pivot  +32.92 uT; equilibria ['0.0s'], torque slope at 0: +41.56 uT
+  Moscow I -5 A towards the east: B of the wire at the pivot  -32.92 uT; equilibria ['0.0u'], torque slope at 0: -8.27 uT
+  Moscow: north becomes unstable (the needle turns right round) at |I| = 3.340 A (2 pi d H/mu0 = 2.497 A; the other root -3.340)
+  Nicosia I +3 A towards the east: B of the wire at the pivot  +19.75 uT; equilibria ['0.0s'], torque slope at 0: +43.16 uT
+  Nicosia I -3 A towards the east: B of the wire at the pivot  -19.75 uT; equilibria ['0.0s'], torque slope at 0: +13.26 uT
+  Nicosia I +5 A towards the east: B of the wire at the pivot  +32.92 uT; equilibria ['0.0s'], torque slope at 0: +53.13 uT
+  Nicosia I -5 A towards the east: B of the wire at the pivot  -32.92 uT; equilibria ['-134.9s', '-45.1u', '0.0s', '45.1u', '134.9s'], torque slope at 0: +3.30 uT
+  Nicosia: north becomes unstable (the needle turns right round) at |I| = 5.661 A (2 pi d H/mu0 = 4.232 A; the other root -5.661)
+
+(5b) the wire not quite across: laid 0-5 deg off, current to the west (its field against the Earth's), 50 mm needle, 30 mm, Moscow, from the meridian: where the needle rests with the pivot's friction / tapped (no friction), deg
+  1 A: 0 off    +0.0 /    0.0; 1 off    +0.0 /    -0.4; 2 off    +0.0 /    -0.9; 5 off    -0.6 /    -2.1
+  2 A: 0 off    +0.0 /    0.0; 1 off    +0.0 /    -1.5; 2 off    +0.0 /    -3.0; 5 off    -8.5 /    -7.6
+  3 A: 0 off    +0.0 /    0.0; 1 off    +0.0 /    -9.4; 2 off   -10.2 /  -130.1; 5 off  -120.9 /  -121.3
+  4 A: 0 off    +0.0 /  +180.0; 1 off    +0.0 /  -174.0; 2 off  -171.3 /  -168.4; 5 off  -153.7 /  -154.7
+  5 A: 0 off    +0.0 /  +180.0; 1 off  -178.9 /  -177.0; 2 off  -175.5 /  -174.0; 5 off  -164.4 /  -165.3
+  the current to the east (its field along the Earth's), 2 / 5 deg off, tapped: 1 A +0.5 / +1.2; 2 A +0.7 / +1.9; 3 A +0.9 / +2.4; 5 A +1.2 / +3.0
+  exactly across, current to the west: the needle stays wherever the torque is below the pivot's; pushed by hand past this angle it goes on by itself
+   3.00 A: past 47.8 deg, to 138.5
+   3.34 A: past 27.1 deg, right round (180)
+   3.50 A: past 18.4 deg, right round (180)
+   4.00 A: past 6.5 deg, right round (180)
+   5.00 A: past 2.6 deg, right round (180)
+  10.00 A: past 0.7 deg, right round (180)
+
+(6) the pivot: one dry torque; its dead band without a current asin(tau/(m H)); free swings from 30 deg in Moscow
+  sharp            dead band 0.2 deg in Moscow, 0.12 in Nicosia: 37.0 full swings, 94.6 s to rest at -0.05 deg
+    Moscow: at 3 A the needle rests anywhere in 45.3..45.5 deg (true 45.4)
+    Nicosia: at 3 A the needle rests anywhere in 32.4..32.6 deg (true 32.5)
+  5-6 full swings  dead band 1.3 deg in Moscow, 0.77 in Nicosia: 5.5 full swings, 14.1 s to rest at -0.95 deg
+    Moscow: at 3 A the needle rests anywhere in 44.6..46.2 deg (true 45.4)
+    Nicosia: at 3 A the needle rests anywhere in 31.9..33.1 deg (true 32.5)
+  worn             dead band 5.0 deg in Moscow, 2.95 in Nicosia: 1.5 full swings, 3.8 s to rest at +0.44 deg
+    Moscow: at 3 A the needle rests anywhere in 42.4..48.5 deg (true 45.4)
+    Nicosia: at 3 A the needle rests anywhere in 30.3..34.7 deg (true 32.5)
+
+(7) the experiment in time: 50 mm needle, d 30 mm, 3 A on at t = 0 from north, the same pivot (1.3 deg in Moscow) at both places
+  Moscow: first swing to -92.2 deg at 1.06 s, rest at -45.8 deg after 28.6 s (equilibrium -45.4); turning points -92.2 -3.6 -88.3 -7.0 -84.5 -10.4 -80.7 -13.8
+  Nicosia: first swing to -64.3 deg at 0.88 s, rest at -33.0 deg after 24.0 s (equilibrium -32.5); turning points -64.3 -2.5 -61.8 -4.9 -59.3 -7.4 -56.8 -9.8
+  check: between the first two turning points the torque's work over tau times the angle 1.0000000
+
+(7b) a battery and lamps instead of a supply (0.25, 0.5, 0.75 A), 50 mm needle, wire over it by 10 / 20 mm, deg
+  Moscow: d 10 mm 14.3 22.9 29.0; d 20 mm 8.4 15.8 22.0
+  Nicosia: d 10 mm 9.3 16.1 21.2; d 20 mm 5.0 9.8 14.2
+
+(8) can a school read the 1/d law? I (A) for a 45 deg point needle, B_w = H
+  Moscow: d 2 cm 1.66 A, d 3 cm 2.50 A, d 5 cm 4.16 A, d 10 cm 8.32 A
+  Nicosia: d 2 cm 2.82 A, d 3 cm 4.23 A, d 5 cm 7.05 A, d 10 cm 14.11 A
+
+(9) B/I read from the deflection with the tangent rule, H tan(phi), against the true B at the pivot (I 1..5 A, d 30 mm, Moscow)
+  50 mm 1 A: phi -20.75 deg, H tan phi   -6.31 uT, true    6.58 uT (-4.2 %)
+  50 mm 2 A: phi -35.38 deg, H tan phi  -11.82 uT, true   13.17 uT (-10.2 %)
+  50 mm 3 A: phi -45.42 deg, H tan phi  -16.89 uT, true   19.75 uT (-14.5 %)
+  50 mm 5 A: phi -58.00 deg, H tan phi  -26.63 uT, true   32.92 uT (-19.1 %)
+  100 mm 1 A: phi -19.06 deg, H tan phi   -5.75 uT, true    6.58 uT (-12.6 %)
+  100 mm 2 A: phi -30.66 deg, H tan phi   -9.87 uT, true   13.17 uT (-25.1 %)
+  100 mm 3 A: phi -38.64 deg, H tan phi  -13.31 uT, true   19.75 uT (-32.6 %)
+  100 mm 5 A: phi -49.51 deg, H tan phi  -19.49 uT, true   32.92 uT (-40.8 %)

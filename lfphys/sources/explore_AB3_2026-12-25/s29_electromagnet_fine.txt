@@ -1,0 +1,1 @@
+gap 2 mm, 1 A, h 2.5 mm: stress 31.007 N, -dW'/dgap 31.207 N (67 s a solve)

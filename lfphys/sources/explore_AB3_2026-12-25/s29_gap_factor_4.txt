@@ -1,0 +1,11 @@
+(4) part 1's pulls over B^2 A/mu0 of the circuit whose path is the frame's own, 409 mm: k of the fringe and the leakage alone
+  gap 5 mm: 0.1 A: 0.0061 T, k 1.208; 0.25 A: 0.0153 T, k 1.211; 0.5 A: 0.0306 T, k 1.215; 1 A: 0.0614 T, k 1.222; 2.5 A: 0.1538 T, k 1.233
+      the screen's pull, k times that of the circuit of 480 mm, N (over the 3-D pull): 0.05703 (0.991); 0.358 (0.991); 1.44 (0.991); 5.809 (0.992); 36.89 (0.993)
+  gap 2 mm: 0.1 A: 0.0147 T, k 1.049; 0.25 A: 0.0369 T, k 1.054; 0.5 A: 0.0742 T, k 1.059; 1 A: 0.1492 T, k 1.072; 2.5 A: 0.3770 T, k 1.039
+      the screen's pull, k times that of the circuit of 480 mm, N (over the 3-D pull): 0.284 (0.979); 1.795 (0.980); 7.274 (0.981); 29.83 (0.983); 185.5 (0.986)
+  gap 1 mm: 0.1 A: 0.0278 T, k 0.999; 0.25 A: 0.0702 T, k 1.005; 0.5 A: 0.1418 T, k 1.018; 1 A: 0.2890 T, k 1.014; 2.5 A: 0.6966 T, k 0.908
+      the screen's pull, k times that of the circuit of 480 mm, N (over the 3-D pull): 0.9492 (0.962); 6.078 (0.964); 25.17 (0.966); 104.9 (0.972); 542.9 (0.968)
+  gap 0.5 mm: 0.1 A: 0.0505 T, k 0.979; 0.25 A: 0.1285 T, k 0.996; 0.5 A: 0.2668 T, k 0.992; 1 A: 0.5273 T, k 0.948; 2.5 A: 1.0196 T, k 0.866
+      the screen's pull, k times that of the circuit of 480 mm, N (over the 3-D pull): 2.966 (0.934); 19.61 (0.937); 85.24 (0.948); 319.9 (0.953); 1076 (0.939)
+  gap 0.1 mm: 0.1 A: 0.1529 T, k 0.979; 0.25 A: 0.4252 T, k 0.944; 0.5 A: 0.6932 T, k 0.937; 1 A: 0.9502 T, k 0.936; 2.5 A: 1.3355 T, k 0.923
+      the screen's pull, k times that of the circuit of 480 mm, N (over the 3-D pull): 23.79 (0.816); 189.9 (0.874); 515 (0.898); 985.2 (0.916); 1911 (0.912)

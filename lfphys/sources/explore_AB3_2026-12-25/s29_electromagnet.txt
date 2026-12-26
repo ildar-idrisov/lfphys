@@ -1,0 +1,43 @@
+(1) the circuit with hysteresis: 0 -> I -> 0, coil 562 14 (500 turns); B (T) and the pull of both poles B^2 A/mu0 (N)
+  gap 0.00 mm: 0.1 A 0.317 T   128.0 N  0.25 A 0.609 T   472.0 N  0.5 A 0.807 T   828.4 N  1 A 1.011 T  1300.9 N  2.5 A 1.347 T  2308.8 N | off: 0.3963 T 199.96 N
+  gap 0.05 mm: 0.1 A 0.188 T    45.0 N  0.25 A 0.498 T   315.4 N  0.5 A 0.737 T   692.3 N  1 A 0.961 T  1174.8 N  2.5 A 1.311 T  2189.6 N | off: 0.2431 T 75.26 N
+  gap 0.10 mm: 0.1 A 0.138 T    24.3 N  0.25 A 0.398 T   201.2 N  0.5 A 0.657 T   549.5 N  1 A 0.909 T  1052.5 N  2.5 A 1.275 T  2070.4 N | off: 0.1665 T 35.29 N
+  gap 0.50 mm: 0.1 A 0.049 T     3.0 N  0.25 A 0.124 T    19.7 N  0.5 A 0.260 T    85.9 N  1 A 0.515 T   337.4 N  2.5 A 0.988 T  1242.4 N | off: 0.0428 T 2.33 N
+  gap 1.00 mm: 0.1 A 0.027 T     0.9 N  0.25 A 0.069 T     6.0 N  0.5 A 0.139 T    24.7 N  1 A 0.285 T   103.4 N  2.5 A 0.685 T   597.9 N | off: 0.0170 T 0.37 N
+  gap 2.00 mm: 0.1 A 0.015 T     0.3 N  0.25 A 0.037 T     1.7 N  0.5 A 0.073 T     6.9 N  1 A 0.148 T    27.8 N  2.5 A 0.374 T   178.5 N | off: 0.0063 T 0.05 N
+  gap 5.00 mm: 0.1 A 0.006 T     0.0 N  0.25 A 0.015 T     0.3 N  0.5 A 0.031 T     1.2 N  1 A 0.061 T     4.8 N  2.5 A 0.153 T    29.9 N | off: 0.0006 T 0.00 N
+  the falling current after 2.5 A over the rising one at the same current, the pull N (ratio)
+  gap 0.00 mm: 0.1 A 127.97 / 536.26 (4.19); 0.25 A 471.96 / 953.85 (2.02); 0.5 A 828.45 / 1389.10 (1.68); 1 A 1300.91 / 1886.41 (1.45)
+  gap 0.10 mm: 0.1 A 24.29 / 158.47 (6.52); 0.25 A 201.22 / 424.82 (2.11); 0.5 A 549.47 / 909.07 (1.65); 1 A 1052.47 / 1564.56 (1.49)
+  gap 0.50 mm: 0.1 A 3.03 / 12.73 (4.20); 0.25 A 19.69 / 43.47 (2.21); 0.5 A 85.89 / 131.13 (1.53); 1 A 337.40 / 416.82 (1.24)
+  gap 1.00 mm: 0.1 A 0.95 / 2.78 (2.93); 0.25 A 6.05 / 10.55 (1.74); 0.5 A 24.73 / 34.21 (1.38); 1 A 103.41 / 119.52 (1.16)
+  gap 2.00 mm: 0.1 A 0.27 / 0.58 (2.16); 0.25 A 1.70 / 2.47 (1.45); 0.5 A 6.87 / 8.49 (1.24); 1 A 27.83 / 31.10 (1.12)
+  gap 5.00 mm: 0.1 A 0.05 / 0.06 (1.23); 0.25 A 0.30 / 0.32 (1.10); 0.5 A 1.18 / 1.25 (1.05); 1 A 4.75 / 4.88 (1.03)
+  LD's printed descending branch itself (its tip 0.99 T, 979 A/m = 0.94 A), no fitted model, cut by the load line H l_e = -2 gap B/mu0: gap 0 mm 159.9 N, gap 0.1 mm 31.3 N, gap 0.5 mm 2.5 N
+  the iron's path length, not printed by LD (0.48 m the centre line; 0.41, 0.56 the engine's band): after 2.5 A and off, N: gap 0 mm 200 / 200 / 200; gap 0.1 mm 28.5 / 35.3 / 42.9; gap 0.5 mm 1.88 / 2.33 / 2.87; at 1 A rising, contact 1434 / 1301 / 1183
+  the yoke 4 x 4 x 15 cm of iron: 1.88 kg, weight 18.5 N
+  the closed core after 0.94 A: holds 164 N; backwards the pull is down to the yoke's weight at 56.1 mA and B passes 0 at 75.1 mA (H_c l_e/N = 75 mA)
+  the closed core after 2.5 A: holds 200 N; backwards the pull is down to the yoke's weight at 60.4 mA and B passes 0 at 78.6 mA (H_c l_e/N = 75 mA)
+  through paper (0.1 mm) after 2.5 A: holds 35.3 N, falls at 22.1 mA backwards
+
+(2) the gapped U-core in 3-D (h = 5 mm): force by the stress in the gap, by dW'/d gap, B^2 A/mu0 with the gap's mean B under the poles, the circuit without fringing
+  gap  1.0 mm, 1.0 A: stress  119.385 N, -dW'/dgap  120.277 N; under the poles 0.3058 / 0.2565 T ->  101.400 N; circuit 0.2850 T ->  103.405 N   (Psi/N in the coil 0.4340 T, 11 s, 93513 nodes)
+  gap  1.0 mm, 2.5 A: stress  590.904 N, -dW'/dgap  592.302 N; under the poles 0.6846 / 0.5672 T ->  503.191 N; circuit 0.6852 T ->  597.864 N   (Psi/N in the coil 0.9751 T, 13 s, 93513 nodes)
+  gap  2.0 mm, 1.0 A: stress   32.967 N, -dW'/dgap   33.266 N; under the poles 0.1656 / 0.1278 T ->   27.863 N; circuit 0.1479 T ->   27.833 N   (Psi/N in the coil 0.2755 T, 8 s, 88389 nodes)
+  gap  2.0 mm, 2.5 A: stress  202.568 N, -dW'/dgap  204.081 N; under the poles 0.4107 / 0.3168 T ->  171.268 N; circuit 0.3745 T ->  178.546 N   (Psi/N in the coil 0.6828 T, 13 s, 88389 nodes)
+  gap  5.0 mm, 1.0 A: stress    5.890 N, -dW'/dgap    5.949 N; under the poles 0.0734 / 0.0480 T ->    4.897 N; circuit 0.0611 T ->    4.754 N   (Psi/N in the coil 0.1707 T, 10 s, 83265 nodes)
+  gap  5.0 mm, 2.5 A: stress   37.367 N, -dW'/dgap   37.741 N; under the poles 0.1846 / 0.1212 T ->   31.056 N; circuit 0.1533 T ->   29.919 N   (Psi/N in the coil 0.4290 T, 11 s, 83265 nodes)
+  gap 10.0 mm, 1.0 A: stress    1.583 N, -dW'/dgap    1.763 N; under the poles 0.0401 / 0.0224 T ->    1.340 N; circuit 0.0310 T ->    1.220 N   (Psi/N in the coil 0.1322 T, 7 s, 80703 nodes)
+  gap 10.0 mm, 2.5 A: stress    9.997 N, -dW'/dgap   11.132 N; under the poles 0.1006 / 0.0563 T ->    8.460 N; circuit 0.0775 T ->    7.641 N   (Psi/N in the coil 0.3318 T, 10 s, 80703 nodes)
+
+(3) coil 562 14 alone, with a straight bar 4 x 4 x 15 cm through it, h as above: B (mT) on the axis before the bar's end
+  air 0.5 A: centre     3.38; 10 mm   0.263  20 mm   0.190  50 mm   0.084  100 mm   0.031   (0 s)
+  air 1.0 A: centre     6.76; 10 mm   0.526  20 mm   0.379  50 mm   0.167  100 mm   0.061   (0 s)
+  air 2.5 A: centre    16.90; 10 mm   1.316  20 mm   0.948  50 mm   0.418  100 mm   0.153   (0 s)
+  bar 0.5 A: centre    39.80; 10 mm   3.320  20 mm   2.432  50 mm   0.933  100 mm   0.292   (1 s)
+  bar 1.0 A: centre    79.53; 10 mm   6.642  20 mm   4.866  50 mm   1.867  100 mm   0.585   (1 s)
+  bar 2.5 A: centre   196.39; 10 mm  16.622  20 mm  12.177  50 mm   4.671  100 mm   1.464   (1 s)
+  (the bar's demagnetising factor keeps it linear and almost without remanence: H_c against N M)
+  factor 0.08: after 12 kA/m and off, B in the bar 0.22 mT
+  factor 0.1: after 12 kA/m and off, B in the bar 0.11 mT
+  factor 0.12: after 12 kA/m and off, B in the bar 0.05 mT

@@ -1,0 +1,21 @@
+(1) convergence: Alnico 5 bar 60 x 15 x 6 mm (supermagnete EDU-7) in open air: mean J over Br
+  cells (12, 3, 1): 0.79504, B 10 / 50 mm before the pole 41.179 / 2.0945 mT, Newton 6
+  cells (24, 4, 2): 0.80031, B 10 / 50 mm before the pole 40.988 / 2.1056 mT, Newton 7
+  cells (36, 6, 3): 0.80307, B 10 / 50 mm before the pole 41.023 / 2.1139 mT, Newton 7
+  cells (48, 8, 4): 0.80424, B 10 / 50 mm before the pole 41.057 / 2.1176 mT, Newton 7
+  a quarter of 24 x 4 x 2 cells, graded 0.8: 0.80031, pole layer 1.183 mm thick with J 0.346 Br, B 0.5 / 10 / 50 mm 271.399 / 40.988 / 2.106 mT
+  a quarter of 48 x 8 x 4 cells, graded 0.95: 0.80448, pole layer 0.205 mm thick with J 0.305 Br, B 0.5 / 10 / 50 mm 248.111 / 41.074 / 2.118 mT
+  a quarter of 72 x 12 x 6 cells, graded 0.97: 0.80535, pole layer 0.087 mm thick with J 0.299 Br, B 0.5 / 10 / 50 mm 247.682 / 41.112 / 2.121 mT
+(2) a straight recoil magnet (Br 0.6 T, mu_rec 3.7) against the finite-integration solver (core.em.magnetostatics: Linear(3.7) with a current sheet Br/(mu0 mu_rec))
+  cells, axial response only / isotropic: mid-section flux 49.9148 / 50.2115 uWb; B at 10 / 30 mm before the pole 24.4206 / 3.3474 mT, 23.4926 / 3.3407 mT
+  FIT h 1.5 mm (33176 nodes, 0.2 s): mid-section flux 41.9130 uWb, B 9.2 / 29.7 mm before the pole over the isotropic cells' 0.8960 / 0.9018
+  FIT h 0.75 mm (87516 nodes, 2.6 s): mid-section flux 45.9252 uWb, B 10.3 / 32.2 mm before the pole over the isotropic cells' 0.9460 / 0.9477
+  FIT h 0.375 mm (245549 nodes, 18.1 s): mid-section flux 48.0477 uWb, B 9.2 / 30.1 mm before the pole over the isotropic cells' 0.9727 / 0.9745
+  FIT extrapolated (first order in h, the sheet between two cells): 50.1701 uWb; the isotropic cells over it 1.0008; B's ratios 0.9994, 1.0012
+(3) the force of two bars by the pole charges against Maxwell's stress on the plane between them; third law
+  Alnico 5 attract  gap 10 mm: F_x -2.13183 N, reaction +2.13183 N, stress -2.13085 N
+  Alnico 5 repel    gap 10 mm: F_x +1.59940 N, reaction -1.59940 N, stress +1.59897 N
+  Alnico 5 attract, folded 48 x 8 x 4 cells: force_x -2.19016 N, with 6 x 6 nodes on every interface -2.19016, by the whole field -2.19016 N
+  NdFeB N4 attract  gap 10 mm: F_x -5.29117 N, reaction +5.29117 N, stress -5.28958 N
+  NdFeB N4 repel    gap 10 mm: F_x +5.26659 N, reaction -5.26659 N, stress +5.26584 N
+  NdFeB N4 attract, folded 48 x 8 x 4 cells: force_x -5.40519 N, with 6 x 6 nodes on every interface -5.40519, by the whole field -5.40519 N

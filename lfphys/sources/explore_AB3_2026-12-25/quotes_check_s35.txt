@@ -1,0 +1,50 @@
+quotes_check: /w/section.md (sha256 612390786c6d7c2f), 46 quotations, 118 source texts
+found     «for "s-polarized" (perpendicular) light» in ../dl4/phet/bending-light__model.md
+found     «There is no attenuation in the
+   simulation, either at surfaces or in vacuum» in ../dl4/phet/bending-light__model.md
+found     «Преломление света. Закон преломления света. Полное внутреннее отражение света. Использование полного внутренне…» in ../dl4/frp/frp_ooo_7_9.raw.txt, ../dl4/frp/frp_ooo_7_9.txt
+found     «Преломление света.» in ../dl4/frp/frp_ooo_7_9.raw.txt, ../dl4/frp/frp_ooo_7_9.txt, ../dl4/frp/frp_soo_10_11.raw.txt
+found     «Оптический световод.» in ../dl4/frp/frp_ooo_7_9.raw.txt, ../dl4/frp/frp_ooo_7_9.txt
+found     «Исследование зависимости угла преломления светового луча от угла падения на границе «воздух–стекло».» in ../dl4/frp/frp_ooo_7_9.raw.txt, ../dl4/frp/frp_ooo_7_9.txt
+found     «Преломление света. Законы преломления света. Абсолютный показатель преломления. Полное внутреннее отражение. П…» in ../dl4/frp/frp_soo_10_11.raw.txt, ../dl4/frp/frp_soo_10_11.txt
+found     «Полное внутреннее отражение. Модель световода.» in ../dl4/frp/frp_soo_10_11.raw.txt, ../dl4/frp/frp_soo_10_11.txt
+found     «Измерение показателя преломления стекла.» in ../dl4/frp/frp_soo_10_11.raw.txt, ../dl4/frp/frp_soo_10_11.txt
+found     «полуцилиндр» in curr/fi26/ФИ-9 ОГЭ 2026_СПЕЦ.txt
+found     «диаметр (50 ± 5) мм, показатель» in curr/fi26/ФИ-9 ОГЭ 2026_СПЕЦ.txt
+found     «преломления примерно 1,5» in curr/fi26/ФИ-9 ОГЭ 2026_СПЕЦ.txt
+found     «планшет на плотном листе» in curr/fi26/ФИ-9 ОГЭ 2026_СПЕЦ.txt
+found     «с круговым транспортиром» in curr/fi26/ФИ-9 ОГЭ 2026_СПЕЦ.txt
+found     «осветитель 2» in curr/fi26/ФИ-9 ОГЭ 2026_СПЕЦ.txt
+found     «Total internal reflection may occur when light passes from one medium into another medium with a lower index o…» in ../dl4/ap/ap2_ced.raw.txt, ../dl4/ap/ap2_ced.txt
+found     «For incident rays at the critical angle, the ray refracts at 90 degrees and travels along the surface of the m…» in ../dl4/ap/ap2_ced.raw.txt, ../dl4/ap/ap2_ced.txt
+found     «dish containing water, three pins and a sheet of graph paper» in ../dl4/ap/ap2_ced.raw.txt, ../dl4/ap/ap2_ced.txt
+found     «Refraction at a plane surface» in ../dl4/aqa/aqa_7408.raw.txt, ../dl4/aqa/aqa_7408.txt
+found     «Simple treatment of fibre optics including the function of the cladding.» in ../dl4/aqa/aqa_7408.raw.txt, ../dl4/aqa/aqa_7408.txt
+found     «Optical fibres will be limited to step index only.» in ../dl4/aqa/aqa_7408.raw.txt, ../dl4/aqa/aqa_7408.txt
+found     «Material and modal dispersion.» in ../dl4/aqa/aqa_7408.raw.txt, ../dl4/aqa/aqa_7408.txt
+found     «Students are expected to understand the principles and consequences of pulse broadening and absorption.» in ../dl4/aqa/aqa_7408.raw.txt, ../dl4/aqa/aqa_7408.txt
+found     «Semicircular element» in kit/3b_1003058.txt
+found     «90 mm Ø» in kit/3b_1003058.txt
+found     «250 mm Ø» in kit/3b_1003058.txt
+found     «The rotating optical disc has an angular scale with 1° divisions» in kit/3b_1003058.txt
+found     «1 beam, Class II» in kit/3b_1003058.txt
+found     «635 nm» in kit/3b_1003058.txt
+found     «100x18mm glass semicircular block for light refraction and geometrical optics experiments» in kit/eisco_ph0570e.txt
+found     «All faces fully polished» in kit/eisco_ph0570d.txt, kit/eisco_ph0570e.txt
+found     «12V - 24W B15 bulb» in kit/eisco_ph0602a.txt
+found     «biconvex cylindrical lens of 75 mm focal length» in kit/eisco_ph0602a.txt
+found     «Refractive index: 1.49» in kit/ld_45944.txt, kit/ld_45945.txt
+found     «1.497 for light of» in kit/pasco_os8515c.txt
+found     «wavelength 486 nm in a vacuum (blue light), 1.491 for wavelength 589 nm (yellow)» in kit/pasco_os8515c.txt
+found     «Dimensions: 20 mm x 60 mm Ø» in kit/ld_45952.txt
+found     «Rectangular block made from imported optical glass with optically worked surfaces» in kit/eisco_ph0566b.txt
+found     «Prism shape: right-angled isosceles. Made of crown glass.» in kit/ld_46547.txt
+found     «Length of catheti: 40 mm» in kit/ld_46547.txt
+found     «An 'S' shaped acrylic bar 220 x 20 x 20 mm which can be used with the Ray box to demonstrate total internal re…» in kit/eisco_ph0587.txt
+found     «Bottom of bar is white to aid visibility» in kit/eisco_ph0587.txt, kit/rapid_lightguide.txt
+found     «one matt supporting surface each» in kit/ld_45944.txt, kit/ld_45945.txt, kit/ld_45946.txt
+found     «it is
+not advisable to re-use fibers once they have been bent» in fibre/losada2016.txt
+found     «a very wide LED source» in fibre/losada2016.txt
+found     «with a FWHM of 30°» in fibre/losada2016.txt
+distinct quotations 46, not found 0

@@ -1,0 +1,52 @@
+OK   «26 swg PVC-covered copper wire» <- spark415.raw.txt
+OK   «50 x 19 x 5 mm» <- breck_mag40.txt
+OK   «Anisotropic Ceramic Ferrite Magnets» <- breck_arm.txt
+OK   «Arrows showing F = BIL forces on the armature» <- mccreary_dcmotor.txt
+OK   «Bare Copper Wire Reel - 0.38mm Diameter - 28swg» <- harris.txt
+OK   «Circular path of particles; application in devices such as the cyclotron.» <- aqa_7408.raw.txt
+OK   «Clamp the thick copper wire at each end» <- harris.txt
+OK   «Conductor loop 2: Length: 300 mm» <- conductors-for-ampere-definition-51633.txt
+OK   «Current: max. 10 A» <- conductors-for-ampere-definition-51633.txt
+OK   «Determination of the specific charge of an electron, … by any one method.» <- aqa_7408.raw.txt
+OK   «Direction of force on positive and negative charged particles.» <- aqa_7408.raw.txt
+OK   «Each armature measures 44mm x 30mm x 12mm» <- hope_arm.txt
+OK   «F = BIl when field is perpendicular to current.» <- aqa_7408.raw.txt
+OK   «F = BQv when the field is perpendicular to velocity.» <- aqa_7408.raw.txt
+OK   «Fleming’s left hand rule.» <- harris.txt
+OK   «If it does not start on its own, give the armature a gentle flick.» <- spark415.raw.txt
+OK   «Magnadur magnet (2)» <- spark415.raw.txt
+OK   «Moulded design with winding grooves» <- hope_arm.txt
+OK   «Place a stack of 2 magnadur magnets at the top of both inner sides of the metal cradle» <- harris.txt
+OK   «Required practical 10: Investigate how the force on a wire varies with flux density, current and length of wir» <- aqa_7408.raw.txt
+OK   «Rotate the magnadur magnets by 90º to obtain more data with different wire length, L.» <- harris.txt
+OK   «The measuring devices are only used for qualitative testing. Due to the very short voltage or current rises, i» <- p9501400_b.txt
+OK   «The value obtained for B is typically around 5 × 10 -2 Tesla» <- harris.txt
+OK   «Wire diameter: 1 mm» <- conductors-for-ampere-definition-51633.txt
+OK   «a somewhat longer conductor» <- P3334cle.txt
+OK   «about 80 cm above the table top» <- p9501400_b.txt
+OK   «around 1000 - 1300 mT» <- 1002660_EN.raw.txt
+OK   «determined by the right-hand rule» <- ap2_ced.raw.txt
+OK   «is limited to angles of 0, 90, and 180 degrees» <- ap2_ced.raw.txt
+OK   «it will get warm» <- pmt_rp10.raw.txt
+OK   «near-uniform field» <- sg_app.txt
+OK   «only briefly» <- P3334cle.raw.txt
+OK   «the 12V motor only works with low efficiency» <- p9501400_b.txt
+OK   «the wire centers now have the distance r = 2 mm» <- P3334cle.txt
+OK   «this may melt the plastic coating on the wire» <- preproom.txt
+OK   «Взаимодействие двух проводников с током.» <- frp_soo_10_11.raw.txt
+OK   «Действие магнитного поля на проводник с током.» <- frp_ooo_7_9.raw.txt
+OK   «Действие магнитного поля на проводник с током. Электродвигатель постоянного тока.» <- frp_ooo_7_9.raw.txt
+OK   «Действие силы Лоренца на ионы электролита.» <- frp_soo_10_11.raw.txt
+OK   «Измерение КПД электродвигательной установки.» <- frp_ooo_7_9.raw.txt
+OK   «Изучение действия магнитного поля на проводник с током.» <- frp_ooo_7_9.raw.txt
+OK   «Исследование действия постоянного магнита на рамку с током.» <- frp_soo_10_11.raw.txt
+OK   «Исследование преобразования энергии при подъеме груза электродвигателем.» <- frp_ooo_7_9.raw.txt
+OK   «Конструирование и изучение работы электродвигателя.» <- frp_ooo_7_9.raw.txt
+OK   «Отклонение электронного пучка магнитным полем.» <- frp_soo_10_11.raw.txt
+OK   «Сила Ампера, ее модуль и направление.» <- frp_soo_10_11.raw.txt
+OK   «Сила Ампера.» <- frp_soo_10_11.raw.txt
+OK   «Сила Лоренца, ее модуль и направление. Движение заряженной частицы в однородном магнитном поле. Работа силы Ло» <- frp_soo_10_11.raw.txt
+OK   «Электродвигатель постоянного тока.» <- frp_ooo_7_9.raw.txt
+OK   «ускорители элементарных частиц» <- frp_soo_10_11.raw.txt
+OK   «…» <- 51631e.txt
+51 quotations, 0 not found

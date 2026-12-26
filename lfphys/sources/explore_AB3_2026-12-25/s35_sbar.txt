@@ -1,0 +1,23 @@
+acrylic n(635) = 1.4907: a bar of half-thickness 10 mm keeps every ray that runs along its axis above R = a (n+1)/(n-1) = 50.8 mm in the air, a (n1+n2)/(n1-n2) = 177 mm in water
+-- in air, the whole end (20 mm) lit: % out of the far end (of it never outside the bar) / out of the sides / back; reflections on the way
+   arcs of 60 mm (straight ends 58 mm): 0°: 90.6 (90.6)/2.3/7.1; 3.5 | 10°: 92.3 (92.3)/1.1/6.6; 3.1 | 20°: 74.5 (74.5)/18.7/6.8; 4.0 | 30°: 88.0 (88.0)/4.6/7.4; 4.5 | 45°: 55.1 (55.1)/37.4/7.5; 4.6 | 60°: 44.0 (44.0)/44.7/11.3; 4.6 | 75°: 3.0 (3.0)/71.7/25.3; nan  [ledger 6e-14, truncated 0e+00, floor 0.00 %]
+   arcs of 90 mm (straight ends 32 mm): 0°: 92.4 (92.4)/0.1/7.5; 3.5 | 10°: 92.4 (92.4)/0.1/7.5; 3.4 | 20°: 92.5 (92.5)/0.1/7.5; 3.8 | 30°: 87.3 (87.3)/5.2/7.6; 4.5 | 45°: 73.2 (73.2)/18.1/8.7; 6.1 | 60°: 81.5 (81.5)/6.7/11.8; 6.0 | 75°: 63.2 (63.2)/9.2/27.6; 6.7  [ledger -2e-13, truncated 0e+00, floor 0.00 %]
+   arcs of 120 mm (straight ends 6 mm): 0°: 92.4 (92.4)/0.0/7.6; 3.7 | 10°: 92.4 (92.4)/0.0/7.6; 3.1 | 20°: 92.3 (92.3)/0.1/7.6; 3.3 | 30°: 88.5 (88.5)/3.6/8.0; 4.0 | 45°: 83.4 (83.4)/5.9/10.7; 6.3 | 60°: 62.4 (62.4)/24.9/12.7; 9.3 | 75°: 23.7 (23.7)/49.5/26.9; 8.7  [ledger 0e+00, truncated 0e+00, floor 0.00 %]
+-- in water round the sides, the ends dry, the whole end (20 mm) lit: % out of the far end (of it never outside the bar) / out of the sides / back; reflections on the way
+   arcs of 60 mm (straight ends 58 mm): 0°: 1.0 (0.5)/95.1/3.9; 0.0 | 10°: 9.0 (0.6)/87.1/3.9; 0.0 | 20°: 21.2 (0.8)/74.8/4.0; 0.0 | 30°: 0.9 (0.9)/95.1/4.0; nan | 45°: 0.1 (0.1)/95.0/4.9; nan | 60°: 36.2 (0.0)/54.1/9.7; 0.7 | 75°: 0.0 (0.0)/74.9/25.1; nan  [ledger 2e-13, truncated 0e+00, floor 0.00 %]
+   arcs of 90 mm (straight ends 32 mm): 0°: 8.5 (8.5)/87.6/3.9; 2.0 | 10°: 14.2 (13.6)/81.9/4.0; 1.8 | 20°: 18.7 (7.8)/77.2/4.1; 0.4 | 30°: 1.7 (1.3)/94.2/4.1; 1.0 | 45°: 1.1 (0.1)/94.0/4.9; nan | 60°: 6.6 (0.0)/84.6/8.8; 0.0 | 75°: 26.5 (0.0)/48.3/25.2; 0.0  [ledger 2e-13, truncated 0e+00, floor 0.00 %]
+   arcs of 120 mm (straight ends 6 mm): 0°: 23.0 (23.0)/72.8/4.2; 2.0 | 10°: 30.7 (30.7)/64.8/4.4; 2.3 | 20°: 37.1 (37.1)/57.9/5.0; 2.4 | 30°: 27.5 (25.5)/67.5/5.0; 2.3 | 45°: 1.1 (0.7)/94.0/4.9; 1.0 | 60°: 0.3 (0.0)/91.0/8.8; nan | 75°: 5.7 (0.0)/69.2/25.1; 0.0  [ledger 1e-13, truncated 0e+00, floor 0.00 %]
+-- a 2 mm light instead, by the height at which it meets the end (its middle, mm; + towards the first arc's centre): % out of the
+   far end (of it never outside the bar), arcs of 90 mm
+   air, 0°: -9: 92.5 (92.5) | -6: 92.5 (92.5) | -3: 91.7 (91.7) | +0: 92.5 (92.5) | +3: 92.5 (92.5) | +6: 92.5 (92.5) | +9: 92.5 (92.5)
+   air, 20°: -9: 92.5 (92.5) | -6: 92.5 (92.5) | -3: 92.4 (92.4) | +0: 92.4 (92.4) | +3: 92.5 (92.5) | +6: 92.5 (92.5) | +9: 92.5 (92.5)
+   air, 45°: -9: 29.6 (29.6) | -6: 90.7 (90.7) | -3: 90.7 (90.7) | +0: 5.3 (5.3) | +3: 86.9 (86.9) | +6: 91.5 (91.5) | +9: 90.1 (90.1)
+   water, 0°: -9: 2.5 (2.5) | -6: 3.9 (3.9) | -3: 1.6 (1.6) | +0: 30.7 (30.7) | +3: 13.3 (13.3) | +6: 5.2 (5.2) | +9: 2.8 (2.8)
+   water, 20°: -9: 66.1 (54.5) | -6: 69.2 (2.7) | -3: 0.4 (0.4) | +0: 0.7 (0.7) | +3: 1.8 (1.8) | +6: 2.9 (2.9) | +9: 5.5 (5.5)
+   water, 45°: -9: 0.3 (0.0) | -6: 4.1 (0.0) | -3: 0.2 (0.0) | +0: 1.4 (0.0) | +3: 0.9 (0.2) | +6: 0.4 (0.4) | +9: 0.0 (0.0)
+   the light in the middle of the end, by the arcs' radius (60 / 90 / 120 mm), at 0°: air 92.5 / 92.5 / 92.5; water 0.8 / 30.7 / 11.9
+-- check: a ray in the first arc with r cos(beta) >= (R + a) n2/n1 is never let out by that arc; one below it, if
+   it meets the outer wall, is: 2000 random rays started at the arc's beginning, the light let out in the arc
+   n2 = 1.000: of 1413 rays that meet the outer wall first 1413 agree with the closed form
+   n2 = 1.332: of 1432 rays that meet the outer wall first 1432 agree with the closed form
+-- the flash: the axis's length (arcs 90 mm) 252.6 mm, at the group index 1.5120: 1.27 ns

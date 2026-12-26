@@ -1,0 +1,7 @@
+WMM2025's twelve printed test values: the largest difference 0.050 nT (they are printed to 0.1 nT)
+Moscow 55.75 N 37.62 E      2025.0: H  16.648 uT, Z  50.317 uT, F  52.999 uT, I  71.69 deg, D  11.97 deg
+Moscow 55.75 N 37.62 E      2027.0: H  16.645 uT, Z  50.452 uT, F  53.126 uT, I  71.74 deg, D  12.16 deg
+Moscow 55.75 N 37.62 E      2029.9: H  16.640 uT, Z  50.647 uT, F  53.310 uT, I  71.81 deg, D  12.44 deg
+Nicosia 35.17 N 33.36 E     2025.0: H  28.202 uT, Z  36.810 uT, F  46.372 uT, I  52.54 deg, D   5.36 deg
+Nicosia 35.17 N 33.36 E     2027.0: H  28.224 uT, Z  36.914 uT, F  46.468 uT, I  52.60 deg, D   5.42 deg
+Nicosia 35.17 N 33.36 E     2029.9: H  28.256 uT, Z  37.065 uT, F  46.608 uT, I  52.68 deg, D   5.49 deg

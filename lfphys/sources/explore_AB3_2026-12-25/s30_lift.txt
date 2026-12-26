@@ -1,0 +1,66 @@
+(1) k 0.01875 V s/rad, R 7.636 ohm; not used: M(0.35 A) = k (I - I0) = 5.063 mN m (printed 5.0); P_out 2.518 W (2.5); best-efficiency current sqrt(I0 I_stall) 0.355 A (0.35); eta_max 0.600
+    which loss the sheet's torque prefers: constant gives 5.063 mN m (+1.3 %), proportional to the speed 5.334 (+6.7 %)
+    stall at 12 / 6 / 4 V: I 1.57 / 0.79 / 0.52 A, torque 28.0 / 13.2 / 8.3 mN m, heat 18.9 / 4.7 / 2.1 W
+(2) steady lift, r 7.0 mm, h 0.80 m: V, m -> I (A), v (m/s), t (s), eta (%) [friction constant | viscous]
+     3.0 V  20 g: 0.153 0.683 1.17 29.2 | 0.090 0.865 0.93 63.2
+     3.0 V  50 g: 0.263 0.370 2.16 23.0 | 0.194 0.567 1.41 47.9
+     3.0 V 100 g: stalls, I 0.393 | 0.368 0.072 11.10 6.4
+     3.0 V 150 g: stalls, I 0.393 | stalls, I 0.393
+     3.0 V 200 g: stalls, I 0.393 | stalls, I 0.393
+     4.0 V  20 g: 0.153 1.056 0.76 33.8 | 0.096 1.219 0.66 62.2
+     4.0 V  50 g: 0.263 0.743 1.08 34.6 | 0.200 0.922 0.87 56.4
+     4.0 V 100 g: 0.446 0.221 3.62 12.2 | 0.374 0.426 1.88 27.9
+     4.0 V 150 g: stalls, I 0.524 | stalls, I 0.524
+     4.0 V 200 g: stalls, I 0.524 | stalls, I 0.524
+     5.0 V  20 g: 0.153 1.430 0.56 36.6 | 0.103 1.573 0.51 60.0
+     5.0 V  50 g: 0.263 1.116 0.72 41.6 | 0.207 1.276 0.63 60.4
+     5.0 V 100 g: 0.446 0.595 1.35 26.1 | 0.381 0.781 1.02 40.2
+     5.0 V 150 g: 0.629 0.073 11.03 3.4 | 0.555 0.285 2.80 15.1
+     5.0 V 200 g: stalls, I 0.655 | stalls, I 0.655
+     6.0 V  20 g: 0.153 1.803 0.44 38.5 | 0.110 1.928 0.42 57.6
+     6.0 V  50 g: 0.263 1.490 0.54 46.3 | 0.214 1.630 0.49 62.3
+     6.0 V 100 g: 0.446 0.968 0.83 35.5 | 0.388 1.135 0.70 47.9
+     6.0 V 150 g: 0.629 0.446 1.79 17.4 | 0.561 0.640 1.25 27.9
+     6.0 V 200 g: stalls, I 0.786 | 0.735 0.144 5.55 6.4
+     8.0 V  20 g: 0.153 2.550 0.31 40.8 | 0.123 2.636 0.30 52.6
+     8.0 V  50 g: 0.263 2.236 0.36 52.1 | 0.227 2.339 0.34 63.1
+     8.0 V 100 g: 0.446 1.714 0.47 47.1 | 0.401 1.844 0.43 56.4
+     8.0 V 150 g: 0.629 1.192 0.67 34.9 | 0.575 1.348 0.59 43.2
+     8.0 V 200 g: 0.812 0.670 1.19 20.2 | 0.748 0.853 0.94 27.9
+    12.0 V  20 g: 0.153 4.043 0.20 43.1 | 0.150 4.053 0.20 44.3
+    12.0 V  50 g: 0.263 3.730 0.21 57.9 | 0.254 3.756 0.21 60.5
+    12.0 V 100 g: 0.446 3.208 0.25 58.8 | 0.428 3.261 0.25 62.3
+    12.0 V 150 g: 0.629 2.686 0.30 52.3 | 0.601 2.765 0.29 56.4
+    12.0 V 200 g: 0.812 2.164 0.37 43.5 | 0.775 2.270 0.35 47.9
+    stall load at 4, 5, 6, 12 V, g: [121, 157, 193, 407] ; load of the best efficiency, g: [34, 41, 47, 75] eta there, %: [37.1, 42.3, 46.4, 60.0]
+    the pulley's band at 100 g: r 5 / 7 / 9 mm: {4.0: [(0.37, 26.6), (0.22, 12.2), None], 5.0: [(0.64, 36.6), (0.59, 26.1), (0.38, 13.6)], 6.0: [(0.9, 43.3), (0.97, 35.5), (0.86, 25.6)]}
+(3) start 4 V 100 g: peak I 0.523 A at 3.0 ms, 95 % of the speed after 386 ms and 58.2 mm; lift 3.745 s (steady 3.617); final w 31.60 (closed 31.60); ledger 1.1e-11; eta over the whole lift 11.7 %, steady 12.2 %
+(3) start 6 V 100 g: peak I 0.781 A at 2.6 ms, 95 % of the speed after 384 ms and 253.8 mm; lift 0.955 s (steady 0.827); final w 138.18 (closed 138.26); ledger 3.8e-10; eta over the whole lift 27.9 %, steady 35.5 %
+(3) start 6 V 50 g: peak I 0.774 A at 2.3 ms, 95 % of the speed after 225 ms and 228.1 mm; lift 0.612 s (steady 0.537); final w 212.77 (closed 212.83); ledger 2.8e-10; eta over the whole lift 32.7 %, steady 46.3 %
+    band J 5.0e-07 L 1e-03: peak I 0.523 A, lift 3.734 s
+    band J 2.0e-06 L 5e-03: peak I 0.522 A, lift 3.768 s
+(4) 4 V, 100 g: t 3.62 s, eta 12.2 %; a stopwatch's +-0.2 s changes it by 6 % of itself, 5 mm of 0.8 m by 0.6 %
+(4) 5 V, 100 g: t 1.35 s, eta 26.1 %; a stopwatch's +-0.2 s changes it by 15 % of itself, 5 mm of 0.8 m by 0.6 %
+(4) 6 V, 100 g: t 0.83 s, eta 35.5 %; a stopwatch's +-0.2 s changes it by 24 % of itself, 5 mm of 0.8 m by 0.6 %
+(6) the sheet's rounding: 4561 of 14641 sets keep 5.0 mN m and 2.5 W: k 0.01856-0.01889, R 7.35-8.07 ohm
+    4 V 100 g: t 3.62 s, eta 12.2 % | rounding: t 2.96-5.94 s, eta 7.3-15.0 % | the winding 10, 20 K warmer: ['4.67 s 9.4 %', '6.60 s 6.7 %'] | r 5, 9 mm: ['2.16 s 26.6 %', 'stalls']
+    5 V 100 g: t 1.35 s, eta 26.1 % | rounding: t 1.25-1.56 s, eta 22.1-28.5 % | the winding 10, 20 K warmer: ['1.47 s 23.9 %', '1.62 s 21.7 %'] | r 5, 9 mm: ['1.25 s 36.6 %', '2.10 s 13.6 %']
+    6 V 100 g: t 0.83 s, eta 35.5 % | rounding: t 0.79-0.90 s, eta 31.9-37.4 % | the winding 10, 20 K warmer: ['0.87 s 33.6 %', '0.92 s 31.8 %'] | r 5, 9 mm: ['0.88 s 43.3 %', '0.93 s 25.6 %']
+    3 V 50 g: t 2.16 s, eta 23.0 % | rounding: t 2.01-2.53 s, eta 19.1-25.1 % | the winding 10, 20 K warmer: ['2.35 s 21.2 %', '2.57 s 19.3 %'] | r 5, 9 mm: ['2.16 s 28.8 %', '2.82 s 14.7 %']
+    4 V 50 g: t 1.08 s, eta 34.6 % | rounding: t 1.04-1.15 s, eta 31.5-36.3 % | the winding 10, 20 K warmer: ['1.12 s 33.3 %', '1.17 s 31.9 %'] | r 5, 9 mm: ['1.26 s 37.1 %', '1.05 s 29.7 %']
+    5 V 50 g: t 0.72 s, eta 41.6 % | rounding: t 0.70-0.75 s, eta 38.9-43.1 % | the winding 10, 20 K warmer: ['0.74 s 40.5 %', '0.76 s 39.4 %'] | r 5, 9 mm: ['0.88 s 42.1 %', '0.64 s 38.7 %']
+    12 V 100 g: t 0.25 s, eta 58.8 % | rounding: t 0.25-0.25 s, eta 56.6-59.9 % | the winding 10, 20 K warmer: ['0.25 s 57.9 %', '0.26 s 56.9 %'] | r 5, 9 mm: ['0.32 s 59.9 %', '0.21 s 55.5 %']
+(7) the ammeter (87V, 6 A range, a pole of 62 ms, 4 updates a second) from the switch; the steady current in brackets
+    4 V 100 g: lift 3.75 s, updates in it 14 or 15; readings 0.25 s apart, the first after 0.05 s: [0.28, 0.456, 0.448, 0.447, 0.446, 0.446] (0.446 A); after 0.20 s: [0.454, 0.45, 0.447, 0.446, 0.446, 0.446]; within 2 % of the steady value from 0.33 s on
+        timed over the upper 0.40 m only: 1.81 s, eta 12.2 % (steady 12.2 %); a stopwatch's +-0.2 s is 11 % of it
+    5 V 100 g: lift 1.47 s, updates in it 5 or 6; readings 0.25 s apart, the first after 0.05 s: [0.339, 0.478, 0.452, 0.447, 0.446, 0.446] (0.446 A); after 0.20 s: [0.497, 0.458, 0.448, 0.446, 0.446, 0.446]; within 2 % of the steady value from 0.49 s on
+        timed over the upper 0.40 m only: 0.67 s, eta 26.1 % (steady 26.1 %); a stopwatch's +-0.2 s is 30 % of it
+    6 V 100 g: lift 0.95 s, updates in it 3 or 4; readings 0.25 s apart, the first after 0.05 s: [0.397, 0.501, 0.455, 0.447] (0.446 A); after 0.20 s: [0.541, 0.465, 0.449, 0.447]; within 2 % of the steady value from 0.55 s on
+        timed over the upper 0.40 m only: 0.42 s, eta 35.3 % (steady 35.5 %); a stopwatch's +-0.2 s is 48 % of it
+    4 V 50 g: lift 1.15 s, updates in it 4 or 5; readings 0.25 s apart, the first after 0.05 s: [0.246, 0.277, 0.264, 0.263, 0.263] (0.263 A); after 0.20 s: [0.297, 0.266, 0.263, 0.263]; within 2 % of the steady value from 0.39 s on
+        timed over the upper 0.40 m only: 0.54 s, eta 34.6 % (steady 34.6 %); a stopwatch's +-0.2 s is 37 % of it
+    3 V 50 g: lift 2.24 s, updates in it 8 or 9; readings 0.25 s apart, the first after 0.05 s: [0.195, 0.269, 0.263, 0.263, 0.263, 0.263] (0.263 A); after 0.20 s: [0.275, 0.264, 0.263, 0.263, 0.263, 0.263]; within 2 % of the steady value from 0.31 s on
+        timed over the upper 0.40 m only: 1.08 s, eta 23.0 % (steady 23.0 %); a stopwatch's +-0.2 s is 18 % of it
+(5) reversed polarity: M and w change sign, the weight side: the thread unwinds; lowering 100 g with the supply off through R_ext: w = 
+    R_ext 0 ohm: generator current 0.286 A, v 0.82 m/s, power out 0.000 W
+    R_ext 10 ohm: generator current 0.286 A, v 1.88 m/s, power out 0.819 W

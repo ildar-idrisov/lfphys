@@ -1,0 +1,132 @@
+(1) one bar in open air (magnetised to saturation in a closed circuit, then taken out)
+  Alnico 5 (Arnold): Br 1.245 T; mean J 1.0020 T (0.804 Br), J middle 1.197 T, pole layer (0.20 mm) 0.305 Br; H middle -27.6, lowest -50.3 kA/m; moment 4.3056 A m2
+     B on the axis at 0.5, 5, 10, 20, 50, 100 mm: 248.1, 95.44, 41.07, 13.22, 2.118, 0.4264 mT
+     a uniform bar of the same moment: +78.3, +46.1, +31.0, +17.2, +5.8, +2.1 %; uniform J = Br: +121.6, +81.6, +62.8, +45.7, +31.6, +26.9 %
+  ferrite Y30 = C5 (Br 380 mT, HcB 191, HcJ 199 kA/m): Br 0.380 T; mean J 0.3775 T (0.993 Br), J middle 0.379 T, pole layer (0.20 mm) 0.955 Br; H middle -4.6, lowest -138.1 kA/m; moment 1.6220 A m2
+     B on the axis at 0.5, 5, 10, 20, 50, 100 mm: 163.7, 51.85, 20.09, 5.809, 0.843, 0.1639 mT
+     a uniform bar of the same moment: +1.8, +1.3, +0.9, +0.5, +0.2, +0.1 %; uniform J = Br: +2.5, +2.0, +1.6, +1.2, +0.9, +0.7 %
+  NdFeB N42 (Br 1.29-1.32 T, HcJ >= 955 kA/m): Br 1.300 T; mean J 1.2956 T (0.997 Br), J middle 1.299 T, pole layer (0.20 mm) 0.977 Br; H middle -15.6, lowest -488.7 kA/m; moment 5.5675 A m2
+     B on the axis at 0.5, 5, 10, 20, 50, 100 mm: 566.8, 179.1, 69.25, 19.99, 2.896, 0.5627 mT
+     a uniform bar of the same moment: +0.9, +0.7, +0.5, +0.3, +0.1, +0.0 %; uniform J = Br: +1.2, +1.0, +0.8, +0.6, +0.4, +0.4 %
+
+(2) combining and splitting: the moment and B 50 mm before the end pole; «alone»: one of the pair taken out again
+  Alnico 5 (Arnold): one bar 4.3056 A m2, B 2.1184 mT
+    end to end, N to S                 2.125 bars, B 2.5515 mT; lowest H -49 kA/m; alone 1.0000
+    side by side, like poles together  1.756 bars, B 3.5709 mT; lowest H -50 kA/m; alone 0.9098
+    side by side, opposite             -0.000 bars, B 0.0000 mT; lowest H -50 kA/m; alone 0.9999
+    flat on flat, like poles together  1.553 bars, B 3.2619 mT; lowest H -51 kA/m; alone 0.8252
+    flat on flat, opposite             -0.000 bars, B 0.0000 mT; lowest H -50 kA/m; alone 0.9997
+    cut in 2: each piece 0.294 of the bar's moment (1/2 = 0.500), B 50 mm before its pole 0.9883 mT, lowest H -51 kA/m; put together again 0.660
+    cut in 4: each piece 0.078 of the bar's moment (1/4 = 0.250), B 50 mm before its pole 0.3568 mT, lowest H -51 kA/m; put together again 0.422
+  Alnico 5 sintered (Eclipse: Br 1.15 T, Hc 48 kA/m): one bar 3.9938 A m2, B 1.9658 mT
+    end to end, N to S                 2.124 bars, B 2.3675 mT; lowest H -46 kA/m; alone 1.0000
+    side by side, like poles together  1.764 bars, B 3.3291 mT; lowest H -47 kA/m; alone 0.9141
+    side by side, opposite             0.000 bars, B 0.0000 mT; lowest H -47 kA/m; alone 0.9999
+    flat on flat, like poles together  1.563 bars, B 3.0454 mT; lowest H -47 kA/m; alone 0.8305
+    flat on flat, opposite             0.000 bars, B 0.0000 mT; lowest H -47 kA/m; alone 0.9997
+    cut in 2: each piece 0.297 of the bar's moment (1/2 = 0.500), B 50 mm before its pole 0.9241 mT, lowest H -48 kA/m; put together again 0.665
+    cut in 4: each piece 0.079 of the bar's moment (1/4 = 0.250), B 50 mm before its pole 0.3340 mT, lowest H -48 kA/m; put together again 0.426
+  ferrite Y30 = C5 (Br 380 mT, HcB 191, HcJ 199 kA/m): one bar 1.6220 A m2, B 0.8430 mT
+    end to end, N to S                 2.007 bars, B 0.9741 mT; lowest H -138 kA/m; alone 1.0000
+    side by side, like poles together  1.997 bars, B 1.6195 mT; lowest H -139 kA/m; alone 1.0000
+    side by side, opposite             0.000 bars, B 0.0000 mT; lowest H -137 kA/m; alone 1.0000
+    flat on flat, like poles together  1.994 bars, B 1.6698 mT; lowest H -140 kA/m; alone 1.0000
+    flat on flat, opposite             0.000 bars, B 0.0000 mT; lowest H -137 kA/m; alone 1.0000
+    cut in 2: each piece 0.497 of the bar's moment (1/2 = 0.500), B 50 mm before its pole 0.6428 mT, lowest H -140 kA/m; put together again 1.000
+    cut in 4: each piece 0.246 of the bar's moment (1/4 = 0.250), B 50 mm before its pole 0.4256 mT, lowest H -148 kA/m; put together again 1.000
+  NdFeB N42 (Br 1.29-1.32 T, HcJ >= 955 kA/m): one bar 5.5675 A m2, B 2.8964 mT
+    end to end, N to S                 2.003 bars, B 3.3434 mT; lowest H -487 kA/m; alone 1.0000
+    side by side, like poles together  1.998 bars, B 5.5687 mT; lowest H -491 kA/m; alone 1.0000
+    side by side, opposite             0.000 bars, B 0.0000 mT; lowest H -487 kA/m; alone 1.0000
+    flat on flat, like poles together  1.997 bars, B 5.7461 mT; lowest H -496 kA/m; alone 1.0000
+    flat on flat, opposite             0.000 bars, B 0.0000 mT; lowest H -485 kA/m; alone 1.0000
+    cut in 2: each piece 0.499 of the bar's moment (1/2 = 0.500), B 50 mm before its pole 2.2139 mT, lowest H -496 kA/m; put together again 1.000
+    cut in 4: each piece 0.248 of the bar's moment (1/4 = 0.250), B 50 mm before its pole 1.4726 mT, lowest H -522 kA/m; put together again 1.000
+
+(3) force of two bars pole to pole against the gap, N; N to N on the first approach and on the way back from 1 mm
+  Alnico 5 (Arnold)
+    gap, mm        100.0     70.0     50.0     30.0     20.0     15.0     10.0      7.0      5.0      3.0      2.0      1.5      1.0
+    N to S        0.0206   0.0529   0.1191   0.3546   0.7518   1.2097   2.1902   3.4443   4.9954   7.9899  10.7681  12.8375  15.7257
+      and back    0.0206   0.0529   0.1191   0.3546   0.7518   1.2097   2.1902   3.4443   4.9954   7.9899  10.7681  12.8375  15.7257
+      in grams       2.1      5.4     12.1     36.1     76.6    123.3    223.3    351.1    509.2    814.5   1097.7   1308.6   1603.0
+    N to N        0.0205   0.0524   0.1168   0.3362   0.6754   1.0228   1.6357   2.2218   2.7382   3.3575   3.6953   3.8679   4.0408
+      and back    0.0169   0.0424   0.0930   0.2616   0.5203   0.7894   1.2873   1.8062   2.3153   3.0255   3.4846   3.7484   4.0408
+      back/first  0.8230   0.8098   0.7965   0.7780   0.7703   0.7718   0.7870   0.8129   0.8456   0.9011   0.9430   0.9691   1.0000
+      lowest H       -50      -50      -50      -50      -50      -50      -51      -51      -51      -51      -51      -51      -51
+      in grams       2.1      5.3     11.9     34.3     68.8    104.3    166.7    226.5    279.1    342.3    376.7    394.3    411.9
+    uniform       0.0217   0.0573   0.1339   0.4318   0.9881   1.6793   3.2531   5.3353   7.8973  12.5800  16.5264  19.2246  22.6885
+    log slope of N to S between neighbours: -2.64 -2.41 -2.14 -1.85 -1.65 -1.46 -1.27 -1.10 -0.92 -0.74 -0.61 -0.50
+    after N to S: 1.0000 of its first moment
+    after N to N: 0.9329 of its first moment
+    the attraction equals the bar's weight, 0.363 N, at 29.6 mm
+    two dipoles 3 mu0 m^2/(2 pi r^4) at 100 mm of gap (r 160 mm): 0.01697 N
+  ferrite Y30 = C5 (Br 380 mT, HcB 191, HcJ 199 kA/m)
+    gap, mm        100.0     70.0     50.0     30.0     20.0     15.0     10.0      7.0      5.0      3.0      2.0      1.5      1.0
+    N to S        0.0031   0.0081   0.0189   0.0609   0.1390   0.2358   0.4560   0.7477   1.1078   1.7702   2.3335   2.7214   3.2224
+      and back    0.0031   0.0081   0.0189   0.0609   0.1390   0.2358   0.4560   0.7477   1.1078   1.7702   2.3335   2.7214   3.2224
+      in grams       0.3      0.8      1.9      6.2     14.2     24.0     46.5     76.2    112.9    180.5    237.9    277.4    328.5
+    N to N        0.0031   0.0081   0.0189   0.0608   0.1385   0.2346   0.4518   0.7365   1.0834   1.7072   2.2104   2.5372   2.9355
+      and back    0.0031   0.0081   0.0188   0.0604   0.1372   0.2319   0.4451   0.7231   1.0603   1.6651   2.1658   2.5043   2.9355
+      back/first  0.9966   0.9959   0.9950   0.9929   0.9906   0.9885   0.9851   0.9818   0.9787   0.9753   0.9798   0.9870   1.0000
+      lowest H      -138     -138     -139     -140     -142     -145     -153     -163     -175     -188     -189     -189     -190
+      in grams       0.3      0.8      1.9      6.2     14.1     23.9     46.1     75.1    110.4    174.0    225.3    258.6    299.2
+    uniform       0.0031   0.0081   0.0190   0.0613   0.1402   0.2383   0.4617   0.7572   1.1208   1.7854   2.3455   2.7285   3.2201
+    log slope of N to S between neighbours: -2.72 -2.52 -2.29 -2.04 -1.84 -1.63 -1.39 -1.17 -0.92 -0.68 -0.53 -0.42
+    after N to S: 1.0000 of its first moment
+    after N to N: 0.9992 of its first moment
+  NdFeB N42 (Br 1.29-1.32 T, HcJ >= 955 kA/m)
+    gap, mm        100.0     70.0     50.0     30.0     20.0     15.0     10.0      7.0      5.0      3.0      2.0      1.5      1.0
+    N to S        0.0362   0.0956   0.2235   0.7196   1.6445   2.7924   5.4052   8.8638  13.1260  20.9429  27.5606  32.1015  37.9499
+      and back    0.0362   0.0956   0.2235   0.7196   1.6445   2.7924   5.4052   8.8638  13.1260  20.9429  27.5606  32.1015  37.9499
+      in grams       3.7      9.7     22.8     73.4    167.6    284.6    551.0    903.5   1338.0   2134.9   2809.4   3272.3   3868.5
+    N to N        0.0362   0.0956   0.2235   0.7191   1.6420   2.7855   5.3798   8.7961  12.9784  20.5696  26.9183  31.2351  36.7493
+      and back    0.0362   0.0956   0.2235   0.7191   1.6420   2.7855   5.3798   8.7961  12.9784  20.5696  26.9183  31.2351  36.7493
+      back/first  1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000
+      lowest H      -489     -490     -491     -495     -504     -515     -541     -576     -620     -700     -764     -805     -852
+      in grams       3.7      9.7     22.8     73.3    167.4    283.9    548.4    896.6   1323.0   2096.8   2744.0   3184.0   3746.1
+    uniform       0.0362   0.0957   0.2240   0.7221   1.6523   2.8079   5.4395   8.9212  13.2051  21.0351  27.6338  32.1456  37.9375
+    log slope of N to S between neighbours: -2.72 -2.52 -2.29 -2.04 -1.84 -1.63 -1.39 -1.17 -0.91 -0.68 -0.53 -0.41
+    after N to S: 1.0000 of its first moment
+    after N to N: 1.0000 of its first moment
+  Alnico 5 sintered (Eclipse: Br 1.15 T, Hc 48 kA/m)
+    gap, mm        100.0     70.0     50.0     30.0     20.0     15.0     10.0      7.0      5.0      3.0      2.0      1.5      1.0
+    N to S        0.0177   0.0456   0.1026   0.3055   0.6482   1.0434   1.8903   2.9741   4.3152   6.9052   9.3088  11.0993  13.5983
+      and back    0.0177   0.0456   0.1026   0.3055   0.6482   1.0434   1.8903   2.9741   4.3152   6.9052   9.3088  11.0993  13.5983
+      in grams       1.8      4.6     10.5     31.1     66.1    106.4    192.7    303.2    439.9    703.9    948.9   1131.4   1386.2
+    N to N        0.0177   0.0451   0.1006   0.2899   0.5831   0.8837   1.4152   1.9243   2.3737   2.9135   3.2083   3.3591   3.5103
+      and back    0.0146   0.0367   0.0805   0.2265   0.4507   0.6842   1.1164   1.5671   2.0097   2.6271   3.0264   3.2559   3.5103
+      back/first  0.8267   0.8135   0.8000   0.7812   0.7730   0.7742   0.7889   0.8144   0.8466   0.9017   0.9433   0.9693   1.0000
+      lowest H       -47      -47      -47      -47      -47      -47      -47      -48      -48      -48      -48      -48      -48
+      in grams       1.8      4.6     10.3     29.6     59.4     90.1    144.3    196.2    242.0    297.0    327.0    342.4    357.8
+    after N to N: 0.9349 of its first moment
+  ferrite Y30, its lowest values (370 mT, 175, 180 kA/m)
+    gap, mm        100.0     70.0     50.0     30.0     20.0     15.0     10.0      7.0      5.0      3.0      2.0      1.5      1.0
+    N to N        0.0029   0.0077   0.0179   0.0576   0.1313   0.2224   0.4283   0.6983   1.0272   1.6128   2.0775   2.3769   2.7364
+      and back    0.0029   0.0076   0.0178   0.0570   0.1294   0.2184   0.4184   0.6787   0.9935   1.5568   2.0221   2.3364   2.7364
+      back/first  0.9946   0.9935   0.9920   0.9888   0.9852   0.9820   0.9769   0.9720   0.9672   0.9653   0.9733   0.9830   1.0000
+      lowest H      -135     -135     -135     -136     -139     -142     -149     -158     -170     -173     -173     -174     -174
+      in grams       0.3      0.8      1.8      5.9     13.4     22.7     43.7     71.2    104.7    164.4    211.8    242.3    278.9
+    after N to N: 0.9987 of its first moment
+  ferrite Y30, its highest values (400 mT, 210, 220 kA/m)
+    gap, mm        100.0     70.0     50.0     30.0     20.0     15.0     10.0      7.0      5.0      3.0      2.0      1.5      1.0
+    N to N        0.0034   0.0090   0.0210   0.0674   0.1535   0.2599   0.5006   0.8161   1.2005   1.8935   2.4600   2.8312   3.2863
+      and back    0.0034   0.0090   0.0209   0.0670   0.1525   0.2580   0.4956   0.8062   1.1832   1.8608   2.4224   2.8023   3.2863
+      back/first  0.9978   0.9973   0.9967   0.9953   0.9938   0.9924   0.9901   0.9878   0.9857   0.9828   0.9847   0.9898   1.0000
+      lowest H      -145     -146     -146     -147     -150     -153     -161     -171     -184     -206     -207     -208     -208
+      in grams       0.3      0.9      2.1      6.9     15.6     26.5     51.0     83.2    122.4    193.0    250.8    288.6    335.0
+    after N to N: 0.9995 of its first moment
+  ferrite as a straight line without an end
+    gap, mm        100.0     70.0     50.0     30.0     20.0     15.0     10.0      7.0      5.0      3.0      2.0      1.5      1.0
+    N to N        0.0031   0.0081   0.0189   0.0608   0.1385   0.2346   0.4518   0.7365   1.0834   1.7089   2.2281   2.5794   3.0259
+      and back    0.0031   0.0081   0.0189   0.0608   0.1385   0.2346   0.4518   0.7365   1.0834   1.7089   2.2281   2.5794   3.0259
+      back/first  1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000   1.0000
+      lowest H      -138     -138     -139     -140     -142     -145     -153     -163     -175     -197     -215     -226     -239
+      in grams       0.3      0.8      1.9      6.2     14.1     23.9     46.1     75.1    110.4    174.2    227.1    262.9    308.5
+    after N to N: 1.0000 of its first moment
+
+(4) against the Earth: where the AlNiCo bar's field on its axis equals 17 / 28 uT
+  17 uT at 34.1 cm from the pole, 28 uT at 28.5 cm from the pole
+
+(5) the assumed recoil permeability: the attraction at 10 mm, N (no knee is met in attraction)
+  ferrite: mu_rec 1.05: 0.4618 (+1.3 %), mu_rec 1.1: 0.4560 (+0.0 %), mu_rec 1.2: 0.4450 (-2.4 %)
+  NdFeB: mu_rec 1.03: 5.4333 (+0.5 %), mu_rec 1.05: 5.4052 (+0.0 %), mu_rec 1.1: 5.3370 (-1.3 %)

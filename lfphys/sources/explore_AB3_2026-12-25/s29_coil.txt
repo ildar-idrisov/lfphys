@@ -1,0 +1,40 @@
+(1) LD's measured tables against the closed forms (mT)
+  straight wire, B(I) at r = 3 mm                measured - computed: mean -0.0234, rms 0.0308, largest -0.0532 mT; the best scale 0.9623
+  straight wire, B(s) at 20 A, r = s + 3 mm      measured - computed: mean -0.0151, rms 0.0206, largest -0.0532 mT; the best scale 0.9654
+    s, mm: 0:1.28/1.333 1:0.97/1.000 2:0.77/0.800 3:0.64/0.666 4:0.55/0.571 5:0.48/0.500 6:0.43/0.444 7:0.395/0.400 8:0.35/0.363 9:0.33/0.333 10:0.31/0.307 15:0.21/0.221 20:0.17/0.173 25:0.14/0.141 30:0.11/0.120 40:0.085/0.091
+  loop 2R = 40 mm, B(x) at 20 A (x in cm)        measured - computed: mean +0.0007, rms 0.0065, largest -0.0132 mT; the best scale 1.0084
+  loop 2R = 80 mm, B(x) at 20 A (x in cm)        measured - computed: mean +0.0022, rms 0.0055, largest +0.0152 mT; the best scale 1.0266
+  loop 2R = 120 mm, B(x) at 20 A (x in cm)       measured - computed: mean +0.0009, rms 0.0039, largest +0.0089 mT; the best scale 1.0038
+  coil 30 turns, 15 cm, B(I)                     measured - computed: mean +0.2934, rms 0.3286, largest +0.5444 mT; the best scale 1.1191
+  coil 30 turns, 20 A, B(L)                      measured - computed: mean +0.2626, rms 0.3043, largest +0.5444 mT; the best scale 1.0561
+    L, cm: measured / 30 loops / sheet / mu0 N I/L: 
+        8: 6.70 / 6.665 / 6.664 / 9.425   measured over computed 1.005, over the long-coil formula 0.711
+       10: 6.09 / 5.888 / 5.888 / 7.540   measured over computed 1.034, over the long-coil formula 0.808
+       15: 4.98 / 4.436 / 4.435 / 5.027   measured over computed 1.123, over the long-coil formula 0.991
+       20: 3.97 / 3.501 / 3.500 / 3.770   measured over computed 1.134, over the long-coil formula 1.053
+       25: 3.11 / 2.873 / 2.872 / 3.016   measured over computed 1.083, over the long-coil formula 1.031
+       30: 2.62 / 2.428 / 2.428 / 2.513   measured over computed 1.079, over the long-coil formula 1.042
+       35: 2.32 / 2.100 / 2.100 / 2.154   measured over computed 1.105, over the long-coil formula 1.077
+       40: 2.05 / 1.848 / 1.848 / 1.885   measured over computed 1.109, over the long-coil formula 1.088
+    a free scale and radius: scale 1.145, R 49.9 mm, rms 0.098 mT
+
+(2) is a coil of loops a helix? 15 cm, 20 A: a helical polyline (200 chords a turn) with its return along the axis' side
+  centre: helix B_z 4.4353 mT (loops 4.4356), across 0.0484 mT
+
+(3) the bench: B(x) along the axis at 10 A (sustained limit), mT
+  L 10 cm: 0 cm 2.944  2 cm 2.768  4 cm 2.180  5 cm 1.750  8 cm 0.670  10 cm 0.349  12 cm 0.198  15 cm 0.098  20 cm 0.040  25 cm 0.020  30 cm 0.011   end/centre 0.5944
+  L 20 cm: 0 cm 1.750  2 cm 1.737  4 cm 1.691  5 cm 1.647  8 cm 1.342  10 cm 0.924  12 cm 0.505  15 cm 0.194  20 cm 0.059  25 cm 0.026  30 cm 0.014   end/centre 0.5280
+  L 40 cm: 0 cm 0.924  2 cm 0.924  4 cm 0.922  5 cm 0.921  8 cm 0.914  10 cm 0.905  12 cm 0.889  15 cm 0.837  20 cm 0.469  25 cm 0.101  30 cm 0.032   end/centre 0.5074
+  range +-10 mT: 0.05 mT + 2 %; +-30 mT: 0.15 mT + 2 %; the Earth's horizontal field 0.017 ... 0.030 mT
+
+(4) mu0 from the lab: slope of B against I (0, 2 ... 10 A), read as B = mu0 (N/L) I, over the true mu0
+  true field of the 30 loops                   through 0 (with intercept): L 10 cm 0.781 (0.781)  L 15 cm 0.882 (0.882)  L 20 cm 0.929 (0.929)  L 40 cm 0.981 (0.981)
+  probe turned 10 deg                          through 0 (with intercept): L 10 cm 0.769 (0.769)  L 15 cm 0.869 (0.869)  L 20 cm 0.914 (0.914)  L 40 cm 0.966 (0.966)
+  probe turned 30 deg                          through 0 (with intercept): L 10 cm 0.676 (0.676)  L 15 cm 0.764 (0.764)  L 20 cm 0.804 (0.804)  L 40 cm 0.849 (0.849)
+  a tangential sensor in the axis              through 0 (with intercept): L 10 cm 0.000 (0.000)  L 15 cm 0.000 (0.000)  L 20 cm 0.000 (0.000)  L 40 cm 0.000 (0.000)
+  no zeroing: offset 0.3 mT, line through 0    through 0 (with intercept): L 10 cm 0.889 (0.781)  L 15 cm 1.045 (0.882)  L 20 cm 1.146 (0.929)  L 40 cm 1.415 (0.981)
+  L 10 cm: probe 10 mm off the centre along the axis 0.9856; 7.5 mm aside 1.0040
+  L 10 cm: probe 20 mm off the centre along the axis 0.9402; 15.0 mm aside 1.0157
+  L 10 cm: probe 40 mm off the centre along the axis 0.7405; 30.0 mm aside 1.0582
+
+(5) the sensor's size: mean of B over 1 x 1 x 3 mm (assumption) against the point, at the coil's end (steepest): -1.4e-05

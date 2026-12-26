@@ -1,0 +1,192 @@
+(B) into the block through its flat face, the ray's middle on the disc's centre; 635 nm, slit 2 mm, the scale
+    at 125 mm (3B's disc, 250 mm across); blocks: acrylic R 45 mm (3B, 90 mm across), crown R 50 mm (Eisco, 100
+    mm), water cell R 30 mm (LD 459 52, walls 2 mm assumed)
+    acrylic: alpha: gamma by Snell | the scale at the light's middle (edges) | reflected %, refracted out %
+      10°:  6.689° |  6.689° (6.63 … 6.75) |  3.88, 92.39
+      20°: 13.263° | 13.263° (13.20 … 13.32) |  3.91, 92.36
+      30°: 19.597° | 19.597° (19.53 … 19.66) |  4.03, 92.24
+      45°: 28.316° | 28.316° (28.24 … 28.39) |  4.89, 91.41
+      60°: 35.516° | 35.516° (35.42 … 35.61) |  8.76, 87.69
+      75°: 40.387° | 40.387° (40.22 … 40.55) | 25.13, 71.97
+      80°: 41.347° | 41.347° (41.11 … 41.58) | 38.61, 59.01
+    crown: alpha: gamma by Snell | the scale at the light's middle (edges) | reflected %, refracted out %
+      10°:  6.582° |  6.582° (6.48 … 6.69) |  4.19, 90.68
+      20°: 13.047° | 13.047° (12.94 … 13.15) |  4.22, 90.65
+      30°: 19.271° | 19.271° (19.16 … 19.38) |  4.35, 90.53
+      45°: 27.822° | 27.822° (27.69 … 27.95) |  5.23, 89.69
+      60°: 34.864° | 34.864° (34.69 … 35.03) |  9.17, 85.97
+      75°: 39.611° | 39.611° (39.31 … 39.92) | 25.58, 70.44
+      80°: 40.544° | 40.544° (40.10 … 40.98) | 39.02, 57.73
+    flint: alpha: gamma by Snell | the scale at the light's middle (edges) | reflected %, refracted out %
+      10°:  6.167° |  6.167° (6.12 … 6.21) |  5.55, 87.67
+      20°: 12.216° | 12.216° (12.17 … 12.26) |  5.58, 87.65
+      30°: 18.018° | 18.018° (17.97 … 18.07) |  5.72, 87.52
+      45°: 25.941° | 25.941° (25.89 … 26.00) |  6.68, 86.63
+      60°: 32.396° | 32.396° (32.32 … 32.47) | 10.78, 82.82
+      75°: 36.696° | 36.696° (36.55 … 36.84) | 27.19, 67.60
+      80°: 37.535° | 37.535° (37.31 … 37.77) | 40.37, 55.37
+    water cell: alpha: gamma by Snell | the scale at the light's middle (edges) | reflected %, refracted out %
+      10°:  7.493° |  7.493° (7.48 … 7.50) |  4.18, 91.80
+      20°: 14.882° | 14.883° (14.87 … 14.89) |  4.20, 91.77
+      30°: 22.053° | 22.054° (22.04 … 22.06) |  4.33, 91.65
+      45°: 32.072° | 32.073° (32.06 … 32.08) |  5.20, 90.81
+      60°: 40.566° | 40.568° (40.55 … 40.58) |  9.07, 87.07
+      75°: 46.497° | 46.500° (46.47 … 46.53) | 25.34, 71.41
+      80°: 47.691° | 47.695° (47.64 … 47.76) | 38.74, 58.55
+    check: a thin ray's scale reading = Snell's angle and the reflected share = Fresnel's: 3.3e-16
+(C) the exam kit's half-cylinder (FIPI set 4: 50 mm across, n about 1.5; acrylic here) on a printed scale of
+    60 mm (assumed): the ray's middle misses the centre by delta along the flat face; reading at the light's middle
+    the acrylic's n at 635 nm: 1.4907
+    + : the ray meets the flat face beyond the centre, on the side it travels towards; - : before the centre
+      delta +0 mm: gamma   6.69  13.26  19.60  25.54  30.92  35.52  39.08  41.35 | alpha set exactly: n = 1.4907 (through 0), 1.4907 (with an offset) | both read on the scale: 1.4907, 1.4907
+      delta +1 mm: gamma   6.98  13.55  19.88  25.81  31.18  35.76  39.30  41.55 | alpha set exactly: n = 1.4803 (through 0), 1.4973 (with an offset) | both read on the scale: 1.4684, 1.5269
+      delta +2 mm: gamma   7.27  13.83  20.15  26.07  31.42  35.99  39.52  41.75 | alpha set exactly: n = 1.4701 (through 0), 1.5036 (with an offset) | both read on the scale: 1.4463, 1.5632
+      delta +5 mm: gamma   8.00  14.56  20.86  26.76  32.09  36.63  40.13  42.30 | alpha set exactly: n = 1.4436 (through 0), 1.5187 (with an offset) | both read on the scale: 1.3835, 1.6696
+      delta -1 mm: gamma   6.39  12.98  19.32  25.28  30.67  35.28  38.85  41.14 | alpha set exactly: n = 1.5013 (through 0), 1.4843 (with an offset) | both read on the scale: 1.5130, 1.4550
+      delta -2 mm: gamma   6.11  12.69  19.05  25.01  30.42  35.04  38.63  40.94 | alpha set exactly: n = 1.5118 (through 0), 1.4782 (with an offset) | both read on the scale: 1.5351, 1.4198
+      delta -5 mm: gamma   5.38  11.97  18.34  24.33  29.76  34.40  38.02  40.40 | alpha set exactly: n = 1.5402 (through 0), 1.4641 (with an offset) | both read on the scale: 1.5975, 1.3202
+      delta 1 mm, alpha set to both sides of the normal and the two gammas averaged: n = 1.4907 (through 0)
+      delta 2 mm, alpha set to both sides of the normal and the two gammas averaged: n = 1.4907 (through 0)
+      delta 5 mm, alpha set to both sides of the normal and the two gammas averaged: n = 1.4907 (through 0)
+      the light spread by ±0.5° (the slit at the scale's edge), read at its middle: n = 1.4907 (through 0)
+      the light spread by ±2.0° (the slit at the scale's edge), read at its middle: n = 1.4920 (through 0)
+      one edge of the light (nearer the normal): n = 1.5146 (through 0), 1.5088 (with an offset)
+      its other edge: n = 1.4678 (through 0), 1.4730 (with an offset)
+      angles counted from the face (90° - alpha, 90° - gamma): n = 0.7668 (through 0), 3.1782 (with an offset)
+      alpha / gamma instead of the sines: 10°: 1.495 20°: 1.508 30°: 1.531 40°: 1.566 50°: 1.617 60°: 1.689 70°: 1.791 80°: 1.935
+      reading errors ±0.5° (uniform, half a division) on both angles, 8 angles 10°…80°: n = 1.4907 ± 0.0050
+      reading errors ±1° (uniform) on both angles, 8 angles 10°…80°: n = 1.4901 ± 0.0099
+      one angle 20°, the same ±0.5° (uniform) on both: n = 1.492 ± 0.038 (one standard deviation; linear 0.038)
+      one angle 40°, the same ±0.5° (uniform) on both: n = 1.491 ± 0.018 (one standard deviation; linear 0.018)
+      one angle 60°, the same ±0.5° (uniform) on both: n = 1.491 ± 0.011 (one standard deviation; linear 0.011)
+      one angle 80°, the same ±0.5° (uniform) on both: n = 1.491 ± 0.009 (one standard deviation; linear 0.009)
+      errors of gamma of 1.5° RMS (PASCO's Trial 2 and Table 4.1 below): eight angles n = 1.489 ± 0.023, one angle of 60° ± 0.055
+(C2) a real class's table: PASCO OS-8515C, Teacher's Guide, Table 10.1 (its D-shaped lens, acrylic, read to 0.5°)
+      into (flat face): n = 1.4869 (through 0); the angles' errors against n = 1.4925: +0.00 +0.32 +0.25 +0.43 -0.01 +0.12 +0.03 +0.48 -0.29; rms 0.27°
+      out of (round face first): n = 1.4699; errors +1.00 -2.98 -0.89 -0.69 -0.98 -1.24 -1.08 -1.68 -1.28; rms 1.46°, mean -1.09°
+      Table 4.1 (the trapezoid's outline on paper and a protractor, Lab 2's kind of bench): n = 1.404 1.401 1.506; errors of the angle of refraction +1.64 +2.32 -0.14°; rms 1.64°  (uniform ±0.5° has rms 0.29°)
+      Experiment 5 (the trapezoid, the red just gone, half the drawn angle): 41.0°: n = 1.5243 (+2.1 %); the limit for n = 1.4925 is 42.07°, an error of -1.07°
+(D) out of the block (through the round face): the light at the flat face near the critical angle, 635 nm
+    acrylic R 25 mm, slit 2 mm: critical angle 42.129°; the round face turns the edges by ±(w/2)/R (1 - 1/n) = ±0.754°
+      alpha  32.129° (-10.0°): refracted  90.20 % from 50.91° to 54.03°; reflected   5.69 %
+      alpha  39.129° (-3.0°): refracted  79.42 % from 67.75° to 72.91°; reflected  16.04 %
+      alpha  40.629° (-1.5°): refracted  68.80 % from 72.90° to 80.22°; reflected  26.26 %
+      alpha  41.129° (-1.0°): refracted  61.10 % from 74.96° to 84.38°; reflected  33.66 %
+      alpha  41.529° (-0.6°): refracted  47.21 % from 76.82° to 89.08°; reflected  47.01 %
+      alpha  41.829° (-0.3°): refracted  34.08 % from 78.39° to 89.04°; reflected  59.63 %
+      alpha  42.129° (+0.0°): refracted  21.88 % from 80.20° to 89.02°; reflected  71.35 %
+      alpha  42.429° (+0.3°): refracted  11.05 % from 82.42° to 89.80°; reflected  81.77 %
+      alpha  42.729° (+0.6°): refracted   2.47 % from 85.62° to 89.69°; reflected  90.01 %
+      alpha  43.029° (+0.9°): refracted none; reflected  92.39 %
+      the refracted light falls below 3 % at 42.706°: read as the critical angle n = 1.4744 (true 1.4907, -1.10 %)
+      the refracted light falls below 1 % at 42.802°: read as the critical angle n = 1.4717 (true 1.4907, -1.27 %)
+      the refracted light falls below 0.3 % at 42.848°: read as the critical angle n = 1.4705 (true 1.4907, -1.36 %)
+    acrylic R 45 mm, slit 2 mm: critical angle 42.129°; the round face turns the edges by ±(w/2)/R (1 - 1/n) = ±0.419°
+      alpha  32.129° (-10.0°): refracted  90.21 % from 51.59° to 53.32°; reflected   5.68 %
+      alpha  39.129° (-3.0°): refracted  79.56 % from 68.80° to 71.65°; reflected  15.91 %
+      alpha  40.629° (-1.5°): refracted  69.40 % from 74.25° to 78.22°; reflected  25.68 %
+      alpha  41.129° (-1.0°): refracted  62.54 % from 76.50° to 81.38°; reflected  32.27 %
+      alpha  41.529° (-0.6°): refracted  53.13 % from 78.58° to 85.18°; reflected  41.32 %
+      alpha  41.829° (-0.3°): refracted  36.95 % from 80.43° to 89.30°; reflected  56.87 %
+      alpha  42.129° (+0.0°): refracted  17.79 % from 82.71° to 89.27°; reflected  75.28 %
+      alpha  42.429° (+0.3°): refracted   3.07 % from 86.15° to 89.80°; reflected  89.44 %
+      alpha  42.729° (+0.6°): refracted none; reflected  92.39 %
+      alpha  43.029° (+0.9°): refracted none; reflected  92.39 %
+      the refracted light falls below 3 % at 42.431°: read as the critical angle n = 1.4821 (true 1.4907, -0.58 %)
+      the refracted light falls below 1 % at 42.494°: read as the critical angle n = 1.4804 (true 1.4907, -0.70 %)
+      the refracted light falls below 0.3 % at 42.524°: read as the critical angle n = 1.4795 (true 1.4907, -0.75 %)
+    acrylic R 45 mm, laser 1 mm: critical angle 42.129°; the round face turns the edges by ±(w/2)/R (1 - 1/n) = ±0.210°
+      alpha  32.129° (-10.0°): refracted  90.21 % from 52.02° to 52.88°; reflected   5.68 %
+      alpha  39.129° (-3.0°): refracted  79.61 % from 69.48° to 70.90°; reflected  15.87 %
+      alpha  40.629° (-1.5°): refracted  69.58 % from 75.15° to 77.12°; reflected  25.51 %
+      alpha  41.129° (-1.0°): refracted  62.95 % from 77.54° to 79.94°; reflected  31.88 %
+      alpha  41.529° (-0.6°): refracted  54.26 % from 79.83° to 82.94°; reflected  40.23 %
+      alpha  41.829° (-0.3°): refracted  42.33 % from 81.95° to 86.59°; reflected  51.70 %
+      alpha  42.129° (+0.0°): refracted  13.62 % from 84.85° to 89.49°; reflected  79.30 %
+      alpha  42.429° (+0.3°): refracted none; reflected  92.39 %
+      alpha  42.729° (+0.6°): refracted none; reflected  92.39 %
+      alpha  43.029° (+0.9°): refracted none; reflected  92.39 %
+      the refracted light falls below 3 % at 42.266°: read as the critical angle n = 1.4868 (true 1.4907, -0.26 %)
+      the refracted light falls below 1 % at 42.305°: read as the critical angle n = 1.4857 (true 1.4907, -0.34 %)
+      the refracted light falls below 0.3 % at 42.324°: read as the critical angle n = 1.4852 (true 1.4907, -0.37 %)
+    crown R 50 mm, slit 2 mm: critical angle 41.304°; the round face turns the edges by ±(w/2)/R (1 - 1/n) = ±0.390°
+      alpha  31.304° (-10.0°): refracted  88.60 % from 51.11° to 52.74°; reflected   5.72 %
+      alpha  38.304° (-3.0°): refracted  78.27 % from 68.59° to 71.28°; reflected  15.50 %
+      alpha  39.804° (-1.5°): refracted  68.38 % from 74.15° to 77.88°; reflected  24.86 %
+      alpha  40.304° (-1.0°): refracted  61.72 % from 76.45° to 81.03°; reflected  31.16 %
+      alpha  40.704° (-0.6°): refracted  52.65 % from 78.59° to 84.73°; reflected  39.75 %
+      alpha  41.004° (-0.3°): refracted  37.13 % from 80.49° to 89.55°; reflected  54.44 %
+      alpha  41.304° (+0.0°): refracted  17.12 % from 82.87° to 89.29°; reflected  73.38 %
+      alpha  41.604° (+0.3°): refracted   2.17 % from 86.62° to 89.45°; reflected  87.53 %
+      alpha  41.904° (+0.6°): refracted none; reflected  89.58 %
+      alpha  42.204° (+0.9°): refracted none; reflected  89.58 %
+      the refracted light falls below 3 % at 41.582°: read as the critical angle n = 1.5067 (true 1.5150, -0.55 %)
+      the refracted light falls below 1 % at 41.642°: read as the critical angle n = 1.5050 (true 1.5150, -0.66 %)
+      the refracted light falls below 0.3 % at 41.671°: read as the critical angle n = 1.5041 (true 1.5150, -0.72 %)
+(D2) the laser's beam, whose width no page prints (R 45 mm, 635 nm, below 1 %): 1 mm: 42.305° n 1.4857 (-0.34 %); 2 mm: 42.494° n 1.4804 (-0.70 %); 3 mm: 42.686° n 1.4750 (-1.06 %)
+(D3) a ray box's light is not parallel: a filament 2h wide in the focal plane of a lens f spreads it by ±h/f:
+     f = 75 mm (Eisco's lens): 2h = 1 mm: ±0.38°, 2h = 1.3 mm: ±0.50°, 2h = 3 mm: ±1.15°, 2h = 5 mm: ±1.91°
+     slit 2 mm, 635 nm, the refracted light below 1 % of the launched; the slit at the disc's centre line (an ideal) | at the scale's edge
+     R 25 mm, scale 60 mm: a slit 76 mm away is in the round face's focus: there the spread of directions does not reach the flat face
+       ±0°: 42.799° n 1.4718 (-1.27 %) | 42.799° n 1.4718 (-1.27 %)
+       ±0.25°: 42.884° n 1.4695 (-1.43 %) | 42.804° n 1.4717 (-1.28 %)
+       ±0.5°: 43.051° n 1.4649 (-1.74 %) | 42.814° n 1.4714 (-1.30 %)
+       ±1°: 43.439° n 1.4544 (-2.44 %) | 42.861° n 1.4701 (-1.39 %)
+       ±2°: 44.287° n 1.4322 (-3.93 %) | 42.993° n 1.4665 (-1.63 %)
+       the slit farther away, at 60 / 90 / 120 / 180 mm: ±0.5°: -1.30 / -1.29 / -1.47 / -1.99 %; ±1°: -1.39 / -1.37 / -1.85 / -3.02 %
+     R 45 mm, scale 125 mm: a slit 137 mm away is in the round face's focus: there the spread of directions does not reach the flat face
+       ±0°: 42.494° n 1.4803 (-0.70 %) | 42.494° n 1.4803 (-0.70 %)
+       ±0.25°: 42.603° n 1.4773 (-0.90 %) | 42.494° n 1.4803 (-0.70 %)
+       ±0.5°: 42.787° n 1.4721 (-1.25 %) | 42.496° n 1.4803 (-0.70 %)
+       ±1°: 43.200° n 1.4608 (-2.01 %) | 42.508° n 1.4800 (-0.72 %)
+       ±2°: 44.082° n 1.4374 (-3.58 %) | 42.551° n 1.4787 (-0.81 %)
+       the slit farther away, at 125 / 188 / 250 / 375 mm: ±0.5°: -0.70 / -0.82 / -1.13 / -1.81 %; ±1°: -0.72 / -1.07 / -1.75 / -3.21 %
+     check: the shares at 0.2° beyond the limit against the plane closed form: 5.4e-06
+(D4) the points of Lab 3: the lamp (white, 2 mm slit at the scale's edge, ±0.5°, weighted by the eye's sensitivity) and
+     the laser (635 nm, 1 mm): the angle at which the refracted light falls below 10 / 3 / 1 / 0.3 % of the launched
+     acrylic R 45 mm, lamp (true n 1.4925): 42.18° / 42.35° / 42.43° / 42.48° -> n 1.4892 / 1.4844 / 1.4822 / 1.4806 (-0.69 % at 1 %)
+        1 mm off the centre: 42.74° (+) n 1.4735, 42.12° (-) n 1.4911; half the angle between the two sides 42.43° n 1.4822
+     acrylic R 45 mm, laser (true n 1.4907): 42.17° / 42.27° / 42.30° / 42.32° -> n 1.4896 / 1.4868 / 1.4857 / 1.4852 (-0.34 % at 1 %)
+        1 mm off the centre: 42.61° (+) n 1.4770, 41.99° (-) n 1.4947; half the angle between the two sides 42.30° n 1.4858
+     acrylic R 25 mm, lamp (true n 1.4925): 42.37° / 42.63° / 42.74° / 42.82° -> n 1.4838 / 1.4766 / 1.4735 / 1.4713 (-1.28 % at 1 %)
+        1 mm off the centre: 43.29° (+) n 1.4583, 42.18° (-) n 1.4893; half the angle between the two sides 42.74° n 1.4736
+     acrylic R 25 mm, laser (true n 1.4907): 42.25° / 42.40° / 42.46° / 42.48° -> n 1.4873 / 1.4831 / 1.4814 / 1.4806 (-0.62 % at 1 %)
+        1 mm off the centre: 43.01° (+) n 1.4661, 41.89° (-) n 1.4976; half the angle between the two sides 42.45° n 1.4816
+     water cell R 30 mm, lamp (true n 1.3330): 48.72° / 48.91° / 49.00° / 49.06° -> n 1.3306 / 1.3267 / 1.3250 / 1.3239 (-0.60 % at 1 %)
+        1 mm off the centre: 49.30° (+) n 1.3189, 48.69° (-) n 1.3313; half the angle between the two sides 49.00° n 1.3251
+     water cell R 30 mm, laser (true n 1.3317): 48.71° / 48.82° / 48.86° / 48.89° -> n 1.3309 / 1.3287 / 1.3278 / 1.3273 (-0.30 % at 1 %)
+        1 mm off the centre: 49.17° (+) n 1.3216, 48.56° (-) n 1.3340; half the angle between the two sides 48.86° n 1.3278
+(D5) judged by the brightness on the scale (power per mm, a window of 1 mm) against its value 10° before the limit, 635 nm:
+     R 45 mm, laser 1 mm: at the limit 5 %; below 1/10, 1/30, 1/100 from 41.869° n 1.4983 (+0.51 %), 42.189° n 1.4890 (-0.12 %), 42.289° n 1.4862 (-0.31 %)
+     R 45 mm, slit 2 mm, ±0.5°: at the limit 8 %; below 1/10, 1/30, 1/100 from 42.029° n 1.4936 (+0.19 %), 42.369° n 1.4839 (-0.46 %), 42.469° n 1.4811 (-0.65 %)
+     R 25 mm, slit 2 mm, ±0.5°: at the limit 12 %; below 1/10, 1/30, 1/100 from 42.249° n 1.4873 (-0.23 %), 42.649° n 1.4760 (-0.99 %), 42.789° n 1.4721 (-1.25 %)
+    a ray whose middle misses the centre by delta (acrylic R 25 mm, slit 2 mm): the angle on the scale at which
+    the refracted light falls below 1 %
+      delta -2 mm: 41.675° -> n = 1.5040
+      delta -1 mm: 42.243° -> n = 1.4875
+      delta +0 mm: 42.802° -> n = 1.4717
+      delta +1 mm: 43.352° -> n = 1.4567
+      delta +2 mm: 43.895° -> n = 1.4423
+(E) the lamp's white slit light (2856 K, 1 mm slit) leaving crown R 50 mm near the critical angle: the shares of
+    blue 450, green 550, red 650 nm that still leave, and the red's critical angle later than the blue's
+      alpha = theta_c(550) -1.0°: blue  57.7 %, green  62.3 %, red  64.1 %
+      alpha = theta_c(550) -0.5°: blue  40.5 %, green  50.7 %, red  54.5 %
+      alpha = theta_c(550) -0.2°: blue  11.0 %, green  34.9 %, red  43.7 %
+      alpha = theta_c(550) +0.0°: blue   0.0 %, green  13.2 %, red  27.0 %
+      alpha = theta_c(550) +0.1°: blue   0.0 %, green   4.8 %, red  16.2 %
+      alpha = theta_c(550) +0.2°: blue   0.0 %, green   0.0 %, red   7.2 %
+      alpha = theta_c(550) +0.4°: blue   0.0 %, green   0.0 %, red   0.0 %
+(E2) the same of Lab 3's point (acrylic R 45 mm, the lamp's 2 mm slit at the scale's edge, ±0.5°):
+      alpha = theta_c(550) -1.0° = 41.01°: blue  57.3 %, green  62.5 %, red  64.8 %
+      alpha = theta_c(550) -0.5° = 41.51°: blue  33.4 %, green  49.4 %, red  54.4 %
+      alpha = theta_c(550) +0.0° = 42.01°: blue   5.2 %, green  17.8 %, red  26.3 %
+      alpha = theta_c(550) +0.3° = 42.31°: blue   0.0 %, green   3.2 %, red   9.2 %
+      alpha = theta_c(550) +0.6° = 42.61°: blue   0.0 %, green   0.0 %, red   0.0 %
+(F) the refracted light's fan in the air at the scale 125 mm (crown R 50, 1 mm white slit), alpha = theta_c(550) - 1°:
+      450 nm: 78.61° … 81.22° (middle 79.83°)
+      550 nm: 77.41° … 79.69° (middle 78.49°)
+      650 nm: 76.76° … 78.88° (middle 77.77°)
+(G) a laser polarised along the disc's normal (s) or in the disc's plane (p) instead of the mean: the reflected
+    share on acrylic at 30, 45, 56, 60, 75°:
+      30°: s 5.62, p 2.44, mean 4.03 %; 45°: s 8.98, p 0.81, mean 4.89 %; 56°: s 14.29, p 0.00, mean 7.15 %; 60°: s 17.34, p 0.19, mean 8.76 %; 75°: s 39.53, p 10.73, mean 25.13 %
+    (the lamp's luminous weights at 440…680 nm: 0.002 0.011 0.055 0.191 0.275 0.258 0.149 0.050 0.010)

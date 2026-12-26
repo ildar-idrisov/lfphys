@@ -1,0 +1,11 @@
+(1) half-cylinder R = 25 mm, n = 1.49, against the 2-D closed form
+    300 random rays: largest difference of the exit angle (rad) and the exit point (mm): 1.1e-14
+(2) torus R = 25, a = 0.49 mm: roots against bisection; a ray in its plane against two circles
+    400 random rays inside the tube: nearest wall, quartic against bisection: 1.9e-14 mm
+    400 rays in the plane against the circles R +- a: 1.5e-13 mm
+(3) a torus of R = 1e5 mm against a straight cylinder of the same tube
+    largest relative difference of the chord: 5.4e-03 (the bend's own effect, of the order L^2/(2 R a) = 6.7e-03)
+(4) a ray in the bend's plane: r cos(beta) is conserved from wall to wall (R = 25 mm, a = 0.49 mm, 360 deg)
+    150 segments: r cos(beta) = 25.168506562 mm, largest change 1.4e-14 mm; z stays 0.0e+00 mm
+(5) the ledger: 400 rays split by Fresnel in a fibre's bend of 90 deg with cladding and air around it
+    launched 400.0000, escaped 398.2581, bulk 0.0000, floor 1.7419, truncated 0.0000, mismatch 0.0000, stopped 0.0000, balance -0.0000

@@ -1,0 +1,10 @@
+B (mT) at 10, 20, 50 mm before the bar's end, 1 A
+  coil alone, 350 square turns by Biot and Savart: 0.5290  0.3783  0.1639
+  air      h 5.0 mm, bar's edges -: 0.5265  0.3793  0.1673   over the turns' field 0.995  1.003  1.021   (22800 nodes, 0 s)
+  air      h 5.0 mm, bar's edges 2.50: 0.5247  0.3771  0.1646   over the turns' field 0.992  0.997  1.005   (30492 nodes, 0 s)
+  air      h 5.0 mm, bar's edges 1.25: 0.5250  0.3771  0.1640   over the turns' field 0.993  0.997  1.001   (44375 nodes, 1 s)
+  air      h 3.3 mm, bar's edges 1.25: 0.5277  0.3789  0.1646   over the turns' field 0.998  1.001  1.004   (71485 nodes, 1 s)
+  iron bar h 5.0 mm, bar's edges -: 6.6420  4.8657  1.8666   over the turns' field 12.556  12.862  11.389   (22800 nodes, 1 s)
+  iron bar h 5.0 mm, bar's edges 2.50: 6.6850  4.8554  1.8147   over the turns' field 12.637  12.834  11.073   (30492 nodes, 2 s)
+  iron bar h 5.0 mm, bar's edges 1.25: 6.7162  4.8669  1.7932   over the turns' field 12.696  12.865  10.942   (44375 nodes, 4 s)
+  iron bar h 3.3 mm, bar's edges 1.25: 6.7034  4.8795  1.7981   over the turns' field 12.672  12.898  10.972   (71485 nodes, 8 s)

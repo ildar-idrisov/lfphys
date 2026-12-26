@@ -1,0 +1,21 @@
+into the block, lamp: 86 positions: 134 kB compressed (241 raw), 7 s CPU
+into the block, laser: 86 positions: 27 kB compressed (46 raw), 1 s CPU
+out of the block, lamp: 69 positions: 112 kB compressed (234 raw), 11 s CPU
+out of the block, laser: 69 positions: 25 kB compressed (46 raw), 1 s CPU
+lab 3, both sides, lamp: 97 positions: 107 kB compressed (216 raw), 12 s CPU
+lab 3, both sides, laser: 97 positions: 36 kB compressed (67 raw), 1 s CPU
+out of the block, lamp, every ray drawn (20 x 5 at nine wavelengths): 5880 kB for 69 positions (measured on 9)
+the 1 % reading with the world's 20 x 5 rays 42.495°, with 101 x 41 42.496°
+guide: 4000 rays through 360°: 1.0 s CPU at 6 mm, 1.4 s at 25 mm
+   explore 1 disc (measured)         12 points x   74.3 kB =  0.87 MB,  0.017 h CPU
+   explore 2 plate and prism         10 points x   60.0 kB =  0.59 MB,  0.014 h CPU
+   explore 3 looking into water       3 points x   40.0 kB =  0.12 MB,  0.008 h CPU
+   explore 4 the light guide          5 points x   60.0 kB =  0.29 MB,  0.042 h CPU
+   explore 5 the bent fibre           8 points x   30.0 kB =  0.23 MB,  0.011 h CPU
+   lab 1 angle of refraction          8 points x   40.0 kB =  0.31 MB,  0.011 h CPU
+   lab 2 index of glass              12 points x   20.0 kB =  0.23 MB,  0.017 h CPU
+   lab 3 critical angle (measured)   12 points x   71.4 kB =  0.84 MB,  0.021 h CPU
+   lab 4 light guide                  8 points x   20.0 kB =  0.16 MB,  0.022 h CPU
+   recordings (2)                     2 points x  200.0 kB =  0.39 MB,  0.033 h CPU
+   world: 78 points, 4.03 MB, 0.20 h CPU (targets: a point 150 kB, an atlas 6 MB, a world 12 MB); the
+   rows without «measured» are estimates; the CPU was measured under the host's load: an upper bound

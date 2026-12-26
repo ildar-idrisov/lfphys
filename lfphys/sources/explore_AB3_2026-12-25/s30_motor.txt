@@ -1,0 +1,41 @@
+(1) Br 0.20 T, mu_r 1000; clearance of the 30 x 12 mm block to the magnets 2.8 mm
+== turns in the grooves, magnets 40 along the shaft, 25 high: gap 38 mm, B0 28.1 mT; turns 27 x 41 mm, layers within +5 mm, N 10, 3.0 A
+  torque towards the flat position, mN m, at (0, 15, 30, 45, 60, 75, 90) deg: I dPsi/dtheta [-0.     0.013  0.103  0.344  0.683  1.007  1.15 ] | path integral [-0.     0.012  0.102  0.341  0.681  1.003  1.147] (largest difference 0.37 % of the peak) | N I A B0 sin [0.    0.242 0.467 0.661 0.809 0.903 0.934]
+  its zeros between 0 and 90 deg: [6.0] ; the most negative -0.001 mN m; the 50 mm arm reads 2.35 g at 90 deg
+  commutated mean 0.454 mN m = 0.39 of the peak (a uniform field without a gap 2/pi = 0.64); brushes turned: {45: 0.85, 90: 0.0, 180: -1.0} ; without a commutator 0e+00
+  starts by itself from (deg) against 0.1 / 0.2 / 0.4 mN m: ['30', '38', '48'] ; with Br 0.38 T (x 1.9): ['24', '30', '38'] ; in a uniform B0: ['15', '15', '25']
+  Br 0.20 T, friction 0.1 mN m, from 90 deg: J 11.6 g cm^2, half a turn 116 ms, one turn 175 ms, two 259 ms, then 836 rpm; from the flat position a flick of 79 rpm carries it over
+  Br 0.20 T, friction 0.2 mN m, from 90 deg: J 11.6 g cm^2, half a turn 134 ms, one turn 204 ms, two 303 ms, then 708 rpm; from the flat position a flick of 125 rpm carries it over
+  Br 0.20 T, friction 0.4 mN m, from 90 deg: starts, stops at 192 deg
+  Br 0.38 T, friction 0.1 mN m, from 90 deg: J 11.6 g cm^2, half a turn 80 ms, one turn 120 ms, two 177 ms, then 1227 rpm; from the flat position a flick of 73 rpm carries it over
+  Br 0.38 T, friction 0.2 mN m, from 90 deg: J 11.6 g cm^2, half a turn 85 ms, one turn 128 ms, two 189 ms, then 1143 rpm; from the flat position a flick of 113 rpm carries it over
+  Br 0.38 T, friction 0.4 mN m, from 90 deg: J 11.6 g cm^2, half a turn 99 ms, one turn 151 ms, two 224 ms, then 955 rpm; from the flat position a flick of 178 rpm carries it over
+== turns outside the former, the same magnets: gap 38 mm, B0 28.1 mT; turns 31 x 45 mm, layers within +0 mm, N 10, 3.0 A
+  torque towards the flat position, mN m, at (0, 15, 30, 45, 60, 75, 90) deg: I dPsi/dtheta [-0.    -0.052 -0.053  0.14   0.764  1.436  1.665] | path integral [ 0.    -0.051 -0.056  0.132  0.76   1.435  1.664] (largest difference 0.52 % of the peak) | N I A B0 sin [0.    0.305 0.589 0.833 1.02  1.137 1.178]
+  its zeros between 0 and 90 deg: [38.0] ; the most negative -0.063 mN m; the 50 mm arm reads 3.39 g at 90 deg
+  commutated mean 0.515 mN m = 0.31 of the peak (a uniform field without a gap 2/pi = 0.64); brushes turned: {45: 0.95, 90: 0.0, 180: -1.0} ; without a commutator 0e+00
+  starts by itself from (deg) against 0.1 / 0.2 / 0.4 mN m: ['44', '48', '53'] ; with Br 0.38 T (x 1.9): ['42', '44', '48'] ; in a uniform B0: ['15', '15', '20']
+  Br 0.20 T, friction 0.1 mN m, from 90 deg: J 12.6 g cm^2, half a turn 109 ms, one turn 165 ms, two 246 ms, then 870 rpm; from the flat position a flick of 115 rpm carries it over
+  Br 0.20 T, friction 0.2 mN m, from 90 deg: J 12.6 g cm^2, half a turn 124 ms, one turn 189 ms, two 281 ms, then 758 rpm; from the flat position a flick of 157 rpm carries it over
+  Br 0.20 T, friction 0.4 mN m, from 90 deg: starts, stops at 204 deg
+  Br 0.38 T, friction 0.1 mN m, from 90 deg: J 12.6 g cm^2, half a turn 75 ms, one turn 114 ms, two 170 ms, then 1265 rpm; from the flat position a flick of 125 rpm carries it over
+  Br 0.38 T, friction 0.2 mN m, from 90 deg: J 12.6 g cm^2, half a turn 79 ms, one turn 121 ms, two 179 ms, then 1191 rpm; from the flat position a flick of 162 rpm carries it over
+  Br 0.38 T, friction 0.4 mN m, from 90 deg: J 12.6 g cm^2, half a turn 91 ms, one turn 139 ms, two 208 ms, then 1027 rpm; from the flat position a flick of 222 rpm carries it over
+== turns in the grooves, magnets turned: 25 along the shaft, 40 high: gap 38 mm, B0 27.7 mT; turns 27 x 41 mm, layers within +5 mm, N 10, 3.0 A
+  torque towards the flat position, mN m, at (0, 15, 30, 45, 60, 75, 90) deg: I dPsi/dtheta [-0.     0.074  0.202  0.393  0.603  0.771  0.834] | path integral [0.    0.073 0.202 0.393 0.604 0.771 0.835] (largest difference 0.11 % of the peak) | N I A B0 sin [0.    0.238 0.46  0.65  0.796 0.888 0.92 ]
+  its zeros between 0 and 90 deg: [] ; the most negative -0.000 mN m; the 50 mm arm reads 1.70 g at 90 deg
+  commutated mean 0.405 mN m = 0.49 of the peak (a uniform field without a gap 2/pi = 0.64); brushes turned: {45: 0.78, 90: 0.0, 180: -1.0} ; without a commutator 0e+00
+  starts by itself from (deg) against 0.1 / 0.2 / 0.4 mN m: ['19', '30', '46'] ; with Br 0.38 T (x 1.9): ['16', '20', '31'] ; in a uniform B0: ['15', '15', '26']
+== turns outside, magnets turned: gap 38 mm, B0 27.7 mT; turns 31 x 45 mm, layers within +0 mm, N 10, 3.0 A
+  torque towards the flat position, mN m, at (0, 15, 30, 45, 60, 75, 90) deg: I dPsi/dtheta [-0.     0.008  0.119  0.398  0.744  0.98   1.056] | path integral [-0.     0.009  0.119  0.396  0.747  0.984  1.06 ] (largest difference 0.35 % of the peak) | N I A B0 sin [0.    0.3   0.579 0.819 1.004 1.119 1.159]
+  its zeros between 0 and 90 deg: [10.0] ; the most negative -0.001 mN m; the 50 mm arm reads 2.15 g at 90 deg
+  commutated mean 0.463 mN m = 0.44 of the peak (a uniform field without a gap 2/pi = 0.64); brushes turned: {45: 0.83, 90: 0.0, 180: -1.0} ; without a commutator 6e-20
+  starts by itself from (deg) against 0.1 / 0.2 / 0.4 mN m: ['28', '36', '46'] ; with Br 0.38 T (x 1.9): ['24', '29', '36'] ; in a uniform B0: ['15', '15', '20']
+== grooves 1 mm deep (29 x 43 mm, +-5 mm): gap 38 mm, B0 28.1 mT; turns 29 x 43 mm, layers within +5 mm, N 10, 3.0 A
+  torque towards the flat position, mN m, at (0, 15, 30, 45, 60, 75, 90) deg: I dPsi/dtheta [-0.    -0.016  0.056  0.327  0.745  1.164  1.355] | path integral [-0.    -0.016  0.054  0.32   0.741  1.16   1.353] (largest difference 0.47 % of the peak) | N I A B0 sin [0.    0.272 0.526 0.744 0.912 1.017 1.053]
+  its zeros between 0 and 90 deg: [22.5] ; the most negative -0.016 mN m; the 50 mm arm reads 2.76 g at 90 deg
+  commutated mean 0.494 mN m = 0.36 of the peak (a uniform field without a gap 2/pi = 0.64); brushes turned: {45: 0.88, 90: 0.0, 180: -1.0} ; without a commutator 0e+00
+  starts by itself from (deg) against 0.1 / 0.2 / 0.4 mN m: ['34', '40', '48'] ; with Br 0.38 T (x 1.9): ['30', '34', '40'] ; in a uniform B0: ['15', '15', '22']
+(2) back EMF at 1500 rpm (grooves): peak 0.060 V, of a 2 V supply 3.0 %; with Br 0.38 T 0.114 V: the model motor's speed is set by friction and windage, not by its EMF
+(3) winding: 26 swg 0.457 mm, 1.66 m, R 0.174 ohm; at 3.0 A 1.57 W; adiabatic rate 1.68 K/s; to 70 C from 20 C 27 s without cooling
+    on a 1.5 V cell or 2 V supply with 0.1-0.3 ohm of contacts and leads: I = 3.2-7.3 A without a limit; the bench supply limits it

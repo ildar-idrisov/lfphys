@@ -1,0 +1,241 @@
+AB3 design (2026-12-25/26): the files downloaded for it, with the first 16 digits of their sha256 as received
+(fetched with a generic client name; no e-mail address or personal identifier in any request). Shop pages change with
+every request: the hash is that of the copy read. The texts are kept outside the repository. The FRP, AQA and AP texts
+and PhET's model notes are AB4's downloads: explore_AB4_2026-12-19/sources_checked.txt.
+
+S35
+  52bdd27b64ffe358  curr/fi26/ФИ-9 ОГЭ 2026_ДЕМО.pdf
+  2c2abc133592eeb1  curr/fi26/ФИ-9 ОГЭ 2026_КОДИФ.pdf
+  8fa4d5c130125d87  curr/fi26/ФИ-9 ОГЭ 2026_СПЕЦ.pdf
+  865b82e1a2344d66  curr/fi_9_2024.zip
+  67b5f1147ebc1a33  curr/fi_9_2025.zip
+  777c09652f653e15  curr/fi_9_2026.zip
+  3fd53d5827125435  curr/fipi_mr_exp_2026.pdf
+  f5032ad0289be778  curr/fipi_mr_oge_2026.pdf
+  b7175841d460e8b9  data/pmma_Beadie.yml
+  7ab2a92e75476c29  data/pmma_Sultanova.yml
+  84dfdc6a162d0d86  data/pmma_Szczurowski.yml
+  cc65fbf3e23e7119  data/pmma_Tsuda.yml
+  df9b6d00e9fb685a  data/pmma_Zhang-Mitsubishi.yml
+  334f57016d16170e  data/pmma_Zhang-Tomson.yml
+  d5558cd419c8d46b  data/pmma_Zhang.yml
+  3ecab4cb8a83b0e5  fibre/bend_core289985964.pdf
+  0c64ebca676c4156  fibre/ck80.pdf
+  c5d96953112d22c9  fibre/eska_ck40_2019.pdf
+  b9922d8f39ba0c23  fibre/hindawi1672369.html
+  a8bcf5b76440e944  fibre/huang_nsf.pdf
+  91367687e7991039  fibre/losada2016.pdf
+  1e0e7c958c69403f  fibre/lustermann2020.html
+  8e00d9ebca80d645  fibre/lustermann2020.pdf
+  4b078961a7bac59e  kit/3b_1003058.html
+  4dbdf786507ea177  kit/asahi_principle.html
+  4324c763e7996a15  kit/avantor_glass.html
+  79672cf3869b88e4  kit/edmund_1000pof.html
+  2a9aeab2743eba8d  kit/eisco_ph0566b.html
+  cbff2c860b98df3f  kit/eisco_ph0570d.html
+  cb18842ed5327a9d  kit/eisco_ph0570e.html
+  b1a43304766f69d2  kit/eisco_ph0587.html
+  0f2652c5d7627e59  kit/eisco_ph0602a.html
+  c26975bcca5a318b  kit/eisco_ph0616a.html
+  1754c1901efd1438  kit/flinn_lumirod.html
+  dbf826e9b72a1d28  kit/ld_45944.html
+  dcf786e6cb752225  kit/ld_45945.html
+  86812754622472d4  kit/ld_45946.html
+  bd9c39dfedc03b63  kit/ld_45952.html
+  e565141573f76cb3  kit/ld_463821.html
+  8c637726550c5c45  kit/ld_463841.html
+  23f67b1cfcb2ac0f  kit/ld_46547.html
+  2501e89b781497a7  kit/ld_57944.html
+  eb9649a9a3d8f258  kit/ld_fibre.html
+  2927f10633f23f3c  kit/ld_p5141.html
+  ac51c3d14c5b79e7  kit/ld_p5145.html
+  001f3e3576ac7d9c  kit/ld_plate.html
+  921b0b1a135ceb33  kit/ld_ppp.html
+  914e7855fb4048d3  kit/ld_search_prism.html
+  5b5cc54159aabd7a  kit/ld_search_semicirc.html
+  56355ee93303044d  kit/ld_tir.html
+  afcd40fddfde6087  kit/ld_trapez.html
+  33fdc825269d2c28  kit/pasco_os8515c.pdf
+  2a92d2ca614d4fc2  kit/phywe_1711.html
+  acc0d3f933df3c05  kit/rapid_glass.html
+  b2a0941635790224  kit/rapid_lightguide.html
+
+S29
+  999080a12c95122c  earth/WMM2025COF.zip  https://www.ncei.noaa.gov/sites/default/files/2025-01/WMM2025COF.zip
+  14857c9d88697381  earth/WMM2025testvalues.pdf  https://www.ncei.noaa.gov/sites/default/files/2025-02/WMM2025testvalues.pdf
+  0c965b3a95b3d732  earth/cof/WMM2025COF/README-WMM-COEFS.txt
+  06791cd95faba7bd  earth/cof/WMM2025COF/WMM.COF
+  ae289c94e2200e4d  earth/cof/WMM2025COF/WMM2025_TEST_VALUES.txt
+  413bb8a5301cdfeb  kit/3b_electromagnet.html  https://www.3bscientific.com/cy/magnetic-field,pg_878.html
+  5b7561ba413ac01a  kit/3b_needle80.html  https://www.3bscientific.com/cy/magnetic-needle-80-mm-1000674-u216031-3b-scientific,p_1768_16628.html
+  97aefb2c498951ef  kit/3b_oersted.html  https://www.3bscientific.com/oersteds-device-1009710-u29310,p_623_17258.html
+  8a8099f365a816e6  kit/3b_oersted_kh.html  https://www.3bscientific.com/kh/oersteds-magnetic-needle-1009710-u29310-3b-scientific,p_623_17258.html
+  27de30f692e955da  kit/P3331.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3331_e.pdf?hash=SZwX72+g
+  32157dc1c269a07b  kit/P3333.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3333cle.pdf?hash=aj3cohit
+  5fabc795bcd036aa  kit/P3334.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3334cle.pdf?hash=SjzvH1N0
+  5aae3fef00cc653a  kit/P3341.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3341_e.pdf?hash=sUKbTwk4
+  640905497d152e11  kit/P3342.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3342_e.pdf?hash=1HgLoUhn
+  e09da757ed67d729  kit/P3344.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3344_d.pdf?hash=8JJG1ljn
+  771318c5f2d44855  kit/kern_emb.pdf  https://igelmam.kern-sohn.com/media/3kxjhwqa/einzelprospekt_emb_2026_en.pdf
+  638ad23491409671  kit/ld_axial-b-sensor-s-0-3-mt-5240383.html  https://www.leybold-shop.com/axial-b-sensor-s-0-3-mt-5240383.html
+  19879dc7ae8d8196  kit/ld_axial-b-sensor-s-1000-mt-5240382.html  https://www.leybold-shop.com/axial-b-sensor-s-1000-mt-5240382.html
+  b3d5fbbd899a6a40  kit/ld_circular-conductor-on-acrylic-case-560703.html  https://www.leybold-shop.com/circular-conductor-on-acrylic-case-560703.html
+  c83bc02e78064e7b  kit/ld_coil-holder-56234.html  https://www.leybold-shop.com/coil-holder-56234.html
+  26554c9674ba9168  kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.html  https://www.leybold-shop.com/coil-with-variable-number-of-turns-per-unit-length-516242.html
+  2699663728c08d87  kit/ld_combi-b-sensor-s-5240381.html  https://www.leybold-shop.com/combi-b-sensor-s-5240381.html
+  042ba8c464b20833  kit/ld_conductors-for-ampere-definition-51633.html  https://www.leybold-shop.com/conductors-for-ampere-definition-51633.html
+  6b1e9b86750cb558  kit/ld_current-conductors-set-of-4-516235.html  https://www.leybold-shop.com/current-conductors-set-of-4-516235.html
+  e0eea7d0dabe6984  kit/ld_cylindrical-bar-magnet-51014.html  https://www.leybold-shop.com/cylindrical-bar-magnet-51014.html
+  3bee5f4735221240  kit/ld_electromag.html  https://www.leybold-shop.com/physics/physics-equipment/electricity-electronics/electromagnetism-and-induction.html?limit=50
+  4b984a9699ce632c  kit/ld_electromagnetism-apparatus-set-56015.html  https://www.leybold-shop.com/electromagnetism-apparatus-set-56015.html
+  b97444b91a9ad1f9  kit/ld_field_measurement.html  https://www.leybold-shop.com/physics/physics-equipment/electricity-electronics/magnetostatics/magnetic-field-measurement.html?limit=50
+  d035fa93fd3eee63  kit/ld_flat-coils-pair-56059.html  https://www.leybold-shop.com/flat-coils-pair-56059.html
+  0cee3496db7349d6  kit/ld_force-sensor-s-1n-524060.html  https://www.leybold-shop.com/force-sensor-s-1n-524060.html
+  b01f451bc8bf1a3c  kit/ld_force.html  https://www.leybold-shop.com/physics/physics-equipment/electricity-electronics/magnetostatics/measuring-force-on-current-carrying-conductors.html?limit=50
+  5568906521faf25b  kit/ld_horseshoe-magnet-with-yoke-51021.html  https://www.leybold-shop.com/horseshoe-magnet-with-yoke-51021.html
+  acf6e190d34025b9  kit/ld_iron-powder-51473.html  https://www.leybold-shop.com/iron-powder-51473.html
+  f63223873106bbb9  kit/ld_iron-yokes-pair-51060.html  https://www.leybold-shop.com/iron-yokes-pair-51060.html
+  fe583a035949f41a  kit/ld_large-horseshoe-magnet-with-yoke-51022.html  https://www.leybold-shop.com/large-horseshoe-magnet-with-yoke-51022.html
+  526f88aaf638f2a0  kit/ld_magnet-base-with-guide-rails-on-acrylic-case-560705.html  https://www.leybold-shop.com/magnet-base-with-guide-rails-on-acrylic-case-560705.html
+  375195772fb34c54  kit/ld_magnet_models.html  https://www.leybold-shop.com/physics/physics-equipment/electricity-electronics/magnetostatics/magnet-models.html?limit=50
+  33a54e42bfcaabfe  kit/ld_magnetic-field-demonstration-set-560701.html  https://www.leybold-shop.com/magnetic-field-demonstration-set-560701.html
+  f63ff3c999eb8c56  kit/ld_magnetic-field-sensor-m-100-mt-524436.html  https://www.leybold-shop.com/magnetic-field-sensor-m-100-mt-524436.html
+  4f361152a8a3f917  kit/ld_magnetostatics-accessories-51621.html  https://www.leybold-shop.com/magnetostatics-accessories-51621.html
+  cb11603186197944  kit/ld_magnetostatics.html  https://www.leybold-shop.com/physics/physics-equipment/electricity-electronics/magnetostatics.html
+  9c681e687ba33d00  kit/ld_magnets.html  https://www.leybold-shop.com/physics/physics-equipment/electricity-electronics/magnetostatics/magnets-and-compasses.html
+  9169385a80b4608d  kit/ld_magnets_p2.html  https://www.leybold-shop.com/physics/physics-equipment/electricity-electronics/magnetostatics/magnets-and-compasses.html?p=2
+  4a9b9b9d9bfec295  kit/ld_n51311.html
+  4c107a9908102f6d  kit/ld_pole-shoe-yoke-56225.html  https://www.leybold-shop.com/pole-shoe-yoke-56225.html
+  c89f1322d05ea06f  kit/ld_rotary-support-51051.html  https://www.leybold-shop.com/rotary-support-51051.html
+  330abcfd1cf75de2  kit/ld_set-of-4-magnetisable-needles-510321.html  https://www.leybold-shop.com/set-of-4-magnetisable-needles-510321.html
+  78965d39221cff51  kit/ld_shaker-for-iron-filings-51472.html  https://www.leybold-shop.com/shaker-for-iron-filings-51472.html
+  ca768fdf30edaee0  kit/ld_spiral-conductor-on-acrylic-case-560704.html  https://www.leybold-shop.com/spiral-conductor-on-acrylic-case-560704.html
+  af4b2155e6ac7d36  kit/ld_stand-for-tubes-and-coils-516249.html  https://www.leybold-shop.com/stand-for-tubes-and-coils-516249.html
+  d41da334dbb9cbf1  kit/ld_straight-conductor-on-acrylic-case-560702.html  https://www.leybold-shop.com/straight-conductor-on-acrylic-case-560702.html
+  170780c0c56e350b  kit/ld_torsion-balance-schuerholz-design-51601.html  https://www.leybold-shop.com/torsion-balance-schuerholz-design-51601.html
+  ad0b0f9da19c0773  kit/ld_u-core-with-yoke-56211.html  https://www.leybold-shop.com/u-core-with-yoke-56211.html
+  bdc7e2e738100c42  kit/ld_u-core-with-yoke-iron-562115.html  https://www.leybold-shop.com/u-core-with-yoke-iron-562115.html
+  564676350e330e73  kit/ld_universal-measuring-instrument-physics-531835.html  https://www.leybold-shop.com/universal-measuring-instrument-physics-531835.html
+  bcdb581551ef4686  kit/lds_51021.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/510/51021e.pdf?hash=V6X7TkpH
+  5c87852d1d78d3a3  kit/lds_51621.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/516/51621de.pdf?hash=pxas4ENf
+  46272d2441f13115  kit/lds_516235.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/516/516235e.pdf?hash=n28LGWiM
+  04fff0d89da07c75  kit/lds_5240381.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/524/5240381e.pdf?hash=10VP6lDd
+  9b13b302e369e026  kit/lds_5240382.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/524/5240382e.pdf?hash=3T47EcDM
+  1667375fa3d06edf  kit/lds_5240383.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/524/5240383e.pdf?hash=bMbggdIO
+  4ef7bf559a866270  kit/lds_524060.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/524/524060e.pdf?hash=ea4pOuiQ
+  3b42920480662959  kit/lds_524436.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/524/524436e.pdf?hash=LC39QOpW
+  dbbd2bfcd3c2e76b  kit/lds_56015.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/560/56015de.pdf?hash=NM7iPM1v
+  33132dbf81f3998d  kit/lds_56211.pdf  https://labdocs.leylab.de/doc/en/GA/PDF/5/562/56211e.pdf?hash=mPmQcOuU
+  df34ffd03fec2d9c  kit/phywe1005.html  https://www.phywe.com/print/?item=1005
+  df99e9e45ce72afe  kit/phywe1014.html  https://www.phywe.com/print/?item=1014
+  5b342d56aadb3b83  kit/phywe1263.html  https://www.phywe.com/print/?item=1263
+  eb421652b753a63d  kit/phywe1283.html  https://www.phywe.com/print/?item=1283
+  ae55efaeb20a3419  kit/phywe2149.html  https://www.phywe.com/print/?item=2149
+  18415b74879f4c8a  kit/phywe927.html  https://www.phywe.com/print/?item=927
+  b671ce65a8f29318  kit/phywe944.html  https://www.phywe.com/print/?item=944
+  8ee02f31fc7a636d  kit/phywe988.html  https://www.phywe.com/print/?item=988
+  28faa6953d6e496d  kit/phywe991.html  https://www.phywe.com/print/?item=991
+  c4ed5044dd3f1df2  kit/phywe993.html  https://www.phywe.com/print/?item=993
+  cc150f5cd18df1cc  kit/super_edu7.html  https://www.supermagnete.de/eng/school-magnets/bar-magnet-rectangular-short_EDU-7
+  3ba5d96782210106  kit/super_edu8.html  https://www.supermagnete.de/eng/school-magnets/bar-magnet-rectangular-long_EDU-8
+  74488789a9eb82a3  kit/vernier_gdx3mg.pdf  https://www.vernier.com/files/manuals/gdx-3mg/gdx-3mg.pdf
+  4df467cf93d367f5  mag/arn5.svg
+  3a2fab513ad436a6  mag/arnold_alnico_cast.pdf  https://www.arnoldmagnetics.com/wp-content/uploads/2017/10/Cast-Alnico-Permanent-Magnet-Brochure-101117.pdf
+  ac9ec4ee3c3c3898  mag/eclipse_alnico.pdf  https://www.eclipsemagnetics.com/site/assets/files/22210/eclipsemagnetics_alnico_data_sheet.pdf
+  144bd3906f2f3854  mag/eclipse_ferrite.pdf  https://www.eclipsemagnetics.com/site/assets/files/22199/eclipsemagnetics_ferrite_and_ceramic_datasheet.pdf
+  a031787d516dd144  mag/emagnets_alnico.pdf  https://e-magnetsuk.com/wp-content/uploads/2022/07/Alnico-Magnets-Data-Sheet-V1.1-2.pdf
+  32c08edbc5bb4032  prior/fendt_mfwire.html  https://www.walter-fendt.de/html5/phen/magneticfieldwire_en.htm
+  04a7c8d7373c56ea  prior/maglab_oersted.html  https://nationalmaglab.org/magnet-academy/watch-play/interactive-tutorials/orsteds-compass/
+  a17c26d549042c7f  prior/mit_wiremagnet.html  https://web.mit.edu/viz/EM/visualizations/magnetostatics/torqueOnCurrents/wireandmagnetapp/wireandmagnetapp.htm
+  2d6d2152c9e4e452  prior/purdue_mfwire.html  https://www.physics.purdue.edu/class/applets/phe/mfwire.htm
+  bba6a4258bf724de  ref/compass_1810.11141.pdf  https://arxiv.org/pdf/1810.11141
+  64a3ebd7f9394b1a  ref/core479937607.pdf
+  fa226feacf76a21a  ref/derby_olbert.pdf  https://arxiv.org/pdf/0909.3880
+  eae0b2a1743df0fe  ref/dynstab_2508.00006.pdf  https://arxiv.org/pdf/2508.00006
+  48e10cd0dfa328f6  ref/fieldlines_2608.19241.pdf  https://arxiv.org/pdf/2608.19241
+  e8acdb73e3efd240  ref/illinois_filings.html  https://van.physics.illinois.edu/ask/listing/27163
+  3023b25549e4299d  ref/jyu_compasses_instr.pdf  https://www.jyu.fi/sites/default/files/2023-06/Coupled%20compasses_Instructor_English.pdf
+  a46f6fc6839d691a  ref/nsf10495409.pdf  https://par.nsf.gov/servlets/purl/10495409
+  9fbe38d85b450c8a  ref/phywe_4_3_01.pdf  https://www.nikhef.nl/~h73/kn1c/praktikum/phywe/LEP/Experim/4_3_01.pdf
+  9583b66acef3bf5b  ref/torvergata2011.pdf
+  3feb17ac56ab37fd  ref/tud_MF.pdf  https://tu-dresden.de/mn/physik/ressourcen/dateien/studium/lehrveranstaltungen/praktika/pdf/MF_engl.pdf?lang=de
+  7298a87725fd3915  ref/vokoun2009.pdf  https://jontalle.web.engr.illinois.edu/Public/Allen/Noori-pdf/VokounBeleggiaHellerSittner.09.pdf
+  ce5f0c3d4a93c0a4  ref/weeks_ajp96.html  https://faculty.college.emory.edu/sites/weeks/abs/ajp96.html
+
+S30
+  d60b1ff6efc1bc14  ld/51631e.pdf
+  5fabc795bcd036aa  ld/P3334cle.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3334cle.pdf?hash=SjzvH1N0
+  6054dd3c189c46ff  ld/chess_mfccw.pdf
+  0b4939e8061337c0  ld/conductor-loops-for-force-measurement-51634.html
+  b7180e69376f59ae  ld/conductors-for-ampere-definition-51633.html
+  d524057122f25187  ld/fine-beam-tube-555571.html
+  18f72503c0ed39ce  ld/force-sensor-s-1n-524060.html
+  45730dab20f9d3b6  ld/helmholtz-coils-with-holder-and-measuring-device-for-fine-beam-tube-555581.html
+  4a9b9b9d9bfec295  ld/ld_314261.html
+  e53d2872a8828df9  ld/ld_51022.html
+  27de30f692e955da  ld/p3331_a.pdf  https://labdocs.leylab.de/doc/en/EXP/P/P3/PDF/P3331_e.pdf?hash=SZwX72+g
+  73e63b74112fb3b0  ld/p6131_e.pdf
+  8b4db33e235191e0  ld/support-for-conductor-loops-314265.html
+  3f6ddb3e409d113f  ld/vertically-adjustable-stand-51631.html
+  af6b226a7085f87e  ld/vp3331.html
+  bb4547d503e45a26  ld/vp3332.html
+  0c36388c5c1fd531  ld/vp3334.html
+  f99c2eb7857394cb  ld/vp3341.html
+  3e843eca20d6a505  ld/vp6131.html
+  3f1ab36ffa0cfcc8  motor/3b_geared.html
+  31fcd958bb1771bc  motor/arxiv1408.pdf
+  617975fb9436088d  motor/ld_56322.html
+  d8f0a773049ee899  motor/mabuchi_all.pdf
+  51bbc8e5cca99836  motor/maxon118563.html
+  03412f3d9ae8eed0  motor/p9501400_b.pdf
+  8cbc10ee9755ef97  motor/p9501400_en.pdf
+  6e4f36b08dea4d8c  motor/phywe_1646.html
+  09746f4f62d785bc  motor/phywe_search.html
+  55a3ffb647c27ed2  motor/rf300_b.pdf
+  3e7d62d37c4f3716  pasco/sf8607.pdf
+  7bcf7d95fa78e0de  phywe/P2410601_en.pdf
+  41787b31c849ea76  phywe/P2430400_en.pdf
+  2ef90d8601674e0e  phywe/P2510200_en.pdf
+  104541213ed5828f  phywe/em_phywe.pdf
+  144bd3906f2f3854  ref/eclipse_ferrite.pdf  https://www.eclipsemagnetics.com/site/assets/files/22199/eclipsemagnetics_ferrite_and_ceramic_datasheet.pdf
+  8f8d88403028fc4e  ref/igrf14coeffs.txt
+  c66a2d29d5019b14  sim/mccreary_dcmotor.html
+  69b8df4bd882789b  sim/mccreary_main.js
+  f3bdc27ae9af3419  sim/sg_3dlab_blog.html
+  89e6414dc80ce15e  sim/sg_app.html
+  0c42f620174b3663  sim/sg_blog2.html
+  a57e676b8e89b404  threeb/1000904_EN.pdf
+  d5b614831463d2db  threeb/1000906_EN.pdf
+  5cbc135e5d548126  threeb/1002660.html
+  699fbbf524bfa749  threeb/1002660_EN.pdf
+  27b141dd879a3f23  threeb/1002661_EN.pdf
+  f29a72d36e3ebf1b  threeb/1024633_EN.pdf
+  56a55e1eae34fc2f  threeb/UE3030300_EN.pdf
+  fffa38c7242c8c1e  threeb/UE3070700-230_EN.pdf
+  2eb800bdef66a2a2  threeb/manualmachine.html
+  2daa2cad3f65cd4a  threeb/tubeR.html
+  e1e94262942c95ac  threeb/ue3070700.html
+  d1f6aa1268f0d8cb  uk/aqa_rp10.pdf
+  ff18441e538a1074  uk/armature.html
+  fe3b3eeff4813209  uk/breck_arm.html
+  6d4bd1392a46fa5c  uk/breck_mag40.html
+  6843cdb955a285e3  uk/breck_mag50.html
+  aa8f630edcf14292  uk/breck_maglist.html
+  b0595965852bfb6b  uk/breckland.html
+  95528abce358a7cb  uk/eisco.html
+  ae6aab3525ce2189  uk/enes.html
+  2bbafbc5b2285dc2  uk/f4m_50x19x10.html
+  05e7872602e6f364  uk/f4m_50x19x5.html
+  e207124fed5547af  uk/harris.html
+  a0766738a3add24a  uk/harris_fe2025.html
+  0c439328db2dc14f  uk/hope_arm.html
+  7fb46e56b1d79ce7  uk/pmt_rp10.pdf
+  13cd1eee73b2247f  uk/preproom.html
+  a09c5f862ff65fb1  uk/spark415.doc
+  4324c763e7996a15  uk/wards_motor.html
+  1e928fc7fb8391d3  uk/westkit.html
+  56b04d7c3299a40e  uk/wf.html
+  5adf5946d0c5306a  uk/yoke.html
+
+S30, beside its scripts
+  8f8d88403028fc4e  igrf14coeffs.txt (IGRF-14, IAGA / NOAA NCEI)

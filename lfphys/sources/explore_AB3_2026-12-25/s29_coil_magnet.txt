@@ -1,0 +1,36 @@
+(1) N42 15 x 30 mm on the coil's axis: F/I (N/A) against the distance of centres; F = I dPsi/dz against pole charges in the coil's B
+  562_13 (250 turns, 5.0 A): 0:+0.0000 10:-0.1171 20:-0.2349 30:-0.3188 36:-0.3348 40:-0.3291 50:-0.2684 60:-0.1823 70:-0.1138 80:-0.0704 100:-0.0293 150:-0.0055
+      by the pole charges at 20 / 36 / 60 mm: -0.2350 (+6.7e-05) / -0.3348 (+7.0e-05) / -0.1823 (+3.1e-05)
+  562_14 (500 turns, 2.5 A): 0:+0.0000 10:-0.2371 20:-0.4780 30:-0.6501 36:-0.6824 40:-0.6703 50:-0.5437 60:-0.3658 70:-0.2260 80:-0.1387 100:-0.0571 150:-0.0107
+      by the pole charges at 20 / 36 / 60 mm: -0.4780 (+5.3e-05) / -0.6825 (+5.7e-05) / -0.3658 (+2.4e-05)
+  562_15 (1000 turns, 1.25 A): 0:-0.0000 10:-0.4751 20:-0.9586 30:-1.3043 36:-1.3690 40:-1.3445 50:-1.0896 60:-0.7319 70:-0.4515 80:-0.2768 100:-0.1136 150:-0.0213
+      by the pole charges at 20 / 36 / 60 mm: -0.9587 (+5.1e-05) / -1.3691 (+5.5e-05) / -0.7319 (+2.3e-05)
+
+(2) the balance (EMB 2000-2: 2000 g, d = 0.01 g, linearity +-0.05 g): the magnet is fastened on the pan, the coil hangs over it; centres 60 mm apart, coil 562 14
+  0.3658 N/A = 37.28 g/A; I 0.5 ... 2.5 A: 0.5 A 18.64 g, 1 A 37.28 g, 1.5 A 55.93 g, 2 A 74.57 g, 2.5 A 93.21 g; 1 mm nearer or farther +4.62 / -4.50 %
+  the magnet weighs 39.8 g; loose, it leaves the pan at 1.067 A of attraction; fastened, the pan's load must exceed 93 g at 2.5 A
+  what LD does not print (iron_core.LD_WINDING assumes a winding 70 mm long, filled to 0.6), the change of N/A at 60 mm:
+    60 mm long: 33.45 g/A (-10.3 %)
+    65 mm: 35.32 g/A (-5.3 %)
+    75 mm: 39.27 g/A (+5.3 %)
+    78 mm: 40.43 g/A (+8.4 %)
+    fill 0.5: 37.18 g/A (-0.3 %)
+    fill 0.7: 37.35 g/A (+0.2 %)
+    B_r 1.29 / 1.32 T: -0.8 % / +1.5 %
+
+(3) the AlNiCo bar EDU-7 (60 x 15 x 6 mm, 37 g) instead, centres 60 and 70 mm apart, coil 562 14
+  70 mm: +0.2111 N/A = +21.52 g/A (moment 4.3056 A m2)
+     in +2.5 A its moment is 1.0070 of its own, afterwards 1.0000
+     in -2.5 A its moment is 0.9808 of its own, afterwards 0.9878
+  60 mm: +0.3087 N/A = +31.47 g/A (moment 4.3056 A m2)
+     in +2.5 A its moment is 1.0105 of its own, afterwards 1.0000
+     in -2.5 A its moment is 0.9702 of its own, afterwards 0.9808
+  50 mm: +0.3927 N/A = +40.03 g/A (moment 4.3056 A m2)
+     in +2.5 A its moment is 1.0152 of its own, afterwards 1.0000
+     in -2.5 A its moment is 0.9554 of its own, afterwards 0.9707
+
+(4) an iron bar 4 x 4 x 15 cm (LD's yoke) left in the coil: coil and magnet 60 mm apart as above, the bar's end the given distance from the magnet's pole; pull towards the coil and the bar, N
+  the bar's end at 5 mm: +0 A +15.205 (+14.924 by the stress), +1 A +16.514 (+16.223 by the stress), -1 A +13.897 (+13.621 by the stress), +2.5 A +18.480 (+18.167 by the stress), -2.5 A +11.934 (+11.658 by the stress); slope 1.309 N/A against 0.366 without the bar; zero at nan A; the grid's own error at 0 A that is subtracted -0.148 N [96100 nodes]
+  the bar's end at 10 mm: +0 A +4.362 (+4.286 by the stress), +1 A +5.640 (+5.552 by the stress), -1 A +3.084 (+3.022 by the stress), +2.5 A +7.559 (+7.452 by the stress), -2.5 A +1.167 (+1.123 by the stress); slope 1.278 N/A against 0.366 without the bar; zero at nan A; the grid's own error at 0 A that is subtracted -0.093 N [99944 nodes]
+  the bar's end at 20 mm: +0 A +0.802 (+0.789 by the stress), +1 A +1.804 (+1.781 by the stress), -1 A -0.200 (-0.204 by the stress), +2.5 A +3.308 (+3.272 by the stress), -2.5 A -1.704 (-1.692 by the stress); slope 1.002 N/A against 0.366 without the bar; zero at -0.80 A; the grid's own error at 0 A that is subtracted -0.096 N [102827 nodes]
+  the bar's end at 30 mm: +0 A +0.243 (+0.239 by the stress), +1 A +0.984 (+0.975 by the stress), -1 A -0.498 (-0.496 by the stress), +2.5 A +2.096 (+2.078 by the stress), -2.5 A -1.609 (-1.598 by the stress); slope 0.741 N/A against 0.366 without the bar; zero at -0.33 A; the grid's own error at 0 A that is subtracted -0.094 N [106671 nodes]

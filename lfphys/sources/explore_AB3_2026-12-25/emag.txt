@@ -1,0 +1,24 @@
+relative differences (largest component against the largest component)
+segment of 200 m against the infinite wire mu0 I/(2 pi r), r = 2 cm                       2.20e-08
+loop by elliptic integrals against a polygon of 4000 segments                             4.83e-14
+cylindrical sheet (Derby-Olbert, cel) against 640 loops, inside and outside: B_r          2.24e-15
+  the same, B_z                                                                           2.13e-15
+  on the axis against (B_r/2)[...]                                                        1.91e-16
+block magnet's closed form against 640 rectangular turns, outside                         4.03e-15
+  the same inside, 40 points (B = mu0 H + J)                                              1.88e-15
+block at 1 m against its dipole (the next multipole ~ (L/r)^2 = 0.9e-3)                   1.44e-03
+  block: div B and |curl B| over |grad B| (central differences, 10 um)                    5.86e-07  4.30e-07
+force between two bars 15 mm apart, shifted: poles against bound currents                 5.65e-15
+  the torque about the magnet's centre                                                    1.33e-14
+  Newton's third law (action against reaction)                                            1.51e-15
+  contact force of two cylinders 3 mm x 3 mm, M 0.859 MA/m: 2.758 N
+  contact force of two cylinders 3 mm x 6 mm, M 0.859 MA/m: 3.114 N
+  contact force of two cylinders 3 mm x 9 mm, M 0.859 MA/m: 3.201 N
+force on 30 cm of a wire 2 cm from a long one, 10 A each, against mu0 I^2 l/(2 pi d)      7.98e-08
+a dipole's field line: r/sin^2(theta) constant                                            2.85e-09
+a cylinder magnet's field line: r A_phi (induction.Cylinder) constant along it            2.33e-10
+sheet B_r against induction.Cylinder.B_r                                                  5.10e-16
+  cost: segment path of 4        0.669 us per point
+  cost: cylindrical sheet        0.478 us per point
+  cost: block                    1.018 us per point
+  cost: 30 loops                 3.333 us per point

@@ -1,0 +1,76 @@
+(1) small compasses on the card round a vertical wire: the largest angle between the needle and the wire's own circle, deg
+  Moscow 5 A (the long wire's field equals the Earth's at r = 6.0 cm)
+    a long wire and the Earth          r 2.0 cm   19.4  r 3.0 cm   30.0  r 5.0 cm   56.3  r 5.5 cm   66.3  r 8.0 cm  180.0
+    40 cm above and below, no leads    r 2.0 cm   19.5  r 3.0 cm   30.1  r 5.0 cm   57.0  r 5.5 cm   67.5  r 8.0 cm  180.0
+    leads 0.5 m to the east            r 2.0 cm   23.3  r 3.0 cm   36.3  r 5.0 cm   78.3  r 5.5 cm  180.0  r 8.0 cm  180.0
+    leads 0.5 m to the west            r 2.0 cm   15.6  r 3.0 cm   23.7  r 5.0 cm   41.7  r 5.5 cm   46.8  r 8.0 cm  180.0
+    leads 0.5 m to the south           r 2.0 cm   19.9  r 3.0 cm   30.8  r 5.0 cm   59.5  r 5.5 cm   71.6  r 8.0 cm  180.0
+    leads 1 m to the east              r 2.0 cm   22.7  r 3.0 cm   35.3  r 5.0 cm   73.4  r 5.5 cm  180.0  r 8.0 cm  180.0
+  Moscow 10 A (the long wire's field equals the Earth's at r = 12.0 cm)
+    a long wire and the Earth          r 2.0 cm    9.6  r 3.0 cm   14.5  r 5.0 cm   24.6  r 5.5 cm   27.2  r 8.0 cm   41.7
+  Moscow 20 A (the long wire's field equals the Earth's at r = 24.0 cm)
+    a long wire and the Earth          r 2.0 cm    4.8  r 3.0 cm    7.2  r 5.0 cm   12.0  r 5.5 cm   13.2  r 8.0 cm   19.4
+  Nicosia 5 A (the long wire's field equals the Earth's at r = 3.5 cm)
+    a long wire and the Earth          r 2.0 cm   34.4  r 3.0 cm   57.8  r 5.0 cm  180.0  r 5.5 cm  180.0  r 8.0 cm  180.0
+  Nicosia 10 A (the long wire's field equals the Earth's at r = 7.1 cm)
+    a long wire and the Earth          r 2.0 cm   16.4  r 3.0 cm   25.0  r 5.0 cm   44.9  r 5.5 cm   50.9  r 8.0 cm  180.0
+  Nicosia 20 A (the long wire's field equals the Earth's at r = 14.2 cm)
+    a long wire and the Earth          r 2.0 cm    8.1  r 3.0 cm   12.2  r 5.0 cm   20.7  r 5.5 cm   22.8  r 8.0 cm   34.4
+  by hand, a long wire: asin(H/B) at 5 cm, 5 A, Moscow 56.3
+
+(2) filings: the smallest B that turns one without taps, mT
+  length 0.5 mm: aspect 3 mu 0.2: 0.83  aspect 3 mu 0.3: 1.02  aspect 3 mu 0.5: 1.32  aspect 4 mu 0.2: 0.66  aspect 4 mu 0.3: 0.81  aspect 4 mu 0.5: 1.04  aspect 8 mu 0.2: 0.38  aspect 8 mu 0.3: 0.47  aspect 8 mu 0.5: 0.60
+  length 1.0 mm: aspect 3 mu 0.2: 1.18  aspect 3 mu 0.3: 1.44  aspect 3 mu 0.5: 1.87  aspect 4 mu 0.2: 0.93  aspect 4 mu 0.3: 1.14  aspect 4 mu 0.5: 1.48  aspect 8 mu 0.2: 0.54  aspect 8 mu 0.3: 0.66  aspect 8 mu 0.5: 0.85
+  length 2.0 mm: aspect 3 mu 0.2: 1.67  aspect 3 mu 0.3: 2.04  aspect 3 mu 0.5: 2.64  aspect 4 mu 0.2: 1.32  aspect 4 mu 0.3: 1.62  aspect 4 mu 0.5: 2.09  aspect 8 mu 0.2: 0.76  aspect 8 mu 0.3: 0.94  aspect 8 mu 0.5: 1.21
+
+(3) checks: one hop by the closed form against DOP853; the demagnetising factors' sum
+  0.9533416103 0.9533416103 rad; quarter period K(k)/w 42.10 ms; N 0.07541 + 2 x 0.46230
+
+(4) order <cos 2 theta> round a long wire: filings 1 mm, aspect 4, mu 0.3; hop 20 ms (0.49 mm high)
+     5 A,   0 taps:   3 mm -0.02    5 mm -0.02   10 mm -0.02   20 mm -0.02   30 mm -0.02   50 mm -0.02
+     5 A,  10 taps:   3 mm  0.97    5 mm  0.68   10 mm  0.19   20 mm  0.04   30 mm  0.01   50 mm -0.01
+     5 A,  30 taps:   3 mm  1.00    5 mm  0.99   10 mm  0.55   20 mm  0.14   30 mm  0.05   50 mm  0.01
+     5 A, 100 taps:   3 mm  1.00    5 mm  1.00   10 mm  0.97   20 mm  0.48   30 mm  0.22   50 mm  0.07
+    10 A,   0 taps:   3 mm -0.02    5 mm -0.02   10 mm -0.02   20 mm -0.02   30 mm -0.02   50 mm -0.02
+    10 A,  10 taps:   3 mm  1.00    5 mm  1.00   10 mm  0.68   20 mm  0.19   30 mm  0.08   50 mm  0.02
+    10 A,  30 taps:   3 mm  1.00    5 mm  1.00   10 mm  0.99   20 mm  0.55   30 mm  0.26   50 mm  0.08
+    10 A, 100 taps:   3 mm  1.00    5 mm  1.00   10 mm  1.00   20 mm  0.97   30 mm  0.73   50 mm  0.31
+    20 A,   0 taps:   3 mm  0.32    5 mm -0.02   10 mm -0.02   20 mm -0.02   30 mm -0.02   50 mm -0.02
+    20 A,  10 taps:   3 mm  1.00    5 mm  1.00   10 mm  1.00   20 mm  0.68   30 mm  0.35   50 mm  0.12
+    20 A,  30 taps:   3 mm  1.00    5 mm  1.00   10 mm  1.00   20 mm  0.99   30 mm  0.81   50 mm  0.37
+    20 A, 100 taps:   3 mm  1.00    5 mm  1.00   10 mm  1.00   20 mm  1.00   30 mm  1.00   50 mm  0.87
+  the radius (mm) where the order falls to 1/2 after 30 taps, at 5 / 10 / 20 A:
+    1 mm, 4 : 1, mu 0.3; hop 20 ms (0.49 mm high); a tap gives no turn     11 / 21 / 44
+    0.5 mm, 3 : 1                                                          17 / 33 / 69
+    2 mm, 8 : 1                                                            10 / 19 / 40
+    hop 10 ms (0.12 mm high)                                               6 / 11 / 21
+    hop 40 ms (1.96 mm high)                                               21 / 44 / 87
+    a tap turns the rods at 10 rad/s rms                                   7 / 14 / 27
+    20 rad/s                                                               4 / 7 / 14
+    50 rad/s                                                               2 / 3 / 6
+  the rate that a blow at a 1 mm rod's end gives with the hop's take-off speed 0.098 m/s: 6 v/l = 589 rad/s
+  the leapfrog of a turned rod with no turn against the closed form, order at 20 mm, 20 A, 30 taps: 0.985783 / 0.985784
+  the Earth's field alone (Moscow), 100 taps: 0.042
+
+(5) LD's coil 516 242 (30 turns, 80 mm) 15 cm long at 20 A, card through its axis: B (mT) and order (30 taps)
+  centre                      4.436 mT, order 1.00
+  end, on the axis            2.428 mT, order 1.00
+  5 cm beyond the end         0.501 mT, order 1.00
+  outside, r 6 cm, middle     0.336 mT, order 1.00
+  outside, r 6 cm, end        0.669 mT, order 1.00
+
+(6) near a bar magnet the filings also slide: V/(mu0 N_a) grad(B^2/2) against mu rho V g
+  threshold grad(B^2/2) = 2.19e-03 T^2/m; the rod saturates (2.15 T) at B = 0.162 T
+  J 0.9 T, 60 x 15 x 6 mm, beyond the pole, along the axis: ratio to the threshold 1 cm    87.12, 2 cm     6.84, 3 cm     1.07, 5 cm     0.08, 8 cm     0.01
+  J 0.9 T, 60 x 15 x 6 mm, abreast of the middle: ratio to the threshold 1 cm     1.43, 2 cm     0.70, 3 cm     0.27, 5 cm     0.04, 8 cm     0.00
+  a tap's drift at the threshold: a t^2/2 = 0.59 mm
+
+(7) what is left out: a neighbour's field over the local one, end to end at the distance d
+  d 1.0 mm 0.069, d 1.5 mm 0.020, d 2.0 mm 0.009, d 3.0 mm 0.003
+  two filings end to end pull each other against friction (point dipoles 3 mu0 m^2/(2 pi d^4) = mu rho V g) from B = d 1.0 mm 3.3 mT, d 1.2 mm 5.1 mT, d 1.5 mm 7.3 mT, d 2.0 mm 13.0 mT: below it no chains without taps
+
+(8) the drawing of field lines round a long wire: equal steps of A_z are radii in a geometric series; 9 lines from 5 mm to 80 mm: ratio 1.4142
+  with the Earth's field: level lines of A_z = -(mu0 I/2 pi) ln r - H x; curl A against B at 500 places: 5.0e-07; B = 0 at 60.1 mm west of the wire (5 A up, Moscow)
+  cylinder 15 x 30 mm, mid-plane r 15 mm: B 58.493 mT, equal-flux lines per mm ~ 2 pi r B = 5.513e-06 Wb/mm: relative to r 15 mm B 1.0000, density 1.0000
+  cylinder 15 x 30 mm, mid-plane r 30 mm: B 15.089 mT, equal-flux lines per mm ~ 2 pi r B = 2.844e-06 Wb/mm: relative to r 15 mm B 0.2580, density 0.5159
+  cylinder 15 x 30 mm, mid-plane r 45 mm: B 5.261 mT, equal-flux lines per mm ~ 2 pi r B = 1.488e-06 Wb/mm: relative to r 15 mm B 0.0899, density 0.2698

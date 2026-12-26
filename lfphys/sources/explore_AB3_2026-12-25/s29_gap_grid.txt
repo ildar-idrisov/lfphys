@@ -1,0 +1,17 @@
+gap 2 mm, 1 A; the circuit without fringing 27.833 N, times 1 + P g/(pi A) = 1.0637: 29.605 N
+  h 5.0 mm, edges -, across the gap 1.000 mm: stress    32.967 N; mid-pole B 0.1652 / 0.1277 T -> closed form    29.528 N; ratio 1.1165   (88389 nodes, 15 s)
+  h 5.0 mm, edges 2.000, across the gap 1.000 mm: stress    30.842 N; mid-pole B 0.1649 / 0.1285 T -> closed form    29.602 N; ratio 1.0419   (129375 nodes, 19 s)
+  h 5.0 mm, edges 1.000, across the gap 0.500 mm: stress    30.357 N; mid-pole B 0.1649 / 0.1287 T -> closed form    29.634 N; ratio 1.0244   (186900 nodes, 32 s)
+  h 5.0 mm, edges 0.500, across the gap 0.500 mm: stress    30.162 N; mid-pole B 0.1648 / 0.1288 T -> closed form    29.641 N; ratio 1.0176   (239475 nodes, 64 s)
+  -dW'/dgap, edges 2 mm: 31.556 N
+gap 5 mm, 1 A; the circuit without fringing 4.754 N, times 1 + P g/(pi A) = 1.1592: 5.511 N
+  h 5.0 mm, edges -, across the gap 2.500 mm: stress     5.890 N; mid-pole B 0.0726 / 0.0478 T -> closed form     5.573 N; ratio 1.0568   (83265 nodes, 11 s)
+  h 5.0 mm, edges 5.000, across the gap 2.500 mm: stress     5.890 N; mid-pole B 0.0726 / 0.0478 T -> closed form     5.573 N; ratio 1.0568   (83265 nodes, 10 s)
+  h 5.0 mm, edges 2.500, across the gap 1.250 mm: stress     5.856 N; mid-pole B 0.0724 / 0.0480 T -> closed form     5.573 N; ratio 1.0509   (114310 nodes, 15 s)
+gap 1 mm, 1 A; the circuit without fringing 103.405 N, times 1 + P g/(pi A) = 1.0318: 106.697 N
+  h 5.0 mm, edges -, across the gap 0.500 mm: stress   119.385 N; mid-pole B 0.3057 / 0.2566 T -> closed form   104.616 N; ratio 1.1412   (93513 nodes, 14 s)
+  h 5.0 mm, edges 1.000, across the gap 0.500 mm: stress   108.802 N; mid-pole B 0.3050 / 0.2612 T -> closed form   105.916 N; ratio 1.0272   (181916 nodes, 25 s)
+  h 5.0 mm, edges 0.500, across the gap 0.250 mm: stress   107.861 N; mid-pole B 0.3050 / 0.2616 T -> closed form   106.061 N; ratio 1.0170   (255440 nodes, 48 s)
+gap 0.5 mm, 1 A; the circuit without fringing 337.403 N, times 1 + P g/(pi A) = 1.0159: 342.773 N
+  h 5.0 mm, edges -, across the gap 0.250 mm: stress   356.871 N; mid-pole B 0.5200 / 0.4578 T -> closed form   310.392 N; ratio 1.1497   (99918 nodes, 11 s)
+  h 5.0 mm, edges 0.500, across the gap 0.250 mm: stress   335.746 N; mid-pole B 0.5287 / 0.4801 T -> closed form   329.844 N; ratio 1.0179   (249054 nodes, 58 s)

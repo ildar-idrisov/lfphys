@@ -1,0 +1,23 @@
+(1) check, 1 A, d 5 mm: closed form 1.180166654938379e-05  quadrature 1.1801666549383831e-05
+(2) F, mN, and the ratio to mu0 I^2 s/(2 pi d): lower conductor 0.30 m
+    d  2 mm: 6 A 1.073 mN = 0.109 g; 10 A 2.980; 20 A 11.920 mN; ratio 0.9934 (lower 0.40 m: 11.999 mN, 0.9999); dF for 0.2 mm in d -9.2 %
+    d  4 mm: 6 A 0.533 mN = 0.054 g; 10 A 1.480; 20 A 5.921 mN; ratio 0.9868 (lower 0.40 m: 5.997 mN, 0.9995); dF for 0.2 mm in d -4.8 %
+    d  5 mm: 6 A 0.425 mN = 0.043 g; 10 A 1.180; 20 A 4.721 mN; ratio 0.9835 (lower 0.40 m: 4.797 mN, 0.9993); dF for 0.2 mm in d -3.9 %
+    d  6 mm: 6 A 0.353 mN = 0.036 g; 10 A 0.980; 20 A 3.921 mN; ratio 0.9802 (lower 0.40 m: 3.996 mN, 0.9990); dF for 0.2 mm in d -3.3 %
+    d  8 mm: 6 A 0.263 mN = 0.027 g; 10 A 0.730; 20 A 2.921 mN; ratio 0.9737 (lower 0.40 m: 2.995 mN, 0.9982); dF for 0.2 mm in d -2.5 %
+    d 10 mm: 6 A 0.209 mN = 0.021 g; 10 A 0.580; 20 A 2.321 mN; ratio 0.9672 (lower 0.40 m: 2.393 mN, 0.9972); dF for 0.2 mm in d -2.0 %
+    d 15 mm: 6 A 0.137 mN = 0.014 g; 10 A 0.380; 20 A 1.522 mN; ratio 0.9512 (lower 0.40 m: 1.590 mN, 0.9937); dF for 0.2 mm in d -1.4 %
+    d 20 mm: 6 A 0.101 mN = 0.010 g; 10 A 0.281; 20 A 1.123 mN; ratio 0.9356 (lower 0.40 m: 1.187 mN, 0.9891); dF for 0.2 mm in d -1.1 %
+(3) the rod's leads, 0.2 m straight down from its ends (assumed): their part of the pull at 5 mm -5.24 %
+(4) LD's example: F r/I^2 = 6.2e-8 N m/A^2 / 0.3 m -> 2.067e-07; mu0/2pi 2.000000e-07
+    r right: mu0/2pi from F(1/r), 4-20 mm: 1.961e-07; F r/(I^2 s) point by point 1.87-1.97 e-7 ; lower 0.40 m: 1.998e-07
+    r 1 mm too large (contact called 2 mm, wires of 1 mm): mu0/2pi from F(1/r), 4-20 mm: 2.330e-07; F r/(I^2 s) point by point 1.96-2.47 e-7 ; lower 0.40 m: 2.374e-07
+    r 1 mm too small (contact called 1 mm, wires of 2 mm): mu0/2pi from F(1/r), 4-20 mm: 1.567e-07; F r/(I^2 s) point by point 1.48-1.78 e-7 ; lower 0.40 m: 1.595e-07
+    r between the surfaces, wires of 2 mm: mu0/2pi from F(1/r), 4-20 mm: 1.133e-07; F r/(I^2 s) point by point 0.99-1.68 e-7 ; lower 0.40 m: 1.152e-07
+    r 0.2 mm too large: mu0/2pi from F(1/r), 4-20 mm: 2.037e-07; F r/(I^2 s) point by point 1.89-2.07 e-7 ; lower 0.40 m: 2.075e-07
+    with those leads, r right: mu0/2pi from F(1/r) 1.850e-07 ; F, mN, at 5, 10, 20 mm: [4.473 2.127 0.98 ]
+    with those leads, r 1 mm too large: mu0/2pi from F(1/r) 2.196e-07 ; F, mN, at 5, 10, 20 mm: [4.473 2.127 0.98 ]
+(5) a sweep 0..20 A at 5 mm, mN: [0.   0.05 0.19 0.42 0.76 1.18 1.7  2.31 3.02 3.82 4.72] ; the sensor's step 0.01 mN on its 10 mN range
+    the Earth's horizontal field Moscow 16.65 uT across the wire: 0.100 mN at 20 A, 2.1 % of the force at 5 mm
+    the Earth's horizontal field Nicosia 28.20 uT across the wire: 0.169 mN at 20 A, 3.6 % of the force at 5 mm
+    Earth's field 20-50 uT on 0.30 m at 20 A: 0.12-0.30 mN: linear in I, so it adds to F(I) at one sign and is removed by reversing both currents (I^2 keeps its sign, the Earth's part changes)

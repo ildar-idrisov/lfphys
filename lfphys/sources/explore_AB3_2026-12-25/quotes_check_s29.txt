@@ -1,0 +1,54 @@
+quotes_check: /d/section.md (sha256 dda47eed2915d3d4), 46 quotations, 275 source texts
+found     «…» in /ab4/ap/ap1_ced.raw.txt, /ab4/ap/ap1_ced.txt, /ab4/ap/ap2_ced.raw.txt
+found     «The bar magnet (see
+   `BarMagnet`) is based on a dipole magnet model. It is not feasible to implement a numer…» in /ab4/phet/faradays-electromagnetic-lab__model.md
+found     «the bar magnet
+   was modeled in MathCAD as a horizontal cylinder» in /ab4/phet/faradays-electromagnetic-lab__model.md
+found     «there is no support for multiple magnets» in /ab4/phet/faradays-electromagnetic-lab__model.md
+found     «Behaves like a real compass. The needle aligns with the
+   field over time, and exhibits inertia, angular velo…» in /ab4/phet/faradays-electromagnetic-lab__model.md
+found     «The
+   influence of the earth's magnetic field is neglected in this simulation.» in prior/fendt_mfwire.html, prior/fendt_mfwire.txt, prior/purdue_mfwire.html
+found     «the dynamics of
+   their interaction» in prior/mit_wiremagnet.html, prior/mit_wiremagnet.txt
+found     «Постоянные магниты. Взаимодействие постоянных магнитов. Магнитное поле. Магнитное поле Земли и его значение дл…» in /ab4/frp/frp_ooo_7_9.raw.txt, /ab4/frp/frp_ooo_7_9.txt
+found     «Моделирование невозможности разделения полюсов магнита. Моделирование магнитных полей постоянных магнитов. Опы…» in /ab4/frp/frp_ooo_7_9.raw.txt, /ab4/frp/frp_ooo_7_9.txt
+found     «Исследование магнитного взаимодействия постоянных магнитов.» in /ab4/frp/frp_ooo_7_9.raw.txt, /ab4/frp/frp_ooo_7_9.txt
+found     «Изучение магнитного поля постоянных магнитов при их объединении и разделении.» in /ab4/frp/frp_ooo_7_9.raw.txt, /ab4/frp/frp_ooo_7_9.txt
+found     «Исследование действия электрического тока на магнитную стрелку.» in /ab4/frp/frp_ooo_7_9.raw.txt, /ab4/frp/frp_ooo_7_9.txt
+found     «Опыты, демонстрирующие зависимость силы взаимодействия катушки с током и магнита от силы тока и направления то…» in /ab4/frp/frp_ooo_7_9.raw.txt, /ab4/frp/frp_ooo_7_9.txt
+found     «Вектор магнитной индукции. Принцип суперпозиции магнитных полей. Линии магнитной индукции. Картина линий магни…» in /ab4/frp/frp_soo_10_11.raw.txt, /ab4/frp/frp_soo_10_11.txt
+found     «Картина линий индукции магнитного поля длинного прямого проводника и замкнутого кольцевого проводника, катушки…» in /ab4/frp/frp_soo_10_11.raw.txt, /ab4/frp/frp_soo_10_11.txt
+found     «Линии индукции магнитного поля.» in /ab4/frp/frp_soo_10_11.raw.txt, /ab4/frp/frp_soo_10_11.txt
+found     «Изучение магнитного поля катушки с током.» in /ab4/frp/frp_soo_10_11.raw.txt, /ab4/frp/frp_soo_10_11.txt
+found     «Magnetic fields can be produced by magnetic dipoles or combinations of dipoles, but never by monopoles.» in /ab4/ap/ap2_ced.raw.txt, /ab4/ap/ap2_ced.txt
+found     «No magnetic north pole is ever found in isolation from a south pole. For example, if a bar magnet is broken in…» in /ab4/ap/ap2_ced.raw.txt
+found     «is proportional to the magnitude of the current in the wire and inversely proportional to the perpendicular di…» in /ab4/ap/ap2_ced.raw.txt, /ab4/ap/ap2_ced.txt
+found     «It is not a constant for a material and varies based on many factors» in /ab4/ap/ap2_ced.raw.txt, /ab4/ap/ap2_ced.txt
+found     «Give students a battery, three light bulbs, wire, and a cheap compass.» in /ab4/ap/ap2_ced.raw.txt, /ab4/ap/ap2_ced.txt
+found     «μ0 relates to the magnetic flux density due to a current-carrying wire in free space» in /ab4/aqa/aqa_7408.raw.txt, /ab4/aqa/aqa_7408.txt
+found     «Magnetic needle, l 50mm, 10 pc.» in kit/phywe944.html, kit/phywe944.txt
+found     «l = 100 mm» in kit/phywe993.html, kit/phywe993.txt
+found     «With agate cap for needle base (06316-00).» in kit/phywe944.html, kit/phywe944.txt, kit/phywe993.html
+found     «in steps of 2°.» in kit/phywe1014.html, kit/phywe1014.txt
+found     «can perform at least 5 to 6 full oscillations» in ref/jyu_compasses_instr.txt
+found     «Two-piece plastic plate for scattering iron filings to illustrate» in kit/lds_56015.txt
+found     «Sustained: 12 A» in kit/lds_56015.txt
+found     «Max. 1 min: 20 A» in kit/lds_56015.txt
+found     «Dimensions: 18 cm x 12 cm x 3.5 cm» in kit/ld_circular-conductor-on-acrylic-case-560703.html, kit/ld_circular-conductor-on-acrylic-case-560703.txt, kit/ld_magnet-base-with-guide-rails-on-acrylic-case-560705.html
+found     «maximum current: 20 A» in kit/ld_magnetic-field-demonstration-set-560701.html, kit/ld_magnetic-field-demonstration-set-560701.txt
+found     «Number of turns: 30» in kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.html, kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.txt
+found     «Coil diameter: 80 mm» in kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.html, kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.txt
+found     «Coil length: 42 cm» in kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.html, kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.txt
+found     «Current: max. 10 A, short-term 20 A» in kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.html, kit/ld_coil-with-variable-number-of-turns-per-unit-length-516242.txt
+found     «Measuring ranges: ±10/±30/±100/±300/±1000 mT» in kit/ld_axial-b-sensor-s-1000-mt-5240382.html, kit/ld_axial-b-sensor-s-1000-mt-5240382.txt, kit/ld_combi-b-sensor-s-5240381.html
+found     «Measurement error: ±2 % plus 0.5 % of the range limit value» in kit/ld_axial-b-sensor-s-1000-mt-5240382.html, kit/ld_axial-b-sensor-s-1000-mt-5240382.txt, kit/ld_combi-b-sensor-s-5240381.html
+found     «Compensation» in kit/P3342.txt, kit/ld_axial-b-sensor-s-0-3-mt-5240383.html, kit/ld_axial-b-sensor-s-0-3-mt-5240383.txt
+found     «This small cuboid AlNiCo bar measures 60 mm x 15 mm x 6 mm» in kit/super_edu7.html, kit/super_edu7.txt
+found     «Amount: 250 g» in kit/ld_iron-powder-51473.html, kit/ld_iron-powder-51473.txt
+found     «a length of 3 mm» in kit/3b_oersted.html, kit/3b_oersted.txt, kit/3b_oersted_kh.html
+found     «good agreement» in kit/P3342.txt, ref/dynstab_2508.00006.txt, ref/vokoun2009.txt
+found     «DC power supply unit 1...32
+  V/0...20 A» in kit/ld_electromagnetism-apparatus-set-56015.html, kit/ld_electromagnetism-apparatus-set-56015.txt, kit/ld_magnetic-field-demonstration-set-560701.html
+found     «the visual estimation of local field strength impossible» in ref/weeks_ajp96.html, ref/weeks_ajp96.txt
+distinct quotations 46, not found 0
