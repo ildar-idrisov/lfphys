@@ -38,7 +38,7 @@ PAIRS = {"hg": (576.9598, 579.0663), "na": (588.995, 589.592)}
 
 PRISM_MEAS = [
     {"id": "inc", "label": T("Incidence on the prism's first face"), "unit": "°"},
-    *[{"id": f"dev_{k}", "label": T("Deviation at {lam} nm ({name})", lam=f"{v:.1f}", name=LINE_NAMES[k]), "unit": "°"}
+    *[{"id": f"dev_{k}", "label": T("Deviation at {lam:.1f} nm ({name})", lam=float(v), name=LINE_NAMES[k]), "unit": "°"}
       for k, v in LINES.items()],
     {"id": "spread", "label": T("Spectrum on the screen, 404.7 to 656.3 nm"), "unit": T("mm")},
     {"id": "light", "label": T("Light on the screen, of what passes the iris"), "unit": "%"},

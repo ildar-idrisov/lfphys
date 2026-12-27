@@ -121,8 +121,8 @@ INSTRUMENTS = {
     "table": {"kind": "readout", "label": T("The prism table's scale: the incidence"), "unit": "°", "division": 1,
               "error": 0.5, "reads": "inc",
               "error_note": T("the angle between the beam and the first face's normal, set on the table's scale")},
-    **{f"gon_{k}": {"kind": "readout", "label": T("Goniometer: {name}, {lam} nm", name=W.LINE_TITLES[k],
-                                                    lam=f"{W.LINES[k]:.1f}"),
+    **{f"gon_{k}": {"kind": "readout", "label": T("Goniometer: {name}, {lam:.1f} nm", name=W.LINE_TITLES[k],
+                                                    lam=float(W.LINES[k])),
                     "unit": "°", "division": 0.05, "error": 0.05, "reads": f"dev_{k}",
                     "error_note": T("the angle between the beam and the line's ray, read on the goniometer's arm")}
        for k in ("405", "436", "546", "577")},
@@ -276,7 +276,8 @@ VIZ = {
     "teaser": T("White light through a prism: the colours on the screen, each turned by its own angle."),
     "curriculum": [{"system": "FRP-OOO-2025-base", "grade": 9}, {"system": "FRP-SOO-2025-base", "grade": 11},
                    {"system": "AP2", "unit": 13}],
-    "related": ["S34", "S38", "s34_mirrors", "s38_wave_optics", "s36_lenses", "u44_mie_scattering"],
+    "related": ["S34", "S38", "s34_mirrors", "s38_wave_optics", "s36_lenses", "u44_mie_scattering",
+                "s35_refraction"],
     "recordings": [
         {"id": "newton", "preset": "newton", "seconds": 30, "fps": 20, "speed": 4.1e-10, "seed": 1, "poster": 29.0,
          "script": _speeds(_FLASH),

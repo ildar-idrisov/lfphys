@@ -1,0 +1,18 @@
+$ pdftoppm -r 600 -f 1 -l 1 <sheet>.pdf <name>; python emagb_read_eclipse.py ferrite-1.ppm alnico-1.ppm
+ferrite: 9 upright and 9 level grid lines, 389.0 px a kOe, 220.4 px a kG, none more than 0.3 px off its place
+  a pixel: 0.20 kA/m, 0.45 mT
+  the line «+20 °C Normal»: H (kA/m), B (T): (-195.9, 0.010), (-194.8, 0.050), (-191.4, 0.100), (-180.0, 0.136), (-160.0, 0.166), (-140.0, 0.194), (-120.0, 0.221), (-100.0, 0.247), (-80.0, 0.274), (-60.0, 0.301), (-40.0, 0.327), (-20.0, 0.354)
+  normal, a straight line from -145 kA/m to 0: B_r 0.3804 T, mu_rec 1.0595, the line within 0.7 mT
+  intrinsic, a straight line from -145 kA/m to 0: B_r 0.3806 T, mu_rec 1.0597, the line within 1.2 mT
+  J + mu0 H of the intrinsic line less the normal one: 0.1, 0.1, 0.1, 0.1 mT at -140, -100, -60, -20 kA/m
+  H_cB 196.1, H_cJ 201.6 kA/m (the row C5: 191, 199)
+  the drawn line less data_alloys.ferrite_curve of these four numbers (mT): -0 at -196, -14 at -195, -26 at -191, -4 at -180, -1 at -160, -0 at -140, +0 at -120, +0 at -100, +0 at -80, +0 at -60, +0 at -40, +0 at -20
+  C5: B_r^2/(4 mu0 (BH)max) of the printed row = 1.064
+  Y30's lower end: B_r^2/(4 mu0 (BH)max) of the printed row = 1.048
+  Y30's upper end: B_r^2/(4 mu0 (BH)max) of the printed row = 1.061
+alnico: 9 upright and 13 level grid lines, 1735.0 px a kOe, 70.8 px a kG, none more than 0.4 px off its place
+  a pixel: 0.046 kA/m, 1.41 mT
+  J + mu0 H of the intrinsic line less the normal one where both are free: -0.1 mT at -34, +1.1 mT at -32, -1.1 mT at -7, -1.0 mT at -5 kA/m
+  the line «+20 °C Normal»: H (kA/m), B (T): (-51.8, 0), (-51.45, 0.1), (-51.07, 0.2), (-50.64, 0.3), (-50.14, 0.4), (-49.48, 0.5), (-48.48, 0.6), (-47.04, 0.7), (-46.12, 0.75), (-44.75, 0.8), (-42.5, 0.857), (-40, 0.904), (-37.5, 0.944), (-34, 0.994), (-30, 1.038), (-25, 1.088), (-20, 1.13), (-15, 1.169), (-10, 1.198), (-5, 1.223), (0, 1.243)
+  B_r 1.243 T, H_cB 51.80 kA/m, (BH)max 36.43 kJ/m3 at H -42.1 kA/m, B 0.865 T
+  the shape scaled to the sheet's sintered row (1.15 T, 48 kA/m): (BH)max 31.23 kJ/m3, printed 34

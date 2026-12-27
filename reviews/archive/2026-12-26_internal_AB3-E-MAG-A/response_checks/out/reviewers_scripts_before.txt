@@ -1,0 +1,30 @@
+=== t9_meet
+magnet 3 x 3 mm: wholly in the copper of 562 14, not seen 151 of 300; centred on the sheet of a coil 80 x 200 mm, not seen 257 of 300
+magnet 5 x 5 mm: wholly in the copper of 562 14, not seen 54 of 300; centred on the sheet of a coil 80 x 200 mm, not seen 216 of 300
+magnet 8 x 8 mm: wholly in the copper of 562 14, not seen 0 of 300; centred on the sheet of a coil 80 x 200 mm, not seen 172 of 300
+sheet through the middle of a magnet 3 x 3 mm: [0.03859071 0.0105241  0.00909091]
+=== t5c_graze
+max_steps 200 steps magnet 16 2.0 s x0-side 1.1689546726423306e-10 z 0.0026367078043222285
+max_steps 1000 steps magnet 16 4.9 s x0-side 1.1689546726423306e-10 z 0.0026367078043222285
+angle to the surface at the end, deg 10.0365028151753
+cylinder 20x30 off 5e-05 stalled lines 13 of 99; seeds z/h [-0.07, -0.06, -0.05, -0.04, -0.03, -0.01, 0.0, 0.01] 3.4 s
+cylinder 20x30 off 0.0001 stalled lines 11 of 99; seeds z/h [-0.05, -0.04, -0.03, -0.02, -0.01, 0.0, 0.01, 0.02] 3.6 s
+cylinder 20x30 off 0.0002 stalled lines 9 of 99; seeds z/h [-0.07, -0.06, -0.05, -0.04, 0.0, 0.04, 0.05, 0.06] 3.5 s
+cylinder 20x30 off 0.0005 stalled lines 0 of 99; seeds z/h [] 0.3 s
+cylinder 20x30 off 0.001 stalled lines 0 of 99; seeds z/h [] 0.4 s
+bar 15x5x60 off 5e-05 stalled lines 17 of 99; seeds z/h [-0.08, -0.07, -0.06, -0.05, -0.04, -0.03, -0.02, -0.01] 2.8 s
+bar 15x5x60 off 0.0001 stalled lines 16 of 99; seeds z/h [-0.08, -0.07, -0.06, -0.05, -0.04, -0.03, -0.02, -0.01] 2.6 s
+bar 15x5x60 off 0.0002 stalled lines 21 of 99; seeds z/h [-0.1, -0.09, -0.08, -0.07, -0.06, -0.05, -0.04, -0.03] 2.4 s
+bar 15x5x60 off 0.0005 stalled lines 2 of 99; seeds z/h [-0.01, 0.01] 2.4 s
+bar 15x5x60 off 0.001 stalled lines 0 of 99; seeds z/h [] 0.3 s
+=== t7_maps
+cubic map of harmonic polynomials, 8 parities x 2 starts, posed: max error 7.331882823232488e-15
+562 14, 1 A, square turns, 85 / 95 mm from the middle, mT: 0.5291389667974475 0.37840335658261387
+a 2 m wire through a plate 0.1 mm thick, 40 places: accepted by force_on_current 31, by force_on_magnet 0
+a 2 m wire through a plate 0.3 mm thick, 40 places: accepted by force_on_current 20, by force_on_magnet 0
+a 2 m wire through a plate 1.0 mm thick, 40 places: accepted by force_on_current 3, by force_on_magnet 0
+a 2 m wire through a plate 2.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 3.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 5.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 10.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+(t7 stopped here: its last three rows integrate for minutes each on the reviewed code; REVIEW.md has them)

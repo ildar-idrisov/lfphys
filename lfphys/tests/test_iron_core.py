@@ -592,3 +592,283 @@ def test_ld_windings_are_e_b_s_and_the_field_problem_is_the_u_core():
         assert np.array_equal(getattr(a.grid, ax), getattr(b.grid, ax))
     sa, sb = a.solve([0.1, -0.03], tol=1e-10), b.solve([0.1, -0.03], tol=1e-10)
     assert np.array_equal(sa.psi, sb.psi) and sa.W == sb.W
+
+
+# ------------------------------------------------------------------ the electromagnet (GappedCore; AB3 step E-MAG-B)
+def _alternate(c, NI):
+    """A second solution of H l_e + 2gB(H)/µ₀ = NI from the state of ``c``: bisection on the array model."""
+    m, h, lo, hi = c.material, c.h.copy(), -1e6, 1e6
+    for _ in range(200):
+        H = 0.5 * (lo + hi)
+        lo, hi = (lo, H) if H * c.shape.le + 2 * c.gap * float(m.B_of_H(H, h)[0]) / MU0 > NI else (H, hi)
+    return float(m.B_of_H(H, h)[0])
+
+
+def test_the_gapped_core_keeps_the_state_along_any_path():
+    """Any path of the current at any gap: B against a bisection of the circuit's equation on the array model (1e-10 T); one step to
+    a value is the same as many (1e-12 T); the mirrored path mirrored; demagnetised again it starts anew."""
+    rng = np.random.default_rng(7)
+    for gap in (0.0, 1e-4, 1e-3, 7e-3):
+        a, b, n = (ic.GappedCore(gap=gap, k=1.0) for _ in range(3))
+        for NI in rng.uniform(-1200, 1200, 8):
+            want = _alternate(a, NI)
+            assert a.advance(NI) == pytest.approx(want, abs=1e-10)
+            assert a.H * a.shape.le + 2 * gap * a.B / MU0 == pytest.approx(NI, abs=1e-8)
+            for x in np.linspace(b.NI, NI, 13)[1:]:
+                b.advance(x)
+            assert b.B == pytest.approx(a.B, abs=1e-12) and n.advance(-NI) == pytest.approx(-a.B, abs=1e-13)
+            assert a.pull() == pytest.approx(a.B ** 2 * 0.0016 / MU0, rel=1e-14) and n.pull() == pytest.approx(a.pull(), rel=1e-12)
+        assert len(b.path) == len(a.path) <= 9
+        a.demagnetise()
+        assert a.B == 0.0 and a.pull() == 0.0
+
+
+def test_the_pull_is_the_work_of_the_gap():
+    """The energy balance over a cycle of current and gap (up at 2 mm, closed to 0.1 mm at a constant current, the current off, opened again):
+    ∮ N I dΦ + ∮ F dg = what the pinning dissipated, F = B²A/µ₀ both faces together (k = 1): 1e-4 of the loss; a factor 2 in F
+    would break it by 60 % and more."""
+    c = ic.GappedCore(gap=2e-3, k=1.0)
+    c.advance(1000.0)
+    c.advance(0.0)
+    start = (c.B, c.h.copy(), c.H)
+    A, le = c.shape.Ae, c.shape.le
+    el = me = loss = 0.0
+
+    def step(move):
+        nonlocal el, me, loss
+        NI, B, g, F, h = c.NI, c.B, c.gap, c.pull(), c.h.copy()
+        move()
+        el += 0.5 * (NI + c.NI) * A * (c.B - B)
+        me += 0.5 * (F + c.pull()) * (c.gap - g)
+        loss += A * le * float(c.material.dissipation(h, c.h))
+    for x in np.linspace(0, 1000, 1501)[1:]:
+        step(lambda: c.advance(x))
+    for x in np.geomspace(2e-3, 1e-4, 1501)[1:]:
+        step(lambda: c.set_gap(x))
+    for x in np.linspace(1000, 0, 1501)[1:]:
+        step(lambda: c.advance(x))
+    for x in np.geomspace(1e-4, 2e-3, 1501)[1:]:
+        step(lambda: c.set_gap(x))
+    W = lambda B, h, H: A * le * float(c.material.energy_density(H, h)) + 2 * c.gap * A * B * B / (2 * MU0)
+    dW = W(c.B, c.h, c.H) - W(*start)
+    assert el + me == pytest.approx(loss + dW, rel=1e-4)
+    assert loss > 0 and abs(me) > 0.5 * loss
+
+
+def test_the_electromagnet_lets_go():
+    """LD's core, 500 turns, 2.5 A and off (S29, the design's numbers): at contact 200 N remain, through 0.1, 0.5, 1 mm 35.3, 2.33, 0.37 N
+    of the circuit without a factor; the yoke (1.88 kg, 18.5 N) falls at 60.4 mA backwards, B = 0 at 78.6 mA; through paper at 22.1 mA. At
+    ``release`` the pull is the weight, and the state was not touched."""
+    W = 7850 * 0.04 * 0.04 * 0.15 * 9.81
+    for gap, F, mA in ((0.0, 199.96, -60.43), (1e-4, 35.29, -22.08), (5e-4, 2.33, None), (1e-3, 0.37, None)):
+        c = ic.GappedCore(gap=gap, k=1.0)
+        c.advance(1250.0)
+        c.advance(0.0)
+        assert c.pull() == pytest.approx(F, abs=6e-3)
+        if mA is None:
+            with pytest.raises(ValueError) as e:
+                c.release(W)
+            assert code_of(e.value) == "device.bad_parameter"
+            continue
+        r = c.release(W)
+        assert 1e3 * r / 500 == pytest.approx(mA, abs=0.01) and c.NI == 0.0
+        c.advance(r)
+        assert c.pull() == pytest.approx(W, rel=1e-9)
+    c = ic.GappedCore()
+    c.advance(1250.0)
+    assert c.pull() == pytest.approx(2308.8, abs=0.1) and c.extrapolated
+    c.advance(0.0)
+    assert 1e3 * c.release(1e-9) / 500 == pytest.approx(-78.65, abs=0.02) and not c.extrapolated
+    c = ic.GappedCore()                                     # the band of the path length closes at contact without a current
+    c.sweep([1250.0, 0.0])
+    assert c.pull_band() == (pytest.approx(199.96, abs=0.01), pytest.approx(199.96, abs=0.01))
+
+
+def test_the_factor_returns_the_solvers_pull():
+    """On the 3-D frame's own path every point of ``LD_GAP_PULL`` comes back (1e-12); on the default path the pull lies 1–7 % below it at
+    0.5–5 mm, 8–19 % at 0.1 mm; k between 0.86 and 1.19; the band holds both; between the points k is linear in B, below the
+    first constant; falling and off the pull is k(B) B²A/µ₀ with the same table."""
+    assert ic.LD_GAP_PATH == pytest.approx(0.40944, rel=1e-12) and set(ic.LD_GAP_PULL) == {1e-4, 5e-4, 1e-3, 2e-3, 5e-3}
+    frame = ic.CoreGeometry("frame", 0.0016, ic.LD_GAP_PATH, "")
+    for gap, rows in ic.LD_GAP_PULL.items():
+        a, b = ic.GappedCore(frame, gap), ic.GappedCore(gap=gap)
+        x, k = ic.gap_factor(gap)
+        assert np.all(np.diff(x) > 0) and 0.86 < k.min() and k.max() < 1.19
+        for NI, F in rows:
+            a.advance(NI)
+            b.advance(NI)
+            assert a.pull() == pytest.approx(F, rel=1e-12)
+            assert (0.81 if gap < 2e-4 else 0.93) < b.pull() / F < 0.995
+            lo, hi = b.pull_band()
+            assert lo <= b.pull() <= hi and hi == pytest.approx(F, rel=1e-12) and lo > 0.6 * F
+        assert a.factor(0.5 * (x[2] + x[3])) == pytest.approx(0.5 * (k[2] + k[3]), rel=1e-12)
+        assert a.factor(0.1 * x[0]) == k[0] == a.factor(-0.1 * x[0])
+        a.advance(0.0)
+        assert a.pull() == pytest.approx(a.factor() * a.B ** 2 * 0.0016 / MU0, rel=1e-14) and a.B > 0
+        with pytest.raises(ValueError) as e:
+            a.advance(1400.0) and a.pull()
+        assert code_of(e.value) == "gapped_core.no_factor"
+
+
+def test_the_factors_as_made():
+    """k of ``gap_factor`` as its script's run of 2026-12-26 gave it (a changed entry of ``LD_GAP_PULL`` fails here): fringing raises it with
+    the gap, the leakage of the saturating limb lowers it with the current."""
+    want = {1e-4: (.9721, .9416, .9454, .9500, .9495, .9389), 5e-4: (.9733, .9895, .9861, .9439, .8920, .8652),
+            1e-3: (.9949, 1.0002, 1.0128, 1.0094, .9645, .9057), 2e-3: (1.0381, 1.0428, 1.0476, 1.0597, 1.0545, 1.0286),
+            5e-3: (1.1577, 1.1610, 1.1647, 1.1706, 1.1792, 1.1808)}
+    for gap, k in want.items():
+        assert ic.gap_factor(gap)[1] == pytest.approx(k, abs=2e-4)
+
+
+def test_the_table_against_a_fresh_solution():
+    """One point of ``LD_GAP_PULL`` solved again on its script's grid (5 mm, 50 A): 0.055172 N to the digits stored; and the coarser
+    edges of the design, 2.5 mm, are 3–6 % above it (its «±5 %, the closed form's corners» was the grid)."""
+    want = dict(ic.LD_GAP_PULL[5e-3])[50.0]
+    F = [ic.ld_field_problem([ic.ld_winding("562_14")], h=0.005, gap=5e-3, h_edge=e, h_gap=e).solve([0.1]).pull(1, 0.1325) for e in (0.625e-3, 2.5e-3)]
+    assert F[0] == pytest.approx(want, rel=2e-5) and 1.03 < F[1] / want < 1.06
+
+
+def test_the_gapped_cores_refusals():
+    for kw, code in (({"gap": 3e-3}, "gapped_core.no_factor"), ({"gap": 1e-3, "material": ic.ld_material()}, "gapped_core.no_factor"),
+                     ({"gap": 1e-3, "geometry": ic.CoreGeometry("x", 1e-3, 0.4, "")}, "gapped_core.no_factor"),
+                     ({"gap": -1e-3}, "device.bad_parameter"), ({"k": 0.0}, "device.bad_parameter"), ({"gap": float("nan")}, "device.bad_parameter")):
+        with pytest.raises(ValueError) as e:
+            c = ic.GappedCore(**kw)
+            c.advance(100.0)
+            c.pull()
+        assert code_of(e.value) == code
+    c = ic.GappedCore(gap=3e-3, k=lambda b: 1.0 + b)         # a factor of one's own at any gap
+    c.advance(500.0)
+    assert c.pull() == pytest.approx((1 + c.B) * c.B ** 2 * 0.0016 / MU0, rel=1e-14)
+    for f in (lambda: c.advance(float("inf")), lambda: c.set_gap(-1.0)):
+        with pytest.raises(ValueError):
+            f()
+
+
+def _replayed(le, moves, **kw):
+    """The history ``moves`` (("NI", A) or ("gap", m)) by hand on LD's section with the path ``le``."""
+    c = ic.GappedCore(ic.CoreGeometry("replayed", 0.0016, le, ""), 0.0, **kw)
+    for what, v in moves:
+        (c.advance if what == "NI" else c.set_gap)(v)
+    return c
+
+
+def test_the_bands_replay_the_changes_of_the_gap():
+    """A history whose gap changes while the current stays, on both paths of ``LD_PATH_BAND`` (0.40944 and 0.56 m) by hand: ``pull_band`` and
+    ``release_band`` are the least and the largest of these and the present core, to 1e-12. Magnetised at contact and opened, the iron holds
+    another flux than magnetised at the gap: a history without the gap's changes gives another band."""
+    assert ic.LD_PATH_BAND == (ic.LD_GAP_PATH, 0.56)
+    moves = (("NI", 1000.0), ("gap", 1e-4), ("NI", 0.0))
+    c = _replayed(0.48, moves)
+    ends = [_replayed(le, moves) for le in ic.LD_PATH_BAND]
+    F, W = [v.pull() for v in (c, *ends)], 20.0
+    assert c.pull_band() == pytest.approx((min(F), max(F)), rel=1e-12) and min(F) < 0.9 * c.pull() and max(F) > 1.1 * c.pull()
+    R = [v.release(W) for v in (c, *ends)]
+    assert c.release_band(W) == pytest.approx((min(R), max(R)), rel=1e-9)
+    stays = _replayed(0.48, (("gap", 1e-4), ("NI", 1000.0), ("gap", 0.0), ("NI", 1100.0), ("NI", 300.0), ("gap", 5e-4), ("NI", 0.0)))
+    never = _replayed(0.48, (("gap", 5e-4), ("NI", 1100.0), ("NI", 0.0)))
+    assert abs(stays.pull_band()[1] / never.pull_band()[1] - 1) > 0.002
+
+
+def test_the_current_that_lets_go_has_a_band():
+    """2.5 A in 500 turns and off, the yoke's 18.5 N (S29). At contact the pull has no band (200 N on every path: B at H = 0 does not know it) and the
+    current that releases the yoke has a wide one, −60.4 mA in −70.5…−51.5; through 0.1 mm of paper 34.2 N in 27.7…41.5, −21.3 mA in
+    −31.3…−12.4. A weight that one end of the band does not hold any more (30 N): that end is the present current. Magnetised the other way
+    everything is mirrored."""
+    W = 7850 * 0.04 * 0.04 * 0.15 * 9.81
+    mA = lambda v: pytest.approx(500 * v / 1e3, abs=500 * 2e-6)
+    for sign in (1, -1):
+        c = ic.GappedCore()
+        c.sweep([sign * 1250.0, 0.0])
+        assert c.pull_band() == (pytest.approx(199.96, abs=0.01),) * 2
+        band = c.release_band(W)[::sign]
+        assert c.release(W) == mA(sign * -60.433) and band == (mA(sign * -70.506), mA(sign * -51.550))
+        c = ic.GappedCore(gap=1e-4)
+        c.sweep([sign * 1250.0, 0.0])
+        assert c.pull() == pytest.approx(34.247, abs=2e-3) and c.pull_band() == (pytest.approx(27.675, abs=2e-3), pytest.approx(41.526, abs=2e-3))
+        r, band = c.release(W), c.release_band(W)[::sign]
+        assert r == mA(sign * -21.268) and band == (mA(sign * -31.296), mA(sign * -12.424)) and c.NI == 0.0
+        assert c.release(30.0) == mA(sign * -5.221) and c.release_band(30.0)[::sign] == (mA(sign * -14.352), 0.0)
+        c.advance(r)
+        assert c.pull() == pytest.approx(W, rel=1e-9) and c.B * sign > 0
+
+
+def test_a_gap_opened_at_the_full_current_leaves_the_table():
+    """Opened at 1250 A from contact the iron keeps more flux than the rising curve has at that gap: the factor, the pull and its band are refused at all five
+    gaps, the state is there (0.3–11 % beyond the last B). Opened at 1000 A, or brought back below the last B, all answer."""
+    over = []
+    for gap in ic.LD_GAP_PULL:
+        c = ic.GappedCore()
+        c.advance(1250.0)
+        c.set_gap(gap)
+        over.append(c.B / ic.gap_factor(gap)[0][-1] - 1)
+        for f in (c.pull, c.pull_band):
+            with pytest.raises(ValueError) as e:
+                f()
+            assert code_of(e.value) == "gapped_core.no_factor"
+        c.advance(0.0)
+        assert c.pull_band()[0] <= c.pull() <= c.pull_band()[1]
+        c = ic.GappedCore()
+        c.advance(1000.0)
+        c.set_gap(gap)
+        lo, hi = c.pull_band()
+        assert lo < c.pull() < hi
+    assert min(over) == pytest.approx(0.0027, abs=1e-4) and max(over) == pytest.approx(0.107, abs=1e-3)
+
+
+def test_the_factor_belongs_to_the_frame_and_to_the_magnitude():
+    """k at −B is k at B; the frames of the band's two ends have it, a path of 0.60 or 0.38 m has not; the two bands of the path length refuse another
+    frame, also with a k of its own; ``extrapolated`` from the loop's last point (0.991 T) on, both ways."""
+    for gap in ic.LD_GAP_PULL:
+        c = ic.GappedCore(gap=gap)
+        x, k = ic.gap_factor(gap)
+        b = 0.3 * x[2] + 0.7 * x[3]
+        assert c.factor(-b) == c.factor(b) == pytest.approx(0.3 * k[2] + 0.7 * k[3], rel=1e-12)
+    for le, ok in ((ic.LD_GAP_PATH, True), (0.56, True), (0.60, False), (0.38, False)):
+        c = ic.GappedCore(ic.CoreGeometry("x", 0.0016, le, ""), 1e-3)
+        c.advance(500.0)
+        if ok:
+            assert c.pull() > 0
+            continue
+        with pytest.raises(ValueError) as e:
+            c.pull()
+        assert code_of(e.value) == "gapped_core.no_factor"
+    for frame in (ic.CoreGeometry("own", 4e-4, 0.20, ""), ic.CoreGeometry("own", 0.0016, 0.60, "")):
+        c = ic.GappedCore(frame, 1e-3, k=1.0)
+        c.advance(500.0)
+        assert c.pull() > 0
+        for f in (c.pull_band, lambda: c.release_band(0.5 * c.pull())):
+            with pytest.raises(ValueError) as e:
+                f()
+            assert code_of(e.value) == "device.bad_parameter"
+    seen = []
+    for sign in (1, -1):
+        c = ic.GappedCore(gap=1e-3, k=1.0)
+        for NI in sign * np.linspace(1700.0, 2300.0, 121):
+            c.advance(NI)
+            assert c.extrapolated == (abs(c.B) > 0.991)
+            seen.append(abs(c.B))
+    assert min(abs(b - 0.991) for b in seen if b < 0.991) < 0.004 and min(b - 0.991 for b in seen if b > 0.991) < 0.004
+
+
+def test_the_gaps_asked_for_are_checked():
+    """A gap below 0 or not a number is refused by ``demagnetise`` as by the constructor, and the state stays; ``gap_factor`` knows the table's
+    gaps to rounding, refuses others by its code, and its arrays cannot be written to."""
+    c = ic.GappedCore(gap=1e-3)
+    c.advance(100.0)
+    B = c.B
+    for g in (-1e-3, float("nan"), float("inf")):
+        with pytest.raises(ValueError) as e:
+            c.demagnetise(g)
+        assert code_of(e.value) == "device.bad_parameter" and (c.gap, c.B) == (1e-3, B)
+    c.demagnetise(2e-3)
+    assert (c.gap, c.B, c.NI) == (2e-3, 0.0, 0.0)
+    a, b = ic.gap_factor(1e-4), ic.gap_factor(1e-4 * (1 + 1e-12))
+    assert a[0] is b[0] and a[1] is b[1]
+    for g in (3e-3, 0.0, 1.001e-4):
+        with pytest.raises(ValueError) as e:
+            ic.gap_factor(g)
+        assert code_of(e.value) == "gapped_core.no_factor"
+    for v in a:
+        with pytest.raises(ValueError):
+            v[0] = 0.0

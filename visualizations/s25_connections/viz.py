@@ -123,6 +123,11 @@ def _ohms(R: float) -> str:
     return f"{R:g} Ω"
 
 
+def _ohms_text(R: float):
+    """The same value in a sentence, in the reader's language."""
+    return T("{r:g} MΩ", r=R / 1e6) if R >= 1e6 else T("{r:g} kΩ", r=R / 1e3) if R >= 1e3 else T("{r:g} Ω", r=R)
+
+
 def _refusal(params: dict):
     s = B.Setup.of(params)
     r = B.place_refusal(s)
@@ -141,7 +146,7 @@ def _refusal(params: dict):
         T_f = part.hot_spot(P, B.T_AMB)
         if T_f > CP.PR02["T_film_max"]:
             return Refusal(T("{r} ({v}) would take {p:.3g} W at {u:.3g} V: its film would reach {t:.0f} °C, above the "
-                             "250 °C where its data sheet ends (rated 2 W)", r=name, v=_ohms(R), p=P, u=s.U, t=T_f),
+                             "250 °C where its data sheet ends (rated 2 W)", r=name, v=_ohms_text(R), p=P, u=s.U, t=T_f),
                            T("lower the supply voltage"))
     return None
 
@@ -310,7 +315,7 @@ class Simulation(BaseSimulation):
                         "°C", None,
                         T("{r} ({v}): {p:.3g} W (derated limit {pm:.3g} W), the film at {t:.1f} °C by the sheet's "
                           "75 K/W; with the sheet's ±5 % and ±250 ppm/K its resistance lies between {lo:.6g} and "
-                          "{hi:.6g} Ω at this power", r=name, v=_ohms(R), p=st["P"], pm=st["P_max"], t=st["T_film"],
+                          "{hi:.6g} Ω at this power", r=name, v=_ohms_text(R), p=st["P"], pm=st["P_max"], t=st["T_film"],
                           lo=lo, hi=hi), info=True)
         for key in ("VM", "AM"):
             if key in b.has:

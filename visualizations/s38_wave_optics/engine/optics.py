@@ -13,10 +13,11 @@
   estimated by a second model: of the order λ/b ≈ 3·10⁻³ of the field, near the slits' edges. The second method: the
   exact Rayleigh–Sommerfeld integral of the same boundary values with the engine's kernel
   (``core.optics.scalar.rs_kernel``) by composite Gauss–Legendre quadrature over each slit, at 81 points of the screen.
-* **Gratings** (``grating_orders``): the rigorous coupled-wave analysis (``core.optics.gratings.solve``, its default
-  window of orders; the aluminium lines at least −80…80: against a ±400 window their efficiencies change by at most
-  8.7·10⁻⁴ at the lasers' lines and 1.7·10⁻³ over the lamp's 400–700 nm, in p light, where the default window leaves
-  up to 9.9·10⁻³) of the plate's grooved face from the air, s and p; each order that leaves the plate's parallel back
+* **Gratings** (``grating_orders``): the rigorous coupled-wave analysis (``core.optics.gratings.solve``; the reliefs
+  with its default window, which the solver widens on its own estimate of the error; the aluminium lines with a stated
+  one, at least −80…80: against a ±400 window their efficiencies change by at most 8.7·10⁻⁴ at the lasers' lines and
+  1.7·10⁻³ over the lamp's 400–700 nm, in p light, where 20 orders beyond the propagating ones leave up to 9.9·10⁻³)
+  of the plate's grooved face from the air, s and p; each order that leaves the plate's parallel back
   face into the air is multiplied by that face's Fresnel transmission (``core.optics.interfaces.fresnel``) for its own
   angle and polarisation; an order with |mλ/d| ≥ 1 propagates in the glass but is totally reflected at the back face
   (trapped: not on the screen); the light the back face reflects (about 4 %) is not followed further. The scalar
@@ -256,8 +257,8 @@ def scalar_values(profile: str, lam_nm: float, m):
 
 
 def default_window(layers, d_um: float, lam_um: float, ng) -> tuple:
-    """``gratings.solve``'s default window of orders at normal incidence from the air, without solving: every order
-    that propagates in the largest real index of the media (the air, the glass, the layers' blocks) and
+    """The first window of orders ``gratings.solve`` tries by default, at normal incidence from the air, without solving:
+    every order that propagates in the largest real index of the media (the air, the glass, the layers' blocks) and
     ``gratings.MARGIN`` more on each side (its module docstring; a test compares it with ``solve``'s own)."""
     n_max = max([1.0, complex(ng).real] + [complex(n).real for Ly in layers for n in [Ly.background] +
                                             [b[2] for b in Ly.blocks]])
@@ -275,10 +276,10 @@ def grating_orders(grating: str, profile: str, lam_nm: float, estimate: bool = T
     d = kit.GRATINGS[grating]["d_um"]
     layers, ng = grating_layers(grating, profile, lam_nm)
     lam = lam_nm / 1000
-    # the aluminium lines' window: at least the orders −80…80 (E-GR's choice for a metal's lamellar edges: the default
-    # window of the propagating orders and 20 more leaves errors up to 9.9·10⁻³ against a ±400 window, in p light at 300
-    # lines/mm; at ±80 they are at most 8.7·10⁻⁴ at the lasers' lines and 1.7·10⁻³ over 400–700 nm: review R-S38 F6,
-    # its response_checks/truncation_400.py)
+    # the aluminium lines' window: at least the orders −80…80 (E-GR's choice for a metal's lamellar edges: a window of
+    # the propagating orders and 20 more leaves errors up to 9.9·10⁻³ against a ±400 window, in p light at 300 lines/mm;
+    # at ±80 they are at most 8.7·10⁻⁴ at the lasers' lines and 1.7·10⁻³ over 400–700 nm: review R-S38 F6, its
+    # response_checks/truncation_400.py)
     win = None
     if profile == "lines":
         lo0, hi0 = default_window(layers, d, lam, ng) if d > 50 else (0, 0)

@@ -353,6 +353,204 @@ def test_the_window_holds_every_propagating_order():
     assert G.solve([G.Layer(0.1, 2.0)], 10.0, 0.6328, 1.0, 1.5, 0.0, "s")["window"] == (-51, 51)
 
 
+# --- the default window's own estimate and its tolerance (step E-FIX) --------------------------------------------------
+def _al_lines(lam_nm):
+    """S38's aluminium lines: 100 nm thick over half the period on N-BK7, from the air."""
+    return G.lamellar(0.1, 0.5, Mt.index("al_rakic", lam_nm), 1.0, shift=0.25), Mt.index("schott_n_bk7", lam_nm)
+
+
+GOLD = np.sqrt(-44.9757 + 2.9524j)
+METALS = {  # name: (layers, period, wavelength, n_in, n_out, theta, pol); the old default's error there
+    "Al lines 300/mm, 650 nm, p": lambda: (_al_lines(650.0)[0], 10 / 3, 0.65, 1.0, _al_lines(650.0)[1], 0.0, "p"),  # 9.9e-3
+    "Al lines 600/mm, 450 nm, p": lambda: (_al_lines(450.0)[0], 10 / 6, 0.45, 1.0, _al_lines(450.0)[1], 0.0, "p"),  # 4.1e-3
+    "Granet's grating, p": lambda: (G.lamellar(1.0, 0.5, GOLD, 1.0), 1.0, 1.0, 1.0, GOLD, 30 * DEG, "p"),  # 4.6e-3
+    "Granet's grating, Littrow, s": lambda: (G.lamellar(1.0, 0.5, GOLD, 1.0), 1.0, 1.0, 1.0, GOLD, 30 * DEG, "s"),  # 4.7e-3
+    # review AB3-E-FIX F-1: 1.2e-2, 5.9e-3 and 4.5e-3 there; with one narrower window (+9) beside the first try the first
+    # two passed as converged, the third after one step with an error of 5.6e-3
+    "Ag on Ag, fill 0.4837, p": lambda: (G.lamellar(1.1059, 0.4837, 0.14 + 11.4j, 1.0), 1.7012, 1.55, 1.0, 0.14 + 11.4j, 0.2628, "p"),
+    "Cu on Cu, fill 7/11, p": lambda: (G.lamellar(0.1478, 7 / 11, 0.25 + 3.4j, 1.0), 0.4649, 0.65, 1.0, 0.25 + 3.4j, 0.0, "p"),
+    "Au on glass, fill 0.7296, p": lambda: (G.lamellar(0.0639, 0.7296, 0.18 + 3.4j, 1.0), 2.07, 0.63, 1.0, 1.5, 0.0, "p"),
+}
+
+
+def _farthest(r, ref):
+    lo, hi = r["window"]
+    return max(abs(G.order(r, m, side) - G.order(ref, m, side)) for m in range(lo, hi + 1) for side in "RT")
+
+
+@pytest.mark.parametrize("name", list(METALS))
+def test_the_default_window_meets_its_tolerance_on_metals(name):
+    """Against an explicit window of 501 orders (it moves by at most 3e-4 to one of 801): 20 orders beyond the propagating
+    ones, the default until this step, leave 4e-3 to 1.2e-2; the default now at most its tolerance, and its estimate is not
+    below the error (measured: errors 1e-5 to 4e-4, at most 0.38 of the estimates)."""
+    args = METALS[name]()
+    r, ref = G.solve(*args), G.solve(*args, orders=250)
+    lo, hi = r["window"]
+    prop = np.flatnonzero(ref["prop_r"] | ref["prop_t"])
+    p_lo, p_hi = min(0, int(ref["orders"][prop[0]])), max(0, int(ref["orders"][prop[-1]]))
+    old = G.solve(*args, orders=(p_lo - G.MARGIN, p_hi + G.MARGIN))
+    assert _farthest(old, ref) > 1.5 * G.TOLERANCE
+    assert r["converged"] is True and r["tolerance"] == G.TOLERANCE and 0 < r["truncation"] <= G.TOLERANCE
+    assert _farthest(r, ref) < min(G.TOLERANCE / 2, r["truncation"]) and hi - lo + 1 <= G.MAX_ORDERS
+    assert r["truncation_window"][0] > lo and r["truncation_window"][1] < hi
+
+
+def test_the_estimate_is_not_a_bound():
+    """Two metal gratings in p light whose error is above the estimate, against 501 orders. The fourth that review AB3-E-FIX
+    F-1 names (copper on glass) came back converged with an error of 3.0e-3 at an estimate of 5.9e-4; now 1.6e-3 at
+    1.5e-3, within the tolerance. The one of 460 random gratings (sources/gratings_2026-12-22.md §4.8) that is still
+    reported as converged with an error above the tolerance: 3.3e-3 at 1.9e-3. Where a better rule finds them, the texts
+    that name them (the module's docstring and validity, §4.8) are to be corrected with this test."""
+    cu = G.lamellar(0.5316, 0.1474, 0.25 + 3.4j, 1.0), 1.9908, 0.65, 1.0, 1.5, 0.0, "p"
+    r = G.solve(*cu)
+    assert r["converged"] and r["truncation"] < _farthest(r, G.solve(*cu, orders=250)) < G.TOLERANCE
+    au = G.lamellar(0.0934, 6 / 7, 0.5 + 2.2j, 1.0), 1.9767, 0.53, 1.0, 0.5 + 2.2j, 0.0, "p"
+    r = G.solve(*au)
+    assert r["converged"] and G.TOLERANCE < _farthest(r, G.solve(*au, orders=250)) < 2 * r["truncation"]
+
+
+def test_the_default_window_on_the_published_metal_grating():
+    """Granet's R0 in p light, 0.8484781: 0.8437 by the first window (42 orders), 0.8481 by the default now."""
+    args = METALS["Granet's grating, p"]()
+    assert abs(G.order(G.solve(*args), 0, "R") - 0.8484781) < 1e-3
+    fine = G.solve(*args, tol=1e-3)  # 400 orders: 2.3e-4 off at an estimate of 5.9e-4
+    assert fine["converged"] and fine["tolerance"] == 1e-3 and abs(G.order(fine, 0, "R") - 0.8484781) < 3.5e-4
+    assert fine["orders"].size > G.solve(*args)["orders"].size
+
+
+def test_where_the_first_window_is_enough_it_is_the_result_bit_for_bit(monkeypatch):
+    """Dielectric gratings in both polarisations, and S38's aluminium lines in s light: one narrower window more is
+    solved, the result is the first window's own; a structure without blocks is solved once and has no error."""
+    seen, limit = [], G._limit
+    monkeypatch.setattr(G, "_limit", lambda *a: seen.append(a[7:9]) or limit(*a))
+    ng = Mt.index("schott_n_bk7", 632.8)
+    lay, nb = _al_lines(632.8)
+    for args, window in (((G.sinusoidal(0.6, 1.5, 1.0, 8), 10.0, 0.6328, 1.0, 1.5, 0.0, "s"), (-43, 43)),
+                         ((G.sinusoidal(0.6, ng, 1.0, 8), 10 / 3, 0.6328, 1.0, ng, 0.0, "p"), (-27, 27)),
+                         ((G.lamellar(0.6, 0.5, 1.5, 1.0), 1.0, 0.6, 1.0, 1.5, 0.2, "p"), None),
+                         ((lay, 10 / 3, 0.6328, 1.0, nb, 0.0, "s"), (-27, 27))):
+        seen.clear()
+        r = G.solve(*args)
+        assert len(seen) == 2 and r["window"] == seen[0] and window in (None, r["window"])
+        assert r["truncation_window"] == seen[1] == (seen[0][0] + 11, seen[0][1] - 11)
+        assert r["converged"] and r["truncation"] <= G.TOLERANCE
+        e = G.solve(*args, orders=r["window"])
+        assert all(np.array_equal(r[k], e[k]) for k in ("orders", "kx", "R", "T", "r", "t")) and r["A"] == e["A"]
+    seen.clear()
+    r = G.solve([G.Layer(0.1, 2.0), G.Layer(0.2, 1.5, ((0.1, 0.4, 1.5),))], 10.0, 0.6328, 1.0, 1.5, 0.3, "p")
+    assert len(seen) == 1 and r["truncation"] == 0.0 and r["truncation_window"] is None and r["converged"] is True
+
+
+def test_an_explicit_window_is_taken_as_given():
+    """No key more than before, and its estimate as before: the change against a window cut by an eighth on each side."""
+    args = METALS["Granet's grating, p"]()
+    r = G.solve(*args, orders=24, estimate=True)
+    assert r["window"] == (-24, 24) and r["truncation_window"] == (-18, 18)
+    assert not {"converged", "tolerance"} & set(r) and "truncation" not in G.solve(*args, orders=24)
+    b = G.solve(*args, orders=18)
+    assert r["truncation"] == max(np.max(np.abs(r[k][6:-6] - b[k])) for k in "RT")
+
+
+def test_a_default_window_at_its_cap_says_that_it_did_not_converge(monkeypatch):
+    args = METALS["Granet's grating, p"]()
+    monkeypatch.setattr(G, "MAX_ORDERS", 120)
+    r = G.solve(*args, tol=1e-5)
+    lo, hi = r["window"]
+    assert 100 < hi - lo + 1 <= 120 and r["converged"] is False and r["truncation"] > 1e-5 and r["tolerance"] == 1e-5
+    assert np.array_equal(r["R"], G.solve(*args, orders=(lo, hi))["R"])  # the best one computed
+    monkeypatch.setattr(G, "MAX_ORDERS", 30)  # a first window that holds more is not widened, and says so
+    r = G.solve(*args)
+    assert r["orders"].size == 42 and r["converged"] is False and r["truncation"] > G.TOLERANCE
+    for bad in (0, -1e-3, math.nan, math.inf, "1e-3"):
+        with pytest.raises(ValueError, match="tol"):
+            G.solve(*args, tol=bad)
+    with pytest.raises(ValueError, match="tol"):  # an explicit window has no tolerance
+        G.solve(*args, orders=30, tol=1e-3)
+
+
+def test_an_unconverged_result_holds_the_most_orders_allowed():
+    """The last step goes to the cap itself (review AB3-E-FIX F-3: a grating that wanted more stopped at 336 of 401)."""
+    args = METALS["Granet's grating, p"]()
+    r = G.solve(*args, tol=1e-5)
+    assert r["converged"] is False and r["orders"].size in (G.MAX_ORDERS - 1, G.MAX_ORDERS)
+
+
+def test_metals_in_p_light_are_compared_with_more_windows(monkeypatch):
+    """Where an index absorbs (the ridges', or the metal's under a dielectric relief) and the light is p, the first try is
+    compared with +7, +9 and +14, elsewhere with +9."""
+    seen, limit = [], G._limit
+    monkeypatch.setattr(G, "_limit", lambda *a: seen.append(a[7:9]) or limit(*a))
+    al, glass = 1.4 + 7.6j, 1.5
+    for ridge, below, pol, checks in ((al, glass, "p", (7, 9, 14)), (glass, al, "p", (7, 9, 14)), (glass, glass, "p", (9,)),
+                                      (3.5 + 1e-3j, glass, "p", (9,)), (al, al, "s", (9,))):
+        seen.clear()
+        r = G.solve(G.lamellar(0.2, 0.4, ridge, 1.0), 1.0, 0.63, 1.0, below, 0.1, pol, tol=1e9)
+        lo, hi = seen[0]
+        assert seen == [(lo, hi)] + [(lo + G.MARGIN - c, hi - G.MARGIN + c) for c in checks], (ridge, below, pol)
+        assert r["window"] == (lo, hi) and r["truncation_window"] == seen[-1]
+
+
+PLAIN, METAL = G.LOOK_BACK["plain"], G.LOOK_BACK["metal"]
+
+
+def _model_run(value, seen):
+    """A model of ``_limit``: one efficiency, ``value(N, outermost order)``."""
+    def run(lo, hi):
+        seen.append((lo, hi))
+        R = np.zeros(hi - lo + 1)
+        R[-lo] = value(hi - lo + 1, hi)
+        return {"orders": np.arange(lo, hi + 1), "R": R, "T": np.zeros(hi - lo + 1), "window": (lo, hi)}
+    return run
+
+
+def test_the_estimate_is_the_error_of_a_law_and_no_accident_hides_it():
+    """On models whose error is known. A law C/N (p) or C/N^2 (s): the estimate is the error left (for a metal 1.5 times
+    it). A quantity that swings with the parity of the outermost order: the windows' parities differ, so the swing is seen.
+    Two neighbouring windows that agree by accident: the windows before them still tell."""
+    for rate in (1, 2):
+        seen = []
+        r = G._widened(_model_run(lambda N, M: 0.5 + 40.0 ** rate * 1e-2 / N ** rate, seen), -3, 3, rate, 1.2e-3, PLAIN, False)
+        N = r["orders"].size
+        assert r["converged"] and r["truncation"] == pytest.approx(40.0 ** rate * 1e-2 / N ** rate, rel=1e-6)
+        assert N == (401 if rate == 1 else 169), seen
+        sizes = [hi - lo + 1 for lo, hi in seen]
+        steps = [b / a for a, b in zip([47] + sizes[2:], sizes[2:])]
+        assert sizes[:2] == [47, 25] and all(1.4 < q < 1.6 for q in steps[:-1]) and 1.4 < steps[-1] < 1.8
+        tops = [seen[1][1], seen[0][1]] + [hi for lo, hi in seen[2:] if hi - lo + 1 < G.MAX_ORDERS]
+        assert all((a + b) % 2 == 1 for a, b in zip(tops, tops[1:])), tops
+    swing = G._widened(_model_run(lambda N, M: 0.5 + (0.01 if M % 2 else -0.01), []), -3, 3, 1, 1e-3, PLAIN, False)
+    assert not swing["converged"] and swing["truncation"] > 0.01
+    # the third window gives the first's value by accident, and the fifth the fourth's: the ones before them differ
+    seen = []
+    values = iter([0.52, 0.50, 0.52, 0.5005, 0.5005, 0.5005])
+    r = G._widened(_model_run(lambda N, M: next(values), seen), -3, 3, 1, 2e-3, PLAIN, False)
+    assert len(seen) == 6 and r["converged"] and r["truncation"] == 0.0
+    # the same in a metal's way: the estimate is 1.5 times the law's error, the window four before still tells
+    r = G._widened(_model_run(lambda N, M: 0.5 + 0.4 / N, []), -3, 3, 1, 1e9, METAL, False)
+    assert r["truncation"] == pytest.approx(1.5 * 0.4 / 47, rel=1e-6)
+    seen, values = [], iter([0.52, 0.5, 0.5, 0.5] + [0.52] * 9)
+    r = G._widened(_model_run(lambda N, M: next(values), seen), -3, 3, 1, 1e-3, METAL, False)
+    assert len(seen) == 8 and r["converged"]  # +14, the last of the 0.5, is out of sight only at the fifth window
+
+
+def test_a_swing_that_hides_from_one_window_is_seen_by_three():
+    """A metal's efficiencies swing about their limit as sin(pi f m + phase) / N with the window's outermost order m, f
+    the fill (a model; review AB3-E-FIX F-1). Beside one narrower window the first try hides such a swing for a quarter
+    of the fills and phases (the error left is above the estimate), at most fills for some phase many times over;
+    beside the three of a metal's first try, with their factor, for none of these fills but the smallest, whose swing is
+    slower than the windows' differences. An estimate, not a bound: a finer scan of the model finds 1.9 times the
+    estimate near the fill 0.94 and 5.5 times at 0.02."""
+    def ratio(f, phase, look):
+        def value(N, M):
+            return 0.5 + 0.4 * math.sin(math.pi * f * M + phase) / N
+        r = G._widened(_model_run(value, []), -3, 3, 1, 1e9, look, False)
+        return abs(r["R"][-r["window"][0]] - 0.5) / max(r["truncation"], 1e-30)
+    fills, phases = np.arange(1, 40) / 40, np.linspace(0, math.pi, 60, endpoint=False)
+    plain, metal = (np.array([[ratio(f, p, look) for p in phases] for f in fills]) for look in (PLAIN, METAL))
+    assert np.mean(plain > 1) > 0.2 and np.median(plain.max(1)) > 10
+    assert metal[1:].max() < 1 < metal[0].max()
+
+
 # --- refusals --------------------------------------------------------------------------------------------------------
 def test_refusals(monkeypatch):
     with pytest.raises(ValueError) as e:

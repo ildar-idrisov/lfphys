@@ -31,7 +31,11 @@ and third-order optics of the same centred systems the core traces exactly — t
   paraxial focus meets the paraxial plane at u' LSA, and LSA = S_I rho^2 / (2 n' u'^2)). Checked against the exact
   rays of ``core.optics.rays``: every coefficient by the small-aperture and small-field limit of real rays agrees to
   < 1e-9 (tests).
-"""
+
+**Flat boundaries, exactly** (AB3, design ``sources/explore_AB3_2026-12-25_design.md`` §S35.4; angles here in degrees,
+as their arguments' names say; no small angles): ``lateral_shift``, a ray through a plate with parallel faces;
+``apparent_depth``, where a point under a flat surface is seen: narrow pencils of rays at an angle cross in two
+places, the tangential and the sagittal image (Coddington's equations at a plane). """
 
 from __future__ import annotations
 
@@ -39,6 +43,7 @@ import math
 
 import numpy as np
 
+from lfphys.codes import coded
 from lfphys.core.optics import rays as _rays
 from lfphys.i18n import T
 
@@ -48,9 +53,11 @@ ABOUT = {
     "statement": T("A ray is a height and an angle; free space, a thin lens and refraction at an interface are 2×2 "
                    "matrices; the lens formula 1/s + 1/s' = 1/f. For a system of real lenses: the focal lengths, "
                    "the focal, principal and nodal points, the paraxial image and its magnification, Gullstrand's "
-                   "thick-lens formula and the thin lens's lensmaker formula, Seidel's third-order aberration sums."),
+                   "thick-lens formula and the thin lens's lensmaker formula, Seidel's third-order aberration sums. At "
+                   "flat boundaries: the lateral shift by a plate and the apparent depth of a point seen at an angle."),
     "validity": T("sizes ≫ λ (no diffraction); the matrices: small angles (paraxiality); Seidel's sums: the third "
-                  "order in the aperture and the field"),
+                  "order in the aperture and the field; the lateral shift: any angle; the apparent depth: any angle, a "
+                  "pupil small against the distance"),
     "basis": [T("Born & Wolf, Principles of Optics, ch. 3–4"),
               T("Seidel's sums in the form used by Welford (Aberrations of Optical Systems, 1986) and by rayoptics "
                 "(parax/thirdorder.py); every coefficient verified against exact rays")],
@@ -63,6 +70,52 @@ ABOUT = {
 def snell(n1: float, n2: float, theta1: float) -> float | None:
     s = n1 * math.sin(theta1) / n2
     return math.asin(s) if abs(s) <= 1 else None  # None: total internal reflection
+
+
+def _refracted(n_from: float, n_to: float, alpha_deg: float) -> tuple[float, float]:
+    """(alpha, gamma) in radians: the incidence and the refracted angle behind a flat boundary; refused from the
+    critical angle on (at it, to round-off, the refracted ray runs along the boundary)."""
+    if not (0 < n_from < math.inf and 0 < n_to < math.inf and 0.0 <= alpha_deg < 90.0):
+        raise coded(ValueError(T("finite indices > 0 and an angle of incidence from 0 to below 90° are needed (given: "
+                                 "{alpha}°)", alpha=float(alpha_deg))), "refraction.bad_input")
+    a = math.radians(alpha_deg)
+    g = snell(n_from, n_to, a)
+    if g is None or math.cos(g) < 1e-7:
+        raise coded(ValueError(T("at {alpha}° the light is totally reflected: no refracted ray",
+                                 alpha=float(alpha_deg))), "refraction.total_reflection")
+    return a, g
+
+
+def lateral_shift(n: float, t: float, alpha_deg: float) -> float:
+    """The distance between a ray's straight continuation and the ray that has gone through a plate of thickness ``t``
+    with parallel faces, of index ``n`` relative to its surroundings, at the incidence ``alpha_deg`` (degrees): t
+    sin(alpha - gamma) / cos gamma, sin gamma = sin alpha / n (t's unit; exact at any angle; negative for n < 1: to
+    the other side)."""
+    if not (t >= 0 and math.isfinite(t)):
+        raise coded(ValueError(T("a finite thickness t ≥ 0 is needed")), "refraction.bad_input")
+    a, g = _refracted(1.0, n, alpha_deg)
+    return t * math.sin(a - g) / math.cos(g)
+
+
+def apparent_depth(H: float, n1: float, n2: float, theta_deg: float) -> tuple[float, float, float]:
+    """Where an eye in a medium of index ``n2`` sees a point at the depth ``H`` below the flat surface of a medium
+    ``n1``, along a ray that leaves the surface at ``theta_deg`` (degrees, in n2, from the normal): (tangential,
+    sagittal, offset), the depths below the surface (H's unit) of the two places where narrow pencils of the rays,
+    produced backwards, cross, and the sideways shift of the tangential one from the point towards the eye.
+
+    With n = n1 / n2 and sin alpha = sin theta / n the angle in n1: the tangential image (rays spread in the plane of
+    incidence: two eyes one above the other) at H cos^3 theta / (n cos^3 alpha), offset H tan alpha - tangential tan
+    theta; the sagittal one (rays spread across it: two eyes side by side) at H tan alpha / tan theta on the normal
+    through the point (offset 0). Both are H / n at 0 degrees, the school's formula. Exact at any angle for a pupil
+    small against the distance; seen from the denser medium (n2 > n1) below the critical angle."""
+    if not (H > 0 and math.isfinite(H)):
+        raise coded(ValueError(T("a finite depth H > 0 is needed")), "refraction.bad_input")
+    th, al = _refracted(n2, n1, theta_deg)
+    n = n1 / n2
+    if th == 0.0:
+        return H / n, H / n, 0.0
+    tang = H * math.cos(th) ** 3 / (n * math.cos(al) ** 3)
+    return tang, H * math.tan(al) / math.tan(th), H * math.tan(al) - tang * math.tan(th)
 
 
 def free(d: float) -> np.ndarray:

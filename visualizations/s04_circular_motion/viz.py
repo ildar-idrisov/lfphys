@@ -174,7 +174,7 @@ class Simulation(BaseSimulation):
             xs, ys = np.array(xs), np.array(ys)
             k = float(xs @ ys / (xs @ xs))
             q = ys / xs
-            return {"value": k, "unit": "", "label": T("slope of m·4π²r/T² against m·g·r/h"),
+            return {"value": k, "unit": "", "label": T("slope on this bench (the first turns)"),
                     "how": T("computed by the engine: the light gate's first period (the second turn) on {n:d} of the "
                              "{N:d} set-ups (on the others the ball's second pass misses the beam), with r the paper "
                              "circle's radius and h the cone's height when the gate reads: the line through the origin "
@@ -826,7 +826,7 @@ VIZ = {
                    {"system": "AQA-7408", "section": "3.6.1.1"}],
     # the same topic at the bench of oscillations (AB4 design §1.1, §9 Q7: S12 ↔ S04): the planned id until
     # s12_oscillations lands (the integrator then names its folder here and in s12's own list)
-    "related": ["S12", "s12_oscillations"],
+    "related": ["S12", "s12_oscillations", "s30_ampere_force"],
     # Watch: «turns» (the steel ball's 20 turns), «wood» (the same with the wooden ball) and «cut» (the thread cut at
     # the four marks, one world each). The captions' numbers are the recordings' own (tests/test_s04_circular_motion.py)
     "recordings": [

@@ -21,15 +21,24 @@
 //    pose (each sign, scale and direction pinned by a number), and their absence from the circuit's bookkeeping; after
 //    review AB4-FS5: the placement over the bodies' travels, a turning magnet, a block of sheaves, a dimension and the
 //    lever's hole numbers, felt and masses standing on a block, and what each body's drawing says (bodyView: every
-//    text, arrow, glyph and colour role) and how its items are painted (paintItems on a recording context).
+//    text, arrow, glyph and colour role) and how its items are painted (paintItems on a recording context);
+//  - AB3 step F-S6 (design lfphys/sources/explore_AB3_2026-12-25_design.md, S29 and S30): the magnet and force benches'
+//    bodies — bar magnets of rectangular section, a balance, a compass needle, iron and other solids in section, a wire
+//    along its length and seen along itself, the swing, a turnable loop, a motor's armature and commutator, arrows to
+//    scale with their legend, a hoist's drum, unequal discs — each sign, factor and unit pinned by a number worked out
+//    by hand, the forces' directions by I dl × B; after review AB3-fs6: a pose that is not a number refused, the
+//    commutator's signs at either end of the shaft, the needle's band, and the canvas code (createSchematic) on a
+//    recording context.
 // Run from visualizations/: node --test player/js/tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { setCatalogue } from "../i18n.js";
 import { arrowSign, compose, coreSegments, designator, displayText, earthNode, endName, frameOf, groups, KINDS, niceBar, nodesOf, partPaths,
          partProblems, pinsOf, placement, rheostatGeometry, siText, switch2Geometry, switchPos, transformerGeometry, widthOf, wireCurrents,
          BODY_KINDS, bodyGeometry, circulationMark, dirOf, isBody, majorStep, perp, ropeGeometry, topFlow,
-         bodyExtent, bodyPoses, bodyView, drawOrder, frameBodies, lengthText, paintItems, qtyText, turn } from "../schematic.js";
+         bodyExtent, bodyPoses, bodyView, drawOrder, frameBodies, lengthText, paintItems, qtyText, turn,
+         arrowTo, createSchematic, dirText, layerOf, onWire, SOLIDS, vectorLegend } from "../schematic.js";
 import { columns, divText, onGrid, sampleIndexAt, step125, sweepWindow, yOf } from "../scope.js";
 
 setCatalogue("en", {});
@@ -1106,4 +1115,769 @@ test("P-31: a light gate across a tube's end; a coil's terminals with their text
   assert.ok(nameAt({})[1] < 0 && nameAt({ name_side: "leads" })[1] > 0, "the name away from the leads, or on their side");
   close(nameAt({})[1], -nameAt({ name_side: "leads" })[1], 1e-9, "as far from the winding");
   assert.ok(!bodyView(IND.parts[0], bodyGeometry(compose(IND), {}, MM).get("L")).items.some((q) => q.k === "circle"), "none without ends");
+});
+
+// --- AB3 step F-S6: the magnet and force benches' bodies (S29, S30) ------------------------------------------------------
+// one grid unit a px and 1000 px a metre, as above: a millimetre is a px; the arrows 1 px per 1 mN, per 10 mN/m, per mT
+const SC6 = { m: 1000, F: 1000, f: 100, B: 1000 };
+const bench = (parts, points = {}) => compose({ points: { o: [0, 0], ...points }, parts: Array.isArray(parts) ? parts : [parts], scale: SC6 });
+// a bench's geometry and one part's view in a state
+const seen = (parts, state = {}, id = null, ctx = {}, points = {}) => {
+  const L = bench(parts, points), G = bodyGeometry(L, state, MM), p = L.parts.find((q) => q.id === (id || L.parts[L.parts.length - 1].id));
+  return { L, G, g: G.get(p.id), V: bodyView(p, G.get(p.id), ctx) };
+};
+const refused = (parts, rx, points) => assert.throws(() => bench(parts, points), rx);
+const said = (V) => V.recs[0].text;
+const marksOf = (V) => V.items.filter((q) => q.k === "mark").map((q) => q.into);
+// the force on a wire seen along itself in a field to the right, up positive: ⊙ (into −1) × right = up, ⊗ (1): down
+const forceUp = (into) => -into;
+const middle = (pts) => [pts.reduce((s, q) => s + q[0], 0) / pts.length, pts.reduce((s, q) => s + q[1], 0) / pts.length];
+const BAR = { id: "M", kind: "magnet", at: "o", length_m: 0.06, width_m: 0.015, depth_m: 0.006 };
+const BAL = { id: "S", kind: "balance", at: "o", width_m: 0.18, height_m: 0.07, housing_m: 0.04, pan_d_m: 0.12, max_g: 200, division_g: 0.01 };
+const NDL = { id: "K", kind: "needle", at: "o", length_m: 0.05, width_m: 0.007, scale_r_m: 0.04, step_deg: 2 };
+const UC = { id: "U", kind: "solid", at: "o", material: "iron", u_m: { width: 0.1, height: 0.06, wall: 0.02, base: 0.01 } };
+const WL = { id: "W", kind: "conductor", at: "o", length_m: 0.2, d_m: 0.001 };
+const WS = { id: "W", kind: "conductor", view: "section", at: "o", d_m: 0.004, into: 1 };
+const LP = { id: "Lp", kind: "loop", at: "o", width_m: 0.08, d_m: 0.002 };
+const AR = { id: "A", kind: "armature", at: "o", width_m: 0.06, thick_m: 0.02, side_r_m: 0.022, side_m: [0.01, 0.012], shaft_r_m: 0.003 };
+const CO = { id: "C", kind: "commutator", at: "o", radius_m: 0.01, ring_m: 0.003, dead_deg: 10, brush_m: [0.006, 0.004] };
+
+test("F-S6: the bodies have no pins; the motor is a two-terminal element; a body's own layer", () => {
+  for (const k of ["balance", "needle", "solid", "conductor", "loop", "armature", "commutator", "vector"]) {
+    assert.deepEqual(KINDS[k], [], k); assert.ok(BODY_KINDS[k] && isBody({ kind: k }), k);
+  }
+  assert.deepEqual(KINDS.motor, ["from", "to"]); assert.ok(!isBody({ kind: "motor" }));
+  const L = compose({ points: { a: [0, 0], b: [4, 0] }, parts: [{ id: "Mo", kind: "motor", from: "a", to: "b" }, { id: "B", kind: "dc_source", from: "a", to: "b" }], wires: [] });
+  assert.deepEqual(nodesOf(L, { Mo: ["x", "0"], B: ["x", "0"] }).problems, []);
+  assert.deepEqual(partPaths(L.parts[0], { Mo: -0.3 }), [{ sub: "", a: "a", b: "b", i: -0.3 }]);
+  const W = bench([WS]);
+  assert.deepEqual(nodesOf(W, {}).problems, [], "a wire's section is no element of a circuit");
+  // supports and what they carry, the needle, the wire over it, the arrows on top; a wire under the needle by its layer
+  const kinds = (ps) => drawOrder(ps).map((p) => p.kind);
+  assert.deepEqual(kinds([{ kind: "vector" }, { kind: "conductor" }, { kind: "magnet" }, { kind: "needle" }, { kind: "solid" }, { kind: "balance" }]),
+                   ["solid", "balance", "needle", "conductor", "magnet", "vector"]);
+  assert.deepEqual(kinds([{ kind: "conductor", layer: 0.5 }, { kind: "needle" }]), ["conductor", "needle"]);
+  assert.equal(layerOf({ kind: "conductor", layer: 0 }), 0, "a layer 0 is a layer");
+});
+
+test("F-S6: the settings refused when they cannot be drawn", () => {
+  // the bar magnet
+  refused({ ...BAR, diameter_m: 0.01 }, /round \(diameter_m\) or rectangular \(width_m\), not both/);
+  refused({ ...BAR, stack: 1.5 }, /stack is 1\.5, not a count/); refused({ ...BAR, stack: 0 }, /stack is 0/);
+  refused({ id: "M", kind: "magnet", at: "o", length_m: 0.02, diameter_m: 0.01, stack: 2 }, /stack is of rectangular magnets/);
+  refused({ ...BAR, end_on: true }, /seen end-on: a cylinder/);
+  refused({ ...BAR, on: "o" }, /placed by one of in, at, on/); refused({ ...BAR, at: undefined }, /placed by one of/);
+  refused({ id: "M", kind: "magnet", at: "o", face: "Z", face_m: [0.05, 0.02] }, /face is Z, not N or S/);
+  refused({ id: "M", kind: "magnet", at: "o", face: "N", face_m: [0.05] }, /face_m is not \[across, up\]/);
+  refused({ id: "M", kind: "magnet", at: "o", face: "N", face_m: [0.05, 0] }, /face_m is not/);
+  // a bar in a round or square bore: its section's diagonal decides (15 × 6 mm: 16.16 mm)
+  const coil = (bore) => ({ id: "L", kind: "coil", from: "t1", to: "t2", at: "o", axis: 0, length_m: 0.07, bore_m: bore, outer_m: 0.09, sense: 1 }), T = { t1: [-60, 80], t2: [60, 80] };
+  const inL = { ...BAR, at: undefined, in: "L" };
+  refused([coil(0.0161), inL], /section 0\.015 m by 0\.006 m\) does not fit L's bore 0\.0161/, T);
+  assert.doesNotThrow(() => bench([coil(0.0162), inL], T));
+  // an anchor's displacement
+  refused({ ...BAR, at: { part: "S", anchor: "pan", offset_m: 0.1 } }, /refers to S/);
+  refused([BAL, { ...BAR, at: { part: "S", anchor: "pan", offset_m: 0.1 } }], /offset_m is not \[x, y\]/);
+  // the balance, the needle's scale
+  refused({ ...BAL, housing_m: 0.07 }, /housing 0\.07 m is not below its pan's top 0\.07/); refused({ ...BAL, max_g: undefined }, /max_g/);
+  refused({ ...NDL, step_deg: 7 }, /step 7°, numbers every 30°\) does not divide the circle/); refused({ ...NDL, step_deg: 4 }, /does not divide/);
+  refused({ ...NDL, major_deg: 50, step_deg: 10 }, /does not divide/); refused({ ...NDL, length_m: 0.081 }, /reaches over its scale/);
+  refused({ ...NDL, travel_rad: [0, 1] }, /needs no travel/); refused({ ...CO, travel_rad: [0, 1] }, /needs no travel/);
+  // the solids
+  refused({ ...UC, material: "lead" }, /material is lead, not one of iron, wood/); refused({ ...UC, size_m: [0.1, 0.1] }, /a rectangle \(size_m\) or a U/);
+  refused({ ...UC, u_m: undefined }, /a rectangle \(size_m\) or a U/); refused({ ...UC, u_m: { ...UC.u_m, wall: 0.05 } }, /leaves no opening/);
+  refused({ ...UC, u_m: { ...UC.u_m, base: 0.06 } }, /leaves no opening/); refused({ ...UC, u_m: undefined, size_m: [0.1, 0] }, /size_m is not/);
+  refused([coil(0.03), { ...UC, at: undefined, in: "L" }], /a rectangle \(size_m\), not a U/, T);
+  refused([coil(0.03), { id: "Fe", kind: "solid", in: "L", material: "iron", size_m: [0.1, 0.03] }], /does not fit L's bore 0\.03/, T);
+  refused([BAL, { id: "Fe", kind: "solid", in: "S", material: "iron", size_m: [0.1, 0.03] }], /not a coil/);
+  // the wires
+  refused({ ...WS, into: undefined }, /into must be 1 .* or −1/); refused({ ...WS, into: 2 }, /into must be 1/); refused({ ...WS, view: "side" }, /view is side/);
+  refused({ ...WS, pivot: "o" }, /placed by one of at, pivot/); refused({ ...WS, at: undefined, pivot: "o" }, /strand_m/);
+  const bow = (b) => () => bodyGeometry(bench(WL), { W: { bow: b } }, MM);
+  assert.throws(bow({ x: [0, 0.01], w: [0] }), /bow is not \{x/); assert.throws(bow({ x: [0.01, 0], w: [0, 0] }), /out of order/);
+  assert.throws(bow({ x: [0, 0.2], w: [0, 0] }), /x is counted from its middle/, "x from a clamp, not from the middle");
+  assert.throws(bow({ x: [0, NaN], w: [0, 0] }), /bow is not/);
+  refused({ ...LP, view: "left" }, /view is left/); refused({ ...LP, view: "front" }, /height_m/);
+  // the motor
+  refused({ ...AR, side_m: [0.04, 0.01] }, /run into its shaft/); refused({ ...AR, side_m: 0.01 }, /side_m is not/);
+  refused({ ...CO, dead_deg: 90 }, /leave no halves/); refused({ ...CO, ring_m: 0.01 }, /not thinner/); refused({ ...CO, brush_m: 0.01 }, /brush_m is not/);
+  // the arrows
+  refused({ id: "F", kind: "vector", quantity: "E", at: "o" }, /quantity is E, not one of F, f, B/);
+  assert.throws(() => compose({ points: { o: [0, 0] }, scale: { m: 1000 }, parts: [{ id: "F", kind: "vector", quantity: "F", at: "o" }] }), /needs the layout's scale\.F \(grid units per N\)/);
+  refused([WL, { id: "F", kind: "vector", quantity: "f", on: "W", x_m: [0.11] }], /not places on W/);
+  refused([WS, { id: "F", kind: "vector", quantity: "f", on: "W", x_m: [0] }], /not a conductor drawn along its length/);
+  refused({ id: "F", kind: "vector", quantity: "F", at: "o", travel_v: [1, 2] }, /travel_v must be two vectors/);
+  assert.throws(() => seen({ id: "F", kind: "vector", quantity: "F", at: "o" }, { F: { v: 0.1 } }), /v is not one vector/);
+  assert.throws(() => seen([WL, { id: "F", kind: "vector", quantity: "f", on: "W", x_m: [0, 0.05] }], { F: { v: [[0, 1]] } }), /v is not 2 vectors/);
+  // the set of unequal discs, a rope's drum
+  const D = { id: "D", kind: "masses", hang: "o", disc_d_m: 0.02, disc_t_m: 0.004, rod_m: 0.05 };
+  refused({ ...D, n: 1, discs: [{ mass_g: 5, t_m: 0.003, d_m: 0.02 }] }, /in place of n and mass_g/); refused({ ...D, discs: [{ mass_g: 5, t_m: 0.003 }] }, /in place of n/);
+  refused({ ...D, discs: Array(7).fill({ mass_g: 5, t_m: 0.007, d_m: 0.02 }) }, /do not fit its rod/);
+  const P = { id: "P", kind: "pulley", at: "o", radius_m: 0.02 }, pts = { q: [100, 0], r: [-100, 0] };
+  refused([P, { id: "R", kind: "rope", path: ["r", { pulley: "P", turn: "cw", wound: true }, "q"] }], /wound on P at its end only/, pts);
+  refused([P, { id: "R", kind: "rope", path: [{ pulley: "P", turn: "cw", wound: "yes" }, "q"] }], /must end at a point/, pts);
+});
+
+test("F-S6: a bar magnet — its place, orientation, poles and stack; standing on a surface; an anchor's displacement", () => {
+  const G = (p, st) => seen(p, st).g;
+  let g = G(BAR);
+  assert.deepEqual([g.half, g.rad, g.stack], [30, 7.5, 1]); near(g.north, [30, 0], 1e-12, "60 mm along the axis: its N end 30 mm right"); near(g.south, [-30, 0], 1e-12, "S left");
+  near(g.anchors.top, [0, -7.5], 1e-12, "top"); near(g.anchors.bottom, [0, 7.5], 1e-12, "bottom");
+  near(G({ ...BAR, north: -1 }).north, [-30, 0], 1e-12, "north −1: turned round");
+  g = G({ ...BAR, axis: 90 }); near(g.north, [0, -30], 1e-12, "axis 90°: N up"); near(g.anchors.top, [0, -30], 1e-12, "its top is its end");
+  near(G({ ...BAR, axis: -90 }).north, [0, 30], 1e-12, "axis −90°: N down");
+  // three magnets in a row: 180 mm; moved by the state's d (right, up) from its point
+  g = G({ ...BAR, stack: 3 }, { M: { d: [0.01, 0.02] } });
+  assert.equal(g.half, 90); near(g.C, [10, -20], 1e-12, "d: 10 mm right, 20 mm up"); near(g.north, [100, -20], 1e-12, "the row's N end");
+  // on a balance: the pan's top 70 mm over the table; lying, upright, at 30°
+  const on = { ...BAR, at: undefined, on: { part: "S", anchor: "pan" } }, s = Math.sin(Math.PI / 6), c = Math.cos(Math.PI / 6);
+  near(seen([BAL, on]).g.C, [0, -77.5], 1e-12, "lying: its axis 7.5 mm above the pan"); near(seen([BAL, { ...on, axis: 90 }]).g.C, [0, -100], 1e-12, "standing on its end: 30 mm above");
+  near(seen([BAL, { ...on, axis: 30 }]).g.C, [0, -(70 + 30 * s + 7.5 * c)], 1e-12, "tilted: on its lowest corner");
+  near(seen([BAL, { ...on, on: { part: "S", anchor: "pan", offset_m: [0.02, 0.005] } }]).g.C, [20, -82.5], 1e-12, "offset_m: 20 mm right, 5 mm up");
+  const two = [BAL, { ...on, id: "M1" }, { ...on, on: { part: "M1", anchor: "top" } }];
+  near(seen(two).g.C, [0, -92.5], 1e-12, "a magnet on a magnet");
+  // a slab seen along its axis: 50 × 20 mm on the pan
+  const slab = { id: "M", kind: "magnet", on: { part: "S", anchor: "pan" }, face: "N", face_m: [0.05, 0.02], depth_m: 0.01 };
+  assert.deepEqual(boxOf(seen([BAL, slab]).g.ext), [-25, -90, 25, -70]);
+  // in a coil: along its axis by z
+  const T = { t1: [-60, 80], t2: [60, 80] }, coil = { ...IND.parts[0], at: "o" };
+  near(seen([coil, { ...BAR, at: undefined, in: "L" }], { M: { z: 0.02 } }, "M", {}, T).g.north, [50, 0], 1e-12, "in the coil, z 20 mm");
+  // its travel: a z (two numbers) or a displacement (two pairs)
+  assert.deepEqual(bodyExtent(bench({ ...BAR, travel_m: [-0.1, 0.2] })).map(Math.round), [-130, -7, 230, 8]);
+  assert.deepEqual(bodyExtent(bench({ ...BAR, travel_m: [[0, 0], [0.05, 0.1]] })).map((x) => Math.round(2 * x) / 2), [-30, -107.5, 80, 7.5]);
+});
+
+test("F-S6: what a bar magnet's drawing says — the N half dark, its letters, a row's letters at its ends, the pole toward the viewer", () => {
+  for (const [p, dir, txt] of [[BAR, 1, "to the right"], [{ ...BAR, north: -1 }, -1, "to the left"]]) {
+    const { V } = seen(p), dark = V.items.find((q) => q.fill === "pole_dark"), N = V.items.find((q) => q.text === "N"), S = V.items.find((q) => q.text === "S");
+    near(middle(dark.pts), [15 * dir, 0], 1e-12, "the dark half on N's side"); near(N.at, [15 * dir, 0], 1e-12, "N on its half"); near(S.at, [-15 * dir, 0], 1e-12, "S on its half");
+    assert.deepEqual([N.c, S.c], ["pole_on_dark", "pole_on_light"]);
+    assert.equal(said(V), `magnet 6${NBSP}cm × 1.5${NBSP}cm × 6${NBSP}mm, its north pole pointing ${txt}`);
+  }
+  assert.match(said(seen({ ...BAR, axis: 90 }).V), /pointing upward$/); assert.match(said(seen({ ...BAR, axis: -90 }).V), /pointing downward$/);
+  assert.match(said(seen({ ...BAR, axis: 60 }).V), /pointing at 60° counterclockwise from the right$/); assert.match(said(seen({ ...BAR, axis: 60, north: -1 }).V), /pointing at 240° counter/);
+  assert.equal(dirText([1, -1]), "at 45° counterclockwise from the right", "up the screen is counterclockwise"); assert.equal(dirText([-1, 0.001]), "to the left");
+  // a row of three: each its own two halves (N on the right), N at the row's right end, S at its left
+  const { V } = seen({ ...BAR, stack: 3 });
+  assert.deepEqual(V.items.filter((q) => q.fill === "pole_dark").map((q) => Math.round(middle(q.pts)[0])), [-45, 15, 75]);
+  assert.deepEqual(V.items.filter((q) => q.fill === "pole_light").map((q) => Math.round(middle(q.pts)[0])), [-75, -15, 45]);
+  assert.deepEqual(V.items.filter((q) => q.k === "text").map((q) => [q.text, q.at[0]]), [["N", 75], ["S", -75]]);
+  assert.match(said(V), /^magnets in a row: 3, each 6.cm × 1\.5.cm × 6.mm, their north poles pointing to the right$/);
+  // halves too thin for their letters (a 10 mm slab, 5 px a half): the letters above its corners, in ink, whichever pole
+  // is up; the name above them
+  for (const north of [1, -1]) {
+    const W = seen({ id: "M", kind: "magnet", at: "o", length_m: 0.01, width_m: 0.05, north, label: "Ma" }).V, q = (l) => W.items.find((x) => x.text === l);
+    assert.ok(q("N").at[1] < -25 && q("S").at[1] < -25 && q("N").at[0] * north > 5 && q("S").at[0] * north < -5 && !q("N").c.startsWith("pole"), `north ${north}: above, on its own side`);
+    assert.ok(q("Ma").at[1] < q("N").at[1], "the name above the letters");
+  }
+  const back = seen({ id: "M", kind: "magnet", at: "o", length_m: 0.01, width_m: 0.05, axis: 180 }).V.items.filter((x) => x.k === "text");
+  assert.ok(back.every((q) => q.at[1] < -25) && back.find((q) => q.text === "N").at[0] < -5, "its axis to the left: the letters above it as well, N on the left");
+  for (const sd of [1, -1]) {  // an upright thin one: its letters on its side as well, its name beyond them
+    const W = seen({ id: "M", kind: "magnet", at: "o", length_m: 0.01, width_m: 0.05, axis: 90, label: "Ma", side: sd }).V, x = (l) => sd * W.items.find((q) => q.text === l).at[0];
+    assert.ok(x("N") > 25 && x("S") > 25 && x("Ma") > x("N") + 5 && x("Ma") > x("S") + 5, `side ${sd}`);
+  }
+  const side = (sd) => seen({ ...BAR, label: "Ma", side: sd }).V.items.find((q) => q.text === "Ma");
+  assert.deepEqual([side(1).at, side(-1).at, side(undefined).at], [[36, 0], [-36, 0], [0, -13.5]]);
+  // moved and moving: z and v said after it
+  assert.match(said(seen(BAR, { M: { z: 0.02, v: 0.1 } }).V), /pointing to the right; z = 2.cm, v = 0\.1.m\/s$/);
+  // seen along its axis
+  const F = (face) => seen({ id: "M", kind: "magnet", at: "o", face, face_m: [0.05, 0.02], depth_m: 0.01 }).V;
+  assert.deepEqual([F("N").items[0].fill, F("S").items[0].fill], ["pole_dark", "pole_light"]); assert.deepEqual([texts(F("N")), texts(F("S"))], [["N"], ["S"]]);
+  assert.equal(said(F("N")), `magnet 5${NBSP}cm × 2${NBSP}cm × 1${NBSP}cm, its north pole toward the viewer`); assert.match(said(F("S")), /its south pole toward the viewer$/);
+});
+
+test("F-S6: a balance — its pan's height, its display to its division, beyond its range no reading", () => {
+  const { g } = seen(BAL);
+  near(g.anchors.pan, [0, -70], 0, "the pan's top 70 mm above its table"); assert.deepEqual(boxOf(g.housing), [-90, -40, 90, 0]); assert.equal(boxOf(g.pan)[2], 60); assert.equal(boxOf(g.pan)[1], -70);
+  const show = (st, p = BAL) => { const { V } = seen(p, { S: st }); return [texts(V)[0], V.items.find((q) => q.k === "text").c, said(V)]; };
+  assert.deepEqual(show({ m_g: -1.234 }), [`−1.23${NBSP}g`, "ink", `shows −1.23${NBSP}g`]);
+  assert.equal(show({ m_g: 5 })[0], `5.00${NBSP}g`); assert.equal(show({ m_g: 1.5 }, { ...BAL, division_g: 1 })[0], `2${NBSP}g`); assert.equal(show({ m_g: 1.26 }, { ...BAL, division_g: 0.1 })[0], `1.3${NBSP}g`);
+  assert.equal(show({ m_g: -0.004 })[0], `0.00${NBSP}g`, "no −0.00"); assert.equal(show({ m_g: 1234.5 }, { ...BAL, max_g: 5000 })[0], `1234.50${NBSP}g`, "digits not grouped");
+  assert.equal(show({ m_g: 200 })[0], `200.00${NBSP}g`, "at its range: a reading");
+  assert.deepEqual(show({ m_g: 200.01 }), ["– – –", "bad", `beyond its range 0 … 200${NBSP}g`]); assert.equal(show({ m_g: -200.01 })[1], "bad");
+  assert.deepEqual(show({ m_g: 1, display: "0.98 g" }), ["0.98 g", "ink", "shows 0.98 g"], "the world's own display");
+  const off = seen(BAL).V; assert.deepEqual(texts(off), []); assert.equal(said(off), "its display is dark"); assert.equal(off.recs[0].m_g, null);
+  // the display in the housing; a housing drawn lower than 14 px: the reading under it
+  assert.equal(seen(BAL, { S: { m_g: 1 } }).V.items.find((q) => q.k === "text").at[1], -20);
+  assert.ok(seen({ ...BAL, housing_m: 0.01 }, { S: { m_g: 1 } }).V.items.find((q) => q.k === "text").at[1] > 0);
+});
+
+test("F-S6: a compass needle seen from above — positive clockwise, from north toward the east", () => {
+  const G = (phi, more = {}) => seen({ ...NDL, ...more }, { K: { phi } }).g, r = (d) => (d * Math.PI) / 180;
+  near(G(0).north, [0, -25], 1e-12, "at rest: north up the screen"); near(G(r(90)).north, [25, 0], 1e-12, "+90°: to the east (right)"); near(G(r(90)).south, [-25, 0], 1e-12, "its S end west");
+  // the design's needle over a wire at 5 A rests 45.4° to the west: phi < 0, on the left
+  near(G(r(-45.4)).north, [-25 * Math.sin(r(45.4)), -25 * Math.cos(r(45.4))], 1e-12, "−45.4°: west");
+  near(G(r(90), { north: 0 }).north, [0, 25], 1e-12, "north to the right of the drawing: 90° clockwise from it is down");
+  const g = G(1);
+  assert.equal(g.ticks.length, 180); assert.equal(g.ticks.filter((q) => q.major).length, 12); near(g.ticks.find((q) => q.deg === 90).dir, [1, 0], 1e-12, "the scale's 90° (east) on the right");
+  near(g.ticks.find((q) => q.deg === -90).dir, [-1, 0], 1e-12, "west on the left"); assert.deepEqual(boxOf(g.ext), [-40, -40, 40, 40]);
+  // the needle's dark half N; the scale's numbers 0 … 180 on both sides; what it says
+  const V = seen({ ...NDL, label: "Needle" }, { K: { phi: r(-45.4) } }).V, dark = V.items.find((q) => q.fill === "pole_dark");
+  near(dark.pts[0], [-25 * Math.sin(r(45.4)), -25 * Math.cos(r(45.4))], 1e-12, "the dark tip"); assert.equal(said(V), "its north pole 45.4° counterclockwise from the scale's zero");
+  assert.ok(V.items.find((q) => q.text === "N").at[1] < 0 && V.items.find((q) => q.text === "S").at[1] > 0);
+  assert.deepEqual(texts(V, (q) => q.size === "tick").sort(), ["0°", "120°", "120°", "150°", "150°", "180°", "30°", "30°", "60°", "60°", "90°", "90°"]);
+  assert.ok(texts(V).includes("view from above") && texts(V).includes("Needle"));
+  assert.equal(said(seen(NDL, { K: { phi: r(30) } }).V), "its north pole 30° clockwise from the scale's zero"); assert.equal(said(seen(NDL, { K: { phi: 2 * Math.PI } }).V), "its north pole at the scale's zero");
+  assert.equal(said(seen(NDL, { K: { phi: r(350) } }).V), "its north pole 10° counterclockwise from the scale's zero");
+  // marks closer than 2.5 px (40 px × 2° = 1.4 px): the numbered ones only; at 100 px all 180
+  assert.equal(V.items.filter((q) => q.k === "line").length, 12); assert.equal(seen({ ...NDL, scale_r_m: 0.1 }).V.items.filter((q) => q.k === "line").length, 180);
+  for (const sd of [1, -1]) assert.equal(Math.sign(seen({ ...NDL, side: sd }).V.items.find((q) => q.text === "view from above").at[0]), sd);
+});
+
+test("F-S6: solids in section — a U-core with its yoke, a cradle standing on a pan, a bar in a coil, a sheet", () => {
+  let g = seen(UC).g;
+  assert.deepEqual(boxOf(g.outline), [-50, -60, 50, 0]); near(g.anchors.legL, [-40, -60], 1e-12, "the left leg's end, its middle"); near(g.anchors.legR, [40, -60], 1e-12, "the right leg's");
+  near(g.anchors.floor, [0, -10], 1e-12, "the opening's floor"); near(g.anchors.wallL, [-30, -60], 1e-12, "the opening's left wall, its top"); near(g.anchors.wallR, [30, -60], 1e-12, "the right");
+  // the outline's area: 100·60 − 60·50 mm² (the opening taken out)
+  const area = (q) => Math.abs(q.reduce((s, a, k) => { const b = q[(k + 1) % q.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+  close(area(g.outline), 3000, 1e-12, "the section's area");
+  // turned upside down and set on a pan: its legs' ends on the pan, its base above
+  const U2 = { ...UC, at: undefined, on: { part: "S", anchor: "pan" }, angle: 180 }; g = seen([BAL, U2]).g;
+  assert.deepEqual(boxOf(g.outline).map(Math.round), [-50, -130, 50, -70]); near(g.anchors.floor, [0, -120], 1e-12, "the opening's floor under the base"); assert.ok(Math.abs(g.anchors.legL[1] + 70) < 1e-9);
+  // on its side (angle −90: its base's left edge up, its legs to the right), its lowest edge on the pan, centred on it
+  g = seen([BAL, { ...U2, angle: -90 }]).g; assert.deepEqual(boxOf(g.outline).map(Math.round), [-30, -170, 30, -70]); assert.ok(g.anchors.legL[0] > 29.9 && g.anchors.legL[1] < g.anchors.legR[1], "the legs to the right");
+  // the yoke over the legs by a gap of 2 mm, moved up by d; slabs on the inner walls
+  const yoke = { id: "Y", kind: "solid", at: { part: "U", anchor: "base", offset_m: [0, 0.062] }, material: "iron", size_m: [0.1, 0.02] };
+  assert.deepEqual(boxOf(seen([UC, yoke]).g.outline), [-50, -82, 50, -62]); assert.deepEqual(boxOf(seen([UC, yoke], { Y: { d: [0.01, 0.005] } }).g.outline), [-40, -87, 60, -67]);
+  near(seen([UC, { ...BAR, width_m: 0.02, length_m: 0.01, at: { part: "U", anchor: "wallL", offset_m: [0.005, -0.01] } }]).g.south, [-30, -50], 1e-12, "a slab on the left wall: its S face on the iron");
+  // an iron bar in a coil: along the axis by z, its middle on it
+  const T = { t1: [-60, 80], t2: [60, 80] }, coil = { ...IND.parts[0], at: "o" }, bar = { id: "Fe", kind: "solid", in: "L", material: "iron", size_m: [0.12, 0.02] };
+  assert.deepEqual(boxOf(seen([coil, bar], { Fe: { z: 0.01 } }, "Fe", {}, T).g.outline), [-50, -10, 70, 10]);
+  assert.deepEqual(bodyExtent(bench([coil, { ...bar, travel_m: [0, 0.1] }], T)).map(Math.round), [-60, -45, 160, 45]);
+  // its texts; the walls' fill; a sheet of paper: a line of its colour at its middle
+  const V = seen({ ...UC, label: "Core" }).V;
+  assert.equal(said(V), `U-shaped part: iron, 10${NBSP}cm × 6${NBSP}cm, its legs 2${NBSP}cm wide`); assert.equal(V.items[0].fill, "fill_iron"); near(V.items.find((q) => q.text === "Core").at, [57, -5], 1e-12, "its name beside its base");
+  assert.equal(said(seen({ ...yoke, at: "o" }).V), `iron, 10${NBSP}cm × 2${NBSP}cm`);
+  const S = seen({ id: "Pa", kind: "solid", at: "o", material: "paper", size_m: [0.2, 0.0001] }).V.items;
+  assert.equal(S.length, 1); assert.deepEqual([S[0].k, S[0].lw, S[0].c], ["line", 3, "solid_paper"]); near(S[0].A, [-100, -0.05], 1e-9, "from its left end"); near(S[0].B, [100, -0.05], 1e-9, "to its right");
+  assert.ok(Object.keys(SOLIDS).every((m) => { const q = seen({ id: "X", kind: "solid", at: "o", material: m, size_m: [0.1, 0.02] }).V; return q.items[0].fill === `fill_${m}`; }));
+});
+
+test("F-S6: a wire along its length — its computed bow to its left, the current's direction; seen through over a needle", () => {
+  const bow = { x: [-0.1, -0.05, 0, 0.05, 0.1], w: [0, 0.003, 0.0048, 0.003, 0] };
+  let { g, V } = seen({ ...WL, clamps: true, label: "Wire" }, { W: { i: 6, bow } });
+  near(g.anchors.centre, [0, -4.8], 1e-12, "the bow of 4.8 mm up (the axis's left)"); near(g.path[2], [0, -4.8], 1e-12, "as drawn"); near(g.path[1], [-50, -3], 1e-12, "as drawn between"); close(g.bow_m, 0.0048, 1e-12, "its middle's bow in metres");
+  near(onWire(g, 25), [25, -3.9], 1e-12, "straight between two points: (3 + 4.8)/2 mm"); near(onWire(g, -75), [-75, -1.5], 1e-12, "on the tail's side"); near(onWire(g, 100), [100, 0], 1e-12, "at the clamp");
+  assert.equal(g.path.length, 5); assert.equal(said(V), `6${NBSP}A, to the right; its middle bowed by 4.8${NBSP}mm upward`);
+  assert.equal(V.items.filter((q) => q.k === "shape").length, 2, "the two clamps"); const a = V.items.find((q) => q.k === "arrow"); assert.deepEqual([a.u[0] * a.s, a.style], [1, "current"]);
+  // against the axis, bowed down; an axis up: its left is the screen's left
+  ({ g, V } = seen(WL, { W: { i: -6, bow: { ...bow, w: bow.w.map((x) => -x) } } }));
+  near(g.anchors.centre, [0, 4.8], 1e-12, "w < 0: down"); assert.equal(said(V), `6${NBSP}A, to the left; its middle bowed by 4.8${NBSP}mm downward`); assert.equal(V.recs[0].I, -6);
+  ({ g, V } = seen({ ...WL, axis: 90 }, { W: { i: 6, bow } })); near(g.anchors.centre, [-4.8, 0], 1e-12, "axis up: bowed left"); assert.equal(said(V), `6${NBSP}A, upward; its middle bowed by 4.8${NBSP}mm to the left`);
+  near(g.anchors.head, [0, -100], 1e-12, "its head up");
+  // a bow given between two points short of the ends: straight on to the ends
+  ({ g } = seen(WL, { W: { bow: { x: [-0.05, 0.05], w: [0.001, 0.001] } } })); assert.equal(g.path.length, 4); near(g.path[0], [-100, 0], 1e-12, "from its end");
+  assert.equal(said(seen(WL).V), `wire, 20${NBSP}cm long`); assert.equal(said(seen(WL, { W: { i: 0 } }).V), `0${NBSP}A`); assert.ok(!seen(WL).V.items.some((q) => q.k === "arrow"));
+  // the placement takes the stated largest bow to both sides (0.5 mm of the wire without one)
+  assert.deepEqual(bodyExtent(bench({ ...WL, bow_max_m: 0.008 })).map((x) => +x.toFixed(9)), [-100, -8, 100, 8]); assert.deepEqual(bodyExtent(bench(WL)).map((x) => +x.toFixed(9)), [-100, -0.5, 100, 0.5]);
+  // seen through: a pale fill and two edges, no ink under it
+  const cl = seen({ ...WL, clear: true }).V.items.filter((q) => q.k === "poly"); assert.deepEqual(cl.map((q) => q.c), ["copper_pale", "copper", "copper"]);
+  assert.deepEqual(seen(WL).V.items.filter((q) => q.k === "poly").map((q) => [q.c, q.lw]), [["ink", 5], ["copper", 3]]);
+});
+
+test("F-S6: a wire seen along itself — ⊗ into the screen for a positive current by its stated sense; the swing on its strands", () => {
+  for (const [into, i, x] of [[1, 6, true], [1, -6, false], [-1, 6, false], [-1, -6, true]]) {
+    const { g, V } = seen({ ...WS, into }, { W: { i } });
+    assert.deepEqual(marksOf(V), [x], `into ${into}, ${i} A`); assert.equal(g.into, x ? 1 : -1); assert.equal(said(V), `6${NBSP}A, ${x ? "into" : "out of"} the screen`); assert.equal(V.recs[0].I, i);
+  }
+  assert.deepEqual(marksOf(seen(WS, { W: { i: 0 } }).V), [], "no current: neither"); assert.equal(said(seen(WS).V), "wire seen along itself");
+  assert.equal(seen(WS).g.R, 5, "at least 5 px of radius on the drawing"); assert.equal(seen({ ...WS, d_m: 0.02 }).g.R, 10); assert.deepEqual(boxOf(seen(WS).g.ext), [-2, -2, 2, 2], "its own size for the placement");
+  // the swing: 0.4 m strands, θ positive to the right
+  const SW = { ...WS, at: undefined, pivot: "o", strand_m: 0.4 }, th = 0.1;
+  const { g, V } = seen(SW, { W: { i: 6, theta: th } });
+  near(g.C, [400 * Math.sin(th), 400 * Math.cos(th)], 1e-9, "to the right and up from the lowest point"); close(g.swing.x_m, 0.4 * Math.sin(th), 1e-12, "x = s sin θ");
+  assert.equal(said(V), `6${NBSP}A, into the screen; deflected by 3.99${NBSP}cm to the right, its strands at 5.73° to the vertical`);
+  assert.match(said(seen(SW, { W: { i: -6, theta: -th } }).V), /out of the screen; deflected by 3\.99.cm to the left/); assert.match(said(seen(SW).V), /hanging straight down$/);
+  const B = bodyExtent(bench({ ...SW, travel_rad: [-0.5, 0.5] })); close(B[2], 400 * Math.sin(0.5) + 2, 1e-9, "the swing's right end"); close(B[0], -(400 * Math.sin(0.5) + 2), 1e-9, "and its left"); assert.equal(Math.round(B[3]), 402);
+});
+
+test("F-S6: the turnable loop — from above and from the front one and the same wire", () => {
+  const h = Math.PI / 2;
+  // from above, φ 0: along the field's direction (right); a positive current down into the page at a, up at b
+  let { g, V } = seen(LP, { Lp: { i: 6 } });
+  near(g.a, [-40, 0], 1e-12, "a on the left"); near(g.b, [40, 0], 1e-12, "b on the right"); assert.deepEqual(marksOf(V), [true, false], "⊗ at a, ⊙ at b"); assert.equal(said(V), `turned by 0°; 6${NBSP}A, to the right`);
+  assert.deepEqual(marksOf(seen(LP, { Lp: { i: -6 } }).V), [false, true]); assert.match(said(seen(LP, { Lp: { i: -6 } }).V), /to the left$/);
+  ({ g, V } = seen(LP, { Lp: { i: 6, phi: h } })); near(g.b, [0, -40], 1e-12, "φ +90° counterclockwise: b up the page"); assert.equal(said(V), `turned by 90°; 6${NBSP}A, upward`);
+  // from the front (the viewer at the lower edge of the view from above, looking up it): across the view at φ 0, along
+  // the line of sight at 90°, the current then into the screen
+  const LF = { ...LP, view: "front", height_m: 0.1 };
+  ({ g, V } = seen(LF, { Lp: { i: 6 } })); near(g.b, [40, 0], 1e-12, "φ 0: its whole width"); near(g.legs[0][1], [-40, -100], 1e-12, "its legs up"); assert.ok(!g.endOn); assert.deepEqual(marksOf(V), []);
+  assert.match(said(V), /6.A, to the right$/); near(seen(LF, { Lp: { i: 6, phi: Math.PI / 3 } }).g.b, [20, 0], 1e-9, "φ 60°: half its width");
+  for (const [phi, i, x] of [[h, 6, true], [h, -6, false], [-h, 6, false], [-h, -6, true]]) {
+    ({ g, V } = seen(LF, { Lp: { i, phi } })); assert.ok(g.endOn); assert.deepEqual(marksOf(V), [x], `φ ${phi}, ${i} A`); assert.match(said(V), x ? /into the screen$/ : /out of the screen$/);
+  }
+  assert.match(said(seen(LF, { Lp: { i: 6, phi: Math.PI } }).V), /to the left$/);
+  // the two views agree on the force in a field to the right: from above (x right, y up the page, z toward the viewer:
+  // up) I × B has the vertical part −I_y B; from the front ⊗ is pushed down and ⊙ up
+  for (const [phi, i] of [[h, 6], [h, -6], [-h, 6], [-h, -6]]) {
+    const q = seen(LP, { Lp: { i, phi } }).g, Iy = -(q.b[1] - q.a[1]) * Math.sign(i);
+    assert.equal(Math.sign(-Iy), forceUp(seen(LF, { Lp: { i, phi } }).g.sideInto), `φ ${phi}, ${i} A`);
+  }
+});
+
+test("F-S6: a motor's armature — its sides' currents about its normal, the torque's sense by I dl × B, the commutator as the engine's", () => {
+  const { g, V } = seen(AR, { A: { theta: 0, i: 3 } });
+  near(g.nC, [1, 0], 1e-15, "θ 0: the normal along the field (right)"); near(g.anchors.side0, [0, -22], 1e-12, "side 0 at +90° from it: above"); near(g.anchors.side1, [0, 22], 1e-12, "side 1 below");
+  assert.deepEqual(marksOf(V), [false, true], "right-handed about a normal to the right: ⊙ above, ⊗ below"); assert.equal(said(V), `turned by 0°; 3${NBSP}A, right-handed about the coil's normal`);
+  near(seen(AR, { A: { theta: Math.PI / 3 } }).g.nC, [0.5, -Math.sqrt(3) / 2], 1e-12, "θ 60° counterclockwise"); assert.deepEqual(boxOf(g.former), [-10, -30, 10, 30]); near(middle(g.sides[0].box), [0, -22], 1e-12, "side 0's winding");
+  assert.deepEqual(boxOf(g.sides[0].box), [-6, -27, 6, -17], "10 mm in the coil's plane, 12 along its normal"); close(boxOf(g.ext)[2], Math.hypot(30, 10), 1e-12, "the circle it sweeps");
+  // the engine's commutator (theories.approx.dc_motor): the current's sign −1 for 0 < θ < π, +1 for π < θ < 2π turns the
+  // coil counterclockwise at every angle: the two sides' forces in a field to the right (up on ⊙) make a positive torque
+  const COM = (brush, dead) => (th) => { const p = (((th - brush) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return p < dead || p > 2 * Math.PI - dead || Math.abs(p - Math.PI) < dead ? 0 : p < Math.PI ? -1 : 1; };
+  const sgn = COM(0, Math.PI / 18);
+  const torque = (th, i) => { const q = seen(AR, { A: { theta: th, i } }); return q.g.sides.reduce((s, k) => s + (k.at[0] - q.g.C[0]) * forceUp(k.into), 0); };  // x F_y, out of the screen positive
+  for (let k = 0; k < 36; k++) { const th = ((k + 0.5) * Math.PI) / 18, s = sgn(th); if (s) { const M = torque(th, 3 * s); assert.ok(M > 0, `θ ${k * 10 + 5}°: M ${M}`); close(M, 2 * 22 * Math.abs(Math.sin(th)), 1e-9, "∝ |sin θ|"); } }
+  // the halves turn with the armature; the brush at the field's direction stands on half 0 where the engine's sign is
+  // +1, on half 1 where it is −1, over a gap within the dead arc of θ = brush and brush + 180°
+  for (const brush of [0, 45, 90, 180]) for (let k = 0; k < 72; k++) {
+    const th = ((5 * k + 1) * Math.PI) / 180, c = seen({ ...CO, brush_deg: brush }, { C: { theta: th } }), s = COM((brush * Math.PI) / 180, Math.PI / 18)(th);
+    assert.deepEqual(c.g.brushes.map((q) => q.half), s === 0 ? [null, null] : s > 0 ? [0, 1] : [1, 0], `brushes at ${brush}°, θ ${5 * k + 1}°`);
+    assert.equal(said(c.V), `turned by ${+(5 * k + 1).toPrecision(3)}°; ${s ? "the brushes on its halves" : "the brushes over its gaps"}`);
+  }
+  const c = seen({ ...CO, signs: ["+", "−"], brush_deg: 90 }, { C: { theta: 0 } });
+  near(c.g.brushes[0].out, [0, -16], 1e-12, "the brush at 90°: above, from the ring's radius 10 to 16 mm"); near(c.g.brushes[1].out, [0, 16], 1e-12, "the other opposite");
+  assert.ok(c.V.items.find((q) => q.text === "+").at[1] < -16 && c.V.items.find((q) => q.text === "−").at[1] > 16);
+  // half 0 on side 0's side (above at θ 0), 160° of the ring each, in the shade of side 0's winding
+  const arcs = c.V.items.filter((q) => q.k === "arc" && q.c !== "ink"); assert.deepEqual(arcs.map((q) => q.c), ["copper", "copper_light"]);
+  for (const [k, q] of arcs.entries()) { close(canvasSweep(q), (160 * Math.PI) / 180, 1e-9, "a half's sweep"); assert.equal(Math.sign(Math.sin((q.a0 + q.a1) / 2)), k ? 1 : -1, `half ${k}`); }
+  assert.deepEqual(V.items.filter((q) => q.k === "shape").slice(1).map((q) => q.fill), ["copper_fill", "copper_pale"]);
+  assert.equal(said(seen(AR, { A: { theta: 1, i: -3 } }).V), `turned by 57.3°; 3${NBSP}A, left-handed about the coil's normal`); assert.deepEqual(marksOf(seen(AR, { A: { theta: 0 } }).V), []);
+});
+
+test("F-S6: arrows to scale — their length, their start at a wire's rim, along a bowed wire, their labels", () => {
+  const F = { id: "F", kind: "vector", quantity: "F", at: "o", label: "F" };
+  let { g, V } = seen(F, { F: { v: [0.03, 0.04] } });
+  near(g.arrows[0].B, [30, -40], 1e-12, "30 mN right, 40 mN up at 1 px per mN"); assert.equal(said(V), `50${NBSP}mN, at 53.1° counterclockwise from the right`); assert.deepEqual(texts(V), [`F = 50${NBSP}mN`]);
+  near(V.items.find((q) => q.k === "text").at, [30 + 6 * 0.6, -40 - 6 * 0.8], 1e-12, "beyond its tip"); assert.equal(V.items[0].c, "force");
+  ({ g, V } = seen({ ...F, quantity: "B", label: "B" }, { F: { v: [-0.045, 0] } })); near(g.arrows[0].B, [-45, 0], 1e-12, "45 mT to the left"); assert.equal(said(V), `45${NBSP}mT, to the left`); assert.equal(V.items[0].c, "field");
+  // on a bodies' drawing at another px per grid unit: 2 px a unit doubles it
+  const L2 = bench(F); near(bodyGeometry(L2, { F: { v: [0.03, 0.04] } }, { pxPerM: 2000 }).get("F").arrows[0].B, [60, -80], 1e-12, "twice the drawing");
+  // at a wire seen along itself: from its rim (5 px), its length kept; on an armature's side as well; at a bar's centre from the centre
+  const at = { part: "W", anchor: "centre" };
+  ({ g } = seen([WS, { ...F, at }], { F: { v: [0, 0.02] } })); near(g.arrows[0].A, [0, -5], 1e-12, "from the rim"); near(g.arrows[0].B, [0, -25], 1e-12, "20 px long");
+  ({ g } = seen([AR, { ...F, at: { part: "A", anchor: "side0" } }], { F: { v: [0, 0.02] } })); near(g.arrows[0].A, [0, -27], 1e-12, "side 0's middle 22 px up, the mark's rim 5");
+  ({ g } = seen([BAR, { ...F, at: { part: "M", anchor: "centre" } }], { F: { v: [0, 0.02] } })); near(g.arrows[0].A, [0, 0], 1e-12, "a bar: from its centre");
+  // along a bowed wire: from the wire where it is
+  const bow = { x: [-0.1, 0, 0.1], w: [0, 0.004, 0] }, f = { id: "f", kind: "vector", quantity: "f", on: "W", x_m: [-0.05, 0, 0.05], label: "f" };
+  ({ g, V } = seen([WL, f], { W: { bow }, f: { v: [[0, 0.1], [0, 0.34], [0, 0.1]] } })); near(g.arrows[1].A, [0, -4], 1e-12, "from its middle, 4 mm up"); near(g.arrows[1].B, [0, -38], 1e-12, "0.34 N/m: 34 px");
+  near(g.arrows[0].A, [-50, -2], 1e-12, "halfway"); assert.equal(said(V), `arrows: 3, the largest 340${NBSP}mN/m, upward`); assert.deepEqual(texts(V), [`f = 340${NBSP}mN/m`]);
+  // the label beside its middle: side 1 on its right, above a level one; −1 the other way; its name alone; no arrow of less than 1 px
+  const lab = (v, side) => seen({ ...F, side }, { F: { v } }).V.items.find((q) => q.k === "text").at;
+  near(lab([0, 0.04], 1), [7, -20], 1e-12, "right"); near(lab([0, 0.04], -1), [-7, -20], 1e-12, "left"); near(lab([0, -0.04], 1), [7, 20], 1e-12, "an arrow down: right as well"); near(lab([0.04, 0], 1), [20, -7], 1e-12, "level: above");
+  near(lab([-0.04, 0], -1), [-20, 7], 1e-12, "level, −1: below"); assert.deepEqual(texts(seen({ ...F, values: false }, { F: { v: [0, 0.04] } }).V), ["F"]);
+  const z = seen(F, { F: { v: [0, 0] } }).V; assert.deepEqual([z.items.length, said(z)], [0, `0${NBSP}N`]); assert.equal(seen(F, { F: { v: [0, 0.0009] } }).V.items.length, 0); assert.equal(said(seen(F).V), "");
+  // the placement keeps the arrow's travel free
+  assert.deepEqual(bodyExtent(bench({ ...F, travel_v: [[0, -0.02], [0.01, 0.05]] })).map((x) => +x.toFixed(9)), [0, -50, 10, 20]);
+  assert.deepEqual(bodyExtent(bench([WS, { ...F, at, travel_v: [[0, 0], [0, 0.02]] }])).map((x) => +x.toFixed(9)), [-2, -22, 2, 2], "in grid units: from the wire's own radius, no least px");
+});
+
+test("F-S6: the arrows' scales — a round value for each quantity, its length, the strip it takes", () => {
+  const F = { id: "F", kind: "vector", quantity: "F", at: "o" }, B = { id: "B", kind: "vector", quantity: "B", at: "o" };
+  const none = vectorLegend(bench(BAR), 1, { W: 400, H: 300 }); assert.deepEqual(none, { height: 0, rows: [], items: [] });
+  // 1000 px per N: at most 64 px is 0.05 N
+  const one1 = vectorLegend(bench(F), 1, { W: 400, H: 300 }); assert.deepEqual(one1.rows.map((q) => [q.quantity, q.value, q.px, q.text]), [["F", 0.05, 50, `force 50${NBSP}mN`]]); assert.equal(one1.height, 25);
+  assert.deepEqual([one1.items[0].A, one1.items[0].B], [[342, 290], [392, 290]]);
+  // two px a grid unit: 0.02 N in 40 px; two quantities two rows, the second above; above the wires' legend
+  const L2 = bench([F, B]), both = vectorLegend(L2, 2, { W: 400, H: 300 }); assert.deepEqual(both.rows.map((q) => [q.value, q.px]), [[0.02, 40], [0.02, 40]]); assert.equal(both.rows[1].text, `field 20${NBSP}mT`); assert.equal(both.height, 44);
+  assert.equal(both.items[2].A[1], 271); const LI = compose({ points: { o: [0, 0] }, scale: { ...SC6, I: 1 }, parts: [F] }); assert.equal(vectorLegend(LI, 1, { W: 400, H: 300 }).items[0].A[1], 271); assert.equal(vectorLegend(LI, 1).height, 44);
+  assert.equal(vectorLegend(bench([WL, { id: "f", kind: "vector", quantity: "f", on: "W", x_m: [0] }]), 1).rows[0].text, `force per length 500${NBSP}mN/m`);
+});
+
+test("F-S6: a hoist's rope wound on its drum; a set of unequal discs", () => {
+  // a drum of 20 mm at the origin, the rope down from its right side to 100 mm below (clockwise as seen): 100 mm off the drum, no arc
+  const P = { id: "P", kind: "pulley", at: "o", radius_m: 0.02 };
+  const { g, V } = seen([P, { id: "R", kind: "rope", path: [{ pulley: "P", turn: "cw", wound: true }, "q"] }], {}, "R", {}, { q: [20, 100] });
+  close(g.length_m, 0.1, 1e-9, "the free length only"); near(g.segs[0][0], [20, 0], 1e-6, "off the drum's right side"); assert.deepEqual(g.drums, [{ C: [0, 0], r: 20 }]); assert.equal(said(V), `rope, 10${NBSP}cm off its drum`);
+  const up = seen([P, { id: "R", kind: "rope", path: ["q", { pulley: "P", turn: "cw", wound: true }] }], {}, "R", {}, { q: [-20, 100] }).g; near(up.segs[0][1], [-20, 0], 1e-6, "coming onto it on the left, clockwise as well"); close(up.length_m, 0.1, 1e-9, "the same length");
+  // 5 g and 20 g on a 2 g hanger: each its own size, the wider one below
+  const D = { id: "D", kind: "masses", hang: "o", hanger_g: 2, disc_d_m: 0.01, disc_t_m: 0.004, rod_m: 0.05, discs: [{ mass_g: 20, t_m: 0.006, d_m: 0.03 }, { mass_g: 5, t_m: 0.003, d_m: 0.02 }] };
+  const m = seen(D); assert.equal(m.g.total_g, 27); assert.equal(said(m.V), `27${NBSP}g on its hanger`);
+  const by = m.g.B[1], bx = m.g.discs.map(boxOf); assert.deepEqual(bx.map((q) => [q[2] - q[0], by - q[1], by - q[3]].map((x) => +x.toFixed(9))), [[30, 8, 2], [20, 11, 8]]); near(m.g.anchors.stack, [0, by - 11], 1e-9, "the stack's top");
+});
+
+test("F-S6: painting — a polyline, an arrow whose tip is its end; the solids' and arrows' colours", () => {
+  const g = recorder();
+  paintItems(g, [{ k: "poly", pts: [[0, 0], [5, 1], [9, 0]], c: "copper", lw: 3 }], PO);
+  assert.deepEqual(g.calls, [["begin"], ["moveTo", 0, 0], ["lineTo", 5, 1], ["lineTo", 9, 0], ["stroke", "#c06a2b", 3]]);
+  const a = recorder(); arrowTo(a, [0, 0], [40, 0], "red");
+  assert.deepEqual(a.calls.find((q) => q[0] === "moveTo" && q[1] !== 0), ["moveTo", 40, 0], "the head's tip at the arrow's end"); assert.ok(a.calls.filter((q) => q[0] === "lineTo").every((q) => q[1] <= 40 && q[1] >= 30), "its head within it");
+  const s = recorder(); arrowTo(s, [0, 0], [0, 8], "red"); assert.deepEqual(s.calls.filter((q) => q[0] === "lineTo").map((q) => q[2]), [5, 4, 4], "a short arrow: its head half its length");
+  const z = recorder(); arrowTo(z, [1, 1], [1, 1], "red"); assert.deepEqual(z.calls, []);
+  const v = recorder(); paintItems(v, [{ k: "vector", A: [0, 0], B: [20, 0], c: "force" }, { k: "shape", pts: [[0, 0], [1, 0], [1, 1]], fill: "fill_iron", stroke: null }], { ...PO, colours: { ...PO.colours, force: "FORCE" } });
+  assert.ok(v.calls.some((q) => q[0] === "fill" && q[1] === "FORCE") && v.calls.some((q) => q[0] === "fill" && q[1] === SOLIDS.iron));
+});
+
+test("F-S6: the Russian texts — whole sentences from the player's catalogue, the decimal comma, the units", () => {
+  const ru = JSON.parse(readFileSync(new URL("../../../locales/ru.json", import.meta.url), "utf8"));
+  setCatalogue("ru", ru);
+  try {
+    assert.equal(texts(seen(BAL, { S: { m_g: -1.234 } }).V)[0], `−1,23${NBSP}г`);  // i18n-ok: the Russian catalogue under test
+    const all = [seen(BAR).V, seen({ ...BAR, stack: 2 }).V, seen({ ...BAR, axis: 60 }).V, seen({ id: "M", kind: "magnet", at: "o", face: "S", face_m: [0.05, 0.02] }).V, seen(BAL).V, seen(BAL, { S: { m_g: 300 } }).V, seen(BAL, { S: { m_g: 3 } }).V,
+      seen(NDL).V, seen(NDL, { K: { phi: 1 } }).V, seen(NDL, { K: { phi: -1 } }).V, seen(UC).V, ...Object.keys(SOLIDS).map((m) => seen({ id: "X", kind: "solid", at: "o", material: m, size_m: [0.1, 0.02] }).V),
+      seen(WL).V, seen(WL, { W: { i: 6, bow: { x: [-0.1, 0, 0.1], w: [0, 0.004, 0] } } }).V, seen(WS).V, seen(WS, { W: { i: 6 } }).V, seen(WS, { W: { i: -6 } }).V,
+      seen({ ...WS, at: undefined, pivot: "o", strand_m: 0.4 }, { W: { theta: 0.1 } }).V, seen({ ...WS, at: undefined, pivot: "o", strand_m: 0.4 }).V, seen(LP, { Lp: { i: 6, phi: -1 } }).V, seen(AR, { A: { i: 3 } }).V, seen(AR, { A: { i: -3 } }).V,
+      seen(CO, { C: { theta: 0 } }).V, seen(CO, { C: { theta: 1 } }).V, ...[["F", 0.02], ["f", 0.2], ["B", 0.02]].map(([quantity, x]) => seen(quantity === "f" ? [WL, { id: "F", kind: "vector", quantity, on: "W", x_m: [0, 0.01] }] : { id: "F", kind: "vector", quantity, at: "o" }, { F: { v: quantity === "f" ? [[0, x], [0, x]] : [0, -x] } }).V)];
+    for (const V of all) { const s = said(V); assert.ok(/[а-я]/i.test(s) && !/[a-z]{2}|\d\.\d/i.test(s), `not Russian: ${s}`); }  // i18n-ok: the Russian catalogue under test
+    assert.ok(said(seen(BAR).V).includes(`6${NBSP}см × 1,5${NBSP}см × 6${NBSP}мм`) && said(seen(BAR).V).includes(ru["to the right"]));  // i18n-ok: the Russian catalogue under test
+    assert.ok(vectorLegend(bench([WL, { id: "f", kind: "vector", quantity: "f", on: "W", x_m: [0] }, { id: "F", kind: "vector", quantity: "F", at: "o" }, { id: "B", kind: "vector", quantity: "B", at: "o" }]), 1).rows.every((q) => /[а-я]{3}/i.test(q.text) && !/[a-z]{2}/i.test(q.text)));  // i18n-ok: the Russian catalogue under test
+  } finally { setCatalogue("en", {}); }
+});
+
+// --- the processing of review AB3-fs6 (its findings F-1 … F-11) -----------------------------------------------------------
+const rad = (d) => (d * Math.PI) / 180;
+const shapesOf = (V, fill) => V.items.filter((q) => q.k === "shape" && q.fill === fill).map((q) => q.pts);
+const textAt = (V, s) => V.items.find((q) => q.k === "text" && q.text === s);
+const FV = { id: "F", kind: "vector", quantity: "F", at: "o", label: "F" };
+const SWING = { ...WS, at: undefined, pivot: "o", strand_m: 0.4 };
+const LFRONT = { ...LP, view: "front", height_m: 0.1 };
+const ROUND = { id: "M", kind: "magnet", at: "o", length_m: 0.03, diameter_m: 0.015, axis: 90 };
+const COIL6 = (bore) => ({ id: "L", kind: "coil", from: "t1", to: "t2", at: "o", axis: 0, length_m: 0.07, bore_m: bore, outer_m: 0.09, sense: 1 }), TERM = { t1: [-60, 80], t2: [60, 80] };
+
+test("P-FS6 F-1: every current's arrow and record along its current — a wire, the loop, the arrows — with the axis turned and both signs", () => {
+  for (const axis of [0, 90, 210]) for (const i of [6, -6]) {
+    const e = [Math.sign(i) * Math.cos(rad(axis)), -Math.sign(i) * Math.sin(rad(axis))];  // up the screen is −y
+    const W = seen({ ...WL, axis }, { W: { i } }).V, a = W.items.find((q) => q.k === "arrow");
+    near([a.u[0] * a.s, a.u[1] * a.s], e, 1e-12, `the wire's arrow, axis ${axis}°, ${i} A`); near(W.recs[0].dirXY, e, 1e-12, "its record");
+    // the loop from above, turned by 30° from its axis: along axis + φ
+    const p = axis + 30, u = [Math.sign(i) * Math.cos(rad(p)), -Math.sign(i) * Math.sin(rad(p))], { g, V } = seen({ ...LP, axis }, { Lp: { i, phi: rad(30) } }), b = V.items.find((q) => q.k === "arrow");
+    near(g.b, [40 * Math.cos(rad(p)), -40 * Math.sin(rad(p))], 1e-9, "the loop's side from its axis"); near([b.u[0] * b.s, b.u[1] * b.s], u, 1e-12, `the loop's arrow, axis ${axis}°, ${i} A`); near(V.recs[0].dirXY, u, 1e-12, "its record");
+    assert.ok(texts(V).includes(`6${NBSP}A`), "the loop's current written beside it");
+  }
+  // an arrow's record points to its tip; every arrow of a wire is drawn, each from its own place
+  near(seen(FV, { F: { v: [0.03, 0.04] } }).V.recs[0].dirXY, [0.6, -0.8], 1e-12, "up and to the right");
+  const f = { id: "f", kind: "vector", quantity: "f", on: "W", x_m: [-0.05, 0.05] }, V2 = seen([WL, f], { f: { v: [[0, 0.3], [0, 0.2]] } }).V.items.filter((q) => q.k === "vector");
+  assert.deepEqual(V2.map((q) => [q.A[0], q.B[1]]), [[-50, -30], [50, -20]]);
+  // the needle's record: its angle in radians (phi) and in degrees (deg)
+  const K = seen(NDL, { K: { phi: rad(-30) } }).V.recs[0]; close(K.deg, -30, 1e-12, "deg"); close(K.phi, -Math.PI / 6, 1e-12, "phi");
+});
+
+test("P-FS6 F-1: the armature's, commutator's and loop's axis; the normal drawn forward; the gaps' and brushes' places", () => {
+  const ax = 40, th = 25, n = [Math.cos(rad(ax + th)), -Math.sin(rad(ax + th))];
+  const { g, V } = seen({ ...AR, axis: ax }, { A: { theta: rad(th), i: 3 } });
+  near(g.nC, n, 1e-12, "the normal at axis + θ"); near(g.anchors.side0, [22 * Math.cos(rad(ax + th + 90)), -22 * Math.sin(rad(ax + th + 90))], 1e-9, "side 0 90° on");
+  const ln = V.items.find((q) => q.k === "line"); near(ln.A, [0, 0], 0, "from the shaft"); near(ln.B, [20 * n[0], 20 * n[1]], 1e-9, "the normal's line forward, 10 px past the former"); near(textAt(V, "n").at, [26 * n[0], 26 * n[1]], 1e-9, "its letter beyond");
+  // a winding wider than its former: the circle it sweeps takes the winding in (22 + 5 + … mm against 24)
+  close(boxOf(seen({ ...AR, width_m: 0.046 }).g.ext)[2], Math.hypot(27, 6), 1e-12, "the sides' corners");
+  // the commutator: its first gap at axis + θ + gap_deg, the brushes at axis + brush_deg
+  const c = seen({ ...CO, axis: ax, gap_deg: 15, brush_deg: 70 }, { C: { theta: rad(th) } });
+  close(c.g.halves[0].a0, rad(ax + th + 15 + 10), 1e-12, "half 0 from its gap's end"); near(c.g.brushes[0].out, [16 * Math.cos(rad(ax + 70)), -16 * Math.sin(rad(ax + 70))], 1e-9, "brush 0");
+  const d = [Math.cos(rad(110)), -Math.sin(rad(110))], box = c.g.brushes[0].box.map((q) => [q[0] * d[0] + q[1] * d[1], q[0] * d[1] - q[1] * d[0]]);
+  assert.deepEqual(boxOf(box).map((x) => +x.toFixed(9)), [10, -2, 16, 2], "a brush from the ring outward, 6 mm along the radius, 4 across");
+  // the armature over the solids, under the wires
+  assert.deepEqual(drawOrder([{ kind: "vector" }, { kind: "armature" }, { kind: "solid" }, { kind: "conductor" }]).map((p) => p.kind), ["solid", "armature", "conductor", "vector"]);
+});
+
+test("P-FS6 F-1: a displacement d moves every body that has one, and is kept free by its travel", () => {
+  const d = [0.01, 0.02], slab = { id: "M", kind: "magnet", at: "o", face: "N", face_m: [0.05, 0.02] };
+  for (const [p, id, at] of [[slab, "M", "centre"], [WL, "W", "centre"], [WS, "W", "centre"], [LP, "Lp", "centre"], [LFRONT, "Lp", "centre"], [UC, "U", "base"], [ROUND, "M", "centre"], [BAR, "M", "centre"]]) {
+    near(seen(p, { [id]: { d } }).g.anchors[at], [seen(p).g.anchors[at][0] + 10, seen(p).g.anchors[at][1] - 20], 1e-12, `${p.kind} ${p.view || ""}`);
+    const a = bodyExtent(bench(p)), b = bodyExtent(bench({ ...p, travel_m: [[0, 0], d] })); close(b[2], a[2] + 10, 1e-9, `${p.kind}: room to the right`); close(b[1], a[1] - 20, 1e-9, "and above");
+  }
+  // the turns: a loop's side 40 mm to each side sweeps up and down as well; an armature's stated turn is taken
+  const box = bodyExtent(bench({ ...LP, travel_rad: [0, Math.PI / 2] })); close(box[1], -40, 1e-9, "the loop turned up"); assert.doesNotThrow(() => bench({ ...AR, travel_rad: [0, 2 * Math.PI] }));
+  assert.equal(bodyPoses(bench({ ...AR, travel_rad: [0, Math.PI] })).length, 1 + 37, "an armature's turn every 5°");
+  // arrows along a wire: room at every one of them; an arrow beside a wire's section (offset_m) starts at its own point
+  const f = { id: "f", kind: "vector", quantity: "f", on: "W", x_m: [-0.05, 0.1], travel_v: [[0, 0], [0.3, 0.2]] };
+  assert.deepEqual(bodyExtent(bench([WL, f])).map((x) => +x.toFixed(9)), [-100, -20, 130, 0.5]);
+  near(seen([WS, { ...FV, at: { part: "W", anchor: "centre", offset_m: [0.01, 0] } }], { F: { v: [0, 0.02] } }).g.arrows[0].A, [10, 0], 1e-12, "no rim away from the wire");
+});
+
+test("P-FS6 F-1: the magnets', the balance's, the needle's and the solids' drawings, each part in its place", () => {
+  // a slab's top and a bar's normal up: what stands on them stands above; a stack's magnets outlined one by one
+  const slab = { id: "M", kind: "magnet", at: "o", face: "N", face_m: [0.05, 0.02] }, onIt = { ...BAR, id: "M2", at: undefined, on: { part: "M", anchor: "top" } };
+  near(seen([slab, onIt]).g.C, [0, -17.5], 1e-12, "on a slab's top"); near(seen([ROUND, onIt]).g.C, [0, -22.5], 1e-12, "on a cylinder's end");
+  assert.deepEqual(shapesOf(seen({ ...BAR, stack: 3 }).V, null).map((q) => boxOf(q)[0]), [-90, -30, 30]);
+  refused([COIL6(0.04), { ...slab, at: undefined, in: "L" }], /it is not seen along its axis there/, TERM);
+  refused([COIL6(0.025), { ...BAR, at: undefined, in: "L", depth_m: 0.02 }], /does not fit L's bore 0\.025/, TERM);  // a section of 15 × 20 mm: its diagonal 25 mm, the bore
+  assert.match(said(seen(BAR, { M: { z: 0.02 } }).V), /pointing to the right; z = 2.cm, v = —$/);
+  // the balance: the pan's plate above the housing; its overload with and without the world's own display
+  assert.ok(boxOf(seen(BAL).g.pan)[3] < -40, "the pan clear of the housing"); const over = seen(BAL, { S: { m_g: 300, display: "OL" } }).V;
+  assert.deepEqual([texts(over)[0], said(over), textAt(over, "OL").c], ["OL", "shows OL", "bad"]);
+  // the needle: a rhombus 7 mm wide over a circle of its scale, the marks inward, the letters beside it
+  const N = seen(NDL, { K: { phi: 0 } }).V; assert.deepEqual(boxOf(shapesOf(N, "pole_dark")[0]).map((x) => Math.round(1e6 * x) / 1e6 + 0), [-3.5, -25, 3.5, 0]);
+  const cc = N.items[0]; assert.deepEqual([cc.k, cc.r, cc.fill], ["circle", 40, "canvas"]); assert.ok(N.items.filter((q) => q.k === "line").every((q) => Math.hypot(...q.B) < 40 - 1), "marks inside the circle");
+  for (const l of ["N", "S"]) assert.ok(Math.abs(textAt(N, l).at[0]) > 3.5 + 4, `${l} beside the needle`);
+  // a solid's anchors and their normals: a bar lies against its right side, a block under its base
+  const X = { id: "X", kind: "solid", at: "o", material: "wood", size_m: [0.1, 0.04] }, A = seen(X).g;
+  near(A.anchors.left, [-50, -20], 1e-12, "left"); near(A.anchors.right, [50, -20], 1e-12, "right"); near(A.anchors.top, [0, -40], 1e-12, "top"); near(A.anchors.base, [0, 0], 0, "base");
+  for (const [a, C] of [["right", [80, -20]], ["left", [-80, -20]], ["top", [0, -47.5]], ["base", [0, 7.5]]]) near(seen([X, { ...onIt, on: { part: "X", anchor: a } }]).g.C, C, 1e-12, `a bar on its ${a}`);
+  for (const a of ["legL", "legR"]) near(seen([UC, { ...onIt, on: { part: "U", anchor: a } }]).g.C, [a === "legL" ? -40 : 40, -67.5], 1e-12, `on ${a}`);
+  for (const sd of [1, -1]) { const q = textAt(seen({ ...X, label: "X", side: sd }).V, "X"); assert.deepEqual([q.at, q.n], [[57 * sd, -20], [sd, 0]]); }
+  // in a coil where its layout puts it, the frame's z over it
+  const bar = { id: "Fe", kind: "solid", in: "L", material: "iron", size_m: [0.05, 0.02], z: 0.03 };
+  near(seen([COIL6(0.04), bar], {}, "Fe", {}, TERM).g.anchors.centre, [30, 0], 1e-12, "the layout's z"); near(seen([COIL6(0.04), bar], { Fe: { z: -0.01 } }, "Fe", {}, TERM).g.anchors.centre, [-10, 0], 1e-12, "the frame's");
+  // a set's widest disc: its total beside it; a drum's turns drawn
+  const D = seen({ id: "D", kind: "masses", hang: "o", disc_d_m: 0.01, disc_t_m: 0.004, rod_m: 0.05, discs: [{ mass_g: 20, t_m: 0.006, d_m: 0.03 }] }); assert.equal(D.g.r, 15); assert.equal(textAt(D.V, `20${NBSP}g`).at[0], 21);
+  const R = seen([{ id: "P", kind: "pulley", at: "o", radius_m: 0.02 }, { id: "R", kind: "rope", path: [{ pulley: "P", turn: "cw", wound: true }, "q"] }], {}, "R", {}, { q: [20, 100] }).V;
+  assert.deepEqual(R.items.filter((q) => q.k === "circle").map((q) => [q.C, q.r]), [[[0, 0], 20]]);
+});
+
+test("P-FS6 F-1: the wires' drawings — both clamps, a seen-through wire's two edges, the swing's strand and rest, a loop end-on", () => {
+  const cl = shapesOf(seen({ ...WL, clamps: true }).V, "disc").map(boxOf); assert.deepEqual(cl.map((q) => [q[0], q[2]]), [[-110, -98], [98, 110]], "at the wire's two ends, 10 px out, 2 in");
+  const ed = seen({ ...WL, d_m: 0.004, clear: true }).V.items.filter((q) => q.k === "poly" && q.c === "copper").map((q) => q.pts[0][1]).sort((a, b) => a - b); assert.deepEqual(ed, [-2, 2], "4 mm apart");
+  assert.equal(seen({ ...WL, d_m: 0.008 }).V.items.filter((q) => q.k === "poly")[1].lw, 8, "a thick wire at its diameter");
+  // the swing: its strand to the wire, its rest straight down and dashed; a name on its side
+  const { g, V } = seen({ ...SWING, label: "w", side: -1 }, { W: { theta: 0.3 } }), ls = V.items.filter((q) => q.k === "line"), rest = ls.find((q) => q.dash);
+  near(rest.B, [0, 400], 1e-12, "at rest straight down"); assert.deepEqual(rest.dash, [4, 4]); assert.ok(ls.some((q) => !q.dash && Math.hypot(q.B[0] - g.C[0], q.B[1] - g.C[1]) < 1e-9), "its strand to the wire");
+  assert.ok(textAt(V, "w").at[0] < g.C[0] && textAt(V, "w").n[0] === -1, "side −1: on its left");
+  const named = (o) => seen({ ...WS, label: "w", ...o }, { W: { i: 6 } }).V; assert.ok(textAt(named({}), `w: 6${NBSP}A`), "its name and its current");
+  assert.ok(textAt(named({ values: false }), "w"), "values: false: its name alone (W30)"); assert.equal(said(named({ values: false })), `6${NBSP}A, into the screen`, "the record still says the current");
+  const above = (o) => seen({ ...LP, label: "", ...o }, { Lp: { i: 6 } }).V; assert.ok(textAt(above({}), `6${NBSP}A`)); assert.ok(!above({ values: false }).items.some((q) => q.k === "text"), "a loop from above too");
+  // the loop from the front: drawn as its section only when end-on (its side shorter than the section), its legs then too
+  const at = (phi) => seen(LFRONT, { Lp: { i: 6, phi } }); assert.ok(!at(Math.acos(5.1 / 40)).g.endOn && at(Math.acos(4.9 / 40)).g.endOn, "within 5 px of its middle");
+  assert.equal(at(Math.PI / 2).V.items.filter((q) => q.k === "poly" && q.c === "copper").length, 2, "two legs"); assert.equal(at(0).V.items.filter((q) => q.k === "poly" && q.c === "copper").length, 1, "one bent wire");
+});
+
+// a page's least for createSchematic: elements that keep their children and text, a canvas of W × H px whose context records
+function drawnOn(W, H, L, netlist, state) {
+  const keep = ["document", "getComputedStyle", "ResizeObserver"].map((k) => [k, Object.getOwnPropertyDescriptor(globalThis, k)]), g = recorder();
+  Object.assign(g, { setTransform() {}, fillRect() {}, strokeRect() {}, translate() {}, rotate() {}, scale() {}, rect() {}, clip() {}, measureText: (s) => ({ width: 6 * String(s).length }) });
+  const make = (tag) => ({ nodeType: 1, tag, style: {}, children: [], attrs: {}, clientWidth: W, clientHeight: H, append(...q) { this.children.push(...q); }, replaceChildren(...q) { this.children = q; },
+                           setAttribute(k, v) { this.attrs[k] = v; }, addEventListener() {}, getContext: () => g });
+  Object.assign(globalThis, { document: { createElement: make, documentElement: {} }, getComputedStyle: () => ({ getPropertyValue: () => "" }), ResizeObserver: class { observe() {} disconnect() {} } });
+  try { const s = createSchematic({ title: "bench" }); s.setLayout(L, netlist); g.calls.length = 0; s.setState(state); return { calls: g.calls, info: s.info() }; }
+  finally { for (const [k, d] of keep) if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; }
+}
+// the arrows to scale of a recorded drawing: [colour, length] from a shaft's start to its head's tip (arrowTo)
+const arrowsIn = (calls) => calls.flatMap((c, k) => (c[0] === "stroke" && c[2] === 2.5 && calls[k - 2][0] === "moveTo" && calls[k + 2][0] === "moveTo"
+  ? [[c[1], Math.hypot(calls[k + 2][1] - calls[k - 2][1], calls[k + 2][2] - calls[k - 2][2]), calls[k + 2]]] : []));
+
+test("P-FS6 F-1: the canvas — the arrows' scales drawn at the arrows' own scale in a strip kept free, force and field apart, the motor's symbol", () => {
+  const L = compose({ points: { o: [0, 0], q: [0, 6], r: [2, 0] }, scale: { m: 10, F: 40, B: 40 }, margin: 0.5, parts: [{ ...FV }, { ...FV, id: "B", quantity: "B", label: "B", at: "r" }] });
+  const { calls, info } = drawnOn(600, 300, L, null, { bodies: { F: { v: [0, -0.05] }, B: { v: [0, -0.02] } } });
+  const strip = 2 * 19 + 6; assert.equal(vectorLegend(L, 1).height, strip); close(info.k, (300 - strip) / 7, 1e-9, "the drawing's height less the strip's"); assert.deepEqual(info.problems, []);
+  assert.deepEqual(info.scales.map((q) => q.quantity), ["F", "B"]);
+  const got = arrowsIn(calls), of = (c) => got.filter((q) => q[0] === c).map((q) => q[1]); assert.equal(got.length, 4, "two arrows and their two scales");
+  // the same px per unit in the bodies' arrow and in its scale, for either quantity; different colours
+  close(of("#d9480f")[0] / 0.05, of("#d9480f")[1] / info.scales[0].value, 1e-9, "force"); close(of("#2b8a3e")[0] / 0.02, of("#2b8a3e")[1] / info.scales[1].value, 1e-9, "field");
+  assert.ok(got.slice(2).every((q) => q[2][2] > 300 - strip && q[2][1] === 592), "the scales within the strip, at the right edge"); assert.ok(calls.some((q) => q[0] === "text" && q[1] === info.scales[0].text));
+  assert.deepEqual(vectorLegend(L, 40, { W: 600, H: 300 }).items.filter((q) => q.k === "vector").map((q) => q.c), ["force", "field"]);
+  // the motor: M in its circle and the direct-current line under it; an ammeter has its A and no line
+  const C = (kind) => { const S = compose({ points: { a: [0, 0], b: [4, 0] }, parts: [{ id: "X", kind, from: "a", to: "b", arrow: false }] }), r = drawnOn(600, 300, S, null, { i: { X: 1 } }).calls, ring = r.find((q) => q[0] === "arc" && q[3] > 10), k = r.findIndex((q) => q[0] === "text");
+    const under = r.slice(k).filter((q, j, a) => q[0] === "moveTo" && a[j + 1][0] === "lineTo" && q[2] === a[j + 1][2] && Math.abs(q[1] + a[j + 1][1] - 600) < 1e-9); return { letter: r[k][1], mid: r[k][2], r: ring[3], under }; };
+  const mo = C("motor"), am = C("ammeter"); assert.deepEqual([mo.letter, mo.mid, am.letter], ["M", 300, "A"]); assert.equal(am.under.length, 0); assert.equal(mo.under.length, 1, "one level line centred under the letter");
+  assert.ok(mo.under[0][2] > 150 + 0.4 * mo.r && mo.under[0][2] < 150 + 0.8 * mo.r, "inside the circle, below its middle");
+});
+
+test("P-FS6 F-2: an absent pose is rest; one present and not a number is refused, never drawn as zero", () => {
+  const cases = [[NDL, "K", "phi", /pole at the scale's zero/], [SWING, "W", "theta", /hanging straight down/], [LP, "Lp", "phi", /turned by 0°/], [LFRONT, "Lp", "phi", /turned by 0°/], [AR, "A", "theta", /turned by 0°/], [CO, "C", "theta", /turned by 0°/]];
+  for (const [p, id, key, rest] of cases) {
+    assert.match(said(seen(p, { [id]: {} }).V), rest, `${p.kind} without a state`);
+    for (const x of [null, NaN, Infinity, "0.5"]) assert.throws(() => seen(p, { [id]: { [key]: x } }), new RegExp(`${id}'s ${key} is ${typeof x === "string" ? `"${x}"` : x}, not a number`), `${p.kind} ${key} ${x}`);
+    assert.throws(() => seen(p, { [id]: { [`${key}_deg`]: 30 } }), /in radians/, `${p.kind}: degrees`);
+  }
+  // a displacement: both its numbers
+  for (const [p, id] of [[UC, "U"], [WL, "W"], [WS, "W"], [LP, "Lp"], [BAR, "M"], [ROUND, "M"], [{ id: "M", kind: "magnet", at: "o", face: "N", face_m: [0.05, 0.02] }, "M"]])
+    for (const d of [null, [null, 0], [0, NaN], [0.1], 0.1, ["0.1", 0]]) assert.throws(() => seen(p, { [id]: { d } }), new RegExp(`${id}'s d is not \\[x, y\\]`), `${p.kind} d ${JSON.stringify(d)}`);
+  assert.throws(() => seen(SWING, { W: { d: [0.01, 0] } }), /hangs on its strands: its place is theta/);
+  assert.throws(() => seen(WL, { W: { bow: null } }), /bow is not/, "a bow not computed is not a straight wire");
+  assert.throws(() => seen([COIL6(0.04), { id: "Fe", kind: "solid", in: "L", material: "iron", size_m: [0.05, 0.02], z: 0.03 }], { Fe: { z: null } }, "Fe", {}, TERM), /Fe's z is null, not a number/);
+  // on the canvas: the frame's bodies left out, and said
+  const r = frameBodies(bench(NDL), { K: { phi: null } }, { X: (q) => [200 + q[0], 200 + q[1]], pxPerM: 1000, W: 400, H: 400 });
+  assert.equal(r.G.size, 0); assert.deepEqual(r.problems, ["K's phi is null, not a number: its pose is not known"]);
+});
+
+// F-S5's kinds, each at rest: [the parts, the body, its poses, its displacement]
+const TUBE5 = { id: "T", kind: "tube", at: "o", length_m: 0.1, bore_m: 0.013, wall_m: 0.001, material: "copper" };
+const MASS5 = { id: "W", kind: "masses", at: "o", n: 2, mass_g: 50, disc_d_m: 0.03, disc_t_m: 0.004, rod_m: 0.05 };
+const PUL5 = { id: "P", kind: "pulley", at: "o", radius_m: 0.02 }, BLOCK5 = { ...PUL5, sheaves_m: [-0.05, 0.05] };
+const DYN5 = { id: "D", kind: "dynamometer", handle: "o", range_N: 4, division_N: 0.1, length_m: 0.12, width_m: 0.02, scale_m: 0.08, rod_m: 0.02 };
+const LEV5 = { id: "Lv", kind: "lever", at: "o", length_m: 0.3, height_m: 0.02, pin_r_m: 0.002, hole_d_m: 0.008, holes_m: [0.1] };
+const RB5 = { id: "Rb", kind: "ring_bar", at: "o", arm_m: 0.12, bar_w_m: 0.008, ring_d_m: 0.06, band_m: 0.015, wall_m: 0.002, rings: [{ cut: false }, { cut: true, gap_m: 0.002 }] };
+const CYL5 = { id: "M", kind: "magnet", length_m: 0.02, diameter_m: 0.01 };
+const INC5 = { id: "I", kind: "incline", at: "o", angle_deg: 30, length_m: 1, thick_m: 0.02 }, BLK5 = { id: "B", kind: "block", on: "I", length_m: 0.1, height_m: 0.05 };
+const KINDS5 = [[[TUBE5], "T", [], true], [[MASS5], "W", [], true], [[PUL5], "P", ["phi"], true], [[BLOCK5], "P", ["phi"], true], [[DYN5], "D", ["axis_rad"], true], [[{ ...DYN5, handle: undefined, hook: "o" }], "D", ["axis_rad"], false],
+                [[LEV5], "Lv", ["theta"], false], [[RB5], "Rb", ["theta"], false], [[{ ...CYL5, at: "o" }], "M", ["phi", "z"], true], [[TUBE5, { ...CYL5, in: "T" }], "M", ["phi", "z"], false], [[INC5, BLK5], "B", ["s"], false]];
+
+test("E-FIX: F-S5's kinds too refuse a pose that is not a number; one left out is rest", () => {
+  const shown = (x) => (typeof x === "string" ? `"${x}"` : Array.isArray(x) ? "\\[1\\]" : String(x));
+  for (const [parts, id, keys, moves] of KINDS5) {
+    const what = parts[parts.length - 1].kind, rest = seen(parts).g;
+    assert.deepEqual(seen(parts, { [id]: {} }).g, rest, `${what}: a state without a pose is rest`);
+    for (const key of keys) {
+      for (const x of [null, NaN, Infinity, "0.5", true, ...(key === "phi" && what === "pulley" ? [] : [[1]])]) assert.throws(() => seen(parts, { [id]: { [key]: x } }), new RegExp(`${id}'s ${key} is ${shown(x)}, not a number`), `${what} ${key} ${x}`);
+      if (key !== "z" && key !== "s") assert.throws(() => seen(parts, { [id]: { [key.replace("_rad", "") + "_deg"]: 30 } }), /in radians|\(radians\)/, `${what}: degrees`);
+    }
+    if (moves) {
+      for (const d of [null, [null, 0], [0, NaN], [0.1], 0.1, "0.1", ["0.1", 0]]) assert.throws(() => seen(parts, { [id]: { d } }), new RegExp(`${id}'s d is not \\[x, y\\]`), `${what} d ${JSON.stringify(d)}`);
+      const a = rest.ext, b = seen(parts, { [id]: { d: [0.01, 0.02] } }).g.ext;
+      a.forEach((q, k) => near(b[k], [q[0] + 10, q[1] - 20], 1e-9, `${what} moved as before`));
+    }
+    // the body's whole state
+    for (const st of [null, 0, "rest", [0.1]]) assert.throws(() => seen(parts, { [id]: st }), new RegExp(`${id}'s state is .*, not an object: its pose is not known`), `${what}'s state ${JSON.stringify(st)}`);
+  }
+  // zero is a number: the layout's own place is not taken for it
+  const Z = [TUBE5, { ...CYL5, in: "T", z: 0.03 }]; assert.equal(seen(Z).g.z, 0.03); assert.equal(seen(Z, { M: { z: 0 } }).g.z, 0);
+  const s = [INC5, { ...BLK5, s: 0.3 }]; assert.equal(seen(s).g.s, 0.3); assert.equal(seen(s, { B: { s: 0 } }).g.s, 0);
+  assert.throws(() => seen(Z, { M: { z: null } }), /M's z is null/); assert.throws(() => seen(s, { B: { s: null } }), /B's s is null/);
+  near(seen({ ...DYN5, axis: 90 }, { D: { axis_rad: 0 } }).g.e, [1, 0], 1e-12, "the frame's 0 over the layout's axis"); near(seen({ ...DYN5, axis: 90 }, { D: {} }).g.e, [0, -1], 1e-12, "left out: the layout's");
+  // on the canvas: the bodies left out, and the schematic says which one is not known
+  const cv = (parts, st) => frameBodies(bench(parts), st, { X: (q) => [500 + q[0], 500 + q[1]], pxPerM: 1000, W: 1000, H: 1000 });
+  for (const [parts, st, rx] of [[TUBE5, { T: { d: null } }, "T's d is not [x, y] in metres: its place is not known"], [LEV5, { Lv: { theta: null } }, "Lv's theta is null, not a number: its pose is not known"], [LEV5, { Lv: null }, "Lv's state is null, not an object: its pose is not known"]]) {
+    const r = cv(parts, st); assert.equal(r.G.size, 0); assert.deepEqual(r.problems, [rx]);
+  }
+});
+
+test("E-FIX: a reading that is not known is no refusal — a dynamometer without one, a velocity, one ring's current, one sheave's turn", () => {
+  const cv = (parts, st) => frameBodies(bench(parts), st, { X: (q) => [500 + 0.4 * q[0], 500 + 0.4 * q[1]], pxPerM: 400, W: 1000, H: 1000 }), quiet = (parts, st) => assert.deepEqual(cv(parts, st).problems, []);
+  // a dynamometer: null as left out, nothing read, its pointer at 0; no number at all is refused
+  const none = seen(DYN5, { D: { F: null } }); assert.deepEqual(none.g, seen(DYN5).g); assert.equal(none.g.F, undefined); assert.equal(none.g.x, 0);
+  assert.ok(!/reads/.test(said(none.V))); assert.match(said(seen(DYN5, { D: { F: 0 } }).V), /reads 0/); quiet(DYN5, { D: { F: null } });
+  for (const F of [NaN, Infinity, "2", [2]]) assert.throws(() => seen(DYN5, { D: { F } }), /D's F is .*, not a number of newtons/, String(F));
+  // a velocity: a dash and no arrow
+  const vm = seen([TUBE5, { ...CYL5, in: "T" }], { M: { z: 0.01, v: null } }); assert.ok(!vm.V.items.some((q) => q.k === "arrow")); assert.match(said(vm.V), /v = —/); quiet([TUBE5, { ...CYL5, in: "T" }], { M: { z: 0.01, v: null } });
+  const vb = seen([INC5, BLK5], { B: { s: 0.2, v: null } }); assert.ok(!vb.V.items.some((q) => q.k === "arrow")); assert.match(said(vb.V), /moving at —/); quiet([INC5, BLK5], { B: { s: 0.2, v: null } });
+  // the rings' currents: one of two, or neither
+  assert.deepEqual(seen(RB5, { Rb: { theta: 0.1, i: [2, null] } }).g.rings.map((r) => r.i), [2, undefined]); quiet(RB5, { Rb: { theta: 0.1, i: [2, null] } });
+  assert.deepEqual(seen(RB5, { Rb: { theta: 0.1, i: null } }).g.rings.map((r) => r.i), [undefined, undefined]); quiet(RB5, { Rb: { theta: 0.1, i: null } });
+  // a block's sheaves: a turn for all, or one each; null one of them: no spoke on that one
+  const turns = (phi) => seen(BLOCK5, { P: { phi } }).g.sheaves.map((q) => q.phi), spokes = (phi) => seen(BLOCK5, { P: { phi } }).V.items.filter((q) => q.k === "line" && q.c === "muted" && q.lw === 1.5).length;
+  assert.deepEqual([turns(0.4), turns([0.1, 0.2]), turns([0.1, null])], [[0.4, 0.4], [0.1, 0.2], [0.1, undefined]]); quiet(BLOCK5, { P: { phi: [0.1, null] } });
+  assert.deepEqual([spokes(0.4), spokes([0.1, null]), spokes(undefined)], [2, 1, 0]);
+  for (const phi of [[0.1, NaN], [0.1, "0.2"], [[0.1], 0.2]]) assert.throws(() => seen(BLOCK5, { P: { phi } }), /P's phi is \[.*\], not a number \(or null\) for each sheave/, JSON.stringify(phi));
+});
+
+// review AB3-E-FIX F-5: what was still drawn at rest, or elsewhere than the frame says, without a word
+test("E-FIX F-5: the frame's bodies null, a pulley's list that does not match its sheaves, a pose the body does not take are refused", () => {
+  // the whole of the bodies: left out is rest, null or no object is not known
+  for (const [parts] of KINDS5) {
+    assert.deepEqual([...bodyGeometry(bench(parts), undefined, MM)], [...bodyGeometry(bench(parts), {}, MM)]);
+    for (const b of [null, "rest", 0, [{}]]) assert.throws(() => bodyGeometry(bench(parts), b, MM), /the frame's bodies are .*, not an object: no pose is known/, JSON.stringify(b));
+  }
+  const cv = (parts, st) => frameBodies(bench(parts), st, { X: (q) => [500 + q[0], 500 + q[1]], pxPerM: 1000, W: 1000, H: 1000 });
+  const r = cv(LEV5, null); assert.equal(r.G.size, 0); assert.deepEqual(r.problems, ["the frame's bodies are null, not an object: no pose is known"]);
+  // a pulley's turns: as many as its sheaves, no degrees beside them
+  for (const phi of [[], [0.1], [0.1, 0.2, 0.3]]) assert.throws(() => seen(BLOCK5, { P: { phi } }), new RegExp(`P's phi has ${phi.length} turns for 2 sheaves: its pose is not known`));
+  for (const st of [{ phi: [0.1, 0.2], phi_deg: 5 }, { phi: 0.1, phi_deg: 5 }, { phi_deg: [5, 6] }]) assert.throws(() => seen(BLOCK5, { P: st }), /P's state gives phi_deg: a frame's angle is phi, in radians/);
+  // a pose the body does not take where it is, whatever its value; the body's own beside it do not help
+  const HANG = [LEV5, { ...MASS5, at: undefined, hang: { part: "Lv", anchor: "h0" } }], HOOK = { ...DYN5, handle: undefined, hook: "o" }, IN = [TUBE5, { ...CYL5, in: "T" }];
+  for (const [parts, id, st, key, kind] of [[LEV5, "Lv", { theta: 0.1, d: [0, 0] }, "d", "lever"], [LEV5, "Lv", { d: null }, "d", "lever"], [LEV5, "Lv", { phi: 0.1 }, "phi", "lever"], [LEV5, "Lv", { phi_deg: 5 }, "phi_deg", "lever"], [LEV5, "Lv", { axis_deg: 5 }, "axis_deg", "lever"],
+                                           [HANG, "W", { d: [0, 0.01] }, "d", "masses"], [HANG, "W", { d: null }, "d", "masses"], [HOOK, "D", { F: 1, d: [0, 0.01] }, "d", "dynamometer"], [IN, "M", { z: 0.01, d: [0, 0.01] }, "d", "magnet"],
+                                           [[INC5, BLK5], "B", { s: 0.1, theta: null }, "theta", "block"], [[INC5, BLK5], "I", { theta: 0.1 }, "theta", "incline"], [TUBE5, "T", { z: 0.1 }, "z", "tube"], [RB5, "Rb", { phi: 0.1 }, "phi", "ring_bar"], [PUL5, "P", { theta: 0.1 }, "theta", "pulley"], [MASS5, "W", { z: 0.1 }, "z", "masses"]])
+    assert.throws(() => seen(parts, { [id]: st }), new RegExp(`${id}'s state gives ${key}: a ${kind} placed as here does not take it`), `${kind} ${JSON.stringify(st)}`);
+  // a slab seen along its axis: a place along the line of sight is taken and moves nothing, one not known is refused
+  const slab = { id: "M", kind: "magnet", at: "o", face: "N", face_m: [0.05, 0.02] };
+  assert.deepEqual(seen(slab, { M: { z: 0.1 } }).g, seen(slab).g); assert.throws(() => seen(slab, { M: { z: null } }), /M's z is null/);
+});
+
+test("E-FIX F-5: the frame's bodies come to the drawing as they are: createSchematic and the views put nothing in place of a null", () => {
+  const L = bench(LEV5), at = (st) => drawnOn(600, 300, L, null, st);
+  for (const st of [{}, { bodies: undefined }, { bodies: {} }]) { const { info } = at(st); assert.deepEqual([info.problems, Object.keys(info.bodies)], [[], ["Lv"]]); }
+  const { info } = at({ bodies: null }); assert.deepEqual([info.problems, info.bodies], [["the frame's bodies are null, not an object: no pose is known"], undefined]);
+  const viz = new URL("../../../", import.meta.url); let n = 0;
+  if (!existsSync(new URL("s08_simple_machines/", viz))) return;  // a copy of the player without the worlds
+  for (const w of readdirSync(viz)) {
+    const f = new URL(`${w}/web/view.js`, viz); if (!existsSync(f)) continue;
+    for (const [, x] of readFileSync(f, "utf-8").matchAll(/\bbodies: ([^,}\n]*\.bodies\b[^,}\n]*)/g)) { n++; assert.equal(x.trim(), "frame.bodies", w); }
+  }
+  assert.ok(n >= 2, `s08 and s31 at least (${n})`);
+});
+
+test("P-FS6 F-3: a commutator's two signs — checked, and right for the end of the shaft it is at", () => {
+  for (const signs of [["+"], "+−", [1, -1], ["+", "−", "+"], ["+", null], ["+", ""], null]) refused({ ...CO, signs }, /signs are two texts/);
+  assert.doesNotThrow(() => bench({ ...CO, signs: ["+", { $t: "−" }] })); assert.doesNotThrow(() => bench(CO));
+  // The supply drives I > 0 in at brush 0, so i = s·I with the engine's sign s. A side's conductor joins its half at the
+  // commutator's end. The current entering the coil there runs away from the commutator along that half's side: toward the
+  // viewer (⊙, into −1) from the far end, away (⊗, into +1) from the near end. So brush 0 is «+» at the far end, and at the
+  // near end the brush the current enters by is the other one.
+  for (const deg of [30, 60, 120, 210, 300]) for (const end of ["far", "near"]) {
+    const th = rad(deg), i = 3 * (Math.sin(th) > 0 ? -1 : 1), A = seen(AR, { A: { theta: th, i } }).g, C = seen(CO, { C: { theta: th } }).g, runs = end === "far" ? -1 : 1;
+    const enters = C.brushes.findIndex((q) => A.sides[q.half].into === runs); assert.equal(enters, end === "far" ? 0 : 1, `θ ${deg}°, ${end} end`);
+  }
+});
+
+test("P-FS6 F-4: brass — a solid of its own colour and name", () => {
+  const B = seen({ id: "X", kind: "solid", at: "o", material: "brass", size_m: [0.05, 0.02] }).V; assert.equal(said(B), `brass, 5${NBSP}cm × 2${NBSP}cm`); assert.equal(B.items[0].fill, "fill_brass");
+  assert.equal(new Set(Object.values(SOLIDS)).size, Object.keys(SOLIDS).length, "no two materials alike");
+  const g = recorder(); paintItems(g, [{ k: "line", A: [0, 0], B: [1, 0], c: "solid_brass", lw: 3 }], PO); assert.ok(!["INK", undefined].includes(g.calls.find((q) => q[0] === "stroke")[1]), "a thin sheet's line too");
+});
+
+test("P-FS6 F-5: a round magnet has a bar's anchors, and says what it is when it does not move along its axis", () => {
+  const g = seen(ROUND).g; near(g.anchors.centre, [0, 0], 0, "centre"); near(g.anchors.top, [0, -15], 1e-12, "top"); near(g.anchors.bottom, [0, 15], 1e-12, "bottom");
+  near(seen({ ...ROUND, axis: 0 }).g.anchors.top, [0, -7.5], 1e-12, "lying: its radius up"); assert.equal(said(seen(ROUND).V), `magnet Ø${NBSP}1.5${NBSP}cm × 3${NBSP}cm, its north pole pointing upward`);
+  assert.match(said(seen({ ...ROUND, north: -1 }).V), /pointing downward$/); assert.match(said(seen({ ...ROUND, axis: 0, travel_m: [[0, 0], [0.1, 0]] }, { M: { d: [0.1, 0] } }).V), /^magnet Ø.*to the right$/, "moved freely");
+  // on the wooden block of S29's Lab 5, a force at its centre
+  const wood = { id: "X", kind: "solid", at: "o", material: "wood", size_m: [0.1, 0.1] }, on = { ...ROUND, at: undefined, on: { part: "X", anchor: "top" } };
+  const s = seen([wood, on, { ...FV, at: { part: "M", anchor: "centre" } }], { F: { v: [0, 0.02] } }); near(s.g.arrows[0].A, [0, -115], 1e-12, "from its middle, 15 mm over the block"); assert.match(said(seen([wood, on]).V), /^magnet Ø/);
+  assert.match(said(seen([wood, on], { M: { z: 0.01 } }).V), /^magnet Ø.*upward; z = 1.cm, v = —$/);
+  // F-S5's record as it was: in a coil, with a velocity, a place along its axis, a turn or their travels
+  for (const [p, st] of [[{ ...ROUND, at: undefined, in: "L" }, {}], [ROUND, { v: 0.1 }], [ROUND, { z: 0.01 }], [{ ...ROUND, z: 0 }, {}], [ROUND, { phi: 0.1 }], [{ ...ROUND, spin: true }, {}], [{ ...ROUND, travel_m: [0, 0.1] }, {}], [{ ...ROUND, travel_rad: [0, 1] }, {}]])
+    assert.match(said(seen([COIL6(0.04), p], { M: st }, "M", {}, TERM).V), /^z = /, JSON.stringify([p, st]));
+  // a disc seen along its axis lies on a surface by its radius at every turn, and its top is its rim
+  for (const axis of [0, 30, 45]) { const q = seen([wood, { ...on, end_on: true, axis }]).g; near(q.C, [0, -107.5], 1e-9, `axis ${axis}°`); near(q.anchors.top, [0, -115], 1e-9, "its rim"); }
+});
+
+test("P-FS6 F-6, F-7: a balance shows multiples of its division; a commutator without gaps", () => {
+  const show = (m_g, division_g) => texts(seen({ ...BAL, division_g }, { S: { m_g } }).V)[0];
+  assert.deepEqual([[12.7, 0.5], [-12.7, 0.5], [13, 5], [12.4, 5], [15, 2], [1.234, 0.05], [1.231, 0.02], [0.29, 0.01], [-0.2, 0.5]].map(([x, d]) => show(x, d)),
+                   ["12.5", "−12.5", "15", "10", "16", "1.25", "1.24", "0.29", "0.0"].map((x) => `${x}${NBSP}g`));
+  // dead_deg 0, the engine's default dead arc: the halves touch; at an edge the engine's sign after it (−1 at θ 0: half 1)
+  const C = (deg, more = {}) => seen({ ...CO, dead_deg: 0, ...more }, { C: { theta: rad(deg) } });
+  assert.deepEqual([0, 1, 179, 181, 359].map((q) => C(q).g.brushes.map((b) => b.half)), [[1, 0], [1, 0], [1, 0], [0, 1], [0, 1]]);
+  for (let k = 0; k < 144; k++) for (const brush_deg of [0, 45, 90]) { const h = C(2.5 * k, { brush_deg }).g.brushes.map((b) => b.half); assert.ok(h[0] !== null && h[0] + h[1] === 1, `θ ${2.5 * k}°, brushes ${brush_deg}°: on two halves`); }
+  const hv = C(0).g.halves; close(hv[0].a1 - hv[0].a0, Math.PI, 1e-12, "a half turn each"); close(hv[1].a0, hv[0].a1, 1e-12, "touching"); assert.match(said(C(0).V), /the brushes on its halves$/);
+  for (const dead_deg of [-1, undefined, NaN, "10", 90]) refused({ ...CO, dead_deg }, /C's (dead_deg|gaps)/);
+});
+
+test("P-FS6 F-8: an arrow at an armature's side starts outside its ⊗ or ⊙ at every size", () => {
+  for (const K of [500, 1000, 2000, 4000, 8000]) for (const side_m of [[0.003, 0.01], [0.01, 0.002]]) {
+    const L = bench([{ ...AR, side_m }, { ...FV, at: { part: "A", anchor: "side0" } }]), G = bodyGeometry(L, { A: { i: 3 }, F: { v: [0, 0.02] } }, { pxPerM: K }), A = G.get("A"), a = G.get("F").arrows[0];
+    const mk = bodyView(L.parts[0], A, {}).items.find((q) => q.k === "mark"), gap = Math.hypot(a.A[0] - A.sides[0].at[0], a.A[1] - A.sides[0].at[1]) - mk.r;
+    assert.ok(gap >= 1 - 1e-9, `${K} px/m, side ${side_m}: ${gap} px clear of a mark of ${mk.r}`); assert.ok(mk.r >= 3.5 && mk.r <= 8);
+  }
+  // the placement, in grid units, knows no px: a 20 mm arrow from side 0's middle (22 mm up) reaches 42
+  close(bodyExtent(bench([AR, { ...FV, at: { part: "A", anchor: "side0" }, travel_v: [[0, 0], [0, 0.02]] }]))[1], -42, 1e-9, "in grid units from the side's middle");
+});
+
+test("P-FS6 F-9: a travel or a turn that the body does not use is refused, not left without its room", () => {
+  const slab = { id: "M", kind: "magnet", at: "o", face: "N", face_m: [0.05, 0.02] };
+  for (const more of [{ stack: 2 }, { axis: 90 }, { north: -1 }, { end_on: true }, { spin: true }, { z: 0.1 }, { travel_rad: [0, 1] }]) refused({ ...slab, ...more }, new RegExp(`seen along its axis: no ${Object.keys(more)[0]}`));
+  refused({ ...slab, travel_m: [0, 0.1] }, /travel_m is two displacements/); assert.doesNotThrow(() => bench({ ...slab, travel_m: [[0, 0], [0.1, 0]], depth_m: 0.01 }));
+  assert.throws(() => seen(slab, { M: { phi: 1 } }), /seen along its axis: it cannot turn/); assert.doesNotThrow(() => seen(slab, { M: { phi: 0, z: 0.1 } }));
+  refused({ ...WL, travel_rad: [0, 1] }, /W does not hang on strands \(pivot\): no travel_rad/); refused({ ...WS, travel_rad: [0, 1] }, /no travel_rad/); refused({ ...SWING, travel_m: [[0, 0], [0.1, 0]] }, /its travel is travel_rad/);
+  refused({ ...WS, bow_max_m: 0.01 }, /its bow is not seen/); refused({ ...ROUND, depth_m: 0.01 }, /round \(diameter_m\): no depth_m/);
+  // a winding stands on its former, in grooves or on its outside (S30's widest case: 31 mm over a block of 30 mm)
+  refused({ ...AR, side_r_m: 0.036 }, /coil sides stand off its former/); assert.doesNotThrow(() => bench({ ...AR, width_m: 0.03, side_r_m: 0.0155, side_m: [0.001, 0.01] }));
+});
+
+test("P-FS6 F-10: a place on a bowed wire is on the line drawn, beyond its computed points too", () => {
+  const g = seen(WL, { W: { bow: { x: [-0.05, 0, 0.05], w: [0.004, 0.006, 0.002] } } }).g;
+  near(onWire(g, -75), [-75, -2], 1e-12, "halfway from the clamp (0) to the first point (4 mm)"); near(onWire(g, 60), [60, -1.6], 1e-12, "four fifths of 2 mm"); near(onWire(g, -100), [-100, 0], 1e-12, "at the clamp"); near(onWire(g, 25), [25, -4], 1e-12, "between two points");
+  for (let x = -100; x <= 100; x += 5) { const P = onWire(g, x); let k = 1; while (g.path[k][0] < x) k++; const [A, B] = [g.path[k - 1], g.path[k]]; close(P[1], A[1] + ((B[1] - A[1]) * (x - A[0])) / (B[0] - A[0]), 1e-9, `x ${x}: on the drawn line`); }
+  near(onWire(seen(WL).g, -100), [-100, 0], 0, "a straight wire");
+});
+
+test("P-FS6 F-11: the needle's band — where its pivot can hold it, clockwise like phi, drawn on the scale and said", () => {
+  const st = (a, b, phi = -45.4) => ({ K: { phi: rad(phi), band: [rad(a), rad(b)] } });
+  const { V } = seen(NDL, st(-46.2, -44.6)), arc = V.items.find((q) => q.k === "arc"), at = (a) => [arc.r * Math.cos(a), arc.r * Math.sin(a)];
+  near(at(arc.a0), [-arc.r * Math.sin(rad(46.2)), -arc.r * Math.cos(rad(46.2))], 1e-9, "from 46.2° west of north"); near(at(arc.a1), [-arc.r * Math.sin(rad(44.6)), -arc.r * Math.cos(rad(44.6))], 1e-9, "to 44.6°");
+  close(canvasSweep(arc), rad(1.6), 1e-9, "the short way"); assert.deepEqual([arc.r - arc.lw / 2, arc.r + arc.lw / 2], [25, 40], "from the needle's tip to the scale"); assert.ok(V.items.indexOf(arc) < V.items.findIndex((q) => q.k === "line"), "under the marks"); assert.equal(arc.c, "band");
+  assert.equal(said(V), "its north pole 45.4° counterclockwise from the scale's zero; its pivot can hold it from 46.2° counterclockwise to 44.6° counterclockwise");
+  assert.match(said(seen(NDL, st(-1.3, 1.3, 0)).V), /can hold it from 1\.3° counterclockwise to 1\.3° clockwise$/); assert.match(said(seen(NDL, st(0, 2, 0)).V), /from 0° to 2° clockwise$/);
+  close(seen({ ...NDL, north: 0 }, st(0, 90, 0)).V.items.find((q) => q.k === "arc").a0, 0, 1e-12, "north to the right"); assert.deepEqual(V.recs[0].band.map((q) => Math.round(q * 10) / 10), [-46.2, -44.6]);
+  assert.ok(!seen(NDL).V.items.some((q) => q.k === "arc") && seen(NDL).V.recs[0].band === null, "none without it");
+  for (const band of [null, 0.1, [0.1], [0.2, 0.1], [0, null], [0, 7]]) assert.throws(() => seen(NDL, { K: { phi: 0, band } }), /band is not \[from, to\]/);
+  const full = seen({ ...NDL, length_m: 0.078 }, st(-1, 1, 0)).V.items.find((q) => q.k === "arc"); assert.deepEqual([full.lw, full.r + full.lw / 2], [5, 40], "a needle that fills its scale: 5 px at the scale");
+  const g = recorder(); paintItems(g, V.items, PO); assert.ok(g.calls.some((q) => q[0] === "stroke" && q[2] === arc.lw && !["INK", "MUTED"].includes(q[1])), "its own colour");
+});
+
+test("W30: a dimension in its own unit whatever its length (review AB3-S30 S-14); without it mm, cm and m by the size", () => {
+  const at = (d, x) => { const L = compose({ points: { o: [0, 0], q: [1000 * d, 0] }, scale: { m: 1000 }, parts: [{ id: "x", kind: "dimension", from: "o", to: "q", label: "x", ...x }] }); return texts(bodyView(L.parts[0], bodyGeometry(L, {}, MM).get("x"))); };
+  assert.ok(at(0.0147, {}).includes(`x = 1.47${NBSP}cm`) && at(0.0059, {}).includes(`x = 5.9${NBSP}mm`) && at(1.2, {}).includes(`x = 1.2${NBSP}m`), "as before");
+  assert.ok(at(0.0147, { unit: "mm" }).includes(`x = 14.7${NBSP}mm`) && at(0.0059, { unit: "mm" }).includes(`x = 5.9${NBSP}mm`) && at(0.0059, { unit: "cm" }).includes(`x = 0.59${NBSP}cm`));
+  assert.throws(() => at(0.01, { unit: "km" }), /length is in km, not mm, cm or m/);
+  // a body's size of several lengths: each by its own size (lengthText takes a second argument now)
+  assert.ok(bodyView({ id: "S", kind: "solid", at: "o", size_m: [0.26, 0.018], material: "wood", label: "" }, bodyGeometry(one([{ id: "S", kind: "solid", at: "o", size_m: [0.26, 0.018], material: "wood", label: "" }]), {}, MM).get("S")).recs[0].text.includes(`26${NBSP}cm × 1.8${NBSP}cm`));
+});
+
+test("W30: letters: \"below\" — a lying bar too thin for its letters has them under it, by default above it (review AB3-S30 S-15)", () => {
+  const slab = { id: "M", kind: "magnet", at: "o", length_m: 0.006, width_m: 0.025, stack: 2 }, y = (x) => { const L = one([{ ...slab, ...x }]); return bodyView(L.parts[0], bodyGeometry(L, {}, MM).get("M")).items.filter((q) => q.text === "N" || q.text === "S").map((q) => q.at[1]); };
+  assert.ok(y({}).length === 2 && y({}).every((v) => v < -12.5), "above"); assert.ok(y({ letters: "below" }).every((v) => v > 12.5), "below");
+  assert.deepEqual(y({ letters: "below", axis: 180 }), y({ letters: "below" }), "and with its axis turned round");
+});
+
+test("W30: a canvas a few pixels wide (a page being laid out) — no part's symbol has a negative radius, a common size is as before", () => {
+  const of = (kind, W, H) => drawnOn(W, H, compose({ points: { a: [0, 0], b: [2.6, 0] }, parts: [{ id: "X", kind, from: "a", to: "b", arrow: false }] }), null, { i: { X: 1 } }).calls.filter((q) => q[0] === "arc");
+  for (const kind of ["motor", "ammeter", "voltmeter", "lamp", "dc_source"]) for (const w of [4, 12, 40]) for (const q of of(kind, w, 12)) assert.ok(q[3] >= 0, `${kind} on ${w} px: radius ${q[3]}`);
+  assert.ok(of("motor", 4, 12).length >= 1 && of("motor", 600, 300).some((q) => q[3] > 10));
 });

@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Ildar Idrisov <idrisov.sci@gmail.com>
 # SPDX-License-Identifier: LicenseRef-lfphys-Research-1.0
 """A resistance wire heated by its current in still air (EX4 design §2.3, §2.7, step E-W): the wires of 3B
-Scientific's resistance apparatus 1009949 (constantan as ISOTAN, brass as CuZn37).
+Scientific's resistance apparatus 1009949 (constantan as ISOTAN, brass as CuZn37), and copper wires (Cu-ETP; AB3 design
+S30 §3, step E-LOR: the wire pushed by a magnet's field, ``lfphys/sources/explore_AB3_2026-12-25_design.md``).
 
 **The law.** The wire's mean temperature T is the device's internal unknown (the circuit's element interface of
 ``lfphys.theories.models.circuit_devices``: rows ``f + dq/dt = 0``):
@@ -9,14 +10,16 @@ Scientific's resistance apparatus 1009949 (constantan as ISOTAN, brass as CuZn37
     d/dt H(T) = v·i − P_conv(T) − P_rad(T) − P_end(T),      i = v / R(T),
 
 * H(T) = m·[h(T) − h(T_a)], m = ρ_alloy·πd²/4·l: ISOTAN's specific heat at +20 °C (the only printed value) as a
-  constant, CuZn37's fitted to the DKI's true and mean specific heats (``lfphys.core.data_alloys``);
+  constant, CuZn37's fitted to the DKI's true and mean specific heats, copper's linear between the DKI's values
+  (``lfphys.core.data_alloys``);
 * R(T) = R20·r(T): ISOTAN's curve 1 (or a straight line of a chosen coefficient, the band's ends), CuZn37's coefficient
-  0.0017 K⁻¹ to 100 °C and its 200 °C resistivity above (``core.data_alloys``);
+  0.0017 K⁻¹ to 100 °C and its 200 °C resistivity above, copper's 0.00393 K⁻¹ (``core.data_alloys``);
 * P_conv = π l k_f Nu (T − T_a): natural convection from a horizontal isothermal cylinder in unbounded still air,
   Nu(Ra, Pr) by Churchill and Chu's correlation (the default: their equation for all Ra; the laminar one, Kuehn and
   Goldstein's and Morgan's for comparison), Ra = g β (T − T_a) d³/(ν α) with the air's properties at the film
   temperature (T + T_a)/2 and β = 1/T_film (ideal gas) (``core.data_alloys.air_at``);
-* P_rad = ε σ π d l (T⁴ − T_a⁴): grey radiation to surroundings at the air's temperature, ε a band (no wire data);
+* P_rad = ε σ π d l (T⁴ − T_a⁴): grey radiation to surroundings at the air's temperature, ε a band (no wire data;
+  copper has its own, 0.02 polished to 0.76 black);
 * P_end: heat conducted along the wire into its two terminals, held at the air's temperature (the 4 mm sockets on the
   apparatus's metal base taken as ideal heat sinks). Modelled by the steady fin solution of the linearised wire: with
   the lateral loss per length and kelvin H = (P_conv + P_rad)/(l (T − T_a)) (the secant at the present mean
@@ -26,7 +29,8 @@ Scientific's resistance apparatus 1009949 (constantan as ISOTAN, brass as CuZn37
   taken as quasi-steady during a transient (the end zones, ~1/m_f long, settle with the wire's own time constant) and
   the temperature dependence of the heating along the wire is left out of m_f (tests: against the nonlinear 1-D
   boundary-value problem the mean temperature rise is within 0.2 % and R within 0.012 % for the bench's wires, while
-  the end losses themselves lower the rise by 0.9–3.7 %).
+  the end losses themselves lower the rise by 0.9–3.7 %; a copper wire of 0.376 mm at 6 A, 5–30 cm long, whose ends
+  matter much more: within 1.5 % and 0.3 %).
 
 The steady state (``steady``) is the root of the energy balance; the small-signal time constant (``time_constant``)
 is C/(dP_loss/dT − I² dR/dT) at a constant current and C/(dP_loss/dT + U² R'/R²) at a constant voltage.
@@ -53,20 +57,21 @@ from lfphys.theories.models.circuit_devices import Device
 
 ABOUT = {
     "layer": "theories", "kind": "model",
-    "title": T("A resistance wire heated by its current (constantan, brass)"),
+    "title": T("A resistance wire heated by its current (constantan, brass, copper)"),
     "statement": T("The wire's mean temperature as a state: its heat capacity from the alloy's density and specific "
                    "heat, heated by its current and cooled by natural convection (Churchill and Chu's correlation "
                    "for a horizontal cylinder, the air's properties at the film temperature), by grey radiation and "
                    "by conduction to its terminals (the steady fin solution); its resistance R(T) from the alloy's "
                    "data sheet. The wires of 3B Scientific's resistance apparatus 1009949: constantan (ISOTAN) 1.0, "
-                   "0.7 (two), 0.5 and 0.35 mm and brass (CuZn37) 0.5 mm, each 1 m long."),
+                   "0.7 (two), 0.5 and 0.35 mm and brass (CuZn37) 0.5 mm, each 1 m long; copper wires (Cu-ETP) of "
+                   "any diameter and length."),
     "validity": T("a straight horizontal wire in still, unbounded air at atmospheric pressure, far from other "
                   "bodies (the apparatus's base and the neighbouring wires are not modelled); one temperature for "
                   "the whole wire, the end losses from the fin solution taken as quasi-steady; the correlation's "
                   "own spread (at the bench's Rayleigh numbers, 0.01–10, the published correlations give Nu from "
-                  "14 % below to 31 % above Churchill and Chu's: computed); the emittance a band 0.03–0.56; ISOTAN's "
-                  "resistance curve to +300 °C and its reference values to +500 °C, CuZn37's to 200 °C; no thermal "
-                  "expansion of the dimensions; "
+                  "14 % below to 31 % above Churchill and Chu's: computed); the emittance a band 0.03–0.56 (copper 0.02–0.76); ISOTAN's "
+                  "resistance curve to +300 °C and its reference values to +500 °C, CuZn37's to 200 °C, copper's data "
+                  "to 300 °C; no thermal expansion of the dimensions; "
                   "constantan as ISOTAN and brass as CuZn37 (the apparatus states only «constantan» and «brass»)"),
     "basis": ["Churchill and Chu, Int. J. Heat Mass Transfer 18, 1049 (1975), as printed by Lienhard and Lienhard, "
               "A Heat Transfer Textbook, 6th ed. (v6.00, 2024), eqs. (8.28), (8.29)",
@@ -145,24 +150,29 @@ ALLOYS = {
                "data_max_C": A.ISOTAN["data_range_C"][1], "data_min_C": A.ISOTAN["data_range_C"][0]},
     "cuzn37": {"title": T("brass (CuZn37)"), "density": A.CUZN37["density"],
                "data_max_C": A.CUZN37["data_range_C"][1], "data_min_C": A.CUZN37["data_range_C"][0]},
+    "copper": {"title": T("copper (Cu-ETP)"), "density": A.CU_ETP["density"],
+               "data_max_C": A.CU_ETP["data_range_C"][1], "data_min_C": A.CU_ETP["data_range_C"][0]},
 }
 
 
 def resistivity20(alloy: str) -> float:
-    """The nominal resistivity at +20 °C (Ω m): ISOTAN 49 µΩ cm; CuZn37 1/(15 MS/m)."""
+    """The nominal resistivity at +20 °C (Ω m): ISOTAN 49 µΩ cm; CuZn37 1/(15 MS/m); copper 1/(58 MS/m) (IACS)."""
     if alloy == "isotan":
         return A.ISOTAN["rho20"]
     if alloy == "cuzn37":
         return 1.0 / A.CUZN37["sigma20"]
+    if alloy == "copper":
+        return D.COPPER_IACS["rho20"]
     raise _bad(T("unknown alloy {name}", name=str(alloy)))
 
 
 class ResistanceWire(Device):
-    """A straight horizontal wire of ``alloy`` ("isotan" or "cuzn37"), diameter ``d`` and length ``l`` (m) between
+    """A straight horizontal wire of ``alloy`` ("isotan", "cuzn37" or "copper"), diameter ``d`` and length ``l`` (m) between
     terminals ``a`` and ``b``, its mean temperature ``T`` (K) the internal unknown, in still air at ``T_ambient`` (K)
     and pressure ``p_air`` (Pa).
 
-    ``emissivity``: a number, or "low" / "high" (the band's ends, 0.03 and 0.56); ``tcr``: "typical" (the alloy's
+    ``emissivity``: a number, or "low" / "high" (the band's ends, 0.03 and 0.56; copper: 0.02 and 0.76, and "dull", 0.135);
+    None: "high" for the alloys, "dull" for copper; ``tcr``: "typical" (the alloy's
     curve) or a temperature coefficient (1/K) for a straight line R20(1 + α(t − 20 °C)) (ISOTAN's band ends:
     ``A.ISOTAN["tcr_din"]``); ``R20``: the resistance at +20 °C (default: the nominal resistivity × l/A; a wire table's
     limits for the tolerance); ``correlation``: one of ``CORRELATIONS`` except "morgan"; ``ends``: "terminals" (heat
@@ -170,7 +180,7 @@ class ResistanceWire(Device):
 
     LIMIT_STEP = 50.0   # K: the largest Newton step of the temperature
 
-    def __init__(self, alloy: str, d: float, l: float, *, T_ambient: float = 293.15, emissivity="high",
+    def __init__(self, alloy: str, d: float, l: float, *, T_ambient: float = 293.15, emissivity=None,
                  tcr="typical", R20: float | None = None, correlation: str = "churchill_chu", ends: str = "terminals",
                  p_air: float = D.P_ATM, name: str = ""):
         if alloy not in ALLOYS:
@@ -181,8 +191,13 @@ class ResistanceWire(Device):
             raise _bad(T("unknown convection correlation {name}", name=str(correlation)))
         if ends not in ("terminals", "none"):
             raise _bad(T("a wire's ends are \"terminals\" or \"none\""))
+        if emissivity is None:
+            emissivity = "dull" if alloy == "copper" else "high"
         if isinstance(emissivity, str):
-            eps = A.EMITTANCE_COPPER_ALLOYS[emissivity] if emissivity in ("low", "high") else None
+            if alloy == "copper":
+                eps = A.EMITTANCE_COPPER[emissivity] if emissivity in ("low", "dull", "high") else None
+            else:
+                eps = A.EMITTANCE_COPPER_ALLOYS[emissivity] if emissivity in ("low", "high") else None
         else:
             eps = float(emissivity)
         if eps is None or not 0.0 <= eps <= 1.0:
@@ -210,7 +225,8 @@ class ResistanceWire(Device):
     def ratio(self, T_K):
         """(R/R20, d(R/R20)/dT) at T (K); beyond the data the last segment continued (the caller flags it)."""
         t = np.asarray(T_K, float) - 273.15
-        f = A.isotan_resistance_ratio if self.alloy == "isotan" else A.cuzn37_resistance_ratio
+        f = (A.isotan_resistance_ratio if self.alloy == "isotan" else A.cu_etp_resistance_ratio
+             if self.alloy == "copper" else A.cuzn37_resistance_ratio)
         return f(t, self.tcr, extrapolate=True)
 
     def resistance(self, T_K):
@@ -221,6 +237,8 @@ class ResistanceWire(Device):
     def _enthalpy_per_kg(self, T_K):
         if self.alloy == "isotan":
             return A.ISOTAN["cp20"] * (T_K - 293.15), A.ISOTAN["cp20"]
+        if self.alloy == "copper":
+            return A.cu_etp_enthalpy(T_K - 273.15)
         return A.cuzn37_enthalpy(T_K - 273.15)
 
     def heat(self, T_K) -> float:
@@ -232,7 +250,10 @@ class ResistanceWire(Device):
         return self.mass * self._enthalpy_per_kg(T_K)[1]
 
     def k_wire(self, T_K) -> float:
-        """The alloy's thermal conductivity (W/(m K)): ISOTAN's +20 °C value; CuZn37's between 20 and 200 °C."""
+        """The alloy's thermal conductivity (W/(m K)): ISOTAN's +20 °C value; CuZn37's between 20 and 200 °C,
+        copper's between −100 and 300 °C."""
+        if self.alloy == "copper":
+            return A.cu_etp_conductivity(T_K - 273.15)
         return A.ISOTAN["k20"] if self.alloy == "isotan" else A.cuzn37_conductivity(T_K - 273.15)
 
     # losses -------------------------------------------------------------------------------------------------------

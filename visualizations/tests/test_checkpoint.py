@@ -256,6 +256,10 @@ PLAN = {
     # AB4-c: likewise no live parameters, no actions, no slice planes
     "s08_simple_machines": (None, None, None, False),
     "s31_induction": (None, None, None, False),
+    # AB3: likewise no live parameters, no actions, no slice planes
+    "s35_refraction": (None, None, None, False),
+    "s29_magnetic_field": (None, None, None, False),
+    "s30_ampere_force": (None, None, None, False),
 }
 
 

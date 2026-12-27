@@ -1,0 +1,51 @@
+$ python emagb_gap_grid.py --fine
+gap 0.5 mm, 1 A
+  h 5 mm                       pull  356.8730 N ( 356.8715 N in the layer at the pole), closed form  310.4246 N, ratio 1.1496; flux linkage 536.643 mWb   (99918 nodes, 11 s)
+  h 2.5 mm (the default)       pull  345.3352 N ( 345.3272 N in the layer at the pole), closed form  322.5118 N, ratio 1.0708; flux linkage 516.054 mWb   (329670 nodes, 68 s)
+  h 5 mm, edges 0.5 mm         pull  335.8342 N ( 335.7458 N in the layer at the pole), closed form  329.8010 N, ratio 1.0183; flux linkage 504.658 mWb   (249054 nodes, 53 s)
+  h 2.5 mm, edges 0.5 mm       pull  335.6302 N ( 335.5437 N in the layer at the pole), closed form  329.5846 N, ratio 1.0183; flux linkage 504.162 mWb   (495504 nodes, 151 s)
+  -dW'/dgap, h 2.5 mm (the default): 345.6742 N
+  -dW'/dgap, h 5 mm, edges 0.5 mm: 338.0812 N
+gap 1 mm, 1 A
+  h 5 mm                       pull  119.3918 N ( 119.3853 N in the layer at the pole), closed form  104.6178 N, ratio 1.1412; flux linkage 347.221 mWb   (93513 nodes, 9 s)
+  h 2.5 mm (the default)       pull  112.1319 N ( 112.1071 N in the layer at the pole), closed form  105.5590 N, ratio 1.0623; flux linkage 332.545 mWb   (317790 nodes, 97 s)
+  h 5 mm, edges 0.5 mm         pull  107.8747 N ( 107.7339 N in the layer at the pole), closed form  106.0561 N, ratio 1.0171; flux linkage 325.346 mWb   (255440 nodes, 51 s)
+  h 2.5 mm, edges 0.5 mm       pull  107.8446 N ( 107.7050 N in the layer at the pole), closed form  106.0242 N, ratio 1.0172; flux linkage 324.946 mWb   (504432 nodes, 118 s)
+  -dW'/dgap, h 2.5 mm (the default): 112.3012 N
+  -dW'/dgap, h 5 mm, edges 0.5 mm: 108.3301 N
+gap 2 mm, 1 A
+  h 5 mm                       pull   32.9851 N (  32.9665 N in the layer at the pole), closed form   29.5277 N, ratio 1.1171; flux linkage 220.438 mWb   (88389 nodes, 9 s)
+  h 2.5 mm (the default)       pull   31.0553 N (  31.0067 N in the layer at the pole), closed form   29.5974 N, ratio 1.0493; flux linkage 213.291 mWb   (311850 nodes, 83 s)
+  h 5 mm, edges 1 mm           pull   30.3660 N (  30.2678 N in the layer at the pole), closed form   29.6334 N, ratio 1.0247; flux linkage 210.868 mWb   (186900 nodes, 41 s)
+  h 2.5 mm, edges 1 mm         pull   30.3592 N (  30.2605 N in the layer at the pole), closed form   29.6250 N, ratio 1.0248; flux linkage 210.539 mWb   (399267 nodes, 130 s)
+  -dW'/dgap, h 2.5 mm (the default): 30.9344 N
+  -dW'/dgap, h 5 mm, edges 1 mm: 30.5723 N
+gap 5 mm, 1 A
+  h 5 mm                       pull    5.9355 N (   5.8900 N in the layer at the pole), closed form    5.5730 N, ratio 1.0651; flux linkage 136.523 mWb   (83265 nodes, 10 s)
+  h 2.5 mm (the default)       pull    5.6976 N (   5.6305 N in the layer at the pole), closed form    5.5787 N, ratio 1.0213; flux linkage 133.817 mWb   (299970 nodes, 91 s)
+  h 5 mm, edges 2.5 mm         pull    5.8616 N (   5.8226 N in the layer at the pole), closed form    5.5725 N, ratio 1.0519; flux linkage 134.771 mWb   (114310 nodes, 12 s)
+  h 2.5 mm, edges 2.5 mm       pull    5.7055 N (   5.6398 N in the layer at the pole), closed form    5.5851 N, ratio 1.0216; flux linkage 133.027 mWb   (311850 nodes, 54 s)
+  -dW'/dgap, h 2.5 mm (the default): 6.1056 N
+  -dW'/dgap, h 5 mm, edges 2.5 mm: 5.9354 N
+
+$ python emagb_gap_grid.py --edges --gap 5 2 1 0.5 0.1
+gap 5 mm, 1 A, edges 2.5 mm, across the gap 2.5 mm: pull 5.8559 N, closed form 5.5673 N (104650 nodes)
+gap 5 mm, 1 A, edges 1.25 mm, across the gap 1.25 mm: pull 5.6760 N, closed form 5.5836 N (149526 nodes)
+gap 5 mm, 1 A, edges 0.625 mm, across the gap 0.625 mm: pull 5.6106 N, closed form 5.5891 N (229890 nodes)
+  order seen 1.46; limit 5.5676 N, 0.9961 of the closed form; the three grids +5.18, +1.95, +0.77 % off
+gap 2 mm, 1 A, edges 1 mm, across the gap 1 mm: pull 30.3652 N, closed form 29.6180 N (171948 nodes)
+gap 2 mm, 1 A, edges 0.5 mm, across the gap 0.5 mm: pull 30.1701 N, closed form 29.6404 N (239475 nodes)
+gap 2 mm, 1 A, edges 0.25 mm, across the gap 0.25 mm: pull 30.0192 N, closed form 29.6543 N (365904 nodes)
+  order seen 0.37; limit 29.9199 N, 1.0090 of the closed form; the three grids +1.49, +0.84, +0.33 % off
+gap 1 mm, 1 A, edges 0.5 mm, across the gap 0.5 mm: pull 107.8413 N, closed form 106.0088 N (233089 nodes)
+gap 1 mm, 1 A, edges 0.25 mm, across the gap 0.25 mm: pull 107.3611 N, closed form 106.1215 N (348480 nodes)
+gap 1 mm, 1 A, edges 0.125 mm, across the gap 0.125 mm: pull 107.1287 N, closed form 106.1648 N (496800 nodes)
+  order seen 1.05; limit 106.9758 N, 1.0076 of the closed form; the three grids +0.81, +0.36, +0.14 % off
+gap 0.5 mm, 1 A, edges 0.5 mm, across the gap 0.25 mm: pull 335.8342 N, closed form 329.8010 N (249054 nodes)
+gap 0.5 mm, 1 A, edges 0.25 mm, across the gap 0.25 mm: pull 334.2022 N, closed form 330.7510 N (339768 nodes)
+gap 0.5 mm, 1 A, edges 0.125 mm, across the gap 0.125 mm: pull 333.9664 N, closed form 331.3422 N (474720 nodes)
+  order seen 2.79; limit 333.8113 N, 1.0075 of the closed form; the three grids +0.61, +0.12, +0.05 % off
+gap 0.1 mm, 1 A, edges 0.5 mm, across the gap 0.05 mm: pull 1086.2564 N, closed form 1049.7580 N (287370 nodes)
+gap 0.1 mm, 1 A, edges 0.25 mm, across the gap 0.05 mm: pull 1091.9587 N, closed form 1061.4282 N (392040 nodes)
+gap 0.1 mm, 1 A, edges 0.125 mm, across the gap 0.05 mm: pull 1093.4244 N, closed form 1066.7465 N (496800 nodes)
+  order seen 1.96; limit 1094.3888 N, 1.0259 of the closed form; the three grids -0.74, -0.22, -0.09 % off

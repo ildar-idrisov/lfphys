@@ -85,8 +85,8 @@ DIAPHRAGMS = {
     "d86_40": {"maker": "LD 469 86", "N": 40, "g": 0.25e-3},
 }
 DIAPHRAGM_IDS = tuple(DIAPHRAGMS)
-DIAPHRAGM_TEXT = {k: (T("{m}: two slits {g} mm apart", m=v["maker"], g=f"{1e3 * v['g']:.2f}") if v["maker"].endswith("85")
-                      else T("{m}: {n} slits 0.25 mm apart", m=v["maker"], n=v["N"])) for k, v in DIAPHRAGMS.items()}
+DIAPHRAGM_TEXT = {k: (T("{m}: two slits {g:.2f} mm apart", m=v["maker"], g=round(1e3 * v["g"], 2)) if v["maker"].endswith("85")
+                      else T("{m}: {n:d} slits 0.25 mm apart", m=v["maker"], n=v["N"])) for k, v in DIAPHRAGMS.items()}
 
 #: the gratings: the period (µm) and which profiles exist
 GRATINGS = {"ld_46998": {"d_um": 125.0, "profiles": ("lines",), "name": "LD 469 98"},

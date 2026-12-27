@@ -8,6 +8,7 @@
   the HTML pages) is translated into every language other than English;
 * completeness, dynamic: what every world sends — its schema and presets (the catalogue's form), a playground's
   palette, and the messages of a short run (header, events, checks, notices, the engine's ABOUT texts) — is translated;
+* a quantity's symbol is never looked up as a unit's msgid (``t("T")`` for a tension is «Тл», the tesla);
 * the Cyrillic guard: no Cyrillic in code lines outside comments and docstrings, except the files listed in
   ``tests/i18n_pending.txt`` (being converted; each agent removes its own; empty at the end);
 * the texts themselves: ``T`` survives JSON, ``dataclasses.asdict`` and pickling; the server's rendering (nested texts,
@@ -173,12 +174,186 @@ def test_a_msgid_built_at_run_time_names_its_msgids():
         + "\n".join(bad)
 
 
+def test_no_number_is_given_to_a_text_as_a_string(tmp_path):
+    """A number goes into ``T`` as a number, its format in the msgid (``{x:g}``): printed beforehand (``x=f"{v:g}"``) it
+    keeps the decimal point in Russian («0.1 мкФ»; AB3's merge review C3 found it in seven worlds)."""
+    f = tmp_path / "w.py"
+    f.write_text("from lfphys.i18n import T, join\n"
+                 'T("{x} m", x=f"{v:g}")\nT("{x} m", x=", ".join(f"{q:.2f}" for q in v))\nT("{x} m", x="%.1f" % v)\n'
+                 'T("{x} m", x=format(v, "g"))\nT("{x} m", **{"x": f"{v:g}"})\nT("{a}", a=T("{x} m", x=f"{v:.0f}"))\n'
+                 'T("{x:g} m", x=float(f"{v:.3g}"))\nT("{x} m", x=f"{name}")\nT("{x}", x=join([T("{v:g}", v=q) for q in v]))\n'
+                 'T("{x} m", **{f"p{i:d}": q for i, q in enumerate(v)})\n'
+                 'T("{x} m", x="{:g}".format(v))\nT("{x} m", x=str(round(v, 2)))\nT("{x} m", x="0.5")\n'
+                 'X = [T("{x} m", x=c) for c in ("0.1", "1")]\nY = [T("{x} m", x=c) for c, k in (("0.5", "a"), ("1", "b"))]\n'
+                 'def ohms(r):\n    return f"{r:g} Ω"\ndef g(v):\n    mx = ", ".join(f"{q:.2f}" for q in v)\n'
+                 '    return T("{x} m", x=mx), T("{r}", r=ohms(v))\n'
+                 'T("{x}", x=NAMES[f"{v:g}"])\nT("{n}", n=f"{v:03d}")\nT("{x}", x=A if f"{v:g}" in S else B)\nT("{e}", e=str(e))\n',
+                 encoding="utf-8")
+    assert sorted(ln for ln, _ in tools.numbers_as_text(f)) == [2, 3, 4, 5, 6, 7, 12, 13, 14, 15, 16, 21, 21]
+    bad = []
+    for f in tools.code_files():
+        if f.suffix == ".py" and not Path(_rel(f)).name.startswith(("test_", "conftest")):
+            try:
+                bad += [f"{_rel(f)}:{ln}: {arg}" for ln, arg in tools.numbers_as_text(f)]
+            except SyntaxError:
+                continue
+    assert not bad, "a number printed before it is given to a text (write its format in the msgid):\n" + "\n".join(bad)
+
+
 def test_every_msgid_has_formats_the_player_renders():
     """Every placeholder format of the code's msgids is one the player renders: nothing, .Ng, .Nf, .Ne, d (each with
     "+"), cap, unit (review i18n-code F6, F10: a width, "," or "%" is dropped or rendered otherwise in the browser)."""
     bad = [f"{rel}:{ln}: {m!r} {tools.bad_specs(m)}" for rel, ids in _static_msgids().items() for m, ln in ids
            if tools.bad_specs(m)]
     assert not bad, "\n".join(bad[:40])
+
+
+def _units() -> set[str]:
+    """The units' msgids that read otherwise in some language."""
+    return set().union(*(tools.unit_msgids(i18n._merge(lang)[0]) for lang in OTHER))
+
+
+def test_no_quantitys_symbol_is_looked_up_as_a_unit():
+    """S04 drew the thread's tension as ``t("T")``: "T" is the tesla's msgid (p02, u46), so the Russian page showed «Тл» at a
+    force (STATUS V60, V61). A quantity's symbol, a state's letter, an axis's name is drawn as it is (``"T"``, or
+    ``symbolText`` for one the server sent); a unit drawn alone says so in a comment ``i18n-unit: …`` on its line.
+
+    Found: ``t("T")`` itself, and a letter that reaches a ``t(…)`` through the names of the same file (a loop over
+    ``[["T", f.T]]``, a table, a constant, a helper's argument, ``push``, ``.map(t)``: ``carried_units_js``; review
+    AB3-E-FIX F-2). Not found: a letter that comes from another module or from the server (``symbolText`` is for those),
+    and one right after a value in the same text (``${i + 1} ${t("T")}``), where a unit stands."""
+    units = _units()
+    assert {"T", "N", "F", "V", "A", "s", "m", "g", "d", "h", "D", "Hz", "mm", "Ω"} <= units
+    bad = []
+    for f in tools.code_files():
+        rel = _rel(f)
+        if Path(rel).name.startswith(("test_", "conftest")) or rel.endswith(".mjs"):
+            continue
+        hits = tools.lone_units_js(f, units) + tools.carried_units_js(f, units) if f.suffix == ".js" \
+            else tools.unit_labels_py(f, units) if f.suffix == ".py" else []
+        bad += [f"{rel}:{ln}: {m!r}" for ln, m in hits]
+        if f.suffix == ".js":
+            bad += [f"{rel}:{ln}: t imported under another name, which no test here follows" for ln in tools.renamed_t(f)]
+    assert not bad, ("a unit's msgid outside a unit's place: draw a quantity's symbol as it is (\"T\", not t(\"T\"); from "
+                     "Python T(\"{s}\", s=\"T\")), or, if it is the unit, say so in a comment i18n-unit: … on the line:\n"
+                     + "\n".join(bad))
+
+
+def test_a_symbol_and_a_unit_are_told_apart(tmp_path):
+    """The rule on S04's old line and other forms of the same mistake, and on every form of a unit the code uses."""
+    units = {"T", "N", "s", "m", "ms", "cm", "V", "µm", "Hz", "as", "D"}
+
+    def js(line):
+        f = tmp_path / "view.js"
+        f.write_text(line + "\n", encoding="utf-8")
+        return [m for _, m in tools.lone_units_js(f, units)]
+
+    def py(line):
+        f = tmp_path / "viz.py"
+        f.write_text(line + "\n", encoding="utf-8")
+        return [m for _, m in tools.unit_labels_py(f, units)]
+    symbols = [
+        ('label(g, t("T"), bp[0] + tv[0] * sf + 6, bp[1] + tv[1] * sf, { color: COLORS.T, size: 12 });', ["T"]),
+        ("text(g, t('N'), x, y);", ["N"]), ("g.fillText(t(`s`), 4, 11);", ["s"]),
+        ('label(g, `${t("T")} = ${num(f.T, 3)} ${t("N")}`, x, y);', ["T"]),
+        ('label(g, t("T") + " = " + num(f.T, 3), x, y);', ["T"]), ('text(g, "|" + t("N") + "|", x, y);', ["N"]),
+        ('rows.push([t("m"), num(m, 3)]);', ["m"]), ('el("b", {}, t("D"));', ["D"]),
+        ('label(g, t(up ? "N" : "mg"), x, y);', ["N"]), ('const head = { label: { $t: "T" } };', ["T"]),
+        ('label(g, t("T"), x, y);  // the unit of nothing', ["T"]), ('label(g, t("T"), x, "i18n-unit: no comment");', ["T"]),
+        ('rows.push([1, t("T"), num(f.T)]);', ["T"]),
+    ]
+    for line, want in symbols:
+        assert js(line) == want, line
+    real = ['label(g, `${fmt(b, ".3g")} ${t("T")}`, px(b), bot + 14);', 'if (a === 0) return `0\\u00a0${t("s")}`;',
+            'return `${fmt(x, ".2f")}\\u00a0${t("s")}`;', 'const tick = `10${supExp(e)} ${t("s")}`;',
+            'relabel("AC", { value: `${fmt(U, ".2g")} ${t("V")} 50 ${t("Hz")}` });', 'return `${fmt(x)}${NB}${t("m")}`;',
+            'const s = time(v, 3) + " / " + t("s");', 'const s = fmt(v) + NB + t("s");', 'return { k: 1e-18, u: t("as") };',
+            'view({ normal: [0, 0, 1], units: t("m"), depth: false });', 'function axisOf(d, units = t("µm"), names = N) {}',
+            'const sc = ps ? 1 : 2, unit = ps ? t("ms") : t("s");', 'const P = [[1, t("s")], [1e-3, t("ms")]];',
+            'pointCsv(W, t("t, {unit}", { unit: t("s") }));', 'text(g, t("cm"), rx - 9, top);  // i18n-unit: the ruler',
+            'label(g, "T", x, y);  // t("T") would be the tesla', 'label(g, t("T, N"), x, y);', 'const f = { unit: { $t: "s" } };',
+            'el("p", {}, t("to"));']
+    for line in real:
+        assert js(line) == [], line
+    assert py('COLS = [{"id": "T", "label": T("T")}]') == ["T"] and py('m = {"label": "N", "unit": "N"}') == ["N"]
+    assert py('p = Param("m", T("m"), "float", 1.0, unit=T("m"))') == ["m"] and py('f(label=T("T" if a else "D"))') == ["D", "T"]
+    for key in ("name", "short", "text", "names", "ylabel", "x_label", "caption"):
+        assert py(f'C = {{"{key}": T("T")}}') == ["T"] and py(f'C = dict({key}="N")') == ["N"], key
+    assert py('C = {"names": [T("T"), "N", "mg"]}') == ["N", "T"] and py('C = {"coord_names": [T("m"), "s"]}') == ["m"]
+    assert py('self._check("T", T("T"), 1.0, 1.0, T("N"), T("the tension"), 1e-3)') == ["T"]
+    for line in ('m = {"id": "T", "label": T("T, s"), "unit": T("s")}', 'c = check("a", T("period"), 1.0, 2.0, T("s"))',
+                 'U = {"units": {"t": T("s"), "x": "m"}}', 'c = {"id": "T", "label": T("{s}", s="T")}',
+                 'L = {"columns": ["s", "p", "d"], "coord_names": ["m", "s"]}',  # shown as given (symbolText)
+                 'M = {"open": ("V", 1.0), "short": ("A", 1.0)}[load]'):  # a key of the world's own, a row with a factor
+        assert py(line) == [], line
+
+
+#: forms of the mistake that hold no t("T"): the letter goes to t(…) through the file's names (review AB3-E-FIX F-2)
+CARRIED = [
+    ("a loop over the forces", 'for (const [s, v] of [["T", f.T], ["N", f.N]]) label(g, t(s), v[0], v[1]);', ["N", "T"]),
+    ("a loop over objects", 'for (const { s, v } of [{ s: "T", v: f.T }, { s: "mg", v: w }]) label(g, t(s), v[0], v[1]);', ["T"]),
+    ("a table of rows, a push", 'const rows = [["E", e, C.e]];\nif (q) rows.push(["N", q, C.q]);\n'
+     'rows.forEach(([name, val], j) => label(g, `${t(name)} ${num(val, 3)}`, 0, j));', ["N"]),
+    ("a constant", 'const NAME = "T";\nlabel(g, t(NAME), x, y);', ["T"]),
+    ("an assignment", 'let s = "mg";\nif (up) s = "N";\nlabel(g, t(s), x, y);', ["N"]),
+    ("a choice", 'const s = up ? "N" : on ? "T" : "mg";\nlabel(g, t(s), x, y);', ["N", "T"]),
+    ("a default", 'label(g, t(o.name || "T"), x, y);', ["T"]),
+    ("a table of names", 'const NAMES = { ten: "T", nor: "N" };\nlabel(g, t(NAMES[k]), x, y);', ["N", "T"]),
+    ("labels of a list", 'const ARROWS = [{ id: "a", label: "T" }];\nARROWS.map((o) => label(g, t(o.label), x, y));', ["T"]),
+    ("an object's keys", 'for (const [k, v] of Object.entries({ T: tv, N: nv })) label(g, t(k), v[0], v[1]);', ["N", "T"]),
+    ("a helper", 'const sym = (s, x, y) => label(g, t(s), x, y);\nsym("T", 1, 2);', ["T"]),
+    ("a function", 'function sym(g, s) { g.fillText(t(s), 1, 2); }\nsym(g, "N");', ["N"]),
+    ("a list handed on", 'const draw = (items) => { for (const { s } of items) text(g, t(s)); };\ndraw([{ s: "T" }]);', ["T"]),
+    ("map(t)", '["T", "N"].map(t).forEach((s, i) => label(g, s, i, 0));', ["N", "T"]),
+]
+#: the same letters where t() does not get them, or gets them as units
+NOT_CARRIED = [
+    ("a unit's helper", 'const u = (x, unit) => `${num(x)}\\u00a0${t(unit)}`;\nreturn u(a * 1e3, "ms");'),
+    ("a table of units", 'const P = [[1, "s"], [1e-3, "ms"]];\nfor (const [k, w] of P) label(g, `${num(x / k)} ${t(w)}`, 1, 2);'),
+    ("a unit's field", 'const C = [{ label: "current", unit: "V" }];\nC.map((c) => t(c.unit));'),
+    ("a unit by default", 'fill(w, t("{a}/{b}", { b: t(P.time_unit || "s") }));'),
+    ("drawn as they are", 'for (const [s, v] of [["T", f.T]]) label(g, s, v[0], v[1]);'),
+    ("another list's names", 'const parts = [{ id: "m", label: "V" }], OV = [{ id: "a", label: "axes" }];\nOV.map((o) => t(o.label));'),
+    ("the name of another block", 'for (const s of ["T", "N"]) mark(s);\nfor (const s of notes) label(g, t(s), 1, 2);'),
+    ("an inner name over an outer one", 'const s = "T";\nmark(s);\nfor (const s of notes) label(g, t(s), 1, 2);'),
+    ("marked", 'const R = [["cm", 1]];  // i18n-unit: the ruler\nR.forEach(([s]) => text(g, t(s), 1, 2));'),
+    ("through symbolText", 'for (const s of ["T", "N"]) label(g, symbolText(s), 1, 2);'),
+]
+
+
+def test_a_symbol_carried_to_t_by_a_name_is_found(tmp_path):
+    """Review AB3-E-FIX F-2: S04's tension as a loop over the forces and a force among S03's energy bars, whose rows are
+    drawn by ``t(name)``, passed the whole static part of this file."""
+    units = _units()
+
+    def js(text):
+        f = tmp_path / "view.js"
+        f.write_text(text + "\n", encoding="utf-8")
+        return sorted({m for _, m in tools.carried_units_js(f, units)})
+    for what, text, want in CARRIED:
+        assert js(text) == want, what
+    for what, text in NOT_CARRIED:
+        assert js(text) == [], what
+    # in the worlds' own files
+    for world, old, new, want in (
+            ("s04_circular_motion", 'label(g, "T", bp[0]', 'for (const [q, w] of [["T", tv]]) label(g, t(q), bp[0]', "T"),
+            ("s03_projectile", 'rows.push(["heat (air)", q, COLORS.q]);', 'rows.push(["N", q, COLORS.q]);', "N")):
+        src = (VIZ / world / "web" / "view.js").read_text(encoding="utf-8")
+        assert src.count(old) == 1 and js(src) == [] and js(src.replace(old, new)) == [want], world
+    f = tmp_path / "other.js"
+    f.write_text('import { el, t as tr } from "/static/js/i18n.js";\ntr("T");\n', encoding="utf-8")
+    assert tools.renamed_t(f) == [1]
+
+
+def test_the_letters_a_server_sends_are_shown_as_given():
+    """u40's and u41's level diagram heads its columns with the states' letters: through ``t()`` the Russian page read
+    «с p сут f» for s p d f and «S P дптр» for S P D (STATUS V61). The letters, and the axes' names, go through
+    ``symbolText`` (``player/js/tests/i18n.test.mjs``)."""
+    js = VIZ / "player" / "js"
+    for name, what in (("orbitview.js", "columns.forEach((c, i) => g.fillText(symbolText(c),"),
+                       ("slices.js", "(m.coord_names || COORDS).map(symbolText)"),
+                       ("env3d.js", '(H.scene3d.coord_names || ["x", "y", "z"]).map(symbolText)')):
+        assert what in (js / name).read_text(encoding="utf-8"), name
 
 
 # worlds that are heavy at their defaults: small geometries (as test_restore's)
@@ -207,6 +382,8 @@ SMALL = {
     # s34 (AB4-b): the mirror bench's presets with 512 rays per picture pixel (their atlases' 1152: about 4.5 min of CPU
     # a world in full)
     "s34_mirrors": {"quality": "coarse"},
+    # s35 (AB3): the bent fibre's preset with 500 rays (its atlas's 16 000: 4 s)
+    "s35_refraction": {"rays": 500},
 }
 
 

@@ -24,17 +24,19 @@
 import { MODE, apiGet, getJSON, page, url } from "./api.js";
 import { lang, t, withLang } from "./i18n.js";
 import { controlLabel, valueUnitText } from "./explore.js";
-import { computedFor, instrumentText } from "./lab.js";
+import { computedFor, instrumentText, noteBeside } from "./lab.js";
 import { el, fill, initTheme, toggleTheme } from "./ui.js";
 
 // the layout of a printed sheet, for the print itself (@media print) and for the hidden copy that measures it on the
-// screen (.ws.ws-proxy, 186 mm wide: A4 less the page's margins). `S` is the scope.
+// screen (.ws.ws-proxy, 186 mm wide: A4 less the page's margins). `S` is the scope. The two columns stand here too: a window
+// narrower than 600 px has one on the screen (worksheet.html), and the copy must not take it (AB3 S35, P-5).
 const PRINT_RULES = (S) => `
   ${S} { max-width: none; padding: 0; margin: 0; font-size: 10pt; line-height: 1.3; }
   ${S} h1 { font-size: 15pt; margin: 0 0 2mm; } ${S} h2 { font-size: 13pt; margin: 2mm 0 1.5mm; } ${S} h3 { font-size: 11pt; margin: 2mm 0 1mm; }
   ${S} .editable { border: 0; padding: 0; outline: none; }
   ${S} .sheet { height: 273mm; border: 0; border-radius: 0; padding: 0; margin: 0; background: none; break-before: page; page-break-before: always; break-inside: avoid; overflow: hidden; }
   ${S} .sheet.first { break-before: auto; page-break-before: auto; }
+  ${S} .mgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   ${S} .sheet.stack .mgrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   ${S} .tbl { overflow: visible; }
   ${S} table.blank { table-layout: auto; }
@@ -178,7 +180,7 @@ async function main() {
       el("p", {}, el("b", {}, t("Goal:")), " ", t(st.goal)),
       el("p", { class: "instr" }, el("b", {}, t("Instruments:")), " ", st.instruments.filter((iid) => instr[iid]).flatMap((iid, j) => [j ? "; " : "",
         el("b", {}, t(instr[iid].label)), " — ", instrumentText(instr[iid]),
-        instr[iid].error_note && instr[iid].kind !== "counter" && (instr[iid].sigma || (instr[iid].error ?? instr[iid].division / 2) > 0) ? ` (${t(instr[iid].error_note)})` : ""])),
+        instr[iid].kind !== "counter" && noteBeside(instr[iid]) ? ` (${t(instr[iid].error_note)})` : ""])),
       cols.some((c) => c.expr) ? el("p", { class: "formulas" }, el("b", {}, t("Computed columns:")), " ",
         cols.filter((c) => c.expr).flatMap((c, j) => [j ? "; " : "", t(c.label), " = ", el("code", {}, c.expr)])) : null,
       preText ? el("p", { class: "preset" }, el("b", {}, t("This variant's set-up:")), " ", preText) : null,

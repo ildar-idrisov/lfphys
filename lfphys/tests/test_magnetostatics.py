@@ -4,6 +4,7 @@
 agreement in each test's docstring (Docker ``lfphys-viz``, CPU, 2026-12-07)."""
 
 import math
+from types import SimpleNamespace
 
 import mpmath
 import numpy as np
@@ -608,3 +609,413 @@ def test_ld_air_inductances_as_computed():
     rich = L[1] + (L[1] - L[0]) * 0.0033333333 ** 2 / (0.005 ** 2 - 0.0033333333 ** 2)
     assert rich == pytest.approx(0.03360, rel=3e-3)
     assert -0.08 < rich / 0.036 - 1 < -0.05
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# AB3 step E-MAG-B: Maxwell's stress, B at points, permanent magnets, the poles' edges
+
+_ALL = ("x-", "x+", "y-", "y+", "z-", "z+")
+
+
+def _cuboid_B(P, half, Br):
+    """The field (T) of a cuboid magnetised along z (µ_rec = 1), half-sides ``half``: two charged rectangles in closed form
+    (logarithms and arctangents), inside and outside; written here, not taken from the engine."""
+    P = np.asarray(P, float)
+    H = np.zeros(P.shape)
+    a, b, c = half
+    for zf, sg in ((c, 1.0), (-c, -1.0)):
+        Z = P[..., 2] - zf
+        for x1, sx in ((-a, -1), (a, 1)):
+            for y1, sy in ((-b, -1), (b, 1)):
+                X, Y, s = x1 - P[..., 0], y1 - P[..., 1], sx * sy * sg
+                R = np.sqrt(X * X + Y * Y + Z * Z)
+                H[..., 0] += s * np.log(Y + R)
+                H[..., 1] += s * np.log(X + R)
+                H[..., 2] += s * np.arctan(X * Y / (Z * R))
+    B = Br / (4 * math.pi) * H
+    B[np.all(np.abs(P) < np.array(half), axis=-1), 2] += Br
+    return B
+
+
+_HALF, _BR = (0.015, 0.0075, 0.01), 1.3
+
+
+def _magnet(Br=_BR, z=0.0, mu=1.0):
+    a, b, c = _HALF
+    return ms.PermanentMagnet(ms.Box(-a, a, -b, b, z - c, z + c), 2, Br, mu)
+
+
+def _sym(a, h, hi=0.12, growth=1.1):
+    return ms.axis([-a, a], h, -hi, hi, growth)
+
+
+def test_a_magnets_field_at_points_against_the_closed_form():
+    """N42, 30 × 15 × 20 mm: B at eight points inside and out (2.5 mm or more from an edge), the mean of the two box conditions
+    in the ratio that cancels a dipole's images, against the charged rectangles: worst 3.1 % of B at 2.5 mm cells and 0.7 % at
+    1.25 mm; the r.m.s. 1.5 % and 0.42 % (second order)."""
+    P = np.array([[0, 0, .0125], [0, 0, .0175], [.004, .003, .013], [.019, .002, .004], [.005, -.012, -.003], [0, 0, .0003],
+                  [.01, .004, .007], [-.012, .004, -.0145]])
+    ex = _cuboid_B(P, _HALF, _BR)
+    err = []
+    for h in (.0025, .00125):
+        g = ms.Grid(_sym(_HALF[0], h), _sym(_HALF[1], h), _sym(_HALF[2], h))
+        B = 0.0
+        for bc, w in (("dirichlet", 1 / 3), ("neumann", 2 / 3)):
+            s = ms.Magnetostatics(g, magnets=[_magnet()], boundary={f: bc for f in _ALL}).solve([])
+            B = B + w * s.B_at(P)
+        assert s.prob.magnet_scale == [1.0]
+        i, j, k = (int(np.searchsorted(v, x, side="right")) - 1 for v, x in ((g.x, 1e-4), (g.y, 1e-4), (g.z, 1e-4)))
+        C = np.array([g.xc[i], g.yc[j], g.zc[k]])              # the cells' own B, in the magnet: the remanence is in it
+        assert s.cell_B()[i, j, k, 2] == pytest.approx(_cuboid_B(C, _HALF, _BR)[2], rel=0.02)
+        assert s.cell_B()[i, j, k, 2] == pytest.approx(s.B_at(C)[2], rel=1e-3)
+        err.append(np.linalg.norm(B - ex, axis=1) / np.linalg.norm(ex, axis=1))
+    assert err[0].max() < 0.04 and err[1].max() < 0.01
+    assert np.sqrt(np.mean(err[0] ** 2)) > 2.5 * np.sqrt(np.mean(err[1] ** 2))
+
+
+def test_the_force_of_two_magnets_against_the_closed_form():
+    """Two of these magnets pole to pole, 10 mm apart, unlike poles facing: ∫σB dA over the charges of one in the closed field of
+    the other gives 48.996 N. The stress in the gap less the two lone magnets' (a magnet's own grid pulls itself: −0.2 to −3 N here at
+    2.5 mm) is 47.37 and 48.57 N at 2.5 and 1.25 mm, Richardson 48.98; the same in every layer of the gap to 1e-6; with
+    like poles facing its negative."""
+    x, w = np.polynomial.legendre.leggauss(40)
+    a, b, c = _HALF
+    X, Y = np.meshgrid(a * x, b * x, indexing="ij")
+    gap = 0.01
+    ref = 0.0
+    for z, s in ((c + gap, -1.0), (3 * c + gap, 1.0)):
+        ref -= s * _BR / MU0 * a * b * float(np.sum(np.outer(w, w) * _cuboid_B(np.stack([X, Y, np.full_like(X, z)], -1), _HALF, _BR)[..., 2]))
+    assert ref == pytest.approx(48.996, abs=2e-3)
+    F = []
+    for h in (.0025, .00125):
+        g = ms.Grid(_sym(a, h), _sym(b, h), ms.axis([-c, c, c + gap, 3 * c + gap], h, -.12, .15, 1.1))
+        one, two = _magnet(), _magnet(z=2 * c + gap)
+        both, l1, l2, rev = (ms.Magnetostatics(g, magnets=m).solve([]) for m in ([one, two], [one], [two], [one, _magnet(-_BR, 2 * c + gap)]))
+        q = [s.pull(2, at) for at in (.0113, .0151, .0187) for s in (both, l1, l2, rev)]
+        f = [q[i] - q[i + 1] - q[i + 2] for i in (0, 4, 8)]
+        assert max(f) - min(f) < 1e-5 * f[0]
+        assert q[7] - q[5] - q[6] == pytest.approx(-f[1], rel=1e-6)
+        F.append(f[1])
+    assert F[0] == pytest.approx(ref, rel=0.05) and F[1] == pytest.approx(ref, rel=0.012)
+    assert F[1] + (F[1] - F[0]) / 3 == pytest.approx(ref, rel=2e-3)
+
+
+def test_the_pull_is_the_virtual_work_of_one_layer():
+    """``pull`` against −∂W′/∂g when only the layer of cells it is taken over is stretched, at fixed currents: two magnets with
+    µ_rec 3.7 and a current sheet round one of them, and an electromagnet of nonlinear iron (B up to 1.4 T): exact for the
+    discrete field (measured 4e-7 and 2e-8, the differences' own error)."""
+    curve, _ = _ld_curve()
+    h = .005
+    gx, gy = _sym(.015, h, .1, 1.3), _sym(.0075, h, .1, 1.3)
+    gz = ms.axis([-.01, .01, .02, .04], h, -.1, .13, 1.3)
+
+    def magnets(d, z):
+        a, b, c = _HALF
+        up = ms.PermanentMagnet(ms.Box(-a, a, -b, b, .02 + d, .04 + d), 2, _BR, 3.7)
+        return ms.Magnetostatics(ms.Grid(gx, gy, z), magnets=[_magnet(mu=3.7), up],
+                                 sources=[ms.Winding(2, (0, 0), (-.01, .01), (.015, .0075), 0.0, 100)]).solve([5.0], tol=1e-12)
+
+    def iron(d, z):
+        a = .015
+        parts = [ms.Box(-a, a, -a, a, -.01, .01), ms.Box(-a, a, -a, a, .02 + d, .04 + d)]
+        return ms.Magnetostatics(ms.Grid(gx, gx, z), iron=[(p, curve) for p in parts],
+                                 sources=[ms.Winding(2, (0, 0), (-.01, .01), (.02, .02), .005, 100)]).solve([150.0], tol=1e-12)
+
+    for f, sign, tol in ((magnets, 1, 1e-5), (iron, 1, 1e-5)):
+        for at in (.0125, .0175):
+            i, d = int(np.searchsorted(gz, at)) - 1, 2e-6
+            W = []
+            for s in (1, -1):
+                z = gz.copy()
+                z[i + 1:] += s * d
+                W.append(f(s * d, z).Wco)
+            F = f(0.0, gz).pull(2, at)
+            assert F * sign > 0.5
+            assert F == pytest.approx(-(W[0] - W[1]) / (2 * d), rel=tol)
+
+
+@pytest.mark.parametrize("I", [2.0, 40.0])
+def test_pull_and_field_of_the_nonlinear_column(I):
+    """The gapped column (one-dimensional): the pull on the gap's face B²A/(2µ₀) and B at points in the iron, in the gap, at a
+    micrometre either side of the iron's face and at the box's walls, to 1e-8 (the solver's tolerance): H jumps across the face, B
+    does not. One face, not two; ``symmetry`` overrides the problem's factor."""
+    N, ell, a, g = 200, 0.1, 0.02, 0.5e-3
+    prob, curve = _column(g, N, ell, a)
+    s = prob.solve([I], tol=1e-11)
+    f = lambda Hi: Hi * (ell - g) + float(curve.B(np.array(Hi))) / MU0 * g - N * I
+    B = float(curve.B(np.array(brentq(f, 0.0, N * I / (ell - g), xtol=1e-14, rtol=1e-15))))
+    lo, hi = 0.03, 0.03 + g                                # the gap
+    F = B * B * a * a / (2 * MU0)
+    assert s.pull(2, 0.5 * (lo + hi)) == pytest.approx(F, rel=1e-8) and s.pull(2, lo + 1e-6, symmetry=3.0) == pytest.approx(3 * F, rel=1e-8)
+    assert s.pull(2, prob.grid.z[7]) == pytest.approx(F, rel=1e-8) and prob.grid.z[7] == pytest.approx(lo)   # on a grid plane: the layer beyond it
+    z = [lo - 1e-6, lo + 1e-6, 0.5 * (lo + hi), hi - 1e-6, hi + 1e-6, 1e-9, ell - 1e-9, 0.0, ell]
+    v = s.B_at([[x, 0.63 * a, q] for x in (0.4 * a, a) for q in z])
+    assert np.allclose(v[:, 2], B, rtol=1e-8, atol=0) and np.allclose(v[:, :2], 0.0, atol=1e-9 * B)
+    for at in (lo - 1e-3, prob.grid.z[9], ell + 1.0):      # in the iron, on the far iron's face, outside
+        with pytest.raises(ValueError) as e:
+            s.pull(2, at)
+        assert code_of(e.value) == "magnetostatics.bad_input"
+
+
+def test_b_at_keeps_the_tangential_field_of_both_sides():
+    """A slab of µr = 50 along an applied field (H the same everywhere): B at a micrometre on either side of its face is µ₀H
+    and 50 µ₀H (1e-9); a normal field across the slab: B the same on both sides."""
+    ax = np.linspace(-.02, .02, 9)
+    g = ms.Grid(ax, ax, ax)
+    iron = [(ms.Box(-1, 0.0, -1, 1, -1, 1), ms.Linear(50.0))]
+    bc = {f: ("neumann" if f[0] != "z" else "dirichlet") for f in _ALL}
+    s = ms.Magnetostatics(g, iron=iron, sources=[ms.UniformField((0.0, 0.0, 1000.0))], boundary=bc).solve([1.0])
+    B = s.B_at([[-1e-6, .003, .004], [1e-6, .003, .004], [-.019, .0, .0], [.0, .0, .0]])
+    assert np.allclose(B[:, 2], MU0 * 1000 * np.array([50.0, 1.0, 50.0, 1.0]), rtol=1e-9)
+    bc = {f: ("neumann" if f[0] != "x" else "dirichlet") for f in _ALL}
+    s = ms.Magnetostatics(g, iron=iron, sources=[ms.UniformField((1000.0, 0.0, 0.0))], boundary=bc).solve([1.0])
+    B = s.B_at([[-1e-6, .003, .004], [1e-6, .003, .004], [-.013, 0, 0], [.013, 0, 0]])[:, 0]
+    H = 1000 * 0.04 / (0.02 + 0.02 / 50)                  # the drop H₀·0.04 over the air and the iron in series
+    assert np.allclose(B, MU0 * H, rtol=1e-9)
+
+
+def test_mirror_planes_and_points_outside():
+    """A quarter and an eighth of a magnet's problem answer beyond their symmetry planes what the whole one does (1e-7 of B's size:
+    the solvers' tolerance), the two kinds of plane with their two parities; a point outside the grid is refused with
+    ``magnetostatics.outside_grid``, also beyond a plane that is not named."""
+    h, (a, b, c) = .0025, _HALF
+    x, y, z = _sym(a, h, .06, 1.3), _sym(b, h, .06, 1.3), _sym(c, h, .06, 1.3)
+    x, y, z = (np.sort(np.concatenate([[0.0], v[np.abs(v) > 1e-12]])) for v in (x, y, z))
+    m = _magnet(mu=1.5)
+    whole = ms.Magnetostatics(ms.Grid(x, y, z), magnets=[m]).solve([], tol=1e-11)
+    part = ms.Magnetostatics(ms.Grid(x[x >= 0], y[y >= 0], z[z >= 0]), magnets=[m], symmetry=8,
+                             boundary={"x-": "neumann", "y-": "neumann"}).solve([], tol=1e-11)
+    P = np.random.default_rng(1).uniform(-.03, .03, (200, 3))
+    B, C = whole.B_at(P), part.B_at(P, mirror=("x-", "y-", "z-"))
+    assert np.max(np.abs(B - C)) < 1e-7 * np.max(np.abs(B))
+    assert m.volume(part.grid) == pytest.approx(a * b * c, rel=1e-12)
+    assert part.Wco == pytest.approx(whole.Wco, rel=1e-9)
+    for q, mirror in (([0, 0, .061], ("z-",)), ([-.01, .01, .01], ("z-",)), ([.01, .01, -.061], ("z-",))):
+        with pytest.raises(ValueError) as e:
+            part.B_at(q, mirror=mirror)
+        assert code_of(e.value) == "magnetostatics.outside_grid"
+    d = np.array([.01, -.02, .005])                        # planes that are not at 0 and lie at the upper ends of the grid
+    m = ms.PermanentMagnet(ms.Box(d[0] - a, d[0] + a, d[1] - b, d[1] + b, d[2] - c, d[2] + c), 2, _BR, 1.5)
+    part = ms.Magnetostatics(ms.Grid(*(q[q <= 0] + e for q, e in zip((x, y, z), d))), magnets=[m], symmetry=8,
+                             boundary={"x+": "neumann", "y+": "neumann"}).solve([], tol=1e-11)
+    assert np.max(np.abs(B - part.B_at(P + d, mirror=("x+", "y+", "z+")))) < 1e-7 * np.max(np.abs(B))
+    with pytest.raises(ValueError) as e:
+        part.B_at(d + [.001, 0, 0], mirror=("y+", "z+"))
+    assert code_of(e.value) == "magnetostatics.outside_grid"
+
+
+def test_a_round_magnet_keeps_its_moment():
+    """Ø 20 × 10 mm as a quarter: the staircase's remanence times its volume is B_r πr²ℓ/4 to round-off, whatever the grid; B on the
+    axis in its middle, 2, 4 and 7 mm before its face, the box's two conditions averaged, against (B_r/2)(…) of a cylinder: within
+    0.6 % at 1.5 mm and 0.9 % at 1 mm (0.23 % at 0.5 mm: the staircase's shape is what is left, not steadily falling)."""
+    R, L, Br = .01, .005, 1.3
+    z = np.array([0.0, .007, .009, .012])
+    ex = Br / 2 * ((z + L) / np.hypot(z + L, R) - (z - L) / np.hypot(z - L, R))
+    for h in (.0015, .001):
+        q = [np.sort(np.concatenate([[0.0], v[v > 1e-12]])) for v in (_sym(R, h), _sym(L, h))]
+        g = ms.Grid(q[0], q[0], q[1])
+        B = 0.0
+        for bc, w in (("dirichlet", 1 / 3), ("neumann", 2 / 3)):
+            m = ms.PermanentMagnet(ms.Cylinder(2, (0, 0), R, (-L, L)), 2, Br)
+            b = {f: bc for f in ("x+", "y+", "z+")} | {"x-": "neumann", "y-": "neumann", "z-": "dirichlet"}
+            p = ms.Magnetostatics(g, magnets=[m], symmetry=4, boundary=b)
+            V = float(np.sum(p._V8[p.mat == 1]))
+            assert p._Br_used[0] * V == pytest.approx(Br * math.pi * R * R * L / 4, rel=1e-12)
+            assert 0.9 < p.magnet_scale[0] < 1.1 and p.magnet_scale[0] != 1.0
+            B = B + w * p.solve([]).B_at(np.stack([0 * z, 0 * z, z], -1))[:, 2]
+        assert np.allclose(B, ex, rtol=0.013, atol=0)
+
+
+def test_magnets_that_are_refused():
+    """A magnet outside the grid, a round one cut off its axis, a side against nonlinear iron, a magnetisation across a cylinder's
+    axis, µ_rec < 1, two magnets of which one takes a part of the other's place (completely or by half: the moments would be those of
+    the whole bodies), a cylinder without a radius: ``magnetostatics.bad_input``; a pole on the iron is no obstacle, nor are two magnets
+    that touch. The plane of a force may not cut a layer that is iron or a magnet only in part."""
+    curve, _ = _ld_curve()
+    ax = np.linspace(-.02, .02, 17)
+    g = ms.Grid(ax, ax, ax)
+    box = ms.Box(-.005, .005, -.005, .005, -.005, .005)
+    cyl = ms.Cylinder(2, (0, .018), .005, (-.005, .005))
+    for bad in (lambda: ms.Magnetostatics(g, magnets=[ms.PermanentMagnet(ms.Box(.03, .04, 0, .01, 0, .01), 2, 1.0)]),
+                lambda: ms.Magnetostatics(g, magnets=[ms.PermanentMagnet(cyl, 2, 1.0)]),
+                lambda: ms.Magnetostatics(g, iron=[(ms.Box(.005, .01, -.005, .005, -.005, .005), curve)], magnets=[ms.PermanentMagnet(box, 2, 1.0)]),
+                lambda: ms.PermanentMagnet(cyl, 0, 1.0), lambda: ms.PermanentMagnet(box, 2, 1.0, 0.9),
+                lambda: ms.Magnetostatics(g, magnets=[ms.PermanentMagnet(box, 2, 1.0), ms.PermanentMagnet(ms.Box(-.005, .005, -.005, .005, 0, .01), 2, 1.0)]),
+                lambda: ms.Magnetostatics(g, magnets=[ms.PermanentMagnet(box, 2, 1.0), ms.PermanentMagnet(box, 0, 1.0)]),
+                lambda: ms.Cylinder(2, (0, 0), -.005, (-.005, .005)), lambda: ms.Cylinder(2, (0, 0), .005, (.005, -.005)),
+                lambda: ms.Cylinder(3, (0, 0), .005, (-.005, .005)), lambda: ms.Cylinder(2, (0, float("nan")), .005, (-.005, .005))):
+        with pytest.raises(ValueError) as e:
+            bad()
+        assert code_of(e.value) == "magnetostatics.bad_input"
+    s = ms.Magnetostatics(g, iron=[(ms.Box(-.01, .01, -.01, .01, .005, .01), curve)], magnets=[ms.PermanentMagnet(box, 2, 1.0)]).solve([])
+    assert s.B_at([0, 0, .006])[2] > s.B_at([0, 0, -.006])[2] > 0
+    for at in (0.0, .0076):                                # through the magnet, through the iron: air beside them
+        with pytest.raises(ValueError) as e:
+            s.pull(2, at)
+        assert code_of(e.value) == "magnetostatics.bad_input"
+    ms.Magnetostatics(g, magnets=[ms.PermanentMagnet(box, 2, 1.0), ms.PermanentMagnet(ms.Box(-.005, .005, -.005, .005, .005, .01), 2, 1.0)])
+
+
+def test_the_default_u_core_grid_is_unchanged_and_the_edges_refine_it():
+    """``h_edge`` None: the grid of ``u_core_problem`` as its axes were before the argument existed, bit for bit (written out here;
+    the solutions of four problems against the base revision: equal, the step's record). With ``h_edge`` 2 mm the pull through a
+    2 mm gap at 1 A in LD's 562 14 falls from 33.0 to 30.8 N (h 5 mm); the closed form of two flush faces, (µ₀U²A/2g²)(1 + Pg/πA) with U
+    from B in the middle of each pole, gives 29.5–29.6 N: 12 % and 4 % above it."""
+    w = _ld_coil("562_14")
+    curve, _ = _ld_curve()
+    H, l, gap, ext, h, zc = .13, .04, .002, .6, .005, .02
+    p, t = w["p"], w["t"]
+    y = ms.u_core_problem([w], curve, h, gap=gap, h_edge=.001).grid.y        # across the gap half the edges' spacing
+    assert np.diff(y[(y > H - 1e-9) & (y < H + gap + 1e-9)]).max() == pytest.approx(.0005, rel=1e-6)
+    F = []
+    for edge in (None, .002):
+        pr = ms.u_core_problem([w], curve, h, gap=gap, h_edge=edge)
+        g = pr.grid
+        if edge is None:
+            xs = [0, l, .15 - l, .15, l / 2 - p, l / 2 + p, l / 2 - p - t, l / 2 + p + t]
+            assert np.array_equal(g.x, ms.axis(xs, h, min(xs) - ext, max(xs) + ext, 1.3))
+            ys = [0, l, H, H + gap, H + gap + l, *w["span"]]
+            assert np.array_equal(g.y, ms.axis(ys, h, min(ys) - ext, max(ys) + ext, 1.3, refine=[((H, H + gap), gap / 2)]))
+        else:
+            for x in (0, l, .15 - l, .15):
+                i = int(np.argmin(np.abs(g.x - x)))
+                assert max(g.x[i + 1] - g.x[i], g.x[i] - g.x[i - 1]) <= 1.15 * edge
+        s = pr.solve([1.0])
+        U = s.B_at([[l / 2, H + gap / 2, zc], [.15 - l / 2, H + gap / 2, zc]])[:, 1]
+        A, P = l * l, 4 * l
+        F.append((s.pull(1, H + gap / 2), float(np.sum(U ** 2)) * A / (2 * MU0) * (1 + P * gap / (math.pi * A))))
+    assert F[0][0] == pytest.approx(32.97, rel=5e-3) and F[1][0] == pytest.approx(30.84, rel=5e-3)
+    assert F[0][0] / F[0][1] == pytest.approx(1.117, abs=0.01) and F[1][0] / F[1][1] == pytest.approx(1.042, abs=0.01)
+
+
+@pytest.mark.parametrize("mu", [1.05, 1.1, 3.7])
+def test_the_recoil_permeability_in_a_closed_column(mu):
+    """A magnet of 20 mm in a closed column with 40 mm of air (one-dimensional): B = B_r/(1 + µ_rec L_air/L_m) exactly, everywhere."""
+    ax, z = np.linspace(-.01, .01, 3), np.linspace(-.03, .03, 31)
+    s = ms.Magnetostatics(ms.Grid(ax, ax, z), magnets=[ms.PermanentMagnet(ms.Box(-1, 1, -1, 1, -.01, .01), 2, 1.2, mu)],
+                          boundary={f: "neumann" if f[0] != "z" else "dirichlet" for f in _ALL}).solve([])
+    B = s.B_at([[.001, .002, t] for t in (-.02, -.0101, -.0099, 0.0, .0099, .0101, .02)])
+    assert np.allclose(B[:, 2], 1.2 / (1 + mu * .04 / .02), rtol=1e-11, atol=0) and np.allclose(B[:, :2], 0.0, atol=1e-12)
+    assert np.allclose(s.cell_B()[..., 2], B[0, 2], rtol=1e-11, atol=0)
+
+
+def _made(grid, phi, iron=()):
+    """A «solution» with a potential of one's own: B_at's rules without a solve."""
+    prob = ms.Magnetostatics(grid, iron=iron)
+    n = np.meshgrid(*(np.arange(k) for k in grid.shape), indexing="ij")
+    f = np.empty(grid.n_nodes)
+    f[grid.node(*n)] = phi(*np.meshgrid(grid.x, grid.y, grid.z, indexing="ij"))
+    return ms.Solution(prob, f, np.zeros(grid.n_edges), np.zeros(0), [])
+
+
+def test_b_at_interpolates_a_linear_field_exactly_and_takes_the_flux_beside_a_divided_cell():
+    """On an uneven grid. (1) In air a field linear in x, y, z comes back to round-off (φ quadratic: the edges' means are the field at
+    their middles). (2) A face z = const in the middle of a cell, µ 5 and 1: B_z runs linearly between the middles of the cells, µH in the
+    whole ones, ½(5 + 1)µ₀H, the edge's flux, in the divided one, on both sides of the face; across a slit of air half a cell wide nothing is continued. (3) The iron's
+    corner in the middle of a cell, points in the iron below it: the cell ahead with the µ of its half on the point's side, its divided edge by the mean µ, its
+    edge in the air by µ_air. (4) A face x = const in the middle of a cell and H_z = a + bx along it: in the air the edges' H bilinearly; in the iron the edge in
+    the air counts by µ_air/µ_iron."""
+    rng = np.random.default_rng(4)
+    ax = [np.cumsum(rng.uniform(.5, 1.5, 12)) * 1e-3 for _ in range(3)]
+    g = ms.Grid(*ax)
+    s = _made(g, lambda x, y, z: -(100 * x + 50 * y - 30 * z + 2e3 * x * x - 3e3 * y * y + 1e3 * z * z + 4e3 * x * y - 2e3 * y * z))
+    P = np.stack([rng.uniform(v[1], v[-2], 200) for v in ax], -1)
+    x, y, z = P.T
+    H = np.stack([100 + 4e3 * x + 4e3 * y, 50 - 6e3 * y + 4e3 * x - 2e3 * z, -30 + 2e3 * z - 2e3 * y], -1)
+    assert np.allclose(s.B_at(P), MU0 * H, rtol=0, atol=1e-11 * MU0 * 100)
+
+    j, H, m = 6, lambda t: 100 + 2e4 * t, g.zc
+    s = _made(g, lambda x, y, z: -(100 * z + 1e4 * z * z), iron=[(ms.Box(-1, 1, -1, 1, -1, m[j]), ms.Linear(5.0))])
+    knots = MU0 * np.array([5 * H(m[j - 2]), 5 * H(m[j - 1]), 3 * H(m[j]), H(m[j + 1]), H(m[j + 2])])
+    t = np.sort(rng.uniform(m[j - 2], m[j + 2], 60))
+    P = np.stack([rng.uniform(v[1], v[-2], 60) for v in ax[:2]] + [t], -1)
+    assert np.allclose(s.B_at(P)[:, 2], np.interp(t, m[j - 2:j + 3], knots), rtol=1e-12, atol=0)
+    assert np.allclose(s.cell_B()[3, 4, j, 2], knots[2], rtol=1e-12)
+
+    slit = SimpleNamespace(contains=lambda x, y, z: (z < g.z[j]) | (z > m[j]) & (z < g.z[j + 1]))      # one body, a slit in it
+    s = _made(g, lambda x, y, z: -(100 * z + 1e4 * z * z), iron=[(slit, ms.Linear(5.0))])
+    P = np.stack([np.full(5, ax[0][4]), np.full(5, ax[1][4]), np.linspace(m[j] + 1e-9, g.z[j + 1] - 1e-9, 5)], -1)
+    assert np.allclose(s.B_at(P)[:, 2], knots[2], rtol=1e-12, atol=0)
+
+    i, X = 6, g.x
+    s = _made(g, lambda x, y, z: -(100 * z + 1e4 * z * z), iron=[(ms.Box(-1, g.xc[i], -1, 1, -1, m[j]), ms.Linear(5.0))])
+    f, q = np.meshgrid([.1, .3, .49], [.01, .4, .9])           # below the cell of the iron's corner, in the iron
+    f, q = f.ravel(), q.ravel()
+    P = np.stack([X[i] + f * (X[i + 1] - X[i]), np.full(9, ax[1][4]), m[j - 1] + .5 * q * (g.z[j] - g.z[j - 1])], -1)
+    own, ahead = 5 * H(m[j - 1]), H(m[j]) * ((1 - f) * .6 * 3 + f * .2 * 5) / ((1 - f) * .6 + f * .2)
+    assert np.allclose(s.B_at(P)[:, 2], MU0 * (own + (ahead - own) * (P[:, 2] - m[j - 1]) / (m[j] - m[j - 1])), rtol=1e-12, atol=0)
+
+    m = g.xc
+    s = _made(g, lambda x, y, z: -(100 * z + 2e4 * x * z), iron=[(ms.Box(-1, m[i], -1, 1, -1, 1), ms.Linear(50.0))])
+    f = np.array([.1, .4, .49, .51, .8])
+    P = np.stack([X[i] + f * (X[i + 1] - X[i]), np.full(5, ax[1][4]), np.full(5, g.zc[5])], -1)
+    a, b = H(X[i]), H(X[i + 1])
+    iron = 50 * ((1 - f) * a + f / 50 * b) / ((1 - f) + f / 50)
+    assert np.allclose(s.B_at(P)[:, 2], MU0 * np.where(f < .5, iron, (1 - f) * a + f * b), rtol=1e-12, atol=0)
+
+
+def test_b_at_where_a_face_divides_a_cell():
+    """Review AB3-E-MAG-B, E1 (before, µH of the point's octant: up to 200 times B). (1) A column whose iron ends in the middle of a cell,
+    µ_r 1000: B is one number along it, the closed form of the discrete column (that cell in it with the mean of the two µ); 5.5 % above
+    the exact one (the face acts from the cell's far end). (2) The same with LD's nonlinear curve. (3) A slab whose side face divides
+    cells, the field along it: µ₀H and 50 µ₀H on the two sides. (4) An iron ball in 1 T, 3 T inside: no reading beyond 7 T; the worst error
+    3.6 T (it was 620). (5) A disc magnet whose pole face divides a cell: B on the axis within 1 % on both sides."""
+    ax, z = np.linspace(-.01, .01, 5), np.linspace(-.02, .02, 21)
+    bc = {f: "neumann" if f[0] != "z" else "dirichlet" for f in _ALL}
+    s = ms.Magnetostatics(ms.Grid(ax, ax, z), iron=[(ms.Box(-1, 1, -1, 1, -1, .001), ms.Linear(1000.0))],
+                          sources=[ms.UniformField((0, 0, 1000.0))], boundary=bc).solve([1.0])
+    q = [-.0191, -.0031, -.0009, 1e-5, 4e-4, .00099, .00101, .0016, .00199, .00201, .0031, .015]
+    B = s.B_at([[.001, .002, t] for t in q])[:, 2]
+    assert np.allclose(B, MU0 * 1000 * .04 / (.018 + .02 / 1000 + .002 * 2 / 1001), rtol=1e-9, atol=0)
+    assert B[0] / (MU0 * 1000 * .04 / (.019 + .021 / 1000)) == pytest.approx(1.0553, abs=1e-4)
+
+    curve, _ = _ld_curve()
+    a, z, NI = .02, np.linspace(0, .1, 51), 400.0
+    x = np.linspace(0, a, 4)
+    s = ms.Magnetostatics(ms.Grid(x, x, z), iron=[(ms.Box(-1, 1, -1, 1, 0, .041), curve), (ms.Box(-1, 1, -1, 1, .044, .1), curve)],
+                          sources=[ms.Winding(2, (a / 2, a / 2), (0.0, .1), (a, a), 0.0, 1.0)], boundary=bc).solve([NI], tol=1e-11)
+    Bc = lambda H: float(curve.B(np.array(H)))
+    inv = lambda f, b: brentq(lambda H: f(H) - b, 0.0, 1e7, xtol=1e-12, rtol=1e-15)
+    b = brentq(lambda b: .096 * inv(Bc, b) + .002 * inv(lambda H: .5 * (MU0 * H + Bc(H)), b) + .002 * b / MU0 - NI, 1e-4, 1.5, xtol=1e-15)
+    v = s.B_at([[.3 * a, .6 * a, t] for t in (.01, .0395, .0403, .0409, .0411, .0419, .0421, .0439, .0441, .09)])
+    assert 0.1 < b < 1.5 and np.allclose(v[:, 2], b, rtol=1e-7, atol=0) and np.allclose(v[:, :2], 0.0, atol=1e-8 * b)
+
+    ax = np.linspace(-.02, .02, 9)
+    s = ms.Magnetostatics(ms.Grid(ax, ax, ax), iron=[(ms.Box(-1, .0025, -1, 1, -1, 1), ms.Linear(50.0))],
+                          sources=[ms.UniformField((0, 0, 1000.0))], boundary=bc).solve([1.0])
+    B = s.B_at([[t, .003, .004] for t in (-.001, .0005, .0024, .0026, .0045, .006)])[:, 2]
+    assert np.allclose(B, MU0 * 1000 * np.array([50, 50, 50, 1, 1, 1]), rtol=1e-9, atol=0)
+
+    R = .01
+    x = ms.axis([-R, R], .002, -.08, .08, 1.2)
+    s = ms.Magnetostatics(ms.Grid(x, x, x), iron=[(ms.Sphere((0, 0, 0), R), ms.Linear(1000.0))],
+                          sources=[ms.UniformField((0, 0, 1 / MU0))]).solve([1.0])
+    P = np.random.default_rng(1).normal(size=(3000, 3))
+    P *= R * np.random.default_rng(2).uniform(0, 1, (3000, 1)) ** (1 / 3) / np.linalg.norm(P, axis=1, keepdims=True)
+    B = s.B_at(P)
+    e = np.linalg.norm(B - [0, 0, 3 / (1 + 2 / 1000)], axis=1)
+    assert e.max() < 4.5 and np.linalg.norm(B, axis=1).max() < 7.5 and np.quantile(e, .95) < 1.8
+    assert e[np.linalg.norm(P, axis=1) < R - .006].max() < 0.7    # the staircase's own field: 16 % too high in the middle
+
+    L, Br = .0055, 1.3
+    x, z = _sym(R, .001, .08, 1.2), ms.axis([-.005, .005], .001, -.08, .08, 1.2)
+    x = np.concatenate([[0.0], x[x > 1e-12]])
+    s = ms.Magnetostatics(ms.Grid(x, x, z), magnets=[ms.PermanentMagnet(ms.Cylinder(2, (0, 0), R, (-L, L)), 2, Br)],
+                          boundary={"x-": "neumann", "y-": "neumann"}, symmetry=4).solve([])
+    q = np.array([0.0, .0035, L - 7e-4, L - 2e-4, L - 1e-5, L + 1e-5, L + 2e-4, L + 7e-4, .008])
+    ex = Br / 2 * ((q + L) / np.hypot(q + L, R) - (q - L) / np.hypot(q - L, R))
+    assert np.allclose(s.B_at(np.stack([0 * q, 0 * q, q], -1))[:, 2], ex, rtol=0.015, atol=0)
+
+
+def test_a_cylinder_off_the_axis():
+    """The two coordinates of ``centre`` are the transverse ones in x, y, z order, for every axis: the points inside, the volume, the
+    magnet's place in the solver."""
+    for axis, c, p in ((0, (.004, -.006), (.001, .004, -.006)), (1, (.004, -.006), (.004, .001, -.006)), (2, (.004, -.006), (.004, -.006, .001))):
+        body = ms.Cylinder(axis, c, .003, (-.005, .005))
+        q = np.array(p)
+        assert body.contains(*q) and not body.contains(*np.roll(q, 1)) and not body.contains(*np.where(np.arange(3) == axis, .006, q))
+        lo, hi = ([p[k] + s * (.005 if k == axis else .003) - (p[k] if k == axis else 0) for k in range(3)] for s in (-1, 1))
+        g = ms.Grid(*(ms.axis([a, b], .001, -.03, .03, 1.5) for a, b in zip(lo, hi)))
+        s = ms.Magnetostatics(g, magnets=[ms.PermanentMagnet(body, axis, 1.0)]).solve([])
+        assert 0.9 < s.prob.magnet_scale[0] < 1.1
+        assert s.B_at(np.where(np.arange(3) == axis, 0.0, q))[axis] > 0.5

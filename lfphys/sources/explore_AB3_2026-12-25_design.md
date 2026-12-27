@@ -344,6 +344,15 @@ spindles, each taken here as wrapped by 180°. Both read off the plots by eye (a
 - [weakens] the turns below 25 mm are tighter than the maker allows; whatever the stretching does to the index and the
   section there is in the measurements and not in the model.
 
+*After the implementation (W35, 2026-12-26).* All numbers above are reproduced by the world; three last digits change: an edge read instead of the middle gives
+1.467 (not 1.468), 1.5° RMS drawings give ±0.024 (not ±0.023), 5 mm off with both angles read on the scale 1.383 (not 1.384). The world's laser reading on R 45 mm is 42.322° / 1.4852, since it joins positions 0.1° apart;
+the 42.30° / 1.486 here is right (a closed form gives 42.305° / 1.4857). The bend's table was computed again with 16,000 rays (README §1), within the errors stated. **Two statements above are wrong** [error in
+earlier]: in the S-bar in water (line 171) not «most of the light» leaves at the first bend but 40 %, and 48 % at the second (0°; beyond 42° it leaves before the
+first); Losada et al.'s points (line 330) have not «about ±0.05 dB» but the standard deviations that Fig. 7 shows, ±0.28, ±0.16 and ±0.10 dB at 3, 6 and 13 mm (at 25 mm none to see), so the
+agreement of «bare in the bend» is within two of them, and says little. Light in the S-bar in the air comes out 1.33–1.37 ns after it entered. The fibre is drawn to scale, its first 8 mm. Added: the light the round
+face sends back; the cell's reflected light with its wall's to and fro; the cell's angles end at 84° and 82°. Size 2.09 MB (estimate 4.0), CPU 130 s (0.20 h).
+Lab 4 shows the light at the far end and through the sides instead of the reflections. The radii run upwards.
+
 ### S35.7 Budgets
 
 *Measured here* (`s35_budgets.txt`, float32, zlib), with exactly the rays that are drawn: the disc with the lamp 134 kB
@@ -796,6 +805,13 @@ iron's field and Maxwell's stress agree within 2 %, at −2.5 A and 10 mm 4 %.)
 | the pull with a gap | at 1 A, current rising: 0.5 mm 336, 1 mm 108, 2 mm 30.2, 5 mm 5.9 N (3-D, edges refined, ±2–5 %); on the screen, circuit times k, 320, 105, 29.8, 5.8 N; contact 1.30 kN by the circuit (2.31 kN at 2.5 A, extrapolated curve) | `s29_gap_grid`, `s29_electromagnet` |
 | where does hysteresis matter? | at every gap up to 2 mm: the falling current pulls 1.12–6.5 times as hard at 1–0.1 A; after 2.5 A and off 200, 35, 2.3, 0.37, 0.05 N at contact, 0.1, 0.5, 1, 2 mm | `s29_electromagnet`, `s29_gap_factor` |
 
+*After the implementation (W29, 2026-12-27).* The world reproduces Part B but for these numbers [error in earlier], most of them in the last digit, since the design's prototypes used coarser cells and the engine before its processing: the
+reach of half the filings' order 10.7, 21.4, 42.1 mm at 5, 10, 20 A (not 11, 21, 44); AlNiCo N to S 5.02 and 2.20 N at 5 and 10 mm (5.00, 2.19); ferrite at 10 mm 0.461, 0.458, 0.449 N (0.456, 0.452, 0.445); two bars end to end 2.12
+and 2.56 mT (2.13, 2.55), side by side 3.58 (3.57), flat 3.27 mT (3.26); a half 0.296 and 0.996 mT (0.294, 0.988), a quarter 0.081 and 0.369 mT (0.078, 0.357); the electromagnet at 1 A 319, 104, 29.5, 5.57 N at 0.5, 1, 2, 5 mm (320,
+105, 29.8, 5.8), with paper after the current is off 34.2 N (35); after LD's measured loop the design's 160 N holds for LD's drawn loop, the fitted model gives 164; the bar in the coil 6.68 mT against 0.527 mT (6.70, 0.529); an iron bar 10 mm above the magnet 4.34 N (4.36; charges on its surface give 4.50). The AlNiCo bar under
+the coil gives 31.5 g/A when fresh and 30.7 g/A in a row that begins at −2.5 A. Differences from the plan: «Magnets» has 126 points (six arrangements with their histories, seven gaps with «taken away», three materials); Lab part 3 measures
+B along an axis, 30–60 mm; Lab part 4 has the current as its axis (100 points); the balance has 27 points with the gap as its axis and names no single power law; the needle's runs end two seconds after it rests; Lab part 1 has the wire under the needle too (320 points). Size 5.77 MB (estimate 10.7), CPU 1347 s (45 min).
+
 ### 7. Budgets (`s29_budgets.txt`: one real point of each screen packed and timed; CPU under load, upper bounds)
 
 | atlas | points × kB | MB | CPU | basis |
@@ -1217,6 +1233,12 @@ field of its laboratory is unknown). LD's measured 0.67 mT/A would be its coils 
 The Earth's field cannot be taken out by the intercept of I against √U: over 200–300 V its error is ±0.03–0.09 A for a
 shift of 0.02–0.04 A; turning the apparatus does it. The gun turned 5° out of the plane: a helix of 24 mm pitch, the
 diameter read 0.5 % short.
+
+*After the implementation (W30, 2026-12-27).* The tables of §6 were computed again with the magnets as magnets and their iron (`engine/tables.py`). §6.1 ∫B dl 2.782 / 2.067 / 1.306 / 0.999 mT·m beside this
+document's 2.788 / 2.071 / 1.311 / 1.002: both are known to about 0.3 %, and two solvers extrapolated give 2.788 / 2.070 / 1.310 / 1.001, so §6.1 stands. Changed [error in earlier]: §6.2 B_r 1.123 T (1.13), rests 10.1 / 13.6 / 17.0 / 23.5 mm (10.2 / 13.6 / 17.1 / 23.6); §6.3 the torque 1.154 mN·m at 90° (1.150), up to 0.4 % elsewhere, runs by itself from 29.7 / 37.2 / 47.7° (30 / 38 / 48) and no further than 126 / 110 / 77°;
+§6.4 the band 7–21 / 22–34 / 32–43 % (7–15 / 22–28 / 32–37: rounding only); §6.5 with the Earth's field the circle closes from 1.13 A (north) or 1.18 A (south), not 1.16. Added: the coil's ends (a ninth less torque), 3B's 20 mm
+pole pieces as a prediction (+1.1 % of its sheet), the axis to the south, the two makers' constants (1.7 % apart). Changed in the plan: six lab parts (the coil's torque and the motor's start are two atlases); no 3 V (PHYWE prints 4 to 6 V
+for the experiment, 6 to 24 V for the motor); in Lab 6 the scale's zero is 0.2 mm the other way (1.885 instead of 2.04). Size 3.61 MB (estimate 2.8), CPU 146 s.
 
 ### 7. Budgets (*estimate*, `s30_budgets.txt`: the points' real curve lengths at four digits + 3 kB a header)
 

@@ -1,0 +1,53 @@
+E1 stall: ok [('magnet', 'magnet', 16)]  (0.05 s)
+E2 near I=0: ok [0. 0. 0.]  (0.00 s)
+E2 I=0 + Earth: ok [0.e+00 0.e+00 4.e-05]  (0.00 s)
+S1a wire through a plate, on the wire: ValueError [magnetics.inside_magnet] magnetic field: the body overlaps a source of the field near (0, 0, 0.0123291) m: its force is defined in the   (0.00 s)
+S1a the same, on the plate: ValueError [magnetics.inside_magnet] magnetic field: the body overlaps a source of the field near (0, 0, 0.0123291) m: its force is defined in the   (0.00 s)
+S1b small magnet on a sheet: ValueError [magnetics.inside_magnet] magnetic field: the body overlaps a source of the field near (0.0380924, 0.0122053, 0.012) m: its force is def  (0.00 s)
+S1b the same, on the coil: ValueError [magnetics.inside_magnet] magnetic field: the body overlaps a source of the field near (0.0380924, 0.0122053, 0.012) m: its force is def  (0.00 s)
+S1 fat wire 2 mm from a magnet: ValueError [magnetics.inside_magnet] magnetic field: the body overlaps a source of the field near (0, 0, 0) m: its force is defined in the others'   (0.00 s)
+S1 the same, on the wire: ValueError [magnetics.inside_magnet] magnetic field: the body overlaps a source of the field near (0, 0, 0) m: its force is defined in the others'   (0.00 s)
+S2 seeds through a wire: ValueError [magnetics.on_current] magnetic field: the point (1.41929e-11, 0, 0) m lies on a current or inside a wire, where the source has no va  (0.03 s)
+N1 two fat wires: ValueError [magnetics.on_current] magnetic field: the point (0.003, 0, -1) m lies on a current or inside a wire, where the source has no value  (0.00 s)
+N1 crossing thin wires, off centre: ValueError [magnetics.on_current] magnetic field: the point (0, 0, 0) m lies on a current or inside a wire, where the source has no value  (0.00 s)
+N1 crossing thin wires, in the middle: ValueError [magnetics.on_current] magnetic field: the point (0, 0, 0) m lies on a current or inside a wire, where the source has no value  (0.00 s)
+N1 joined at a corner: ValueError [magnetics.on_current] magnetic field: the point (1.28797e-12, 0, 1) m lies on a current or inside a wire, where the source has no va  (0.06 s)
+N1 joined, straight on: ok [0. 0. 0.]  (0.00 s)
+N1 joined, straight on, fat path: ok [0. 0. 0.]  (0.00 s)
+N2 a line into a fat wire: ok [('seed', 'wire', 42)]  (0.18 s)
+N5 source coil: ValueError [magnetics.bad_input] magnetic field: the description of a stored source has a field that is missing, unknown or not what it should   (0.00 s)
+N5 source filament: ValueError [magnetics.bad_input] magnetic field: the description of a stored source has a field that is missing, unknown or not what it should   (0.00 s)
+N5 source field: ValueError [magnetics.bad_input] magnetic field: the description of a stored source has a field that is missing, unknown or not what it should   (0.00 s)
+N5 source near: ValueError [magnetics.bad_input] magnetic field: a series needs one or more finite coefficients  (0.00 s)
+N5 lab_vector: ValueError [geomagnetic.bad_input] the Earth's field: a bench's vector needs the components X, Y and Z of earth_field  (0.00 s)
+N5 0 * cylinder: ok [0. 0. 0.]  (0.00 s)
+N5 0 * sphere: ok [0. 0. 0.]  (0.00 s)
+N5 0 * cuboid: ok [0. 0. 0.]  (0.00 s)
+N5 diameter -1: ValueError [magnetics.bad_input] magnetic field: the wires' diameter must not be negative  (0.00 s)
+N6 helix: ok [(1e-06, 'length', np.float64(1.0)), (1e-05, 'length', np.float64(1.0))]  (0.98 s)
+--- the processor's own
+P1 big and small magnet: ok [('magnet', 'length', 38), ('magnet', 'length', 41), ('magnet', 'magnet', 31), ('magnet', 'magnet', 27)]  (0.58 s)
+P1 through: ok [('length', 'length', 78), ('length', 'length', 84), ('closed', 'closed', 43), ('closed', 'closed', 37)]  (1.56 s)
+P1 the big one alone: ok [('magnet', 'length', 37), ('magnet', 'length', 40), ('magnet', 'magnet', 31), ('magnet', 'magnet', 27)]  (0.19 s)
+P1 short lines at a big magnet: ok [('magnet', 'length', 30), ('magnet', 'length', 40)]  (0.11 s)
+P2 grazing at 0.003 rad: ok [('seed', 'magnet', 6)]  (0.02 s)
+P2 grazing at 0.0009 rad: ok [('seed', 'magnet', 39)]  (0.35 s)
+P2 grazing at 0.0001 rad: ok [('seed', 'length', 22)]  (0.08 s)
+P3 seeds across a sheet: ok (array([[0.        , 0.        , 0.        ],
+       [0.01915826, 0.        , 0.00239478],
+       [0.02694464, 0.        , 0.00336808],
+       [0.03283226, 0.        , 0.00410403],
+       [0.03773284, 0.        , 0.00471661],
+       [0.05178922, 0.        ,  (0.05 s)
+P3 seeds across a magnet's side: ok (array([[0.        , 0.        , 0.        ],
+       [0.00499693, 0.        , 0.00016656],
+       [0.00703908, 0.        , 0.00023464],
+       [0.00859006, 0.        , 0.00028634],
+       [0.00988606, 0.        , 0.00032954],
+       [0.01786966, 0.        ,  (0.16 s)
+P3 seeds just past the edge of a sheet: ok (array([[0.        , 0.        , 0.05      ],
+       [0.01757901, 0.        , 0.05      ],
+       [0.02484426, 0.        , 0.05      ],
+       [0.03040875, 0.        , 0.05      ],
+       [0.03509172, 0.        , 0.05      ],
+       [0.03921078, 0.        ,  (0.05 s)

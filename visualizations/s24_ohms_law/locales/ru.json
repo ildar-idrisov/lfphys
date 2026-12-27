@@ -39,7 +39,7 @@
   "Micrometer (Mitutoyo 103-137): the wire's diameter": "Микрометр (Mitutoyo 103-137): диаметр проволоки",
   "Micrometer: the wire's diameter": "Микрометр: диаметр проволоки",
   "Ohm's law and the resistance of a wire": "Закон Ома и сопротивление проволоки",
-  "Ohm's law: {el} at {u} V": "Закон Ома: {el} при {u} В",
+  "Ohm's law: {el} at {u:g} V": "Закон Ома: {el} при {u:g} В",
   "Ohmmeter (held)": "Омметр (удержание)",
   "On 2 V: {i:.3f} A — twice the voltage, twice the current.": "При 2 В: {i:.3f} А — вдвое больше напряжение, вдвое больше ток.",
   "On 4 V: {i:.3f} A.": "При 4 В: {i:.3f} А.",

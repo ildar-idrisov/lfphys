@@ -132,6 +132,20 @@
   "quality": 85,
   "width": 1200
  },
+ "s29_magnetic_field": {
+  "bytes": 31546,
+  "from": "s29_magnetic_field/oersted",
+  "key": "ceb254d46ff1f135",
+  "quality": 85,
+  "width": 1200
+ },
+ "s30_ampere_force": {
+  "bytes": 25385,
+  "from": "s30_ampere_force/swing",
+  "key": "bf3eb55ab9b1b627",
+  "quality": 85,
+  "width": 1200
+ },
  "s31_induction": {
   "bytes": 36525,
   "from": "s31_induction/faraday",
@@ -150,6 +164,13 @@
   "bytes": 52837,
   "from": "s34_mirrors/flash",
   "key": "6539ce9c16c57d90",
+  "quality": 85,
+  "width": 1200
+ },
+ "s35_refraction": {
+  "bytes": 47022,
+  "from": "s35_refraction/turning",
+  "key": "92eebe53e70ddc09",
   "quality": 85,
   "width": 1200
  },

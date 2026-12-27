@@ -4,7 +4,7 @@
 // the placeholder formats and the numbers of each language. Run: node --test player/js/tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fmt, fmtField, isLegacy, parseNum, setCatalogue, setLegacy, t } from "../i18n.js";
+import { fmt, fmtField, isLegacy, parseNum, setCatalogue, setLegacy, symbolText, t } from "../i18n.js";
 
 const RU = {  // i18n-ok: a catalogue under test
   "Slit {what}": "Щель {what}", open: "открыта", "{n:d} slits": { one: "{n:d} щель", few: "{n:d} щели", many: "{n:d} щелей", other: "{n:d} щели" },  // i18n-ok
@@ -24,6 +24,15 @@ test("English: msgids pass through, numbers with a point, the sign flag, m·10�
   assert.equal(t({ $t: "{b:cap}", a: { b: { $t: "out of memory" } } }), "Out of memory");
   assert.equal(t({ $t: "{l:unit}", a: { l: { $t: "Mass, M☉" } } }), "M☉");
   assert.equal(t("No such msgid {x}"), "No such msgid {x}");
+});
+
+test("a symbol is shown as given, a text of the server translated (the letters of u40's and u41's levels)", () => {
+  setCatalogue("ru", { s: "с", d: "сут", g: "г", h: "ч", D: "дптр", T: "Тл", "x × 25": "x × 25 (увеличено)" });  // i18n-ok: units under test
+  assert.deepEqual(["s", "p", "d", "f", "g", "h", "l=9"].map(symbolText), ["s", "p", "d", "f", "g", "h", "l=9"]);
+  assert.deepEqual(["S", "P", "D", "T"].map(symbolText), ["S", "P", "D", "T"]);
+  assert.equal(t("D"), "дптр");  // i18n-ok: what the page showed for the D states
+  assert.equal(symbolText({ $t: "x × 25" }), "x × 25 (увеличено)");  // i18n-ok
+  assert.deepEqual([symbolText(null), symbolText(undefined), symbolText(2)], ["", "", "2"]);
 });
 
 test("Russian: the catalogue, nested texts, plural forms, decimal comma and narrow spaces", () => {

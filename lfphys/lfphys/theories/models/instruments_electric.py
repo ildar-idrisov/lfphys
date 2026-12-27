@@ -56,6 +56,16 @@ the setting, the bandwidth, AC coupling and the record). So a wrong connection g
   reference clip away from the generator's return shorts what lies between.
 * **A micrometer** (``Micrometer``, the Mitutoyo 103-137): a diameter read to its 0.01 mm graduation; its band is
   the ±2 µm maximum permissible error plus half a graduation (±7 µm).
+
+**Added in AB3** (design ``lfphys/sources/explore_AB3_2026-12-25_design.md``, S30 §3, step E-LOR): 3B Scientific's
+**1003308** (0–500 V, 50 mA, with floating outputs of 50 V/50 mA, 8 V/3 A and 12 V/4 A: the supply of the fine beam tube)
+and **1003312** (0–20 V, 0–5 A), as ``LabSupply``. Their sheets print a «stability at full load», used as the E3610A's
+load regulation is. The 1003308 has a current limiter without a regulator: it limits at the outputs' maxima, which stand
+beside its lamps on the front panel («50 mA», «50 mA», «3 A», «4 A» in the sheet's picture and its Figs. 1 and 2). No setting
+above the rating is printed for either: refused. ``LabSupply.display``: what their own meters show. The 1003308 has four
+pointer voltmeters and no ammeters; the sheet contradicts itself on their class: «Displays: analogue, class 2» in the
+technical data, «CLASS 2.5» on all four dials in Figs. 1 and 2. Taken: 2.5, the mark on the instrument itself and the wider
+of the two (±12.5 V on the 500 V dial; class 2 would be ±10 V).
 """
 
 from __future__ import annotations
@@ -82,7 +92,8 @@ ABOUT = {
                    "time–current curve), its ohmmeter's test current, its true-rms or average-responding AC "
                    "conversion, ranges, counts, accuracy and response; an oscilloscope probe's 10 MΩ ∥ 17 pF or "
                    "1 MΩ ∥ 110 pF at the tip, the scope's bandwidth, AC coupling, attenuation setting and record; a "
-                   "laboratory supply's current limit; a school transformer's winding impedance; a generator's 50 Ω "
+                   "laboratory supply's current limit, its output resistance from the printed load regulation and its "
+                   "own meters; a school transformer's winding impedance; a generator's 50 Ω "
                    "output and its amplitude setting for a load."),
     "validity": T("the printed values of one model each (typical values as given, bounds used as values where the "
                   "manual gives only a bound); a meter's input as a constant resistance and capacitance (no "
@@ -101,6 +112,9 @@ ABOUT = {
               T("Tektronix TDS1000B and TDS2000B Series: data sheet (3GW-19558-2, 2009) and User Manual "
                 "(071-1817-02), Appendix A; P2220/P2221 data sheet (51W-17984-4, 2023); P2221 instructions"),
               T("Agilent E3610A/E3611A/E3612A Operating and Service Manual; E3600 Series data sheet"),
+              T("3B Scientific, instruction sheets of the DC power supplies 1003308 (04/12) and 1003312 (08/22)"),
+              T("LD Didactic, page of the DC power supply 726 890; Manson HCS-3400 series data sheet (a supply of the same "
+                "ratings: that it is the same device is inferred)"),
               T("Block VC 10/1/9 safety isolating transformer: data sheet and product page"),
               T("Tektronix AFG1000 Series data sheet (75W-60160-3, 2022)"),
               T("Fluke 80 Series V Calibration Manual Supplement (PN 2102915, Issue 4, 11/08): Table 2, the Model 87 "
@@ -467,6 +481,28 @@ INSTRUMENTS = {
         "basis": _TEK_BASIS,
         "data": {10: {"R": 10e6, "C": 17.0e-12, "bandwidth": 200e6}, 1: {"R": 1e6, "C": 110e-12, "bandwidth": 6e6}},
     },
+    # LD DIDACTIC 726 890 (AB3 S29, step E-MAG-B; its page ld-didactic.de, sha256 e07a8afe36a8d94b…): «Output: 1...32 V / 0...20
+    # A, max. 640 W via 4 mm safety sockets (max 5 A on the front, 20 A on the rear)», «Residual ripple at full load: 5 mV»,
+    # «Two 3-digit digital displays for electric current and voltage», constant voltage or constant current, 230 V, 2.6 kg. No
+    # regulation and no error of the displays is printed. Assumed: those of a supply with the same printed output, ripple,
+    # displays and mass, Manson HCS-3402 (HCS-3400 series data sheet, sha256 6c93388e452063c3…): voltage regulation «Load (10 -
+    # 100% Load) 50mV», so 50 mV over 18 A (``load_span``), 2.8 mΩ; current regulation «Load (10 - 90% Rated Voltage) … 100mA»;
+    # both meters «3 Digit LED Display ±(0.2% +3counts)»: from 10 A on a count of three digits is 0.1 A, so ±0.34 A at 20 A: a
+    # current set by the display alone is known to 1.7 % there, which a bench must say (``LabSupply.display``); «Isolated ground».
+    # That the two are one device is a hypothesis, printed by neither.
+    "ld_726890": {
+        "kind": "supply",
+        "title": T("LD Didactic DC power supply 726 890, 1 to 32 V, 0 to 20 A"),
+        "values": T("1 to 32 V at 0 to 20 A, 640 W; constant voltage or constant current; at most 5 A from the front "
+                    "sockets, 20 A from the rear ones; ripple 5 mV at full load; two displays of 3 digits; not printed, "
+                    "assumed from a supply of the same ratings: load regulation 50 mV, in constant current 100 mA, the "
+                    "displays' error ±(0.2 % + 3 counts)"),
+        "basis": ("LD Didactic, page of 726 890 (sha256 e07a8afe36a8d94b…, read 2026-12-26); Manson HCS-3400 series data sheet "
+                  "(sha256 6c93388e452063c3…) for the assumed regulations and the displays' error"),
+        "data": {"ranges": {"32V": (32.0, 20.0)}, "load_reg": (0.0, 0.05), "load_span": 0.9, "load_reg_assumed": True, "over": 0.0,
+                 "V_min": 1.0, "I_front": 5.0, "ripple": {"32V": 5e-3}, "I_reg_assumed": 0.1,
+                 "display": {"digits": 3, "shows": ("V", "A"), "error_assumed": (0.002, 3)}, "return": "floating"},
+    },
     "agilent_e3610a": {
         "kind": "supply",
         "title": T("Laboratory supply Agilent E3610A"),
@@ -478,6 +514,37 @@ INSTRUMENTS = {
                   "3997bc9595288b2e…)"),
         "data": {"ranges": {"8V": (8.0, 3.0), "15V": (15.0, 2.0)}, "load_reg": (1e-4, 2e-3), "over": 0.05,
                  "return": "floating"},
+    },
+    "threeb_1003308": {
+        "kind": "supply",
+        "title": T("DC power supply 3B Scientific 1003308, 0 to 500 V"),
+        "values": T("four floating outputs: 0 to 500 V at up to 50 mA (stability at full load 0.01 % ± 100 mV, ripple "
+                    "20 mV), 0 to 50 V at up to 50 mA (0.1 % ± 30 mV, ripple 5 mV), 0 to 8 V at up to 3 A and 0 to 12 V at up "
+                    "to 4 A (0.1 % ± 30 mV); short-circuit proof, a current limiter that cannot be set (50 mA, 50 mA, 3 A, "
+                    "4 A); four pointer voltmeters to 500, 50, 8 and 12 V, class 2.5 on their dials (class 2 in the "
+                    "technical data), a division 20, 2, 0.4 and 0.6 V"),
+        "basis": ("3B Scientific, DC Power Supply 0 – 500 V, 1003307 (115 V) and 1003308 (230 V), instruction sheet 04/12 "
+                  "ALF (3bscientific.com/product-manual/1003308_EN.pdf, sha256 fe43baa17b555560…, read 2026-12-25)"),
+        "data": {"ranges": {"500V": (500.0, 0.05), "50V": (50.0, 0.05), "8V": (8.0, 3.0), "12V": (12.0, 4.0)},
+                 "load_reg": {"500V": (1e-4, 0.1), "50V": (1e-3, 0.03), "8V": (1e-3, 0.03), "12V": (1e-3, 0.03)},
+                 "over": 0.0, "limit": "fixed", "ripple": {"500V": 20e-3, "50V": 5e-3},
+                 # the dials of Figs. 1 and 2 (p. 3, drawings: not in the sheet's extracted text): «CLASS 2.5», the scales'
+                 # ends, five divisions between two numbers
+                 "display": {"class": 2.5, "class_in_text": 2.0, "shows": ("V",),
+                             "full": {"500V": 500.0, "50V": 50.0, "8V": 8.0, "12V": 12.0},
+                             "division": {"500V": 20.0, "50V": 2.0, "8V": 0.4, "12V": 0.6}}, "return": "floating"},
+    },
+    "threeb_1003312": {
+        "kind": "supply",
+        "title": T("DC power supply 3B Scientific 1003312, 0 to 20 V, 0 to 5 A"),
+        "values": T("0 to 20 V at 0 to 5 A, 100 W; constant voltage with an adjustable current limit, or constant "
+                    "current; stability at full load 0.01 % + 5 mV and 0.2 % + 5 mA; ripple 1 mV, 3 mA; two displays of "
+                    "3 digits"),
+        "basis": ("3B Scientific, DC Power Supply 0 – 20 V, 0 – 5 A, 1003311 (115 V) and 1003312 (230 V), instruction sheet "
+                  "08/22 HJB (3bscientific.com/product-manual/1003312_EN.pdf, sha256 6b709d5fd68bcffb…, read "
+                  "2026-12-25)"),
+        "data": {"ranges": {"20V": (20.0, 5.0)}, "load_reg": (1e-4, 5e-3), "current_reg": (2e-3, 5e-3), "over": 0.0,
+                 "ripple": {"20V": 1e-3}, "display": {"digits": 3, "shows": ("V", "A")}, "return": "floating"},
     },
     "block_vc_10_1_9": {
         "kind": "transformer",
@@ -533,9 +600,20 @@ RETURNS = {
                               "probe reference lead to earth ground only.», «Class 1 – grounded "
                               "product.», «… you can use to take ground-referenced measurements.»; the P2220's row «Maximum "
                               "Voltage Between the Reference Lead and Earth Ground»: «30 V»"),
+    "ld_726890": ("floating", "LD Didactic 726 890 (sha256 e07a8afe36a8d94b…): safety sockets and «external voltage-proof»: that the "
+                              "output floats is inferred from these, not quoted (Manson's HCS-3402, of the same ratings, "
+                              "prints «Isolated ground»)"),
     "agilent_e3610a": ("floating", "E3610A/E3611A/E3612A Operating and Service Manual (sha256 42083c378705df7c…): "
                                    "«The output of the supply is isolated from earth ground. Either output terminal "
                                    "may be grounded or the output can be floated up to 240 volts off ground.»"),
+    "threeb_1003308": ("floating", "3B Scientific 1003308, instruction sheet 04/12 (sha256 fe43baa17b555560…): «The DC "
+                                   "voltages are stabilized and regulated, floating and galvanically isolated from one "
+                                   "another, short circuit proof …» (a separate earthing socket)"),
+    "threeb_1003312": ("floating", "3B Scientific 1003312, instruction sheet 08/22 (sha256 6b709d5fd68bcffb…): «Caution: "
+                                   "the low-voltage output of the power supply is not surge-proof if exposed to "
+                                   "external voltages of more than 100 V with respect to earth.» and an «Earthing "
+                                   "socket» beside the output: that the output floats is inferred from these, not "
+                                   "quoted"),
     "fluke_87v": ("floating", "80 Series V Users Manual: «Battery Type: 9 V zinc, NEDA 1604 or 6F22 or 006P» (a "
                               "battery-powered meter, no earth connection)"),
     "fluke_83v": ("floating", "80 Series V Users Manual: «Battery Type: 9 V zinc, NEDA 1604 or 6F22 or 006P»"),
@@ -1017,30 +1095,74 @@ class Oscilloscope:
 # the sources
 
 class LabSupply:
-    """An Agilent E3610A (``INSTRUMENTS``) on its 8 V/3 A or 15 V/2 A range."""
+    """A laboratory supply (``INSTRUMENTS``) on one of its ranges or outputs: the Agilent E3610A ("8V", 3 A, the default,
+    or "15V", 2 A), 3B Scientific's 1003308 ("500V", "50V", "8V", "12V": four outputs isolated from one another, one object
+    each) and 1003312 ("20V", 5 A), LD Didactic's 726 890 ("32V", 20 A). ``range``: None for a supply's only range (the E3610A: "8V")."""
 
-    def __init__(self, key: str = "agilent_e3610a", range: str = "8V"):
+    def __init__(self, key: str = "agilent_e3610a", range: str | None = None):
         if key not in INSTRUMENTS or INSTRUMENTS[key]["kind"] != "supply":
             raise _bad(T("unknown supply {key}", key=str(key)))
         d = INSTRUMENTS[key]["data"]
+        if range is None and (key == "agilent_e3610a" or len(d["ranges"]) == 1):
+            range = next(iter(d["ranges"]))
+        if range is None:
+            raise _bad(T("this supply has several outputs: name one of {names}", names=", ".join(d["ranges"])))
         if range not in d["ranges"]:
             raise _bad(T("unknown supply range {r}", r=str(range)))
         self.V_max, self.I_max = d["ranges"][range]
-        self.d = d
+        self.d, self.key, self.range = d, key, range
+        self.load_reg = d["load_reg"][range] if isinstance(d["load_reg"], dict) else d["load_reg"]
+
+    @property
+    def adjustable(self) -> bool:
+        """Whether the current limit has a regulator."""
+        return self.d.get("limit") != "fixed"
 
     def r_out(self, v_set: float) -> float:
-        """The output resistance bounded by the load regulation: (0.01 % of the voltage + 2 mV) over the range's full
-        current (the bound used as the value)."""
-        a, b = self.d["load_reg"]
-        return (a * abs(v_set) + b) / self.I_max
+        """The output resistance bounded by the load regulation: (0.01 % of the voltage + 2 mV; for 3B's supplies the
+        printed «stability at full load») over the range's full current (the bound used as the value); ``load_span``: the
+        part of the full current the regulation is printed for."""
+        a, b = self.load_reg
+        return (a * abs(v_set) + b) / (self.I_max * self.d.get("load_span", 1.0))
 
-    def elements(self, name, plus, minus, *, v_set: float, i_limit: float, waveform=None) -> list:
+    def display(self, value: float, quantity: str = "V") -> dict:
+        """What the supply's own meter shows of its output's ``value`` (V, or A with ``quantity`` = "A"): {"shown", "step"
+        (the display's last digit, or a pointer scale's division), "error" (±, from the instrument's class; None where the
+        sheet prints no accuracy and none is assumed)}. LD's 726 890 prints none either: its error is the ``error_assumed``
+        of its data, a share of the value plus counts of the last digit (±0.34 A at 20 A). A pointer instrument's class is a percentage of its scale's end; its value is not
+        rounded: how finely a division is read is the eye's part. The 1003312's sheet prints «2 x 3 digit LED» only: that its
+        displays keep 0.1 V and 0.01 A over the whole range (one decimal point, set by the range's maximum) is an
+        assumption."""
+        show = self.d.get("display")
+        if show is None:
+            raise _bad(T("this supply's own display is not in the catalogue"))
+        if quantity not in show["shows"]:
+            raise _bad(T("this supply's own display does not show {q}", q=str(quantity)))
+        if "class" in show:
+            return {"shown": float(value), "step": show["division"][self.range],
+                    "error": show["class"] / 100.0 * show["full"][self.range]}
+        full = self.V_max if quantity == "V" else self.I_max
+        k = show["digits"] - 1 - math.floor(math.log10(full))
+        step, assumed = 10.0 ** -k, show.get("error_assumed")
+        return {"shown": round(float(value), k), "step": step,
+                "error": None if assumed is None else assumed[0] * abs(float(value)) + assumed[1] * step}
+
+    def elements(self, name, plus, minus, *, v_set: float, i_limit: float | None = None, waveform=None) -> list:
         """The supply as an EMF ``v_set`` (or a waveform scaled to it, e.g. a ``Step`` for switching on) behind its
-        output resistance, with the current limit ``i_limit`` (the constant-current crossover)."""
+        output resistance, with the current limit ``i_limit`` (the constant-current crossover). A supply whose limiter
+        cannot be set (the 1003308) limits at its output's printed maximum: ``i_limit`` None or that value."""
+        if not self.adjustable:
+            if i_limit is not None and float(i_limit) != self.I_max:
+                raise _bad(T("this supply's current limit cannot be set: it limits at {i:.4g} A", i=self.I_max))
+            i_limit = self.I_max
+        if i_limit is None:
+            raise _bad(T("this supply needs its current limit set"))
         over = 1.0 + self.d["over"]
         if not (0 <= v_set <= self.V_max * over):
             raise _bad(T("the supply's voltage {v:.4g} V is outside 0 to {m:.4g} V", v=float(v_set),
                          m=self.V_max * over))
+        if v_set < self.d.get("V_min", 0.0):
+            raise _bad(T("this supply cannot be set below {m:.4g} V", m=self.d["V_min"]))
         if not (0 < i_limit <= self.I_max * over):
             raise _bad(T("the supply's current limit {i:.4g} A is outside 0 to {m:.4g} A", i=float(i_limit),
                          m=self.I_max * over))

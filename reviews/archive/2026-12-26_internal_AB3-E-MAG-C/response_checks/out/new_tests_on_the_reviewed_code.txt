@@ -1,0 +1,20 @@
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_far_sum_whatever_the_bars_shape[size0]
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_far_sum_whatever_the_bars_shape[size1]
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_far_sum_whatever_the_bars_shape[size2]
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_far_sum_whatever_the_bars_shape[size3]
+FAILED lfphys/tests/test_permanent_magnet.py::test_a_bars_state_is_stored_to_the_bit
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_pull_where_edges_lie_in_one_line
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_pull_of_a_level_pair[1]
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_pull_of_a_level_pair[-1]
+FAILED lfphys/tests/test_permanent_magnet.py::test_a_pull_that_does_not_settle_is_refused
+FAILED lfphys/tests/test_permanent_magnet.py::test_refusals
+FAILED lfphys/tests/test_permanent_magnet.py::test_what_lies_inside_a_bar_is_refused
+FAILED lfphys/tests/test_permanent_magnet.py::test_a_broken_description_is_refused
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_school_bar_alone
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_school_bars_pole_to_pole
+FAILED lfphys/tests/test_permanent_magnet.py::test_the_school_bars_side_by_side
+FAILED lfphys/tests/test_permanent_magnet.py::test_an_ndfeb_bar_beyond_the_least_its_sheets_print_is_refused
+FAILED lfphys/tests/test_magnetic_needle.py::test_the_margin_of_a_tie
+FAILED lfphys/tests/test_iron_filings.py::test_what_the_rods_leave_out
+FAILED lfphys/tests/test_iron_filings.py::test_refusals
+19 failed, 59 passed in 13.43s

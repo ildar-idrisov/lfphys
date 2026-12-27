@@ -3,13 +3,15 @@
 """``theories.approx.ray_optics`` for systems of ``core.optics.rays`` (EX3, design §3.8, §4.4): the cardinal points
 against Gullstrand's thick-lens formula and the closed forms of the principal planes and of a single surface, the
 paraxial image against Newton's equation, the lensmaker's thin lens against its closed-form difference, and the
-design's numbers (s36_design_numbers.txt §1, §3, §5a, §5b). Seidel's sums against exact rays: ``test_rays.py``."""
+design's numbers (s36_design_numbers.txt §1, §3, §5a, §5b). Seidel's sums against exact rays: ``test_rays.py``.
+AB3 (step E-OPT): the lateral shift of a plate and the apparent depth against the exact rays of ``core.optics.rays``."""
 
 import math
 
 import numpy as np
 import pytest
 
+from lfphys.codes import code_of
 from lfphys.core.optics import rays as R
 from lfphys.theories.approx import ray_optics as RO
 
@@ -126,3 +128,94 @@ def test_the_design_numbers():
         assert im["z"] - mid == pytest.approx(dp, abs=6e-4)
         assert 1 / d + 1 / (im["z"] - mid) == pytest.approx(inv, abs=6e-8)
         assert im["m"] == pytest.approx(m, abs=6e-5)
+
+
+# --- flat boundaries (AB3, step E-OPT) ------------------------------------------------------------------------------
+ACRYLIC = R.Material("pmma_beadie2015")
+
+
+@pytest.mark.parametrize("glass, t", [(ACRYLIC, 30.0), (BK7, 50.0)])
+def test_lateral_shift_against_the_engine_s_rays(glass, t):
+    """The ray through a plate at 0 to 89 degrees: the distance between the ray in and the ray out (parallel)."""
+    a = np.radians([0.0, 1.0, 10.0, 30.0, 45.0, 60.0, 80.0, 89.0])
+    D = np.stack([np.sin(a), 0 * a, np.cos(a)], 1)
+    P = -3.0 * D
+    s = R.trace_scene(R.Scene(R.plate(R.Pose(), t, 5000.0, glass)), 589.0, P, D, split=False)
+    k = np.flatnonzero(s.escaping)
+    k = k[np.argsort(s.origin[k])]
+    assert np.max(np.abs(s.D[k] - D)) < 1e-14
+    shift = np.linalg.norm(np.cross(s.P0[k], D), axis=1)
+    mine = [RO.lateral_shift(glass.n(589.0), t, math.degrees(v)) for v in a]
+    assert np.max(np.abs(shift - mine)) < 1e-11
+
+
+def test_lateral_shift_values():
+    """The design's (H), (H5); the small-angle limit t alpha (n - 1) / n; into a thinner medium the other way."""
+    n, g = ACRYLIC.n(589.0), BK7.n(589.0)
+    assert [RO.lateral_shift(n, 30.0, a) for a in (30.0, 60.0, 80.0)] == pytest.approx([5.762, 15.294, 24.969], abs=6e-4)
+    assert [RO.lateral_shift(g, 50.0, a) for a in (30.0, 60.0)] == pytest.approx([9.9, 25.9], abs=0.05)
+    assert RO.lateral_shift(1.5, 10.0, 1e-3) == pytest.approx(10.0 * math.radians(1e-3) * 0.5 / 1.5, rel=1e-6)
+    assert RO.lateral_shift(1 / 1.5, 10.0, 20.0) < 0 and RO.lateral_shift(1.0, 10.0, 50.0) == 0.0
+
+
+@pytest.mark.parametrize("n1, n2", [(1.3330, 1.0), (1.5167, 1.0), (1.0, 1.3330)])
+def test_apparent_depth_against_the_engine_s_rays(n1, n2):
+    """Rays of a point 100 mm under the surface at slightly different angles, in the plane of incidence and across it,
+    produced backwards: where they cross."""
+    H, below, above = 100.0, R.Constant(n1), R.Constant(n2)
+    face = R.Scene([R.PosedSurface(R.Quadric(), R.Pose((0.0, 0.0, H)), None, "refract", below, above)], below)
+
+    def out(al, az):
+        d = np.array([[math.sin(al) * math.cos(az), math.sin(al) * math.sin(az), math.cos(al)]])
+        s = R.trace_scene(face, 589.0, np.zeros((1, 3)), d, split=False)
+        k = np.flatnonzero(s.escaping)[0]
+        return s.P0[k], s.D[k]
+
+    for th in (1.0, 20.0, 45.0, 60.0, 80.0) if n1 > n2 else (1.0, 20.0, 40.0):
+        al = math.asin(n2 * math.sin(math.radians(th)) / n1)
+        tang, sag, off = RO.apparent_depth(H, n1, n2, th)
+        h = 1e-5
+        (p, d), (q, e) = out(al - h, 0.0), out(al + h, 0.0)
+        A = np.array([[d[0], -e[0]], [d[2], -e[2]]])
+        x = p + np.linalg.solve(A, (q - p)[[0, 2]])[0] * d
+        assert H - x[2] == pytest.approx(tang, abs=2e-4) and x[0] == pytest.approx(off, abs=2e-4), th
+        p, d = out(al, 0.0)  # the rays around the normal through the point cross on it
+        assert H - (p + -p[0] / d[0] * d)[2] == pytest.approx(sag, abs=1e-9), th
+
+
+def test_apparent_depth_values():
+    """The design's (S), (S3): water 100 mm, a crown block 50 mm; H / n from straight above, and continuous there."""
+    w = 1.33300
+    assert RO.apparent_depth(100.0, w, 1.0, 0.0) == pytest.approx((75.02, 75.02, 0.0), abs=6e-3)
+    assert RO.apparent_depth(100.0, w, 1.0, 1e-4) == pytest.approx(RO.apparent_depth(100.0, w, 1.0, 0.0), abs=1e-6)
+    assert RO.apparent_depth(100.0, w, 1.0, 45.0) == pytest.approx((43.54, 62.58, 19.04), abs=0.012)
+    assert RO.apparent_depth(100.0, w, 1.0, 60.0) == pytest.approx((21.34, 49.34, 48.49), abs=0.012)
+    g = BK7.n(589.0)
+    assert RO.apparent_depth(50.0, g, 1.0, 0.0)[0] == pytest.approx(32.97, abs=6e-3)
+    assert RO.apparent_depth(50.0, g, 1.0, 45.0)[:2] == pytest.approx((16.8, 26.3), abs=0.06)
+    assert RO.apparent_depth(100.0, 1.0, w, 30.0)[0] > 100.0  # from under the water a thing above looks farther
+    # a hair below the critical angle it still has its place: cos alpha = 1e-5 here
+    th = math.degrees(math.asin(math.sqrt(1.0 - 1e-10) / w))
+    assert RO.apparent_depth(100.0, 1.0, w, th)[0] == pytest.approx(
+        100.0 * w * (math.cos(math.radians(th)) / 1e-5) ** 3, rel=1e-4)
+
+
+@pytest.mark.parametrize("code, act", [
+    ("refraction.bad_input", lambda: RO.lateral_shift(1.5, 10.0, 90.0)),
+    ("refraction.bad_input", lambda: RO.lateral_shift(1.5, 10.0, -1.0)),
+    ("refraction.bad_input", lambda: RO.lateral_shift(0.0, 10.0, 10.0)),
+    ("refraction.bad_input", lambda: RO.lateral_shift(math.inf, 10.0, 10.0)),
+    ("refraction.bad_input", lambda: RO.lateral_shift(1.5, math.nan, 10.0)),
+    ("refraction.bad_input", lambda: RO.lateral_shift(1.5, -3.0, 10.0)),
+    ("refraction.bad_input", lambda: RO.lateral_shift(1.5, math.inf, 10.0)),
+    ("refraction.bad_input", lambda: RO.apparent_depth(0.0, 1.33, 1.0, 10.0)),
+    ("refraction.bad_input", lambda: RO.apparent_depth(math.inf, 1.33, 1.0, 10.0)),
+    # at the critical angle itself the refracted ray runs along the boundary: no image, not one 1e50 away
+    ("refraction.total_reflection", lambda: RO.apparent_depth(10.0, 1.0, 2.0, 30.0)),
+    ("refraction.total_reflection", lambda: RO.lateral_shift(0.5, 10.0, 30.0)),
+    ("refraction.total_reflection", lambda: RO.apparent_depth(10.0, 1.0, 1.33, 48.8)),
+    ("refraction.total_reflection", lambda: RO.lateral_shift(1 / 1.5, 10.0, 42.0))])
+def test_flat_boundary_refusals(code, act):
+    with pytest.raises(ValueError) as e:
+        act()
+    assert code_of(e.value) == code

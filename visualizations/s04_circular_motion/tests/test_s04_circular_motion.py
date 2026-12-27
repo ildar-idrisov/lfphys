@@ -117,9 +117,10 @@ def test_the_world_passes_the_registry_and_its_bench_is_a_bench():
     assert (rs[0], rs[-1]) == (0.1, 0.25)
     # nothing judged: the laws are data the world computes
     for st in VZ.STEPS:
-        for law in st["laws"]:
-            ref = VZ.Simulation.lab_reference(st["id"], {}, {}, law["reference"])
-            assert ref["kind"] in ("closed form", "engine") and 0.99 < ref["value"] <= 1.0
+        refs = [VZ.Simulation.lab_reference(st["id"], {}, {}, law["reference"]) for law in st["laws"]]
+        assert all(r["kind"] in ("closed form", "engine") and 0.99 < r["value"] <= 1.0 for r in refs)
+        # «Computed for this bench» lists them one under another: each says which it is (AB3's merge review C2)
+        assert len({json.dumps(r["label"]) for r in refs}) == len(refs)
 
 
 def test_the_lab_s_computed_slope_is_the_readme_s():

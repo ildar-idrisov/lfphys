@@ -27,7 +27,7 @@ import numpy as np
 from lfviz.headless import PointRefused
 from lfviz.sim import Simulation as BaseSimulation
 
-from lfphys.i18n import T
+from lfphys.i18n import T, join
 
 from . import kit
 from . import optics as O
@@ -38,10 +38,12 @@ TOL_RS = 2e-4
 #: the free beam's centre by the angular spectrum against |q₀/q| (measured ≤ 2.3·10⁻⁸ on the benches' distances: the
 #: 0.5 µm samples)
 TOL_FREE = 1e-6
-#: the gratings' truncation estimate (the largest change of an efficiency with 3/4 of the window): measured ≤ 6·10⁻⁴;
-#: an estimate, not the error: for the aluminium lines in p light it is up to 15 times below the change against a ±400
-#: window (that change at most 8.7·10⁻⁴ at the lasers' lines, 1.7·10⁻³ over the lamp's 400–700 nm: review R-S38 F6, its
-#: response_checks/truncation_400.py); the lamp's 31 wavelengths are solved without the estimate (the cost)
+#: the gratings' truncation estimate. The reliefs: the solver's own (``gratings.TOLERANCE``, the same value), measured
+#: ≤ 8.6·10⁻⁴ at the lasers' lines and ≤ 2.0·10⁻³ over the lamp's. The aluminium lines: the largest change of an
+#: efficiency with 3/4 of the window, measured ≤ 6·10⁻⁴; a change, not the error: for them in p light it is up to 15
+#: times below the change against a ±400 window (that change at most 8.7·10⁻⁴ at the lasers' lines, 1.7·10⁻³ over the
+#: lamp's 400–700 nm: review R-S38 F6, its response_checks/truncation_400.py); the lamp's 31 wavelengths on them are
+#: solved without it (the cost)
 TOL_TRUNC = 2e-3
 #: the film's Airy formula against the layers' matrices; the polarisers' matrices against the closed forms
 TOL_FILM = 1e-12
@@ -129,8 +131,8 @@ class SlitsWorld(_Base):
                 {"id": "P_pass", "label": T("Light through the diaphragm"), "unit": "%"}]
         title = (T("{laser} through {dia}, the screen moved along the bench", laser=kit.LASER_TEXT[self.laser],
                    dia=kit.DIAPHRAGM_TEXT[self.dia]) if self.steps else
-                 T("{laser} through {dia}, screen at {L} m", laser=kit.LASER_TEXT[self.laser],
-                   dia=kit.DIAPHRAGM_TEXT[self.dia], L=f"{self.Ls[0]:g}"))
+                 T("{laser} through {dia}, screen at {L:g} m", laser=kit.LASER_TEXT[self.laser],
+                   dia=kit.DIAPHRAGM_TEXT[self.dia], L=float(self.Ls[0])))
         h = {"title": title,
              "text": T("The laser's beam falls on the slits of a photographic diaphragm and the light goes on to a "
                        "screen. The pattern is computed in this run: the beam's Gaussian field inside the slits, "
@@ -190,12 +192,12 @@ class SlitsWorld(_Base):
                       "maker prints {p:.2f} mrad; at the diaphragm the beam is {wd:.3f} mm wide (1/e² half-width), at "
                       "the screen {ws:.3f} mm", d=2e3 * B["w0"], t=1e3 * B["div_tem00"], p=1e3 * B["div_printed"],
                       wd=1e3 * r["w_diaphragm"], ws=1e3 * r["w_screen"]), None, info=True, t=t)
-        mx = ", ".join(f"{1e3 * x:.2f}/{100 * h:.2g}/{100 * q:.2g}" for x, h, q in r["maxima"] if x >= -1e-6)[:900]
+        mx = join([T("{x:.2f}/{h:.2g}/{p:.2g}", x=1e3 * x, h=100 * h, p=100 * q) for x, h, q in r["maxima"] if x >= -1e-6][:60])
         self._check("maxima", T("every maximum on the right half (mm / % of the brightest / its prominence, %)"),
-                    len(r["maxima"]), None, "", T("{list}", list=mx), None, info=True, t=t)
+                    len(r["maxima"]), None, "", mx, None, info=True, t=t)
         bd = r["band"]
-        band = "; ".join(f"{100 * s:g} %: {v['n']} / " + ("—" if v["x_last"] is None else f"{1e3 * v['x_last']:.2f}")
-                         + " / " + ("—" if v["ratio"] is None else f"{v['ratio']:.3f}") for s, v in bd.items())
+        band = join([T("{s:g} %: {n:d} / {x} / {q}", s=100 * s, n=v["n"], x="—" if v["x_last"] is None else T("{x:.2f}", x=1e3 * v["x_last"]),
+                       q="—" if v["ratio"] is None else T("{q:.3f}", q=v["ratio"])) for s, v in bd.items()])
         self._check("band", T("the fringes seen on one side by a sharper and a duller eye"), bd[kit.SEEN]["n"], None, "",
                     T("an eye that sees a fringe down to 0.3 %, 1 % (the bench's) or 3 % of the brightest point "
                       "(the threshold: the bright fringes seen on one side / the centre to the last one, mm / that "
@@ -309,8 +311,8 @@ class GratingWorld(_Base):
                  "rider_mm": 1e3 * kit.RIDER_OFFSET_M}
         title = (T("{g}, {p}: {light}, the screen moved along the bench", g=kit.GRATING_TEXT[self.g],
                    p=kit.PROFILE_TEXT[self.prof], light=light_text) if self.steps else
-                 T("{g}, {p}: {light}, screen at {L} m", g=kit.GRATING_TEXT[self.g], p=kit.PROFILE_TEXT[self.prof],
-                   light=light_text, L=f"{self.Ls[0]:g}"))
+                 T("{g}, {p}: {light}, screen at {L:g} m", g=kit.GRATING_TEXT[self.g], p=kit.PROFILE_TEXT[self.prof],
+                   light=light_text, L=float(self.Ls[0])))
         h = {"title": title,
              "text": T("The light falls on the grating's grooved face; the orders leave the plate's back face for a "
                        "screen 1.20 m wide. The orders' powers are computed in this run by the rigorous coupled-wave "
@@ -360,7 +362,13 @@ class GratingWorld(_Base):
 
     def _checks(self):
         runs = self.strips[self.Ls[0]]["runs"] if self.light == "lamp" else [self.run]
-        if self.light == "lamp":
+        if self.prof != "lines":  # a relief: the solver's own estimate, at every wavelength
+            tr = max(r["trunc"] for r in runs)
+            self._check("truncation", T("the rigorous analysis has enough orders"), tr, None, "",
+                        T("the largest error that the finite window of orders leaves in an order's efficiency, as the "
+                          "method estimates it from narrower windows (not a bound); it widens the window until the "
+                          "estimate is at most 2·10⁻³"), TOL_TRUNC, ok=tr <= TOL_TRUNC)
+        elif self.light == "lamp":
             # the lamp's 31 wavelengths are solved without the estimate (the cost): said, not shown as a passing 0
             self._check("truncation", T("the rigorous analysis has enough orders"), None, None, "",
                         T("not estimated at each of the lamp's 31 wavelengths (the cost); the laser points of the same "
@@ -377,8 +385,8 @@ class GratingWorld(_Base):
         self._check("energy", T("energy: reflected + transmitted + absorbed"), bal, None, "",
                     T("|1 − ΣR − ΣT − A| for s and p (without absorption the method conserves energy exactly at any "
                       "truncation: a check of the arithmetic, not of the truncation)"), 1e-9, ok=bal <= 1e-9)
-        sc = ", ".join(f"{o['m']}: {100 * o['Tg']:.2f}/{100 * o['scalar']:.2f}" for o in self.orders
-                       if not o.get("trapped") and 0 <= o["m"] <= 3)
+        sc = join([T("{m:d}: {r:.2f}/{s:.2f}", m=o["m"], r=100 * o["Tg"], s=100 * o["scalar"]) for o in self.orders
+                   if not o.get("trapped") and 0 <= o["m"] <= 3])
         self._check("scalar", T("rigorous against thin-grating theory, orders 0…3 in the glass (% / %)"), None, None,
                     "", T("{list}; the thin-grating theory has no Fresnel loss and no polarisation, and fails when the "
                           "period is a few wavelengths (λ/d = {q:.3f} here)", list=sc,
@@ -387,8 +395,8 @@ class GratingWorld(_Base):
         if trapped:
             self._check("trapped", T("orders trapped in the plate"), len(trapped), None, "",
                         T("{list}: they propagate in the glass but meet the back face beyond the critical angle",
-                          list=", ".join(f"+{o['m']} ({100 * 0.5 * (o['Ts'] + o['Tp']):.2f} %, {o['th_g']:.1f}°)"
-                                         for o in trapped)), None, info=True)
+                          list=join([T("+{m:d} ({s:.2f} %, {a:.1f}°)", m=o["m"], s=100 * 0.5 * (o["Ts"] + o["Tp"]), a=o["th_g"])
+                                     for o in trapped], ", ")), None, info=True)
         an = max(r["anomaly"] for r in runs)
         if an > 0:
             self._check("anomaly", T("a Rayleigh anomaly"), an, None, "",
@@ -446,7 +454,7 @@ class FilmWorld(_Base):
                 {"id": "R650", "label": T("Reflectance at 650 nm"), "unit": "%"}]
         rgb = [self.col[d][0] for d in self.ds]
         light = T("daylight (a black body at 6504 K)") if self.Tl == kit.DAYLIGHT_T else T("the lamp (2856 K)")
-        h = {"title": T("A soap film in {light}, seen at {a}°", light=light, a=f"{self.th:g}"),
+        h = {"title": T("A soap film in {light}, seen at {a:g}°", light=light, a=self.th),
              "text": T("A film of soapy water in a wire frame reflects the light falling on it. At each thickness the "
                        "reflected spectrum is computed in this run by the film's interference (Airy's formula, water's "
                        "index by IAPWS) for s and p light, and its colour by CIE 1931 under the chosen light."),

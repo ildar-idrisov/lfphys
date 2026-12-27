@@ -258,7 +258,8 @@ STEPS = [
                  {"id": "s", "label": T("gap, mm"), "from": "gap"}],
      "plot": {"x": "a", "y": "s", "fit": "quadratic", "fits": ["quadratic", "line"]},
      "laws": [{"x": "a", "y": "s", "model": "quadratic", "quantity": "vertex",
-               "label": T("the angle of the widest gap (the parabola's vertex)"), "unit": "°", "reference": "a_widest"}],
+               "label": T("the angle of the widest gap (the parabola's vertex)"), "unit": "°",
+               "reference": "a_widest"}],
      "readouts": ["refl", "faint", "sep"]},
     {"id": "plate", "title": T("The image in a glass plate"),
      "goal": T("Put the second candle behind the plate where the flame's image seems to stand on it: move it until "
@@ -392,7 +393,7 @@ VIZ = {
                 "light computed, its angle, its brightness and its images."),
     "curriculum": [{"system": "FRP-OOO-2025-base", "grade": 9}, {"system": "FRP-SOO-2025-base", "grade": 11},
                    {"system": "AP2", "unit": 13}],
-    "related": ["S37", "S38", "s37_dispersion", "s38_wave_optics", "s36_lenses"],
+    "related": ["S37", "S38", "s37_dispersion", "s38_wave_optics", "s36_lenses", "s35_refraction"],
     "recordings": [
         {"id": "flash", "preset": "flash", "seconds": 28, "fps": 20, "speed": _FLASH_SPEED, "seed": 1,
          "poster": 26.0,

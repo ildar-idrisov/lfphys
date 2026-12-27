@@ -276,7 +276,7 @@ class Simulation(BaseSimulation):
         s, b = self.s, self.b
         d = b.describe()
         if s.bench == "element":
-            title = T("Ohm's law: {el} at {u} V", el=ELEMENT_LABELS[s.element], u=f"{s.U:g}")
+            title = T("Ohm's law: {el} at {u:g} V", el=ELEMENT_LABELS[s.element], u=s.U)
             text = T("A laboratory supply drives the element through a switch and copper leads; Fluke 87V meters are "
                      "placed in or across the circuit. The switch closes at t = 0 (in part 2, after the ohmmeter has "
                      "read the cold element). Kirchhoff's laws are solved in this run by the engine with the element's "

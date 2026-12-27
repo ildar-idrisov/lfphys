@@ -1,0 +1,6 @@
+merged tree: the step's three files, test_codes, test_i18n_engine, test_layers, test_boundary, test_licences, test_magnetic_field, test_geomagnetic, test_magnet_data
+769 passed in 79.56s (0:01:19)
+the snapshot alone: the same without test_magnet_data
+750 passed, 6 skipped in 82.58s (0:01:22)
+the step's three files with A's magnetic_field.py, geomagnetic.py, induction.py as processed
+78 passed in 44.86s

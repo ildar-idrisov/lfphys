@@ -227,3 +227,57 @@ def test_drag_reading_at_the_start_is_the_static_reading(key, alpha, beta):
     assert IM.Dynamometer.tilt_of(sl) == 90.0 - alpha - beta
     assert sl.m_weight == pytest.approx(d.moving_mass + d.spring_mass / 2, rel=1e-15)
     assert sl.m_mov == pytest.approx(d.moving_mass + d.spring_mass / 3, rel=1e-15)
+
+
+# ------------------------------------------------------------------------------------------- balances (AB3 E-MAG-B)
+def test_the_balances_printed_values():
+    for key, mx, lin, plate in (("kern_emb_2000_2", 2000.0, 0.05, 0.150), ("kern_emb_600_2", 600.0, 0.03, 0.105)):
+        b = IM.TopPanBalance(key)
+        assert (b.max, b.digit, b.linearity, b.d["plate"], b.d["reproducibility"]) == (mx, 0.01, lin, plate, 0.01)
+        assert f"maximum {mx:.0f} g" in str(IM.INSTRUMENTS[key]["values"]) and f"±{lin} g" in str(IM.INSTRUMENTS[key]["values"])
+
+
+def test_a_balance_shows_forces_in_grams():
+    """A 287 g yoke tared, then pushed down by 2.84 mN: 0.29 g, F = g·m with the place's own g (at 9.780 and 9.832 m/s² the same 1 N
+    shows 102.25 and 101.71 g: 0.5 %); lifted by the same force: −0.29; the band ±(0.03 + 0.005) g."""
+    b = IM.TopPanBalance("kern_emb_600_2", g=G)
+    b.tare(0.287)
+    r = b.read(0.287, 2.84e-3)
+    assert (r.shown, r.text, r.unit) == (pytest.approx(0.29), "0.29", "g") and r.value == pytest.approx(2.84 / G, rel=1e-9)
+    assert (r.err_low, r.err_high) == (pytest.approx(0.035), pytest.approx(0.035))
+    assert b.read(0.287, -2.84e-3).text == "-0.29" and b.read(0.287).text == "0.00"
+    assert b.force(r.value) == pytest.approx(2.84e-3, rel=1e-9)
+    q = b.read(0.287, -4e-6 * G)                             # 4 mg up, less than half a digit: no «-0.00»
+    assert (q.text, str(q.shown)) == ("0.00", "0.0") and q.value == pytest.approx(-0.004, rel=1e-6)
+    b.tare(0.287, 0.1 * G)                                   # tared under a force: both are gone from the display
+    assert b.read(0.287, 0.1 * G).text == "0.00" and b.read(0.287).text == "-100.00" and b.read(0.287, 0.15 * G).text == "50.00"
+    for g, t in ((9.780, "102.25"), (9.832, "101.71")):
+        assert IM.TopPanBalance(g=g).read(0.0, 1.0).text == t
+        q = IM.TopPanBalance(g=g)
+        assert q.read(0.1).text == "100.00"                 # a mass shows itself anywhere: adjusted at the place
+
+
+def test_a_balance_refuses_an_overload_and_a_lifted_body():
+    """The range counts the gross load (the tare does not extend it); a body leaves the pan when the force reaches its own weight, not
+    that of the ballast it lies on (``loose``)."""
+    b = IM.TopPanBalance("kern_emb_600_2", g=G)
+    assert b.read(0.6).shown == pytest.approx(600.0)
+    b.tare(0.5)
+    with pytest.raises(ValueError) as e:
+        b.read(0.5, 0.101 * G)
+    assert code_of(e.value) == "instrument.overload" and e.value.data["m"] == pytest.approx(601.0)
+    assert IM.TopPanBalance("kern_emb_2000_2", g=G).read(0.5, 0.101 * G).shown == pytest.approx(601.0)
+    assert b.read(0.5, -0.4 * G).shown == pytest.approx(-400.0)
+    for load, F, loose in ((0.5, -0.5 * G, None), (0.5, -0.05 * G, 0.04), (0.0, -1e-3, None)):
+        with pytest.raises(ValueError) as e:
+            b.read(load, F, loose)
+        assert code_of(e.value) == "instrument.lifted"
+    assert b.read(0.5, -0.03 * G, 0.04).shown == pytest.approx(-30.0)
+    for bad in (lambda: IM.TopPanBalance("school_4n"), lambda: IM.TopPanBalance(g=0.0), lambda: b.read(-0.1), lambda: b.read(0.1, 0.0, 0.2),
+                lambda: b.read(0.1, float("nan"))):
+        with pytest.raises(ValueError) as e:
+            bad()
+        assert code_of(e.value) == "instrument.bad_setting"
+    with pytest.raises(ValueError) as e:
+        IM.Dynamometer("kern_emb_600_2")
+    assert code_of(e.value) == "instrument.bad_setting"

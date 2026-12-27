@@ -653,7 +653,7 @@ VIZ = {
         {"text": T("Halliday, Resnick & Walker, Fundamentals of Physics"), "chapters": "37"},
         {"text": T("Sivukhin, General Course of Physics, vol. IV: Optics"), "chapters": "IX"},
     ],
-    "related": ["S39"],
+    "related": ["S39", "s35_refraction"],
     "recordings": [
         {"id": "sun_earth", "preset": "sun_earth", "seconds": 40, "fps": 20,
          "speed": None, "seed": 1, "script": [], "poster": 35},

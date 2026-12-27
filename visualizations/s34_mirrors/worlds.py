@@ -86,8 +86,8 @@ def _common_approx(kind: str) -> list:
 # --- the disc ---------------------------------------------------------------------------------------------------------
 MEASURABLES_DISC = [
     {"id": "alpha_in", "label": T("Incident ray on the disc's scale"), "unit": "°"},
-    {"id": "refl", "label": T("Reflected ray on the disc's scale (its middle; a back-silvered mirror: the silver's ray)"),
-     "unit": "°"},
+    {"id": "refl", "unit": "°",
+     "label": T("Reflected ray on the disc's scale (its middle; a back-silvered mirror: the silver's ray)")},
     {"id": "refl_edge", "label": T("Reflected ray on the disc's scale (its edge nearer the normal)"), "unit": "°"},
     {"id": "refl_face", "label": T("Reflected ray counted from the mirror's face"), "unit": "°"},
     {"id": "refl_dir", "label": T("Direction of the reflected ray from the normal"), "unit": "°"},
@@ -326,7 +326,7 @@ MEASURABLES_STRIP = [
 ]
 
 
-ESTIMATE_SEED = 1  # the seed the memory estimate lays out the positions with (the screens' seed: the run then reuses it)
+ESTIMATE_SEED = 1  # the memory estimate lays out the positions with it (the screens' seed: the run then reuses it)
 _LAYOUTS: dict = {}
 
 

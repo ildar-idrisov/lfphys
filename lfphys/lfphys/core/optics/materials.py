@@ -17,6 +17,9 @@ The forms, each as its source writes it (lambda in micrometres inside the formul
   window glass, 1985), kappa from a table of the source (PCHIP in ln kappa, as below); a table of n alone as a maker
   prints it (``table_n``: SCHOTT's BOROFLOAT 33, five decimals in the visible and three outside it; each node's
   precision its own printed digit), kappa = 0 (AB4-b step E-DATA, ``lfphys/sources/optics_data_2026-12-21.md``);
+* a formula in powers of lambda for the square, n^2 = sum c_i lambda^p_i (``power_n2``: acrylic after Beadie et al.
+  2015, the database's «formula 3»), kappa = 0: not known to be zero but not given by the source, so what passes
+  through it is an upper bound (AB3 step E-OPT, ``lfphys/sources/materials_acrylic_2026-12-26.md``);
 * tabulated n and kappa (films and metals): a shape-preserving piecewise cubic Hermite interpolant (PCHIP: the
   weighted harmonic mean of the neighbouring slopes at interior nodes and the one-sided three-point formula at the
   ends, as described by Moler, Numerical Computing with MATLAB, §3.4, after Fritsch and Carlson) in lambda, applied to
@@ -67,15 +70,15 @@ ABOUT = {
     "layer": "core", "kind": "data",
     "title": T("Optical constants of real materials (glasses, crystals, films, metals)"),
     "statement": T("The complex refractive index n + iκ of real, dispersive materials at a wavelength: thirteen "
-                   "SCHOTT glasses from fluorine crown to lanthanum dense flint, N-FK51A, N-BK7, N-BAK4, N-F2, N-SK16, "
-                   "N-BAF10, N-LAK9, N-SF10, N-SF11, N-LASF44, N-LASF9, N-LASF31A and N-SF66 (SCHOTT's Sellmeier "
-                   "formula, relative to air at the wavelength in air; κ from the internal transmittance), MgF₂ and "
-                   "fused silica (Dodge's and Malitson's Sellmeier formulas), MgF₂, SiO₂ and Ta₂O₅ films, gold, "
-                   "silver and aluminium (measured tables, interpolated by a shape-preserving cubic), soda-lime window "
-                   "glass (Rubin's formula in powers of λ, κ of his clear glass) and SCHOTT's borosilicate glass "
-                   "BOROFLOAT 33 (its printed indices, interpolated); the derivative "
-                   "dn/dλ for group delays; the internal transmittance τᵢ = exp(−4πκd/λ) of a path through the "
-                   "material; the dispersion at SCHOTT's spectral lines (n_d, the Abbe number ν_d, the relative "
+                   "SCHOTT glasses from fluorine crown to lanthanum dense flint, N-FK51A, N-BK7, N-BAK4, N-F2, "
+                   "N-SK16, N-BAF10, N-LAK9, N-SF10, N-SF11, N-LASF44, N-LASF9, N-LASF31A and N-SF66 (SCHOTT's "
+                   "Sellmeier formula, relative to air at the wavelength in air; κ from the internal transmittance), "
+                   "MgF₂ and fused silica (Dodge's and Malitson's Sellmeier formulas), MgF₂, SiO₂ and Ta₂O₅ films, "
+                   "gold, silver and aluminium (measured tables, interpolated by a shape-preserving cubic), soda-lime "
+                   "window glass (Rubin's formula in powers of λ, κ of his clear glass), SCHOTT's borosilicate glass "
+                   "BOROFLOAT 33 (its printed indices, interpolated) and acrylic (Beadie's formula, no κ); the "
+                   "derivative dn/dλ for group delays; the internal transmittance τᵢ = exp(−4πκd/λ) of a path through "
+                   "the material; the dispersion at SCHOTT's spectral lines (n_d, the Abbe number ν_d, the relative "
                    "partial dispersion P_g,F and its deviation from SCHOTT's normal line); each material's range, "
                    "temperature, source and the check made."),
     "validity": T("each material within its stated range and at its stated temperature, as the source measured it (a "
@@ -106,6 +109,11 @@ def power_series(lam_um, terms):
     simplified Herzberger form for window glass is ((1.5130, 0), (-0.003169, 2), (0.003962, -2))."""
     u = np.asarray(lam_um, float)
     return sum(c * u ** p for c, p in terms)
+
+
+def power_series_n2(lam_um, terms):
+    """n = sqrt(sum c_i lambda^p_i) over the (c_i, p_i) of ``terms`` (lambda in um): acrylic after Beadie et al."""
+    return np.sqrt(power_series(lam_um, terms))
 
 
 def _dsellmeier(lam_um, coef, poles):
@@ -226,7 +234,7 @@ class _Material:
             lam, kap, _, qk = _schott_kappa(spec)
             self._set_kappa(lam, kap)
             self.q_k = qk
-        elif form == "sellmeier":
+        elif form in ("sellmeier", "power_n2"):
             self.range_nm = tuple(_um_to_nm(v) for v in spec["range_um"])
         elif form == "power":
             self.range_nm = tuple(_um_to_nm(v) for v in spec["range_um"])
@@ -279,6 +287,8 @@ class _Material:
             return sellmeier_lambda(lam / 1000.0, self.spec["A"], self.spec["L"])
         if self.form == "power":
             return power_series(lam / 1000.0, self.spec["terms"])
+        if self.form == "power_n2":
+            return power_series_n2(lam / 1000.0, self.spec["terms"])
         return self.n_tab(lam)
 
     def dn(self, lam):
@@ -289,6 +299,9 @@ class _Material:
         if self.form == "power":
             u = np.asarray(lam, float) / 1000.0
             return sum(c * p * u ** (p - 1) for c, p in self.spec["terms"] if p != 0) / 1000.0
+        if self.form == "power_n2":
+            u = np.asarray(lam, float) / 1000.0
+            return sum(c * p * u ** (p - 1) for c, p in self.spec["terms"] if p != 0) / (2.0 * self.n(lam)) / 1000.0
         return self.n_tab.derivative(lam)
 
     def kappa(self, lam):

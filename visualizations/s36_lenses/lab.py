@@ -62,10 +62,17 @@ def lab_reference(step_id, fixed, values, reference=None):
         b = B.build(p)
         L = B.school_laws(b)
         if reference == "inv_f":
-            return {"value": 1.0 / L["efl"], "unit": T("1/mm"), "label": T("1/f"),
+            f = {k: B.school_laws(B.build({**p, **B.set_params(k)}))["efl"] for k in B.LENS_SETS}
+            own = next((k for k in B.LENS_SETS if all(p[q] == v for q, v in B.set_params(k).items())), None)
+            # the site asks once, for the screen's default lens, and shows the answer beside every other: it is named
+            return {"value": 1.0 / L["efl"], "unit": T("1/mm"),
+                    "label": T("1/f of one lens: {lens}", lens=B.LENS_SETS[own]["label"]) if own else T("1/f"),
                     "how": T("the paraxial matrices of the lens at the d line: f = {f:.3f} mm from the principal "
                              "planes; measured from the lens's middle, the intercept of the line differs by the "
-                             "principal planes' offset", f=L["efl"]), "kind": "closed form"}
+                             "principal planes' offset. The other lenses of the screen: f = {pc:.2f} mm (plano-convex), "
+                             "{sf:.2f} mm (biconvex N-SF11), {cc:.2f} mm (biconcave), {two:.1f} mm (the biconvex with "
+                             "the biconcave 40 mm behind it)", f=L["efl"], pc=f["plano_curved"], sf=f["dense_flint"],
+                             cc=f["biconcave"], two=f["two"]), "kind": "closed form"}
         return {"value": -1.0, "unit": "", "label": T("the slope for a thin lens"),
                 "how": T("the thin-lens formula 1/d + 1/d′ = 1/f: 1/d′ = 1/f − 1/d"), "kind": "closed form"}
     if step_id == "magnification" and reference == "slope_one":

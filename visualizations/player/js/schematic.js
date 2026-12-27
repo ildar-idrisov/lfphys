@@ -24,7 +24,8 @@
 //            one node; with `element` it is that computed element (a resistive lead): its two ends stay two nodes
 //     probes: [{id: "CH1", at: point, color?}],  netLabels: {net: point},  undrawn: [element ids not drawn]
 //     slots: {slot: {default?, choices: {choice: {points?, parts?, wires?, probes?, netLabels?, undrawn?}}}}
-//     scale: {I: <A at the full width>, m?: grid units per metre for the bodies drawn to scale (AB4-c step F-S5)},
+//     scale: {I: <A at the full width>, m?: grid units per metre for the bodies drawn to scale (AB4-c step F-S5),
+//             F?, f?, B?: grid units per newton, per N/m and per tesla for the arrows of `vector` (AB3 step F-S6)},
 //     margin?: grid units kept around the points for the labels (1.1) }
 //   bodies (AB4-c step F-S5: magnets, tubes, Lenz's rings, levers, masses, pulleys, ropes, inclines, blocks,
 //   dynamometers, dimensions; see BODY_KINDS) and the coil drawn to scale are parts too: their sizes in metres, drawn at
@@ -69,10 +70,15 @@ export const KINDS = {
   // section through the axis (two terminals), and the bodies of S31 and S08, which are no circuit's elements (no pins;
   // BODY_KINDS says what each draws)
   coil: ["from", "to"],
+  // AB3 step F-S6 (design lfphys/sources/explore_AB3_2026-12-25_design.md, S29 and S30): a direct-current motor in a
+  // circuit (IEC 60617's machine symbol: a circle with M, the direct-current line under it), and the bodies of the
+  // magnet and force benches (no pins)
+  motor: ["from", "to"],
+  balance: [], needle: [], solid: [], conductor: [], loop: [], armature: [], commutator: [], vector: [],
   magnet: [], tube: [], gate: [], ring_bar: [], lever: [], masses: [], pulley: [], rope: [], incline: [], block: [], dynamometer: [],
   dimension: [],
 };
-const METER_LETTER = { ammeter: "A", voltmeter: "V", ohmmeter: "Ω" };
+const METER_LETTER = { ammeter: "A", voltmeter: "V", ohmmeter: "Ω", motor: "M" };
 // the parts that tie their point to an earth (a ground symbol or an instrument's protective earth) and the node they
 // name: «0» for a ground, an earth's own `node` or «0»
 export const isEarthing = (p) => p.kind === "ground" || p.kind === "earth";
@@ -553,14 +559,94 @@ export function partPaths(p, I, { switches = null, earthI = null } = {}) {
 //  dimension    a measured length (S08's Lab: the arms, the incline's h and l): from, to (point | {part, anchor}), along
 //               ("line" by default, "x": the horizontal distance, "y": the vertical one), offset_m (the dimension
 //               line's offset, positive to the left of from → to as seen), text (the world's, as written; by default
-//               the length drawn, from the world's sizes)
-export const BODY_KINDS = { magnet: 1, tube: 1, gate: 1, ring_bar: 1, lever: 1, masses: 1, pulley: 1, rope: 1, incline: 1, block: 1, dynamometer: 1,
+//               the length drawn, from the world's sizes), unit ("mm" | "cm" | "m": that length always in this unit, as the
+//               bench's scale and its table have it; step W30)
+//  AB3 step F-S6 (S29's and S30's benches; design lfphys/sources/explore_AB3_2026-12-25_design.md):
+//  in every kind, F-S5's too (step E-FIX), a pose the frame leaves out (theta, phi, d, z, s, axis_rad) is rest; one it gives
+//  that is no finite number (a value not computed arrives as null) is refused, never drawn as zero (review AB3-fs6 F-2), and
+//  so is one the body does not take there (a lever's d; the d of masses on a hook, whose place is the hook's)
+//  a reference {part, anchor} may carry offset_m [x, y] (metres to the right and up from the anchor)
+//  magnet       (additions) a bar or slab magnet of rectangular section: width_m (across its axis, as seen) in place of
+//               diameter_m, depth_m (the third side: said, and used for the fit in a round bore: the section's diagonal);
+//               stack (n equal magnets one behind another along the axis, length_m each: every one with its two poles, the
+//               letters at the stack's two ends); a cut piece is a magnet of its own length; at also {part, anchor}, or on:
+//               {part, anchor}: it stands or lies on it; state d [x, y] (m): moved freely (travel_m of two displacements; a
+//               round magnet too); face "N" | "S" with face_m [across, up]: a slab seen along its axis, that pole toward
+//               the viewer; anchors (of a round one too) north, south, centre, top, bottom; side ±1: its name on its right
+//               or left in place of above it, and its letters when they do not fit in it; letters "below": a bar that lies has
+//               letters that do not fit in it under it, clear of what stands above it (step W30)
+//  balance      a top-pan balance seen from the front: at (the middle under its feet), width_m, height_m (to the top of its
+//               pan), housing_m (the housing's height), pan_d_m, max_g, division_g; state m_g (its reading, g: shown to the
+//               nearest multiple of division_g; beyond ±max_g dashes, red) or display (the text its display shows, as
+//               written); without either the display is dark; anchor pan (its top: bodies stand on it)
+//  needle       a compass needle on its pivot over a degree scale, seen from above: at, length_m, width_m (at the pivot: a
+//               thin rhombus), scale_r_m (the scale's circle), step_deg, major_deg (its numbered marks, 30 by default: 0 at
+//               north, to 180 on both sides), north (deg: the scale's zero on the screen, 90 = up); state phi (rad) in the
+//               ENGINE's convention for a needle: from north, positive CLOCKWISE as seen from above (toward the east), as a
+//               compass counts — the only angle of the schematic that is not counterclockwise; band [from, to] (rad, as
+//               phi): where its pivot's friction can hold it, marked on the scale and said; side ±1: its name and «view
+//               from above» on the scale's right or left in place of under it; anchors pivot, north, south
+//  solid        a body of one material as its section (iron, brass, copper, aluminium, wood, cardboard, paper, plastic): size_m
+//               [width, height] or u_m {width, height, wall, base} (a U: a U-core, a cradle); angle (deg, its own up from the
+//               screen's up); at (the middle of its own bottom edge), on: {part, anchor} (it stands on it), or in: a
+//               coil's id (size_m [along the axis, across it], checked against the bore; state z along the axis); state
+//               d; travel_m; anchors base, top, left, right, centre, for a U also legL, legR (its legs' ends), floor,
+//               wallL, wallR (the inner upper corners); thinner than 3 px it is a line 3 px wide of its colour; side −1:
+//               its name on the left
+//  conductor    a straight wire: at, d_m (drawn at least 3 px wide, in section at least 10 px); view "length" (by
+//               default): length_m along axis (deg), clamps: true (held between two clamps), state bow {x, w} (m: the
+//               computed shape, x from the middle along the axis, w to the left of it: up for axis 0; to scale), bow_max_m
+//               (the placement keeps ±bow_max_m free); view "section": seen along itself, into: 1 | −1 (a positive
+//               current goes into the screen, ⊗, or comes out of it, ⊙), or on strands: pivot (a point) and strand_m in
+//               place of at: the conductor swing, state theta (rad from hanging straight down, positive to the right =
+//               counterclockwise; travel_rad); state i (A: positive from its tail to its head in view "length"), d
+//               (travel_m); clear: true: seen through (a wire over a needle); side −1: its texts on the other side;
+//               values: false (view "section"): its name alone beside it (step W30); anchors centre, tail, head
+//  loop         the short loop hung in a field, turned about the vertical: width_m (its lower side, the one the force is
+//               read from), d_m; at (that side's middle), axis (deg: the direction the angle is counted from, the
+//               field's); state phi (rad: from axis to the direction of a positive current in the side, counterclockwise
+//               seen from above; travel_rad), i; view "above" (by default): the side as it turns, its two legs as ⊗ (the
+//               current down) and ⊙ (up); view "front": seen horizontally from the lower edge of the view from above, its
+//               width foreshortened, its legs height_m high; values: false (view "above"): its name alone (step W30); anchors
+//               centre, a, b (the current enters the side at a)
+//  armature     a motor's coil on its former, in section across the shaft: at (the shaft), axis (deg: the field's
+//               direction), width_m (in the coil's plane) × thick_m (along its normal) of the former, side_r_m (the shaft
+//               to each coil side's middle), side_m [in the plane, along the normal] (a side's winding, in the former's
+//               grooves or on its outside), shaft_r_m; state theta (rad: from the field to the coil's normal,
+//               counterclockwise; travel_rad), i (A: positive right-handed about the normal): ⊗/⊙ on each side; anchors
+//               side0 (+90° from the normal), side1, shaft
+//  commutator   its two halves and two brushes, in the same section: at, axis (as the armature's), radius_m, ring_m (the
+//               halves' thickness), dead_deg (half of each gap, 0: the halves touch), gap_deg (the gaps from the normal, 0
+//               by default), brush_deg (the brushes from axis, 0 by default; the engine's brush angle), brush_m [along the
+//               radius, across it], signs (two texts beside brush 0 and brush 1: the supply's terminals). Which brush is
+//               «+» depends on the end of the shaft the commutator is at. Brush 0 is the one at brush_deg. With the
+//               armature's current i = s·I (s: the engine's sign, I > 0) the current enters the coil by brush 0, signs
+//               ["+", "−"], when the commutator is at the far end of the shaft; at the near end, toward the viewer, it
+//               enters by brush 1, signs ["−", "+"]; state theta (the armature's): half 0 on side 0's side, in the same
+//               shade; its record says whether the brushes stand on the halves or over the gaps
+//  vector       an arrow to scale: quantity "F" (N), "f" (N/m: a force per length) or "B" (T), its scale the layout's
+//               scale.F, scale.f, scale.B (grid units per unit; an arrow of a round value stated under the drawing); at (a
+//               point or an anchor) and state v [x, y] (y up), or on (a conductor drawn along its length) with x_m [m from
+//               its middle] and state v [[x, y], …]; travel_v [v0, v1]: the placement keeps both free at every arrow; an
+//               arrow on a wire seen along itself starts at the wire's rim (its length to scale); its name and value
+//               beyond its tip, or beside its middle (side 1: on its right, above a level one; −1 the other way);
+//               values: false: its name alone
+//  rope         (addition) an end {pulley, sheave?, turn, wound: true}: wound on that sheave (a hoist's drum)
+//  masses       (addition) discs [{mass_g, t_m, d_m}] from the bottom up in place of n and mass_g: a set of unequal ones
+//  (any body)   layer: its place in the order of drawing (LAYER's by default): a wire over or under the needle
+export const BODY_KINDS = { balance: 1, needle: 1, solid: 1, conductor: 1, loop: 1, armature: 1, commutator: 1, vector: 1, magnet: 1, tube: 1, gate: 1, ring_bar: 1, lever: 1, masses: 1, pulley: 1, rope: 1, incline: 1, block: 1, dynamometer: 1,
                             dimension: 1 };
 export const isBody = (p) => !!BODY_KINDS[p.kind];
 const SCALED = { ...BODY_KINDS, coil: 1 };
 // the fills of the bodies' sections, and (MATERIAL_INK) the opaque colours their thin walls are stroked in
 export const MATERIALS = { copper: "rgba(184,115,51,0.6)", aluminium: "rgba(170,178,189,0.65)", plastic: "rgba(120,170,215,0.3)" };
 export const MATERIAL_INK = { copper: "#c06a2b", aluminium: "#9aa5b1", plastic: "#5b9bd5" };
+// the solids' materials (F-S6): their sections' fills and the lines of those thinner than 3 px
+export const SOLIDS = { iron: "rgba(78,104,138,0.6)", wood: "rgba(196,150,90,0.55)", cardboard: "rgba(190,160,110,0.8)", paper: "rgba(250,246,230,0.95)",
+                        plastic: MATERIALS.plastic, aluminium: MATERIALS.aluminium, copper: MATERIALS.copper, brass: "rgba(214,186,48,0.6)" };
+export const SOLID_INK = { brass: "#a88f14", iron: "#4e688a", wood: "#b07f3c", cardboard: "#a5803f", paper: "#b9b08c", plastic: "#5b9bd5", aluminium: "#9aa5b1", copper: "#c06a2b" };
+// the arrows' quantities: the unit of each
+export const VECTOR_UNIT = { F: "N", f: "N/m", B: "T" };
 export const dirOf = (deg) => { const a = (deg * Math.PI) / 180; return [Math.cos(a), -Math.sin(a)]; };
 const fromRad = (a) => [Math.cos(a), -Math.sin(a)];
 // u turned counterclockwise as seen by a (rad)
@@ -570,6 +656,7 @@ const add = (P, v, s = 1) => [P[0] + v[0] * s, P[1] + v[1] * s];
 export const perp = (u) => [u[1], -u[0]];
 // the corners of a rectangle x0…x1 along u and y0…y1 along n about C
 export const quadOf = (C, u, n, x0, x1, y0, y1) => [add(add(C, u, x0), n, y0), add(add(C, u, x1), n, y0), add(add(C, u, x1), n, y1), add(add(C, u, x0), n, y1)];
+const isVec = (v) => Array.isArray(v) && v.length === 2 && v.every((x) => Number.isFinite(x));
 const num = (...xs) => { for (const x of xs) if (typeof x === "number" && Number.isFinite(x)) return x; return undefined; };
 const unit2 = (A, B) => { const d = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; return [(B[0] - A[0]) / d, (B[1] - A[1]) / d]; };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
@@ -621,22 +708,68 @@ export function ropeGeometry(nodes) {
   return { segs, arcs, length };
 }
 
+// The point of a wire drawn along its length (px) at x (px from its middle along its axis): on the line drawn (W.bow: the
+// computed bow and the wire's two ends on its axis), straight between two of its points
+export function onWire(W, x) {
+  const at = (w) => add(add(W.C, W.u, x), W.n, w), b = W.bow;
+  if (!b || x <= b[0][0] || x >= b[b.length - 1][0]) return at(!b ? 0 : x <= b[0][0] ? b[0][1] : b[b.length - 1][1]);
+  let k = 1;
+  while (b[k][0] < x) k++;
+  const [x0, w0] = b[k - 1], [x1, w1] = b[k];
+  return at(w0 + ((w1 - w0) * (x - x0)) / (x1 - x0));
+}
+// a wire seen along itself as drawn: at least 5 px of radius, so that its ⊗ or ⊙ can be read
+const WIRE_R = 5;
+
+// the poses a frame can give a body, and their forms in degrees or without a unit, which no body takes
+const POSE_KEYS = ["d", "z", "s", "theta", "phi", "axis_rad", "axis", "theta_deg", "phi_deg", "axis_deg"];
+
 // Every scaled part's geometry (px; X: a grid point to px, pxPerM: px per metre) from the layout and the frame's
 // state.bodies: a Map id → {kind, …, anchors, ext (the points that bound it)}, and G.problems (what the frame makes
 // impossible but drawable: a block beyond its board, a rope passing a sheave by). Refused: a body without its sizes, a
 // reference to no body or anchor, a loop of references, a magnet wider than the bore it is in or turned inside it, a
 // lever's pivot or hole off the bar, slotted masses longer than their rod, a dynamometer's scale longer than its body,
-// a frame's angle given in degrees where radians are asked.
-export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM = (L.scale || {}).m, gateMin = GATE_MIN } = {}) {
+// a frame's angle given in degrees where radians are asked, a pose that is no number or that the body does not take.
+export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM = (L.scale || {}).m, gateMin = GATE_MIN, wireMin = WIRE_R } = {}) {
   const parts = L.parts.filter((p) => SCALED[p.kind]), G = new Map();
   G.problems = [];
   if (!parts.length) return G;
   if (!(pxPerM > 0)) throw new Error("schematic: bodies drawn to scale need the layout's scale.m (grid units per metre)");
+  const shown = (x) => (typeof x === "string" ? `"${x}"` : Array.isArray(x) ? JSON.stringify(x) : String(x));
+  // the frame's bodies left out are all at rest; null (nothing computed) or no object at all is refused (review AB3-E-FIX F-5)
+  if (bodies === null || typeof bodies !== "object" || Array.isArray(bodies)) throw new Error(`schematic: the frame's bodies are ${shown(bodies)}, not an object: no pose is known`);
   const byId = new Map(parts.map((p) => [p.id, p])), busy = new Set();
-  const S = (p) => (bodies && bodies[p.id]) || {}, m = (x) => x * pxPerM;
+  // a body's state in the frame: left out it is at rest; one that is no object (null: a body not computed) is refused
+  const S = (p) => {
+    const q = bodies[p.id];
+    if (q === undefined) return {};
+    if (q === null || typeof q !== "object" || Array.isArray(q)) throw new Error(`schematic: ${p.id}'s state is ${shown(q)}, not an object: its pose is not known`);
+    return q;
+  };
+  const m = (x) => x * pxPerM;
   const need = (p, ...keys) => { for (const k of keys) if (!(typeof p[k] === "number" && p[k] > 0)) throw new Error(`schematic: ${p.id}'s ${k} is ${p[k]}, not a positive number`); };
   const pt = (name, who) => { if (!(name in L.points)) throw new Error(`schematic: ${who} at an unknown point ${name}`); return X(L.points[name]); };
-  const shift = (P, p) => { const d = S(p).d; return Array.isArray(d) ? [P[0] + m(d[0]), P[1] - m(d[1])] : P; };
+  // every kind: a pose the frame leaves out is rest; one present that is no finite number (a value not computed arrives
+  // as null) is refused, not drawn as zero, and an angle in degrees is not passed over (review AB3-fs6 F-2; F-S5's kinds
+  // since step E-FIX). A reading may be null, «not known», and nothing is refused: a dynamometer's F (no number said, its
+  // pointer at 0), a velocity v (no arrow, a dash), a ring's current (no arrow), one sheave's phi in a list (no spoke)
+  const asked = new Set();  // the poses each body's geometry took from the frame: `${id}.${key}`
+  const raw = (p, key) => {
+    asked.add(`${p.id}.${key}`);
+    if (S(p)[`${key}_deg`] !== undefined) throw new Error(`schematic: ${p.id}'s state gives ${key}_deg: a frame's angle is ${key}, in radians`);
+    return S(p)[key];
+  };
+  const given = (p, key) => {
+    const x = raw(p, key);
+    if (x !== undefined && !Number.isFinite(x)) throw new Error(`schematic: ${p.id}'s ${key} is ${shown(x)}, not a number: its pose is not known`);
+    return x;
+  };
+  const pose = (p, key, rest = 0) => { const x = given(p, key); return x === undefined ? rest : x; };
+  const moved = (P, p) => {
+    const d = raw(p, "d");
+    if (d !== undefined && !isVec(d)) throw new Error(`schematic: ${p.id}'s d is not [x, y] in metres: its place is not known`);
+    return d === undefined ? P : [P[0] + m(d[0]), P[1] - m(d[1])];
+  };
   const quad = quadOf;
   const get = (id, who) => {
     const p = byId.get(id);
@@ -645,6 +778,9 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
     if (busy.has(id)) throw new Error(`schematic: ${id} refers back to itself (a loop of references)`);
     busy.add(id);
     const g = { kind: p.kind, ...GEO[p.kind](p) };
+    // a pose the body does not take (it would be drawn elsewhere than the frame says, nothing said) is refused
+    const idle = POSE_KEYS.filter((q) => S(p)[q] !== undefined && !asked.has(`${id}.${q}`));
+    if (idle.length) throw new Error(`schematic: ${id}'s state gives ${idle.join(", ")}: a ${p.kind} placed as here does not take it, its pose is not the frame's`);
     busy.delete(id); G.set(id, g);
     return g;
   };
@@ -653,27 +789,240 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
     if (!ref || typeof ref !== "object") throw new Error(`schematic: ${who} hangs on nothing`);
     const g = get(ref.part, who), a = (g.anchors || {})[ref.anchor];
     if (!a) throw new Error(`schematic: ${who}: ${ref.part} has no anchor ${ref.anchor} (${Object.keys(g.anchors || {}).join(", ")})`);
-    return a;
+    if (ref.offset_m === undefined) return a;
+    if (!isVec(ref.offset_m)) throw new Error(`schematic: ${who}'s offset_m is not [x, y] in metres`);
+    return [a[0] + m(ref.offset_m[0]), a[1] - m(ref.offset_m[1])];
   };
   // the direction «up» at an anchor (a surface's normal: a block's top), the screen's up elsewhere
   const upAt = (ref) => (ref && typeof ref === "object" && G.has(ref.part) && (G.get(ref.part).ups || {})[ref.anchor]) || [0, -1];
+  // --- F-S6: a body on a surface, a bar magnet's checks, a slab seen along its axis ---
+  // the reach of a rectangle (half-sizes hs along the unit vectors us) in the direction e; without us a disc's, its radius hs
+  const reachOf = (us, hs, e) => (us ? us.reduce((s, q, k) => s + Math.abs(dot(q, e)) * hs[k], 0) : hs);
+  // the centre of a rectangle standing on an anchor, along the surface's normal
+  const standing = (p, us, hs) => { const A = anchor(p.on, p.id), up = upAt(p.on); return add(A, up, reachOf(us, hs, up)); };
+  const topBottom = (C, us, hs) => { const h = reachOf(us, hs, [0, -1]); return { top: add(C, [0, -1], h), bottom: add(C, [0, 1], h) }; };
+  const onePlace = (p, keys) => { if (keys.filter((q) => p[q] !== undefined).length !== 1) throw new Error(`schematic: ${p.id} is placed by one of ${keys.join(", ")}`); };
+  function checkBar(p) {
+    if (p.width_m !== undefined && p.diameter_m !== undefined) throw new Error(`schematic: ${p.id} is round (diameter_m) or rectangular (width_m), not both`);
+    if (p.width_m === undefined && p.face === undefined && p.stack !== undefined) throw new Error(`schematic: ${p.id}'s stack is of rectangular magnets (width_m)`);
+    if (p.stack !== undefined && !(Number.isInteger(p.stack) && p.stack >= 1)) throw new Error(`schematic: ${p.id}'s stack is ${p.stack}, not a count`);
+    if (p.end_on && p.width_m !== undefined) throw new Error(`schematic: ${p.id} is seen end-on: a cylinder (diameter_m); a slab's pole is its face`);
+    onePlace(p, ["in", "at", "on"]);
+  }
+  function facedMagnet(p) {
+    if (p.face !== "N" && p.face !== "S") throw new Error(`schematic: ${p.id}'s face is ${p.face}, not N or S`);
+    if (!(isVec(p.face_m) && p.face_m.every((x) => x > 0))) throw new Error(`schematic: ${p.id}'s face_m is not [across, up] in metres`);
+    if (p.in !== undefined) throw new Error(`schematic: ${p.id} is in ${p.in}: it is not seen along its axis there`);
+    for (const q of ["stack", "axis", "north", "end_on", "spin", "z", "travel_rad"]) if (p[q] !== undefined) throw new Error(`schematic: ${p.id} is seen along its axis: no ${q}`);
+    if (travelKey(p) === "z" && p.travel_m !== undefined) throw new Error(`schematic: ${p.id} is seen along its axis: its travel_m is two displacements [x, y]`);
+    if (raw(p, "phi") !== undefined && S(p).phi !== 0) throw new Error(`schematic: ${p.id} is seen along its axis: it cannot turn (phi ${shown(S(p).phi)})`);
+    given(p, "z");  // a place along the line of sight moves nothing on the screen: taken (a number), and not drawn
+    const u = [1, 0], n = [0, -1], half = m(p.face_m[0]) / 2, rad = m(p.face_m[1]) / 2;
+    const C = moved(p.on !== undefined ? standing(p, [u, n], [half, rad]) : anchor(p.at, p.id), p);
+    return { C, u, u0: u, n, half, rad, face: p.face, ups: { top: [0, -1] }, anchors: { centre: C, ...topBottom(C, [u, n], [half, rad]) }, ext: quad(C, u, n, -half, half, -rad, rad) };
+  }
+  // the box a body turning about C sweeps, r from its centre to its farthest corner
+  const around = (C, r) => [[C[0] - r, C[1] - r], [C[0] + r, C[1] + r]];
   const GEO = {
+    balance(p) {
+      need(p, "width_m", "height_m", "housing_m", "pan_d_m", "max_g", "division_g");
+      if (!(p.housing_m < p.height_m)) throw new Error(`schematic: ${p.id}'s housing ${p.housing_m} m is not below its pan's top ${p.height_m} m`);
+      const A = pt(p.at, p.id), u = [1, 0], n = [0, -1], w = m(p.width_m) / 2, h = m(p.housing_m), top = m(p.height_m), r = m(p.pan_d_m) / 2;
+      const g = num(S(p).m_g), text = S(p).display, plate = h + 0.45 * (top - h);
+      const housing = quad(A, u, n, -w, w, 0, h), pan = quad(A, u, n, -r, r, plate, top), dw = Math.min(0.62 * w, 1.6 * h);
+      return { A, housing, pan, stem: quad(A, u, n, -0.22 * r, 0.22 * r, h, plate), display: quad(A, u, n, -dw, dw, 0.2 * h, 0.8 * h), h, m_g: g, shown: typeof text === "string" ? text : null,
+               over: g !== undefined && Math.abs(g) > p.max_g * (1 + 1e-12), anchors: { pan: add(A, n, top) }, ups: { pan: n }, ext: [...housing, ...pan] };
+    },
+    needle(p) {
+      need(p, "length_m", "width_m", "scale_r_m", "step_deg");
+      const major = p.major_deg === undefined ? 30 : p.major_deg, whole = (x) => Math.abs(x - Math.round(x)) < 1e-9;
+      if (!(whole(360 / p.step_deg) && major > 0 && whole(major / p.step_deg) && whole(360 / major))) throw new Error(`schematic: ${p.id}'s scale (step ${p.step_deg}°, numbers every ${major}°) does not divide the circle`);
+      if (!(p.length_m / 2 <= p.scale_r_m)) throw new Error(`schematic: ${p.id}'s needle (${p.length_m} m) reaches over its scale (radius ${p.scale_r_m} m)`);
+      // clockwise as seen from above, from the scale's zero (S29's needle: from north toward the east)
+      const C = anchor(p.at, p.id), u0 = dirOf(num(p.north, 90)), phi = pose(p, "phi"), u = turn(u0, -phi), n = perp(u), half = m(p.length_m) / 2, w = m(p.width_m) / 2, R = m(p.scale_r_m);
+      const north = add(C, u, half), south = add(C, u, -half), ticks = [];
+      for (let k = 0; k < Math.round(360 / p.step_deg); k++) {
+        const a = k * p.step_deg, q = a / major;
+        ticks.push({ deg: a <= 180 ? a : a - 360, dir: turn(u0, (-a * Math.PI) / 180), major: whole(q) });
+      }
+      const band = S(p).band === undefined ? null : S(p).band;
+      if (S(p).band !== undefined && !(isVec(band) && band[0] <= band[1] && band[1] - band[0] <= 2 * Math.PI)) throw new Error(`schematic: ${p.id}'s band is not [from, to] in radians, clockwise from the scale's zero`);
+      return { C, u, u0, n, phi, band, half, w, R, ticks, north, south, step: (p.step_deg * Math.PI) / 180, anchors: { pivot: C, north, south }, ext: around(C, R) };
+    },
+    solid(p) {
+      if (!(p.material in SOLIDS)) throw new Error(`schematic: ${p.id}'s material is ${p.material}, not one of ${Object.keys(SOLIDS).join(", ")}`);
+      if ((p.size_m === undefined) === (p.u_m === undefined)) throw new Error(`schematic: ${p.id} is a rectangle (size_m) or a U (u_m)`);
+      onePlace(p, ["at", "on", "in"]);
+      let w, h, pts, wall = 0, base = 0;
+      if (p.u_m === undefined) {
+        if (!(isVec(p.size_m) && p.size_m.every((x) => x > 0))) throw new Error(`schematic: ${p.id}'s size_m is not [width, height] in metres`);
+        [w, h] = p.size_m.map(m); pts = [[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]];
+      } else {
+        const U = p.u_m || {};
+        if (!["width", "height", "wall", "base"].every((q) => U[q] > 0) || !(2 * U.wall < U.width && U.base < U.height)) throw new Error(`schematic: ${p.id}'s u_m {width, height, wall, base} leaves no opening`);
+        [w, h, wall, base] = [U.width, U.height, U.wall, U.base].map(m);
+        pts = [[-w / 2, 0], [w / 2, 0], [w / 2, h], [w / 2 - wall, h], [w / 2 - wall, base], [-w / 2 + wall, base], [-w / 2 + wall, h], [-w / 2, h]];
+      }
+      let O, ex, ey, z = null;
+      if (p.in !== undefined) {
+        const host = get(p.in, p.id);
+        if (host.kind !== "coil") throw new Error(`schematic: ${p.id} is in ${p.in}, not a coil`);
+        if (p.u_m !== undefined) throw new Error(`schematic: ${p.id} is in ${p.in}: a rectangle (size_m), not a U`);
+        if (!(p.size_m[1] < host.bore_m)) throw new Error(`schematic: ${p.id} (${p.size_m[1]} m across) does not fit ${p.in}'s bore ${host.bore_m} m`);
+        z = pose(p, "z", num(p.z, 0)); ex = host.u; ey = host.n; O = add(add(host.C, ex, m(z)), ey, -h / 2);
+      } else {
+        ex = dirOf(num(p.angle, 0)); ey = perp(ex);
+        if (p.on !== undefined) {  // its lowest edge on the surface, its middle over the anchor
+          const A = anchor(p.on, p.id), up = upAt(p.on), ac = [-up[1], up[0]], rel = pts.map(([x, y]) => add([ex[0] * x, ex[1] * x], ey, y));
+          const lo = Math.min(...rel.map((q) => dot(q, up))), cs = rel.map((q) => dot(q, ac)), mid = (Math.min(...cs) + Math.max(...cs)) / 2;
+          O = moved(add(add(A, up, -lo), ac, -mid), p);
+        } else O = moved(anchor(p.at, p.id), p);
+      }
+      const at = (x, y) => add(add(O, ex, x), ey, y), outline = pts.map(([x, y]) => at(x, y));
+      const anchors = { base: O, top: at(0, h), left: at(-w / 2, h / 2), right: at(w / 2, h / 2), centre: at(0, h / 2) };
+      const ups = { top: ey, base: [-ey[0], -ey[1]], left: [-ex[0], -ex[1]], right: ex };
+      if (wall) { Object.assign(anchors, { legL: at(-w / 2 + wall / 2, h), legR: at(w / 2 - wall / 2, h), floor: at(0, base), wallL: at(-w / 2 + wall, h), wallR: at(w / 2 - wall, h) }); Object.assign(ups, { legL: ey, legR: ey, floor: ey }); }
+      return { O, ex, ey, w, h, wall, base, outline, z, anchors, ups, ext: outline };
+    },
+    conductor(p) {
+      need(p, "d_m");
+      const view = p.view === undefined ? "length" : p.view, i = num(S(p).i), r = m(p.d_m) / 2;
+      if (view !== "length" && view !== "section") throw new Error(`schematic: ${p.id}'s view is ${p.view}, not length or section`);
+      if (p.travel_rad !== undefined && p.pivot === undefined) throw new Error(`schematic: ${p.id} does not hang on strands (pivot): no travel_rad`);
+      if (view === "section") {
+        if (p.bow_max_m !== undefined) throw new Error(`schematic: ${p.id} is seen along itself: its bow is not seen, no bow_max_m`);
+        if (p.pivot !== undefined && p.travel_m !== undefined) throw new Error(`schematic: ${p.id} hangs on its strands: its travel is travel_rad`);
+        if (p.pivot !== undefined && S(p).d !== undefined) throw new Error(`schematic: ${p.id} hangs on its strands: its place is theta, not d`);
+        if (p.into !== 1 && p.into !== -1) throw new Error(`schematic: ${p.id} is seen along itself: into must be 1 (a positive current goes into the screen) or −1`);
+        onePlace(p, ["at", "pivot"]);
+        let C, swing = null;
+        if (p.pivot !== undefined) {
+          need(p, "strand_m");
+          const P = pt(p.pivot, p.id), theta = pose(p, "theta");
+          C = add(P, turn([0, 1], theta), m(p.strand_m)); swing = { P, theta, rest: add(P, [0, 1], m(p.strand_m)), x_m: p.strand_m * Math.sin(theta) };
+        } else C = moved(anchor(p.at, p.id), p);
+        const R = Math.max(wireMin, r);
+        return { view, C, r, R, clear: { centre: R }, i, into: i ? p.into * Math.sign(i) : 0, swing, anchors: { centre: C }, ext: [...around(C, r), ...(swing ? [swing.P] : [])] };
+      }
+      need(p, "length_m");
+      const C = moved(anchor(p.at, p.id), p), u = dirOf(num(p.axis, 0)), n = perp(u), half = m(p.length_m) / 2, b = S(p).bow;
+      let bow = null;
+      if (b !== undefined) {
+        if (!(b && Array.isArray(b.x) && Array.isArray(b.w) && b.x.length === b.w.length && b.x.length >= 2 && [...b.x, ...b.w].every(Number.isFinite))) throw new Error(`schematic: ${p.id}'s bow is not {x: […], w: […]} in metres`);
+        for (let k = 1; k < b.x.length; k++) if (!(b.x[k] > b.x[k - 1])) throw new Error(`schematic: ${p.id}'s bow has its points out of order`);
+        if (Math.max(-b.x[0], b.x[b.x.length - 1]) > (p.length_m / 2) * (1 + 1e-9)) throw new Error(`schematic: ${p.id}'s bow reaches beyond the wire: x is counted from its middle, −${p.length_m / 2} … ${p.length_m / 2} m`);
+        bow = b.x.map((x, k) => [m(x), m(b.w[k])]);
+        if (bow[0][0] > -half) bow.unshift([-half, 0]);  // a bow given short of the ends runs straight to them
+        if (bow[bow.length - 1][0] < half) bow.push([half, 0]);
+      }
+      const g = { view, C, u, n, half, r, i, bow, bow_m: bow ? 0 : null }, wmax = m(num(p.bow_max_m, 0));
+      g.path = bow ? bow.map(([x, w]) => add(add(C, u, x), n, w)) : [add(C, u, -half), add(C, u, half)];
+      const mid = onWire(g, 0);
+      if (bow) g.bow_m = dot([mid[0] - C[0], mid[1] - C[1]], n) / pxPerM;
+      g.anchors = { centre: mid, tail: add(C, u, -half), head: add(C, u, half) };
+      g.ext = [...g.path]; g.travelExt = [...g.path, ...quad(C, u, n, -half, half, -Math.max(wmax, r), Math.max(wmax, r))];
+      return g;
+    },
+    loop(p) {
+      need(p, "width_m", "d_m");
+      const view = p.view === undefined ? "above" : p.view, i = num(S(p).i), phi = pose(p, "phi"), h = m(p.width_m) / 2, r = m(p.d_m) / 2;
+      if (view !== "above" && view !== "front") throw new Error(`schematic: ${p.id}'s view is ${p.view}, not above or front`);
+      if (view === "front") need(p, "height_m");
+      const C = moved(anchor(p.at, p.id), p), dir = turn(dirOf(num(p.axis, 0)), phi);  // the positive current's direction in the side, seen from above
+      const u = view === "above" ? dir : [dir[0], 0], a = add(C, u, -h), b = add(C, u, h), g = { view, C, u, phi, i, r, a, b, anchors: { centre: C, a, b } };
+      if (view === "above") { g.legs = [{ at: a, into: i ? Math.sign(i) : 0 }, { at: b, into: i ? -Math.sign(i) : 0 }]; g.ext = [a, b]; g.R = Math.max(wireMin, r); return g; }
+      // from the front the viewer looks up the view from above: a current going up there goes into the screen here
+      const H = m(p.height_m), into = Math.abs(dir[1]) < 1e-9 ? 0 : -Math.sign(dir[1]);
+      g.legs = [a, b].map((q) => [q, add(q, [0, -1], H)]); g.R = Math.max(wireMin, r); g.sideInto = i ? into * Math.sign(i) : 0; g.endOn = Math.abs(dir[0]) * h < g.R;
+      if (g.endOn) g.clear = { centre: g.R };
+      g.ext = g.legs.flat();
+      return g;
+    },
+    armature(p) {
+      need(p, "width_m", "thick_m", "side_r_m", "shaft_r_m");
+      if (!(isVec(p.side_m) && p.side_m.every((x) => x > 0))) throw new Error(`schematic: ${p.id}'s side_m is not [in the coil's plane, along its normal] in metres`);
+      if (!(p.side_r_m - p.side_m[0] / 2 > p.shaft_r_m)) throw new Error(`schematic: ${p.id}'s coil sides run into its shaft`);
+      // in the former's grooves or wound on its outside (S30's widest case: 31 mm over a block of 30 mm), not off it
+      if (!(p.side_r_m - p.side_m[0] / 2 <= (p.width_m / 2) * (1 + 1e-9))) throw new Error(`schematic: ${p.id}'s coil sides stand off its former`);
+      const C = anchor(p.at, p.id), theta = pose(p, "theta"), i = num(S(p).i), nC = turn(dirOf(num(p.axis, 0)), theta), e = perp(nC);
+      const w = m(p.width_m) / 2, t2 = m(p.thick_m) / 2, sr = m(p.side_r_m), [sa, sb] = p.side_m.map((x) => m(x) / 2);
+      // a side's ⊗ or ⊙ (its radius 3.5 … 8 px; none in grid units: wireMin 0) and the clearance an arrow keeps from its middle
+      const markR = Math.max(0.7 * wireMin, Math.min(1.6 * wireMin, 0.75 * Math.min(sa, sb))), off = Math.max(markR + 0.2 * wireMin, Math.min(wireMin, sb));
+      const sides = [1, -1].map((s) => ({ at: add(C, e, s * sr), box: quad(C, e, nC, s * sr - sa, s * sr + sa, -sb, sb), into: i ? circulationMark(nC, [e[0] * s, e[1] * s]) * Math.sign(i) : 0 }));
+      return { C, theta, i, nC, e, w, t2, former: quad(C, e, nC, -w, w, -t2, t2), sides, markR, clear: { side0: off, side1: off }, shaftR: m(p.shaft_r_m),
+               anchors: { side0: sides[0].at, side1: sides[1].at, shaft: C }, ext: around(C, Math.max(Math.hypot(w, t2), Math.hypot(sr + sa, sb))) };
+    },
+    commutator(p) {
+      need(p, "radius_m", "ring_m");
+      if (!(Number.isFinite(p.dead_deg) && p.dead_deg >= 0)) throw new Error(`schematic: ${p.id}'s dead_deg is ${p.dead_deg}, not a number of degrees from 0`);
+      const word = (x) => (typeof x === "string" && x !== "") || (!!x && typeof x === "object" && x.$t !== undefined);
+      if (p.signs !== undefined && !(Array.isArray(p.signs) && p.signs.length === 2 && p.signs.every(word))) throw new Error(`schematic: ${p.id}'s signs are two texts, brush 0's and brush 1's`);
+      if (!(p.dead_deg < 90)) throw new Error(`schematic: ${p.id}'s gaps (±${p.dead_deg}°) leave no halves`);
+      if (!(p.ring_m < p.radius_m)) throw new Error(`schematic: ${p.id}'s ring ${p.ring_m} m is not thinner than its radius ${p.radius_m} m`);
+      if (!(isVec(p.brush_m) && p.brush_m.every((x) => x > 0))) throw new Error(`schematic: ${p.id}'s brush_m is not [along the radius, across it] in metres`);
+      const C = anchor(p.at, p.id), rad = (x) => (x * Math.PI) / 180, ax = rad(num(p.axis, 0)), theta = pose(p, "theta"), gap = ax + theta + rad(num(p.gap_deg, 0)), dead = rad(p.dead_deg);
+      const R = m(p.radius_m), ring = m(p.ring_m), [bl, bw] = p.brush_m.map(m), tau = 2 * Math.PI;
+      // half 0 from the gap to the gap round +90° from the normal (side 0's side), half 1 opposite
+      const halves = [0, 1].map((k) => ({ a0: gap + k * Math.PI + dead, a1: gap + (k + 1) * Math.PI - dead }));
+      // the half brush 0 stands on (brush 1, opposite, on the other), from the brush's angle past the gap in (0, 2π]: at an
+      // edge the contact after it, as the engine's Commutator.sign, so that halves that touch (dead_deg 0) have no gap
+      const b0 = ax + rad(num(p.brush_deg, 0)), rel = tau - ((((gap - b0) % tau) + tau) % tau), on0 = rel > dead && rel <= Math.PI - dead ? 0 : rel > Math.PI + dead && rel <= tau - dead ? 1 : null;
+      const brushes = [0, 1].map((k) => {
+        const d = fromRad(b0 + k * Math.PI);
+        return { d, box: quad(C, d, perp(d), R, R + bl, -bw / 2, bw / 2), out: add(C, d, R + bl), half: on0 === null ? null : k ? 1 - on0 : on0 };
+      });
+      return { C, theta, R, ring, halves, brushes, anchors: { shaft: C, brush0: brushes[0].out, brush1: brushes[1].out }, ext: around(C, R + bl) };
+    },
+    vector(p) {
+      if (!(p.quantity in VECTOR_UNIT)) throw new Error(`schematic: ${p.id}'s quantity is ${p.quantity}, not one of ${Object.keys(VECTOR_UNIT).join(", ")}`);
+      const sc = (L.scale || {})[p.quantity], k = (sc * pxPerM) / (L.scale || {}).m;  // px per unit
+      if (!(sc > 0)) throw new Error(`schematic: ${p.id} needs the layout's scale.${p.quantity} (grid units per ${VECTOR_UNIT[p.quantity]})`);
+      onePlace(p, ["at", "on"]);
+      if (p.travel_v !== undefined && !(Array.isArray(p.travel_v) && p.travel_v.length === 2 && p.travel_v.every(isVec))) throw new Error(`schematic: ${p.id}'s travel_v must be two vectors [x, y] in ${VECTOR_UNIT[p.quantity]}`);
+      let bases, vs = S(p).v;
+      if (p.on !== undefined) {
+        const W = get(p.on, p.id);
+        if (W.kind !== "conductor" || W.view !== "length") throw new Error(`schematic: ${p.id} is on ${p.on}, not a conductor drawn along its length`);
+        if (!(Array.isArray(p.x_m) && p.x_m.length && p.x_m.every((x) => Math.abs(x) * pxPerM <= W.half * (1 + 1e-9)))) throw new Error(`schematic: ${p.id}'s x_m are not places on ${p.on} (m from its middle)`);
+        bases = p.x_m.map((x) => onWire(W, m(x)));
+      } else { bases = [anchor(p.at, p.id)]; vs = vs === undefined || vs === null ? undefined : [vs]; }
+      if (vs !== undefined && vs !== null && !(Array.isArray(vs) && vs.length === bases.length && vs.every(isVec))) throw new Error(`schematic: ${p.id}'s v is not ${p.on !== undefined ? `${bases.length} vectors` : "one vector"} [x, y]`);
+      // on a wire seen along itself the arrow starts at the wire's rim: its length to scale, the ⊗ or ⊙ left readable
+      const host = p.on === undefined && typeof p.at === "object" ? G.get(p.at.part) : null, rim = p.at && p.at.offset_m === undefined && host && host.clear ? host.clear[p.at.anchor] || 0 : 0;
+      const start = (A, v) => { const z = Math.hypot(...v); return rim && z > 0 ? [A[0] + (rim * v[0]) / z, A[1] - (rim * v[1]) / z] : A; };
+      const tip = (A, v) => { const Q = start(A, v); return [Q[0] + k * v[0], Q[1] - k * v[1]]; }, arrows = (vs || []).map((v, j) => ({ A: start(bases[j], v), B: tip(bases[j], v), v, size: Math.hypot(...v) }));
+      return { quantity: p.quantity, unit: VECTOR_UNIT[p.quantity], k, bases, arrows, anchors: {}, ext: [...bases, ...arrows.map((q) => q.B)],
+               travelExt: [...bases, ...bases.flatMap((A) => (p.travel_v || []).map((v) => tip(A, v)))] };
+    },
     magnet(p) {
-      need(p, "length_m", "diameter_m");
+      if (p.face !== undefined || p.width_m !== undefined || p.on !== undefined || p.stack !== undefined) checkBar(p);
+      if (p.face !== undefined) return facedMagnet(p);
+      const bar = p.width_m !== undefined, across_m = bar ? p.width_m : p.diameter_m;
+      if (!bar && p.depth_m !== undefined) throw new Error(`schematic: ${p.id} is round (diameter_m): no depth_m`);
+      need(p, "length_m", bar ? "width_m" : "diameter_m");
       const host = p.in !== undefined ? get(p.in, p.id) : null;
       if (host && !(host.kind === "tube" || host.kind === "coil")) throw new Error(`schematic: ${p.id} is in ${p.in}, not a tube or a coil`);
+      if (host && bar && Math.hypot(p.width_m, num(p.depth_m, 0)) >= host.bore_m) throw new Error(`schematic: ${p.id} (its section ${p.width_m} m by ${num(p.depth_m, 0)} m) does not fit ${p.in}'s bore ${host.bore_m} m`);
       if (host && p.diameter_m >= host.bore_m) throw new Error(`schematic: ${p.id} (diameter ${p.diameter_m} m) does not fit ${p.in}'s bore ${host.bore_m} m`);
-      const phi = num(S(p).phi, 0);
+      const phi = pose(p, "phi");
       if (host && phi !== 0) throw new Error(`schematic: ${p.id} is in ${p.in}: it cannot turn (phi ${phi} rad)`);
       if (host && p.end_on) throw new Error(`schematic: ${p.id} is in ${p.in}: it is not seen end-on there`);
-      const C0 = host ? host.C : pt(p.at, p.id), u0 = host ? host.u : dirOf(num(p.axis, 0)), u = turn(u0, phi), n = perp(u);
-      const z = num(S(p).z, p.z, 0), C = add(C0, u0, m(z)), half = m(p.end_on ? p.diameter_m : p.length_m) / 2, rad = m(p.diameter_m) / 2, N = p.north === -1 ? -1 : 1;
+      const n1 = bar ? num(p.stack, 1) : 1, half = m(p.end_on ? p.diameter_m : n1 * p.length_m) / 2, rad = m(across_m) / 2, N = p.north === -1 ? -1 : 1;
+      const u0 = host ? host.u : dirOf(num(p.axis, 0)), u = turn(u0, phi), n = perp(u);
+      const box = p.end_on ? [null, rad] : [[u, n], [half, rad]];
+      const C0 = host ? host.C : moved(p.on !== undefined ? standing(p, ...box) : anchor(p.at, p.id), p);
+      const z = pose(p, "z", num(p.z, 0)), C = add(C0, u0, m(z));
       const north = add(C, u, N * half), south = add(C, u, -N * half);
+      // a round magnet at rest in the open or standing on something says what it is, as a bar does; one that moves along its
+      // axis or turns keeps F-S5's record (z, v, the turn)
+      const moves = num(S(p).z, p.z) !== undefined || S(p).v !== undefined || S(p).phi !== undefined || !!p.spin || p.travel_rad !== undefined || (p.travel_m !== undefined && travelKey(p) === "z");
+      const named = bar || (!host && (p.on !== undefined || !moves));
       return { C, u, u0, n, half, rad, z, phi, spin: !!p.spin || S(p).phi !== undefined, v: num(S(p).v), hostR: host ? host.rout : 0, hostC: host ? host.C : null, hostHalf: host ? host.half : 0,
                hostWall: host ? (host.kind === "tube" ? host.rin + wallPx(host) : host.rout) : 0, endOn: !!p.end_on,
                // the side its velocity's value and its letters stand on: a coil's away from its leads
                valueSide: host && host.kind === "coil" ? [-host.side * host.n[0], -host.side * host.n[1]] : perp(u0), hostTube: !!host && host.kind === "tube", hostName: host && host.kind === "coil" && !host.nameLeads ? host.name : null,
-               northSign: N, north, south, anchors: { north, south }, ext: p.end_on ? quad(C, [1, 0], [0, -1], -rad, rad, -rad, rad) : quad(C, u, n, -half, half, -rad, rad) };
+               northSign: N, north, south, ...(bar ? { bar, stack: n1, ups: { top: [0, -1] } } : named ? { named } : {}),
+               anchors: { north, south, centre: C, ...topBottom(C, ...box) }, ext: p.end_on ? quad(C, [1, 0], [0, -1], -rad, rad, -rad, rad) : quad(C, u, n, -half, half, -rad, rad) };
     },
     gate(p) {
       need(p, "span_m");
@@ -686,7 +1035,7 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
     tube(p) {
       need(p, "length_m", "bore_m", "wall_m");
       if (!(p.material in MATERIALS)) throw new Error(`schematic: ${p.id}'s material is ${p.material}, not one of ${Object.keys(MATERIALS).join(", ")}`);
-      const C = shift(pt(p.at, p.id), p), u = dirOf(num(p.axis, -90)), n = perp(u), half = m(p.length_m) / 2;
+      const C = moved(pt(p.at, p.id), p), u = dirOf(num(p.axis, -90)), n = perp(u), half = m(p.length_m) / 2;
       const rin = m(p.bore_m) / 2, rout = rin + m(p.wall_m), walls = [1, -1].map((s) => quad(C, u, n, -half, half, s * rin, s * rout));
       return { C, u, n, half, rin, rout, bore_m: p.bore_m, walls, anchors: { tail: add(C, u, -half), head: add(C, u, half) }, ext: walls.flat() };
     },
@@ -713,7 +1062,7 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
       p.rings.forEach((r, k) => { if (r.cut && !(r.gap_m > 0 && r.gap_m < p.ring_d_m)) throw new Error(`schematic: ${p.id}'s cut ring ${k} needs its slit gap_m`); });
       if (p.strip && !(p.rings.length === 2 && p.bar_w_m === p.band_m)) throw new Error(`schematic: ${p.id} is one strip: two rings, its width bar_w_m the rings' band_m`);
       p.rings.forEach((r, k) => { if (r.slit_deg !== undefined && !(r.slit_deg >= 0 && r.slit_deg < 90)) throw new Error(`schematic: ${p.id}'s cut ring ${k} has its slit at ${r.slit_deg}°, not 0 to 90`); });
-      const P = pt(p.at, p.id), theta = num(S(p).theta, 0), b = fromRad((num(p.angle, 0) * Math.PI) / 180 + theta), a = perp(b);
+      const P = pt(p.at, p.id), theta = pose(p, "theta"), b = fromRad((num(p.angle, 0) * Math.PI) / 180 + theta), a = perp(b);
       const arm = m(p.arm_m), D = m(p.ring_d_m) / 2, w = m(p.band_m) / 2, I = S(p).i || [];
       const rings = p.rings.map((r, k) => {
         const out = k ? [-b[0], -b[1]] : b, R = add(P, out, arm);
@@ -742,7 +1091,7 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
       const com = p.com_m;
       if (com !== undefined && !(Array.isArray(com) && com.length === 2 && com.every((x) => Number.isFinite(x)))) throw new Error(`schematic: ${p.id}'s com_m is not [along, across] in metres`);
       if (p.hole_labels !== undefined && !(Array.isArray(p.hole_labels) && p.hole_labels.length === holes.length)) throw new Error(`schematic: ${p.id}'s hole_labels must be one text per hole`);
-      const P = pt(p.at, p.id), theta = num(S(p).theta, 0), b = fromRad((num(p.angle, 0) * Math.PI) / 180 + theta), nU = perp(b);
+      const P = pt(p.at, p.id), theta = pose(p, "theta"), b = fromRad((num(p.angle, 0) * Math.PI) / 180 + theta), nU = perp(b);
       const Cb = add(P, b, -m(pv)), hx = holes.map((h) => add(Cb, b, m(h))), hh = m(p.height_m) / 2;
       const Cm = com ? add(add(Cb, b, m(com[0])), nU, m(com[1])) : Cb;
       // the holes' numbers (numbers: true): outward from the pivot on each side, 0 at the pivot (review AB4-FS5 F-9)
@@ -759,23 +1108,31 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
                box: quad(Cb, b, nU, -m(L2), m(L2), -hh, hh), anchors, ext: quad(Cb, b, nU, -m(L2), m(L2), -hh, hh) };
     },
     masses(p) {
-      need(p, "mass_g", "disc_d_m", "disc_t_m", "rod_m");
-      if (!(Number.isInteger(p.n) && p.n >= 0)) throw new Error(`schematic: ${p.id}'s n is ${p.n}, not a count`);
+      const set = p.discs;  // unequal discs from the bottom up (F-S6), or n equal ones
+      if (set !== undefined) {
+        need(p, "disc_d_m", "disc_t_m", "rod_m");
+        if (p.n !== undefined || p.mass_g !== undefined || !(Array.isArray(set) && set.every((q) => q && q.mass_g > 0 && q.t_m > 0 && q.d_m > 0))) throw new Error(`schematic: ${p.id}'s discs are [{mass_g, t_m, d_m}, …] in place of n and mass_g`);
+      } else need(p, "mass_g", "disc_d_m", "disc_t_m", "rod_m");
+      if (set === undefined && !(Number.isInteger(p.n) && p.n >= 0)) throw new Error(`schematic: ${p.id}'s n is ${p.n}, not a count`);
       if ([p.hang, p.on, p.at].filter((x) => x !== undefined).length !== 1) throw new Error(`schematic: ${p.id} hangs (hang), stands (on) or is placed (at): one of the three`);
       // the base plate (half a disc thick) and the n discs must fit on the rod (review AB4-FS5 F-14)
-      if (!((p.n + 0.5) * p.disc_t_m <= p.rod_m * (1 + 1e-12))) throw new Error(`schematic: ${p.id}'s ${p.n} discs of ${p.disc_t_m} m on its base plate do not fit its rod ${p.rod_m} m`);
-      const r = m(p.disc_d_m) / 2, th = m(p.disc_t_m), base = th / 2, rod = m(p.rod_m);
+      const setT = set === undefined ? 0 : set.reduce((s, q) => s + q.t_m, 0);
+      if (set !== undefined && !(setT + 0.5 * p.disc_t_m <= p.rod_m * (1 + 1e-12))) throw new Error(`schematic: ${p.id}'s ${set.length} discs, ${setT} m together, on its base plate do not fit its rod ${p.rod_m} m`);
+      if (set === undefined && !((p.n + 0.5) * p.disc_t_m <= p.rod_m * (1 + 1e-12))) throw new Error(`schematic: ${p.id}'s ${p.n} discs of ${p.disc_t_m} m on its base plate do not fit its rod ${p.rod_m} m`);
+      const r = m(Math.max(p.disc_d_m, ...(set || []).map((q) => q.d_m))) / 2, th = set && set.length ? m(setT / set.length) : m(p.disc_t_m), base = m(p.disc_t_m) / 2, rod = m(p.rod_m);
       let up, B, loop, top;
       if (p.on !== undefined) {
         B = anchor(p.on, p.id); up = upAt(p.on); loop = add(B, up, rod); top = loop;
         const host = typeof p.on === "object" ? G.get(p.on.part) : null;  // the host's labels go above the stack
         if (host) host.stacked = Math.max(host.stacked || 0, rod + 6);
       }
-      else { top = p.hang !== undefined ? anchor(p.hang, p.id) : shift(pt(p.at, p.id), p); up = [0, -1]; loop = add(top, up, -m(num(p.line_m, 0))); B = add(loop, up, -rod); }
-      const across = [-up[1], up[0]], stack = base + p.n * th;
-      const discs = Array.from({ length: p.n }, (_, k) => quad(B, up, across, base + k * th, base + (k + 1) * th, -r, r));
-      return { top, loop, B, up, across, r, base, th, discs, plate: quad(B, up, across, 0, base, -r, r), standing: p.on !== undefined,
-               total_g: p.n * p.mass_g + num(p.hanger_g, 0), anchors: { top, bottom: B, stack: add(B, up, stack) }, ups: { stack: up },
+      else { top = p.hang !== undefined ? anchor(p.hang, p.id) : moved(pt(p.at, p.id), p); up = [0, -1]; loop = add(top, up, -m(num(p.line_m, 0))); B = add(loop, up, -rod); }
+      const across = [-up[1], up[0]], stack = base + (set ? m(setT) : p.n * th);
+      let y = base;
+      const discs = set ? set.map((q) => { const y0 = y; y += m(q.t_m); return quad(B, up, across, y0, y, -m(q.d_m) / 2, m(q.d_m) / 2); })
+        : Array.from({ length: p.n }, (_, k) => quad(B, up, across, base + k * th, base + (k + 1) * th, -r, r));
+      return { top, loop, B, up, across, r, base, th, discs, plate: quad(B, up, across, 0, base, -m(p.disc_d_m) / 2, m(p.disc_d_m) / 2), standing: p.on !== undefined,
+               total_g: (set ? set.reduce((s, q) => s + q.mass_g, 0) : p.n * p.mass_g) + num(p.hanger_g, 0), anchors: { top, bottom: B, stack: add(B, up, stack) }, ups: { stack: up },
                ext: [top, ...quad(B, up, across, 0, stack, -r, r)] };
     },
     pulley(p) {
@@ -784,10 +1141,14 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
       if (!(Array.isArray(offs) && offs.length >= 1 && offs.every((x) => Number.isFinite(x)))) throw new Error(`schematic: ${p.id}'s sheaves_m must be the sheaves' axles in metres`);
       const so = [...offs].sort((A, B) => A - B);
       for (let k = 1; k < so.length; k++) if (!(so[k] - so[k - 1] >= 2 * p.radius_m)) throw new Error(`schematic: ${p.id}'s sheaves overlap (${so[k - 1]} and ${so[k]} m, radius ${p.radius_m} m)`);
-      const C = shift(pt(p.at, p.id), p), r = m(p.radius_m), axles = offs.map((x) => add(C, [1, 0], m(x)));
+      const C = moved(pt(p.at, p.id), p), r = m(p.radius_m), axles = offs.map((x) => add(C, [1, 0], m(x)));
       const mid = [C[0] + m((so[0] + so[so.length - 1]) / 2), C[1]];
       const hook = add(mid, [0, 1], m(num(p.frame_m, 1.6 * p.radius_m))), mount = p.mount !== undefined ? pt(p.mount, p.id) : null;
-      const ph = S(p).phi, phis = axles.map((_, k) => num(Array.isArray(ph) ? ph[k] : ph));
+      // one turn for all the sheaves, or a list, sheave by sheave: null there is one not known, drawn without its spoke
+      const ph = Array.isArray(raw(p, "phi")) ? S(p).phi : null, one = ph ? undefined : given(p, "phi");
+      if (ph && ph.length !== axles.length) throw new Error(`schematic: ${p.id}'s phi has ${ph.length} turns for ${axles.length} sheaves: its pose is not known (null for a sheave whose turn is not)`);
+      if (ph && !ph.every((x) => x === null || Number.isFinite(x))) throw new Error(`schematic: ${p.id}'s phi is [${ph.map(shown).join(", ")}], not a number (or null) for each sheave: its pose is not known`);
+      const phis = axles.map((_, k) => (ph ? num(ph[k]) : one));
       const anchors = { axle: mid, hook };
       axles.forEach((q, k) => { anchors[`axle${k}`] = q; });
       return { C: mid, r, sheaves: axles.map((q, k) => ({ C: q, phi: phis[k] })), hook, mount, phi: phis[0], anchors,
@@ -811,7 +1172,7 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
       need(p, "length_m", "height_m");
       const host = get(p.on, p.id);
       if (host.kind !== "incline") throw new Error(`schematic: ${p.id} is on ${p.on}, not an incline`);
-      const s = num(S(p).s, p.s, 0), wr = num(p.wheel_r_m, 0) > 0 ? m(p.wheel_r_m) : 0, len = m(p.length_m), h = m(p.height_m);
+      const s = pose(p, "s", num(p.s, 0)), wr = num(p.wheel_r_m, 0) > 0 ? m(p.wheel_r_m) : 0, len = m(p.length_m), h = m(p.height_m);
       // a block off its board's ends is drawn where the frame puts it, and said (review AB4-FS5 F-14)
       if (s < -1e-9 || s + p.length_m > host.length_m * (1 + 1e-9)) G.problems.push(`${p.id} at ${s} m is off its board ${p.on} (0 … ${host.length_m - p.length_m} m)`);
       const Q = add(add(host.T0, host.b, m(s)), host.n, wr), box = quad(Q, host.b, host.n, 0, len, 0, h);
@@ -827,14 +1188,16 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
       if (!(Math.abs(nd - Math.round(nd)) < 1e-9 * nd && nd <= 200)) throw new Error(`schematic: ${p.id}'s range ${p.range_N} N is not a whole number (≤ 200) of divisions ${p.division_N} N`);
       if ((p.hook === undefined) === (p.handle === undefined)) throw new Error(`schematic: ${p.id} is placed by its hook or by its handle (one of the two)`);
       // the frame's angles are radians (review AB4-FS5 F-17): a state «axis» is refused, not read as degrees or radians
-      if (S(p).axis !== undefined) throw new Error(`schematic: ${p.id}'s state gives axis: a frame's angle is axis_rad (radians)`);
-      const ar = num(S(p).axis_rad), e = ar !== undefined ? fromRad(ar) : dirOf(num(p.axis, 90)), n = perp(e);
+      for (const q of ["axis", "axis_deg"]) if (S(p)[q] !== undefined) throw new Error(`schematic: ${p.id}'s state gives ${q}: a frame's angle is axis_rad (radians)`);
+      const ar = given(p, "axis_rad"), e = ar !== undefined ? fromRad(ar) : dirOf(num(p.axis, 90)), n = perp(e);
       const len = m(p.length_m), sc = m(p.scale_m), pad = (len - sc) / 2, z0 = pad + sc;
+      // no reading (F left out or null) is said by no number; one that is no number at all is refused
+      if (S(p).F !== undefined && S(p).F !== null && !Number.isFinite(S(p).F)) throw new Error(`schematic: ${p.id}'s F is ${shown(S(p).F)}, not a number of newtons: its reading is not known (null: no reading)`);
       const F = num(S(p).F), over = F !== undefined && F > p.range_N * (1 + 1e-12), under = F !== undefined && F < 0;
       const x = F === undefined ? 0 : (Math.max(0, Math.min(F, p.range_N)) / p.range_N) * sc;
       let H, Bh;
       if (p.hook !== undefined) { H = anchor(p.hook, p.id); Bh = add(H, e, m(p.rod_m) + x); }
-      else { Bh = add(shift(pt(p.handle, p.id), p), e, -len); H = add(Bh, e, -(m(p.rod_m) + x)); }
+      else { Bh = add(moved(pt(p.handle, p.id), p), e, -len); H = add(Bh, e, -(m(p.rod_m) + x)); }
       const P = add(Bh, e, z0 - x);  // the pointer: rod + z0 from the hook whatever the reading, on the reading's mark
       const major = num(p.major_N) || majorStep(p.range_N, 5), ticks = [];
       for (let k = 0; k <= Math.round(nd); k++) {
@@ -848,6 +1211,7 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
     dimension(p) {
       const along = p.along === undefined ? "line" : p.along;
       if (!["line", "x", "y"].includes(along)) throw new Error(`schematic: ${p.id} measures along ${p.along}, not line, x or y`);
+      if (p.unit !== undefined && !["mm", "cm", "m"].includes(p.unit)) throw new Error(`schematic: ${p.id}'s length is in ${p.unit}, not mm, cm or m`);
       const A = anchor(p.from, p.id), B = anchor(p.to, p.id);
       const P0 = A, P1 = along === "x" ? [B[0], A[1]] : along === "y" ? [A[0], B[1]] : B, len = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]);
       const u = len > 0 ? unit2(P0, P1) : along === "y" ? [0, -1] : [1, 0], n = perp(u), off = m(num(p.offset_m, 0));
@@ -860,7 +1224,8 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
     if (!Array.isArray(p.path) || p.path.length < 2) throw new Error(`schematic: rope ${p.id} must join two ends`);
     const nodes = p.path.map((q, k) => {
       if (q && typeof q === "object" && q.pulley !== undefined) {
-        if (k === 0 || k === p.path.length - 1) throw new Error(`schematic: rope ${p.id} must end at a point or an anchor, not on a pulley`);
+        if ((k === 0 || k === p.path.length - 1) && q.wound !== true) throw new Error(`schematic: rope ${p.id} must end at a point or an anchor, not on a pulley`);
+        if (k > 0 && k < p.path.length - 1 && q.wound !== undefined) throw new Error(`schematic: rope ${p.id} is wound on ${q.pulley} at its end only`);
         const g = get(q.pulley, p.id);
         if (g.kind !== "pulley") throw new Error(`schematic: rope ${p.id} goes round ${q.pulley}, not a pulley`);
         if (q.turn !== "cw" && q.turn !== "ccw") throw new Error(`schematic: rope ${p.id} goes round ${q.pulley} ${q.turn}, not cw or ccw`);
@@ -877,7 +1242,8 @@ export function bodyGeometry(L, bodies = {}, { X = (q) => [q[0], q[1]], pxPerM =
     if (nodes[0].fixed) fixings.push({ at: R.segs[0][0], u: unit2(R.segs[0][0], R.segs[0][1]) });
     const last = R.segs[R.segs.length - 1];
     if (nodes[nodes.length - 1].fixed) fixings.push({ at: last[1], u: unit2(last[1], last[0]) });
-    G.set(p.id, { kind: "rope", ...R, fixings, length_m: R.length / pxPerM, anchors: {}, ext: R.segs.flat() });
+    const drums = [nodes[0], nodes[nodes.length - 1]].filter((q) => q.pulley !== undefined).map((q) => ({ C: q.P, r: q.r }));  // an end wound on its drum (F-S6)
+    G.set(p.id, { kind: "rope", ...R, ...(drums.length ? { drums } : {}), fixings, length_m: R.length / pxPerM, anchors: {}, ext: R.segs.flat() });
   }
   return G;
 }
@@ -903,8 +1269,11 @@ export function frameBodies(L, bodies, { X, pxPerM, W, H }) {
 // (travel_m: a magnet's z, a block's s, a displacement d of a tube, a pulley, masses at a point or a dynamometer by its
 // handle) and every turn (travel_rad: a lever's or a ring bar's theta, a magnet's phi, a dynamometer's axis_rad) at its
 // ends and every 5° between them. Up to `cap` combinations; beyond, every body runs through its own values at once.
-const D_KINDS = new Set(["tube", "masses", "pulley", "dynamometer"]);
-const TURN_KEY = { lever: "theta", ring_bar: "theta", magnet: "phi", dynamometer: "axis_rad" };
+const D_KINDS = new Set(["tube", "masses", "pulley", "dynamometer", "solid", "conductor", "loop"]);
+const TURN_KEY = { lever: "theta", ring_bar: "theta", magnet: "phi", dynamometer: "axis_rad", loop: "phi", armature: "theta", conductor: "theta" };
+// a magnet's travel is its z along its axis, or (two displacements: F-S6) its d; a solid's in a coil its z
+const travelKey = (p) => (p.kind === "magnet" ? (Array.isArray(p.travel_m) && Array.isArray(p.travel_m[0]) ? "d" : "z") : p.kind === "solid" && p.in !== undefined ? "z"
+  : p.kind === "block" ? "s" : D_KINDS.has(p.kind) ? "d" : null);
 export function bodyPoses(L, cap = 4096) {
   const axes = [];
   const pair = (p, tr, isVec) => {
@@ -916,11 +1285,12 @@ export function bodyPoses(L, cap = 4096) {
     if (!SCALED[p.kind]) continue;
     if (p.kind === "dynamometer" && typeof p.range_N === "number") axes.push([p.id, "F", [0, p.range_N]]);
     if (p.travel_m !== undefined) {
-      const key = p.kind === "magnet" ? "z" : p.kind === "block" ? "s" : D_KINDS.has(p.kind) ? "d" : null;
+      const key = travelKey(p);
       if (!key) throw new Error(`schematic: ${p.id} (${p.kind}) has no travel in metres`);
       axes.push([p.id, key, pair(p, p.travel_m, key === "d")]);
     }
     if (p.travel_rad !== undefined) {
+      if (p.kind === "needle" || p.kind === "commutator") throw new Error(`schematic: ${p.id} (${p.kind}) needs no travel: its whole turn lies within its circle`);
       if (!(p.kind in TURN_KEY) && p.kind !== "pulley") throw new Error(`schematic: ${p.id} (${p.kind}) has no turn`);
       const [a0, a1] = pair(p, p.travel_rad, false), n = Math.max(1, Math.ceil(Math.abs(a1 - a0) / (Math.PI / 36) - 1e-9));
       if (p.kind !== "pulley") axes.push([p.id, TURN_KEY[p.kind], Array.from({ length: n + 1 }, (_, k) => a0 + ((a1 - a0) * k) / n)]);
@@ -948,9 +1318,9 @@ export function bodyExtent(L) {
   if (L.parts.some((p) => SCALED[p.kind])) {
     for (const pose of bodyPoses(L)) {
       let G;
-      try { G = bodyGeometry(L, pose, { gateMin: 0 }); }  // (in grid units: no least size in px)
+      try { G = bodyGeometry(L, pose, { gateMin: 0, wireMin: 0 }); }  // (in grid units: no least size in px)
       catch (e) { if (!Object.keys(pose).length) throw e; throw new Error(`${e.message} (in the pose ${JSON.stringify(pose)} of the bodies' travels)`); }
-      for (const g of G.values()) for (const [x, y] of g.ext || []) {
+      for (const g of G.values()) for (const [x, y] of g.travelExt || g.ext || []) {
         if (!box) box = [x, y, x, y];
         else box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)];
       }
@@ -971,19 +1341,40 @@ const NB = "\u00a0";
 // a number with its unit in the viewer's language, joined by a no-break space as siText's
 export const qtyText = (x, unit, spec = ".3g") => `${fmt(x, spec)}${NB}${t(unit)}`;  // i18n-msgids: "cm" "m/s" "N" "g" "m" "mm"
 // a length in metres as a school bench reads it: mm below 1 cm, cm below 1 m, m above
-export const lengthText = (x) => { const a = Math.abs(x); return a < 0.01 ? qtyText(1000 * x, "mm") : a < 1 ? qtyText(100 * x, "cm") : qtyText(x, "m"); };
+// (unit: always in that one, whatever its size)
+export const lengthText = (x, unit = undefined) => { const a = Math.abs(x), u = unit || (a < 0.01 ? "mm" : a < 1 ? "cm" : "m"); return qtyText({ mm: 1000, cm: 100, m: 1 }[u] * x, u); };
 export const partName = (p) => [p.label ? designator(p.label) : "", p.value ? displayText(p.value) : ""].filter(Boolean).join(" ");
+// F-S6's further units reach siText and qtyText from the bodies:
+// i18n-msgids: "pN" "nN" "µN" "mN" "kN" "MN" "GN" "pN/m" "nN/m" "µN/m" "mN/m" "N/m" "kN/m" "MN/m" "GN/m" "pT" "nT" "µT" "mT" "T" "kT" "MT" "GT"
+// a direction on the screen (px, y down) in words: along the screen's axes within half a degree, else its angle
+export function dirText(v) {
+  const a = (Math.atan2(-v[1], v[0]) * 180) / Math.PI, near = (b) => Math.abs(((a - b + 540) % 360) - 180) < 0.5;
+  if (near(0)) return t("to the right");
+  if (near(180)) return t("to the left");
+  if (near(90)) return t("upward");
+  if (near(-90)) return t("downward");
+  return t("at {angle} counterclockwise from the right", { angle: `${fmt((a + 360) % 360, ".3g")}°` });
+}
+// a body's sides as «6 cm × 15 mm × 6 mm»
+const sizeText = (...xs) => xs.filter((x) => typeof x === "number").map((x) => lengthText(x)).join(" × ");
 const degText = (rad) => `${fmt((rad * 180) / Math.PI, ".3g")}°`;
 // the order of drawing: the supports and the containers first, the coil and the circuit's parts, the ropes, then what
 // moves on them (a magnet inside its tube or coil, the masses on their rope), the dimensions over all
-export const LAYER = { tube: 0, gate: 0, incline: 0, lever: 0, ring_bar: 0, pulley: 0, rope: 2, masses: 3, block: 3, dynamometer: 3, magnet: 3, dimension: 4 };
+export const LAYER = { balance: 0, solid: 0, needle: 1, armature: 1, commutator: 1, conductor: 3, loop: 3, vector: 5, tube: 0, gate: 0, incline: 0, lever: 0, ring_bar: 0, pulley: 0, rope: 2, masses: 3, block: 3, dynamometer: 3, magnet: 3, dimension: 4 };
 // a light gate's beam as drawn: at least 24 px to each side, so that a small magnet's letters pass between the housings
 const GATE_MIN = 24;
 // a tube's wall as drawn: at least 4 px (F-5)
 const wallPx = (G) => Math.max(4, G.rout - G.rin);
-export const layerOf = (p) => LAYER[p.kind] ?? 1;
+// (a body's own `layer` over its kind's: a wire over the needle or under it)
+export const layerOf = (p) => (typeof p.layer === "number" ? p.layer : LAYER[p.kind] ?? 1);
 export const drawOrder = (parts) => [...parts].sort((a, b) => layerOf(a) - layerOf(b));
 
+const decimalsOf = (step) => { for (let k = 0; k < 6; k++) if (Math.abs(step * 10 ** k - Math.round(step * 10 ** k)) < 1e-9 * 10 ** k) return k; return 6; };
+// a number as an instrument's display shows it: its decimals fixed, no grouping of digits
+const displayNumber = (x, d) => { const u = x.toFixed(d).replace("-", "−"); return lang() === "ru" ? u.replace(".", ",") : u; };
+// a reading as a display with the division d gives it: the nearest multiple of d, with d's decimals (no −0: it is 0 then)
+const onDivision = (x, d) => displayNumber(Math.sign(x) * Math.round(Math.abs(x) / d) * d, decimalsOf(d));
+const mid4 = (q) => [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2];
 export function bodyView(p, G, { I = {}, readings = {}, scaleI = undefined, fs = 12 } = {}) {
   const items = [], recs = [];
   const shape = (pts, fill, stroke, lw = 1.5, dash = null) => items.push({ k: "shape", pts, fill, stroke, lw, dash });
@@ -991,10 +1382,27 @@ export function bodyView(p, G, { I = {}, readings = {}, scaleI = undefined, fs =
   const circle = (C, r, fill, stroke, lw = 1.5) => items.push({ k: "circle", C, r, fill, stroke, lw });
   const text = (txt, at, n, extra = {}) => { if (txt) items.push({ k: "text", text: txt, at, n, size: "fs", c: "ink", ...extra }); };
   const reading = readings[p.id], name = [partName(p), reading !== undefined ? `[${displayText(reading)}]` : ""].filter(Boolean).join(" ");
+  // a wire seen along itself: its section with the current's ⊗ or ⊙ (F-S6)
+  const wireSection = (C, R, into) => { circle(C, R, "canvas", null); circle(C, R, "copper_fill", "ink", 1.2); if (into) items.push({ k: "mark", at: C, r: Math.max(3.5, 0.72 * R), into: into > 0 }); };
   const rec = (extra = {}) => ({ id: p.id, label: partName(p) || p.id, kind: p.kind, I: null, dir: 0, text: "", a: "", b: "", body: true, ...extra });
   switch (p.kind) {
     case "magnet": {
-      if (G.endOn) {  // seen along its axis: a disc, the half toward the north pole dark
+      if (G.face) {  // a slab seen along its axis: the pole toward the viewer
+        const dark = G.face === "N", fz = Math.round(Math.max(9, Math.min(18, 0.9 * Math.min(G.half, G.rad))));
+        shape(G.ext, dark ? "pole_dark" : "pole_light", "ink", 1.5);
+        text(G.face, G.C, null, { size: fz, bold: true, c: dark ? "pole_on_dark" : "pole_on_light" });
+        text(name, add(G.anchors.top, [0, -1], 6), [0, -1]);
+        const size = sizeText(p.face_m[0], p.face_m[1], p.depth_m);
+        recs.push(rec({ xy: G.C, text: dark ? t("magnet {size}, its north pole toward the viewer", { size }) : t("magnet {size}, its south pole toward the viewer", { size }) }));
+        break;
+      }
+      // a stack's magnets one behind another along the axis, each with its two halves (cell: a half's length, px)
+      const cell = G.half / (G.stack || 1), many = G.stack > 1;
+      if (many) for (let j = 0; j < G.stack; j++) {
+        const x = -G.half + (2 * j + 1) * cell;
+        for (const [sgn, tone] of [[G.northSign, "pole_dark"], [-G.northSign, "pole_light"]]) shape(quadOf(G.C, G.u, G.n, x + Math.min(0, sgn * cell), x + Math.max(0, sgn * cell), -G.rad, G.rad), tone, null);
+        shape(quadOf(G.C, G.u, G.n, x - cell, x + cell, -G.rad, G.rad), null, "ink", 1.5);
+      } else if (G.endOn) {  // seen along its axis: a disc, the half toward the north pole dark
         for (const [end, tone] of [[G.north, "pole_dark"], [G.south, "pole_light"]]) {
           const a = Math.atan2(end[1] - G.C[1], end[0] - G.C[0]);
           items.push({ k: "sector", C: G.C, r: G.rad, a0: a - Math.PI / 2, a1: a + Math.PI / 2, fill: tone });
@@ -1004,21 +1412,28 @@ export function bodyView(p, G, { I = {}, readings = {}, scaleI = undefined, fs =
         for (const [sgn, tone] of [[G.northSign, "pole_dark"], [-G.northSign, "pole_light"]]) shape(quadOf(G.C, G.u, G.n, Math.min(0, sgn * G.half), Math.max(0, sgn * G.half), -G.rad, G.rad), tone, null);
         shape(quadOf(G.C, G.u, G.n, -G.half, G.half, -G.rad, G.rad), null, "ink", 1.5);
       }
-      const fz = Math.round(Math.max(9, Math.min(16, (G.endOn ? 0.6 : 1.2) * G.rad))), side = G.valueSide;
+      const fz = Math.round(Math.max(9, Math.min(16, G.bar ? Math.min(1.2 * G.rad, 0.9 * cell) : (G.endOn ? 0.6 : 1.2) * G.rad))), side = G.valueSide;
+      const fits = 2 * G.rad >= fz && (G.bar ? cell >= fz : G.half >= fz * (G.endOn ? 1.25 : 1)), sided = (p.side === 1 || p.side === -1) && Math.abs(G.n[0]) > 0.3;
+      const nUp = G.bar && (sided ? G.n[0] * p.side < 0 : p.letters === "below" ? G.n[1] < -0.3 : G.n[1] > 0.3) ? [-G.n[0], -G.n[1]] : G.n;  // a bar's letters outside it: above it, or on its `side`
       const beside = !!G.hostC && !(2 * G.rad >= fz && G.half >= fz);  // in a bore, too small for its letters: they stand beside it, on the velocity's value's side
       for (const [letter, end, c] of [["N", G.north, "pole_on_dark"], ["S", G.south, "pole_on_light"]]) {
-        if (2 * G.rad >= fz && G.half >= fz * (G.endOn ? 1.25 : 1)) text(letter, G.endOn ? add(G.C, [end[0] - G.C[0], end[1] - G.C[1]], 0.58) : [(G.C[0] + end[0]) / 2, (G.C[1] + end[1]) / 2], null, { size: fz, bold: true, c });
+        if (fits) text(letter, many ? add(end, unit2(G.C, end), -cell / 2) : G.endOn ? add(G.C, [end[0] - G.C[0], end[1] - G.C[1]], 0.58) : [(G.C[0] + end[0]) / 2, (G.C[1] + end[1]) / 2], null, { size: fz, bold: true, c });
         else if (G.hostC) {  // too small, in a bore: beside its end outside the wall drawn (within the tube or coil), else beside it
           const q = add(end, unit2(G.C, end), 0.6 * fz), in_ = Math.abs(dot([q[0] - G.hostC[0], q[1] - G.hostC[1]], G.u0)) <= G.hostHalf + 0.5 * fz;
           text(letter, add(q, side, (in_ ? G.hostWall : G.rad) + 0.8 * fz), null, { size: fz, bold: true });
         } else if (G.endOn) text(letter, add(end, unit2(G.C, end), 0.8 * fz), null, { size: fz, bold: true });
-        else text(letter, add(add(end, unit2(G.C, end), 0.6 * fz), G.n, G.rad + 0.7 * fz), null, { size: fz, bold: true });  // too small: beside its end
+        else text(letter, add(add(end, unit2(G.C, end), 0.6 * fz), nUp, G.rad + 0.7 * fz), null, { size: fz, bold: true });  // too small: beside its end
       }
       if (G.spin) items.push({ k: "spin", at: G.C, r: Math.max(3, Math.min(6, 0.5 * G.rad)) });  // the spin axis, normal to the screen
       const s = G.v === undefined ? 0 : arrowSign(G.v), back = s || 1, at = add(G.C, G.u0, -back * (G.half + 16));
       // the name: beside the magnet in a bore; a magnet in the open (Lenz's rings, the generator, turning) above or, its
       // velocity's arrow above it, below, clear of a ring around it
       if (G.hostC) text(name, add(G.C, G.n, -(G.rad + 6)), [-G.n[0], -G.n[1]]);
+      else if (G.bar) {  // a bar: above it (clear of letters beside its ends), or on its right (side 1) or left (−1)
+        const rx = Math.abs(G.u[0]) * G.half + Math.abs(G.n[0]) * G.rad;
+        if (p.side === 1 || p.side === -1) text(name, add(G.C, [p.side, 0], rx + (fits ? 6 : 6 + 1.4 * fz)), [p.side, 0]);
+        else text(name, add(G.anchors.top, [0, -1], fits ? 6 : 8 + 1.4 * fz), [0, -1]);
+      }
       else { const dn = s && at[1] < G.C[1] - 1 ? 1 : -1; text(name, add(G.C, [0, dn], Math.max(G.half, G.rad) + 6), [0, dn]); }
       const r = rec({ xy: G.C, z: G.z, v: G.v ?? null, phi: G.spin ? G.phi : null });
       if (G.v !== undefined) {  // the velocity on the motion's axis behind the magnet (F-5: its value beside the tube or
@@ -1041,7 +1456,9 @@ export function bodyView(p, G, { I = {}, readings = {}, scaleI = undefined, fs =
         }
         r.arrowXY = at; r.dirXY = s ? [G.u0[0] * s, G.u0[1] * s] : null;
       }
-      r.text = t("z = {z}, v = {v}", { z: qtyText(100 * G.z, "cm"), v: G.v === undefined ? "—" : qtyText(G.v, "m/s") })
+      const dir = dirText([G.north[0] - G.south[0], G.north[1] - G.south[1]]), size = G.bar ? sizeText(p.length_m, p.width_m, p.depth_m) : `Ø${NB}${sizeText(p.diameter_m, p.length_m)}`;
+      const bar = !(G.bar || G.named) ? "" : many ? t("magnets in a row: {n}, each {size}, their north poles pointing {dir}", { n: G.stack, size, dir }) : t("magnet {size}, its north pole pointing {dir}", { size, dir });
+      r.text = (bar && G.v === undefined && G.z === 0 ? bar : (bar ? bar + "; " : "") + t("z = {z}, v = {v}", { z: qtyText(100 * G.z, "cm"), v: G.v === undefined ? "—" : qtyText(G.v, "m/s") }))
         + (G.spin ? "; " + t("turned by {angle}", { angle: degText(G.phi) }) : "");
       recs.push(r);
       break;
@@ -1188,12 +1605,13 @@ export function bodyView(p, G, { I = {}, readings = {}, scaleI = undefined, fs =
     case "rope": {
       for (const [A, B] of G.segs) line(A, B, "ink", 1.5);
       for (const a of G.arcs) if (a.sweep > 0) items.push({ k: "arc", C: a.C, r: a.r, a0: -a.a0, a1: -a.a1, acw: a.ccw, c: "ink", lw: 1.5 });
+      for (const q of G.drums || []) circle(q.C, q.r, null, "ink", 1.5);  // the turns wound on the drum
       for (const f of G.fixings) {  // a rope's end fixed at a point: a short bar across it, hatched on its far side
         const nf = perp(f.u), h = 7;
         line(add(f.at, nf, -h), add(f.at, nf, h), "ink", 2);
         for (const x of [-h, 0, h]) line(add(f.at, nf, x), add(add(f.at, nf, x - 4), f.u, -4), "ink", 1);
       }
-      recs.push(rec({ length_m: G.length_m, text: t("rope, {length} long", { length: lengthText(G.length_m) }) }));
+      recs.push(rec({ length_m: G.length_m, text: G.drums ? t("rope, {length} off its drum", { length: lengthText(G.length_m) }) : t("rope, {length} long", { length: lengthText(G.length_m) }) }));
       break;
     }
     case "incline": {
@@ -1271,9 +1689,177 @@ export function bodyView(p, G, { I = {}, readings = {}, scaleI = undefined, fs =
       }
       line(G.Q0, G.Q1, "ink", 1);
       for (const Q of [G.Q0, G.Q1]) line(add(add(Q, G.u, -4), G.n, -4), add(add(Q, G.u, 4), G.n, 4), "ink", 1.5);  // the end ticks
-      const nOut = G.off < 0 ? [-G.n[0], -G.n[1]] : G.n, val = p.text !== undefined ? displayText(p.text) : lengthText(G.length_m);
+      const nOut = G.off < 0 ? [-G.n[0], -G.n[1]] : G.n, val = p.text !== undefined ? displayText(p.text) : lengthText(G.length_m, p.unit);
       text([name, val].filter(Boolean).join(" = "), add([(G.Q0[0] + G.Q1[0]) / 2, (G.Q0[1] + G.Q1[1]) / 2], nOut, 5), nOut);
       recs.push(rec({ xy: G.Q0, length_m: G.length_m, text: val }));
+      break;
+    }
+    // --- AB3 step F-S6 ---
+    case "balance": {
+      const h = G.h, fz = Math.round(Math.max(9, Math.min(20, 0.42 * h)));
+      shape(G.housing, "panel", "ink", 1.5); shape(G.stem, "disc", null); shape(G.pan, "disc", "ink", 1.2);
+      // beyond its range the display gives no reading: a row of dashes, red
+      const red = G.over ? "bad" : "ink", txt = G.shown !== null ? displayText(G.shown) : G.m_g === undefined ? "" : G.over ? "– – –" : `${onDivision(G.m_g, p.division_g)}${NB}${t("g")}`;
+      if (h >= 14) { shape(G.display, "canvas", "muted", 1); text(txt, mid4(G.display), null, { size: fz, bold: true, c: red }); }
+      else text(txt, add(G.A, [0, 1], 6 + (name ? fs + 3 : 0)), [0, 1], { bold: true, c: red });  // a housing too low for its display: the reading under it
+      text(name, add(G.A, [0, 1], 6), [0, 1]);
+      const max = qtyText(p.max_g, "g", "");
+      recs.push(rec({ xy: G.A, m_g: G.m_g ?? null, over: G.over, shown: txt,
+                      text: txt === "" ? t("its display is dark") : G.over && G.shown === null ? t("beyond its range 0 … {max}", { max }) : t("shows {reading}", { reading: txt }) }));
+      break;
+    }
+    case "needle": {
+      circle(G.C, G.R, "canvas", "muted", 1.2);
+      if (G.band) {  // where the pivot can hold it: from the needle's tip to the scale, clockwise as the canvas's angles run
+        const a0 = Math.atan2(G.u0[1], G.u0[0]), lw = Math.max(5, G.R - G.half);
+        items.push({ k: "arc", C: G.C, r: G.R - lw / 2, a0: a0 + G.band[0], a1: a0 + G.band[1], acw: false, c: "band", lw, cap: "butt" });
+      }
+      const gap = G.R * G.step, len = Math.max(4, Math.min(9, 0.12 * G.R));
+      for (const tk of G.ticks) {  // marks closer than 2.5 px: only the numbered ones
+        if (!tk.major && gap < 2.5) continue;
+        line(add(G.C, tk.dir, G.R), add(G.C, tk.dir, G.R - (tk.major ? len : 0.55 * len)), tk.major ? "ink" : "muted", 1);
+        if (tk.major) text(`${fmt(Math.abs(tk.deg))}°`, add(G.C, tk.dir, G.R + 0.55 * fs + 7), null, { size: "tick", c: "muted" });
+      }
+      for (const [end, tone] of [[G.north, "pole_dark"], [G.south, "pole_light"]]) shape([end, add(G.C, G.n, G.w), add(G.C, G.n, -G.w)], tone, "ink", 1);
+      circle(G.C, 2.5, "canvas", "ink", 1.2);  // the pivot's cap
+      // its letters beside the needle, 0.62 of the way to each end
+      for (const [letter, end] of [["N", G.north], ["S", G.south]]) text(letter, add(add(G.C, [end[0] - G.C[0], end[1] - G.C[1]], 0.62), G.n, 0.38 * G.w + 0.75 * fs), null, { bold: true });
+      const below = G.R + 0.55 * fs + 18;
+      // its name and the view under the scale, or (side ±1) on its right or left: clear of a wire along the meridian
+      const seen = t("view from above"), beside = p.side === 1 || p.side === -1, q = beside ? add(G.C, [p.side, 0], G.R + 34) : add(G.C, [0, 1], below), dn = beside ? [p.side, 0] : [0, 1];
+      text(name, beside ? add(q, [0, -1], 0.6 * fs) : q, dn);
+      text(seen, add(q, [0, 1], beside ? (name ? 0.6 * fs + 3 : 0) : name ? fs + 3 : 0), dn, { size: "small", c: "muted" });
+      const degOf = (x) => ((((x * 180) / Math.PI + 180) % 360) + 360) % 360 - 180, deg = degOf(G.phi), size = (x) => `${fmt(Math.abs(x), ".3g")}°`, angle = size(deg);
+      const sense = (x) => (Math.abs(x) < 0.05 ? "0°" : x > 0 ? t("{angle} clockwise", { angle: size(x) }) : t("{angle} counterclockwise", { angle: size(x) }));
+      const band = G.band && G.band.map(degOf), rest = Math.abs(deg) < 0.05 ? t("its north pole at the scale's zero") : deg > 0 ? t("its north pole {angle} clockwise from the scale's zero", { angle })
+        : t("its north pole {angle} counterclockwise from the scale's zero", { angle });
+      recs.push(rec({ xy: G.C, phi: G.phi, deg, band, text: band ? `${rest}; ${t("its pivot can hold it from {a} to {b}", { a: sense(band[0]), b: sense(band[1]) })}` : rest }));
+      break;
+    }
+    case "solid": {
+      if (Math.min(G.w, G.h) < 3) {  // a sheet: a line of its colour, 3 px wide, in the middle of its thickness
+        const flat = G.h <= G.w, c = G.anchors.centre, half = (flat ? G.w : G.h) / 2, q = flat ? G.ex : G.ey;
+        items.push({ k: "line", A: add(c, q, -half), B: add(c, q, half), c: `solid_${p.material}`, lw: 3, dash: null, cap: "butt" });
+      } else shape(G.outline, `fill_${p.material}`, "ink", 1.5);
+      const sd = p.side === -1 ? -1 : 1, xs = G.outline.map((q) => q[0]), y = G.wall ? add(G.O, G.ey, G.base / 2)[1] : G.anchors.centre[1];
+      text(name, [(sd > 0 ? Math.max(...xs) : Math.min(...xs)) + sd * 7, y], [sd, 0]);
+      const material = t(p.material);  // i18n-msgids: "iron" "brass" "wood" "cardboard" "paper" "plastic" "aluminium" "copper"
+      recs.push(rec({ xy: G.anchors.centre, material: p.material, text: G.wall ? t("U-shaped part: {material}, {size}, its legs {wall} wide", { material, size: sizeText(p.u_m.width, p.u_m.height), wall: lengthText(p.u_m.wall) })
+        : t("{material}, {size}", { material, size: sizeText(...p.size_m) }) }));
+      break;
+    }
+    case "conductor": {
+      const sd = p.side === -1 ? -1 : 1, s = arrowSign(G.i), I0 = G.i === undefined ? "" : siText(s ? Math.abs(G.i) : 0, "A");
+      if (G.view === "section") {
+        if (G.swing) {  // the strands from their support, the rest position dashed
+          const { P, rest } = G.swing;
+          line(P, rest, "muted", 1, [4, 4]);
+          line(add(P, [-1, 0], 9), add(P, [1, 0], 9), "ink", 2.5);
+          for (const x of [-8, 0, 8]) line(add(P, [1, 0], x), add(P, [x + 4, -5]), "ink", 1);
+          line(P, G.C, "ink", 1.5);
+        }
+        wireSection(G.C, G.R, G.into);
+        text([name, s && p.values !== false ? I0 : ""].filter(Boolean).join(": "), add(G.C, [sd, 0], G.R + 6), [sd, 0]);
+        const flow = !s ? I0 : G.into > 0 ? t("{value}, into the screen", { value: I0 }) : t("{value}, out of the screen", { value: I0 });
+        const x = G.swing ? G.swing.x_m : 0, hang = !G.swing ? "" : Math.abs(x) < 5e-7 ? t("hanging straight down")
+          : t("deflected by {x} {dir}, its strands at {angle} to the vertical", { x: lengthText(Math.abs(x)), dir: dirText([x, 0]), angle: degText(Math.abs(G.swing.theta)) });
+        recs.push(rec({ xy: G.C, I: G.i ?? null, into: G.into, theta: G.swing ? G.swing.theta : null, x_m: G.swing ? x : null, text: [flow || t("wire seen along itself"), hang].filter(Boolean).join("; ") }));
+        break;
+      }
+      const lw = Math.max(3, 2 * G.r);
+      if (p.clear) {  // seen through: its two edges and a pale fill (a wire over a needle and its scale)
+        items.push({ k: "poly", pts: G.path, c: "copper_pale", lw });
+        for (const q of [-1, 1]) items.push({ k: "poly", pts: G.path.map((P) => add(P, G.n, (q * lw) / 2)), c: "copper", lw: 1.5 });
+      } else items.push({ k: "poly", pts: G.path, c: "ink", lw: lw + 2 }, { k: "poly", pts: G.path, c: "copper", lw });
+      if (p.clamps) for (const q of [-1, 1]) shape(quadOf(add(G.C, G.u, q * G.half), G.u, G.n, q > 0 ? -2 : -10, q > 0 ? 10 : 2, -(lw / 2 + 7), lw / 2 + 7), "disc", "ink", 1.2);  // the two clamps, a symbol of 12 px
+      const at = add(onWire(G, -0.62 * G.half), G.n, -sd * (lw / 2 + 10)), out = [-sd * G.n[0], -sd * G.n[1]];
+      const r = rec({ xy: G.C, I: G.i ?? null, length_m: p.length_m, bow_m: G.bow_m });
+      if (G.i !== undefined) {  // the current's arrow beside its tail end, its value beyond it
+        items.push({ k: "arrow", at, u: G.u, s, style: "current" });
+        text(I0, add(at, out, 9), out);
+        r.arrowXY = at; r.dirXY = s ? [G.u[0] * s, G.u[1] * s] : null;
+      }
+      text(name, add(add(G.C, G.u, 0.62 * G.half), G.n, -sd * (lw / 2 + 6)), out);
+      const flow = G.i === undefined ? t("wire, {length} long", { length: lengthText(p.length_m) }) : s ? t("{value}, {dir}", { value: I0, dir: dirText([G.u[0] * s, G.u[1] * s]) }) : I0;
+      const bend = G.bow_m ? t("its middle bowed by {w} {dir}", { w: lengthText(Math.abs(G.bow_m)), dir: dirText([G.n[0] * G.bow_m, G.n[1] * G.bow_m]) }) : "";
+      r.text = [flow, bend].filter(Boolean).join("; ");
+      recs.push(r);
+      break;
+    }
+    case "loop": {
+      const lw = Math.max(3, 2 * G.r), s = arrowSign(G.i), I0 = G.i === undefined ? "" : siText(s ? Math.abs(G.i) : 0, "A"), sd = p.side === -1 ? -1 : 1;
+      const wire = (...pts) => items.push({ k: "poly", pts, c: "ink", lw: lw + 2 }, { k: "poly", pts, c: "copper", lw });
+      const r = rec({ xy: G.C, phi: G.phi, I: G.i ?? null });
+      let flow = I0;
+      if (G.view === "above") {
+        wire(G.a, G.b);
+        for (const q of G.legs) wireSection(q.at, G.R, q.into);
+        const n = perp(G.u), nn = n[1] > 0 || (n[1] === 0 && n[0] < 0) ? [-n[0], -n[1]] : n, at = add(G.C, nn, lw / 2 + 9);
+        if (s) items.push({ k: "arrow", at, u: G.u, s, style: "current" });
+        text([name, p.values === false ? "" : I0].filter(Boolean).join(": "), add(G.C, nn, -(lw / 2 + 7)), [-nn[0], -nn[1]]);
+        if (s) { flow = t("{value}, {dir}", { value: I0, dir: dirText([G.u[0] * s, G.u[1] * s]) }); r.dirXY = [G.u[0] * s, G.u[1] * s]; }
+      } else {
+        if (!G.endOn) wire(G.legs[0][1], G.a, G.b, G.legs[1][1]);
+        else { wire(...G.legs[0]); wire(...G.legs[1]); wireSection(G.C, G.R, G.sideInto); }
+        const xs = G.legs.map((q) => q[0][0]);
+        text([name, I0].filter(Boolean).join(": "), [(sd > 0 ? Math.max(...xs) : Math.min(...xs)) + sd * (lw / 2 + 7), G.C[1] - 0.6 * (G.C[1] - G.legs[0][1][1])], [sd, 0]);
+        if (s && G.endOn) flow = G.sideInto > 0 ? t("{value}, into the screen", { value: I0 }) : t("{value}, out of the screen", { value: I0 });
+        else if (s) flow = t("{value}, {dir}", { value: I0, dir: dirText([Math.sign(G.b[0] - G.a[0]) * s, 0]) });
+        r.sideInto = G.endOn ? G.sideInto : 0;
+      }
+      r.text = [t("turned by {angle}", { angle: degText(G.phi) }), flow].filter(Boolean).join("; ");
+      recs.push(r);
+      break;
+    }
+    case "armature": {
+      shape(G.former, "fill_plastic", "ink", 1.5);
+      const tip = add(G.C, G.nC, G.t2 + 10), s = arrowSign(G.i);
+      line(G.C, tip, "muted", 1.2, [4, 3]); text("n", add(tip, G.nC, 6), null, { size: "small", c: "muted" });  // the coil's normal
+      G.sides.forEach((q, k) => {
+        shape(q.box, k ? "copper_pale" : "copper_fill", "ink", 1.2);
+        if (q.into) items.push({ k: "mark", at: q.at, r: G.markR, into: q.into > 0 });
+      });
+      circle(G.C, Math.max(2.5, G.shaftR), "ink", null);
+      text(name, add(G.C, [0, 1], Math.hypot(G.w, G.t2) + 8), [0, 1]);
+      const I0 = G.i === undefined ? "" : siText(s ? Math.abs(G.i) : 0, "A");
+      const flow = !s ? I0 : s > 0 ? t("{value}, right-handed about the coil's normal", { value: I0 }) : t("{value}, left-handed about the coil's normal", { value: I0 });
+      recs.push(rec({ xy: G.C, theta: G.theta, I: G.i ?? null, marks: G.sides.map((q) => q.into), text: [t("turned by {angle}", { angle: degText(G.theta) }), flow].filter(Boolean).join("; ") }));
+      break;
+    }
+    case "commutator": {
+      G.halves.forEach((q, k) => {
+        items.push({ k: "arc", C: G.C, r: G.R - G.ring / 2, a0: -q.a0, a1: -q.a1, acw: true, c: "ink", lw: Math.max(4, G.ring) + 2, cap: "butt" });
+        items.push({ k: "arc", C: G.C, r: G.R - G.ring / 2, a0: -q.a0, a1: -q.a1, acw: true, c: k ? "copper_light" : "copper", lw: Math.max(4, G.ring), cap: "butt" });
+      });
+      circle(G.C, 2.5, "ink", null);
+      G.brushes.forEach((q, k) => {
+        shape(q.box, "disc", "ink", 1.2);
+        if (p.signs) text(designator(p.signs[k]), add(q.out, q.d, 0.7 * fs), null, { bold: true });
+      });
+      text(name, add(G.C, [0, 1], G.ext[1][1] - G.C[1] + (p.signs ? 1.4 * fs : 0) + 4), [0, 1]);
+      const on = G.brushes.every((q) => q.half !== null);
+      recs.push(rec({ xy: G.C, theta: G.theta, halves: G.brushes.map((q) => q.half), text: `${t("turned by {angle}", { angle: degText(G.theta) })}; ${on ? t("the brushes on its halves") : t("the brushes over its gaps")}` }));
+      break;
+    }
+    case "vector": {
+      const role = p.quantity === "B" ? "field" : "force";
+      let top = null;
+      for (const q of G.arrows) {
+        if (Math.hypot(q.B[0] - q.A[0], q.B[1] - q.A[1]) >= 1) items.push({ k: "vector", A: q.A, B: q.B, c: role });
+        if (!top || q.size > top.size) top = q;
+      }
+      if (!top) { recs.push(rec({ xy: G.bases[0], v: null })); break; }
+      const value = siText(top.size, G.unit), d = [top.B[0] - top.A[0], top.B[1] - top.A[1]], long = Math.hypot(...d) >= 1;
+      if (long) {  // beyond its tip, or (side ±1) beside its middle: 1 on its right (above a level arrow), −1 on its left
+        const e = unit2(top.A, top.B), lab = p.values === false ? name : [name, value].filter(Boolean).join(" = ");
+        let q = perp(e);
+        if (p.side === 1 || p.side === -1) {
+          if ((Math.abs(q[0]) > 0.3 ? q[0] : -q[1]) * p.side < 0) q = [-q[0], -q[1]];
+          text(lab, add([(top.A[0] + top.B[0]) / 2, (top.A[1] + top.B[1]) / 2], q, 7), q, { c: role });
+        } else text(lab, add(top.B, e, 6), e, { c: role });
+      }
+      const said = top.size > 0 ? t("{value}, {dir}", { value, dir: dirText(d) }) : value;
+      recs.push(rec({ xy: top.A, v: top.v, dirXY: long ? unit2(top.A, top.B) : null, text: G.arrows.length > 1 ? t("arrows: {n}, the largest {what}", { n: G.arrows.length, what: said }) : said }));
       break;
     }
     default: break;
@@ -1281,12 +1867,31 @@ export function bodyView(p, G, { I = {}, readings = {}, scaleI = undefined, fs =
   return { items, recs };
 }
 
+// The scales of the arrows drawn (F-S6): for every quantity among the layout's vectors an arrow of a round value (1, 2
+// or 5 × 10ⁿ, at most 64 px), written beside it, in the lower right corner, above the wires' legend when there is one.
+// k: px per grid unit. {height: the strip kept free of the drawing (px), rows: [{quantity, value, px, text}], items}
+export function vectorLegend(L, k, { W = 0, H = 0 } = {}) {
+  const rowH = 19, qs = Object.keys(VECTOR_UNIT).filter((q) => L.parts.some((p) => p.kind === "vector" && p.quantity === q));
+  if (!qs.length) return { height: 0, rows: [], items: [] };
+  const below = (L.scale || {}).I > 0 ? rowH : 0, items = [], rows = [];
+  qs.forEach((q, j) => {
+    const pxPer = L.scale[q] * k, value = niceBar(64 / pxPer), px = value * pxPer, y = H - below - 10 - j * rowH, shown = siText(value, VECTOR_UNIT[q]);
+    const text = q === "F" ? t("force {value}", { value: shown }) : q === "f" ? t("force per length {value}", { value: shown }) : t("field {value}", { value: shown });
+    rows.push({ quantity: q, value, px, text });
+    items.push({ k: "vector", A: [W - 8 - px, y], B: [W - 8, y], c: q === "B" ? "field" : "force" });
+    items.push({ k: "text", text, at: [W - 14 - px, y], n: [-1, 0], size: "small", c: "muted" });
+  });
+  return { height: qs.length * rowH + below + 6, rows, items };
+}
+
 // The painter of bodyView's items on a 2-D context: o {colours: {ink, muted, accent, bad, canvas, panel}, fs, label(g,
 // text, at, n, colour) (a text beside a point on the side n, kept on the canvas), arrow(g, at, u, s) (a current's
 // arrow)}. Everything it does is fixed by the item (pinned in Node with a recording context); a velocity's arrow is
 // muted with an open head, unlike a current's (review AB4-FS5 F-10).
-const FIXED_COLOURS = { pole_dark: "#5c636a", pole_light: "#ced4da", pole_on_dark: "#ffffff", pole_on_light: "#1d2127", disc: "#868e96",
-                        wood: "rgba(196,150,90,0.55)", felt: "#6f7d5c", copper_fill: MATERIALS.copper, aluminium_fill: MATERIALS.aluminium, ...MATERIAL_INK };
+const FIXED_COLOURS = { band: "#e8a33d", pole_dark: "#5c636a", pole_light: "#ced4da", pole_on_dark: "#ffffff", pole_on_light: "#1d2127", disc: "#868e96",
+                        wood: "rgba(196,150,90,0.55)", felt: "#6f7d5c", copper_pale: "rgba(184,115,51,0.25)", copper_light: "#e3b08c",
+                        ...Object.fromEntries(Object.entries(SOLIDS).map(([k, c]) => [`fill_${k}`, c])), ...Object.fromEntries(Object.entries(SOLID_INK).map(([k, c]) => [`solid_${k}`, c])),
+                        copper_fill: MATERIALS.copper, aluminium_fill: MATERIALS.aluminium, ...MATERIAL_INK };
 export const roleColour = (r, C) => (r in C ? C[r] : FIXED_COLOURS[r] || C.ink);
 export function arrowOpen(g, [x, y], u, s, colour) {
   if (!s) return;
@@ -1295,6 +1900,15 @@ export function arrowOpen(g, [x, y], u, s, colour) {
   g.beginPath(); g.moveTo(x - d[0] * len, y - d[1] * len); g.lineTo(...tip); g.stroke();
   g.beginPath(); g.moveTo(x + d[0] * (len - 2) - d[1] * 5, y + d[1] * (len - 2) + d[0] * 5); g.lineTo(...tip);
   g.lineTo(x + d[0] * (len - 2) + d[1] * 5, y + d[1] * (len - 2) - d[0] * 5); g.stroke(); g.restore();
+}
+// an arrow to scale from A exactly to B (px): its head within it, at most half its length
+export function arrowTo(g, A, B, colour) {
+  const len = Math.hypot(B[0] - A[0], B[1] - A[1]);
+  if (!(len > 0)) return;
+  const d = [(B[0] - A[0]) / len, (B[1] - A[1]) / len], hd = Math.min(10, 0.5 * len), hw = 0.45 * hd, N = [B[0] - d[0] * hd, B[1] - d[1] * hd];
+  g.save(); g.strokeStyle = g.fillStyle = colour; g.lineWidth = 2.5; g.lineCap = "butt";
+  g.beginPath(); g.moveTo(...A); g.lineTo(N[0] + d[0], N[1] + d[1]); g.stroke();
+  g.beginPath(); g.moveTo(...B); g.lineTo(N[0] - d[1] * hw, N[1] + d[0] * hw); g.lineTo(N[0] + d[1] * hw, N[1] - d[0] * hw); g.closePath(); g.fill(); g.restore();
 }
 export function paintItems(g, items, o) {
   const col = (r) => (r ? roleColour(r, o.colours) : null);
@@ -1305,6 +1919,8 @@ export function paintItems(g, items, o) {
       if (it.fill) { g.fillStyle = col(it.fill); g.fill(); }
       if (it.stroke) { g.strokeStyle = col(it.stroke); g.lineWidth = it.lw; g.stroke(); }
     } else if (it.k === "line") { g.strokeStyle = col(it.c); g.lineWidth = it.lw; g.beginPath(); g.moveTo(...it.A); g.lineTo(...it.B); g.stroke(); }
+    else if (it.k === "poly") { g.lineCap = "butt"; g.strokeStyle = col(it.c); g.lineWidth = it.lw; g.beginPath(); it.pts.forEach((q, k) => (k ? g.lineTo(...q) : g.moveTo(...q))); g.stroke(); }
+    else if (it.k === "vector") arrowTo(g, it.A, it.B, col(it.c));
     else if (it.k === "circle") {
       g.beginPath(); g.arc(...it.C, it.r, 0, 2 * Math.PI);
       if (it.fill) { g.fillStyle = col(it.fill); g.fill(); }
@@ -1377,7 +1993,9 @@ export function createSchematic({ layout = null, title = null } = {}) {
     const ink = css("--ink") || "#222", muted = css("--muted") || "#777", accent = css("--accent") || "#1c6dd0", bad = css("--bad") || "#c92a2a";
     g.fillStyle = css("--canvas") || "#fff"; g.fillRect(0, 0, W, H);
     if (!L) return;
-    const I = state.i || {}, V = state.v || {}, P = placement(L, W, H), k = P.k;
+    // the arrows' scales (F-S6) take a strip under the drawing (none without them)
+    const Hd = Math.max(1, H - vectorLegend(L, 1).height);
+    const I = state.i || {}, V = state.v || {}, P = placement(L, W, Hd), k = P.k;
     const X = ([x, y]) => [P.ox + x * k, P.oy + y * k], pt = (name) => X(L.points[name]);
     const S = Math.max(16, Math.min(46, 0.9 * k)), h = S / 2, fs = Math.round(Math.max(10, Math.min(13, 0.22 * k + 4)));
     const scaleI = (L.scale || {}).I;
@@ -1408,8 +2026,10 @@ export function createSchematic({ layout = null, title = null } = {}) {
     g.font = `${fs}px system-ui, sans-serif`;
     // a frame the bodies cannot take (review AB4-FS5 F-13) leaves them out, the circuit and the coil drawn, and is said;
     // a body outside the canvas (a travel not stated, F-1) and what bodyGeometry finds impossible are said too
-    const { G: BG, problems: bodyProblems } = frameBodies(L, state.bodies || {}, { X, pxPerM: k * ((L.scale || {}).m || 0), W, H });
+    const { G: BG, problems: bodyProblems } = frameBodies(L, state.bodies, { X, pxPerM: k * ((L.scale || {}).m || 0), W, H: Hd });
     for (const p of drawOrder(L.parts)) drawPart(g, p, I, { X, pt, S, h, ink, muted, accent, bad, scaleI, fs, wc, BG });
+    const legend = vectorLegend(L, k, { W, H });
+    if (legend.rows.length) { paintItems(g, legend.items, painterOf({ ink, muted, accent, bad, fs })); info.scales = legend.rows; g.font = `${fs}px system-ui, sans-serif`; }
     if (BG.size) info.bodies = Object.fromEntries(BG);
     info.problems.push(...bodyProblems);
     // probes
@@ -1501,7 +2121,7 @@ export function createSchematic({ layout = null, title = null } = {}) {
     const A = pt(pins[0][1]), B = pt(p.kind === "mosfet" ? p.pins.s : pins[1][1]);
     const len = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, u = [(B[0] - A[0]) / len, (B[1] - A[1]) / len];
     const side = p.side === -1 ? -1 : 1, n = [-u[1] * side, u[0] * side];
-    const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], hh = Math.min(h, len / 2 - 2);
+    const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], hh = Math.max(1, Math.min(h, len / 2 - 2));  // (a page being laid out is a few px wide for a moment)
     const i = p.kind === "mosfet" ? I[`${p.id}.d`] : p.kind === "transformer" ? I[`${p.id}.a1`] : I[p.id];
     const wd = widthOf(i, scaleI);
     // the leads, as wide as the current
@@ -1578,7 +2198,7 @@ export function createSchematic({ layout = null, title = null } = {}) {
         g.fillStyle = ink; g.beginPath(); g.moveTo(-a, -a); g.lineTo(a, 0); g.lineTo(-a, a); g.closePath(); g.fill();
         g.beginPath(); g.moveTo(a, -a); g.lineTo(a, a); g.stroke(); break;
       }
-      case "ammeter": case "voltmeter": case "ohmmeter": case "box": {
+      case "ammeter": case "voltmeter": case "ohmmeter": case "motor": case "box": {
         if (p.kind === "box") { g.fillRect(-hh, -0.5 * hh, 2 * hh, hh); g.strokeRect(-hh, -0.5 * hh, 2 * hh, hh); }
         else { const r = 0.8 * hh; g.beginPath(); g.arc(0, 0, r, 0, 2 * Math.PI); g.fill(); g.stroke(); }
         break;
@@ -1617,7 +2237,8 @@ export function createSchematic({ layout = null, title = null } = {}) {
     }
     // upright texts: a meter's letter, a box's label, the part's name and value, its current
     g.fillStyle = ink;
-    if (METER_LETTER[p.kind]) { g.font = `bold ${Math.round(0.8 * hh)}px system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(METER_LETTER[p.kind], M[0], M[1] + 1); }
+    if (METER_LETTER[p.kind]) { g.font = `bold ${Math.round(0.8 * hh)}px system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(METER_LETTER[p.kind], M[0], M[1] + (p.kind === "motor" ? 1 - 0.12 * hh : 1)); }
+    if (p.kind === "motor") { g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(M[0] - 0.28 * hh, M[1] + 0.42 * hh); g.lineTo(M[0] + 0.28 * hh, M[1] + 0.42 * hh); g.stroke(); }  // direct current
     g.font = `${fs}px system-ui, sans-serif`; g.textAlign = "start"; g.textBaseline = "alphabetic";
     const name = [p.label ? designator(p.label) : "", p.value ? displayText(p.value) : ""].filter(Boolean).join(" ");
     const reading = (state.readings || {})[p.id];
@@ -1841,12 +2462,14 @@ export function createSchematic({ layout = null, title = null } = {}) {
   }
 
   // --- AB4-c step F-S5: the bodies drawn to scale: bodyView's items painted (paintItems) -----------------------------
+  const painterOf = (o) => ({ colours: { ink: o.ink, muted: o.muted, accent: o.accent, bad: o.bad, canvas: css("--canvas") || "#fff", panel: css("--panel") || "#fff",
+                                         force: css("--mod") || "#d9480f", field: css("--ok") || "#2b8a3e" },
+                              fs: o.fs, label: labelText, arrow: arrowGlyph });
   function drawScaled(g, p, I, o) {
     const G = o.BG.get(p.id);
     if (!G) return;  // a body the frame could not place (draw: said in the problems)
     const V = bodyView(p, G, { I, readings: state.readings || {}, scaleI: o.scaleI, fs: o.fs });
-    paintItems(g, V.items, { colours: { ink: o.ink, muted: o.muted, accent: o.accent, bad: o.bad, canvas: css("--canvas") || "#fff", panel: css("--panel") || "#fff" },
-                             fs: o.fs, label: labelText, arrow: arrowGlyph });
+    paintItems(g, V.items, painterOf(o));
     info.parts.push(...V.recs);
   }
 

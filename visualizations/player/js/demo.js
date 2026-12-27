@@ -45,7 +45,7 @@
 // run site/record.py --world …». Watch plays the local recording, else the site's of the same version (as the player).
 import { MODE, apiGet, getJSON, page, postJSON, url } from "./api.js";
 import { lang, t, withLang } from "./i18n.js";
-import { FOLD_WIDTH, barPlan, foldText, modeFrom, modesOf } from "./explore.js";
+import { FOLD_WIDTH, barPlan, foldSize, foldText, modeFrom, modesOf } from "./explore.js";
 import { loadNews, screenIsNew } from "./news.js";
 import { asOf } from "./record_core.js";
 import { el, fill, fmt, initTheme, modal, num, time, toast, toggleTheme } from "./ui.js";
@@ -210,6 +210,22 @@ function applyFold() {
   setBar(plan);
   D.bar.dataset.fold = plan.fold && D.fold ? (plan.measured ? "measured" : "rule") : "";
   D.bar.dataset.compact = String(plan.compact);
+  fitFold();
+}
+// the folded select's type (px), the room its box leaves for a name (16 px: the browser's own arrow) and a name's width in it
+function foldRoom() {
+  const cs = getComputedStyle(D.fold), c = (D.ruler ||= document.createElement("canvas").getContext("2d"));
+  c.font = cs.font;
+  return { px: parseFloat(cs.fontSize), room: D.fold.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 16, width: (text) => c.measureText(text).width };
+}
+// the name shown in the folded select whole (AB3 S30 (s6): six Russian names of the older worlds lost their last
+// letters at 390 px), in a smaller type where it has to be (explore.js foldSize)
+function fitFold() {
+  const f = D.fold, o = f && !f.hidden && f.options[f.selectedIndex];
+  if (!o) return;
+  f.style.fontSize = "";
+  const r = foldRoom(), size = foldSize(r.width(o.text), r.room, r.px);
+  if (size !== r.px) f.style.fontSize = `${size}px`;
 }
 // whether the bar's items reach past its right edge (its line is too short for them; below 1000 px it wraps instead) or
 // the tabs past their box
@@ -235,12 +251,22 @@ function setBar({ fold: want, compact }) {
     else if (a === D.fold && !fold && D.active && D.active.spec) { const b = document.getElementById(`dm-tab-${D.active.spec.id}`); if (b) b.focus(); }
   }
   D.tabs.classList.toggle("dm-many", tabStops().length >= 5);
-  if (D.fold) {  // the options' names: the screen's own label alone below 1000 px (explore.js foldText)
-    const short = window.innerWidth < FOLD_WIDTH;
-    for (const o of D.fold.options) {
-      const s = o.value && D.screens.find((x) => x.id === o.value);
-      if (s) { const text = optionText(s, short); if (o.text !== text) o.text = text; }
-    }
+  if (D.fold) {  // the options' names (explore.js foldText): the screen's own label alone below 1000 px, and on a wide
+    // window where one of them with its «Explore: …» is longer than the box (15 worlds' Russian names were cut there)
+    const name = (short) => {
+      D.fold.style.fontSize = "";
+      D.fold.dataset.names = short ? "short" : "full";
+      for (const o of D.fold.options) {
+        const s = o.value && D.screens.find((x) => x.id === o.value);
+        if (s) { const text = optionText(s, short); if (o.text !== text) o.text = text; }
+      }
+      // Chromium takes the box's width anew only when the chosen option's text is set; on Watch and Lab work that is the
+      // hidden first one, and the box kept the long names' width (AB3's merge review R2)
+      const sel = D.fold.options[D.fold.selectedIndex];
+      if (sel && !sel.value) sel.text = sel.text;
+    };
+    name(window.innerWidth < FOLD_WIDTH);
+    if (fold && window.innerWidth >= FOLD_WIDTH) { const r = foldRoom(); if ([...D.fold.options].some((o) => o.value && r.width(o.text) > r.room)) name(true); }
   }
 }
 
@@ -297,6 +323,7 @@ async function show(id) {
     if (ex) D.lastExplore = id;
     D.fold.value = ex ? id : "";
     D.fold.classList.toggle("on", ex);
+    fitFold();
   }
   const u = new URL(location.href);
   u.searchParams.set("screen", id);
@@ -377,7 +404,7 @@ function showHelp() {
     sc("explore") ? el("p", {}, el("b", {}, t("Explore")), " — ", t("change the controls and launch: every position of a slider is a point the engine computed beforehand, so the picture is the engine's result, not a drawing. The earlier launches stay as faded traces.")) : null,
     D.modes.length ? el("p", {}, el("b", {}, t("2D | 3D")), " — ", t("two views of the same computation: the points are the same, only the drawing changes. The choice is kept in the address and across the screens.")) : null,
     sc("lab") ? el("p", {}, el("b", {}, t("Lab work")), " — ", t("a lab bench: set it up, launch, measure with the instruments, fill the table, plot any two columns and fit them. Some ways lead to the right result and some do not; the teacher judges. The task sheet prints the task.")) : null,
-    el("p", {}, t("“How we know this is right” shows the checks of what is shown against the accepted formulas, the physics of this world, its events and where the data come from.")),
+    el("p", {}, t("“How we know this is right” shows the checks of what is shown against the accepted formulas, what the world leaves out or assumes, its physics, its events and where the data come from.")),
     MODE === "server" ? el("p", {}, t("“▶ Compute live” starts a run of the same set-up on this server, where everything can be changed."))
       : el("p", {}, t("Compute live or change the set-up: run lfphys locally"), " → ", el("a", { href: quickStart(), target: "_blank", rel: "noopener" }, t("how"))),
     el("p", { class: "muted" }, t("Keys: Space — play/pause, ← and → — a frame back/forwards, Home — to the start, T — theme, ? — help.")),
@@ -513,12 +540,17 @@ function howWeKnow({ W, tt, passport = [], note = null, empty = null, view = nul
         el("td", { role: "cell", class: "mono" }, c.rel === null || c.rel === undefined ? "—" : num(Math.max(c.tol || 1e-9, 1e-12), 2)),
         el("td", { role: "cell", class: "st-" + k }, mark[k]))));
   const eng = asOf(W.engineHist, tt) || [];
+  // what the world itself says it leaves out or assumes (the header's «approximations»; the full player's top bar has
+  // them): until AB3's merge these pages showed them nowhere, though the worlds' READMEs send the reader here
+  const left = asOf(W.approxHist, tt) || [];
   const events = W.events.filter((e) => (e.t ?? 0) <= tt + eps);
   return [
     el("section", {}, el("h4", {}, t("Checks: computed ↔ reference")),
       el("p", { class: "help" }, t("Each check compares a quantity computed in this run with the accepted formula (or a second method). ✓ — they agree within the numerical precision.")),
       head, checks.length ? list : null),
     comp,
+    left.length ? el("details", { class: "dm-fold dm-left" }, el("summary", {}, t("Simplifications and assumptions: {n:d}", { n: left.length })),
+      el("ul", { class: "dm-left-list" }, left.map((a) => el("li", {}, t(a))))) : null,
     el("details", { class: "dm-fold" }, el("summary", {}, t("Physics of this world")),
       eng.length ? eng.map((d) => el("div", { class: "dm-eng" }, el("b", {}, t(d.title) || d.id),
         d.statement ? el("div", { class: "muted" }, t(d.statement)) : null,

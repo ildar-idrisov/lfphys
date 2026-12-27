@@ -37,7 +37,7 @@ const STATE_TEXT = { starting: t("starting"), running: t("running"), done: t("do
   over_budget: t("stopped: over budget"), interrupted: t("interrupted") };
 const T_PREFIX = [[1, t("s")], [1e-3, t("ms")], [1e-6, t("µs")], [1e-9, t("ns")], [1e-12, t("ps")], [1e-15, t("fs")], [1e-18, t("as")]];
 // a world time in seconds: the unit "s" (a text from the server, rendered here) or "с" of the records before the i18n
-const SECONDS = new Set(["s", "\u0441", t("s")]);  // i18n-ok: «с» of the records made before the translation
+const SECONDS = new Set(["s", "\u0441", t("s")]);  // i18n-ok: «с» of the records made before the translation; i18n-unit: seconds
 
 const I = {
   ctx: null, worlds: [], replaying: true, histStride: 1, mounted: false,
@@ -57,7 +57,7 @@ function newWorld(meta) {
 function tUnitOf(h) {
   const u = h && h.units, tu = u && typeof u === "object" ? u.t : null;
   if (tu && typeof tu === "object") return t(tu);  // a text (T)
-  return typeof tu === "string" && tu.trim() ? t(tu.split(" (")[0].trim()) : t("s");
+  return typeof tu === "string" && tu.trim() ? t(tu.split(" (")[0].trim()) : t("s");  // i18n-unit: seconds
 }
 // the declarations' texts are rendered once, in the page's language (a change of language reloads the page)
 function declare(W, list) {

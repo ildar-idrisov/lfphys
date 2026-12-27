@@ -35,7 +35,10 @@
     "s38_wave_optics": "2026-12-23",
     "s34_mirrors": "2026-12-23",
     "s08_simple_machines": "2026-12-25",
-    "s31_induction": "2026-12-25"
+    "s31_induction": "2026-12-25",
+    "s35_refraction": null,
+    "s29_magnetic_field": null,
+    "s30_ampere_force": null
   },
   "known": [
     "p01_gravity",

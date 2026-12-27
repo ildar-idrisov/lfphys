@@ -264,6 +264,14 @@ and the same day:
 
 > делай все самостоятельно и правильно
 
+On 2026-12-26, while the engine steps and S35 were being built, the owner wrote «пока новые задачи не начинай, заверши все
+текущие до конца и останавливайся»; when they were finished and the merge with S29 and S30 after it was proposed, the
+owner answered on 2026-12-27:
+
+> да, объединяй и делай S29 и S30
+
+> продолжай без остановок
+
 ## 2. Layout
 
 | path | content |

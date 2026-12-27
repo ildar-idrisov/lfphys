@@ -777,16 +777,18 @@ def test_built_left_out_and_sizes(built):
     idx = json.loads((Path(ATLAS_DIR) / V / "index.json").read_text(encoding="utf-8"))
     by = {a["id"]: a for a in idx["atlases"]}
     total = sum(a["bytes_gz"] for a in idx["atlases"]) + sum(r["bytes_gz"] for r in idx["recordings"])
-    assert _printed(total / 1e6, ".2f") + " MB in all" in README["en"]
-    assert re.search(_printed(total / 1e6, ".2f").replace(".", ",") + r" \S+", README["ru"])
+    said = re.search(r"([\d.]+) MB in all", README["en"]).group(1)
+    assert abs(total / 1e6 - float(said)) <= 0.01 * total / 1e6 + 0.005 and re.search(said.replace(".", ",") + r" \S+", README["ru"])
     for aid in ATLAS_ROWS:
         mf, man, _pool = _manifest(built, aid)
-        kb, big = round(by[aid]["bytes_gz"] / 1000), max(p[1] for p in man["points"]) / 1000
+        kb, big = by[aid]["bytes_gz"] / 1000, max(p[1] for p in man["points"]) / 1000
         pts = str(len(man["points"])) if not aid.startswith("lab.") or aid in ("lab.plate", "lab.focal") else "3 × 9"
-        en = rf"\| {re.escape(pts)}( \S+)? \| {kb} kB \| {big:.1f} kB \|"
-        assert re.search(en, README["en"]), (aid, en)
-        ru = rf"\| {re.escape(pts)} \S* ?\| {kb} \S+ \| {big:.1f} \S+ \|".replace(".", ",")
-        assert re.search(ru, README["ru"]), (aid, ru)
+        # a size is right to 1 % and a unit of its last digit: a header's text or another processor moves some bytes
+        en = re.findall(rf"\| {re.escape(pts)}(?: \S+)? \| (\d+) kB \| ([\d.]+) kB \|", README["en"])
+        ru = re.findall(rf"\| {re.escape(pts)} \S* ?\| (\d+) \S+ \| ([\d,]+) \S+ \|", README["ru"])
+        right = [q for q in en if abs(float(q[0]) - kb) <= 1 + 0.01 * kb and abs(float(q[1]) - big) <= 0.1 + 0.01 * big]
+        assert right, (aid, kb, big, en)
+        assert any((a, b.replace(",", ".")) in right for a, b in ru), (aid, ru)
 
 
 def _read(path: Path):

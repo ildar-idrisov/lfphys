@@ -5,7 +5,7 @@
 // "State", "Radial distribution" and "Energy levels". A superposition's cloud, current and slices come per
 // phase of its period (`bin`), revealed by the run as its time reaches them; a frame names the phase it shows, so
 // that a viewer who scrolls back sees the cloud of that moment. Drawing only: every value comes from the run.
-import { t } from "./i18n.js";
+import { symbolText, t } from "./i18n.js";
 import { el, fill, num, panel, css, fresh2d } from "./ui.js";
 import { createEnv3D } from "./env3d.js";
 import { inflate } from "./imagewin.js";
@@ -138,7 +138,7 @@ export function createOrbitView(ctx, { describeAtom = () => [], levelColumns = [
     if (H.levels_top !== undefined) hi = Math.max(hi, H.levels_top);
     const pad = 0.04 * (hi - lo || 1), Y = (E) => top + (Hh - top - bot) * (1 - (E - lo + pad) / (hi - lo + 2 * pad));
     g.font = "10px system-ui"; g.fillStyle = css("--muted") || "#999";
-    columns.forEach((c, i) => g.fillText(t(c), left + cw * i + cw / 2 - 4, 11));
+    columns.forEach((c, i) => g.fillText(symbolText(c), left + cw * i + cw / 2 - 4, 11));
     const keys = (H.states || []).map((s) => s.key);
     const at = {};
     for (const v of L) {

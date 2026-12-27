@@ -209,6 +209,9 @@ export function instrumentText(i) {
   if (e > 0) return t("division {d}, error ±{e}", { d, e: withUnit(fmt(e, ".6g"), t(i.unit)) });
   return i.error_note ? t("division {d}; exact: {why}", { d, why: t(i.error_note) }) : t("division {d}; exact", { d });
 }
+// whether an instrument's note stands beside its text: instrumentText gives the note itself where it is the error's own
+// (an exact instrument, one with `sigma`), so there it would stand twice (AB3 S35, P-6)
+export const noteBeside = (i) => Boolean(i.error_note && !i.sigma && (i.error ?? i.division / 2) > 0);
 // a unit after a value: «45°» with no space before the degree sign, «0.677 m^½» with one (review EX1-screens F16)
 export const withUnit = (text, unit) => (!unit ? text : unit === "°" ? text + unit : `${text}\u00a0${unit}`);
 // a set-up's identity: its control values (the grid values of the point; D5)
@@ -351,7 +354,7 @@ export async function create(host, kit, spec) {
     const src = kit.atlasSource ? kit.atlasSource(step.atlas) : { why: t("No atlas of this step yet: it is built with the site (site/atlas.py).") };
     const laws = step.laws || [];
     const S = { step, laws, A: null, why: src.why || null, values: {}, cur: null, clock: 0, axisI: 0, rows: [], sw: null, seq: 0, pending: false,
-      refused: null, failed: null, x: step.plot.x, y: step.plot.y, model: step.plot.fit || (step.plot.fits || [])[0] || "line",
+      refused: null, failed: null, x: step.plot.x, y: step.plot.y, model: step.plot.fit || (step.plot.fits || [])[0] || null,  // null: a plot that names no fit gets none
       res: null, msg: "", fromSite: !!src.fromSite };
     if (src.entry) {
       try {
@@ -416,7 +419,7 @@ export async function create(host, kit, spec) {
       if (!i) return null;
       // an exact instrument's reason is its error's place (instrumentText); another's note goes under it
       return el("li", {}, el("b", {}, t(i.label)), " — ", instrumentText(i),
-        i.error_note && !i.sigma && (i.error ?? i.division / 2) > 0 ? el("div", { class: "muted" }, t(i.error_note)) : null);
+        noteBeside(i) ? el("div", { class: "muted" }, t(i.error_note)) : null);
     }));
     const swBox = step.instruments.filter((id) => instruments[id] && instruments[id].manual).map((id) => stopwatchWidget(id, instruments[id]));
     const measure = el("button", { class: "primary dm-measure", onclick: () => measureNow() }, t("Measure"));
@@ -634,7 +637,7 @@ export async function create(host, kit, spec) {
     const xs = opt(el("select", { "aria-label": t("x axis"), onchange: (e) => { s.x = e.target.value; renderWork(); } }, cols.map((c) => el("option", { value: c.id }, axisLabel(s, c)))), s.x);
     const ys = opt(el("select", { "aria-label": t("y axis"), onchange: (e) => { s.y = e.target.value; renderWork(); } }, cols.map((c) => el("option", { value: c.id }, axisLabel(s, c)))), s.y);
     const fits = (step.plot.fits || [step.plot.fit]).filter((m) => m && (m !== "power" || !kit.school));
-    const fs = opt(el("select", { "aria-label": t("fit"), onchange: (e) => { s.model = e.target.value; renderWork(); } }, fits.map((m) => el("option", { value: m }, FIT_LABEL()[m] || m))), s.model);
+    const fs = fits.length && opt(el("select", { "aria-label": t("fit"), onchange: (e) => { s.model = e.target.value; renderWork(); } }, fits.map((m) => el("option", { value: m }, FIT_LABEL()[m] || m))), s.model);
     // a filter per set-up control whose rows differ: which set-ups the plot and the fit use
     s.filter = s.filter || {};
     const filters = setup.map((c) => {
@@ -652,10 +655,10 @@ export async function create(host, kit, spec) {
     const used = pts.filter((p) => p[2]);
     const nUse = s.rows.filter((r) => inFit(s, r)).length;
     s.res = null;
-    let fitText = [t("Measure at least {n:d} points to fit", { n: (FIT_MODELS[s.model] || { min: 2 }).min })];
+    let fitText = s.model ? [t("Measure at least {n:d} points to fit", { n: (FIT_MODELS[s.model] || { min: 2 }).min })] : [];
     try {
       if (s.x === s.y) fitText = [t("Choose different columns for x and y")];
-      else if (used.length) {
+      else if (used.length && s.model) {
         s.res = fit(used.map((p) => p[0].v), used.map((p) => p[1].v), used.map((p) => p[0].e), used.map((p) => p[1].e), s.model);
         fitText = fitLines(s.res, FIT_LABEL()[s.model] || s.model, kit.school);
       }
@@ -664,7 +667,7 @@ export async function create(host, kit, spec) {
     fill(work,
       el("div", { class: "dm-work-head" }, el("b", {}, t("Table")), el("span", { class: "grow" }), clear, csvA),
       el("div", { class: "dm-table-box" }, s.rows.length ? table : el("div", { class: "muted" }, isAxis(s.step) ? t("No measurements yet: choose a position, then press «Measure».") : t("No measurements yet: launch, then press «Measure»."))),
-      el("div", { class: "dm-work-head" }, el("b", {}, t("Plot")), el("label", {}, "x ", xs), el("label", {}, "y ", ys), el("label", {}, t("fit") + " ", fs)),
+      el("div", { class: "dm-work-head" }, el("b", {}, t("Plot")), el("label", {}, "x ", xs), el("label", {}, "y ", ys), fs ? el("label", {}, t("fit") + " ", fs) : null),
       filters.length ? el("div", { class: "dm-work-head dm-filters" }, el("span", {}, t("Rows in the plot and the fit:")), filters) : null,
       cv,
       nUse < s.rows.length ? el("div", { class: "muted dm-fit-rows" }, t("The plot and the fit use {k:d} of {n:d} rows (the set-up chosen above, the rows ticked «in the fit»)", { k: nUse, n: s.rows.length })) : null,
@@ -777,13 +780,14 @@ export async function create(host, kit, spec) {
     const want = step().readouts || [];
     const ms = (W.header.measurables || []).filter((m) => want.includes(m.id));
     const meas = (f && f.meta.meas) || {};
-    const rsig = JSON.stringify([L.k, ms.map((m) => [m.id, meas[m.id], m.sigma ? meas[m.sigma] : null, m.ref ? meas[m.ref] : null])]);
+    const notes = (f && f.meta.meas_note) || {};  // why a value is no number, as in Explore (AB3 S35 (s7))
+    const rsig = JSON.stringify([L.k, ms.map((m) => [m.id, meas[m.id], m.sigma ? meas[m.sigma] : null, m.ref ? meas[m.ref] : null, notes[m.id] || null])]);
     if (rsig !== L.readSig) {
       L.readSig = rsig;
       fill(readBox, ms.map((m) => {
         const x = measText(m, meas);
         return el("div", { class: "dm-readout", "data-readout": m.id }, el("span", {}, t(m.label)),
-          el("span", { class: "dm-rv" }, el("b", { class: "mono" }, x.value === null ? "—" : x.value), x.ref ? el("span", { class: "mono dm-ref" }, x.ref) : null));
+          el("span", { class: "dm-rv" }, el("b", { class: "mono" }, x.value === null ? (notes[m.id] ? t(notes[m.id]) : "—") : x.value), x.ref ? el("span", { class: "mono dm-ref" }, x.ref) : null));
       }));
     }
     const speed = speedOf(step(), c.pt);

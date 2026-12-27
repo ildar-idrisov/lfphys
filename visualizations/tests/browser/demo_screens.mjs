@@ -257,6 +257,27 @@ async function open(ctx, screen, extra = "") {
   return { page, errs, reqs };
 }
 const settle = (page, ms = 300) => page.evaluate((m) => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, m)))), ms);
+// Lab work's plot as painted. «Measure», a tick or a choice makes a new canvas and paints it in the next animation frame
+// (player/js/lab.js, renderWork), so a busy page asked right after the click still shows it blank, every pixel transparent
+// (review R-S34 F-17). Frame by frame until the plot's ground is on it (drawPlot fills the whole canvas), 10 s at most; its
+// colours are counted in that same frame. A plot never painted says so and fails its check: no fixed sleep, no second look.
+// One painted late fails it too (review AB3-E-FIX F-4): the code paints in the next frame, so more than PLOT_FRAMES of them is
+// a defect of the page, and a count of frames, unlike a time, does not depend on how slow the page is. The wait goes on past
+// them only to say how late the plot came.
+const PLOT_FRAMES = 3;
+const plotPainted = (page, ms = 10000) => page.evaluate((limit) => new Promise((done) => {
+  const t0 = performance.now();
+  let frames = 0;
+  const look = () => {
+    const c = document.querySelector(".dm-screen:not([hidden]) .dm-plot"), d = c ? c.getContext("2d").getImageData(0, 0, c.width, c.height).data : [0, 0, 0, 0];
+    const painted = d[3] === 255;
+    if (!painted && performance.now() - t0 < limit) { frames++; requestAnimationFrame(look); return; }
+    const s = new Set();
+    for (let i = 0; i < d.length; i += 64) s.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]);
+    done({ painted, colours: s.size, frames });
+  };
+  look();
+}), ms);
 const visibleText = (page) => page.evaluate(() => document.getElementById("demo").innerText);
 async function common(page, tag, W, errs) {
   const sw = await page.evaluate(() => document.scrollingElement.scrollWidth);
@@ -334,6 +355,16 @@ async function openHow(page) {
   if (await direct.isVisible()) await direct.click();
   else { await page.locator(".dm-menu > summary").click(); await page.locator(".dm-menu-box button").first().click(); }
 }
+// the open drawer's «Simplifications and assumptions»: the texts of the run shown (its header's «approximations», as of
+// the end), each once and whole; no fold where the world gives none (AB3's merge: until then these pages showed them
+// nowhere, though the worlds' READMEs send the reader to this drawer). `world`: the page's own way to the shown world
+async function leftOut(page, tag, world) {
+  const got = await page.evaluate((w) => { const W = eval(w), h = W.approxHist; return { said: h.map((x) => x.v || []),
+    list: [...document.querySelectorAll(".dm-drawer-body .dm-left-list > li")].map((e) => e.textContent), head: (document.querySelector(".dm-drawer-body .dm-left > summary") || {}).textContent }; }, world);
+  const same = got.said.some((v) => v.length === got.list.length && v.every((a, i) => tr(a) === got.list[i]));
+  check(`${tag}: the drawer gives the run's simplifications and assumptions (${got.list.length})`, same && !got.list.some((x) => /[{}]|\[object|undefined/.test(x))
+    && got.head === (got.list.length ? tr("Simplifications and assumptions: {n:d}", { n: got.list.length }) : undefined), { ...got, said: got.said.map((v) => v.length), list: got.list.map((x) => x.slice(0, 60)) });
+}
 // a slider's control row by its parameter; a detent by its value
 const detent = (page, param, k) => page.locator(`.dm-screen:not([hidden]) .dm-ctl[data-param="${param}"] .dm-detent`).nth(k);
 // EX2b F3-1: whether the Explore screens fold into the select at this width (explore.js foldsExplore, computed here), an
@@ -352,6 +383,14 @@ const newScreen = (s) => !newId(WORLD) && newId(`${WORLD}/${s.id}`);
 const newMark = (on) => (on ? ` · ${tr("new")}` : "");
 const foldExp0 = (s, W) => { const l = s.label; return !l || l === "Explore" || (l.$t === "Explore" && !l.a) ? tr("Explore") : W < 1000 ? tr(l) : tr("Explore: {screen}", { screen: tr(l) }); };
 const foldExp = (s, W) => foldExp0(s, W) + newMark(newScreen(s));
+// the width whose names the folded select shows: W, or a phone's (the screens' own labels alone) where at 1000 px or more
+// one of the names «Explore: …» is longer than the select may be wide (AB3's merge; measured here, not asked of the page)
+const foldNames = async (page, W, list) => (W >= 1000 && await page.evaluate((names) => {
+  const f = document.querySelector(".dm-top select.dm-fold"), cs = getComputedStyle(f), c = document.createElement("canvas").getContext("2d");
+  const px = document.querySelector(".dm-top .dm-tabs").classList.contains("dm-many") ? 13 : 14;
+  c.font = `${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+  return names.some((n) => c.measureText(n).width > parseFloat(cs.maxWidth) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth) - 16);
+}, list.map((s) => `◎ ${foldExp(s, W)}`)) ? 390 : W);
 const tabLabel = (s) => tr(s.label || { watch: "Watch", explore: "Explore", lab: "Lab work" }[s.kind]);
 // EX3 F-L1: an axis screen's slider label, as the player writes it (explore.js axisText: 4 significant digits)
 const axisExp = (axis, v) => {
@@ -453,10 +492,13 @@ async function circuitChecks(page, tag, X, mf, pickTo, play, W, axis = false) {
   const qErr = (k) => { const q = (mf.quant || {})[k]; return q ? Number(q.max_err) || 0 : 0; };
   const drawnA = {};
   let scopeSeen = false, scopeShown = false, idealProbes = false;
-  for (let i = 0; i < mf.points.length; i++) {
-    if (mf.points[i][2] >= 1) continue;  // a refused point
+  // a bench of bodies alone with more than 100 points (AB3 W29: S29's needle, 288 points whose swings last up to two
+  // minutes): 24 of them spread evenly over the grid, each put at its end by the time bar (a static screen has none, S30)
+  const seen = [...mf.points.keys()].filter((i) => !(mf.points[i][2] >= 1));  // without the refused points
+  const many = seen.length > 100 && !(await state()).header.circuit;
+  for (const i of many ? Array.from({ length: 24 }, (_, q) => seen[Math.round((q * (seen.length - 1)) / 23)]) : seen) {
     await pickTo(valuesAt(mf, i));
-    await play();
+    if (many && await page.locator(".dm-screen:not([hidden]) .dm-timeline").count()) await setTimeline(page, 10 ** 6); else await play();
     await settle(page, 200);
     const S = await state();
     if (!S.header.circuit) {  // AB4-c (W08): a bench of bodies alone draws no circuit; its own browser test checks it
@@ -566,7 +608,8 @@ for (const [W, H] of SIZES) {
     for (const s of viz.screens) {
       if (foldW && s.kind === "explore") { if (!want.includes("fold")) want.push("fold"); } else want.push(tabLabel(s));
     }
-    const wantT = want.map((w) => (w === "fold" ? foldExp(explore, W) : w));
+    const nameW = foldW ? await foldNames(page, W, exploreScreens) : W;
+    const wantT = want.map((w) => (w === "fold" ? foldExp(explore, nameW) : w));
     check(`${tag0} tabs`, tabs.length === wantT.length && wantT.every((w, i) => tabs[i].includes(w)), { tabs, want: wantT });
     const nums = mfE.controls.filter(isNum);
     const sl = await page.evaluate(() => [...document.querySelectorAll(".dm-screen:not([hidden]) .dm-slider")].map((s) => ({ min: s.min, max: s.max, step: s.step })));
@@ -706,6 +749,7 @@ for (const [W, H] of SIZES) {
     const dr = await page.locator(".dm-drawer-body").innerText();
     const agree = [...Array(200).keys()].some((n) => n > 0 && dr.includes(tr("✓ {n:d} checks agree with the laws", { n })));
     check(`${tag0} explore: the drawer lists the point's checks ✓`, agree && dr.includes(mfE.key), { dr: dr.slice(0, 200) });
+    await leftOut(page, `${tag0} explore`, `${X}.point().W`);
     await page.screenshot({ path: `${SHOTS}/demo_${WORLD}${shot}_drawer_${LANG}_${tag0s}.png` });
     await page.keyboard.press("Escape");
     await common(page, `${tag0} explore`, W, errs);
@@ -786,29 +830,39 @@ for (const [W, H] of SIZES) {
       return { has: !!f, shown: !!f && !f.hidden && !!f.offsetParent, value: f ? f.value : null, on: !!f && f.classList.contains("on"),
         text: f && f.selectedIndex >= 0 ? f.options[f.selectedIndex].text : null, options: f ? [...f.options].filter((o) => !o.hidden).map((o) => [o.value, o.text]) : [],
         exTabs: [...document.querySelectorAll(".dm-top button.dm-tab")].filter((b) => !b.hidden && b.offsetParent && b.closest(".dm-tabs")).map((b) => b.dataset.screen),
-        inBar: !r || (r.left >= bar.left - 1 && r.right <= bar.right + 1 && r.right <= innerWidth), screen: new URL(location.href).searchParams.get("screen") };
+        inBar: !r || (r.left >= bar.left - 1 && r.right <= bar.right + 1 && r.right <= innerWidth), screen: new URL(location.href).searchParams.get("screen"),
+        compact: document.querySelector(".dm-top").dataset.compact };
     });
     let st = await state();
+    const compact0 = st.compact;
     const mFold = await measuredFold(page), fold = folds(W) || mFold, exIds = exploreScreens.map((s) => s.id);
     check(`${tag0} I-F: a fold by the measurement only where the rule keeps the tabs (1000 px or more)`, !mFold || (!folds(W) && W >= 1000), { mFold });
     check(`${tag0} F3-1: the Explore screens ${fold ? "fold into the select" : "keep their tabs"} at ${W} px (${viz.screens.length} tabs, ${exploreScreens.length} Explore)`,
       st.has && st.shown === fold && (fold ? !st.exTabs.some((x) => exIds.includes(x)) : exIds.every((x) => st.exTabs.includes(x))), st);
     if (fold) {
-      const wantOpts = exploreScreens.map((s) => [s.id, `◎ ${foldExp(s, W)}`]);
-      check(`${tag0} F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px «Throws»)`, JSON.stringify(st.options) === JSON.stringify(wantOpts), { got: st.options, want: wantOpts });
-      check(`${tag0} F3-1: the select shows the Explore screen open, accented, inside the bar`, st.value === e1.id && st.on && st.text === `◎ ${foldExp(e1, W)}` && st.inBar, st);
+      const nameW = await foldNames(page, W, exploreScreens), wantOpts = exploreScreens.map((s) => [s.id, `◎ ${foldExp(s, nameW)}`]);
+      check(`${tag0} F3-1: the select's options name every Explore screen in the language («Explore: Throws»; below 1000 px, and where one would be cut, «Throws»)`, JSON.stringify(st.options) === JSON.stringify(wantOpts), { got: st.options, want: wantOpts });
+      check(`${tag0} F3-1: the select shows the Explore screen open, accented, inside the bar`, st.value === e1.id && st.on && st.text === `◎ ${foldExp(e1, nameW)}` && st.inBar, st);
       await page.selectOption(".dm-top select.dm-fold", e2.id);
       await page.waitForFunction((s) => !document.querySelector(`.dm-screen[data-screen="${s}"]`)?.hidden, e2.id, { timeout: 20000 }).catch(() => {});
       st = await state();
       check(`${tag0} F3-1: choosing an option opens that screen (the address follows)`, st.screen === e2.id && st.value === e2.id && st.on, st);
-      // the name shown (the second screen's, «Throws») is whole: the select's text fits its box (a phone's third of the bar; «Исследование: …» did not)
-      const fits = await page.evaluate(() => { const f = document.querySelector(".dm-top select.dm-fold"), c = document.createElement("canvas").getContext("2d");
-        c.font = getComputedStyle(f).font; const cs = getComputedStyle(f);
-        return { text: c.measureText(f.options[f.selectedIndex].text).width, box: f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 16 }; });
-      check(`${tag0} F3-1: the select's name is shown whole (not cut with an ellipsis)`, fits.text <= fits.box, fits);
+      // the name shown is whole, every screen's (AB3 S30 (s6): only the second screen's was measured, and six Russian names
+      // were cut on a phone): its text in the select's type fits the select's box, and the type is 12 px or more
+      const nameCut = () => page.evaluate(() => { const f = document.querySelector(".dm-top select.dm-fold"), c = document.createElement("canvas").getContext("2d");
+        c.font = getComputedStyle(f).font; const cs = getComputedStyle(f), text = c.measureText(f.options[f.selectedIndex].text).width;
+        const box = f.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 16, px = parseFloat(cs.fontSize);
+        return text <= box && px >= 12 ? [] : [{ name: f.options[f.selectedIndex].text, text, box, px }]; });
+      const cut = [];
+      for (const s of [...exploreScreens.filter((x) => x.id !== e2.id), e2]) {
+        await page.selectOption(".dm-top select.dm-fold", s.id);
+        await page.waitForFunction((id) => !document.querySelector(`.dm-screen[data-screen="${id}"]`)?.hidden, s.id, { timeout: 20000 }).catch(() => {});
+        cut.push(...await nameCut());
+      }
       if (non) {
         await page.locator(`.dm-tab[data-screen="${non.id}"]`).click();
         await page.waitForFunction((s) => !document.querySelector(`.dm-screen[data-screen="${s}"]`)?.hidden, non.id, { timeout: 20000 }).catch(() => {});
+        cut.push(...await nameCut());
         st = await state();
         check(`${tag0} F3-1: on another screen the select reads «◎ Explore» (« · new» with a new screen in it), not accented`,
           st.screen === non.id && st.value === "" && !st.on && st.text === `◎ ${tr("Explore")}${newMark(exploreScreens.some(newScreen))}`, st);
@@ -822,6 +876,14 @@ for (const [W, H] of SIZES) {
           const foc = await page.evaluate(() => document.activeElement && document.activeElement.classList.contains("dm-fold"));
           check(`${tag0} F3-1: → on the tab before reaches the select and opens the Explore screen last shown`, foc && st.screen === e2.id && st.value === e2.id, { foc, ...st });
         } else skip(`${tag0} F3-1: → into the select (no tab before the Explore screens)`);
+      }
+      check(`${tag0} F3-1: every name in the select is shown whole (not cut with an ellipsis), in 12 px or more`, !cut.length, { cut });
+      if (non && W >= 1000) {  // Chromium kept the select as wide as the long names where another screen was open first
+        const o = await open(ctx, non.id);
+        await settle(o.page);
+        const c = await o.page.evaluate(() => document.querySelector(".dm-top").dataset.compact);
+        check(`${tag0} F3-1: the bar puts the same buttons away on «${non.id}» as on an Explore screen (${c})`, c === compact0, { c, compact0 });
+        await o.page.close();
       }
       await page.screenshot({ path: `${SHOTS}/demo_${WORLD}_fold_${LANG}_${tag0}.png` });
       await page.locator(".dm-top select.dm-fold").screenshot({ path: `${SHOTS}/demo_${WORLD}_fold_select_${LANG}_${tag0}.png` });
@@ -1029,6 +1091,10 @@ for (const [W, H] of SIZES) {
       const after = await page.evaluate(() => ({ k: window.__lfWatch.step(), playing: window.__lfWatch.state.playing, btn: document.querySelector(".dm-screen:not([hidden]) .dm-play").textContent }));
       check(`${tag0} watch: a hold stops at its caption; ▶ during the hold goes on at once, the button says so`, held === hc.step && after.playing && after.k > hc.step && after.btn === "❚❚", { held, after, at: hc.step, hold: hc.hold });
     } else skip(`${tag0} watch: a caption's hold (none declared)`);
+    await openHow(page);
+    await settle(page);
+    await leftOut(page, `${tag0} watch`, "(() => { const S = window.__lfWatch.state.story; return S.worlds[S.steps[window.__lfWatch.step()].w]; })()");
+    await page.keyboard.press("Escape");
     await common(page, `${tag0} watch`, W, errs);
     await ctx.close();
   } else skip(`${tag0} watch (the world has no Watch screen)`);
@@ -1281,8 +1347,8 @@ for (const [W, H] of SIZES) {
         if (LANG === "ru") check(`${tagS}: law ${j + 1}'s fit output has no Latin word (F7)`, !/\b(slope|vertex|dof|Birge)\b/.test(txt), { txt: txt.slice(0, 200) });
       }
       if (!(await page.locator(".dm-check-law").count())) check(`${tagS}: no «Check against the law» anywhere in Lab work (the owner, 2026-11-18)`, !(await page.locator(".dm-screen:not([hidden])").innerText()).includes(WITHDRAWN.law));
-      const plotInk = await page.evaluate(() => { const c = document.querySelector(".dm-screen:not([hidden]) .dm-plot"); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; const s = new Set(); for (let i = 0; i < d.length; i += 64) s.add(d[i] << 16 | d[i + 1] << 8 | d[i + 2]); return s.size; });
-      check(`${tagS}: the plot is drawn`, plotInk > 3, { colours: plotInk });
+      const ink = await plotPainted(page);
+      check(`${tagS}: the plot is drawn`, ink.painted && ink.frames <= PLOT_FRAMES && ink.colours > 3, ink);
       const csv = csvOf(await page.locator('.dm-screen:not([hidden]) a[download$=".csv"]').getAttribute("href"));
       check(`${tagS}: the CSV has the rows and the errors`, csv.rows.length === rows + 1 && csv.rows[0].some((h) => h.startsWith("σ ")));
       const swCol2 = st.columns.findIndex((c) => c.from && (lab.instruments[c.from] || {}).manual);
@@ -1399,7 +1465,8 @@ for (const [W, H] of SIZES) {
       await settle(page, 50);
       const l2 = await tlabel();
       await page.locator('.dm-screen:not([hidden]) .dm-speed [data-rate="1"]').click();
-      const factor = (x) => { const m = /×\s?([\d.,·⁰-⁹⁻]+)/.exec(x); return m ? m[1] : null; };
+      // (with its words: «sped up ×2» and, four times slower, «slow motion ×2» are two factors; AB3 W29)
+      const factor = (x) => { const m = /(\S+) ×\s?([\d.,·⁰-⁹⁻]+)/.exec(x); return m ? m[0] : null; };
       check(`${tagX}: the time label states the world's time and the playback factor; «slow» makes it four times slower (F1)`,
         l1.startsWith(tr("world {t}", { t: "" }).trim()) && [tr("real time"), tr("slow motion ×{k}", { k: "" }).trim(), tr("sped up ×{k}", { k: "" }).trim()].some((x) => l1.includes(x))
         && l1 !== l2 && factor(l1) !== factor(l2), { l1, l2 });
@@ -1526,10 +1593,46 @@ for (const [W, H] of SIZES) {
           const sels = page.locator(".dm-screen:not([hidden]) .dm-work select");
           await sels.nth(0).selectOption(law.x); await sels.nth(1).selectOption(law.y); await sels.nth(2).selectOption(law.model);
           await settle(page, 50);
-          const r = await page.evaluate(() => { const x = window.__lfLab.fit(); return x ? { params: x.params, s: x.sigmaDeclared } : null; });
+          const fitNow = () => page.evaluate(() => { const x = window.__lfLab.fit(); return x ? { params: x.params, s: x.sigmaDeclared } : null; });
+          let r = await fitNow();
+          if (!r && st.time === "axis") {  // a law along the axis (AB3 W29: the force against the current): its line needs several positions
+            const n = await page.evaluate(() => window.__lfLab.step().cur.pt.W.frames.length);
+            for (const q of [0, 1, 2]) { await setTimeline(page, Math.round((q * (n - 1)) / 3)); await settle(page, 30); await page.locator(".dm-measure").click(); }
+            await settle(page, 50);
+            r = await fitNow();
+          }
           check(`${tagS}: the fit «${law.model}» of ${law.y} against ${law.x} on the counted and computed columns`, !!r && Object.values(r.params).every(Number.isFinite), r);
         }
       } else skip(`${tagS}: counters, the run's σ and formula columns (none)`);
+      // a readout that is no number says why in the frame's own words (meas_note), and «—» where the bench gives no reason
+      // (AB3 S35 (s7)): at the point's end, at every value of the part's switches, one switch at a time
+      if ((st.readouts || []).length) {
+        const bad = [];
+        let seen = 0, empty = 0;
+        const look = async (where) => {
+          await toEnd();
+          const got = await page.evaluate((ids) => {
+            const s = window.__lfLab.step(), F = s.cur.pt.W.frames, f = F[F.length - 1];
+            return ids.map((id) => { const b = document.querySelector(`.dm-screen:not([hidden]) [data-readout="${id}"] b`); return { id, text: b ? b.textContent : null, v: (f.meta.meas || {})[id], note: (f.meta.meas_note || {})[id] }; });
+          }, st.readouts);
+          for (const g of got) {
+            if (g.text === null) continue;  // not among this point's measurables
+            const none = g.v === null || g.v === undefined;
+            seen++; empty += none;
+            if (none ? g.text !== (g.note ? tr(g.note) : "—") : g.text === "—") bad.push({ where, ...g });
+          }
+        };
+        await look("default");
+        for (const c of (st.controls || []).filter((x) => x.kind !== "slider")) {
+          const at = await page.evaluate((p) => window.__lfLab.step().values[p], c.param);
+          for (const v of [...c.values.filter((x) => x !== at), at]) {
+            await choose(page, c, v);
+            const shown = await LB(`s && !s.pending && s.cur && s.cur.pt.values[${JSON.stringify(c.param)}] === ${JSON.stringify(v)}`, 6000).then(() => true, () => false);
+            if (shown && v !== at) await look(`${c.param}=${v}`);  // a refused set-up keeps the point before it
+          }
+        }
+        check(`${tagS}: a readout that is no number says why, or «—» (AB3 S35 (s7))`, bad.length === 0, { seen, empty, bad: bad.slice(0, 3) });
+      }
       // F6: the modified-physics band of a step whose points carry modifications
       const mods = await page.evaluate(() => { const s = window.__lfLab.step(); return (s.cur && s.cur.pt.W && s.cur.pt.W.header.modifications) || []; });
       await settle(page);
@@ -1549,6 +1652,7 @@ for (const [W, H] of SIZES) {
         const nEv = await page.evaluate(() => window.__lfLab.step().cur.pt.W.events.length);
         check(`${tagS}: the drawer of Lab work shows every check of the point, with its value at standard, and the events with their times, as Explore (the owner, 2026-11-18)`,
           (viz.ui === "school" ? dr.items : dr.rows) === nCk && dr.evs.length === nEv && dr.evs.every((e) => e.mono), { ...dr, evs: dr.evs.slice(0, 3), nCk, nEv });
+        await leftOut(page, tagS, "window.__lfLab.step().cur.pt.W");
         // «Computed for this bench» (F6 (d)): the step's laws with the atlas's references, in the drawer only
         const comp = await page.$$eval(".dm-drawer-body .dm-computed-list li", (a) => a.map((li) => ({ law: li.dataset.law, text: li.textContent })));
         const refs = await page.evaluate(() => { const s = window.__lfLab.step(); return s.A ? s.A.manifest.references || {} : {}; });
@@ -1616,11 +1720,11 @@ for (const [W, H] of SIZES) {
       }
       return false;
     }), marks);
-    const printed = async (tag) => {
+    const printed = async (tag, back = W) => {  // back: the window it is printed from (the sheets measure themselves before a print)
       await page.emulateMedia({ media: "print" });
       await page.setViewportSize({ width: 703, height: 1000 });  // A4's width less the page's margins (186 mm): the printed layout
       const sh = await sheets();
-      await page.setViewportSize({ width: W, height: H });
+      await page.setViewportSize({ width: back, height: H });
       const pdf = await page.pdf({ format: "A4" });
       await page.emulateMedia({ media: "screen" });
       check(`worksheet${tag}: one A4 page per sheet, none overflowing, each with the attribution line`, pages(pdf) === sh.length && sh.every((x) => x.over <= 1 && x.credit), { pages: pages(pdf), sheets: sh.map((x) => ({ cls: x.cls, over: x.over })) });
@@ -1649,10 +1753,30 @@ for (const [W, H] of SIZES) {
     const instrTxt = (await page.locator(".ws .instr").allInnerTexts()).join(" | ");
     check("task sheet: no instrument says «±0» (V52 (y)); a counter's line its √N (EX2 §5 F4)", !/±\s?0(?![.,\d])/.test(instrTxt)
       && (!Object.values(lab.instruments).some((i) => i.kind === "counter" && i.error === "poisson") || instrTxt.includes(tr("counts; error √N (a count of 0 has the error of one count)"))), { instrTxt: instrTxt.slice(0, 300) });
+    // an instrument's note stands once in its part's line: in its text or beside it, not in both (AB3 S35, P-6)
+    const instrLines = await page.locator(".ws .part .instr").allInnerTexts(), times = (x, n) => x.split(n).length - 1;
+    const notesOff = lab.steps.flatMap((st, k) => {
+      const notes = st.instruments.map((id) => lab.instruments[id]).filter((i) => i && i.error_note && i.kind !== "counter").map((i) => tr(i.error_note));
+      return notes.filter((n) => times(instrLines[k] || "", n) !== notes.reduce((a, x) => a + times(x, n), 0)).map((n) => `${k + 1}: ${n.slice(0, 80)}`);
+    });
+    check("task sheet: each instrument's note once in its part", notesOff.length === 0, { notesOff: notesOff.slice(0, 3) });
     const { pdf: pdf0, sh: sh0 } = await printed("");
     const parts = sh0.filter((x) => x.cls.includes("part"));
     check("task sheet: a sheet per part, record_rows blank rows each", parts.length === lab.steps.length && parts.every((x) => x.rows === (WS.record_rows || 10)), { rows: parts.map((x) => x.rows), want: WS.record_rows });
     writeFileSync(`${SHOTS}/worksheet_${WORLD}_${LANG}.pdf`, pdf0);
+    // printed from a narrow window (a phone, a split screen) the sheets are laid out as from a wide one: the hidden copy that
+    // measures them has the printed page's two columns, not the phone's one (AB3 S35, P-5)
+    const stacked = () => page.evaluate(() => [...document.querySelectorAll(".ws .sheet.part")].map((x) => x.classList.contains("stack")));
+    const reload = async (w) => {
+      await page.setViewportSize({ width: w, height: H });
+      await page.goto(inLang(`${base}/worksheet?demo=${WORLD}`));
+      await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 20000 });
+      return stacked();
+    };
+    const stackWide = await stacked(), stackNarrow = await reload(500);
+    await printed(" from a window 500 px wide", 500);
+    await reload(W);
+    check("task sheet: laid out for printing from a window 500 px wide as from a wide one", JSON.stringify(stackWide) === JSON.stringify(stackNarrow), { stackWide, stackNarrow });
     if (LANG === "en") check("task sheet: no Cyrillic but the programme's own wording", !CYR.test(txt.replace(/«[^»]*»/g, "")));  // i18n-ok: the quoted original
     else check("task sheet: no Latin unit or raw id in the Russian text (F7)", !/\bm\^½|\bFRP-|\b(slope|vertex)\b/.test(txt.replace(/“[^”]*”/g, "")), { sample: (txt.match(/.{0,30}(m\^½|FRP-|slope|vertex).{0,30}/) || [""])[0] });
     await page.screenshot({ path: `${SHOTS}/worksheet_${WORLD}_${LANG}.png`, fullPage: true });

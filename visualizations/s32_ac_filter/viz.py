@@ -79,7 +79,7 @@ SCHEMA = Schema([
           show_if={"bench": ["rectifier"]}),
     Param("R", T("Resistor"), "select", 10e3, unit=T("Ω"), options=[(r, R_LABELS[r]) for r in R_VALUES],
           show_if={"bench": ["rc"]}),
-    Param("C_rc", T("Film capacitor"), "select", 0.1, unit=T("µF"), options=[(c, T("{c} µF", c=f"{c:g}")) for c in
+    Param("C_rc", T("Film capacitor"), "select", 0.1, unit=T("µF"), options=[(c, T("{c:g} µF", c=c)) for c in
                                                                          C_RC_VALUES],
           show_if={"bench": ["rc"]}),
     Param("probe", T("Scope probes"), "select", "x10", options=list(PROBE_LABELS.items()), show_if={"bench": ["rc"]},
@@ -345,7 +345,7 @@ class Simulation(BaseSimulation):
     def _header_rc(self):
         s, b, th = self.rs, self.b, self.th
         h = {
-            "title": T("An RC circuit on a square wave: {r} and {c} µF", r=f"{s.R:g} Ω", c=f"{s.C_uF:g}"),
+            "title": T("An RC circuit on a square wave: {r} and {c:g} µF", r=R_LABELS[s.R], c=s.C_uF),
             "text": T("A function generator gives a 0–5 V square wave (as its display says) through a resistor to a "
                       "film capacitor; the oscilloscope's CH1 is on the generator's output, CH2 on the capacitor. The "
                       "square wave's period is ten times R·C; the engine computes the circuit with the probes in it, "

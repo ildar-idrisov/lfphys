@@ -169,15 +169,17 @@ at or behind the picture's lightbox, which stops the light first; there the read
 
 Measured on 2026-12-23 by the full private build of the processed code (review AB4-S34; Docker, CPU, `site/record.py
 --jobs 1` on 2 CPUs of a shared host, the wavelengths on two threads, `--worker-mem-gb 3.6`): 1.58 MB in all (the
-target 12 MB; the design's estimate 2.46 MB), 2.00 h of CPU (the design's 4.77 h), 1.06 h of wall.
+target 12 MB; the design's estimate 2.46 MB), 2.00 h of CPU (the design's 4.77 h), 1.06 h of wall. The sizes below are
+those of the full build of 2026-12-27 on the engine of plan AB3 (its descriptions of the engine are longer; every number
+of the frames is the same), the CPU times those of 2026-12-23.
 
 | part | points | gzip | largest point | CPU |
 |---|---|---|---|---|
 | Watch `flash` (28 s, 560 frames) | — | 13 kB | — | 0.1 s |
-| Explore «Law of reflection» | 27 | 123 kB | 6.9 kB | 0.8 s |
-| Explore «Plane mirror» | 12 | 183 kB | 22.7 kB | 2 466 s |
+| Explore «Law of reflection» | 27 | 124 kB | 7.0 kB | 0.8 s |
+| Explore «Plane mirror» | 12 | 185 kB | 22.9 kB | 2 466 s |
 | Explore «Concave and convex» | 18 | 740 kB | 235.0 kB | 2 922 s |
-| Lab part 1a `lab.angle` | 3 × 9 angles | 27 kB | 13.2 kB | 0.7 s |
+| Lab part 1a `lab.angle` | 3 × 9 angles | 27 kB | 13.3 kB | 0.7 s |
 | Lab part 1b `lab.double` | 3 × 9 angles | 31 kB | 9.6 kB | 1.8 s |
 | Lab part 2 `lab.plate` | 6 | 43 kB | 6.9 kB | 217 s |
 | Lab part 3 `lab.focal` | 12 | 421 kB | 60.7 kB | 1 582 s |

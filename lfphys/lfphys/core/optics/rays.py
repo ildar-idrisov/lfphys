@@ -72,11 +72,14 @@ every ray (converged to 1e-10 mm; tests). ``meridional_fan``: the rays of the me
 **Surfaces in any pose and the non-sequential trace** (AB4-b, step E-RP; design
 ``sources/explore_AB4_2026-12-19_design.md`` §3.1). The centred tracer above is unchanged. A ``PosedSurface`` is a
 shape in its own local frame — a ``Quadric`` (the same quadric and vertex sheet as ``Surface``) with a clear aperture
-in local x, y (``Circle``, ``Annulus``, ``Rect``, ``Polygon``), a whole ``Sphere`` (a drop, a flask's walls) or a
-``Cylinder`` (a plate's or a lens's edge) — placed by a ``Pose`` (a vertex and an axis, the local z; ``up`` fixes the
+in local x, y (``Circle``, ``Annulus``, ``Rect``, ``Polygon``, ``CircularSegment``), a whole ``Sphere`` (a drop, a
+flask's walls), a ``Cylinder`` (a plate's or a lens's edge) or a sector of one (a half-cylinder's round face, a bent
+bar's walls), a ``Torus`` or a sector of one (the wall of a bent rod or fibre) — placed by a ``Pose`` (a vertex and an
+axis, the local z; ``up`` fixes the
 roll): tilted and decentred planes, spheres and conics; a prism's faces, a mirror on an optical disc, a mirror turned
 by 10 degrees. Every surface separates a *minus* and a *plus* medium (a quadric's minus side is the side its axis
-comes from, ``Surface``'s medium before it; a sphere's and a cylinder's minus side is the inside). Its ``kind``:
+comes from, ``Surface``'s medium before it; a sphere's, a cylinder's and a torus's minus side is the inside). Its
+``kind``:
 "refract", "mirror" (one side or both; the light reaching a side that does not reflect is absorbed by the mirror's
 opaque back) or "stop" (an opaque screen, an iris's plate, a blackened edge, which absorbs).
 
@@ -103,6 +106,24 @@ characteristic matrices, those of ``interfaces.stack`` (tests to 1e-13), applied
 carried fields; the incidence medium's index is its real part (as above); the metal transmits nothing (a thick
 coating, stated). A back-silvered mirror is glass and metal: ``plate(..., back="mirror")``. A mirror without a coating
 is the ideal mirror above (R = 1), an idealisation (``PosedSurface.idealised``, ``Scene.idealisations``).
+
+**Sectors and the torus** (AB3, step E-OPT; design ``sources/explore_AB3_2026-12-25_design.md`` §S35.4; the shapes
+above are unchanged). ``Cylinder(..., sector=(phi0, phi1))`` is the wall between two polar angles about its axis: the
+round face of a ``half_cylinder``, the walls of a ``half_cylinder_cell`` or of a bent flat bar. ``Torus(major, radius,
+sector)`` is a round tube of radius a bent along a circle of radius R about the local z axis: (rho - R)^2 + z^2 = a^2,
+rho^2 = x^2 + y^2. A ray q + t d (|d| = 1) meets it where t^4 + c_3 t^3 + c_2 t^2 + c_1 t + c_0 = 0 with, for w = rho
+- R at the start, m = w^2 + z^2 - a^2 (zero on the wall), p = x d_x + y d_y and b = p + z d_z,
+
+    c_3 = 4 b,  c_2 = 4 b^2 + 4 R^2 d_z^2 + 2 (2 R w + m),
+    c_1 = 4 [p (2 R w + m) + z d_z (2 R w + m + 2 R^2)],  c_0 = m (4 R^2 + 4 R w + m)
+
+(``torus_quartic``: |q|^2 + R^2 - a^2 = 2 R^2 + 2 R w + m put into (|q + t d|^2 + R^2 - a^2)^2 = 4 R^2 rho^2, so that
+no large terms cancel for a thin tube, a << R). For a ray that starts on the wall c_0 = 0: the root t = 0 is divided out
+and the other three are those of a cubic whose last coefficient is 8 R rho a (N . d). The roots come from
+``core.numerics.real_roots`` (between the turning points; the tests compare them with the companion matrix's
+eigenvalues, with bisection and with two circles in the torus's plane), then one Newton step on the distance to the
+wall. A ray that reflects in a torus keeps rho d_phi, its angular momentum about the torus's axis (the normal has no
+part around it), and one that refracts keeps n rho d_phi (tests; ``core.optics.light_guide`` rests on it).
 """
 
 from __future__ import annotations
@@ -113,6 +134,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from lfphys.codes import coded
+from lfphys.core import numerics
 from lfphys.core.optics import materials
 from lfphys.i18n import T
 
@@ -126,7 +148,8 @@ ABOUT = {
                    "its optical and group paths; the ghost paths of two reflections; aiming rays at a pupil; a model "
                    "glass of a chosen n_d and Abbe number ν_d (Buchdahl's quadratic dispersion through them and "
                    "SCHOTT's normal line), an idealisation beside the real glasses. Surfaces in any pose (tilted and "
-                   "decentred planes, spheres, conics, whole spheres, cylinders; prisms and plates) traced "
+                   "decentred planes, spheres, conics, whole spheres, cylinders and tori or sectors of them; prisms, "
+                   "plates, half-cylinders and a cell for a liquid) traced "
                    "non-sequentially: each ray to the nearest surface it meets, split by Fresnel's equations into a "
                    "transmitted and a reflected ray down to a power floor, with a ledger of where the light goes; "
                    "real metal mirrors (aluminium, silver, gold under protective films) by their complex r_s and r_p."),
@@ -141,7 +164,8 @@ ABOUT = {
               T("the vector form of Snell's law and the p unit vector s × k of every wave derived in the module's "
                 "docstring; checked against the boundary conditions, the paraxial matrices and Seidel's sums"),
               T("the posed surfaces checked against the centred tracer, a prism's minimum deviation, a plate's "
-                "lateral shift and Coddington's astigmatic foci; the coatings against the transfer matrices of "
+                "lateral shift and Coddington's astigmatic foci; the half-cylinder against its plane closed form, the "
+                "torus's roots against bisection and two circles; the coatings against the transfer matrices of "
                 "core.optics.interfaces")],
     "conflicts": [T("wave optics (core.optics.angular_spectrum and the pupil's wave field): diffraction, which rays "
                     "do not give; it decides where the Airy radius is not small against the rays' blur")],
@@ -1161,6 +1185,30 @@ class Polygon:
         return (float(c[0]), float(c[1])), float(np.max(np.hypot(p[:, 0] - c[0], p[:, 1] - c[1])))
 
 
+@dataclass(frozen=True)
+class CircularSegment:
+    """The part u >= ``cut`` of the circle of radius ``semi`` about the local axis (mm; -semi < cut < semi; cut = 0: a
+    half-disc): the top of a half-cylinder."""
+    semi: float
+    cut: float = 0.0
+
+    def __post_init__(self):
+        if not (self.semi > 0 and math.isfinite(self.semi) and -self.semi < self.cut < self.semi):
+            raise ValueError("a circular segment needs a finite semi > 0 and -semi < cut < semi")
+
+    def contains(self, u, v):
+        return (u * u + v * v <= self.semi ** 2 * (1.0 + 1e-12)) & (u >= self.cut - 1e-12 * self.semi)
+
+    @property
+    def rmax(self) -> float:
+        return float(self.semi)
+
+    def bounds(self) -> tuple:
+        if self.cut <= 0:
+            return (0.0, 0.0), float(self.semi)
+        return (float(self.cut), 0.0), math.sqrt(self.semi ** 2 - self.cut ** 2)
+
+
 # shapes in local coordinates ---------------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Quadric:
@@ -1193,17 +1241,96 @@ class Sphere:
             raise ValueError("a sphere needs a finite radius > 0")
 
 
+def _checked_sector(sector):
+    """(phi0, phi1) in degrees as floats, None for a whole turn."""
+    if sector is None:
+        return None
+    p0, p1 = (float(v) for v in sector)
+    if not (math.isfinite(p0) and math.isfinite(p1) and 0.0 < p1 - p0 <= 360.0):
+        raise ValueError("a sector needs two finite angles phi0 < phi1 <= phi0 + 360 (degrees)")
+    return (p0, p1)
+
+
+def _in_sector(x, y, sector):
+    """Whether the polar angle of the local (x, y) lies in the sector (its ends included to 1e-12 rad, so that two
+    neighbouring sectors leave no gap)."""
+    if sector[1] - sector[0] >= 360.0:
+        return np.ones(np.shape(x), bool)
+    mid, half = math.radians(0.5 * (sector[0] + sector[1])), math.radians(0.5 * (sector[1] - sector[0]))
+    c, s = math.cos(mid), math.sin(mid)
+    return np.abs(np.arctan2(y * c - x * s, x * c + y * s)) <= half + 1e-12
+
+
 @dataclass(frozen=True)
 class Cylinder:
     """A circular cylinder of ``radius`` about the local z axis, |z| <= ``half_length`` (mm; the ground edge of a
-    plate or a lens): *minus* inside, *plus* outside."""
+    plate or a lens): *minus* inside, *plus* outside. ``sector`` (phi0, phi1): only the wall between these polar
+    angles (degrees, from the local x axis towards the local y; phi0 < phi1 <= phi0 + 360): the round face of a
+    half-cylinder, a wall of a bent flat bar. None: the whole cylinder."""
     radius: float
     half_length: float
+    sector: tuple | None = None
 
     def __post_init__(self):
         if not (self.radius > 0 and self.half_length > 0 and math.isfinite(self.radius)
                 and math.isfinite(self.half_length)):
             raise ValueError("a cylinder needs a finite radius and half-length > 0")
+        object.__setattr__(self, "sector", _checked_sector(self.sector))
+
+
+@dataclass(frozen=True)
+class Torus:
+    """A round tube of ``radius`` a whose centre line runs on the circle of radius ``major`` R about the local z axis
+    (mm; the wall of a bent rod or fibre): *minus* inside the tube, *plus* outside. ``sector`` (phi0, phi1): only the
+    wall between these polar angles (degrees, as ``Cylinder``'s); None: the whole ring. R > a: a tube that cuts
+    through itself is refused (``rays.torus_radius``)."""
+    major: float
+    radius: float
+    sector: tuple | None = None
+
+    def __post_init__(self):
+        if not (self.radius > 0 and math.isfinite(self.radius) and math.isfinite(self.major)):
+            raise ValueError("a torus needs finite radii > 0")
+        if not self.major > self.radius:
+            raise coded(ValueError(T("a tube of radius {a} mm cannot be bent to the radius {R} mm: the bend's radius "
+                                     "must exceed the tube's", a=float(self.radius), R=float(self.major))),
+                        "rays.torus_radius")
+        object.__setattr__(self, "sector", _checked_sector(self.sector))
+
+
+def torus_quartic(R: float, a: float, w, z, p, dz, on_wall=False):
+    """The coefficients (c0, c1, c2, c3), a (4, N) array, of the monic quartic for the points where a ray of unit
+    direction meets the torus of radii R, a (module docstring): at its start w = rho - R, z the height above the
+    bend's plane, ``p`` = x d_x + y d_y, ``dz``. ``on_wall`` (N,): the ray starts on the wall, w^2 + z^2 = a^2 is
+    taken as exact (c0 = 0; the other three are the cubic of the remaining roots)."""
+    rho = R + w
+    m = np.where(on_wall, 0.0, w * w + z * z - a * a)
+    g = 2.0 * R * w + m
+    b = p + z * dz
+    return np.stack([m * (4.0 * R * R + 4.0 * R * w + m),
+                     np.where(on_wall, 8.0 * R * (w * p + z * dz * rho), 4.0 * (p * g + z * dz * (g + 2.0 * R * R))),
+                     4.0 * b * b + 4.0 * R * R * dz * dz + 2.0 * g, 4.0 * b])
+
+
+def _torus_distances(sh: Torus, q, d, departing):
+    """The distances (4, N) from the local points q along the unit directions d to every crossing of the whole torus
+    ahead (NaN: none); for the rays ``departing`` from it the root at their start is divided out."""
+    b0 = _dot(q, d)
+    disc = b0 * b0 - _dot(q, q) + (sh.major + sh.radius) ** 2 * (1.0 + 1e-12)  # the ball around the torus
+    out = np.full((4, len(q)), np.nan)
+    root = np.sqrt(np.maximum(disc, 0.0))
+    near = (disc > 0) & (root - b0 > 0)
+    for sel, on in ((np.flatnonzero(near & ~departing), False), (np.flatnonzero(near & departing), True)):
+        if not len(sel):
+            continue
+        qs, ds = q[sel], d[sel]
+        t0 = np.zeros(len(sel)) if on else np.maximum(-b0[sel] - root[sel], 0.0)  # from afar: from the ball's surface
+        qs = qs + t0[:, None] * ds
+        w = np.hypot(qs[:, 0], qs[:, 1]) - sh.major
+        c = torus_quartic(sh.major, sh.radius, w, qs[:, 2], qs[:, 0] * ds[:, 0] + qs[:, 1] * ds[:, 1], ds[:, 2], on)
+        hi = root[sel] - b0[sel] - t0
+        out[1 if on else 0:, sel] = numerics.real_roots(c[1:] if on else c, 0.0, hi) + t0
+    return out
 
 
 @dataclass(frozen=True)
@@ -1265,15 +1392,15 @@ class Coating:
 
 @dataclass(frozen=True)
 class PosedSurface:
-    """A surface of a ``Scene``: its ``shape`` (``Quadric``, ``Sphere``, ``Cylinder``) at its ``pose``; for a
-    quadric its clear ``aperture`` in local x, y (``Circle``, ``Annulus``, ``Rect``, ``Polygon``; None: unbounded, only
-    where the quadric exists at every height); ``kind``: "refract" (Fresnel's split between the media ``minus`` and
-    ``plus``), "mirror" (reflects on the side(s) ``reflects`` — "minus", "plus" or "both", also "before"/"after",
-    "inside"/"outside" — with the ``coating``'s r_s, r_p, or as an ideal mirror without one: R = 1, r_s = -1,
-    r_p = +1, a perfect conductor's, an idealisation; light reaching a side that does not reflect is absorbed by the
-    mirror's opaque back), or "stop" (absorbs: a screen, an iris's plate, a lens's blackened mount or edge). The
-    medium of a side is checked against the ray's own where it is given (None: not checked; a mirror's or a stop's
-    other side)."""
+    """A surface of a ``Scene``: its ``shape`` (``Quadric``, ``Sphere``, ``Cylinder``, ``Torus``) at its ``pose``; for
+    a quadric its clear ``aperture`` in local x, y (``Circle``, ``Annulus``, ``Rect``, ``Polygon``,
+    ``CircularSegment``; None: unbounded, only where the quadric exists at every height); ``kind``: "refract"
+    (Fresnel's split between the media ``minus`` and ``plus``), "mirror" (reflects on the side(s) ``reflects`` —
+    "minus", "plus" or "both", also "before"/"after", "inside"/"outside" — with the ``coating``'s r_s, r_p, or as an
+    ideal mirror without one: R = 1, r_s = -1, r_p = +1, a perfect conductor's, an idealisation; light reaching a side
+    that does not reflect is absorbed by the mirror's opaque back), or "stop" (absorbs: a screen, an iris's plate, a
+    lens's blackened mount or edge). The medium of a side is checked against the ray's own where it is given (None:
+    not checked; a mirror's or a stop's other side)."""
     shape: object
     pose: Pose = Pose()
     aperture: object = None
@@ -1285,8 +1412,8 @@ class PosedSurface:
     name: str = ""
 
     def __post_init__(self):
-        if not isinstance(self.shape, (Quadric, Sphere, Cylinder)):
-            raise ValueError("a posed surface's shape is a Quadric, a Sphere or a Cylinder")
+        if not isinstance(self.shape, (Quadric, Sphere, Cylinder, Torus)):
+            raise ValueError("a posed surface's shape is a Quadric, a Sphere, a Cylinder or a Torus")
         if not isinstance(self.pose, Pose):
             raise ValueError("a posed surface needs a Pose")
         if self.kind not in ("refract", "mirror", "stop"):
@@ -1299,7 +1426,8 @@ class PosedSurface:
         if self.coating is not None and self.kind != "mirror":
             raise ValueError("only a mirror carries a coating")
         if self.aperture is not None and not isinstance(self.shape, Quadric):
-            raise ValueError("an aperture belongs to a quadric (a sphere or a cylinder is whole)")
+            raise ValueError("an aperture belongs to a quadric (a sphere is whole, a cylinder and a torus take a "
+                             "sector)")
         if isinstance(self.shape, Quadric):
             c, K = self.shape.c, self.shape.K
             rmax = math.inf if self.aperture is None else self.aperture.rmax
@@ -1412,6 +1540,8 @@ def _hit_distance(srf: PosedSurface, P, D, departing):
     q, d = srf.pose.to_local(P, D)
     sh = srf.shape
     best = np.full(len(P), np.inf)
+    if isinstance(sh, Torus):
+        return _torus_hit(sh, q, d, departing)
     with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
         if isinstance(sh, Quadric):
             roots, real = _quadric_roots(q, d, sh)
@@ -1437,6 +1567,8 @@ def _hit_distance(srf: PosedSurface, P, D, departing):
                     good &= srf.aperture.contains(x, y)
             elif isinstance(sh, Cylinder):
                 good &= np.abs(z) <= sh.half_length * (1.0 + 1e-12)
+                if sh.sector is not None:
+                    good &= _in_sector(x, y, sh.sector)
             best = np.where(good & (tt < best), tt, best)
         if isinstance(sh, Quadric) and sh.c != 0.0:  # the Newton step of ``_intersect``
             c, k1 = sh.c, 1.0 + sh.K
@@ -1448,6 +1580,24 @@ def _hit_distance(srf: PosedSurface, P, D, departing):
             corr = np.where(ok & (dF != 0), F / dF, 0.0)
             best = np.where(np.abs(corr) <= 1e-9 * (1.0 + np.abs(tb)), best - corr, best)
     return best
+
+
+def _torus_hit(sh: Torus, q, d, departing):
+    """``_hit_distance`` for a torus: the nearest of its up to four crossings ahead inside the sector, then one Newton
+    step on the distance to the wall (it takes up the start's own round-off off the wall)."""
+    t = _torus_distances(sh, q, d, np.broadcast_to(np.asarray(departing, bool), (len(q),)))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        good = t > _T_AHEAD
+        if sh.sector is not None:
+            good &= _in_sector(q[:, 0] + t * d[:, 0], q[:, 1] + t * d[:, 1], sh.sector)
+        best = np.min(np.where(good, t, np.inf), axis=0)
+        ok = np.isfinite(best)
+        X = q + np.where(ok, best, 0.0)[:, None] * d
+        rho = np.hypot(X[:, 0], X[:, 1])
+        far = np.hypot(rho - sh.major, X[:, 2])
+        slope = ((rho - sh.major) * (X[:, 0] * d[:, 0] + X[:, 1] * d[:, 1]) / rho + X[:, 2] * d[:, 2]) / far
+        corr = np.where(ok, (far - sh.radius) / slope, 0.0)
+        return np.where(np.abs(corr) <= 1e-9 * (1.0 + np.where(ok, best, 0.0)), best - corr, best)
 
 
 def _oriented_normal(srf: PosedSurface, Pa, Da):
@@ -1471,6 +1621,8 @@ def _oriented_normal(srf: PosedSurface, Pa, Da):
         N = q.copy()
         if isinstance(sh, Cylinder):
             N[:, 2] = 0.0
+        elif isinstance(sh, Torus):  # from the tube's centre line: (rho - R) e_rho + z e_z
+            N[:, :2] *= (1.0 - sh.major / np.hypot(q[:, 0], q[:, 1]))[:, None]
         N /= np.sqrt(_dot(N, N))[:, None]
         s = _dot(N, d)
         plus = s > 0
@@ -1817,3 +1969,68 @@ def prism(pose: Pose, apex_deg: float, face: float, height: float, glass: Medium
                                outside=ambient if ends == "refract" else None, name=name + (":end-" if sx < 0 else
                                                                                            ":end+")))
     return faces
+
+
+# half-cylinders (AB3, step E-OPT) ----------------------------------------------------------------------------------
+def _half_ends(pose: Pose, radius: float, height: float, name: str) -> list:
+    """The top and the bottom of a half-cylinder: half-discs that absorb."""
+    ax = pose.matrix  # local x (along the flat face), y (the cylinder's axis), z (into the block)
+    return [PosedSurface(Quadric(), Pose(tuple(pose.origin + s * 0.5 * height * ax[:, 1]), tuple(ax[:, 1]),
+                                         tuple(ax[:, 0])), CircularSegment(radius, 0.0), "stop", name=name + nm)
+            for s, nm in ((1.0, ":top"), (-1.0, ":bottom"))]
+
+
+def _round_wall(pose: Pose, radius: float, height: float, half_angle: float, inside: Medium, outside: Medium,
+                name: str) -> PosedSurface:
+    """The round face of a half-cylinder about the pose's local y, from -half_angle to +half_angle (degrees) off its
+    z."""
+    ax = pose.matrix
+    return PosedSurface(Cylinder(radius, 0.5 * height, (-half_angle, half_angle)),
+                        Pose(tuple(pose.origin), tuple(ax[:, 1]), tuple(ax[:, 0])), None, "refract", inside, outside,
+                        name=name)
+
+
+def half_cylinder(pose: Pose, radius: float, height: float, glass: Medium, *, ambient: Medium = AIR,
+                  name: str = "block") -> list:
+    """A solid half-cylinder of ``radius`` and ``height`` (mm): the optical disc's block. The pose's vertex is the
+    middle of its flat face, the pose's axis (local z) points into the block, its local y is the cylinder's axis: with
+    the trivial pose the disc is the plane y = 0, the flat face the plane z = 0 and the round face lies at z > 0. The
+    flat and the round face are polished; the top and the bottom absorb (LD's bodies stand on «one matt supporting
+    surface»: a scatterer taken as black; rays in the disc's plane do not meet them). A turning disc is the same scene
+    met by turned rays: many positions then go through one ``trace_scene``. Returns the flat face, the round one, the
+    top, the bottom."""
+    if not (radius > 0 and height > 0 and math.isfinite(radius) and math.isfinite(height)):
+        raise ValueError("a half-cylinder needs a finite radius and height > 0")
+    h = 0.5 * height
+    ax = pose.matrix
+    pts = [pose.origin + u * ax[:, 0] + v * ax[:, 1]
+           for u, v in ((-radius, -h), (radius, -h), (radius, h), (-radius, h))]
+    return [flat_face(pts, ax[:, 2], inside=glass, outside=ambient, name=name + ":flat"),
+            _round_wall(pose, radius, height, 90.0, glass, ambient, name + ":round")] + \
+        _half_ends(pose, radius, height, name)
+
+
+def half_cylinder_cell(pose: Pose, radius: float, height: float, wall: float, liquid: Medium, wall_glass: Medium, *,
+                       ambient: Medium = AIR, name: str = "cell") -> list:
+    """A half-cylindrical cell filled with ``liquid``: outside a half-cylinder of ``radius`` and ``height`` (posed as
+    ``half_cylinder``: the vertex in the middle of the flat outer face), walls of ``wall`` mm of ``wall_glass``, the
+    round ones concentric about the outer flat face's middle line. The top and the bottom absorb. Returns the flat outer
+    and inner faces, the round inner and outer walls, the top, the bottom. A ray through a plane wall leaves at Snell's
+    angle for the liquid alone; the round walls turn a ray aimed at the vertex not at all."""
+    if not (radius > 0 and height > 0 and math.isfinite(radius) and math.isfinite(height) and 0 < 2 * wall < radius):
+        raise ValueError("a cell needs a finite radius and height > 0 and a wall thinner than half its radius")
+    h = 0.5 * height
+    ax = pose.matrix
+    ri = radius - wall
+    xi = math.sqrt(ri * ri - wall * wall)  # where the inner flat face meets the inner round one
+
+    def face(x, z, inside, outside, nm):
+        pts = [pose.origin + u * ax[:, 0] + v * ax[:, 1] + z * ax[:, 2]
+               for u, v in ((-x, -h), (x, -h), (x, h), (-x, h))]
+        return flat_face(pts, ax[:, 2], inside=inside, outside=outside, name=name + nm)
+
+    return [face(radius, 0.0, wall_glass, ambient, ":flat outside"), face(xi, wall, liquid, wall_glass, ":flat inside"),
+            _round_wall(pose, ri, height, math.degrees(math.acos(wall / ri)), liquid, wall_glass,
+                        name + ":round inside"),
+            _round_wall(pose, radius, height, 90.0, wall_glass, ambient, name + ":round outside")] + \
+        _half_ends(pose, radius, height, name)

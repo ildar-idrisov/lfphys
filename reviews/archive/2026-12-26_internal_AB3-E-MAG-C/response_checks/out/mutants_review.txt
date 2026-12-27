@@ -1,0 +1,80 @@
+killed permanent_magnet.py | if not end <= self.H_min < 0: => if not self.H_min < 0:
+killed permanent_magnet.py | return MU0 * np.asarray(H, float) + self.J(H, low) => return self.J(H, low) - MU0 * np.asarray(H, float)
+killed permanent_magnet.py | _LINE = 1e-6 => _LINE = 1e-3
+killed permanent_magnet.py | return n[0], n[1], 48 => return n[0], n[1], 24
+killed permanent_magnet.py | side=side if turned else self._F[0]) => side=side)
+killed permanent_magnet.py | n = 16 * math.asinh(2 * _FAR) => n = 8 * math.asinh(2 * _FAR)
+killed permanent_magnet.py | (np.abs(side) < tiny) & (q[:, 2] < tiny) => (np.abs(side) < tiny) & (q[:, 2] > tiny)
+killed permanent_magnet.py | axes = [*a._F, *b._F] + [np.cross(e, f) for e in a._F for f in b._F] => axes = [*a._F]
+killed permanent_magnet.py | c.cells == b.cells and c.grade == b.grade and c.material == b.material: => c.cells == b.cells and c.grade == b.grade:
+killed permanent_magnet.py | np.max(np.abs(c.centre - image)) < tol and np.max(np.abs(c.size - b.size)) < tol => np.max(np.abs(c.centre - image)) < tol
+killed permanent_magnet.py | <= 1e-9 * np.max(np.abs(h)): => <= 0.3 * np.max(np.abs(h)):
+killed permanent_magnet.py | return F + L.F => return L.F
+killed permanent_magnet.py | about = mf._about(about, bar.centre) => about = mf._about(about, (0.0, 0.0, 0.0))
+killed permanent_magnet.py | np.max(np.abs(turn @ bar._F - s._F)) < 1e-12: => np.max(np.abs(turn @ bar._F - s._F)) < 0.2:
+killed permanent_magnet.py | - u * v * lv + v * w * t + 0.5 * r * u, => - u * v * lv + v * w * t,
+killed permanent_magnet.py | F[k] += np.sum(W[k, i] * f[k]) => F[k] += np.sum(W[k, i] * (f[k] + 1e-3 * (a == 0)))
+killed permanent_magnet.py | if isinstance(s, BarMagnet): _apart([b, s]) elif => if
+killed permanent_magnet.py | return n[0], n[1], 48 => return n[1], n[0], 48
+killed permanent_magnet.py | np.any(n < 1) or not np.prod(n) <= 20000 => np.any(n < 1)
+killed magnetic_needle.py | return 2 * math.pi / math.sqrt(self.ratio => return math.pi / math.sqrt(self.ratio
+killed magnetic_needle.py | if q >= t.largest: => if q >= 2 * t.largest:
+killed magnetic_needle.py | edge = np.sort(np.concatenate([t._zeros(q), t._zeros(-q)])) => edge = np.sort(np.concatenate([t._zeros(q), t._zeros(-0.9 * q)]))
+killed magnetic_needle.py | margin = min(margin, abs(abs(pull) - q) / big => margin = min(margin, abs(abs(pull) - q) / max(q, 1e-300)
+killed magnetic_needle.py | if t > 0 or abs(pull) <= hold: => if t >= 0:
+killed magnetic_needle.py | rtol: float = 1e-10) -> Swing => rtol: float = 1e-6) -> Swing
+killed magnetic_needle.py | m = (x >= t0) & (x < t1) if t1 < self.end else x >= t0 => m = x >= t0
+killed magnetic_needle.py | <= 1e-15 * size or n >= 4096 => <= 1e-4 * size or n >= 4096
+LIVED  magnetic_needle.py | s = math.copysign(1.0, pull) => s = math.copysign(1.0, pull) if t == 0 else -s
+killed magnetic_needle.py | np.where(x < 1e-9 - math.pi, x + 2 * math.pi, x) => x
+killed iron_filings.py | self.volume = math.pi / 6 * self.length ** 3 / self.aspect ** 2 => self.volume = math.pi / 6 * self.length ** 3 / self.aspect
+killed iron_filings.py | + b[:, 2] ** 2 / f.Nb) => + b[:, 2] ** 2 / f.Na)
+killed iron_filings.py | - energy(Q - h * v)) / (2 * h) => - energy(Q - h * v)) / h
+killed iron_filings.py | f.stands(along, b3, g) => f.stands(along, b2, g)
+killed iron_filings.py | hop: float = 0.020, spin => hop: float = 0.030, spin
+killed iron_filings.py | np.sqrt(fast2) * t, kc2) => np.sqrt(fast2) * (0.98 * t), kc2)
+killed iron_filings.py | * np.cos(2 * math.pi * r[:, 1]) => * np.cos(math.pi * r[:, 1])
+killed iron_filings.py | np.abs(np.asarray(along) * np.asarray(across)) => np.abs(np.asarray(across)) ** 2
+killed iron_filings.py | return 0.5 * math.pi - np.mod(0.5 * math.pi - x, math.pi) => return np.mod(x, math.pi) - 0.5 * math.pi
+killed iron_filings.py | np.where((a > edge) & (a < 0.5 * math.pi - edge) => np.where((a > edge)
+killed 38 of 39
+killed permanent_magnet.py | self._ends = (float(self._s[0]), float(self._s[-1])) => self._ends = (float(self._s[0]), 0.0)
+killed permanent_magnet.py | least = np.min(np.minimum(H, low), initial=0.0) => least = np.min(H, initial=0.0)
+killed permanent_magnet.py | return 0.5 * (e - e[::-1]) => return e + 1e-3 * (1 - t * t)
+killed permanent_magnet.py | 2 * math.ceil(4 * v / max(x, y) - 1e-9) => math.ceil(4 * v / max(x, y) - 1e-9)
+killed permanent_magnet.py | new = self._copy(low=np.zeros(self.cells)) => new = self._copy()
+killed permanent_magnet.py | gap > _FAR * np.max(self.size) => gap > 0.5 * _FAR * np.max(self.size)
+killed permanent_magnet.py | axes = [*a._F, *b._F] + [np.cross(e, f) for e in a._F for f in b._F] => axes = [*a._F, *b._F]
+killed permanent_magnet.py | reach - 1e-6 * (a._size + b._size) => reach - 1e-1 * (a._size + b._size)
+killed permanent_magnet.py | c.cells == b.cells and c.grade == b.grade and c.material == b.material: => c.cells == b.cells and c.material == b.material:
+killed permanent_magnet.py | if len(poles) == 1 and np.array_equal(low, low[perm]) => if len(poles) == 1
+killed permanent_magnet.py | good, stuck = rtol * unit, 0 => good, stuck = 1e8 * rtol * unit, 0
+killed permanent_magnet.py | _gauss(bar, mf.Field(rest), None, 1e-5) => _gauss(bar, mf.Field(rest), None, 1e-1)
+killed permanent_magnet.py | if abs(turn[2, 2]) == 1 and np.max(np.abs(turn @ bar._F - s._F)) < 1e-12: => if np.max(np.abs(turn @ bar._F - s._F)) < 1e-12:
+killed permanent_magnet.py | - u * v * lv + v * w * t + 0.5 * r * u, => - u * v * lv - v * w * t + 0.5 * r * u,
+killed permanent_magnet.py | np.round(d / (1e-9 * size)) => np.round(d / (1e-2 * size))
+killed permanent_magnet.py | _apart([bar, s]) turn => turn
+killed permanent_magnet.py | return bar._copy(**state) => state.pop("low"); return bar._copy(**state)
+killed permanent_magnet.py | J, d = law(H) r = H => J, d = law(H) low = 0 * low r = H
+killed permanent_magnet.py | J = np.maximum.accumulate(np.maximum(J, 0.0)) => J = np.maximum(J, 0.0) * 1.0001
+killed magnetic_needle.py | self.largest = float(np.max(np.abs(self._values))) => self.largest = float(np.max(self._values))
+killed magnetic_needle.py | for e in found if e.stable] => for e in found]
+killed magnetic_needle.py | if t.largest == 0 or t.slope(x) < 0: => if t.largest == 0:
+killed magnetic_needle.py | margin = min(margin, abs(abs(pull) - q) / big) => margin = abs(abs(pull) - q) / big
+LIVED  magnetic_needle.py | max_step=0.25 * slow => max_step=math.inf
+killed magnetic_needle.py | out[0] = self.start if self.rest is None else self.rest => out[0] = self.start
+killed magnetic_needle.py | <= 1e-13 * size: break m, v => <= 1e-4 * size: break m, v
+killed magnetic_needle.py | B = field.B(at + s[:, None, None] * u) => B = field.B(s[:, None, None] * u)
+killed magnetic_needle.py | Equilibrium(float(x), -float(t.slope(float(x)))) for x in t._zeros()] => Equilibrium(float(x), float(t.slope(float(x)))) for x in t._zeros()]
+killed magnetic_needle.py | (e.angle - a) % (2 * math.pi) <= b - a => a <= e.angle <= b
+killed iron_filings.py | ((b[:, 0] ** 2 + b[:, 1] ** 2) / f.Na + b[:, 2] ** 2 / f.Nb) => ((b[:, 0] ** 2 + b[:, 1] ** 2) / f.Nb + b[:, 2] ** 2 / f.Na)
+killed iron_filings.py | pull, held = np.hypot(F[:, 0], F[:, 1]), => pull, held = np.abs(F[:, 0]),
+killed iron_filings.py | th = f.slide(_fold(math.pi * (u[i, 2] - 0.5) - direction), along, g) => th = f.slide(_fold(math.pi * (u[:n, 2] - 0.5) - direction), along, g)
+killed iron_filings.py | rates[k] if spin => rates[0] if spin
+killed iron_filings.py | mu: float = 0.3, density => mu: float = 0.5, density
+killed iron_filings.py | np.random.SeedSequence(entropy) => np.random.SeedSequence(entropy[0])
+killed iron_filings.py | return Filings(X, _fold(direction + th), B, direction => return Filings(X, _fold(direction - th), B, direction
+killed iron_filings.py | if many >= 64 * n: => if many >= n:
+killed iron_filings.py | g: float = sc.g) -> Filings => g: float = 1.0) -> Filings
+killed iron_filings.py | g: float = sc.g) -> np.ndarray => g: float = 1.0) -> np.ndarray
+killed 38 of 39

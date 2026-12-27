@@ -1,0 +1,86 @@
+killed permanent_magnet.py | self.chi = self.mu_rec - 1.0 => self.chi = self.mu_rec | test_the_law_on_the_curve_and_on_a_recoil_line 2 s
+killed permanent_magnet.py | line = self._major(np.minimum(low, H))[0] + self.chi * MU0 * (H - low) => line = self._major(np.minimum(low, H))[0] - self.chi * MU0 * (H - low) | test_the_law_on_the_curve_and_on_a_recoil_line 2 s
+killed permanent_magnet.py | rec = (H > low) & (line < j) => rec = np.zeros(np.shape(j), bool) | test_the_law_on_the_curve_and_on_a_recoil_line 2 s
+killed permanent_magnet.py | if 0 < tail < _TAIL * -H[0]: => if 0 < tail: | test_a_curves_end - assert -922... 2 s
+killed permanent_magnet.py | end = max(H[0], -data_alloys.NDFEB_N42["Hcj_min"]) if => end = 2 * max(H[0], -data_alloys.NDFEB_N42["Hcj_min"]) if | test_the_school_bar_alone - Val... 12 s
+killed permanent_magnet.py | _FIELD = 1.0 / (4 * math.pi * MU0) => _FIELD = 1.0 / (2 * math.pi * MU0) | test_a_rigid_bar_is_a_cuboid - ... 2 s
+killed permanent_magnet.py | return -np.where(v < 0, -1.0, 1.0) * np.log(R + np.abs(v)), -np.log( => return -np.where(v < 0, -1.0, 1.0) * np.log(R + np.abs(v)), np.log( | test_a_rigid_bar_is_a_cuboid - ... 2 s
+killed permanent_magnet.py | far = gap > _FAR * np.max(self.size) => far = gap > 0.125 * _FAR * np.max(self.size) | test_a_rigid_bar_is_a_cuboid - ... 2 s
+killed permanent_magnet.py | b[m, 2] += J[self._cell(p[m])] => b[m, 2] -= J[self._cell(p[m])] | test_a_rigid_bar_is_a_cuboid - ... 2 s
+killed permanent_magnet.py | return float(np.sum(self._state() * self.volumes)) / MU0 * self.u => return float(np.sum(self._state() * self.volumes)) * self.u | test_a_rigid_bar_is_a_cuboid - ... 2 s
+killed permanent_magnet.py | j = np.searchsorted(self._edges[1], q[:, 1], side="right") => j = np.searchsorted(self._edges[1], -q[:, 1], side="right") | test_beside_an_edge - Assertion... 2 s
+killed permanent_magnet.py | return H_ext.B(X) / MU0 => return -H_ext.B(X) / MU0 | test_every_cell_holds_its_equation 2 s
+killed permanent_magnet.py | flip = signs[i] * signs[j] * np.where(np.arange(3) == a, -1.0, 1.0) => flip = signs[i] * signs[j] * np.where(np.arange(3) == a, 1.0, 1.0) | test_mirror_images_change_nothing 2 s
+killed permanent_magnet.py | and np.max(np.abs(h - h[perm])) <= 1e-9 * np.max(np.abs(h)): => and True: | test_mirror_images_change_nothing 2 s
+killed permanent_magnet.py | low=np.minimum(b.low, h) if history else b.low => low=np.minimum(b.low, h) | test_one_cell_is_a_prism[size2] 2 s
+killed permanent_magnet.py | if np.any(H < least): => if False: | test_the_field_beyond_the_curve_is_refused 2 s
+killed permanent_magnet.py | near + np.where(V < 0, line, 0.0) => near + np.where(V < 0, -line, 0.0) | test_every_cell_holds_its_equation 2 s
+killed permanent_magnet.py | np.sum(np.cross(X - about, f), 0) => np.sum(np.cross(f, X - about), 0) | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed permanent_magnet.py | (0.5 * (w * w - v * v) * lu => (0.5 * (w * w + v * v) * lu | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed permanent_magnet.py | (np.repeat(su, len(sv)), np.tile(sv, len(su)), None) => (np.tile(sv, len(su)), np.repeat(su, len(sv)), None) | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed permanent_magnet.py | - u * v * lu + u * w * t + 0.5 * r * v => - u * v * lu - u * w * t + 0.5 * r * v | test_the_pull_between_rigid_bars_is_the_cores 2 s
+killed permanent_magnet.py | 1e-200 if shift[2] >= 0 else -1e-200 => -1e-200 if shift[2] >= 0 else 1e-200 | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed magnetic_needle.py | self.ratio = 24.0 * self.M => self.ratio = 12.0 * self.M | test_the_needles_numbers - asser... 1 s
+killed magnetic_needle.py | c = u[:, 1] * B[..., 0], u[:, 0] * B[..., 1] => c = u[:, 0] * B[..., 1], u[:, 1] * B[..., 0] | test_an_even_field - AssertionEr... 1 s
+killed magnetic_needle.py | c[1:] *= 2 =>  | test_an_even_field - AssertionEr... 1 s
+killed magnetic_needle.py | return self.stiffness > 0 => return self.stiffness < 0 | test_an_even_field - assert [(-2... 1 s
+killed magnetic_needle.py | q = 1.0 => q = -1.0 | test_a_tapped_needle_goes_where_the_torque_points 2 s
+killed magnetic_needle.py | - sq) - k * y[1] => + sq) - k * y[1] | test_dry_friction_takes_its_work_at_every_swing 4 s
+killed magnetic_needle.py | hold = max(q, _SAME * big) => hold = max(2 * q, _SAME * big) | test_dry_friction_takes_its_work_at_every_swing 2 s
+killed magnetic_needle.py | return cls(_positive(T("a uniform field"), B) * math.sin(angle)) => return cls(_positive(T("a uniform field"), B) * math.tan(angle)) | test_the_needles_numbers - asser... 2 s
+killed iron_filings.py | Na = (q * math.asinh(r) / r - 1.0) / e => Na = (q * math.asinh(r) / r + 1.0) / e | test_the_demagnetising_factors[1.0006] 2 s
+killed iron_filings.py | Na = 1 / 3 - 2 * e / 15 => Na = 1 / 3 - 4 * e / 15 | test_the_demagnetising_factors[1.0004] 1 s
+killed iron_filings.py | math.sqrt(0.5 * self.mu => math.sqrt(self.mu | test_the_threshold_balances_the_friction[f0] 1 s
+killed iron_filings.py | (1 + self.aspect ** -2) => (1 - self.aspect ** -2) | test_a_hop_is_a_pendulum - assert (... 2 s
+killed iron_filings.py | np.abs(np.asarray(B, float))) ** 2, 1.0) => np.abs(np.asarray(B, float))) ** 1, 1.0) | test_sliding_on_the_card - Assertio... 3 s
+killed iron_filings.py | np.where(v < 0, -1.0, 1.0) * np.sqrt(fast2) => np.sqrt(fast2) | test_a_hop_is_a_pendulum - assert (... 2 s
+killed iron_filings.py | swings = over < 0 => swings = over > 0 | test_a_hop_is_a_pendulum - assert (... 2 s
+killed iron_filings.py | u0 = sin0 * elliprf( => u0 = -sin0 * elliprf( | test_a_hop_is_a_pendulum - assert (... 2 s
+killed iron_filings.py | > 0.5 * self.density * _gravity(g) * self.length => > 0.25 * self.density * _gravity(g) * self.length | test_the_threshold_balances_the_friction[f0] 2 s
+killed iron_filings.py | np.sqrt(-2.0 * np.log(r[:, 0])) => np.sqrt(-np.log(r[:, 0])) | test_a_tap_is_a_hop_and_a_slide - a... 3 s
+killed iron_filings.py | direction = _fold(np.arctan2(b2, b1)) => direction = _fold(np.arctan2(b1, b2)) | test_taps_turn_the_rods_along_the_field 3 s
+killed iron_filings.py | / f.Na + b[:, 2] ** 2 / f.Nb) / (2 * MU0) => / f.Na + b[:, 2] ** 2 / f.Nb) / MU0 | test_what_the_rods_leave_out - asse... 4 s
+killed 42 of 42 bad 0
+killed permanent_magnet.py | J = B - MU0 * H => J = B + MU0 * H | test_the_law_on_the_curve_and_on_a_recoil_line 2 s
+killed permanent_magnet.py | rec = (H > low) & (line < j) => rec = (H > low) | test_the_law_on_the_curve_and_on_a_recoil_line 2 s
+killed permanent_magnet.py | np.where(rec, self.chi * MU0, d) => np.where(rec, 0.0, d) | test_the_law_on_the_curve_and_on_a_recoil_line 2 s
+killed permanent_magnet.py | if 0 < tail < _TAIL * -H[0]: => if False: | test_a_curves_end - assert (-50... 2 s
+killed permanent_magnet.py | straight=not name.startswith("alnico") => straight=False | test_the_school_bar_alone - ass... 15 s
+killed permanent_magnet.py | np.arange(w.shape[1]) == 0, -1e-300, 1e-300) => np.arange(w.shape[1]) == 0, 1e-300, 1e-300) | test_a_rigid_bar_is_a_cuboid - ... 2 s
+killed permanent_magnet.py | return np.concatenate([z, J], 2) - np.concatenate([J, z], 2) => return np.concatenate([J, z], 2) - np.concatenate([z, J], 2) | test_a_rigid_bar_is_a_cuboid - ... 2 s
+LIVED  permanent_magnet.py | far = gap > _FAR * np.max(self.size) => far = gap > 1e9
+killed permanent_magnet.py | b[m, 2] += J[self._cell(p[m])] => b[m, 2] += self.mean_J | test_any_state_is_the_sum_of_its_cells 2 s
+killed permanent_magnet.py | return (B - (J[:, None] * self.u).reshape(shape)) / MU0 => return (B + (J[:, None] * self.u).reshape(shape)) / MU0 | test_a_rigid_bar_is_a_cuboid - ... 2 s
+killed permanent_magnet.py | zip(self.size, self.cells, (g[0], g[0], g[1])) => zip(self.size, self.cells, (g[1], g[0], g[0])) | test_the_school_bar_alone - ass... 12 s
+killed permanent_magnet.py | r1 = H1 - N @ J1 - outer             e1 = np.linalg.norm(r1) => r1 = H1 - N @ J1 + outer             e1 = np.linalg.norm(r1)             if | test_every_cell_holds_its_equation 2 s
+killed permanent_magnet.py | if len(poles) == 1 and np.array_equal(low, low[perm]) \ => if np.array_equal(low, low[perm]) \ | test_mirror_images_change_nothing 2 s
+killed permanent_magnet.py | low=np.minimum(b.low, h) if history else b.low => low=h if history else b.low | test_one_cell_is_a_prism[size2] 2 s
+killed permanent_magnet.py | np.concatenate([b.low.ravel() for b in bars])[rep] if history else np.zeros(n) => np.zeros(n) | test_one_cell_is_a_prism[size2] 2 s
+killed permanent_magnet.py | k, rest = N[i, i], N[i] @ J - N[i, i] * J[i] + outer[i] => k, rest = N[i, i], N[i] @ J + outer[i] | test_the_sweeps_find_the_same_state 4 s
+killed permanent_magnet.py | f = q[:, None] / MU0 * mf._beside(field, X) => f = q[:, None] * mf._beside(field, X) | test_the_pull_between_rigid_bars_is_the_cores 2 s
+killed permanent_magnet.py | u * w * lu + v * w * lv + u * v * t - r * w) => u * w * lu + v * w * lv + u * v * t + r * w) | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed permanent_magnet.py | np.where(d[i] < 0, -1.0, 1.0) => np.where(d[i] < 0, 1.0, 1.0) | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed permanent_magnet.py | > 1e-13 * np.max(np.abs(W)) => > 0.5 * np.max(np.abs(W)) | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed permanent_magnet.py | return _FIELD * sense[0] * sense[1] * (F @ b1._F) => return _FIELD * (F @ b1._F) | test_the_pull_between_rigid_bars_is_the_cores 3 s
+killed permanent_magnet.py | d = (shift[a] + sense[a] * b2._edges => d = (shift[a] - sense[a] * b2._edges | test_the_pull_of_a_level_pair[1] 8 s
+killed magnetic_needle.py | s, q = 0.5 * L * x, 0.5 * L * w * 4 / L ** 2 => s, q = 0.5 * L * x, 0.5 * L * w * 2 / L ** 2 | test_an_even_field - AssertionEr... 1 s
+killed magnetic_needle.py | np.roll(B, -(n // 2), axis=1) => np.roll(B, 0, axis=1) | test_a_field_without_symmetry - ... 1 s
+killed magnetic_needle.py | return float(self.c[0].real * (b - a) + => return float( | test_an_even_field - assert 1.07... 1 s
+killed magnetic_needle.py | if b > a and abs(t(0.5 * float(a + b))) < q: => if b > a and abs(t(0.5 * float(a + b))) > q: | test_the_bands_of_rest - assert ... 1 s
+killed magnetic_needle.py | d = np.mod(math.copysign(1.0, q) * (stable - x), 2 * math.pi) => d = np.mod(-math.copysign(1.0, q) * (stable - x), 2 * math.pi) | test_the_deflection_under_a_wire 1 s
+killed magnetic_needle.py | - sq) - k * y[1] => - sq) + k * y[1] | test_viscous_damping - Assertion... 2 s
+killed magnetic_needle.py | margin = min(margin, 0.5 * float(np.min(fine ** 2)) / (ratio * big)) => margin = min(margin, float(np.min(fine ** 2)) / (ratio * big)) | test_a_free_needle_is_a_pendulum 2 s
+killed magnetic_needle.py | return math.asin(s) if s < 1 else math.pi => return math.asin(min(s, 1)) | test_the_needles_numbers - asser... 1 s
+killed iron_filings.py | 2 * e / 15 + 8 * e * e / 105 => 2 * e / 15 - 8 * e * e / 105 | test_the_demagnetising_factors[1.0004] 1 s
+killed iron_filings.py | return Na, 0.5 * (1.0 - Na) => return Na, 1.0 - Na | test_the_demagnetising_factors[1.0] 1 s
+killed iron_filings.py | math.sqrt(20.0 * self._shape => math.sqrt(10.0 * self._shape | test_a_hop_is_a_pendulum - assert (... 1 s
+killed iron_filings.py | edge = 0.5 * np.arcsin( => edge = np.arcsin( | test_sliding_on_the_card - Assertio... 2 s
+killed iron_filings.py | np.copysign(edge, theta), theta) => edge, theta) | test_sliding_on_the_card - Assertio... 2 s
+killed iron_filings.py | np.sqrt(kc2 + k2 * np.cos(phi) ** 2) => np.cos(phi) | test_a_hop_is_a_pendulum - assert (... 1 s
+killed iron_filings.py | np.where(K2 > 0, v * v / K2, 1.0) => 0.0 | test_a_hop_is_a_pendulum - assert (... 1 s
+killed iron_filings.py | kc2 = np.clip(kc2, 1e-30, 1.0) => kc2 = np.clip(kc2, 1e-9, 1.0) | test_a_hop_is_a_pendulum - assert n... 2 s
+killed iron_filings.py | for k in range(taps): => for k in range(taps + 1): | test_the_throw_is_the_seeds - Index... 2 s
+killed iron_filings.py | free &= ~field.inside(X) => free &= True | test_refusals - Failed: DID NOT RAI... 3 s
+killed iron_filings.py | return np.cos(2 * (self.angle - self.field_angle)) => return np.cos(self.angle - self.field_angle) | test_the_throw_is_the_seeds - asser... 2 s
+killed iron_filings.py | f.mu * np.maximum(weight - F[:, 2], 0.0) => f.mu * np.maximum(weight + F[:, 2], 0.0) | test_what_the_rods_leave_out - asse... 3 s
+killed 41 of 42 bad 0

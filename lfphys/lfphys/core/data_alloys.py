@@ -5,10 +5,15 @@ CuNi44) and CuZn37 (brass) as their makers' and the copper institute's data shee
 properties at atmospheric pressure from 250 to 1000 K, and the total emittance of copper-alloy surfaces. Added for
 S31 (AB4 step E-IND, ``lfphys/sources/induction_2026-12-23.md``): the NdFeB grade N42 (two sellers' remanence bands, a
 named seller's cylinders), copper Cu-DHP (plumbing tubes) and aluminium EN AW-6060, each as a conductivity band.
+Added for S30 (AB3 step E-LOR): copper Cu-ETP (wires): density, specific heat, thermal conductivity, expansion, Young's
+modulus, and copper's own emittance.
 
 Every number below is transcribed from a downloaded text (the file's sha256 prefix in the comment); digitised curves
 say how they were read. The record of the step (downloads, scripts, outputs): the EX4 E-W notes, see
 ``lfphys/sources/explore_EX4_2026-12-07_design.md`` §2.3 and the integration step's record.
+
+Added for S29 and S30 (AB3 step E-MAG-B, ``lfphys/sources/magnets_2026-12-26.md``): the demagnetisation curves of cast and
+sintered Alnico 5 and of the ferrite Y30, beside NdFeB N42 (``magnet_curve``).
 """
 
 from __future__ import annotations
@@ -16,8 +21,10 @@ from __future__ import annotations
 import math
 
 import numpy as np
+from scipy import constants as sc
 
 from lfphys import i18n
+from lfphys.codes import coded
 from lfphys.core import data as D
 from lfphys.i18n import T
 
@@ -337,6 +344,113 @@ NDFEB_N42_CYLINDERS = {  # ALB Materials, grade N42, axial, nickel plated: diame
     "C-D10H20-N42": {"d": 0.010, "l": 0.020, "mass": 11.781e-3, "tol": 1e-4},
 }
 
+
+# ------------------------------------------------------------------------------------------------------------------
+# AB3 step E-MAG-B (2026-12-26): permanent-magnet materials of school magnets (S29, S30). The record: downloads, sha256,
+# how the figure was read, what is assumed: ``lfphys/sources/magnets_2026-12-26.md``.
+#
+# Cast Alnico 5. Arnold Magnetic Technologies, «Cast Alnico Permanent Magnets» (brochure 101117, sha256 3a2fab513ad436a6…),
+# p. 6.5 (its foot: «p. 6.5 February 2003 Rev. C»), the row of ALNICO 5: «5.50 43.8» ((BH)max, MGOe and kJ/m³), «12500 1250»
+# (B_r, G and mT), «640 51» (H_c, Oe and kA/m), recoil permeability «3.7» (G/Oe), at (BH)max «19.0» (B/H) and «1000» mT,
+# density «7.31» g/cm³. ``demag``: (H kA/m, B T) read off the drawn curve ALNICO 5 of the same page, «Typical
+# Demagnetization Curves» (its vector outline against the figure's own grid lines,
+# ``sources/explore_AB3_2026-12-25/emagb_read_alnico.py``: half the line's width is 0.098 kA/m and 0.0025 T; a monotone cubic
+# through the points stays within a fifth of that of the drawn line). The points are facts read from a figure; neither the
+# figure nor its outline is copied. As read: B_r 1.2454 T, H_c 51.25 kA/m, (BH)max 43.65 kJ/m³ at 1.008 T.
+ALNICO5_CAST = {"Br": 1.250, "HcB": 51e3, "BHmax": 43.8e3, "mu_rec": 3.7, "density": 7310.0,
+                "demag": ((-51.25, 0.0), (-50.59, 0.2), (-49.83, 0.4), (-48.91, 0.6), (-48.33, 0.7), (-47.57, 0.8), (-46.3, 0.9),
+                          (-45.25, 0.95), (-43.63, 1.0), (-42.5, 1.0247), (-40.0, 1.0638), (-37.5, 1.0916), (-35.0, 1.1136),
+                          (-30.0, 1.1493), (-25.0, 1.1761), (-20.0, 1.1981), (-15.0, 1.2158), (-10.0, 1.229),
+                          (-5.0, 1.2386), (0.0, 1.2454))}
+
+# Sintered Alnico 5. Eclipse Magnetics, «Alnico Magnets» (PDF of 14 June 2013, sha256 ac9ec4ee3c3c3898…), the row «Alnico 5»
+# «(Alnico5_FLNG34)»: B_r 1.15 T, H_cB 48 kA/m, H_cJ 50 kA/m, (BH)max 34 kJ/m³; density 6.9–7.3 g/cm³; the temperature
+# coefficient of B_r −0.02 %/°C. No recoil permeability and no curve *of this row* are printed, but page 1 has a figure
+# «Example Alnico second quadrant demagnetisation BH curve» at nine temperatures, without a grade: ``ALNICO5_EXAMPLE``.
+# Assumed (hypothesis): the cast curve scaled in H to H_cB and in B to B_r; its (BH)max is then 37.7 kJ/m³, 11 % above the
+# printed 34. The same scaling of the example's far less square shape gives 31.2, 8 % below it: the two shapes bracket the row
+# (``magnet_curve``'s ``alnico5_sintered`` and ``alnico5_sintered_low``). µ_rec: the cast grade's 3.7.
+ALNICO5_SINTERED = {"Br": 1.15, "HcB": 48e3, "HcJ": 50e3, "BHmax": 34e3, "mu_rec": 3.7, "density_band": (6900.0, 7300.0),
+                    "Br_tc_per_K": -0.0002}
+#: The line «+20 °C Normal» of that figure as points (H kA/m, B T), read to 0.1 kA/m and 3 mT (a pixel at 600 dpi: 0.05 kA/m, 1.4 mT;
+#: from −31 to −8 kA/m, where other lines cover it, from «+20 °C Intrinsic»: B = J + µ₀H) by
+#: ``sources/explore_AB3_2026-12-25/emagb_read_eclipse.py``: B_r 1.243 T, H_c 51.8 kA/m, (BH)max 36.4 kJ/m³, no row of the sheet
+ALNICO5_EXAMPLE = {"demag": ((-51.8, 0.0), (-51.45, 0.1), (-51.07, 0.2), (-50.64, 0.3), (-50.14, 0.4), (-49.48, 0.5), (-48.48, 0.6),
+                             (-47.04, 0.7), (-46.12, 0.75), (-44.75, 0.8), (-42.5, 0.857), (-40.0, 0.904), (-37.5, 0.944),
+                             (-34.0, 0.994), (-30.0, 1.038), (-25.0, 1.088), (-20.0, 1.13), (-15.0, 1.169), (-10.0, 1.198),
+                             (-5.0, 1.223), (0.0, 1.243))}
+
+# Hard ferrite Y30. Eclipse Magnetics, «Ferrite Magnets / Ceramic Magnets» (PDF of 14 June 2013, sha256 144bd3906f2f3854…): the
+# row «Y30» B_r 370–400 mT, H_cB 175–210, H_cJ 180–220 kA/m, (BH)max 26.0–30.0 kJ/m³; the row «C5» 380 mT, 191 and 199 kA/m,
+# 27.0 kJ/m³, and «C5 = Feroba2 = Fer2 = Y30 = HF26/18»: C5's single values are taken as the estimate, Y30's ends as its band.
+# Density 4.9–5.1 g/cm³; temperature coefficients −0.2 %/°C (B_r) and +0.27 %/°C (H_cJ). No recoil permeability is printed as a
+# number, but page 1 has the figure «Example of a BH curve (second quadrant demagnetisation)», without a grade; its lines of
+# +20 °C (B_r 0.380 T, H_cB 196, H_cJ 202 kA/m: beside C5) are straight down to −145 kA/m with µ_rec 1.0595 (normal) and 1.0597
+# (intrinsic), read by ``sources/explore_AB3_2026-12-25/emagb_read_eclipse.py``. The rows say the same without the figure:
+# B_r²/(4µ₀(BH)max) = 1.064 (C5), 1.048 and 1.061 (Y30's ends). So 1.06, band 1.05–1.1. ``example``: (H kA/m, B T) of the
+# figure's normal line, ``example_row``: its own numbers.
+FERRITE_Y30 = {"Br": 0.380, "HcB": 191e3, "HcJ": 199e3, "BHmax": 27.0e3, "Br_band": (0.370, 0.400), "HcB_band": (175e3, 210e3),
+               "HcJ_band": (180e3, 220e3), "BHmax_band": (26.0e3, 30.0e3), "mu_rec": 1.06, "mu_rec_band": (1.05, 1.1),
+               "density_band": (4900.0, 5100.0), "Br_tc_per_K": -0.002, "HcJ_tc_per_K": 0.0027,
+               "example": ((-195.9, 0.01), (-194.8, 0.05), (-191.4, 0.1), (-180.0, 0.136), (-160.0, 0.166), (-140.0, 0.194),
+                           (-120.0, 0.221), (-100.0, 0.247), (-80.0, 0.274), (-60.0, 0.301), (-40.0, 0.327), (-20.0, 0.354)),
+               "example_row": {"Br": 0.3804, "HcB": 196.1e3, "HcJ": 201.6e3, "mu_rec": 1.0595}}
+#: NdFeB N42's recoil line: µ_rec, not printed on the sheets of ``NDFEB_N42``: assumed (the band: hypothesis); the least normal
+#: coercivity they print (A/m): supermagnete's «860-955» kA/m, Eclipse's least 870 (typical 920)
+NDFEB_N42_MU_REC = {"mu_rec": 1.05, "mu_rec_band": (1.03, 1.1), "HcB_min": 860e3, "HcB_typical": 920e3}
+
+#: supermagnete (Webcraft GmbH), article EDU-7 (its page's sha256 cc150f5cd18df1cc…): a bar magnet 60 × 15 × 6 mm of AlNiCo5,
+#: 37 g, the poles on the 15 × 6 mm faces (the page prints neither the maker of the alloy nor whether it is cast or sintered)
+SCHOOL_BAR_EDU7 = {"size": (0.006, 0.015, 0.060), "mass": 0.037, "material": "alnico5"}
+
+
+def ferrite_curve(Br: float, HcB: float, HcJ: float, mu_rec: float = 1.06):
+    """(H A/m, B T) of a sintered ferrite's demagnetisation curve from −H_cJ to 0, straight between the four points returned: the
+    recoil line J = B_r + (µ_rec − 1)µ₀H down to a knee, then a straight fall of J to 0 at −H_cJ through J = µ₀H_cB at −H_cB
+    (where B = 0: what H_cB means). The printed pair of coercivities places the knee; assumed is the straightness of the fall. The
+    maker's example (``FERRITE_Y30["example"]``) lies within 5 mT of this curve of its own four numbers down to −180 kA/m; its
+    drawn corner is rounder: 26 mT below this one at −191 kA/m, 14 mT at −195, H_cB being 196. Refused (``data.bad_magnet``):
+    values without a knee between H_cB's point and 0."""
+    mu0 = sc.mu_0
+    c = (mu_rec - 1.0) * mu0
+    s = mu0 * HcB / (HcJ - HcB) if HcJ > HcB > 0 else math.nan
+    k = (s * HcJ - Br) / (s - c)
+    if not (Br > 0 and mu_rec >= 1.0 and s > c and 0.0 < k < HcB):
+        raise coded(ValueError(T("a ferrite's curve needs a remanence, a recoil permeability ≥ 1 and coercivities whose knee "
+                                 "lies below the normal one")), "data.bad_magnet")
+    H = np.array([-HcJ, -HcB, -k, 0.0])
+    J = np.array([0.0, mu0 * HcB, Br - c * k, Br])
+    return H, J + mu0 * H
+
+
+def magnet_curve(name: str):
+    """(H A/m, B T, µ_rec): the demagnetisation curve of a magnet material, H rising from the coercivity to 0. ``alnico5_cast``
+    (20 points: interpolate by a monotone cubic), ``alnico5_sintered`` (the cast curve scaled; assumed), ``alnico5_sintered_low``
+    (the maker's example curve scaled the same way: the other end of what the row can mean), ``ferrite_y30``,
+    ``ferrite_y30_low``, ``ferrite_y30_high`` (``ferrite_curve``, straight between four points), ``ndfeb_n42``: the recoil line from 0 to
+    −860 kA/m, the least H_cB of its sheets. The line may not be used beyond: the polarisation is 0 at −H_cJ, of which the sheets print
+    only the least value, 955 kA/m, so the knee lies *before* that. Even up to there the line is the grade's usual shape and no
+    guarantee: H_cB ≥ 860 kA/m says B ≥ 0, i.e. J ≥ 1.08 T, there, 13 % less than the line's 1.25 T (a straight fall
+    between the two least coercivities would begin at −845 kA/m; with the typical H_cB, 920, at −917)."""
+    if name in ("alnico5_cast", "alnico5_sintered", "alnico5_sintered_low"):
+        H, B = (np.array(v) for v in zip(*(ALNICO5_EXAMPLE if name == "alnico5_sintered_low" else ALNICO5_CAST)["demag"]))
+        H = 1e3 * H
+        if name != "alnico5_cast":
+            H, B = H * (ALNICO5_SINTERED["HcB"] / -H[0]), B * (ALNICO5_SINTERED["Br"] / B[-1])
+        return H, B, ALNICO5_CAST["mu_rec"]
+    if name in ("ferrite_y30", "ferrite_y30_low", "ferrite_y30_high"):
+        f = FERRITE_Y30
+        i = {"ferrite_y30_low": 0, "ferrite_y30_high": 1}.get(name)
+        v = [f[k] if i is None else f[k + "_band"][i] for k in ("Br", "HcB", "HcJ")]
+        return (*ferrite_curve(*v, f["mu_rec"]), f["mu_rec"])
+    if name == "ndfeb_n42":
+        Br, m = NDFEB_N42["Br_estimate"], NDFEB_N42_MU_REC["mu_rec"]
+        H = np.array([-NDFEB_N42_MU_REC["HcB_min"], 0.0])
+        return H, Br + m * sc.mu_0 * H, m
+    raise coded(ValueError(T("a magnet's material is one of alnico5_cast, alnico5_sintered, alnico5_sintered_low, ferrite_y30, "
+                             "ferrite_y30_low, ferrite_y30_high, ndfeb_n42")), "data.bad_magnet")
+
+
 # Copper Cu-DHP (CW024A, C12200), the material of plumbing tubes (EN 1057). Deutsches Kupferinstitut, «DKI
 # Werkstoff-Datenblätter: Cu-DHP» (2005; kupferinstitut.de, sha256 b4b1d58a0556e5d3…): «3.6 Spezifische elektrische
 # Leitfähigkeit» «20 43 0,042» (°C, MS/m, % P), «100 37», «200 30»; «3.7 Spezifischer elektrischer Widerstand» «20 0,022
@@ -362,6 +476,56 @@ CU_DHP = {"sigma_band": (43e6, 49.3e6), "sigma_typical": 46e6, "density": 8940.0
 # (kg/dm³, MS/m, …; no temper named). Aalco, «6060 - T5 Extrusions» (datasheet 144, sha256 0c214f3c0783830a…): «54 %
 # IACS», «0.032 x10^-6 Ω .m» (31.3 MS/m). The band 31–38 MS/m (temper unknown), 31.25 MS/m typical for T5/T6.
 AL_6060 = {"sigma_band": (31.0e6, 38.0e6), "sigma_typical": 31.25e6, "density": 2700.0}
+
+# Copper Cu-ETP (CW004A, C11000), the copper of wires. Deutsches Kupferinstitut, «DKI Werkstoff-Datenblätter: Cu-ETP»
+# (Stand 2005; kupfer.de, Cu-ETP.pdf, sha256 8bcc8ada88ebbf6b…, read 2026-12-26): «3.1 Dichte» «20 8,93» (°C, g/cm³);
+# «3.3 Längenausdehnungskoeffizient» «von 20 bis 100 16,8», «von 20 bis 200 17,3», «von 20 bis 300 17,7» (10⁻⁶/K);
+# «3.4 Spezifische Wärmekapazität» «-150 0,282», «-50 0,361», «20 0,386», «100 0,393», «200 0,403», «300 0,415» (J/(g K));
+# «3.5 Wärmeleitfähigkeit» «-100 435», «20 394», «100 385», «200 381», «300 377» (W/(m K)); «3.9 Elastizitätsmodul» «20 110
+# geglüht», «20 130», «100 126», «200 122», «300 116» (kN/mm², «kaltumgeformt»). The resistance is the IACS standard's
+# (``core.data.COPPER_IACS``: 1.7241 µΩ cm, 0.00393 K⁻¹ at 20 °C, the sheet's own coefficient, «Gültig von -100 bis 200 °C»):
+# the sheet's resistivities are printed to two digits, «20 0,018 geglüht», «100 0,023», «200 0,03» (Ω mm²/m), and agree with
+# it. Its «300 0,042» («24» MS/m) does not: the line gives 0.0362 there, Roeser's measurements (``COPPER_ROESER_R_OVER_R0``)
+# 0.0365, Matula's recommended values (J. Phys. Chem. Ref. Data 8, 1147 (1979), Table 2: 3.090 and 3.792·10⁻⁸ Ω m at 500 and
+# 600 K; srd.nist.gov/JPCRD/jpcrd155.pdf, sha256 37b6cd4c5d41d72c…, read 2026-12-26) 0.0360: the sheet stands alone,
+# 15–17 % above them, and the line is kept. The emittance is copper's own row of Lienhard and Lienhard's Table 10.1 (quoted
+# above): 0.02 highly polished, 0.12–0.15 slightly polished to dull, 0.76 black oxidised; "dull" is the band's middle.
+CU_ETP = {"density": 8930.0, "expansion": 16.8e-6, "expansion_mean": ((100.0, 16.8e-6), (200.0, 17.3e-6), (300.0, 17.7e-6)),
+          "cp": ((-150.0, 282.0), (-50.0, 361.0), (20.0, 386.0), (100.0, 393.0), (200.0, 403.0), (300.0, 415.0)),
+          "k": ((-100.0, 435.0), (20.0, 394.0), (100.0, 385.0), (200.0, 381.0), (300.0, 377.0)),
+          "E_soft": 110e9, "E_hard": 130e9, "data_range_C": (-100.0, 300.0)}
+EMITTANCE_COPPER = {"low": 0.02, "dull": 0.135, "high": 0.76, "dull_band": (0.12, 0.15)}
+
+
+def cu_etp_resistance_ratio(t_C, tcr="typical", extrapolate: bool = False):
+    """R(t)/R(+20 °C) of a copper wire and its derivative (1/K): the line 1 + α(t − 20) with the IACS coefficient 0.00393
+    ("typical"; accepted from −100 to 500 °C, ``core.data.copper_resistance_ratio``) or a number α. ``extrapolate`` as for
+    ISOTAN."""
+    lo, hi = D.COPPER_IACS["range_C"]
+    t = np.asarray(t_C, float) if extrapolate else _check(T("copper's resistance"), t_C, lo, hi, "°C")
+    a = D.COPPER_IACS["alpha20"] if tcr == "typical" else float(tcr)
+    r, dr = 1.0 + a * (t - 20.0), np.full_like(t, a)
+    return (float(r), float(dr)) if r.ndim == 0 else (r, dr)
+
+
+def cu_etp_enthalpy(t_C):
+    """h(t) − h(20 °C) (J/kg) and the specific heat c_p(t) (J/(kg K)) of Cu-ETP: c_p linear between the printed values, the
+    end segments continued."""
+    x, c = (np.array(v, float) for v in zip(*CU_ETP["cp"]))
+    h = np.concatenate([[0.0], np.cumsum(0.5 * (c[1:] + c[:-1]) * np.diff(x))])
+    h -= h[x == 20.0]
+    t = np.asarray(t_C, float)
+    k = np.clip(np.searchsorted(x, t, side="right") - 1, 0, x.size - 2)
+    s = (c[k + 1] - c[k]) / (x[k + 1] - x[k])
+    d = t - x[k]
+    cp, H = c[k] + s * d, h[k] + d * (c[k] + 0.5 * s * d)
+    return (float(H), float(cp)) if t.ndim == 0 else (H, cp)
+
+
+def cu_etp_conductivity(t_C):
+    """The thermal conductivity (W/(m K)) between the printed values (linear; constant outside −100…300 °C)."""
+    t, k = zip(*CU_ETP["k"])
+    return float(np.interp(t_C, t, k))
 
 
 DATASETS = {
@@ -431,6 +595,35 @@ DATASETS = {
         "checked": T("transcribed and searched in the downloaded pages in step E-IND; the test checks the masses "
                      "against the nominal volumes (lfphys/tests/test_induction.py)"),
     },
+    "alnico5": {
+        "title": T("Alnico 5, cast and sintered: demagnetisation curve, recoil permeability, density"),
+        "statement": T("Cast (Arnold): remanence 1.25 T, normal coercivity 51 kA/m, (BH)max 43.8 kJ/m³, recoil permeability "
+                       "3.7, density 7.31 g/cm³ as printed, and 20 points of the drawn demagnetisation curve; sintered (Eclipse "
+                       "Magnetics): 1.15 T, 48 kA/m, 34 kJ/m³, and 21 points of the sheet's example curve, which names no grade."),
+        "validity": T("typical values of a grade, not a measured magnet: which grade a school bar of «AlNiCo5» is, its "
+                      "seller does not say. The curve is read to 0.1 kA/m and 2.5 mT (half the drawn line). The sintered grade's "
+                      "curve is an assumption between two shapes scaled to its printed remanence and coercivity: the cast "
+                      "one (energy product 11 % above the printed one) and the maker's example (8 % below it); so is its "
+                      "recoil permeability. Room temperature"),
+        "basis": [T("Arnold Magnetic Technologies: Cast Alnico Permanent Magnets (brochure 101117), p. 6.5"),
+                  T("Eclipse Magnetics: Alnico Magnets (2013), row Alnico5_FLNG34 and the figure of page 1"),
+                  T("supermagnete: article EDU-7 (bar magnet 60 × 15 × 6 mm, AlNiCo5, 37 g)")],
+        "checked": T("the curve's own remanence, coercivity and energy product against the printed row "
+                     "(lfphys/tests/test_magnet_data.py)"),
+    },
+    "ferrite_y30": {
+        "title": T("Hard ferrite Y30 (C5): remanence, coercivities, their band and the curve they imply"),
+        "statement": T("C5: remanence 380 mT, normal and intrinsic coercivity 191 and 199 kA/m, (BH)max 27.0 kJ/m³; Y30: "
+                       "370–400 mT, 175–210 and 180–220 kA/m, 26.0–30.0 kJ/m³; density 4.9–5.1 g/cm³; temperature coefficients "
+                       "−0.2 %/K and +0.27 %/K (Eclipse Magnetics)."),
+        "validity": T("a grade's band, not a measured magnet; the recoil permeability 1.06 (1.05–1.1) is read off the maker's "
+                      "example curve, which names no grade, and agrees with the printed energy products; the curve is a "
+                      "straight recoil line to a knee and a straight fall of the polarisation, the knee placed by the two printed "
+                      "coercivities: the example's corner is rounder"),
+        "basis": [T("Eclipse Magnetics: Ferrite Magnets / Ceramic Magnets (2013), rows Y30 and C5 and the figure of page 1")],
+        "checked": T("both coercivities and the energy product recomputed from the curve against the printed values "
+                     "(lfphys/tests/test_magnet_data.py)"),
+    },
     "cu_dhp": {
         "title": T("Copper Cu-DHP (CW024A, C12200), plumbing tube copper: conductivity band, density"),
         "statement": T("Conductivity 43 MS/m at 20 °C (Deutsches Kupferinstitut, 0.042 % P) to 49.3 MS/m (85 % IACS, "
@@ -453,5 +646,21 @@ DATASETS = {
                     "Aalco 6060-T5")],
         "checked": T("transcribed and searched in the downloaded sheets in step E-IND; the test checks the "
                      "derived values' consistency (lfphys/tests/test_induction.py)"),
+    },
+    "cu_etp": {
+        "title": T("Copper Cu-ETP (CW004A), wires: density, thermal and elastic data, emittance"),
+        "statement": T("Density 8.93 g/cm³; specific heat 0.386, 0.393, 0.403, 0.415 J/(g K) and thermal conductivity "
+                       "394, 385, 381, 377 W/(m K) at 20, 100, 200, 300 °C, 0.361 J/(g K) at −50 °C and 435 W/(m K) at "
+                       "−100 °C; linear expansion 16.8·10⁻⁶ K⁻¹ from 20 to "
+                       "100 °C; Young's modulus 110 GPa annealed, 130 GPa cold-worked (Deutsches Kupferinstitut); the "
+                       "resistance by the annealed copper standard (IACS); total emittance 0.02 highly polished, "
+                       "0.12–0.15 slightly polished to dull, 0.76 black oxidised."),
+        "validity": T("typical values of a grade; a wire's temper is not known (Young's modulus 110 to 130 GPa) and its "
+                      "surface neither; the specific heat linear between the printed values; the sheet's own resistivity "
+                      "at 300 °C, 0.042 µΩ m, is not used: the standard's line gives 0.036 there, as Roeser's and "
+                      "Matula's values do"),
+        "basis": [T("Deutsches Kupferinstitut: Werkstoff-Datenblatt Cu-ETP (2005)"),
+                  "Lienhard and Lienhard, A Heat Transfer Textbook, 6th ed., Table 10.1 (Sparrow and Cess 1978)"],
+        "checked": T("against the downloaded sheet: every quoted value (lfphys/tests/test_resistance_wire.py)"),
     },
 }

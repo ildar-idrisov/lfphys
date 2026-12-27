@@ -27,8 +27,8 @@ button.link { background: none; border: 0; color: var(--accent); padding: 4px 6p
    the owner's tabs on a wide screen while they fit): a tab of the bar that chooses among them, «◎ Explore: Boundary ▾»;
    accented while one is shown */
 select.dm-fold { appearance: auto; color: inherit; background: none; border: 0; border-radius: 0; margin: 0; cursor: pointer;
-  font: inherit; font-size: 14px; padding: 6px 8px 6px 10px; min-height: 36px; max-width: 18em; text-overflow: ellipsis; }
-.dm-tabs.dm-many > select.dm-fold { font-size: 13px; }
+  font: inherit; font-size: 14px; padding: 6px 8px 6px 10px; min-height: 36px; max-width: 252px; text-overflow: ellipsis; }  /* (px: a smaller type must not narrow the box) */
+.dm-tabs.dm-many > select.dm-fold { font-size: 13px; max-width: 234px; }
 select.dm-fold.on { background: var(--accent); color: #fff; }
 select.dm-fold option { background: var(--panel); color: var(--ink); }
 /* a bar that still does not keep its one line (step I-F, demo.js applyFold, measured; W35b: u35 in Russian at 1280 px,
@@ -102,7 +102,8 @@ select.dm-fold option { background: var(--panel); color: var(--ink); }
 /* on a phone the readouts sit over the view's corner (explore.js moves them there) */
 .dm-stage > .dm-readouts { position: absolute; right: 8px; top: 8px; margin: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--panel); opacity: .92; font-size: 14px; z-index: 2; }
-.dm-readouts { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin: 10px 0; border-top: 1px solid var(--line); padding-top: 8px; }
+/* the values' column at most 60 % wide: a reading's reason in words («OL: …») does not squeeze the labels */
+.dm-readouts { display: grid; grid-template-columns: 1fr fit-content(60%); gap: 4px 10px; margin: 10px 0; border-top: 1px solid var(--line); padding-top: 8px; }
 .dm-readout { display: contents; }
 .dm-readouts:empty { display: none; }  /* a world without readouts (u32 has its own line) shows no empty box */
 .dm-loading { color: var(--muted); font-style: italic; margin: 4px 0; }
@@ -158,6 +159,8 @@ body.dm-drawer-open .dm-drawer { visibility: visible; }
 .dm-fold { margin: 10px 0; }
 .dm-fold > summary { cursor: pointer; font-weight: 600; }
 .dm-eng, .dm-ev { margin: 6px 0; }
+.dm-left-list { margin: 6px 0; padding-left: 18px; }
+.dm-left-list li { margin: 4px 0; }
 .dm-drawer .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
 .dm-drawer .kv > span:nth-child(odd) { color: var(--muted); }
 .dm-drawer .kv > span { overflow-wrap: anywhere; }

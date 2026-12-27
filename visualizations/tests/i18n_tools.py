@@ -17,6 +17,17 @@
   with the keys whose values are English msgids (``planned.json``: ``title`` and ``text``, which the start page, the
   README and the site render with ``t()`` / ``render_in``). A msgid passed through a variable in code (a unit, a label
   used as a key) is named by a marker ``i18n-msgids:`` on its line instead.
+* ``lone_units_js(path, units)``, ``unit_labels_py(path, units)``: a unit's msgid where a quantity's symbol may be meant.
+  The catalogues hold the units ("T" is the tesla; "N", "F", "s", "d", "D" …), so ``t("T")`` for a thread's tension shows
+  the tesla's Russian name (S04, STATUS V61). In JavaScript a unit's msgid is accepted after a value
+  (``${fmt(x)} ${t("T")}``), in a place named for a unit (``unit: t("s")``) or a table ``[1e-3, t("ms")]``; anywhere
+  else the line states in a comment ``i18n-unit: …`` that it is the unit. In Python: a unit's msgid or string as a label,
+  a title, a name or another text shown as given (``_LABEL_KEYS``), or as a check's label.
+* ``carried_units_js(path, units)`` (JavaScript): the same mistake through a variable, ``for (const [s, v] of [["T", f.T]])
+  label(g, t(s), …)``: the plain string literals of the file that reach a ``t(…)`` outside a unit's place through a loop,
+  a constant, a table, a callback's or a function's parameter, ``push``, ``Object.entries``, ``.map(t)`` (``_Flow``: within
+  one file, by names and brackets, no run). What comes from another module or from the server it does not see.
+* ``renamed_t(path)``: the translator imported under another name, which every tool here would pass by.
 * ``shadowed_t(path)`` (JavaScript: a parameter, a local or a function named ``t`` in a module that imports the
   translator) and ``shadowed_T(path)`` (Python: a function that binds ``T`` locally in a module that imports it) —
   review i18n-code F8.
@@ -341,6 +352,83 @@ def composed_py(path: Path) -> list[int]:
     return bad
 
 
+def numbers_as_text(path: Path) -> list[tuple[int, str]]:
+    """[(line, argument)] of ``T(...)`` calls whose argument is a number already printed into a string, alone or inside a
+    join: the page inserts such a string as it is, so a Russian sentence keeps its decimal point. Seen: an f-string's
+    ``{x:g}``, ``"%.2f" % x``, ``format(x, "g")``, ``"{:g}".format(x)``, ``str(round(x, 2))``, ``str(a.tolist())``, a constant ``"0.5"``, inside
+    the call or through a name the same function assigns or loops over (a list written there) or a function of the same
+    file returns. Not seen: ``f"{x}"`` and ``str(x)`` (a word as well as a number), a name that another module gives. ``float(f"{x:.3g}")``, a
+    rounding, is a number again; an integer's format, a key of a table and a condition are no printed number."""
+    tree, _consts, _comments = _py_tree(path)
+    spec = re.compile(r"[.]\d*[efg%]?$|[efgEG%]$")
+    name_of = lambda f: getattr(f, "id", getattr(f, "attr", ""))
+    funcs = {n.name: n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    own = {}  # a function's own assignments and returns: {function: ({name: [values]}, [returned])}
+    of = {}   # a node's innermost function
+
+    def gather(node, fn):
+        for c in ast.iter_child_nodes(node):
+            inner = c if isinstance(c, (ast.FunctionDef, ast.AsyncFunctionDef)) else fn
+            of[c] = fn
+            names, back = own.setdefault(fn, ({}, []))
+            if isinstance(c, ast.Assign):
+                for t in c.targets:
+                    if isinstance(t, ast.Name):
+                        names.setdefault(t.id, []).append(c.value)
+            if isinstance(c, ast.Return) and c.value is not None:
+                back.append(c.value)
+            if isinstance(c, (ast.For, ast.comprehension)) and isinstance(c.iter, (ast.Tuple, ast.List)):
+                for e in c.iter.elts:
+                    pairs = zip(c.target.elts, e.elts) if isinstance(c.target, ast.Tuple) and isinstance(e, (ast.Tuple, ast.List)) else [(c.target, e)]
+                    for t, v in pairs:
+                        if isinstance(t, ast.Name):
+                            names.setdefault(t.id, []).append(v)
+            gather(c, inner)
+
+    gather(tree, None)
+
+    def printed(n, fn, seen=()) -> bool:
+        if isinstance(n, ast.Constant):
+            return isinstance(n.value, str) and re.fullmatch(r"[−-]?\d+\.\d+", n.value) is not None
+        if isinstance(n, ast.Name):
+            return n.id not in seen and any(printed(v, fn, (*seen, n.id)) for v in own.get(fn, ({}, []))[0].get(n.id, []))
+        if isinstance(n, ast.FormattedValue):
+            f = n.format_spec
+            text = "".join(str(p.value) if isinstance(p, ast.Constant) else "1" for p in f.values) if f else ""
+            return bool(spec.search(text)) or (f is None and printed(n.value, fn, seen))
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Mod) and isinstance(n.left, ast.Constant) and isinstance(n.left.value, str):
+            return re.search(r"%[-+ 0]*\d*(\.\d+)?[efgEG]", n.left.value) is not None
+        if isinstance(n, ast.Call):
+            name = name_of(n.func)
+            if name == "format" and isinstance(n.func, ast.Name) and len(n.args) == 2:
+                return not isinstance(n.args[1], ast.Constant) or bool(spec.search(str(n.args[1].value)))
+            if name == "format" and isinstance(n.func, ast.Attribute) and isinstance(n.func.value, ast.Constant):
+                return re.search(r"\{[^{}]*:[^{}]*[.efgEG%][^{}]*\}", str(n.func.value.value)) is not None
+            if name == "str" and len(n.args) == 1 and isinstance(n.args[0], ast.Call):
+                return name_of(n.args[0].func) == "tolist" or (name_of(n.args[0].func) == "round" and len(n.args[0].args) > 1)
+            if name == "join":  # a string's join, or a text's: its items
+                return any(printed(a, fn, seen) for a in n.args)
+            if isinstance(n.func, ast.Name) and n.func.id in funcs and n.func.id not in seen:
+                g = funcs[n.func.id]
+                return any(printed(v, g, (*seen, n.func.id)) for v in own.get(g, ({}, []))[1])
+            return False  # another function's value: a number, or a text of its own
+        if isinstance(n, ast.Subscript):
+            return False  # a table's entry
+        if isinstance(n, ast.IfExp):
+            return printed(n.body, fn, seen) or printed(n.orelse, fn, seen)
+        if isinstance(n, ast.Dict):
+            return any(printed(v, fn, seen) for v in n.values)
+        if isinstance(n, ast.DictComp):
+            return printed(n.value, fn, seen)
+        if isinstance(n, (ast.ListComp, ast.GeneratorExp, ast.SetComp)):
+            return printed(n.elt, fn, seen)
+        if isinstance(n, ast.Compare):
+            return False
+        return any(printed(c, fn, seen) for c in ast.iter_child_nodes(n))
+
+    return [(node.lineno, k.arg or "**") for node in _t_calls(tree) for k in node.keywords if printed(k.value, of.get(node))]
+
+
 def _imports_T(tree) -> bool:
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and any((a.asname or a.name) == "T" for a in node.names):
@@ -558,6 +646,434 @@ def composed_js(path: Path) -> list[int]:
             continue
         bad.append(line)
     return bad
+
+
+# --- a unit's msgid for a quantity's symbol ---------------------------------------------------------------------------
+#: a unit's symbol: a base symbol with an SI prefix, or one that takes none
+_UNIT_SYMBOL = re.compile(r"[fapnµmcdhkMGT]?(?:A|C|F|g|H|Hz|J|K|lm|m|N|Pa|s|S|T|V|W|Wb|eV|Ω)|D|d|h|u")
+UNIT_MARK = "i18n-unit:"
+_BLANK = r"(?:[\s\u00a0\u202f/·(]|\\u00a0|\\u202f)*"
+#: what stands before a unit's ``t("…")``: a value or a digit in the same template; a joint of blanks after a sum; a
+#: place named for a unit; the factor of a table's row
+_UNIT_PLACE = re.compile(rf"""(?:[}}\d⁰¹²³⁴⁵⁶⁷⁸⁹]{_BLANK}\$\{{\s*|\+\s*(?:(["'`]){_BLANK}\1|NB)\s*\+\s*"""
+                         r"""|(?<![\w$])(?:units?|u|[xy]unit)\s*[:=](?![=>])[^;,]*)$""")
+#: a table's row [factor, unit]: the factor before the ``t("…")``, the row's end after it
+_FACTOR, _ROW_END = re.compile(r"\[\s*[\d.]+(?:e[+-]?\d+)?\s*,\s*$"), re.compile(r"\s*\]")
+_LABEL_KEYS = {"label", "title", "group", "head", "symbol", "name", "names", "short", "text", "legend", "caption",
+               "xlabel", "ylabel", "zlabel", "x_label", "y_label", "z_label"}
+#: the keys whose plain strings the player shows as given (``symbolText``): only a ``T("U")`` there is the unit's name
+_AS_GIVEN_KEYS = {"coord_names", "columns", "levelColumns"}
+
+
+def unit_msgids(catalogue: dict) -> set[str]:
+    """The msgids of a catalogue that are a unit's symbol, which a quantity's symbol may be too, and read otherwise in its
+    language ("T", "mm"; not "min", "mA·h")."""
+    return {k for k, v in catalogue.items() if _UNIT_SYMBOL.fullmatch(k) and v != k}
+
+
+def lone_units_js(path: Path, units: set[str]) -> list[tuple[int, str]]:
+    """(line, msgid) of every ``t("U")`` or ``{ $t: "U" }`` (also one branch of a choice) with a unit's msgid U outside a
+    unit's place (``_UNIT_PLACE``) and without the marker ``i18n-unit:`` in a comment on its line."""
+    text = Path(path).read_text(encoding="utf-8")
+    code = strip_js_comments(text)
+    blank, src, bare = _blank_strings(code), text.splitlines(), code.splitlines()
+    found = []
+    for m in _CALL_T.finditer(blank):
+        o = m.end() - 1
+        off, first_b = _split_top(blank[o + 1:_close(blank, o)])[0]
+        first = code[o + 1 + off:o + 1 + off + len(first_b)]
+        lit = _LIT.match(first)
+        ids = [_unescape_js(next(g for g in lit.groups() if g is not None))] if lit else _js_choice(first, first_b) or []
+        found += [(m.start(), s) for s in ids]
+    found += [(m.start(), _unescape_js(next(g for g in m.groups() if g is not None)))
+              for m in _JS_T.finditer(code) if m.group(0).startswith("$t")]
+    out = []
+    for at, s in found:
+        ln = code.count("\n", 0, at)
+        if s not in units or (UNIT_MARK in src[ln] and UNIT_MARK not in bare[ln]):
+            continue
+        before = code[max(0, at - 200):at]
+        if code.startswith("$t", at):
+            before = re.sub(r"\{\s*$", "", before)
+        end = _close(blank, blank.index("(", at)) + 1 if blank.startswith("t(", at) else at
+        if not (_UNIT_PLACE.search(before) or _FACTOR.search(before) and _ROW_END.match(blank, end)):
+            out.append((ln + 1, s))
+    return sorted(set(out))
+
+
+#: an argument named for a unit: ``unit``, ``c.unit``, ``m.time_unit || "s"``
+_UNIT_NAME = re.compile(r"(?:^|[.\s|(])(?:\w*_)?(?:units?|[xy]unit|u)(?![\w$(])")
+
+
+class _Flow:
+    """The string literals of one JavaScript file that an expression can be, followed by names and brackets (a static
+    reading of the file's own text, no parser and no run). A value is a span (a, b) of the code. Followed: a choice
+    (``?:``, ``||``, ``??``), a name to its declarations, assignments and ``push``es, a loop ``for (const P of X)``, a
+    callback's parameter (``X.map((P) => …)``, ``forEach`` …), a function's parameter to the arguments of its calls in
+    the file, patterns ``[a, b]`` and ``{ a, b: c }``, ``X[i]``, ``X.key``, ``Object.keys/values/entries(X)``, ``[...X]``.
+    Anything else (another module's or the server's value) is unknown and gives nothing. An entry of an object is a pair of
+    spans, its key's and its value's."""
+    _ID = re.compile(r"[A-Za-z_$][\w$]*")
+    _ON = re.compile(r"\s*[.?:|&+*/-]")  # a next line that goes on with the expression
+    _EACH = {"map", "forEach", "flatMap", "filter", "some", "every", "find", "findIndex"}
+
+    def __init__(self, code: str):
+        self.code, self.blank = code, _blank_strings(code)
+        self._busy = set()  # the expressions being read (a name defined by itself)
+        self.open_ = {}  # the closing bracket's place -> the opening one's
+        self.blocks, self.scopes, stack = [], {}, []
+        for j, c in enumerate(self.blank):
+            if c in "([{":
+                stack.append(j)
+            elif c in ")]}" and stack:
+                self.open_[j] = stack.pop()
+                if c == "}":
+                    self.blocks.append((self.open_[j], j))
+        self.binds = {}
+        for name, at, scope, source in self._bindings():
+            self.binds.setdefault(name, []).append((at, scope, source))
+
+    # --- spans ---
+    def trim(self, a, b):
+        while a < b and self.blank[a].isspace():
+            a += 1
+        while b > a and self.blank[b - 1].isspace():
+            b -= 1
+        return a, b
+
+    def split(self, a, b, sep=","):
+        return [self.trim(a + o, a + o + len(p)) for o, p in _split_top(self.blank[a:b], sep)]
+
+    def end(self, i):
+        """Where the expression begun at ``i`` ends: a top-level ``,`` or ``;``, a closing bracket, a line that stops."""
+        depth, start = 0, i
+        while i < len(self.blank):
+            c = self.blank[i]
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif depth == 0 and (c in ",;" or c == "\n" and self.blank[start:i].strip()
+                                 and not self._ON.match(self.blank, i) and self.blank[start:i].rstrip()[-1] not in "=(,?:|&+"):
+                break
+            i += 1
+        return i
+
+    def scope(self, at):
+        """The block a declaration at ``at`` lives in: the innermost ``{…}`` about it."""
+        if at not in self.scopes:
+            self.scopes[at] = max(((x, y) for x, y in self.blocks if x < at < y), default=(-1, len(self.blank)))
+        return self.scopes[at]
+
+    def before(self, dot):
+        """The span of the expression a member's ``.`` at ``dot`` belongs to: ``X`` of ``X.map``."""
+        j = dot
+        while j > 0:
+            k = j - 1
+            while k >= 0 and self.blank[k].isspace():
+                k -= 1
+            if k >= 0 and self.blank[k] in ")]}\"'`":
+                j = self.open_.get(k, k) if self.blank[k] in ")]}" else self.blank.rfind(self.blank[k], 0, k)
+                continue
+            j = k + 1
+            while j > 0 and (self.blank[j - 1].isalnum() or self.blank[j - 1] in "_$"):
+                j -= 1
+            if j == 0 or self.blank[j - 1] != ".":
+                break
+            j -= 1
+        return self.trim(j, dot)
+
+    # --- the names of a pattern, each with the way to its value: ("index", 1), ("key", "label") ---
+    def names(self, a, b, way=()):
+        a, b = self.trim(a, b)
+        if a >= b:
+            return
+        if self.blank[a] in "[{":
+            c = _close(self.blank, a)
+            for n, (x, y) in enumerate(self.split(a + 1, c)):
+                if self.blank[a] == "[":
+                    yield from self.names(x, y, way + (("index", n),))
+                    continue
+                m = self._ID.match(self.blank, x, y)
+                if m:
+                    colon = re.compile(r"\s*:").match(self.blank, m.end(), y)
+                    yield from self.names(colon.end() if colon else x, y, way + (("key", m.group(0)),))
+            return
+        m = self._ID.match(self.blank, a, b)
+        if m:
+            yield m.group(0), way
+
+    def _bindings(self):
+        """(name, place, scope, source) of every declaration (scope None: the block it is in); a source is a function of
+        nothing giving spans."""
+        blank = self.blank
+        for m in re.finditer(r"(?<![\w$.])(?:const|let|var)\s+", blank):
+            i = m.end()
+            if re.search(r"for\s*(?:await\s*)?\(\s*$", blank[max(0, m.start() - 20):m.start()]):
+                close = _close(blank, blank.rfind("(", 0, m.start()))
+                of = re.compile(r"\s(of|in)\s").search(blank, i, close)
+                if of and ";" not in blank[i:of.start()]:
+                    body = self.trim(close + 1, len(blank))[0]
+                    till = _close(blank, body) if blank[body:body + 1] == "{" else self.end(body)
+                    x = (of.end(), close)
+                    each = self.elements if of.group(1) == "of" else self.keys
+                    for name, way in self.names(i, of.start()):
+                        yield name, m.start(), (m.start(), till), (lambda x=x, way=way, each=each: self.go(each(x), way))
+                    continue
+            while True:  # its declarators
+                stop = self.end(i)
+                eq = next((j for j in range(i, stop) if blank[j] == "=" and blank[j + 1:j + 2] not in "=>" and self._flat(i, j)), None)
+                for name, way in self.names(i, eq if eq is not None else stop):
+                    x = (eq + 1, stop) if eq is not None else None
+                    yield name, m.start(), None, (lambda x=x, way=way: self.go(self.values(x), way) if x else [])
+                if blank[stop:stop + 1] != ",":
+                    break
+                i = stop + 1
+        # parameters: (…) => …, x => …, function f(…) {…}
+        for m in re.finditer(r"\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*=>|(?<![\w$.])([A-Za-z_$][\w$]*)\s*=>", blank):
+            a, b = (m.start(1), m.end(1)) if m.group(1) is not None else (m.start(2), m.end(2))
+            yield from self._params(m.start(), a, b, m.end())
+        for m in re.finditer(r"\bfunction\s*\*?\s*([\w$]*)\s*\(", blank):
+            c = _close(blank, m.end() - 1)
+            yield from self._params(m.start(), m.end(), c, c + 1, m.group(1))
+
+    def _flat(self, i, j):
+        seg = self.blank[i:j]
+        return all(seg.count(x) == seg.count(y) for x, y in ("()", "[]", "{}"))
+
+    def _params(self, at, a, b, body, name=None):
+        blank = self.blank
+        j = self.trim(body, len(blank))[0]
+        till = _close(blank, j) if blank[j:j + 1] == "{" else self.end(j)
+        each = re.compile(r"\.(\w+)\(\s*$").search(blank, max(0, at - 40), at)
+        if name is None:
+            m = re.compile(r"(?:const|let|var|,)\s*([\w$]+)\s*=\s*$|([\w$]+)\s*:\s*$").search(blank, max(0, at - 80), at)
+            name = (m.group(1) or m.group(2)) if m else None
+        for n, (x, y) in enumerate(self.split(a, b)):
+            for q, way in self.names(x, y):
+                if each and each.group(1) in self._EACH:
+                    if n == 0:
+                        yield q, at, (at, till), (lambda dot=each.start(), way=way: self.go(self.elements(self.before(dot)), way))
+                elif name:
+                    yield q, at, (at, till), (lambda f=name, n=n, way=way: self.go(self.arguments(f, n), way))
+
+    def arguments(self, f, n):
+        """The n-th argument of every call of ``f`` in the file."""
+        out = []
+        for m in re.finditer(rf"(?<![\w$.]){re.escape(f)}\(", self.blank):
+            if re.search(r"function\s*\*?\s*$", self.blank[max(0, m.start() - 20):m.start()]):
+                continue
+            args = self.split(m.end(), _close(self.blank, m.end() - 1))
+            if n < len(args):
+                out += self.values(args[n])
+        return out
+
+    # --- values ---
+    def go(self, spans, way):
+        for kind, k in way:
+            spans = [v for s in spans for v in (self.item(s, k) if kind == "index" else self.key(s, k))]
+        return spans
+
+    def item(self, s, k):
+        if isinstance(s[0], tuple):  # an entry
+            return s[:1] if k == 0 else self.values(s[1]) if k == 1 else ()
+        a, b = self.trim(*s)
+        if self.blank[a:a + 1] != "[":
+            return []
+        parts = self.split(a + 1, _close(self.blank, a))
+        return self.values(parts[k]) if k < len(parts) else []
+
+    def fields(self, s):
+        """(key, the value's span, the key's own span) of an object literal; nothing for another value."""
+        if isinstance(s[0], tuple):
+            return
+        a, b = self.trim(*s)
+        if self.blank[a:a + 1] != "{":
+            return
+        for x, y in self.split(a + 1, _close(self.blank, a)):
+            m = re.compile(r"""([\w$]+|"[^"]*"|'[^']*')\s*(:?)""").match(self.code, x, y)
+            if m:
+                yield m.group(1).strip("\"'"), (m.end(), y) if m.group(2) else (x, y), m.span(1)
+
+    def key(self, s, k):
+        return [v for name, x, _ in self.fields(s) if name == k for v in self.values(x)]
+
+    def keys(self, x):
+        return [at for s in self.values(x) for _, _, at in self.fields(s)]
+
+    def elements(self, x):
+        """The elements an iterable can give: an array literal's, its pushes', ``Object.entries`` … of an object's."""
+        a, b = self.trim(*x)
+        m = re.compile(r"Object\.(keys|values|entries)\(").match(self.blank, a, b)
+        if m:
+            inner = (m.end(), _close(self.blank, m.end() - 1))
+            if m.group(1) == "keys":
+                return self.keys(inner)
+            pairs = [(at, v) for s in self.values(inner) for _, v, at in self.fields(s)]
+            return pairs if m.group(1) == "entries" else [w for _, v in pairs for w in self.values(v)]
+        m = re.compile(r"new Set\(").match(self.blank, a, b)
+        if m:
+            return self.elements((m.end(), _close(self.blank, m.end() - 1)))
+        out = []
+        for s in self.values((a, b)):
+            p = s[0]
+            if isinstance(p, int) and self.blank[p:p + 1] == "[":
+                for u, v in self.split(p + 1, _close(self.blank, p)):
+                    out += self.elements((u + 3, v)) if self.blank.startswith("...", u) else self.values((u, v))
+        m = self._ID.fullmatch(self.blank, a, b)
+        if m:
+            for q in re.finditer(rf"(?<![\w$.]){re.escape(m.group(0))}\.(?:push|unshift)\(", self.blank):
+                for u, v in self.split(q.end(), _close(self.blank, q.end() - 1)):
+                    out += self.elements((u + 3, v)) if self.blank.startswith("...", u) else self.values((u, v))
+        return out
+
+    def values(self, x):
+        """The spans of the literals (strings, arrays, objects) the expression ``x`` can be."""
+        if x in self._busy:
+            return []
+        self._busy.add(x)
+        try:
+            return self._values(*self.trim(*x))
+        finally:
+            self._busy.discard(x)
+
+    def _values(self, a, b):
+        blank = self.blank
+        while a < b and blank[a] == "(" and _close(blank, a) == b - 1:
+            a, b = self.trim(a + 1, b - 1)
+        if a >= b:
+            return []
+        flat, depth = [], 0  # the top-level characters
+        for j in range(a, b):
+            depth -= blank[j] in ")]}"
+            if depth == 0:
+                flat.append(j)
+            depth += blank[j] in "([{"
+        for op in ("||", "??"):
+            cut = next((j for j in flat if blank.startswith(op, j)), None)
+            if cut is not None:
+                return self.values((a, cut)) + self.values((cut + 2, b))
+        q = next((j for j in flat if blank[j] == "?" and blank[j + 1:j + 2] not in (".", "?")), None)
+        if q is not None:
+            depth = 0
+            for j in [j for j in flat if j > q]:
+                depth += blank[j] == "?" and blank[j + 1:j + 2] != "."
+                if blank[j] == ":":
+                    if depth == 0:
+                        return self.values((q + 1, j)) + self.values((j + 1, b))
+                    depth -= 1
+            return []
+        if blank[a] in "[{" and _close(blank, a) == b - 1 or _LIT.match(self.code[a:b]):
+            return [(a, b)]
+        m = self._ID.fullmatch(blank, a, b)
+        if m:
+            return self.named(m.group(0), a)
+        if blank[b - 1] == "]" and self.open_.get(b - 1, a) > a:  # X[i]
+            o, base = self.open_[b - 1], []
+            for s in self.values((a, o)):
+                n = self.trim(o + 1, b - 1)
+                if blank[n[0]:n[1]].isdigit():
+                    base += self.item(s, int(blank[n[0]:n[1]]))
+                else:
+                    base += self.elements(s) + [w for _, v, _ in self.fields(s) for w in self.values(v)]
+            return base
+        m = re.compile(r"\??\.([A-Za-z_$][\w$]*)$").search(blank, a, b)
+        if m and self._flat(a, m.start()):
+            return [v for s in self.values((a, m.start())) for v in self.key(s, m.group(1))]
+        return []
+
+    def named(self, name, at):
+        """What the name read at ``at`` can be: its innermost declaration's value, and what is assigned to it later."""
+        here = [(d, scope or self.scope(d), src) for d, scope, src in self.binds.get(name, ())]
+        here = [q for q in here if q[1][0] <= at <= q[1][1]]
+        if not here:
+            return []
+        d, scope, src = max(here, key=lambda q: (q[1][0], q[0]))
+        out = list(src())
+        for m in re.compile(rf"(?<![\w$.]){re.escape(name)}\s*=(?![=>])").finditer(self.blank, *scope):
+            if not re.search(r"(?:const|let|var|,)\s*$", self.blank[max(0, m.start() - 12):m.start()]):
+                out += self.values((m.end(), self.end(m.end())))
+        return out
+
+
+def carried_units_js(path: Path, units: set[str]) -> list[tuple[int, str]]:
+    """(line of the literal, msgid) of every plain string literal, or key of an object, that is a unit's msgid and reaches
+    a ``t(…)`` outside a unit's place through the file's own names (``_Flow``), without the marker ``i18n-unit:`` in a
+    comment on the literal's line or the call's. ``t(unit)``, ``t(x.unit)`` and the like are a unit's place."""
+    text = Path(path).read_text(encoding="utf-8")
+    code = strip_js_comments(text)
+    if not any(f'"{u}"' in code or f"'{u}'" in code or re.search(rf"[{{,]\s*{re.escape(u)}\s*:", code) for u in units):
+        return []
+    flow, src, bare = _Flow(code), text.splitlines(), code.splitlines()
+
+    def marked(at):
+        ln = code.count("\n", 0, at)
+        return UNIT_MARK in src[ln] and UNIT_MARK not in bare[ln]
+    reached = []
+    for m in _CALL_T.finditer(flow.blank):
+        o = m.end() - 1
+        a, b = flow.split(m.end(), _close(flow.blank, o))[0]
+        if _LIT.match(code[a:b]) or _UNIT_NAME.search(flow.blank[a:b]):
+            continue
+        before = code[max(0, m.start() - 200):m.start()]
+        if not (marked(m.start()) or _UNIT_PLACE.search(before) or _FACTOR.search(before)):
+            reached += flow.values((a, b))
+    for m in re.finditer(r"\.(?:map|flatMap)\(\s*t\s*\)", flow.blank):
+        if not marked(m.start()):
+            reached += flow.elements(flow.before(m.start()))
+    out = set()
+    for a, b in reached:
+        if isinstance(a, tuple):
+            continue
+        lit = _LIT.match(code[a:b])
+        s = _unescape_js(next(g for g in lit.groups() if g is not None)) if lit else code[a:b]
+        if s in units and not marked(a):
+            out.add((code.count("\n", 0, a) + 1, s))
+    return sorted(out)
+
+
+def renamed_t(path: Path) -> list[int]:
+    """The lines that import the translator ``t`` under another name (``import { t as tr } from ".../i18n.js"``), which
+    the tools of this file would not follow."""
+    text = Path(path).read_text(encoding="utf-8")
+    code = strip_js_comments(text) if re.search(r"\bt\s+as\s", text) else ""
+    return [code.count("\n", 0, m.start()) + 1
+            for m in re.finditer(r'import\s*\{[^}]*\bt\s+as\s+\w[^}]*\}\s*from\s*["\'][^"\']*i18n\.js["\']', code)]
+
+
+def unit_labels_py(path: Path, units: set[str]) -> list[tuple[int, str]]:
+    """(line, msgid) of every unit's msgid (``T("U")`` or the plain string, which the player looks up as well) given as a
+    label in Python: the value of a key or a keyword of ``_LABEL_KEYS`` (also each text of a list there), the second
+    argument of ``Param`` and of a check (``_check``, ``check``); of ``_AS_GIVEN_KEYS`` a ``T("U")`` only."""
+    tree, consts, _ = _py_tree(path)
+
+    def called(node):
+        return getattr(node.func, "id", getattr(node.func, "attr", None)) if isinstance(node, ast.Call) else None
+
+    def ids(node, plain=True):
+        if isinstance(node, (ast.List, ast.Tuple)):  # a list of names (not a row that holds a number too)
+            texts = all(called(x) == "T" or _literals(x, consts) is not None for x in node.elts)
+            return [q for x in node.elts for q in ids(x, plain)] if texts else []
+        if called(node) == "T" and node.args:
+            node = node.args[0]
+        elif not plain:
+            return []
+        return [(node.lineno, s) for s in _literals(node, consts) or [] if s in units]
+    out = []
+    for node in ast.walk(tree):
+        pairs = []
+        if isinstance(node, ast.Dict):
+            pairs = [(_const_str(k), v) for k, v in zip(node.keys, node.values) if k is not None]
+        elif isinstance(node, ast.Call):
+            pairs = [(k.arg, k.value) for k in node.keywords]
+            if called(node) in ("Param", "_check", "check") and len(node.args) > 1:
+                out += ids(node.args[1], plain=called(node) == "Param")
+        for k, v in pairs:
+            if k in _LABEL_KEYS or k in _AS_GIVEN_KEYS:
+                out += ids(v, plain=k in _LABEL_KEYS)
+    return sorted(set(out))
 
 
 class _HTMLMsgids(HTMLParser):

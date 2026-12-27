@@ -550,15 +550,16 @@ export function createView(ctx) {
           const proj = (vx, vy, vz) => { const q = map.P(vx, vy, vz), o = map.P(0, 0, 0); return [(q[0] - o[0]) / map.k, (q[1] - o[1]) / map.k]; };
           const wv = proj(0, -header.weight, 0);
           arrow(g, bp, wv[0] * sf, wv[1] * sf, COLORS.g, 2.2);
-          label(g, t("mg"), bp[0] + 6, bp[1] + header.weight * sf * CE, { color: COLORS.g, size: 12 });
+          // a quantity's symbol is no word: drawn as it is, never through t() (the msgid "T" is the tesla, «Тл»)
+          label(g, "mg", bp[0] + 6, bp[1] + header.weight * sf * CE, { color: COLORS.g, size: 12 });
           if (!flying && f.T) {
             const u = [-f.x / rr, -f.y / rr, -f.z / rr], tv = proj(u[0] * f.T, u[1] * f.T, u[2] * f.T);
             arrow(g, bp, tv[0] * sf, tv[1] * sf, COLORS.T, 2.2);
-            label(g, t("T"), bp[0] + tv[0] * sf + 6, bp[1] + tv[1] * sf, { color: COLORS.T, size: 12 });
+            label(g, "T", bp[0] + tv[0] * sf + 6, bp[1] + tv[1] * sf, { color: COLORS.T, size: 12 });
           }
           const mass = header.ball ? header.ball.m : 0, av = proj(mass * f.ax, mass * f.ay, mass * f.az);
           arrow(g, bp, av[0] * sf, av[1] * sf, COLORS.ma, 2.2);
-          label(g, t("ma"), bp[0] + av[0] * sf + 6, bp[1] + av[1] * sf + 12, { color: COLORS.ma, size: 12 });
+          label(g, "ma", bp[0] + av[0] * sf + 6, bp[1] + av[1] * sf + 12, { color: COLORS.ma, size: 12 });
           label(g, t("forces: {n} N = 50 px", { n: num(header.weight, 3) }), 10, 34, { color: muted(), size: 12 });
         }
       }

@@ -252,7 +252,7 @@ export function createView(ctx) {
       shown = frame;
       const readings = Object.fromEntries(Object.entries(frame.readings || {}).map(([k, v]) => [k, localReading(v)]));
       const circ = frame.circuit || { i: {}, v: {} };
-      sch.setState({ i: circ.i || {}, v: circ.v || {}, lamps: {}, switches: {}, blown: {}, readings, bodies: frame.bodies || {} });
+      sch.setState({ i: circ.i || {}, v: circ.v || {}, lamps: {}, switches: {}, blown: {}, readings, bodies: frame.bodies });
       if (scope) scope.render(circ.t ?? tt);
       center.__circuit = { t: circ.t, meas: frame.meas, scope: scope ? scope.info() : null, kind };
       center.__shown = { header, frame };  // (what is drawn now, for tests/s31_screens.mjs on every screen)

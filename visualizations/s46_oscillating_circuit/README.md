@@ -59,7 +59,7 @@ moment the current peaks, and beside them the resonance curve: the rms current a
 one shown.
 
 ### Explore «Transformer» (120 points: primary 562 18, 13, 14 × secondary 562 18, 13, 14, 15 × yoke on or removed ×
-open, 100 Ω, 10 Ω, 1 Ω, a short)
+left open, 100 Ω, 10 Ω, 1 Ω, a short)
 
 A 50 Hz sweep in the periodic steady state: the windings' voltages on the scope, U₁, U₂, I₁, I₂, U₂/U₁ against N₂/N₁,
 I₁/I₂, the magnetising current (the core's mmf over N₁), the core's flux density, the losses (copper, hysteresis, eddy
@@ -178,7 +178,7 @@ R-S4c P3 found LD's own version, which the owner chose.
 2. **The period of free oscillations** (an axis over the ring's peaks: the scope's cursors on peak n and n + 1, as the
    TDS2000B manual's «Measuring Ring Frequency», and on peak n and n + 5 for Δt over five periods; 0.1 … 10 µF × no
    core or the closed core × 2 or 10 V: 28 points).
-3. **A transformer's ratio** (AQA 3.7.5.6; the yoke on; primary × secondary × open, 100, 10, 1 Ω × the primary's
+3. **A transformer's ratio** (AQA 3.7.5.6; the yoke on; primary × secondary × left open, 100, 10, 1 Ω × the primary's
    voltmeter at the coil's sockets or at the supply's: 96 points). Instruments: two 87V on AC volts, the coils' printed
    turns.
 4. **A transformer's currents** (the same bench under load, 100, 10, 1 Ω, with an 87V on AC amperes, A input, in each

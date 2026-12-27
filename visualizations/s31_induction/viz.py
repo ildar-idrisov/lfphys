@@ -421,7 +421,7 @@ VIZ = {
                    {"system": "AP2", "unit": 12}, {"system": "IB-2025", "topic": "D.4"},
                    {"system": "AQA-7408", "section": "3.7.5.4"}],
     # mutual (design §1.1, §9 Q7): the coil of the oscillating circuit; the damped swing
-    "related": ["s46_oscillating_circuit", "s12_oscillations"],
+    "related": ["s46_oscillating_circuit", "s12_oscillations", "s29_magnetic_field", "s30_ampere_force"],
     "recordings": [
         {"id": "faraday", "preset": "faraday", "seconds": 20, "fps": 20, "speed": 0.5, "seed": 1, "poster": 4,
          "quantize": {"scope.s": "u16:col"},

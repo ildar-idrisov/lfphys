@@ -250,7 +250,8 @@ beforehand: the recordings and the **atlases** (the world's own runs at every gr
 `s03_projectile` (all three) and `u32_double_slit` (Watch and Explore); the other demonstrations keep the full player
 and get their screens batch by batch. The tab is part of the address, so a link opens the same screen; switching tabs
 keeps each screen's state. **"How we know this is right"** in the top bar (under ☰ on a phone) opens one drawer with the
-checks of what is shown against the accepted formulas, "Physics of this world", the events and the passport (where the
+checks of what is shown against the accepted formulas, the world's simplifications and assumptions, "Physics of this
+world", the events and the passport (where the
 data came from: the atlas's key, the code, the seed, the point). On a phone (390 px) the page is one column: the
 picture stays at the top while the controls scroll under it, the time bar stays at the bottom, and in Lab work
 "Measure" and the stopwatch's "⏱ Stop" stay just above it. The keys: Space (▶ / ❚❚), ← / → (a step) and Home work as

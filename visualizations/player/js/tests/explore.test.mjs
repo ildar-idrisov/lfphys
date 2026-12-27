@@ -11,7 +11,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { setCatalogue } from "../i18n.js";
-import { barPlan, foldsExplore, foldText, log10Text, measText, pointCsv } from "../explore.js";
+import { barPlan, foldsExplore, foldSize, foldText, log10Text, measText, pointCsv } from "../explore.js";
 
 const W = (k) => ({ id: `w${k}`, kind: "watch" }), E = (k, label) => ({ id: `e${k}`, kind: "explore", label: label || { $t: "Explore" } });
 const L = (k) => ({ id: `l${k}`, kind: "lab" });
@@ -96,6 +96,15 @@ test("F3-1: an option of the select names its screen: «Explore: Boundary», the
   assert.equal(foldText(E(1)), "Исследование");  // i18n-ok
   assert.equal(foldText(E(1, { $t: "Boundary" }), true), "Граница");  // i18n-ok
   setCatalogue("en", {});
+});
+
+test("AB3 S30 (s6): a name longer than the select's room is set smaller until it fits, never under 12 px", () => {
+  assert.equal(foldSize(81, 149, 14), 14);   // «◎ Резонанс»: fits
+  assert.equal(foldSize(149, 149, 14), 14);
+  const px = foldSize(169, 149, 14);         // «◎ Свободные колебания» at 390 px
+  assert.equal(px, 12.3); assert.ok((169 * px) / 14 <= 149);
+  assert.equal(foldSize(300, 149, 14), 12);  // the ellipsis stays
+  assert.equal(foldSize(100, 0, 14), 14);    // not laid out yet
 });
 
 test("F3-2: a logarithm's readout is written «10^−149.9», in the language's decimal sign, with no group separator", () => {

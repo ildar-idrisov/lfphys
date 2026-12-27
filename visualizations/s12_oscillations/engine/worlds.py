@@ -215,8 +215,8 @@ class PendulumWorld(_Base):
                 {"id": "d_bob", "label": T("Bob's diameter"), "unit": "mm"}]
         ttl = {"bobs": T("The pendulum: a steel and a wooden bob side by side"),
                "amplitudes": T("The pendulum: three amplitudes side by side")}.get(
-                   self.mode, T("The pendulum: {bob} on {L} m of thread", bob=BOB_TEXT[self.specs[0][0]],
-                                L=f"{self.Lth:g}"))
+                   self.mode, T("The pendulum: {bob} on {L:g} m of thread", bob=BOB_TEXT[self.specs[0][0]],
+                                L=self.Lth))
         h = {"title": ttl,
              "text": T("A bob hangs on a thread from a fixed pivot and is released from rest. Its swing is computed in "
                        "this run by the engine: the bob a sphere turning with the thread about the pivot, the gravity "
@@ -507,7 +507,7 @@ class SpringWorld(_Base):
                 {"id": "F_end", "label": T("Force on the spring's end"), "unit": "N"},
                 {"id": "m_load", "label": T("Mass hung"), "unit": "g"},
                 {"id": "m_spring", "label": T("Spring's own mass"), "unit": "g"}]
-        h = {"title": T("A mass on a spring: {s}, {m} g", s=SPRING_TEXT[self.sid], m=f"{1e3 * self.m:g}"),
+        h = {"title": T("A mass on a spring: {s}, {m:g} g", s=SPRING_TEXT[self.sid], m=1e3 * self.m),
              "text": T("A mass hangs on one of LD's helical springs; pulled down and released, it oscillates. The "
                        "motion is computed in this run by the engine from the coil's own modes: the spring has its "
                        "own mass, the maker's max. load is a limit, and a run in which the spring's tension would fall "
@@ -770,8 +770,8 @@ class ResonanceWorld(_Forced):
                 {"id": "Y", "label": T("Drive's amplitude"), "unit": "mm"},
                 {"id": "f_peak", "label": T("Resonance (harmonic balance)"), "unit": "Hz"},
                 {"id": "Q", "label": T("Q_eff = f / width")}]
-        h = {"title": T("Forced oscillations: LD 352 07 with 100 g and {d}, driven by {y} mm",
-                        d=DAMPER_TEXT[self.damper], y=f"{1e3 * self.Y:g}"),
+        h = {"title": T("Forced oscillations: LD 352 07 with 100 g and {d}, driven by {y:g} mm",
+                        d=DAMPER_TEXT[self.damper], y=1e3 * self.Y),
              "text": T("A motor's eccentric moves the spring's support up and down by Y·cos ωt. At each frequency the "
                        "steady state is computed in this run by the engine: the coil's modes integrated in time from "
                        "the harmonic-balance state over {n} periods, with the disc's drag, its added mass and the "
@@ -896,7 +896,7 @@ class DrivenWorld(_Forced):
                 {"id": "X_hb", "label": T("Steady amplitude by harmonic balance"), "unit": "mm"},
                 {"id": "Y", "label": T("Drive's amplitude"), "unit": "mm"}]
         zmax = float(max(np.max(np.abs(self.z)), np.max(np.abs(self.y))))
-        h = {"title": T("Forced oscillations in time: {d}, {f} Hz", d=DAMPER_TEXT[self.damper], f=f"{self.f:g}"),
+        h = {"title": T("Forced oscillations in time: {d}, {f:g} Hz", d=DAMPER_TEXT[self.damper], f=self.f),
              "text": T("The motor is switched on at one frequency with the mass at rest: the swing builds up until the "
                        "disc's drag takes as much energy each period as the motor gives. Computed in this run by the "
                        "engine from the coil's modes."),

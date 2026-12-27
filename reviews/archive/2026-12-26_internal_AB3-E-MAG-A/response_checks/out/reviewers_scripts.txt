@@ -1,0 +1,47 @@
+=== the review's t5b_stall.py
+cyl False {'magnet': 119, 'length': 1} s 0.6 max points 81 stalled 0 []
+cyl True {'closed': 112, 'length': 8} s 1.3 max points 110 stalled 0 []
+box False {'magnet': 118, 'length': 2} s 1.1 max points 80 stalled 0 []
+box True {'closed': 108, 'length': 12} s 1.7 max points 155 stalled 0 []
+ring False {'length': 4, 'magnet': 116} s 2.1 max points 87 stalled 0 []
+ring True {'length': 8, 'closed': 112} s 4.7 max points 151 stalled 0 []
+sphere False {'magnet': 118, 'length': 2} s 0.2 max points 86 stalled 0 []
+sphere True {'closed': 102, 'length': 18} s 0.3 max points 148 stalled 0 []
+disc False {'length': 12, 'magnet': 108} s 2.5 max points 93 stalled 0 []
+disc True {'closed': 94, 'length': 26} s 2.4 max points 140 stalled 0 []
+diam False {'magnet': 116, 'length': 4} s 1.9 max points 88 stalled 0 []
+diam True {'length': 34, 'closed': 86} s 4.0 max points 170 stalled 0 []
+pair False {'magnet': 120} s 0.9 max points 58 stalled 0 []
+pair True {'length': 98, 'closed': 22} s 12.1 max points 900 stalled 0 []
+=== the review's t5c_graze.py
+max_steps 200 magnet magnet 16 0.2 s x0-side 1.1689546726423306e-10 z 0.0026367078043222285
+max_steps 1000 magnet magnet 16 0.1 s x0-side 1.1689546726423306e-10 z 0.0026367078043222285
+angle to the surface at the end, deg 10.0365028151753
+cylinder 20x30 off 5e-05 stalled lines 0 of 99; seeds z/h [] 0.6 s
+cylinder 20x30 off 0.0001 stalled lines 0 of 99; seeds z/h [] 0.7 s
+cylinder 20x30 off 0.0002 stalled lines 0 of 99; seeds z/h [] 0.5 s
+cylinder 20x30 off 0.0005 stalled lines 0 of 99; seeds z/h [] 0.6 s
+cylinder 20x30 off 0.001 stalled lines 0 of 99; seeds z/h [] 0.5 s
+bar 15x5x60 off 5e-05 stalled lines 0 of 99; seeds z/h [] 0.5 s
+bar 15x5x60 off 0.0001 stalled lines 0 of 99; seeds z/h [] 0.5 s
+bar 15x5x60 off 0.0002 stalled lines 0 of 99; seeds z/h [] 0.5 s
+bar 15x5x60 off 0.0005 stalled lines 0 of 99; seeds z/h [] 0.6 s
+bar 15x5x60 off 0.001 stalled lines 0 of 99; seeds z/h [] 0.5 s
+=== the review's t7_maps.py
+cubic map of harmonic polynomials, 8 parities x 2 starts, posed: max error 7.331882823232488e-15
+562 14, 1 A, square turns, 85 / 95 mm from the middle, mT: 0.5291389667974475 0.37840335658261387
+a 2 m wire through a plate 0.1 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 0.3 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 1.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 2.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 3.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 5.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+a 2 m wire through a plate 10.0 mm thick, 40 places: accepted by force_on_current 0, by force_on_magnet 0
+magnet 3.0 x 3.0 mm wholly in the copper of 562 14: accepted 0 of 100
+magnet 5.0 x 5.0 mm wholly in the copper of 562 14: accepted 0 of 100
+magnet 8.0 x 8.0 mm wholly in the copper of 562 14: accepted 0 of 100
+=== the review's t9_meet.py
+magnet 3 x 3 mm: wholly in the copper of 562 14, not seen 0 of 300; centred on the sheet of a coil 80 x 200 mm, not seen 0 of 300
+magnet 5 x 5 mm: wholly in the copper of 562 14, not seen 0 of 300; centred on the sheet of a coil 80 x 200 mm, not seen 0 of 300
+magnet 8 x 8 mm: wholly in the copper of 562 14, not seen 0 of 300; centred on the sheet of a coil 80 x 200 mm, not seen 0 of 300
+sheet through the middle of a magnet 3 x 3 mm: [0.03821419 0.01181845 0.0075    ]

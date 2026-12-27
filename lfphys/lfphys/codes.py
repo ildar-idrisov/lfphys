@@ -81,6 +81,15 @@ CODES: dict[str, str] = {
     "rays.radius_small": "a surface does not reach its clear semi-diameter (a sphere's |R| not above it)",
     "rays.overlap": "surfaces of a system cross or are out of order within their common clear aperture",
     "rays.no_light": "no ray reaches the surface that rays are to be aimed at",
+    "rays.torus_radius": "a torus's (a bent tube's) major radius does not exceed the tube's radius",
+    # light guides (core.optics.light_guide)
+    "guide.bad_input": "a light guide's geometry, sections, launch or stations are out of their ranges",
+    "guide.index": "a light guide's cladding has no lower index than its core (no total reflection)",
+    "guide.bend_radius": "a guide's bend is tighter than the cladding's radius",
+    "guide.few_modes": "ray optics does not hold in a guide: V = 2 pi a NA/lambda below 100",
+    # refraction at a flat boundary (theories.approx.ray_optics)
+    "refraction.bad_input": "an index, a depth or an angle of incidence at a flat boundary is out of its range",
+    "refraction.total_reflection": "no refracted ray at a flat boundary: the light is totally reflected",
     # the lens bench's glasses (core.optics.rays.ModelGlass, EX3 E-L4)
     "glass.model_parameters": "a model glass's n_d, nu_d, Delta P_gF or tau_i(10 mm) outside the stated physical "
                               "range, or a dispersion that is not normal over 400-700 nm",
@@ -148,14 +157,21 @@ CODES: dict[str, str] = {
     "data.out_of_range": "a material property asked outside the range of its measured data (copper, tungsten, N87; "
                          "EX4: ISOTAN, CuZn37, air and its convection correlations, the E91 cell, the parts of "
                          "theories.models.circuit_parts)",
+    "data.bad_magnet": "an unknown magnet material, or printed values that do not make a demagnetisation curve "
+                       "(core.data_alloys; AB3 E-MAG-B)",
     "hysteresis.no_convergence": "the inverse hysteresis model (H from B) did not converge (theories.models.iron_core)",
+    "gapped_core.no_factor": "the pull of a gapped core asked at a gap, a frame or a flux density for which the 3-D solver's "
+                             "table holds no factor (theories.models.iron_core.GappedCore; AB3 E-MAG-B)",
     # 3-D magnetostatics (core.em.magnetostatics; EX4 E-B)
     "magnetostatics.bad_input": "a magnetostatic grid, region, winding, material or boundary that is not admissible",
     "magnetostatics.grid_too_large": "a magnetostatic grid with more nodes than the limit (memory)",
     "magnetostatics.no_convergence": "the magnetostatic solver (Newton or its linear solver) did not converge",
+    "magnetostatics.outside_grid": "the field asked at a point outside the solved grid (it is not extrapolated; AB3 E-MAG-B)",
     # electrical instruments (theories.models.instruments_electric; EX3 E-M)
     "instrument.bad_setting": "an instrument's setting, range, terminal or part outside what its manual allows, or a "
                               "reading asked outside the computed signal",
+    "instrument.overload": "a load beyond the instrument's range that it cannot show (a balance; AB3 E-MAG-B)",
+    "instrument.lifted": "a force lifts the weighed body off the balance's pan (AB3 E-MAG-B)",
     # photon detectors and Bell statistics (theories.models.photodetector, tools.bell_stats)
     "detector.bad_window": "a detection window, a trial or a blind time that is not finite and positive (the blind time "
                            "non-negative)",
@@ -318,6 +334,39 @@ CODES: dict[str, str] = {
     "md.refused": "an addition refused because a force would become infinite",
     "md.potential": "a potential's parameter is not admissible",
     "md.bond_broke": "a FENE bond stretched to its maximum length (the bond broke)",
+    # charges in fields, a motor, a clamped wire (AB3 S30, core.em.charge_orbit, theories.approx.dc_motor,
+    # theories.approx.clamped_wire)
+    "charge_orbit.bad_input": "a charge, a mass, a voltage, a surface or a run's setting outside the solver's domain",
+    "charge_orbit.start_inside": "the path starts inside a solid body (a coil's winding) or on its surface going in",
+    "charge_orbit.field": "a field without a finite value on the charge's path",
+    "charge_orbit.max_steps": "the path was not finished within the allowed number of steps",
+    "motor.bad_input": "a motor's, a load's, a coil's or a run's parameter is out of range",
+    "motor.sheet_inconsistent": "a data sheet's printed numbers do not fit one motor line within 10 %, or exclude its loss model",
+    "motor.thread_jerk": "a loose thread is pulled taut: the jerk on the weight is not modelled",
+    "motor.max_events": "the coil changed its state (contact, rest, sense) too many times",
+    "clamped_wire.bad_input": "a wire's size, stiffness, load or strain is out of range",
+    "clamped_wire.large_bow": "the bow exceeds a tenth of the span: the small-slope beam does not hold",
+    "clamped_wire.no_solution": "the wire's equilibrium was not found",
+    # sources of a magnetic field, forces, field lines, the Earth's field (core.em.magnetic_field, geomagnetic; AB3 E-MAG)
+    "magnetics.bad_input": "a value of a magnetic set-up (a source, a table, a force, a field line, seeds) is not admissible",
+    "magnetics.on_current": "a field point on a filament, inside a wire, on a current sheet or on a magnet's side or edge",
+    "magnetics.inside_magnet": "a body whose force is asked overlaps a source of the field",
+    "magnetics.outside_map": "a field point outside a solved table or outside the ball of a series",
+    "magnetics.null_point": "a field line starts at or runs into a place where B vanishes",
+    "magnetics.no_convergence": "the integral of a force or of a flux does not settle to the tolerance asked",
+    "geomagnetic.bad_input": "a latitude, longitude, height or direction that is not admissible",
+    "geomagnetic.changed_file": "the geomagnetic model's file of coefficients is not the published one",
+    "geomagnetic.outside_epoch": "a date outside the years for which the geomagnetic model was made",
+    # magnets with their curve, the compass needle, iron filings (theories.models.permanent_magnet, magnetic_needle,
+    # iron_filings; AB3 E-MAG-C)
+    "permanent_magnet.bad_input": "a magnet's material, bar, cells, stored description or outer field that is not admissible",
+    "permanent_magnet.not_settled": "a state asked of a bar that is still in its magnetiser",
+    "permanent_magnet.off_curve": "a magnet's cell in a field beyond the end of its material's demagnetisation curve",
+    "permanent_magnet.no_convergence": "no equilibrium of the magnets was found, or the force on one does not settle",
+    "needle.bad_input": "a compass needle, its pivot, its field or its run that is not admissible",
+    "needle.no_convergence": "a needle's torque (a wire or a magnet too near its ends) or its swing does not settle",
+    "filings.bad_input": "a filing, a card or its taps that are not admissible",
+    "filings.no_room": "wires and magnets leave no room for the filings on the card",
 }
 
 

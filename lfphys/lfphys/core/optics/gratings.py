@@ -53,25 +53,53 @@ sum R - sum T is the absorbed fraction (into an absorbing exit medium T of an or
 interface, evanescent orders included, as ``interfaces``). The truncated system is also reciprocal when the
 reciprocal run takes the mirrored set of orders (``orders`` as a window (lo, hi)).
 
-**The window of orders.** ``orders`` is M (the orders -M..M) or a window (lo, hi); by default (``None``) the window
-holds every order that propagates in the incidence medium, the exit medium or any layer's media (by the largest
-Re n) and 20 more on each side. A window that leaves out an order propagating in the incidence or the exit medium is
-refused (its efficiency would be missing while the energy still balances), so ``order`` is 0 outside the window only
-for orders that do not propagate there.
+**The window of orders.** ``orders`` is M (the orders -M..M) or a window (lo, hi), taken as given. A window that leaves
+out an order propagating in the incidence or the exit medium is refused (its efficiency would be missing while the
+energy still balances), so ``order`` is 0 outside the window only for orders that do not propagate there. By default
+(``None``) the window is widened until its own estimate of the error meets a tolerance. The first try holds every order
+that propagates in the incidence medium, the exit medium or any layer's media (by the largest Re n) and ``MARGIN`` = 20
+more on each side; it is compared with narrower ones, and while the estimate is above ``tol`` (``TOLERANCE`` = 2e-3 of
+the incident flux, for every efficiency) the next window holds half as many orders again, the last ``MAX_ORDERS`` = 401
+(400 where the first try holds an even number). A result at that cap (or whose first try already holds nearly as many)
+that misses the tolerance is returned with ``converged`` False and its estimate in ``truncation``: it is for the caller
+to look at.
 
-**Error.** The truncation (N orders) is the method's only approximation for a lamellar layer; ``estimate=True``
-returns the largest change of an efficiency when the window is shrunk to about 3/4 (an estimate, not a bound; nan for
-a window of fewer than five orders). Measured (``tests/test_gratings.py``, ``sources/gratings_2026-12-22.md``): a
-dielectric lamellar grating (d = 1, lambda = 0.6, n = 1.5, depth 0.6) to 2.1e-5 (s) and 3.6e-5 (p) at 41 orders,
-2.6e-6 and 7.2e-6 at 81; a metal lamellar grating in p light with the inverse rule as 1/N (Granet's gold-like
-benchmark: 1.7e-3 at 81 orders, 6.3e-4 at 161, 1.6e-4 at 501), while Laurent's rule is still 2e-2 off at 161; the
-same grating in s light (its -1st order in the Littrow mounting) to 2.2e-5 at 241 orders; a sliced profile converges
-in the number of slices too (a dielectric sinusoid in s light about as slices^-1.5: 2.6e-3, 9.4e-4, 3.4e-4 at 10,
-20, 40). **A metal profile sliced into layers converges slowly in N in p light**, the more slowly the more slices:
-Maystre & Popov's aluminium sinusoid at 300 nm with 40 slices gives rho_-1 0.4187 and the reflected sum 0.8902 at 121
-orders (off by 0.013 and 0.06 from the integral method's 0.4320 and 0.9518), 0.4316 and 0.9477 at 1001 (4e-4 and
-4e-3), seconds to minutes per point; ``estimate`` flags it (2.2e-2 at 121 orders); in s light the same profile agrees
-to 1e-4 at 121 orders.
+The estimate: the change of an efficiency from a window of N' orders to one of N, turned into the error left at N by
+the law N^-k, change / ((N / N')^k - 1), k = 1 in p light (metals) and 2 in s light, the slowest measured; the largest
+over all orders and over several narrower windows (``LOOK_BACK``). Several and not one: a metal's efficiencies in p light
+swing about their limit with the window, so that one change can be small by accident (S38's aluminium lines at the orders
+-80..80: a change up to 15 times below the error). In p light with an index that absorbs (Im n above ``ABSORBING`` =
+1e-2, in the layers or below them) the first try is compared with three windows (7, 9 and 14 orders beyond the
+propagating ones), a later one with the four before it, and the estimate is 1.5 times the largest: a swing sin(pi f m +
+phase) / N with the outermost order m, f the ridges' share of the period (a model, not derived), can hide beside a
+single window at most fills, beside the three hardly anywhere (tests; review AB3-E-FIX F-1). Elsewhere the first try is
+compared with one window (9 orders), a later one with two. **An estimate, not a bound.** A structure without blocks has
+no truncation error and is solved once.
+
+**Error.** The truncation (N orders) is the method's only approximation for a lamellar layer. The default window
+against explicit windows of 601 orders, on 460 random gratings (metals and dielectrics by round indices, fills
+0.02-0.98, periods 0.4-5 wavelengths; ``sources/gratings_2026-12-22.md`` §4.8): 383 came back converged, one of them
+with an error above the tolerance (3.3e-3 at an estimate of 1.9e-3: gold in p light, fill 0.857); 77, every one with a
+metal in p light, ended at the cap unconverged, 15 of them with an error above the tolerance (up to 3.8e-2), the
+others within it. On 131 chosen ones (S38's aluminium lines, sinusoids and steps, dielectric and silicon lamellar
+gratings, gold and aluminium ones) the error left is at most 5.8e-4 in p light and 1.9e-3 in s light (four of the
+aluminium lines at the cap, unconverged by a cautious estimate). With 20 orders beyond the propagating ones and no
+more (the default until 2026-12-26) S38's aluminium lines were up to 9.9e-3 off in p light and Granet's grating
+4.6e-3; where that window is enough, as for the dielectric reliefs, the result is the same bit for bit and takes about
+1.5 times as long; a metal in p light takes 100 to 401 orders and up to a few seconds.
+With explicit ``orders``, ``estimate=True`` returns the largest change of an efficiency when the window is shrunk to
+about 3/4 (a change, not the error it leaves, which it may understate several times; nan for a window of fewer than
+five orders). Measured (``tests/test_gratings.py``, ``sources/gratings_2026-12-22.md``): a dielectric lamellar grating
+(d = 1, lambda = 0.6, n = 1.5, depth 0.6) to 2.1e-5 (s) and 3.6e-5 (p) at 41 orders, 2.6e-6 and 7.2e-6 at 81; a metal
+lamellar grating in p light with the inverse rule as 1/N (Granet's gold-like benchmark: 1.7e-3 at 81 orders, 6.3e-4 at
+161, 1.6e-4 at 501), while Laurent's rule is still 2e-2 off at 161; the same grating in s light (its -1st order in the
+Littrow mounting) to 2.2e-5 at 241 orders; a sliced profile converges in the number of slices too (a dielectric
+sinusoid in s light about as slices^-1.5: 2.6e-3, 9.4e-4, 3.4e-4 at 10, 20, 40). **A metal profile sliced into layers
+converges slowly in N in p light**, the more slowly the more slices: Maystre & Popov's aluminium sinusoid at 300 nm
+with 40 slices gives rho_-1 0.4187 and the reflected sum 0.8902 at 121 orders (off by 0.013 and 0.06 from the integral
+method's 0.4320 and 0.9518), 0.4316 and 0.9477 at 1001 (4e-4 and 4e-3), seconds to minutes per point; ``estimate``
+flags it (2.2e-2 at 121 orders), and the default window ends at its cap unconverged (0.4281 with 40 slices at 401
+orders, the estimate 1.9e-2); in s light the same profile agrees to 1e-4 at 121 orders.
 
 **Rayleigh anomalies.** When an order grazes exactly in the incidence or the exit medium (beta = 0 there, |beta| /
 |n| below ``GRAZING``) the efficiencies are continuous (a square-root cusp in the wavelength or the angle, the
@@ -107,8 +135,12 @@ ABOUT = {
                   "of incidence normal to the grooves (no conical mounting); the incidence medium lossless; the "
                   "truncation to N Fourier orders is the method's error, and the energy balance holds at any "
                   "truncation, so it is no check of it (a lamellar dielectric grating to 2e-5 in s and 4e-5 in p "
-                  "light at 41 orders; a metal lamellar grating in p light as 1/N: 6e-4 at 161 orders); a profile "
-                  "that varies with depth is a staircase of layers whose error falls with their number; a metal "
+                  "light at 41 orders; a metal lamellar grating in p light as 1/N: 6e-4 at 161 orders); by default "
+                  "the window of orders is widened until the estimated error of every efficiency is at most 2e-3 of "
+                  "the incident light, or up to 401 orders, and a result that misses this says so (converged: "
+                  "False, with its estimate); the estimate is not a bound (of 383 random gratings reported as "
+                  "converged one, of gold in p light, was 3.3e-3 off); a window given explicitly is taken as it is; "
+                  "a profile that varies with depth is a staircase of layers whose error falls with their number; a metal "
                   "profile in p light converges slowly in N, the more slowly the more slices (an aluminium sinusoid "
                   "with 40 slices off by 0.013 in an order's efficiency and 0.06 in the reflected sum at 121 orders, "
                   "by 4e-4 and 4e-3 at 1001); at a Rayleigh anomaly (an order grazing exactly in the incidence or "
@@ -134,8 +166,19 @@ GRAZING = 1e-10
 ANOMALY_STEP = 1e-12
 #: the least |beta| (units of k0) of a mode inside a layer (an order grazing exactly inside a layer)
 BETA_FLOOR = 1e-5
-#: the orders beyond the propagating ones in the default window, on each side
+#: the orders beyond the propagating ones in the default window's first try, on each side
 MARGIN = 20
+#: how the estimate looks back, (margins of the narrower windows the first try is compared with, how many windows before
+#: a later one it is compared with, the factor on the estimate): in p light with a metal (an index with Im n above
+#: ``ABSORBING`` in the layers or below them), and for everything else; module docstring
+LOOK_BACK = {"plain": ((9,), 2, 1.0), "metal": ((7, 9, 14), 4, 1.5)}
+ABSORBING = 1e-2
+#: the default window is widened until the estimated error of every efficiency is at most this
+TOLERANCE = 2e-3
+#: the most orders the default window is widened to (a first try that holds more is not widened)
+MAX_ORDERS = 401
+#: the law N^-k by which a change of the window is turned into the error left in it (the slowest measured)
+RATE = {"s": 2, "p": 1}
 
 
 def _check_index(n: complex) -> complex:
@@ -354,21 +397,28 @@ def _span(kx0: float, q: float, n: float):
 
 
 def solve(layers, period: float, wavelength: float, n_in, n_out, theta: float = 0.0, pol: str = "s", orders=None,
-          tm_rule: str = "inverse", estimate: bool = False) -> dict:
+          tm_rule: str = "inverse", estimate: bool = False, tol: float | None = None) -> dict:
     """The diffraction of a plane wave by ``layers`` (``Layer`` list from the incidence side; thicknesses, ``period``
     and ``wavelength`` in one length unit) between the incidence medium ``n_in`` (real) and the exit medium ``n_out``
     (may absorb), at the angle ``theta`` (rad, |theta| < pi/2) in the plane normal to the grooves, polarisation ``pol``
     ("s": E along the grooves, "p": H along them), the orders ``orders`` (M: −M…M, or a window (lo, hi) containing 0
-    and every order propagating in the incidence and the exit medium; None: those orders and ``MARGIN`` more on each
-    side), p light by ``tm_rule`` ("inverse": the correct factorisation; "laurent": the original one, for comparison).
+    and every order propagating in the incidence and the exit medium; None: a window widened until the estimated error of
+    every efficiency is at most ``tol``, by default ``TOLERANCE``, or it holds ``MAX_ORDERS``: module docstring, «The
+    window of orders»), p light by ``tm_rule`` ("inverse": the correct factorisation; "laurent": the original one, for
+    comparison).
 
     Returns a dict: ``orders`` (m), ``kx`` (k_xm / k0), ``R``, ``T`` (efficiencies, 0 for evanescent orders), ``r``,
     ``t`` (complex amplitudes, module docstring), ``prop_r``, ``prop_t`` (propagating), ``angle_r``, ``angle_t``
     (rad from the normal, sign of k_x; nan where evanescent), ``sum_R``, ``sum_T``, ``A`` (1 − sum R − sum T: the
     absorbed fraction, round-off without absorption), the inputs, ``rayleigh`` (the orders grazing exactly in the outer
-    media, (side, m); the result is then the limit, module docstring) and ``anomaly_spread`` (0.0 without them), and
-    with ``estimate`` the truncation estimate ``truncation`` (the largest change of an efficiency with about 3/4 of the
-    window; nan for fewer than five orders) and ``truncation_window``."""
+    media, (side, m); the result is then the limit, module docstring) and ``anomaly_spread`` (0.0 without them).
+
+    The truncation: with ``orders`` None always ``truncation`` (the estimated error of the efficiencies),
+    ``truncation_window`` (the next narrower window it was taken from; None for a structure without blocks, which has no
+    truncation error), ``tolerance`` and ``converged`` (False: the widest window allowed did not reach the tolerance, the
+    result is the best one computed and ``truncation`` says how far off it may be); with explicit ``orders`` and
+    ``estimate`` ``truncation`` (the largest change of an efficiency with about 3/4 of the window: a change, which may
+    understate the error several times, not the error; nan for fewer than five orders) and ``truncation_window``."""
     if pol not in POLS:
         raise ValueError(T("pol must be s or p"))
     if tm_rule not in TM_RULES:
@@ -385,6 +435,8 @@ def solve(layers, period: float, wavelength: float, n_in, n_out, theta: float = 
     if not (nin > 0 and math.isfinite(nin)):
         raise ValueError(T("the incidence index must be > 0"))
     nout = _check_index(n_out)
+    if tol is not None and (orders is not None or not (isinstance(tol, (int, float)) and 0 < tol < math.inf)):
+        raise ValueError(T("tol: a number > 0, the tolerance of the default window (orders=None) only"))
     layers = list(layers)
     for L in layers:
         if not isinstance(L, Layer):
@@ -401,14 +453,16 @@ def solve(layers, period: float, wavelength: float, n_in, n_out, theta: float = 
             need.append((int(m.min()), int(m.max())))
     p_lo, p_hi = min(x[0] for x in need), max(x[1] for x in need)
     if orders is None:
-        n_max = max([nin, nout.real] + [n.real for L in layers for n in [L.background] + [b[2] for b in L.blocks]])
-        a, b = _span(kx0, q, n_max)
-        lo, hi = min(a, p_lo, 0) - MARGIN, max(b, p_hi, 0) + MARGIN
-    else:
-        lo, hi = _window(orders)
-        if p_lo < lo or p_hi > hi:
-            raise ValueError(T("the window of orders {lo:d}…{hi:d} leaves out orders that propagate in the incidence "
-                               "or the exit medium ({p_lo:d}…{p_hi:d})", lo=lo, hi=hi, p_lo=p_lo, p_hi=p_hi))
+        media = [n for L in layers for n in [L.background] + [b[2] for b in L.blocks]] + [nout]
+        a, b = _span(kx0, q, max([nin] + [n.real for n in media]))
+        look = LOOK_BACK["metal" if pol == "p" and any(n.imag > ABSORBING for n in media) else "plain"]
+        return _widened(lambda lo, hi: _limit(layers, period, wavelength, nin, nout, theta, pol, lo, hi, tm_rule),
+                        min(a, p_lo, 0), max(b, p_hi, 0), RATE[pol], TOLERANCE if tol is None else float(tol), look,
+                        all(L.uniform for L in layers))
+    lo, hi = _window(orders)
+    if p_lo < lo or p_hi > hi:
+        raise ValueError(T("the window of orders {lo:d}…{hi:d} leaves out orders that propagate in the incidence "
+                           "or the exit medium ({p_lo:d}…{p_hi:d})", lo=lo, hi=hi, p_lo=p_lo, p_hi=p_hi))
     res = _limit(layers, period, wavelength, nin, nout, theta, pol, lo, hi, tm_rule)
     if estimate:
         span = hi - lo
@@ -423,6 +477,41 @@ def solve(layers, period: float, wavelength: float, n_in, n_out, theta: float = 
                                       np.max(np.abs(res["T"][sel] - r2["T"]))))
         res["truncation_window"] = (lo2, hi2)
     return res
+
+
+def _change(a: dict, b: dict) -> float:
+    """The largest difference of an efficiency between two results, ``b``'s window inside ``a``'s."""
+    i = b["window"][0] - a["window"][0]
+    sel = slice(i, i + b["R"].size)
+    return float(max(np.max(np.abs(a["R"][sel] - b["R"])), np.max(np.abs(a["T"][sel] - b["T"]))))
+
+
+def _widened(run, lo: int, hi: int, rate: int, tol: float, look, exact: bool) -> dict:
+    """The default window's result (module docstring, «The window of orders»): ``run(lo, hi)`` solves with a window;
+    lo…hi are the orders that propagate somewhere, ``rate`` the k of the law N^-k, ``look`` a row of ``LOOK_BACK``,
+    ``exact`` a structure without blocks (its orders do not couple: no truncation error)."""
+    checks, back, factor = look
+    e = MARGIN
+    res = run(lo - e, hi + e)
+    if exact:
+        res.update(truncation=0.0, truncation_window=None, tolerance=tol, converged=True)
+        return res
+    narrower = [run(lo - c, hi + c) for c in checks]
+    while True:
+        N = res["orders"].size
+        est = factor * max(_change(res, r) / ((N / r["orders"].size) ** rate - 1) for r in narrower[-back:])
+        res.update(truncation=est, truncation_window=narrower[-1]["window"], tolerance=tol, converged=est <= tol)
+        # half as many orders again, the outermost ones' parity changed; straight to the cap where that would leave
+        # less than a quarter to it
+        step, left = int(round(N / 4)), (MAX_ORDERS - N) // 2
+        step += 1 - step % 2
+        if 1.25 * (N + 2 * step) > MAX_ORDERS:
+            step = left
+        if res["converged"] or step < N / 20:
+            return res
+        e += step
+        narrower.append(res)
+        res = run(lo - e, hi + e)
 
 
 def _limit(layers, period, wavelength, nin, nout, theta, pol, lo, hi, rule):

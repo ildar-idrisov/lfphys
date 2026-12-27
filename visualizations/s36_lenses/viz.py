@@ -569,8 +569,8 @@ STEPS = [
                  {"id": "b", "label": T("blur, µm"), "from": "retina_blur"}],
      "plot": {"x": "P", "y": "b", "fit": "quadratic", "fits": ["quadratic", "line"]},
      "laws": [{"x": "P", "y": "b", "model": "quadratic", "quantity": "vertex",
-               "label": T("the sharpest lens, the eye longer by {d} mm", d=dl), "unit": T("D"),
-               "reference": f"p_star_{tag}"} for dl, tag in (("0", "0"), ("0.5", "05"), ("1", "10"), ("1.5", "15"))],
+               "label": T("the sharpest lens, the eye longer by {d:g} mm", d=dl), "unit": T("D"),
+               "reference": f"p_star_{tag}"} for dl, tag in ((0.0, "0"), (0.5, "05"), (1.0, "10"), (1.5, "15"))],
      "readouts": ["acc", "retina_blur", "lens_power"]},
 ]
 WORKSHEET = {
@@ -656,7 +656,7 @@ VIZ = {
     "teaser": T("A picture, a lens and a screen: slide the screen and watch the image form, turn over and blur."),
     "curriculum": [{"system": "FRP-OOO-2025-base", "grade": 9}, {"system": "FRP-SOO-2025-base", "grade": 11},
                    {"system": "AP2", "unit": 13}],
-    "related": ["u35_optics_bench", "S35", "S37", "s37_dispersion", "s34_mirrors", "p05"],
+    "related": ["u35_optics_bench", "S35", "s35_refraction", "S37", "s37_dispersion", "s34_mirrors", "p05"],
     "recordings": [
         {"id": "flash", "preset": "flash", "seconds": 30, "fps": 20, "speed": _FLASH_SPEEDS[0], "seed": 1,
          "poster": 27.0,

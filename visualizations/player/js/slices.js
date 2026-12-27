@@ -5,7 +5,7 @@
 // the run computed on that plane (a wave: intensity, amplitude, log or phase; any other field, named by the slice's
 // `quantity`: linear or log), its axes in physical units (the slice's `units`), how it was computed and checked, the
 // values under the cursor, and can export its data (CSV). While a plane is dragged, a preview is shown, marked as such.
-import { t } from "./i18n.js";
+import { symbolText, t } from "./i18n.js";
 import { el, fill, num, fresh2d } from "./ui.js";
 import { LUT, PLANE_COLORS, transfer } from "./scene3d.js";
 
@@ -162,7 +162,7 @@ export function createSliceWindows({ onSelect, onHighlight, onRemove } = {}) {
   function geometry(d) {
     const m = d.meta, [ns, nt] = [m.s[2], m.tt[2]];
     const longi = m.depth !== false && Math.abs(m.v[2]) > 0.5;  // the depth (z) runs along t: draw it horizontally
-    return { m, ns, nt, longi, units: m.units ? t(m.units) : t("µm"), names: (m.coord_names || COORDS).map((n) => t(n)) };
+    return { m, ns, nt, longi, units: m.units ? t(m.units) : t("µm"), names: (m.coord_names || COORDS).map(symbolText) };
   }
 
   function draw(w) {

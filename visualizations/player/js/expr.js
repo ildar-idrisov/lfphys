@@ -207,7 +207,14 @@ function apply(fn, x) {
       return chain(x, v, k / r, k * a / (s * r));
     }
     case "atan": { const s = 1 + a * a; return chain(x, Math.atan(a), 1 / s, -2 * a / (s * s)); }
-    case "sind": case "cosd": case "tand": return apply(fn.slice(0, -1), scale(x, DEG));
+    case "sind": case "cosd": case "tand": {
+      // exact where the degrees make it so: no «−0.000» for the sine of 360° or the cosine of 270°, no 1.6·10¹⁶ for the
+      // tangent of 90° (π is rounded; review AB3-S30 S-7 and AB3's merge)
+      const q = Math.abs(a) % 180;
+      if (fn === "tand" && q === 90) throw new Undefined("not_finite");
+      const y = apply(fn.slice(0, -1), scale(x, DEG));
+      return q === (fn === "cosd" ? 90 : 0) ? [0, y[1], y[2], y[3]] : y;
+    }
     case "asind": case "acosd": case "atand": return scale(apply(fn.slice(0, -1), x), RAD);
     default: throw new Undefined("not_finite");  // unreachable: the parser admits the grammar's functions only
   }

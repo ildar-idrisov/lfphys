@@ -130,6 +130,9 @@ export function foldText(s, short = false) {
   if (!label || (isT(label) && label.$t === "Explore" && !label.a) || label === "Explore") return t("Explore");
   return short ? t(label) : t("Explore: {screen}", { screen: t(label) });
 }
+// the type (px) of a name `width` px wide in the select's own type `px`, in the `room` its box leaves: the select's own when
+// it fits, else smaller, not under 12 px (what is longer still keeps the ellipsis)
+export function foldSize(width, room, px) { return width <= room || room <= 0 ? px : Math.max(12, Math.floor((10 * px * room) / width) / 10); }
 
 // --- labels and values ------------------------------------------------------------------------------------------------
 export function controlLabel(c) {

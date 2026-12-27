@@ -1,0 +1,2 @@
+before: 3164 of 5000 pairs overlap; missed 338, depth over size: [0.01005873 0.00938623 0.00875066 0.00816624 0.0076226 ]; false 0; 8.67 ms a pair
+after: 3164 of 5000 pairs overlap; missed 1, depth over size: [1.19071679e-05]; false 0; 0.17 ms a pair

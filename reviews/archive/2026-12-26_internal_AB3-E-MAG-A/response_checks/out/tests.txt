@@ -1,0 +1,38 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 71%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+......................................................                   [100%]
+============================= slowest 5 durations ==============================
+7.32s call     tests/test_magnetic_field.py::test_lines_beside_bodies_of_very_different_sizes[other0]
+7.05s call     tests/test_magnetic_field.py::test_closed_lines_keep_their_flux[src2-seeds2]
+5.97s call     tests/test_codes.py::test_md_codes
+5.52s call     tests/test_codes.py::test_magnetics_and_geomagnetic_codes
+5.27s call     tests/test_i18n_engine.py::test_no_function_shadows_T
+702 passed in 112.69s (0:01:52)
+...............................................................          [100%]
+63 passed in 421.56s (0:07:01)
+........................................................................ [ 58%]
+....................................................                     [100%]
+=============================== warnings summary ===============================
+tests/test_circuit_devices.py::test_dc_of_a_bridge_on_a_floating_supply[UPW1J470MPD-1000.0]
+tests/test_circuit_devices.py::test_dc_of_a_bridge_on_a_floating_supply[UPW1V471MPD-100.0]
+  /lf/lfphys/tests/test_circuit_devices.py:739: RuntimeWarning: xtol=0.000000 is too small, no further improvement in the approximate
+   solution is possible.
+    ref = fsolve(kcl, [8.4, -0.6, 7.8], xtol=1e-14)
+
+tests/test_circuit_devices.py::test_inductors_in_series_without_a_node_capacitance_are_refused_by_name
+  /usr/local/lib/python3.11/site-packages/scipy/_lib/_util.py:1181: LinAlgWarning: Diagonal number 2 is exactly zero. Singular matrix.
+    return f(*arrays, *other_args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+124 passed, 3 warnings in 1009.33s (0:16:49)
+........................................................................ [ 45%]
+........................................................................ [ 91%]
+.............                                                            [100%]
+157 passed in 112.86s (0:01:52)

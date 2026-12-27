@@ -1,0 +1,8 @@
+cells (4, 8, 48): a bar 0.038 s, two pole to pole 0.200, their force 0.040, the picture 1.38; a point after 1 mm 1.82 s
+cells (6, 12, 72): a bar 0.183 s, two pole to pole 0.688, their force 0.164, the picture 1.89; a point after 1 mm 3.43 s
+two bars askew, no mirror plane (3072 cells one by one): 5.5 s
+1500 filings round a wire, 0 taps: 1.0 ms
+1500 filings round a wire, 30 taps: 41.3 ms
+1500 filings round a wire, 100 taps: 89.8 ms
+Explore's needle, 288 runs of 120 s with 2400 places each: 16.1 s, the longest 0.28 s
+lab 1's needle, 256 runs: 14.0 s, the longest 0.30 s

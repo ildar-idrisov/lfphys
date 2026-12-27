@@ -150,13 +150,15 @@ at 640 nm), and Malus's law.
   humps of 1.72 % and 1.74 % stand 3.47 and 3.85 mm from the centre with a dip of 1.34 % between them and darks of about
   0.27 % on either side; they are one band, 1.47 % above those darks, counted once. The counts at 0.3 % and 3 % are
   shown beside those at 1 % (§1, Lab part 2).
-* **Gratings.** The rigorous coupled-wave analysis (`core.optics.gratings.solve`, its default window of every
-  propagating order and 20 more; the aluminium lines at least −80…80, where the default window leaves errors up to
-  9.9·10⁻³ against a ±400 window, in p light at 300 lines/mm) of step E-GR's model profiles on N-BK7, s and p; each order that leaves the parallel back face
-  times that face's Fresnel transmission at its own glass angle; the light the back face reflects is not followed. The
-  orders shown are those **leaving the back face into the air** (W38's choice, STATUS V59 (p)): those that propagate only
-  in the glass are listed in the drawer as trapped. The lamp's spectra: every 10 nm from 400 to 700 nm, the slit's image
-  2 mm wide at each wavelength's place, CIE 1931 colours, the strip's brightest pixel at half the display's range.
+* **Gratings.** The rigorous coupled-wave analysis (`core.optics.gratings.solve`; the reliefs with its default window:
+  every propagating order and 20 more, widened when the solver's own estimate of the error is above 2·10⁻³; the
+  aluminium lines with a stated one, at least −80…80, because 20 orders beyond the propagating ones leave errors up to
+  9.9·10⁻³ against a ±400 window, in p light at 300 lines/mm) of step E-GR's model profiles on N-BK7, s and p; each
+  order that leaves the parallel back face times that face's Fresnel transmission at its own glass angle; the light
+  the back face reflects is not followed. The orders shown are those **leaving the back face into the air** (W38's
+  choice, STATUS V59 (p)): those that propagate only in the glass are listed in the drawer as trapped. The lamp's
+  spectra: every 10 nm from 400 to 700 nm, the slit's image 2 mm wide at each wavelength's place, CIE 1931 colours,
+  the strip's brightest pixel at half the display's range.
 * **Soap film.** Airy's formula (`core.optics.thin_films.airy`) for water at 20 °C (`core.data.water_index`, IAPWS
   R9-97) in air, s and p averaged; colours by CIE 1931 (`tools.colour`) under a black body.
 * **Polarisers.** Density matrices through Jones matrices (`core.optics.polarization`) with the sheet's k₁(λ), k₂(λ)
@@ -169,13 +171,15 @@ at 640 nm), and Malus's law.
   kernel `core.optics.scalar.rs_kernel`, Gauss–Legendre quadrature) at 81 points of the screen, within 4.2·10⁻⁵ of the
   brightest point over the Explore grid (tolerance 2·10⁻⁴); the open beam's centre against |q₀/q| within 2.3·10⁻⁸; the
   far field of 40 slits at 2 m against the grating equation (test).
-* Gratings: the method's truncation estimate ≤ 6·10⁻⁴ at the lasers' points (tolerance 2·10⁻³; the lamp's 31
-  wavelengths are solved without it, which their check says). The estimate is not the error: measured against a ±400
-  window (the review's way, `reviews/archive/2026-12-22_internal_AB4-S38-wave-optics/response_checks/truncation_400.py`),
-  the aluminium lines' efficiencies change by at most 8.7·10⁻⁴ at the lasers' lines and 1.7·10⁻³ over the lamp's
-  400–700 nm (p light, 100 lines/mm; the estimate understates it up to 15 times); LD 469 98's ±319 against ±519 by
-  2.7·10⁻⁴. The energy balance to round-off; step E-GR's table reproduced within 6·10⁻⁴ (test); the back face's
-  transmission written out (test).
+* Gratings: the truncation. The reliefs: the solver's own estimate of its error ≤ 8.6·10⁻⁴ at the lasers' points and ≤
+  2.0·10⁻³ at the lamp's 31 wavelengths (tolerance 2·10⁻³). The aluminium lines: the change when the window is cut to
+  3/4 is ≤ 6·10⁻⁴ at the lasers' points (the lamp's wavelengths are solved without it, which their check says). That
+  change is not the error: measured against a ±400 window (the review's way,
+  `reviews/archive/2026-12-22_internal_AB4-S38-wave-optics/response_checks/truncation_400.py`), the aluminium lines'
+  efficiencies change by at most 8.7·10⁻⁴ at the lasers' lines and 1.7·10⁻³ over the lamp's 400–700 nm (p light, 100
+  lines/mm; the 3/4 window understates it up to 15 times); LD 469 98's ±319 against ±519 by 2.7·10⁻⁴. The energy
+  balance to round-off; step E-GR's table reproduced within 6·10⁻⁴ (test); the back face's transmission written out
+  (test).
 * Film: Airy's formula against the characteristic matrices to 10⁻¹⁵; the single film's closed form (test).
 * Polarisers: the matrices against Malus's law with the principal transmittances written out, to 10⁻¹⁶.
 
@@ -199,20 +203,19 @@ at 640 nm), and Malus's law.
 
 ## 5. Sizes and cost
 
-Measured on 2026-12-23 by the full private build of review R-S38's processing (Docker, CPU, `--jobs 2`, 2 CPUs, a
-host load of about 7): the world 0.89 MB (the design's estimate 2.34 MB), 592 s of CPU (the design's 0.93 h), 326 s of
-wall. (W38's build of 2026-12-22: 0.87 MB, 765 s; the gratings' window of LD 469 98 is no longer found by a whole
-solve, and the Polarisers gained a set-up.)
+Measured on 2026-12-27 by a full private build on the engine of plan AB3 (Docker, CPU, `--jobs 1`, one BLAS thread, 2
+CPUs of a shared host): the world 0.86 MB (the design's estimate 2.34 MB), 412 s of CPU (the design's 0.93 h), 415 s of
+wall. (The build of 2026-12-23, `--jobs 2`: 592 s of CPU, «Gratings» 433 s; W38's of 2026-12-22: 765 s.)
 
 | part | points | gzip | largest point | CPU |
 |---|---|---|---|---|
-| Watch `turning` (24 s, 480 frames) | — | 16.8 kB | — | 17 s |
-| Explore «Slits» | 36 | 196 kB | 5.8 kB | 21 s |
-| Explore «Gratings» | 30 + 6 refused | 76 kB | 4.2 kB | 433 s (the lamp's 31 wavelengths on LD 469 98: 600–1000 orders each) |
-| Explore «Soap film» | 4 × 301 thicknesses | 283 kB | 70.2 kB | 1.3 s |
-| Explore «Polarisers» | 20 × 73 angles | 43 kB | 2.4 kB | 29 s |
-| Lab part 1 | 16 × 6 positions | 45 kB | 3.2 kB | 66 s |
-| Lab part 2 | 8 × 5 positions | 186 kB | 20.8 kB | 26 s |
+| Watch `turning` (24 s, 480 frames) | — | 16.8 kB | — | 19 s |
+| Explore «Slits» | 36 | 196 kB | 5.8 kB | 19 s |
+| Explore «Gratings» | 30 + 6 refused | 75 kB | 4.2 kB | 301 s (the lamp's 31 wavelengths on LD 469 98: 600–1000 orders each) |
+| Explore «Soap film» | 4 × 301 thicknesses | 283 kB | 70.2 kB | 1.4 s |
+| Explore «Polarisers» | 20 × 73 angles | 43 kB | 2.4 kB | 26 s |
+| Lab part 1 | 16 × 6 positions | 45 kB | 3.2 kB | 30 s |
+| Lab part 2 | 8 × 5 positions | 186 kB | 20.8 kB | 16 s |
 | Lab part 3 | on «Polarisers»' atlas | — | — | — |
 
 ## 6. Tests

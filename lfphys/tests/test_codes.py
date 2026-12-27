@@ -61,7 +61,11 @@ FROZEN = {
     "fdtd.exact_flux", "fdtd.flux_near_wire",
     "hysteresis.no_convergence",  # EX4 E-K (theories.models.iron_core)
     "magnetostatics.bad_input", "magnetostatics.grid_too_large", "magnetostatics.no_convergence",  # EX4 E-B
+    "magnetostatics.outside_grid", "gapped_core.no_factor", "data.bad_magnet",  # AB3 E-MAG-B
+    "instrument.overload", "instrument.lifted",  # AB3 E-MAG-B
     "circuit.event_cascade", "circuit.periodic_held_state",  # EX4 E-H (theories.approx.circuits)
+    "rays.torus_radius", "guide.bad_input", "guide.index", "guide.bend_radius", "guide.few_modes",  # AB3 E-OPT
+    "refraction.bad_input", "refraction.total_reflection",  # AB3 E-OPT (theories.approx.ray_optics)
     "quantum.bad_profile",  # RB1 E (core.quantum.schrodinger_nd: time profiles)
     "sorkin.bad_input", "sorkin.dark_centre",  # RB1 E3 (core.quantum.sorkin: R03-E1)
     "quantum.frozen_drive", "quantum.state_mismatch",  # RB1 P-E1 (review R-E1: E1-5, E1-8)
@@ -72,6 +76,14 @@ FROZEN = {
     "oscillator.no_steady_state", "drag_cylinder.re_range",  # AB4 E-OSC
     "oscillator.spring_slack",  # AB4 PA3 (review R-S12, S-2: an open coil)
     "rigid.bad_input", "rigid.slack", "rigid.max_load",  # AB4 E-RIG
+    "charge_orbit.bad_input", "charge_orbit.start_inside", "charge_orbit.field", "charge_orbit.max_steps",  # AB3 E-LOR
+    "motor.bad_input", "motor.sheet_inconsistent", "motor.thread_jerk", "motor.max_events",  # AB3 E-LOR
+    "clamped_wire.bad_input", "clamped_wire.large_bow", "clamped_wire.no_solution",  # AB3 E-LOR
+    "magnetics.bad_input", "magnetics.on_current", "magnetics.inside_magnet", "magnetics.outside_map",  # AB3 E-MAG
+    "magnetics.null_point", "magnetics.no_convergence", "geomagnetic.bad_input", "geomagnetic.changed_file",
+    "geomagnetic.outside_epoch",
+    "permanent_magnet.bad_input", "permanent_magnet.not_settled", "permanent_magnet.off_curve",  # AB3 E-MAG-C
+    "permanent_magnet.no_convergence", "needle.bad_input", "needle.no_convergence", "filings.bad_input", "filings.no_room",
 }
 
 
@@ -370,3 +382,71 @@ def test_rigid_codes():
     assert e.data["i"] == 1 and e.data["F"] < 0
     e = _raises("rigid.max_load", RB.Tackle(moving=[RB.Sheave(0.025)], max_load=5.0).pull, 0.6)
     assert e.data["max"] == 5.0
+
+
+def test_orbit_motor_and_wire_codes():
+    """AB3 E-LOR: one refusal of core.em.charge_orbit, theories.approx.dc_motor and theories.approx.clamped_wire each (every
+    condition: test_charge_orbit, test_dc_motor, test_clamped_wire), with its numbers."""
+    from lfphys.core.em import charge_orbit as CO
+    from lfphys.theories.approx import clamped_wire as CW
+    from lfphys.theories.approx import dc_motor as DM
+    e = _raises("charge_orbit.bad_input", CO.kinetic_start, -1.6e-19, 9.1e-31, -300.0, (1, 0, 0))
+    assert e.data == {"U": -300.0}
+    e = _raises("motor.sheet_inconsistent", DM.MotorLine.from_sheet, 12.0, 5800.0, 0.08, 4750.0, 0.35, torque=4.0e-3)
+    assert e.data["quantity"] == "torque" and e.data["sheet"] == 4.0e-3 and e.data["model"] > 5.0e-3
+    e = _raises("clamped_wire.large_bow", CW.bow, 0.4e-3, 0.2, 1e-6, 0.05, E=1.1e11)
+    assert e.data["L"] == 0.2 and e.data["w"] > 0.02
+
+
+def test_magnetics_and_geomagnetic_codes():
+    """AB3 E-MAG-A: the refusals of core.em.magnetic_field and core.em.geomagnetic (one condition each)."""
+    import numpy as np
+
+    from lfphys.core.em import geomagnetic as G
+    from lfphys.core.em import magnetic_field as M
+    wire = M.Filament([[0, 0, -1], [0, 0, 1]], 5.0)
+    cube = M.Magnet(M.Cuboid((0.01, 0.01, 0.01), 1.2))
+    _raises("magnetics.bad_input", M.Filament, [[0, 0, 0], [0, 0, 0]])
+    e = _raises("magnetics.on_current", wire.B, (0, 0, 0.25))
+    assert e.data["z"] == 0.25
+    _raises("magnetics.on_current", cube.B, (0.005, 0, 0))
+    _raises("magnetics.inside_magnet", M.force_on_current, wire, cube)
+    ax = (0.0, 1.0)
+    e = _raises("magnetics.outside_map", M.FieldMap((ax, ax, ax), np.zeros((2, 2, 2, 3))).B, (0, 0, 2.0))
+    assert e.data["z"] == 2.0
+    _raises("magnetics.null_point", M.field_line, M.Uniform((0, 0, 0)), [[0, 0, 0]], 1.0)
+
+    class Noise:                                                 # a field without a limit under refinement
+        B = staticmethod(lambda X, singular="refuse": np.sin(1e13 * np.asarray(X)))
+    with pytest.raises(RuntimeError) as r:
+        M.force_on_current(M.Filament([[0, 0, 0], [1.1, 0.7, 0.3]]), Noise(), rtol=1e-6)
+    assert code_of(r.value) == "magnetics.no_convergence"
+    _raises("geomagnetic.bad_input", G.earth_field, 91.0, 0.0)
+    e = _raises("geomagnetic.outside_epoch", G.earth_field, 55.75, 37.62, 150.0, 2031.5)
+    assert e.data["year"] == 2031.5
+
+
+def test_permanent_magnet_needle_and_filings_codes():
+    """AB3 E-MAG-C: the refusals of theories.models.permanent_magnet, magnetic_needle and iron_filings (one condition
+    each; the two no_convergence that a set-up can reach)."""
+    from lfphys.core.em import magnetic_field as M
+    from lfphys.theories.models import iron_filings as F
+    from lfphys.theories.models import magnetic_needle as N
+    from lfphys.theories.models import permanent_magnet as P
+    line = P.MagnetMaterial(0.4, 1.1, H_min=-1.0e5)
+    bar = P.BarMagnet((0.01, 0.01, 0.02), line, cells=(2, 2, 4))
+    _raises("permanent_magnet.bad_input", P.MagnetMaterial, 0.4, 0.9, H_min=-1e5)
+    _raises("permanent_magnet.not_settled", bar.B, (0, 0, 0.05))
+    e = _raises("permanent_magnet.off_curve", P.equilibrate, [bar], (0, 0, -2.0e5))
+    assert e.data["H_min"] == -1.0e5 and e.data["H"] < -2.0e5
+    with pytest.raises(RuntimeError) as r:
+        P.equilibrate([bar], max_steps=1)
+    assert code_of(r.value) == "permanent_magnet.no_convergence"
+    needle = N.Needle(0.05)
+    _raises("needle.bad_input", N.Pivot, -1.0)
+    wire = M.Filament([[0.0251, 0, -1], [0.0251, 0, 1]], 5.0)
+    with pytest.raises(RuntimeError) as r:
+        N.torque(needle, wire)
+    assert code_of(r.value) == "needle.no_convergence"
+    _raises("filings.bad_input", F.Filing, 1e-3, 1.0)
+    _raises("filings.no_room", F.settle, M.Magnet(M.Cuboid((0.1, 0.1, 0.1), 1.0)), 10, size=(0.05, 0.05))

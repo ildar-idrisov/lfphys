@@ -86,6 +86,31 @@ def test_errors_by_hand():
     assert E.evaluate("x", {"x": 2.0})[:2] == (2.0, 0.0)
 
 
+def test_sind_is_exactly_zero_at_whole_multiples_of_180_degrees():
+    """Review AB3-S30 S-7: «−0.000» stood in a table for the sine of 360°. The error stays; elsewhere the sine of the radians."""
+    for th in (0.0, 180.0, 360.0, -180.0, 540.0):
+        v, e = E.evaluate(E.parse("sind(th)", ["th"]), {"th": (th, 1.0)})[:2]
+        assert v == 0.0 and math.copysign(1.0, v) == 1.0 and abs(e) == pytest.approx(math.pi / 180, rel=1e-12), th
+    for th in (30.0, 90.0, 179.999, 270.0):
+        assert E.evaluate(E.parse("sind(th)", ["th"]), {"th": (th, 1.0)})[0] == math.sin(th * (math.pi / 180.0))
+
+
+def test_cosd_and_tand_are_exact_where_the_degrees_make_them_so():
+    """AB3's merge: crossed polarisers gave cos 90° = 6·10⁻¹⁷ («0.000000000000»), and tan 90° would be 1.6·10¹⁶."""
+    at = lambda fn, th: E.evaluate(E.parse(f"{fn}(th)", ["th"]), {"th": (th, 1.0)})[:2]
+    for fn, places in (("cosd", (90.0, 270.0, -90.0, 450.0)), ("tand", (0.0, 180.0, -180.0, 360.0))):
+        for th in places:
+            v, e = at(fn, th)
+            assert v == 0.0 and math.copysign(1.0, v) == 1.0 and abs(e) == pytest.approx(math.pi / 180, rel=1e-12), (fn, th)
+    for th in (90.0, -90.0, 270.0):
+        with pytest.raises(E.Undefined, match="not_finite"):
+            at("tand", th)
+    for th in (0.0, 45.0, 89.999, 180.0):
+        assert at("cosd", th)[0] == math.cos(th * (math.pi / 180.0))
+    for th in (45.0, 89.999, 135.0):
+        assert at("tand", th)[0] == math.tan(th * (math.pi / 180.0))
+
+
 def test_the_check_used_by_the_registry():
     assert E.check("a + b", ["a", "b"]) is None
     assert "later_column" in E.check("a + c", ["a", "b"], ["c"])

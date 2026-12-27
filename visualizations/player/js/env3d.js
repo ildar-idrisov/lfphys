@@ -10,7 +10,7 @@
 // makes the environment when 3-D is first chosen and calls setShown(on) as the switch changes: hidden, the scene and its
 // slice windows are not displayed and draw nothing (the scene draws on demand only); shown again, the scene takes its
 // box's size (its ResizeObserver) and draws once. shown() says which.
-import { parseNum, t } from "./i18n.js";
+import { parseNum, symbolText, t } from "./i18n.js";
 import { el, fill, numberInput } from "./ui.js";
 import { PLANE_COLORS, SCALES, anglesOfNormal, createScene3D, normalFromAngles } from "./scene3d.js";
 import { createSliceWindows } from "./slices.js";
@@ -100,7 +100,7 @@ export function createEnv3D(ctx, { logFloor = () => 1e-6, scale = "sqrt", plane2
     for (const x of [...xs, th, ph, spd]) x.onchange = apply;
     auto.onchange = apply;
     const preset = (label, n, title) => el("button", { title, onclick: () => sendPlane(p.id, { normal: n }) }, label);
-    const names = (H.scene3d.coord_names || ["x", "y", "z"]).map((n) => t(n));
+    const names = (H.scene3d.coord_names || ["x", "y", "z"]).map(symbolText);
     fill(planeBoxEl,
       el("div", {}, el("span", { class: "sw-chip", style: { background: PLANE_COLORS[p.id] } }, String(p.id)), el("b", {}, " " + t(p.label))),
       el("div", { class: "kv" },

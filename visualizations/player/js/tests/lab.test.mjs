@@ -8,7 +8,7 @@
 // computed by hand. Run from visualizations/: node --test player/js/tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computedFor, csv, derived, fitLines, instrumentText, loadRows, placeRow, pm, reading, readingText, rowOf, setupKey, sig4, variantOf, withUnit } from "../lab.js";
+import { computedFor, csv, derived, fitLines, instrumentText, loadRows, noteBeside, placeRow, pm, reading, readingText, rowOf, setupKey, sig4, variantOf, withUnit } from "../lab.js";
 import { fit, pValueText } from "../fit.js";
 
 const close = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${msg}: ${a} vs ${b}`);
@@ -82,6 +82,12 @@ test("a reading to the decimals of its division or its error; a unit after a val
   assert.equal(instrumentText({ division: 0.0001, sigma: "u_err", unit: "V" }), "division 0.0001\u00a0V; error: the run's own standard error");
   assert.equal(instrumentText({ division: 0.0001, sigma: "u_err", unit: "V", error_note: "the manual's accuracy, ±(0.05 % + 1 count)" }),
     "division 0.0001\u00a0V; error: the manual's accuracy, ±(0.05 % + 1 count)");
+  // the note beside the text (the step card and the task sheet) only where the text does not give it already (AB3 S35, P-6)
+  for (const [i, beside] of [[{ division: 0.0001, sigma: "u_err", error_note: "why" }, false], [{ division: 0.01, error: 0, error_note: "why" }, false],
+    [{ division: 0.01, error_note: "why" }, true], [{ division: 0.01, error: 0.02, error_note: "why" }, true], [{ division: 0.01 }, false]]) {
+    assert.equal(noteBeside(i), beside);
+    assert.equal((instrumentText({ unit: "V", ...i }).includes("why") ? 1 : 0) + (beside ? 1 : 0), i.error_note ? 1 : 0);
+  }
   assert.equal(withUnit("41.9", "°"), "41.9°", "no space before the degree sign (F16)");
   assert.equal(withUnit("0.677", "m"), "0.677\u00a0m");
 });

@@ -968,3 +968,60 @@ def test_lenz_rings_ledger_and_the_signs(bar_tab, with_L):
             assert res["work_hand"][-1] > 0 and res["heat_ring"][-1] > 0.5 * res["work_hand"][-1]
             assert (res["omega"][-1] > 0) == (v > 0)
             assert np.all(np.diff(res["work_hand"]) >= -1e-18)
+
+
+# --------------------------------------------------------------- B in closed form, and what must not move (AB3 E-MAG-A)
+
+FROZEN_2026_12_26 = {                              # printed by the engine before core.em.magnetic_field was built on it
+    "loop_A": 2.609405214562714e-07,
+    "Cylinder.A_phi": 0.00027608659115131446,
+    "Cylinder.B_r": 0.01973155196541335,
+    "ring": 0.0002304647309264885,
+    "Loop.B_r": 1.599854599858546e-05,
+    "Sphere.B_r": 0.011384199576606167,
+    "diametric A": 0.00012014102352152525,
+    "flux_linkage": 0.005891864425771079,
+    "dlinkage_dz": -0.7318129628739838,
+    "segment x": -1.3379849247894634e-06,
+    "segment z": -1.2446371393390358e-06,
+    "reciprocal": 0.011375035503725947,
+}
+
+
+def test_the_old_outputs_have_not_moved():
+    """The worlds S31 and S46 and the coils' circuits stand on these numbers (on one machine the same to the bit)."""
+    c, d = MAG, ind.DiametricCylinder(0.0075, 0.03, 1.3)
+    w = ind.Winding("wound", 0.0229, 0.0092, 0.07, 1000)
+    seg = ind._segment_B(np.array([0.02, -0.02, 0.01]), np.array([0.02, 0.02, 0.013]), np.array([0.05, 0.01, -0.02]))
+    got = {"loop_A": ind.loop_A(0.05, 0.03, 0.02, 1.7), "Cylinder.A_phi": c.A_phi(0.02, 0.03),
+           "Cylinder.B_r": c.B_r(0.02, 0.03), "ring": ind.Cylinder(0.0075, 0.03, 1.3, 0.003).A_phi(0.02, 0.03),
+           "Loop.B_r": ind.Loop(0.02, 2.5).B_r(0.03, 0.01), "Sphere.B_r": ind.Sphere(0.01, Br=1.2).B_r(0.03, 0.01),
+           "diametric A": d.A_local([0.02, 0.01, 0.03])[2],
+           "flux_linkage": ind.flux_linkage(c, w, (0.003, 0.002, 0.07), (1, 0.4, 0.7)),
+           "dlinkage_dz": ind.dlinkage_dz(c, w, 0.06), "segment x": seg[0], "segment z": seg[2],
+           "reciprocal": ind.reciprocal_linkage(c, ind.Winding("square", 0.0229, 0.0092, 0.07, 1000),
+                                                (0.002, 0.001, 0.06), (1, 0, 1))}
+    for k, v in FROZEN_2026_12_26.items():
+        assert float(got[k]) == approx(v, rel=1e-12), k
+
+
+def test_closed_b_agrees_with_the_radial_field_and_the_potential():
+    """B_r of the new closed forms = the old ones; B_z = (1/r) ∂(rA_φ)/∂r of the old potential, inside a magnet too."""
+    ring = ind.Cylinder(0.01, 0.03, 1.2, 0.004)
+    r, z = np.array([0.002, 0.007, 0.013, 0.05]), np.array([0.004, 0.011, 0.0, -0.03])
+    for m in (MAG, ring, ind.Loop(0.02, 300.0)):
+        br, bz = m.B_rz(r, z)
+        assert np.allclose(br, [float(m.B_r(a, b)) for a, b in zip(r, z)], rtol=1e-9, atol=1e-13)
+        e = 1e-5
+        f = lambda s: (r + s) * np.array([float(m.A_phi(a, b)) for a, b in zip(r + s, z)])      # noqa: B023, E731
+        assert np.allclose(bz, (8 * (f(e) - f(-e)) - (f(2 * e) - f(-2 * e))) / (12 * e) / r, rtol=1e-6)
+    s = ind.Sphere(0.01, Br=1.2)
+    assert np.allclose(np.stack(s.B_rz([0.003, 0.0], [0.004, 0.02])), [[0.0, 0.0], [0.8, 2 * 1.2 / 3 / 8]])
+
+
+def test_bulirschs_cel_against_carlson():
+    """cel(k_c, p, a, b) = a K-like + (b − a p)… by Carlson's R_F and R_J (scipy)."""
+    from scipy.special import elliprf, elliprj
+    for kc, p, a, b in ((0.3, 0.7, 1.0, 2.0), (0.9, 2.5, 1.0, -0.4), (1e-3, 0.1, 0.2, 1.0), (1.7, 0.02, 1.0, 0.14)):
+        want = a * elliprf(0, kc * kc, 1) + (b - p * a) / 3 * elliprj(0, kc * kc, 1, p)
+        assert float(ind.cel(kc, p, a, b)) == approx(want, rel=1e-12)

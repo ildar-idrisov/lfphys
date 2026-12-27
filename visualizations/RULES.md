@@ -122,8 +122,8 @@ engine lacks is added to the engine, with its tests, not to the visualization.
 6. **Approximations are stated.** Every approximation (paraxial optics, a 2-D geometry, a local frame, a boundary
    condition) is named in the visualization's README, and where it can fail the run says so (a failing check or a
    notice). An approximation a world chooses (e.g. a reduced 2-D model of one slice; owner, 2026-10-24: «помечать
-   там, где это приближение») is listed in the header's `approximations` (one line each); the run list, the passport
-   and the top bar show it like a modification. Numerical errors (grid, window) are measured by the run and shown in
+   там, где это приближение») is listed in the header's `approximations` (one line each); the run list, the passport,
+   the top bar and, on the demonstration pages, the drawer «How we know this is right» show it. Numerical errors (grid, window) are measured by the run and shown in
    its checks.
 7. **Tests before use.** Each route of the engine is tested against a closed form or an independent second method
    (`<id>/tests/`), all tests pass in the Docker image before the visualization is reported, and a physics review
@@ -662,7 +662,9 @@ section is how the visualizations keep it.
   without changing the stored choice, and the switch ends it (review i18n-code F7).
 * **Texts on the server (Python).** A user-facing text is never a ready string in one language: it is
   `T("English msgid {arg}", arg=value)` from `lfviz.i18n` (the engine's `lfphys.i18n`, re-exported). Numbers are
-  always arguments, never formatted into the msgid. The formats are `{x}`, `{x:.3g}`, `{x:.2f}`, `{x:.2e}`, `{x:d}`
+  always arguments, never formatted into the msgid, and are given as numbers: `T("{c:g} µF", c=c)`, not
+  `T("{c} µF", c=f"{c:g}")`, which keeps the decimal point in Russian (seven worlds did, AB3's merge; `test_i18n.py`
+  refuses it); a list of them is a `join` of `T`s, by "; " (a comma is the decimal sign). The formats are `{x}`, `{x:.3g}`, `{x:.2f}`, `{x:.2e}`, `{x:d}`
   (each optionally with the sign flag `+`), `{x:cap}` (a text argument with its first letter capitalised) and
   `{x:unit}` (the unit a label carries after its last comma). A list argument is joined by ", ". A catalogue entry may
   hold plural forms `{one, few, many, other}`, chosen by the argument `n`. A `T` may contain other `T`s. It serialises
@@ -683,9 +685,17 @@ section is how the visualizations keep it.
   (`../lfphys/lfphys/locales/`), the framework's (`locales/`), then each world's (`<world>/locales/`, also the folders
   of `LFVIZ_EXTRA`). `en.json` holds only plural forms and overrides. One msgid never gets two translations:
   `tests/test_i18n.py` reports a conflict, and the fix is to reuse the framework's msgid with its translation or to
-  choose another msgid. `GET /api/i18n/<lang>` serves the merged catalogue (§3: ETag with the weak comparison, 304,
-  gzip, 404 for an unknown language; "ru-RU" is "ru"); the player loads it from `/static/locales/<lang>.json`, the same
-  body, relative to its modules, so that a static copy of the player (the public site) carries the files written by
+  choose another msgid. So a quantity's symbol is never a msgid: `t("T")` at a tension shows «Тл» in Russian, the
+  tesla's translation, and `t("m")` at a mass the metre's (step E-FIX; the same as a part's designator and a select's
+  value, §10). A symbol in the code is written as it is, one that a server sends goes through `symbolText` (`i18n.js`: a
+  plain text as given, a `T` translated: u40's s, p, d, f, g, h had become «с, p, сут, f, г, ч»). A unit standing alone
+  (a scale's «m») carries `i18n-unit: which unit it is` in a comment on its line; a test finds a unit's msgid looked up
+  anywhere else than after a number or as a unit, also when it reaches `t(…)` through a loop, a table, a constant or a
+  helper of the same file (`for (const [s, v] of [["T", f.T]]) label(g, t(s), …)`). It does not see a letter that comes
+  from another module or from the server, nor one right after a number in the same text: those are the author's to check.
+  `GET /api/i18n/<lang>` serves the merged catalogue (§3: ETag with the weak comparison, 304, gzip, 404 for an unknown
+  language; "ru-RU" is "ru"); the player loads it from `/static/locales/<lang>.json`, the same body, relative to its
+  modules, so that a static copy of the player (the public site) carries the files written by
   `python -m lfviz.i18n --export <player copy>/locales` (run from `server/`). A catalogue that cannot be loaded leaves
   the English texts and marks the switch (⚠).
 * **The player (JS).** `import { t, fmt, lang } from "/static/js/i18n.js";`. Every text from the server goes through
@@ -703,7 +713,8 @@ section is how the visualizations keep it.
 * **Tests.** `tests/test_i18n.py` checks the catalogues' format and conflicts, static and dynamic completeness (every
   msgid of the code and every text a world sends is translated), a guard against Cyrillic in code lines (a line that
   needs it carries the marker `i18n-ok` in a comment; escapes are decoded), that no local is named `t` (JavaScript) or
-  `T` (Python), that every placeholder format is one the player renders and a translation keeps it, that a run-time
+  `T` (Python), that no number is given to a `T` already printed (inside the call, through a name of the same function or
+  a helper of the same file), that every placeholder format is one the player renders and a translation keeps it, that a run-time
   msgid carries its marker, and that no server code `str()`s a text. The static scan also takes the msgids of the data files
   (`planned.json`: `title`, `text`) and those named in an `i18n-msgids:` marker list, so that the warning about the
   catalogue entries no code uses lists none, or only the few it explains; an entry no longer used is removed. `tests/i18n_pending.txt` lists files not yet
@@ -1048,8 +1059,9 @@ electricity design §1.4, §6) added the circuit worlds' shared schematic and os
   `fit.js`, `expr.js`, `worksheet.js`). Nothing is hidden and the app judges nothing: the students record and hand in
   their own measurements, and the teacher judges them (below, «Lab work»).
 
-Checks, «Physics of this world», events and the passport fold into one drawer, «How we know this is right» (a view's
-`rightPanels`, u32's «Particle», «Model of the slit screen» …, fold into it too). On a server the top bar also has
+Checks, «Simplifications and assumptions» (the run's own `approximations`, with their number; since AB3's merge: until
+then only the full player showed them), «Physics of this world», events and the passport fold into one drawer, «How we
+know this is right» (a view's `rightPanels`, u32's «Particle», «Model of the slit screen» …, fold into it too). On a server the top bar also has
 «▶ Compute live»: a live run of the screen's preset with the controls' current values, in the full player (on Watch,
 of the world shown: its preset, parameters and seed from that world's header; review R-P F13). A world
 without screens opens its first recording, as before. School worlds need Explore and Lab work (or `lab_absent`);
@@ -1072,12 +1084,14 @@ the bar measured with their tabs does not keep its one line even with the theme 
 select's list was hard to find; until then a world with more than five tabs, u35's six, folded at any width): their
 tabs give way to the select in the place of the first, «◎ Explore: Boundary ▾» (each option names its screen, `explore.js foldText`: a screen without
 a label of its own is «◎ Explore», never «Explore: Explore»; below 1000 px, where the select has a third of a phone's
-bar, the screen's own label alone, «◎ Boundary», since «◎ Исследование: …» cut off the name that tells the screens
+bar, and on a wider window where one of the world's names would be longer than the select (AB3's merge: 15 worlds in
+Russian), the screens' own labels alone, «◎ Boundary», since «◎ Исследование: …» cut off the name that tells the screens
 apart), accented while one of them is shown and reading «◎ Explore» on another screen; choosing an option opens that
 screen (the address follows), the tabs' ← / → treat the select as one stop (reaching it opens the Explore screen last
 shown, then the select's own keys choose among its options and Tab leaves it), and the fold follows the viewport's
-width as it changes; on a phone the select takes twice a tab's share, a name too long for it cut with an ellipsis
-rather than widen the bar (the open list shows every name; `demo_screens.mjs` checks the toy's name is whole). u34's
+width as it changes; on a phone the select takes twice a tab's share, and a name too long for it is set smaller, not
+under 12 px (`explore.js foldSize`, AB3's merge: six Russian names were cut at 390 px); one still too long is cut with
+an ellipsis rather than widen the bar (`demo_screens.mjs` checks that every name of the world is whole). u34's
 five tabs (Watch, Explore, «Spinning hole», «Inspiral», Lab work) fold below 1000 px; in Russian their labels are
 short («Вращение», «Спираль»), since the full ones overflowed the bar at 1280 px. `demo_screens.mjs` checks the fold on
 every world with two Explore screens or more, in every language and size (the toy s98: folded at 390 px, not at
@@ -1436,6 +1450,68 @@ the frame** (`s31_induction/tests/s31_screens.mjs`, `compareDrawing` and `overla
 poles, the currents' marks, the leads' nodes, the instruments' texts and the scope's trace, and no label over another or
 over a body; `demo_screens.mjs` leaves these to the world.
 
+**AB3's bodies** (step F-S6; the AB3 design `lfphys/sources/explore_AB3_2026-12-25_design.md`, S29 and S30 §3, §5):
+what the magnet and force benches need beside AB4-c's, on the same rules (sizes in metres, pose and readings from
+`state.bodies[id]`, texts from `bodyView`, travels stated).
+* **A pose the frame leaves out is rest; a pose that is not a number is refused**, in every kind of body, AB4-c's and
+  AB3's alike. A value not computed arrives as null: as an angle (`theta`, `phi`, `axis_rad`), a displacement `d`, a place
+  along an axis or a board (`z`, `s`), a bow or a body's whole state it leaves the bodies out, and the schematic says which
+  one is not known; it is never drawn as zero. The same holds for the frame's whole `bodies` (a view passes `frame.bodies` on
+  as it came: not computed is null, nothing to pose is left out), for an angle in degrees (`theta_deg`, `phi_deg`), for a
+  pulley's list of turns that is not one per sheave, and for a pose the body does not take where it is placed (a lever's
+  `d`; the `d` of masses on a hook or of a magnet in a tube, whose place is the host's): it would be drawn elsewhere than
+  the frame says. A reading may be null, «not known», and refuses nothing: a dynamometer's `F` (its pointer at 0, no number
+  said), a velocity `v` (no arrow, a dash in the list), a ring's current in `i` (no arrow), one sheave's `phi` in a pulley's
+  list (no spoke on that sheave). A travel that a kind does not have is refused as well: the placement would not keep its
+  room.
+* `magnet` is extended, not forked: a bar of rectangular section (`width_m` across the axis on the screen, `depth_m`
+  along the line of sight: said, and used for the fit in a bore), `stack: n` in a row pole to pole (cut pieces are
+  magnets with their own displacement `d`), a slab seen along its axis (`face: "N" | "S"`, `face_m: [across, up]`; no
+  `stack`, `axis` or turn); placed at a point or an anchor, or standing `on` one. Every magnet, round ones too, has the
+  anchors `centre`, `top`, `bottom`, and `north`, `south` unless its face is seen. It says its size and where its north
+  pole points; only a round one in a coil or a tube, or one at a point that moves along its axis or turns, says `z` and
+  `v` instead.
+* `balance`: a top-pan balance, its anchor `pan` carries what is weighed; state `m_g` (g, signed: a tared balance
+  reads minus), shown to the nearest multiple of `division_g`; beyond `max_g` dashes in red, no reading. `display` (a
+  text) when the world renders the instrument itself.
+* `needle`: a compass needle on its pivot seen from above, its scale numbered 0 … 180° to both sides. **Its `phi` is
+  the one angle of the schematic counted clockwise as seen**: from north toward the east, as a compass counts (S29's
+  needle in the design's prototypes); north is up unless `north` (degrees) says otherwise. State `band: [from, to]` (rad,
+  the same sense): where the friction of its pivot can hold it, coloured between the needle's tip and the scale, and
+  said. The distance of a wire above or below the needle is not seen from above: the world says it (a label), or shows
+  a second view from the side (a `conductor` in section and a `dimension`).
+* `solid`: a part in section, a rectangle (`size_m`) or a U (`u_m: {width, height, wall, base}`) of iron, brass,
+  copper, aluminium, wood, cardboard, paper or plastic: a U-core and its yoke, a cradle for slab magnets (anchors
+  `floor`, `wallL`, `wallR`, `legL`, `legR`), an iron bar `in` a coil (`z`), ballast, a card, a Hall probe. Thinner
+  than 3 px it is a line of its colour.
+* `conductor`: a straight wire along its length (`axis`, clamps, the computed bow `bow: {x, w}` in metres, `clear:
+  true` seen through over a needle), or seen along itself (`view: "section"`): **the layout must say `into: ±1`**,
+  whether a positive current goes into the screen (⊗) or out of it (⊙). With `pivot` and `strand_m` it is the
+  conductor swing, `theta` positive to the right. Two parallel conductors are two of them. `loop`: the turnable short
+  loop from above and from the front, one state for both views. In the view from the front the viewer stands at the
+  lower edge of the view from above.
+* `armature` and `commutator`: a motor's coil in section with ⊗/⊙ on its two sides, its split ring and brushes; the
+  text says whether the brushes stand on the halves or over the gaps. `signs` (two texts: brush 0's, at `brush_deg`, and
+  brush 1's, opposite) are the supply's terminals. **Which brush is «+» depends on the end of the shaft the commutator
+  is at, and the section does not show it: the world says which end it draws.** With `i` = s·I and I > 0 the current
+  enters the coil by brush 0, `["+", "−"]`, at the far end; at the near end, toward the viewer, by brush 1,
+  `["−", "+"]`.
+* `vector`: an arrow to scale (`quantity`: F in N, f in N/m, B in T; `scale.F`, `scale.f`, `scale.B` in grid units per
+  unit). **An arrow's scale is stated**: the schematic draws an arrow of a round value (1, 2, 5 × 10ⁿ) for each
+  quantity in the lower right corner and keeps that strip free (`info.scales`). Its state is `v: [x, y]`, y up; its
+  longest arrows go in `travel_v`. On a wire seen along itself it starts at the wire's rim, so ⊗ and ⊙ stay readable.
+* Smaller additions: `{part, anchor, offset_m: [x, y]}` (right, up); a rope's end `{pulley, turn, wound: true}` on a
+  hoist's drum; `masses.discs`, a set of unequal ones; a part's own `layer` in the order of drawing; the circuit
+  symbol `motor`.
+
+What a world draws better itself stays the world's: field maps and lines, filings, a beam tube's bulb and beam, a
+coil's separate turns, ray pictures. **A label's place is the layout's**: `side: ±1` puts a name or an arrow's value
+beside its body; look at the bench at 1280 and 390 px in both languages. The drawings made before F-S6 are the same:
+the circuits of s24, s25, s26, s27, s32, s46, u45 and s96 in every slot combination and every bench of S31's and S08's
+atlases with up to five of its frames, 12 009 drawings (720 × 480 and 390 × 500 in English, 390 × 500 in Russian, both
+themes), pixel for pixel and record for record but for three anchors that a round magnet's record gained (`centre`,
+`top`, `bottom`).
+
 **The engine's conventions mapped onto the schematic's** (the world steps W31 and W08 map them; `core.mechanics.rigid`
 of step E-RIG and `core.em.induction` of step E-IND):
 
@@ -1450,6 +1526,10 @@ of step E-RIG and `core.em.induction` of step E-IND):
 | `rigid.Incline.steady_pull(pull_angle)` | degrees above the plane | `axis` = α + β (rising right), 180° − α − β (rising left) |
 | `induction.rotation_table` θ | the magnet's axis turned about y from +z: (sin θ, 0, cos θ) | magnet `phi` = θ when the screen shows the engine's +z along the magnet's layout `axis` and its +x turned +90° from it (−θ when turned −90°) |
 | a ring's current (the world's) | — | `i` positive right-handed about the ring's axis (the bar turned by +90°): on the ring's top it flows along the bar toward ring 0's end |
+| `magnetic_needle` φ (deflections, rests, a swing; S29) | rad from north toward the east: clockwise seen from above | needle `phi`: the same (the only clockwise angle) |
+| `dc_motor.RectCoil` θ | rad, the coil's normal from `ref`, right-handed about the shaft | armature and commutator `theta`: the same with the shaft toward the viewer and `axis` = the direction of `ref` |
+| `dc_motor.Commutator` | the current's sign s: −1 on (0, π), +1 on (π, 2π), none within `dead_arc` | armature `i` = s·I; commutator `dead_deg` = `dead_arc` in degrees (0, the engine's default, too: the halves touch, and at an edge the contact is the one after it, as there), `brush_deg` = `brush_angle` in degrees; the brush at `brush_deg` stands on half 0 where s = +1 and is the supply's «+» with the commutator at the far end of the shaft, its «−» at the near end |
+| `clamped_wire.bow` x, w | m, x from the wire's middle, w along the load | conductor `bow`: the same, w to the left of its `axis` (up for 0) |
 
 **The EX3 worlds on these rules.**
 * **S36** (`s36_lenses`; W-S36a, W-S36b) is the first world on an axis screen: Explore «Lens and screen» (108 points),
@@ -1808,6 +1888,38 @@ of step E-RIG and `core.em.induction` of step E-IND):
   and `s31_screens.mjs` (`compareDrawing`, `overlaps`: the drawing against the frame at every built point and ten
   moments, no label over another or a body; both recordings; the Lab's parts, the ground clip on either terminal).
 
+**The AB3 worlds on these rules** (design `../lfphys/sources/explore_AB3_2026-12-25_design.md`; `../STATUS.md` V61).
+* **S35** (`s35_refraction`; W35) holds nine benches in one world (`bench`). **Beyond the critical angle there is no value**: the scale's
+  readings are `None` with the reason «no refracted ray», the meter reads a true 0.0, and nothing is drawn; the three switch together at 0.05 %. **Reflected
+  light is every way reflected at the flat side only** (a cell's wall sends light to and fro); its edges are those of the light reflected once. Light that
+  belongs to neither ray is drawn, named and in no reading, with this run's own largest share in the drawer; **the run says of every drawn way what its light is**
+  (`kinds`), the view does not guess it from an angle. **A picture whose lesson is an angle is to scale** (the fibre's first 8 mm). **`s35_screens.mjs` reads the canvas's
+  pixels** against the readings: checks on `__layout` alone let 32 of 35 wrong drawings pass. **A plot that no line fits names no fit** (`plot` without `fit`, Lab part 3); the
+  player then offers and draws none. **Light through acrylic is an upper bound** and
+  says so beside the number. **What a position does not change is drawn once per point** (`still` in `web/view.js`: charts, the turn's rays): a software
+  renderer needed 0.9 s a position without it. The scale is read by `lfviz.optical_disc`, shared with S34. A reading names a reference only in a point
+  that has it (`_with_references`). A control's numeric values go upwards (the server's slider snaps to them).
+* Measured on 2026-12-26 by W35 (a private build, Docker, CPU, `--jobs 2`, 2 CPUs of a shared host): **S35** 2.09 MB (Watch 0.28 MB; Explore «On the disc» 12
+  points 0.56 MB, largest 128.5 kB; «Plate and prism» 10, 0.16 MB; «Into water and glass» 3, 0.02 MB; «Light guide» 5, 0.16 MB; «Bent fibre» 8, 0.08 MB; Lab
+  0.13, 0.05, 0.61, 0.03 MB; 0 refused); 130 s of CPU, 101 s of wall.
+* **S29** (`s29_magnetic_field`; W29) holds eleven benches in one world (`bench`). **What a run brings about is not shown before it**: the needle's place of rest, its time and the pivot's band are `None` (with the reason «still
+  swinging») until the event `rest`; at t = 0 the tapped angle too. **Three angles have three names** (now, at rest, after light taps). **A point that depends on its history is two points** («for the first time», «after they were pushed
+  together»). **After a jump neither gap nor force is drawn, and the force has no value** but the words that give the one that lifted the magnet: the force across a closed gap is not computed.
+  **A law beside the lab names the set-up it was computed for**: the site computes it once, for the controls' defaults, and shows it beside every other. **A half-difference of two readings on one grid is not called an error.** **No place inside a conductor is given for what happens outside it.** **The current's arrow beside a wire stands clear of what the wire passes over**: the conductor is drawn long enough
+  (`needleLayout`), and `s29_screens.mjs` reads the arrow from the pixels. **Texts are kept apart by measuring them**: the test wraps `fillText` of both canvases, takes every text's box and colour and lets no two overlap, in all points with the wire across the needle. The probe on a card stands on a node of the map; nothing between nodes is interpolated. What a 3-D solver adds (the iron) is taken as the difference of two
+  solutions on one grid and added to the closed form (`engine/core.py`), its tables made offline (`engine/tables.py`). **A msgid that another world already has brings that world's Russian word**: list and read the shared ones.
+* Measured on 2026-12-27 by W29 (a private build, Docker, CPU, `--jobs 2`, 2 CPUs of a shared host): **S29** 5.77 MB (Watch 0.04 MB; Explore «Wire and needle» 288 points 1.23 MB, largest 13.6 kB; «Field pictures» 120, 0.77 MB;
+  «Magnets» 126, 1.48 MB, largest 16.6 kB, 2 refused; «Coil» 50, 0.16 MB; «Electromagnet» 8, 0.03 MB; Lab 1.44, 0.04, 0.39, 0.13, 0.07 MB); 1347 s of CPU, 849 s of them «Magnets» (a magnet's cells follow its own curve); its
+  offline tables 2945 s once. Live, one point of «Magnets» takes 5–34 s under a load of about 12.
+* **S30** (`s30_ampere_force`; W30) holds eight benches in one world (`bench`). **The fields are tables made once** (`engine/tables.py`, about 6 min of CPU: only the planes and lines the benches use, 360 kB of text in
+  `engine/table_data.py`); no build and no live run solves a field, and the benches' integrals of a finer solution (`engine/table_fine.py`) are the reference of a test. **A direction is computed twice**: the drawing takes the sign from the frame, the tests form I × B from
+  the field's and the current's own directions, `s30_screens.mjs` reads the marks, the arrows and the poles from the canvas's pixels. The side a force points to is taken from chords, not from neighbouring points
+  of a rounded path. **What a maker does not print is a band beside the number** (the motor's efficiency, its drum, the Magnadur's B_r), never a single line. **A formula of an even field is the dashed line beside the
+  computed curve** and says so, with its sign. **An arrow has its scale printed beside it**, or it is no arrow. **Where a motor «starts»** is decided by the work along the turn, not by the first movement. **What a screen has not is not in the page** (a schematic hidden but present is taken for one that draws nothing). **A view must have its height in the full player too**: start «Compute
+  live» in the world's own browser test (S30's starts it on three benches). On a phone the bar of a flight with speeds is 184 px high: view and readouts together at most 560 px, or no control fits between them.
+* Measured on 2026-12-27 by W30 (a private build, Docker, CPU, `--jobs 2`, 2 CPUs of a shared host): **S30** 3.61 MB (Watch 0.16 MB; Explore «Force on a wire» 280 points 1.13 MB; «Coil between poles» 24, 0.19 MB; «Motor lifts a
+  weight» 25, 0.20 MB, largest 14.7 kB; «Electron beam» 276, 0.60 MB; «Two wires» 56, 0.20 MB; Lab 0.11, 0.25, 0.23, 0.37, 0.17 MB; 0 refused); 146 s of CPU, 145 s of wall.
+
 **What every point shares goes in the header** (EX2b, W35b): a point's header is delta-coded against the base (above),
 so a text that is the same in every point (u35's approximations of «Beam shifts», 1 kB per point) costs nothing in the
 points when it is in the header; a world repeats it in a message only after a live change.
@@ -1932,7 +2044,7 @@ and any fit model at the level. Several ways lead through every bench, some to r
 each for a computed reason; every way is inside the computed atlases, listed in the world's design with its computed
 outcome and tested against the built atlas (`<world>/tests/test_<world>_screens.py`). **Nothing is hidden**: Lab
 work's drawer is Explore's (every check with its value, reference, difference, tolerance and note; the events with
-their texts and times; «Physics of this world»; the passport), the set-up values are shown (S03's chute speed, u35's
+their texts and times; «Simplifications and assumptions»; «Physics of this world»; the passport), the set-up values are shown (S03's chute speed, u35's
 glass), and the world's computed values for the bench are listed under «Computed for this bench». **[error in
 earlier]** EX1's D10 (the events' times left out of Lab work's drawer) and the first EX2 design's concealment (a «glass
 of unknown index», verdicts only, a seed of its own) are withdrawn. **The app judges nothing**: there is no «Check
@@ -2336,7 +2448,10 @@ bodies: their refusals, the right-hand rules of the winding's marks and the ring
 and lengths, the lever's holes and the hanging masses, the incline and the block, the dynamometer's pointer on its
 reading's mark; after review AB4-FS5 the placement over the travels, the turning magnet, the 2 + 2 tackle's rope
 against its closed form, the dimensions and the holes' numbers, felt and the masses on a block, and every text, arrow,
-glyph and colour role of `bodyView` and `paintItems` on a recording context),
+glyph and colour role of `bodyView` and `paintItems` on a recording context; F-S6's bodies: every sign, factor and unit
+against numbers worked out by hand, the armature's torque by I dl × B at 32 angles, the brushes against the commutator's
+law at four settings and which of them is «+» at either end of the shaft, the arrows' lengths and their scale, poses
+that are not numbers, the scales' strip and the motor's symbol on a recording canvas, the Russian texts),
 `tests/test_circuit_toy.py` (on `tests/site_worlds/s96_circuit_toy`: its screens pass the registry, every slot
 combination's checks hold — the capacitor against the closed form of the Thevenin equivalent, the lamp against its
 steady state, Tellegen's balance —, the header's netlist and slots, the scope's samples in order with every frame's

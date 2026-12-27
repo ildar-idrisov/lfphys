@@ -32,6 +32,7 @@ import math
 import numpy as np
 
 from lfphys.core.optics import rays as R
+from lfviz import optical_disc as OD
 
 from . import kit as K
 
@@ -95,13 +96,9 @@ def segment_group(nm: int, npart: int, gen: int, kind: str) -> str:
 
 
 def rim_angle(Q, u) -> float:
-    """Where the line Q + s u (s > 0) crosses the rim: its angle from the normal line (the −z axis), + to the right."""
-    Q, u = np.asarray(Q, float), np.asarray(u, float)
-    b = float(np.dot(Q, u))
-    c = float(np.dot(Q, Q)) - RHO * RHO
-    s = -b + math.sqrt(max(b * b - c, 0.0))
-    X = Q + s * u
-    return math.degrees(math.atan2(X[0], -X[2]))
+    """Where the line Q + s u (s > 0) crosses the rim: its angle from the normal line (the −z axis), + to the right (the
+    scale's reading shared with S35: ``lfviz.optical_disc``)."""
+    return OD.rim_angle(Q, u, RHO)
 
 
 def trace(kind: str, alpha_deg: float, t: float = 4.0, lams=K.LAMS) -> dict:

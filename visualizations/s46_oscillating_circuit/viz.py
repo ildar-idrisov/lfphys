@@ -44,7 +44,7 @@ from .engine import kit
 
 COIL_LABELS = {k: T("{c} ({n} turns)", c=kit.coil_label(k), n=kit.turns(k)) for k in kit.COIL_KEYS}
 CORE_LABELS = {"none": T("no core (air)"), "closed": T("U-core with its yoke"), "open": T("U-core, yoke removed")}
-LOAD_LABELS = {"open": T("open"), "r100": T("100 Ω"), "r10": T("10 Ω"), "r1": T("1 Ω"), "short": T("a short")}
+LOAD_LABELS = {"open": T("left open"), "r100": T("100 Ω"), "r10": T("10 Ω"), "r1": T("1 Ω"), "short": T("a short")}
 VM_LABELS = {"R": T("across R"), "coil": T("across the coil"), "C": T("across C"), "all": T("across all three"),
              "RL": T("across R and the coil")}
 CLIP_LABELS = {"return": T("at the generator's return"), "far": T("at the coil's far end")}
@@ -77,7 +77,7 @@ SCHEMA = Schema([
     Param("core", T("Coil's core"), "select", "none", options=list(CORE_LABELS.items()), show_if={"bench": ["ring", "series"]},
           help=T("LD Didactic's laminated U-core 562 11 with its yoke (its published hysteresis loop), or with the yoke "
                  "removed (the field around it computed in 3-D), or no core.")),
-    Param("C_uF", T("Capacitor"), "select", 1.0, unit=T("µF"), options=[(c, T("{c} µF", c=f"{c:g}")) for c in C_ALL],
+    Param("C_uF", T("Capacitor"), "select", 1.0, unit=T("µF"), options=[(c, T("{c:g} µF", c=c)) for c in C_ALL],
           show_if={"bench": ["ring", "series"]},
           help=T("A WIMA MKS 4 polyester film capacitor (63 V): its dielectric loss and absorption from WIMA's typical "
                  "values.")),
@@ -592,8 +592,8 @@ class Simulation(BaseSimulation):
         net = {"PS": ["s", "0"], "S": ["c", "s", "l"], "C1": ["c", "0"], "L1": ["l", "r"], "R1": ["r", "rr"],
                "W1": ["rr", "0"], "P1": ["c", "0"], "P2": ["r", "0"]}
         h = {
-            "title": T("Free oscillations: {coil}, {core}, {c} µF", coil=COIL_LABELS[self.coil],
-                       core=CORE_LABELS[self.core], c=f"{self.C_uF:g}"),
+            "title": T("Free oscillations: {coil}, {core}, {c:g} µF", coil=COIL_LABELS[self.coil],
+                       core=CORE_LABELS[self.core], c=self.C_uF),
             "text": T("The capacitor, charged to the supply's voltage, is switched onto the coil at t = 0. The engine "
                       "solves Kirchhoff's laws for the real parts: the capacitor's dielectric, the coil's winding and, "
                       "on the iron, the core's hysteresis and eddy currents; every current, voltage and energy is the "
@@ -628,9 +628,9 @@ class Simulation(BaseSimulation):
         else:
             net["P2"] = ["m", "0"]
         h = {
-            "title": T("The series circuit on the generator: {coil}, {core}, {c} µF, {r}",
-                       coil=COIL_LABELS[self.coil], core=CORE_LABELS[self.core], c=f"{self.C_uF:g}",
-                       r=T("{r} Ω", r=f"{self.R:g}") if self.R else T("no resistor")),
+            "title": T("The series circuit on the generator: {coil}, {core}, {c:g} µF, {r}",
+                       coil=COIL_LABELS[self.coil], core=CORE_LABELS[self.core], c=self.C_uF,
+                       r=T("{r:g} Ω", r=self.R) if self.R else T("no resistor")),
             "text": T("The generator drives the resistor, the coil and the capacitor in series. At each frequency the "
                       "engine computes the circuit's periodic steady state (the iron-cored coil by a run continued "
                       "from the frequency before, until each period repeats the last); the scope shows two periods, "
@@ -819,7 +819,7 @@ class Simulation(BaseSimulation):
         if self.mode == "ring" and "screen_end" not in self.events_sent and t >= self.b.window * (1 - 1e-9):
             self.events_sent.add("screen_end")
             self.emit({"type": "event", "t": float(self.b.window), "kind": "screen_end",
-                       "text": T("the screen's end: {w} s after the switch", w=f"{self.b.window:g}")})
+                       "text": T("the screen's end: {w:g} s after the switch", w=self.b.window)})
         if self.mode in ("transformer", "line") and "screen_end" not in self.events_sent and \
                 t >= 2 * self.b.T * (1 - 1e-9):
             self.events_sent.add("screen_end")
@@ -904,8 +904,8 @@ class Simulation(BaseSimulation):
         self._check_solver(b.info)
         self._check("charge", T("the capacitor's charge at the switch"), b.U0, self.V, "V", 1e-3,
                     T("the capacitor's voltage when the switch turns, against the supply's setting: the supply's "
-                      "load regulation and the capacitor's insulation after {t} s on the supply",
-                      t=f"{B.T_CHARGE:g}"), ok=abs(b.U0 / self.V - 1.0) <= 1e-3)
+                      "load regulation and the capacitor's insulation after {t:g} s on the supply",
+                      t=B.T_CHARGE), ok=abs(b.U0 / self.V - 1.0) <= 1e-3)
         if self.core != "closed":
             sm = b.second_method()
             self._check("period_ac", T("the period against the loop's own pole (a second method)"),
@@ -965,11 +965,11 @@ class Simulation(BaseSimulation):
             self._check_solver(info)
             if self.sens:
                 for le, s in sorted(self.sens.items()):
-                    self._check(f"le_{round(le * 100)}", T("the core's path length {le} m instead of 0.48 m",
-                                                          le=f"{le:g}"),
+                    self._check(f"le_{round(le * 100)}", T("the core's path length {le:g} m instead of 0.48 m",
+                                                          le=le),
                                 s["I1"], self.sm["I1"], "A", None,
-                                T("LD does not print the path its loop's H = N·i/l_e was taken over: with {le} m the "
-                                  "primary's current {i1:.4g} A (magnetising {im:.4g} A), U₂/U₁ {q:.4g}", le=f"{le:g}",
+                                T("LD does not print the path its loop's H = N·i/l_e was taken over: with {le:g} m the "
+                                  "primary's current {i1:.4g} A (magnetising {im:.4g} A), U₂/U₁ {q:.4g}", le=le,
                                   i1=s["I1"], im=s["I_mag"], q=s["ratio"]), info=True)
         else:
             ref = b.closed_form_ratio()
@@ -1439,7 +1439,7 @@ _COIL = _sel("cl", T("Coil"), ["562_14", "562_15"], [COIL_LABELS["562_14"], COIL
 _CORE3 = _sel("cr", T("Coil's core"), ["none", "closed", "open"], [CORE_LABELS[c] for c in ("none", "closed", "open")], "core",
               "none")
 _CORE2 = _sel("cr", T("Coil's core"), ["none", "closed"], [CORE_LABELS[c] for c in ("none", "closed")], "core", "none")
-_C3 = _sel("cap", T("Capacitor"), [0.1, 1.0, 10.0], [T("{c} µF", c=c) for c in ("0.1", "1", "10")], "C_uF", 1.0)
+_C3 = _sel("cap", T("Capacitor"), [0.1, 1.0, 10.0], [T("{c:g} µF", c=c) for c in (0.1, 1.0, 10.0)], "C_uF", 1.0)
 _R2 = _sel("res", T("Resistor"), [0.0, 47.0], [T("none (a lead)"), T("47 Ω")], "R", 0.0)
 _V2 = _sel("chg", T("Charge"), [2.0, 10.0], [T("2 V"), T("10 V")], "V", 10.0)
 _VPP = _sel("amp", T("Generator's amplitude"), [1.0, 10.0], [T("1 Vpp"), T("10 Vpp")], "Vpp", 10.0)
@@ -1523,7 +1523,7 @@ STEPS = [
                "end with its reference clip where you put it — both instruments are earthed. The 87V's AC amperes are "
                "specified from 45 Hz to 2 kHz: with 0.1 µF the resonance lies beyond"),
      "preset": "rlc", "fixed": {},
-     "controls": [_sel("cap", T("Capacitor"), [0.1, 1.0], [T("{c} µF", c="0.1"), T("{c} µF", c="1")], "C_uF", 1.0),
+     "controls": [_sel("cap", T("Capacitor"), [0.1, 1.0], [T("{c:g} µF", c=c) for c in (0.1, 1.0)], "C_uF", 1.0),
                   _sel("res", T("Resistor"), [10.0, 47.0], [T("10 Ω"), T("47 Ω")], "R", 10.0),
                   _sel("vmp", T("Voltmeter"), list(VM_LABELS), [VM_LABELS[k] for k in VM_LABELS], "vm", "all"),
                   _sel("clp", T("CH2's reference clip"), list(CLIP_LABELS), [CLIP_LABELS[k] for k in CLIP_LABELS],
@@ -1547,7 +1547,7 @@ STEPS = [
      "hint": T("move the cursors along the ring: on the air coil every period is the same, on the iron not; the "
                "charge's voltage changes the swing"),
      "preset": "period", "fixed": {},
-     "controls": [_sel("cap", T("Capacitor"), C_ALL, [T("{c} µF", c=f"{c:g}") for c in C_ALL], "C_uF", 1.0),
+     "controls": [_sel("cap", T("Capacitor"), C_ALL, [T("{c:g} µF", c=c) for c in C_ALL], "C_uF", 1.0),
                   _CORE2, _V2],
      "time": "axis", "axis": {"label": T("Cursor 1 on the peak at"), "unit": T("s"), "measurable": "t_s"},
      "stop": {"frames": "all"}, "quantize": {"scope.s": "u16:col"},
@@ -1704,7 +1704,7 @@ VIZ = {
     "curriculum": [{"system": "FRP-SOO-2025-base", "grade": 11}, {"system": "AQA-7408", "section": "3.7.5"}],
     # the four EX4 school worlds with each other (design §1.1; s24, s25, s27 added at I4), and the EX3 circuit worlds
     "related": ["s24_ohms_law", "s25_connections", "s27_emf_internal_resistance", "s32_ac_filter", "s26_lamp_circuit",
-                "u45_power_electronics", "u46_electrons_in_wire", "s31_induction"],
+                "u45_power_electronics", "u46_electrons_in_wire", "s31_induction", "s29_magnetic_field"],
     "recordings": [
         {"id": "free", "preset": "free", "seconds": 10, "fps": 30, "speed": 0.005, "seed": 1, "poster": 3,
          "quantize": {"scope.s": "u16:col"},

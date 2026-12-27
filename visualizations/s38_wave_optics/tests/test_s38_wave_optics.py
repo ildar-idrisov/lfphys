@@ -208,7 +208,7 @@ def test_x_over_l_for_sin_theta_at_600_lines_per_mm():
 def test_the_metal_lines_window_is_wide_enough():
     """The aluminium lines' window (at least −80…80) against ±400 orders at 632.8 nm, s and p (review R-S38 F6): every
     efficiency within 1·10⁻³ (measured 8.6·10⁻⁴ at 100 lines/mm in p light; response_checks/truncation_400.py over the
-    lamp's wavelengths too), where the engine's default window leaves 9.3·10⁻³ at 300 lines/mm in p light."""
+    lamp's wavelengths too), where 20 orders beyond the propagating ones leave 9.3·10⁻³ at 300 lines/mm in p light."""
     worst = 0.0
     for g in ("g100", "g300", "g600"):
         r = O.grating_orders(g, "lines", 632.8)
@@ -225,8 +225,8 @@ def test_the_metal_lines_window_is_wide_enough():
 
 @pytest.mark.parametrize("g,lam_nm", [("ld_46998", 632.8), ("g100", 700.0), ("g300", 400.0), ("g600", 550.0)])
 def test_the_default_window_without_a_solve(g, lam_nm):
-    """``optics.default_window`` is ``gratings.solve``'s own default window (review R-S38 N7: LD 469 98's window no longer
-    costs a whole solve)."""
+    """``optics.default_window`` is the first window ``gratings.solve`` tries by default (review R-S38 N7: LD 469 98's
+    window no longer costs a whole solve); a tolerance of 1 keeps it from widening it."""
     layers, ng = O.grating_layers(g, "lines", lam_nm)
     d = kit.GRATINGS[g]["d_um"]
     if g == "ld_46998":   # the window only (the solve at 600–1000 orders is the cost N7 removes): its documented rule
@@ -234,7 +234,7 @@ def test_the_default_window_without_a_solve(g, lam_nm):
         m = math.floor(n_max * d / (lam_nm / 1000))
         assert O.default_window(layers, d, lam_nm / 1000, ng) == (-m - G.MARGIN, m + G.MARGIN)
         return
-    assert O.default_window(layers, d, lam_nm / 1000, ng) == G.solve(layers, d, lam_nm / 1000, 1.0, ng, 0.0)["window"]
+    assert O.default_window(layers, d, lam_nm / 1000, ng) == G.solve(layers, d, lam_nm / 1000, 1.0, ng, 0.0, tol=1.0)["window"]
 
 
 def _grating_world(**kw):
@@ -244,6 +244,27 @@ def _grating_world(**kw):
     w.header()
     w.advance(0.0)
     return w, w.frame()[0], msgs
+
+
+def test_the_check_of_the_truncation_says_whose_number_it_is():
+    """A relief shows the solver's own estimate of its error at every wavelength, the lamp's too (it was shown the change
+    with 3/4 of the window, and with the lamp nothing); the aluminium lines, whose window is stated here, the change with
+    3/4 of it, and in the lamp's light that it was not estimated (step E-FIX)."""
+    def check(**kw):
+        w, _fr, msgs = _grating_world(**kw)
+        w._checks()
+        return w, [m for m, _b in msgs if m.get("id") == "truncation"][-1]
+    w, c = check()
+    r = w.run["res"]
+    assert c["value"] == max(r["s"]["truncation"], r["p"]["truncation"]) > 0 and c["ok"] is True and c["tol"] == G.TOLERANCE
+    assert "narrower windows" in str(c["note"]) and r["p"]["converged"] and r["s"]["converged"]
+    w, c = check(profile="steps", light="lamp")
+    runs = w.strips[w.Ls[0]]["runs"]
+    assert len(runs) == 31 and c["value"] == max(q["trunc"] for q in runs) > 0 and c["ok"] is True and "info" not in c
+    w, c = check(profile="lines")
+    assert "3/4" in str(c["note"]) and "converged" not in w.run["res"]["p"] and 0 < c["value"] < 1e-3
+    w, c = check(profile="lines", light="lamp")
+    assert c["value"] is None and c["info"] is True and "not estimated" in str(c["note"])
 
 
 def test_an_order_s_power_is_the_mean_of_s_and_p():

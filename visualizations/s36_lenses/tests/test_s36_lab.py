@@ -38,6 +38,7 @@ import itertools
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -49,6 +50,7 @@ sys.path.insert(0, str(HERE.parents[2] / "site"))
 import sitelib  # noqa: E402
 
 from lfviz import headless, registry  # noqa: E402
+from s36_lenses.engine import bench as B  # noqa: E402
 from s36_lenses.viz import Simulation, SCHEMA  # noqa: E402
 
 V = "s36_lenses"
@@ -190,6 +192,22 @@ def test_part2b_the_lens_formula_line():
     assert abs(1 / icpt - EFL) / EFL < 0.02 and slope == pytest.approx(-1.0, abs=0.06)
     ref = Simulation.lab_reference("formula", SCHEMA.presets["bench"]["params"], {}, "inv_f")
     assert ref["value"] == pytest.approx(1 / EFL, rel=1e-5)
+
+
+def test_the_computed_focal_length_names_its_lens():
+    """The site asks for a law's value once, for the default lens, and prints it beside every lens and variant (AB3 W29's
+    review, F-1): the text names the lens it belongs to and gives the others' focal lengths."""
+    from lfviz.i18n import render_in  # noqa: PLC0415
+    base = SCHEMA.presets["bench"]["params"]
+    ref = Simulation.lab_reference("formula", base, {}, "inv_f")
+    assert "biconvex N-BK7" in render_in(ref["label"], "en")
+    how = render_in(ref["how"], "en")
+    for k, digits, name in (("plano_curved", 2, "plano-convex"), ("dense_flint", 2, "biconvex N-SF11"),
+                            ("biconcave", 2, "biconcave"), ("two", 1, "the biconvex with the biconcave")):
+        other = Simulation.lab_reference("formula", {**base, **B.set_params(k)}, {}, "inv_f")
+        value = f"{1 / other['value']:.{digits}f}"
+        assert re.search(rf"(?<![\d.-]){re.escape(value)} mm \([^)]*{re.escape(name)}", how.replace("−", "-")), (k, value, how)
+        assert render_in(B.LENS_SETS[k]["label"], "en") in render_in(other["label"], "en")
 
 
 # --- part 3 -----------------------------------------------------------------------------------------------------------

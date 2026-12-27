@@ -237,7 +237,7 @@ export function createView(ctx) {
       showBox();
       if (!B || !frame) return;
       shown = frame; tNow = typeof tt === "number" ? tt : (frame.t || 0);
-      sch.setState({ bodies: frame.bodies || {} });
+      sch.setState({ bodies: frame.bodies });
       drawPlot();
       sch.canvas.__layout = { schematic: true, kind, w: sch.canvas.clientWidth, h: sch.canvas.clientHeight };
     },

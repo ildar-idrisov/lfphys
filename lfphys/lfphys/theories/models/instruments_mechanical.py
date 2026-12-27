@@ -41,6 +41,12 @@ dynamometer's k, its moving parts' inertia m_h + m_s / 3 (Rayleigh's share of th
 approximation) and their weight m_h + m_s / 2 along the dynamometer's axis (the static share: so a block held at rest
 reads exactly as ``read`` says); the reading is the spring's force less the zero's offset (``trace``).
 
+**A top-pan balance** (``TopPanBalance``; AB3 S29 and S30, step E-MAG-B: ``lfphys/sources/magnets_2026-12-26.md``) reads the
+force on its pan, not a mass: the display is (m g + F)/g in grams, F a further downward force (a magnet's, a current's), g
+the place's own (the balance is adjusted there with a weight). Rounded to the readability, less the tare; the band is the
+printed linearity plus half a digit. It refuses a gross load above the range (the tare does not extend it) and a body that the
+force has lifted off the pan: then it no longer stands on the balance and no reading means anything.
+
 **The parts** (``PARTS``): the lever, pulleys, weights, friction blocks and trolleys of LD Didactic, PHYWE and PASCO
 and the exam kits of FIPI, each with the values its maker or the document prints, quoted; values not printed are
 absent (a world states its assumption). The titles and notes a user reads are translatable texts; the surfaces are
@@ -66,7 +72,7 @@ from lfphys.i18n import T
 
 from .instruments_electric import Reading, _fmt
 
-__all__ = ["ABOUT", "INSTRUMENTS", "ASSUMED", "ASSUMED_FRICTION", "PARTS", "Dynamometer", "friction_band"]
+__all__ = ["ABOUT", "INSTRUMENTS", "ASSUMED", "ASSUMED_FRICTION", "PARTS", "Dynamometer", "TopPanBalance", "friction_band"]
 
 ABOUT = {
     "layer": "theories", "kind": "model",
@@ -77,7 +83,8 @@ ABOUT = {
                    "the reading rounded to a division, the stops at zero and at the range, the band of the maker's "
                    "accuracy plus half a division; the dynamometer's spring pulling a block (the start's jump and the "
                    "stick–slip, core.mechanics.rigid). The lever, the pulleys, the weights, the friction blocks and "
-                   "the trolleys of LD Didactic, PHYWE and PASCO and FIPI's exam kits, as printed."),
+                   "the trolleys of LD Didactic, PHYWE and PASCO and FIPI's exam kits, as printed. A top-pan school balance "
+                   "(KERN EMB): the force on its pan in grams, less the tare, within its printed linearity."),
     "validity": T("the printed values of each instrument; the school dynamometers' scale length and every "
                   "dynamometer's moving and spring masses are assumptions with bands (no maker prints them), as is "
                   "the band of wood on felt (read once); the spring linear without hysteresis; the housing's friction "
@@ -90,13 +97,17 @@ ABOUT = {
                 "tasks' errors)"),
               T("V. G. Bar'yakhtar et al., Physics 10 (Ranok, Kharkiv 2018), Table 2: the absolute errors of "
                 "instruments"),
+              T("KERN: product sheet of the school balances EMB (einzelprospekt_emb_2026_en)"),
               T("the makers' pages of the parts: LD Didactic (levers 342 60, 340 831, 340 841, axle 340 811, pulleys "
                 "340 911, 340 921, block and tackle 342 23, weights 340 85, 315 417, 315 425, friction blocks 342 101, "
                 "342 102, trolleys 337 00, 337 110), PHYWE (friction blocks 02240-01, 02240-02), PASCO (friction "
                 "block ME-9807)")],
     "conflicts": [T("a dynamometer here is a linear spring with rigid moving parts: its housing's dry friction, the "
                     "spring's hysteresis and creep are not modelled, and its masses are assumptions; the reading is "
-                    "the nearest division, the student's interpolation between marks is not modelled")],
+                    "the nearest division, the student's interpolation between marks is not modelled"),
+                  T("a balance here is linear within its printed linearity and settled: its drift, its scatter (the "
+                    "printed reproducibility, one digit), a load off the pan's centre and its own iron in a magnet's "
+                    "field are not modelled")],
 }
 
 
@@ -174,6 +185,25 @@ INSTRUMENTS = {
         "basis": _LD,
         "data": {"range": 5.0, "division": 0.05, "error": 0.025, "scale_length": 0.10, "zero_shift": 0.02,
                  "length": 0.21, "zero_tilt": None},
+    },
+    # KERN & SOHN, «School balance KERN EMB» (einzelprospekt_emb_2026_en, sha256 771318c5f2d44855…), the table's rows (Max g,
+    # readability d g, reproducibility g, linearity ± g, plate): «EMB 600-2» 600, 0.01, 0.01, 0.03, plate B (Ø 105 mm,
+    # plastic); «EMB 2000-2» 2000, 0.01, 0.01, 0.05, plate C (Ø 150 mm, plastic); a tare function; 5–35 °C.
+    "kern_emb_600_2": {
+        "kind": "balance",
+        "title": T("KERN EMB 600-2 school balance, 600 g"),
+        "values": T("maximum 600 g, readability 0.01 g, reproducibility 0.01 g, linearity ±0.03 g, a plastic plate Ø 105 mm, "
+                    "tare"),
+        "basis": "KERN, einzelprospekt_emb_2026_en (sha256 771318c5f2d44855…)",
+        "data": {"max": 600.0, "d": 0.01, "reproducibility": 0.01, "linearity": 0.03, "plate": 0.105},
+    },
+    "kern_emb_2000_2": {
+        "kind": "balance",
+        "title": T("KERN EMB 2000-2 school balance, 2000 g"),
+        "values": T("maximum 2000 g, readability 0.01 g, reproducibility 0.01 g, linearity ±0.05 g, a plastic plate Ø 150 mm, "
+                    "tare"),
+        "basis": "KERN, einzelprospekt_emb_2026_en (sha256 771318c5f2d44855…)",
+        "data": {"max": 2000.0, "d": 0.01, "reproducibility": 0.01, "linearity": 0.05, "plate": 0.150},
     },
 }
 
@@ -310,6 +340,56 @@ class Dynamometer:
         psi0 = self.tilt_of(slide) if self.zero_tilt is None else self.zero_tilt
         zero = self.w * math.cos(math.radians(psi0)) + self.zero_offset
         return np.array([slide.spring_force(t) - zero for t in np.atleast_1d(ts)])
+
+
+class TopPanBalance:
+    """A top-pan balance of ``INSTRUMENTS`` (module docstring): ``kern_emb_2000_2`` (S29: magnets with their ballast) or
+    ``kern_emb_600_2`` (S30: the yoke of a current balance). ``g``: the local acceleration it was adjusted at (m/s²).
+
+    ``read(load, force)``: ``load`` is the mass (kg) standing on the pan, ``force`` a further vertical force on it (N, > 0
+    down: attraction to something below, repulsion from something above; < 0 lifts). ``loose``: the mass (kg) of the body that
+    the force acts on when it is not fastened to the rest of the load (a magnet laid on a ballast): it leaves the pan when the
+    force exceeds *its* weight; by default the whole load moves as one. A set-up that pulls down on the pan is as good as one that
+    pushes: the balance shows the force with its sign, in grams, F/g."""
+
+    def __init__(self, key: str = "kern_emb_2000_2", *, g: float = G_STANDARD):
+        if key not in INSTRUMENTS or INSTRUMENTS[key]["kind"] != "balance":
+            raise _bad(T("unknown balance {key}", key=str(key)))
+        if not (math.isfinite(g) and g > 0):
+            raise _bad(T("a balance needs g > 0"))
+        self.key, self.d, self.g = key, INSTRUMENTS[key]["data"], float(g)
+        self.max, self.digit, self.linearity = float(self.d["max"]), float(self.d["d"]), float(self.d["linearity"])
+        self.zero = 0.0
+
+    def gross(self, load: float, force: float = 0.0, loose: float | None = None) -> float:
+        """What presses on the pan, in grams: 1000 (load + force/g); refused above the range (``instrument.overload``) and
+        when the force lifts the body it acts on (``instrument.lifted``)."""
+        body = load if loose is None else loose
+        if not (math.isfinite(load) and math.isfinite(force) and math.isfinite(body)) or not 0.0 <= body <= load:
+            raise _bad(T("a balance needs a load ≥ 0, a loose body that is part of it, and a finite force"))
+        if force < 0.0 and -force >= body * self.g:
+            raise coded(ValueError(T("the force of {F:.3g} N lifts the body off the pan (its weight is {W:.3g} N)", F=float(-force),
+                                     W=float(body * self.g))), "instrument.lifted", F=float(-force), W=float(body * self.g))
+        m = 1e3 * (load + force / self.g)
+        if m > self.max:
+            raise coded(ValueError(T("{m:.4g} g on a balance for {max:.4g} g", m=float(m), max=self.max)), "instrument.overload",
+                        m=float(m), max=self.max)
+        return m
+
+    def tare(self, load: float = 0.0, force: float = 0.0, loose: float | None = None) -> None:
+        """Take what stands on the pan now as zero (nothing: the empty pan)."""
+        self.zero = self.gross(load, force, loose) if load or force else 0.0
+
+    def read(self, load: float = 0.0, force: float = 0.0, loose: float | None = None) -> Reading:
+        """The display (g): the gross load less the tare, to the nearest digit, with the band linearity + half a digit."""
+        x = (self.gross(load, force, loose) if load or force else 0.0) - self.zero
+        shown = math.floor(x / self.digit + 0.5) * self.digit
+        e = self.linearity + 0.5 * self.digit
+        return Reading(x, shown, _fmt(shown, self.digit), "g", self.max, self.digit, e, e, ())
+
+    def force(self, grams: float) -> float:
+        """The force (N) that a change of the display by ``grams`` stands for: g · grams/1000."""
+        return self.g * 1e-3 * float(grams)
 
 
 # ------------------------------------------------------------------------------------------------------------------

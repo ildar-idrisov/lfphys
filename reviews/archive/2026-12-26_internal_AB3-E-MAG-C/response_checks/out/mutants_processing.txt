@@ -1,0 +1,41 @@
+killed permanent_magnet.py | lu = np.where(a > 0, np.log(r + u) - 0.5 * np.log(a), 0.0) => lu = np.where(a > 0, np.log(r + u) - 0.5 * np.log(a), math.nan)
+killed permanent_magnet.py | lv = np.where(b > 0, np.log(r + v) - 0.5 * np.log(b), 0.0) => lv = np.where(b > 0, np.log(r + v) - 0.5 * np.log(b), math.nan)
+killed permanent_magnet.py | F[k] += np.sum(W[k, i] * f[k]) => F[k] += np.sum(W[k, i] * f[k] * ((a > 0) & (b > 0)))
+killed permanent_magnet.py | a, b = v * v + w * w, u * u + w * w => a, b = u * u + w * w, v * v + w * w
+killed permanent_magnet.py | t = np.sign(w) * np.arctan2(u * v, r * np.abs(w)) => t = np.arctan2(u * v, r * np.abs(w))
+killed permanent_magnet.py | t = np.sign(w) * np.arctan2(u * v, r * np.abs(w)) => t = np.arctan2(u * v, r * w)
+killed permanent_magnet.py | u * w * t + 0.5 * r * v, => u * w * t,
+killed permanent_magnet.py | + u * v * t - r * w) => + u * v * t)
+killed permanent_magnet.py | gap > _FAR * np.max(self.size) => gap > _FAR * self.size[2]
+killed permanent_magnet.py | np.arcsinh(2 * _FAR * largest / self.size) => np.arcsinh(2 * _FAR * (largest / self.size) ** 2)
+killed permanent_magnet.py | np.arcsinh(2 * _FAR * largest / self.size) => np.arcsinh(2 * _FAR * self.size / largest)
+killed permanent_magnet.py | g, wg = mf._unit((k + 1) // 2) => g, wg = mf._unit((k + 1) // 4)
+killed permanent_magnet.py | _clear(bars, H_ext, X) => 
+killed permanent_magnet.py | _clear([bar], field, X[ => 0 and _clear([bar], field, X[
+killed permanent_magnet.py | for s in mf._flat(field): for b in bars: => for s in mf._flat(field)[:1]: for b in bars:
+killed permanent_magnet.py | for b in bars: if isinstance(s, BarMagnet): => for b in bars[:1]: if isinstance(s, BarMagnet):
+killed permanent_magnet.py | elif (x := mf._meet(b._shell, s)) is not None: => elif (x := None) is not None:
+killed permanent_magnet.py | if hit.any(): raise mf._overlap(X[hit][0]) => 
+killed permanent_magnet.py | if L.error > 1e-3 * size: => if L.error > 1e3 * size:
+killed permanent_magnet.py | if L.error > 1e-3 * size: => if L.error > 1e-9 * size:
+killed permanent_magnet.py | self.H_min if self.H_min > -math.inf else None => self.H_min
+killed permanent_magnet.py | H_min=-math.inf if m["H_min"] is None else m["H_min"] => H_min=-1e9 if m["H_min"] is None else m["H_min"]
+killed permanent_magnet.py | or np.any(state["low"] > 0) \ => \
+killed permanent_magnet.py | or not np.all(np.isfinite(v)) for v => for v
+killed permanent_magnet.py | ("J" in state) != ("H" in state) => False
+killed permanent_magnet.py | set(d) != _STORED or => 
+killed permanent_magnet.py | or set(m) != _STORED_MATERIAL => 
+killed permanent_magnet.py | and set(d) == {"kind", "sources"} and isinstance(d["sources"], (list, tuple)) => 
+killed permanent_magnet.py | side=d["side"], => side=None,
+killed permanent_magnet.py | grade=d["grade"]) => grade=(0.9, 0.95))
+killed magnetic_needle.py | margin = 0.0 => pass
+killed magnetic_needle.py | tau.slope(x) >= 0: => tau.slope(x) <= 0:
+killed magnetic_needle.py | elif big > 0 and tau.slope(x) >= 0: => elif big > 0:
+killed magnetic_needle.py | if big > 0 and (q or abs(pull) > hold): => if q or abs(pull) > hold:
+killed iron_filings.py | np.where((pull > 0) | (F[:, 2] > weight), np.inf, 0.0) => np.inf
+killed iron_filings.py | np.where((pull > 0) | (F[:, 2] > weight), np.inf, 0.0) => 0.0
+killed iron_filings.py | self.density * _gravity(g) * self.length / self._shape => self.density * g * self.length / self._shape
+killed iron_filings.py | 0.5 * self.density * _gravity(g) * self.length => 0.5 * self.density * g * self.length
+killed iron_filings.py | weight = f.density * _gravity(g) => weight = f.density * g
+killed iron_filings.py | weight = f.density * _gravity(g) => weight = 0.5 * f.density * _gravity(g)
+killed 40 of 40

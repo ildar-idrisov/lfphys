@@ -173,7 +173,7 @@ from scipy import constants as sc
 from scipy import special
 
 from lfphys.codes import coded
-from lfphys.i18n import T, text_of
+from lfphys.i18n import T, join, text_of
 
 from .. import backend
 from . import particles as PT
@@ -400,6 +400,11 @@ def _box_profile(grid: S.Grid, lo, hi, w) -> np.ndarray:
 
 def _finite(v) -> bool:
     return v is not None and math.isfinite(float(v))
+
+
+def _vec_text(v, digits: int = 4):
+    """A vector in a text, its numbers in the reader's own format: «[0.5; −1.25]»; «—» for none."""
+    return "—" if v is None else T("[{v}]", v=join([T("{x:.6g}", x=round(float(x), digits)) for x in v]))
 
 
 def _vec(v, n: int, what: T) -> list:
@@ -2197,9 +2202,9 @@ class Scene:
                 if p.active and p.psi is not None:
                     p.acc = self.xp.zeros(new.shape)
         rep["changed"] = True
-        self.events.append({"t": self.t, "what": T("grid {old_n} × {old_d} → {new_n} × {new_d}", old_n=str(list(old.shape)),
-                                                   old_d=str(old.d.tolist()), new_n=str(list(new.shape)),
-                                                   new_d=str(new.d.tolist()))})
+        self.events.append({"t": self.t, "what": T("grid {old_n} × {old_d} → {new_n} × {new_d}", old_n=_vec_text(old.shape),
+                                                   old_d=_vec_text(old.d, 9), new_n=_vec_text(new.shape),
+                                                   new_d=_vec_text(new.d, 9))})
         return rep
 
     def _packet_s0(self, p: _Particle) -> np.ndarray:
@@ -2413,7 +2418,7 @@ class Scene:
             if wrap > tol:
                 raise self._refusal(T("particle {pid}: a shift by {shift} would carry {share:.3g} of its probability "
                                       "across a face of the window (the grid is periodic) — more than the tolerance {tol}",
-                                      pid=int(pid), shift=str(np.round(s, 4).tolist()), share=float(wrap),
+                                      pid=int(pid), shift=_vec_text(s), share=float(wrap),
                                       tol=float(tol)), pid=pid, what="wrap", value=wrap)
             far = S.wrap_fraction(psi, g, s) - wrap if margin > 0 else 0.0
             new, mv = self._moved(p, psi, s, np.array(before["r"]))
@@ -2425,7 +2430,7 @@ class Scene:
                       "(p − qA)ψ does not move with it (the kinetic energy would change by {pct:.3g} %), more than the "
                       "tolerance {tol}: the magnetic field where the wave goes is not the one where it was, or the path "
                       "of a flux tube relative to the wave passes through it (the flux its parts enclose would change)",
-                      pid=int(pid), shift=str(np.round(s, 4).tolist()), share=float(eps), pct=float(100 * dT),
+                      pid=int(pid), shift=_vec_text(s), share=float(eps), pct=float(100 * dT),
                       tol=float(tol)), pid=pid, what="gauge", value=eps, dT=dT,
                     tubes=mv["tubes"], fields=mv["fields"])
             packet = dataclasses.replace(packet, center=[(0.0 if v is None else float(v)) + float(d_) for v, d_ in
@@ -2438,7 +2443,7 @@ class Scene:
             if alias > tol:
                 raise self._refusal(T("particle {pid}: with the momentum ħΔk, Δk = {dk}, {share:.3g} of its wave's "
                                       "spectrum would leave the grid's band (π/step = {kn:.4g}) — more than the tolerance "
-                                      "{tol}", pid=int(pid), dk=str(np.round(dk, 4).tolist()), share=float(alias),
+                                      "{tol}", pid=int(pid), dk=_vec_text(dk), share=float(alias),
                                       kn=math.pi / float(max(g.d)), tol=float(tol)), pid=pid, what="alias", value=alias)
             X = g.mesh()
             new = new * np.exp(1j * sum(dk[a] * X[a] for a in range(self.ndim)))
@@ -2462,8 +2467,7 @@ class Scene:
             T0 = T0 if T0 is not None else self.kinetic_energy(pid, psi)
             T1 = self.kinetic_energy(pid)
         self.events.append({"t": self.t, "what": T("particle {pid}: wave prepared anew — shift {shift}, Δk {dk}",
-                                                   pid=int(pid), shift=str(None if s is None else np.round(s, 6).tolist()),
-                                                   dk=str(None if dk is None else np.round(dk, 6).tolist()))})
+                                                   pid=int(pid), shift=_vec_text(s, 6), dk=_vec_text(dk, 6))})
         return {"norm_before": before["norm"], "norm_after": after["norm"], "E_before": E0, "E_after": after["E"],
                 "T_before": T0, "T_after": T1, "r_before": before["r"], "r_after": after["r"],
                 "k_before": before["k"], "k_after": after["k"], "wrap": wrap, "far_layer": far, "in_layers": in_layers,
@@ -2876,7 +2880,7 @@ class Scene:
         p.sk_extra2 += 0.25 / float(sigma) ** 2  # K_x multiplies psi by exp(-|r - x|^2 / (4 s^2)): sigma_k^2 + 1/(4 s^2)
         self._reset_refs(p, continuity=True)
         self.events.append({"t": self.t, "what": T("position measurement of particle {pid}: x = {x}, σ = {sigma}",
-                                                   pid=int(pid), x=str(np.round(x, 4).tolist()), sigma=float(sigma))})
+                                                   pid=int(pid), x=_vec_text(x), sigma=float(sigma))})
         return {"outcome": "position", "x": x, "p_flight": n}
 
     # --- readouts -------------------------------------------------------------------------------------------------------

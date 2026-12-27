@@ -1,0 +1,8 @@
+reviewed: 40 x 3 places, two windings: 1.1 s, 0.32 GB 
+now: 40 x 3 places, two windings: 1.2 s, 0.10 GB ; the same bits: True
+reviewed: 100 x 3 places, two windings: 4.0 s, 0.80 GB 
+now: 100 x 3 places, two windings: 4.9 s, 0.10 GB ; the same bits: True
+now: 2000 x 3 places, two windings: 88.3 s, 0.13 GB 
+reviewed, 2000 points, 4 GB:
+Killed
+exit 137

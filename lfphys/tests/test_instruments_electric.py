@@ -49,6 +49,18 @@ def _close(a, b, rel, scale=None):
     ("agilent_e3610a", ("ranges", "8V"), "0 to 8 V at 0 to 3 A"),
     ("agilent_e3610a", ("ranges", "15V"), "0 to 15 V at 0 to 2 A"),
     ("agilent_e3610a", ("load_reg",), "0.01 % plus 2 mV"),
+    ("threeb_1003308", ("ranges", "500V"), "0 to 500 V at up to 50 mA"),
+    ("threeb_1003308", ("ranges", "50V"), "0 to 50 V at up to 50 mA"),
+    ("threeb_1003308", ("ranges", "8V"), "0 to 8 V at up to 3 A"),
+    ("threeb_1003308", ("ranges", "12V"), "0 to 12 V at up to 4 A"),
+    ("threeb_1003308", ("load_reg", "500V"), "0.01 % ± 100 mV"), ("threeb_1003308", ("load_reg", "50V"), "0.1 % ± 30 mV"),
+    ("threeb_1003308", ("load_reg", "12V"), "0.1 % ± 30 mV"), ("threeb_1003308", ("load_reg", "8V"), "0.1 % ± 30 mV"),
+    ("threeb_1003308", ("display", "class"), "class 2.5"), ("threeb_1003308", ("display", "class_in_text"), "class 2 in the"),
+    ("threeb_1003308", ("display", "division", "8V"), "20, 2, 0.4 and 0.6 V"),
+    ("threeb_1003308", ("ripple", "500V"), "ripple 20 mV"), ("threeb_1003308", ("ripple", "50V"), "ripple 5 mV"),
+    ("threeb_1003312", ("ranges", "20V"), "0 to 20 V at 0 to 5 A"), ("threeb_1003312", ("load_reg",), "0.01 % + 5 mV"),
+    ("threeb_1003312", ("current_reg",), "0.2 % + 5 mA"), ("threeb_1003312", ("ripple", "20V"), "ripple 1 mV"),
+    ("threeb_1003312", ("display", "digits"), "3 digits"),
     ("block_vc_10_1_9", ("eta",), "74.0 %"), ("block_vc_10_1_9", ("P0",), "1.60 W"),
     ("block_vc_10_1_9", ("uk",), "uk 24 %"), ("block_vc_10_1_9", ("noload_factor",), "1.25 times"),
     ("tek_afg1022", ("r_out",), "50 Ω typical"), ("tek_afg1022", ("rise",), "< 12 ns"),
@@ -67,7 +79,14 @@ def test_every_catalogue_value_is_the_quoted_one(key, path, text):
               "0.01 % plus 2 mV": (1e-4, 2e-3), "74.0 %": 0.74, "1.60 W": 1.60, "uk 24 %": 0.24,
               "1.25 times": 1.25, "50 Ω typical": 50.0, "< 12 ns": 12e-9, "range 0 - 25 mm": (0.0, 25e-3),
               "graduation 0.01 mm": 0.01e-3, "±2 µm": 2e-6, "5 - 10 N": (5.0, 10.0), "flatness 0.6 µm": 0.6e-6,
-              "parallelism 2 µm": 2e-6}[text]
+              "parallelism 2 µm": 2e-6,
+              "0 to 500 V at up to 50 mA": (500.0, 0.05), "0.01 % ± 100 mV": (1e-4, 0.1),
+              "0 to 50 V at up to 50 mA": (50.0, 0.05), "0 to 8 V at up to 3 A": (8.0, 3.0),
+              "0 to 12 V at up to 4 A": (12.0, 4.0), "0.1 % ± 30 mV": (1e-3, 0.03), "class 2.5": 2.5, "class 2 in the": 2.0,
+              "20, 2, 0.4 and 0.6 V": 0.4,
+              "ripple 20 mV": 20e-3, "ripple 5 mV": 5e-3, "0 to 20 V at 0 to 5 A": (20.0, 5.0),
+              "0.01 % + 5 mV": (1e-4, 5e-3), "0.2 % + 5 mA": (2e-3, 5e-3), "ripple 1 mV": 1e-3,
+              "3 digits": 3}[text]
     v = e["data"]
     for k in path:
         v = v[k]
@@ -560,6 +579,41 @@ def test_the_school_transformer_t_network_keeps_its_thevenin_and_damps_the_recti
     assert ch["t"][-1] == pytest.approx(0.02, abs=1e-15) and tr.stats["steps"] < 40000 and tr.tellegen < TELL
 
 
+def test_the_ld_726890_supply_and_its_assumed_regulation():
+    """AB3 E-MAG-B: 1 to 32 V, 20 A as printed, 5 A from the front sockets; not printed and said so: 50 mV of regulation from 10 to 100 % of the load
+    (Manson's), 2.78 mΩ, i.e. 27.94 V at 20 A from 28 V, 0.1 A in constant current, the displays' ±(0.2 % + 3 counts); the limit holds a coil of
+    0.1 Ω at 10 A; below 1 V, above 32 V and above 20 A refused. Another supply's regulation counts over its whole range."""
+    row = M.INSTRUMENTS["ld_726890"]
+    ps = M.LabSupply("ld_726890", "32V")
+    assert (ps.V_max, ps.I_max) == (32.0, 20.0) and "1 to 32 V at 0 to 20 A" in str(row["values"])
+    assert row["data"]["load_reg_assumed"] and "assumed" in str(row["values"]) and row["data"]["V_min"] == 1.0
+    d = row["data"]
+    assert (d["I_front"], d["load_span"], d["I_reg_assumed"], d["display"]["error_assumed"]) == (5.0, 0.9, 0.1, (0.002, 3))
+    assert "at most 5 A from the front sockets, 20 A from the rear ones" in str(row["values"]) and "100 mA" in str(row["values"])
+    _close(ps.r_out(28.0), 0.050 / 18.0, 1e-12)
+    other = M.LabSupply("agilent_e3610a", "8V")
+    a, b = other.d["load_reg"]
+    assert "load_span" not in other.d and other.r_out(5.0) == (a * 5.0 + b) / other.I_max
+    c = K.Circuit()
+    c.add(*ps.elements("PS", "p", "0", v_set=28.0, i_limit=20.0), K.Resistor("R", "p", "0", 27.95 / 19.99))
+    _close(c.dc()["v"]["p"], 28.0 - 0.050 / 18.0 * c.dc()["i"]["R"], 1e-9)
+    assert c.dc()["v"]["p"] == pytest.approx(27.944, abs=1e-3)
+    c = K.Circuit()
+    c.add(*ps.elements("PS", "p", "0", v_set=5.0, i_limit=10.0), K.Resistor("R", "p", "0", 0.1))
+    _close(c.dc()["i"]["R"], 10.0, 1e-9)
+    for v, i in ((0.5, 1.0), (32.1, 1.0), (5.0, 20.1)):
+        with pytest.raises(ValueError) as e:
+            ps.elements("PS", "p", "0", v_set=v, i_limit=i)
+        assert code_of(e.value) == "instrument.bad_setting"
+    M.LabSupply("agilent_e3610a", "8V").elements("PS", "p", "0", v_set=0.0, i_limit=1.0)     # no lower limit there
+    assert M.return_kind("ld_726890") == "floating"
+    # its own displays: three digits, so 0.1 A from 10 A on; the assumed ±(0.2 % + 3 counts)
+    d = ps.display(20.0, "A")
+    assert d == {"shown": 20.0, "step": 0.1, "error": pytest.approx(0.34, rel=1e-12)}
+    assert ps.display(-12.34, "A") == {"shown": -12.3, "step": 0.1, "error": pytest.approx(0.002 * 12.34 + 0.3, rel=1e-12)}
+    assert ps.display(0.0)["error"] == pytest.approx(0.3, rel=1e-12)
+
+
 def test_the_generator_doubles_its_emf_for_a_50_ohm_setting_and_its_50_ohms_change_tau():
     g = M.FunctionGenerator()
     assert g.emf_factor(50.0) == 2.0 and g.emf_factor("highz") == 1.0
@@ -778,7 +832,7 @@ def test_the_display_of_a_streamed_transient_follows_the_voltage_it_measures():
 
 def test_the_returns_of_the_instruments_are_their_documents():
     assert M.return_kind("tek_afg1022") == "earth" and M.return_kind("tek_tds2002b") == "earth"
-    for k in ("agilent_e3610a", "fluke_87v", "fluke_83v", "block_vc_10_1_9"):
+    for k in ("agilent_e3610a", "fluke_87v", "fluke_83v", "block_vc_10_1_9", "threeb_1003308", "threeb_1003312"):
         assert M.return_kind(k) == "floating"
         assert M.INSTRUMENTS[k]["data"]["return"] == "floating"
     assert "No floating ground, signal ground connected to chassis ground" in M.RETURNS["tek_afg1022"][1]
@@ -858,6 +912,58 @@ def test_the_micrometer_reads_to_its_graduation_with_its_maximum_permissible_err
     for d in np.linspace(0.300e-3, 0.400e-3, 10001):
         r = m.read(float(d))
         assert r.shown - r.err_low <= d <= r.shown + r.err_high, d
+
+
+# --- 3B Scientific's supplies (AB3 E-LOR)
+
+def test_the_supply_of_the_beam_tube_and_its_fixed_limit():
+    """1003308: r_out from the printed stability over the output's full current (500 V: (0.05 + 0.1) V/50 mA = 3 Ω at
+    500 V); it limits at the printed maximum, which cannot be set; the four outputs float: two in series add; its
+    pointer voltmeters of class 2.5 (their dials' mark) are ±12.5 V on 500 V, read against divisions of 20 V, and it has
+    no ammeter; above the rating it is refused."""
+    s = M.LabSupply("threeb_1003308", "500V")
+    assert (s.V_max, s.I_max, s.adjustable) == (500.0, 0.05, False)
+    _close(s.r_out(500.0), 3.0, 1e-12)
+    _close(M.LabSupply("threeb_1003308", "12V").r_out(10.0), (0.01 + 0.03) / 4.0, 1e-12)
+    c = K.Circuit()
+    c.add(*s.elements("A", "p", "0", v_set=300.0), K.Resistor("R", "p", "0", 1e6))
+    _close(c.dc()["v"]["p"], 300.0 * 1e6 / (1e6 + s.r_out(300.0)), 1e-12)
+    c = K.Circuit()
+    c.add(*s.elements("A", "p", "0", v_set=300.0, i_limit=0.05), K.Resistor("R", "p", "0", 1e3))
+    _close(c.dc()["i"]["R"], 0.05, 1e-12)
+    lo = M.LabSupply("threeb_1003308", "50V")
+    c = K.Circuit()
+    c.add(*s.elements("A", "p", "m", v_set=300.0), *lo.elements("G", "m", "0", v_set=20.0), K.Resistor("R", "p", "0", 1e6))
+    _close(c.dc()["v"]["p"], 320.0 * 1e6 / (1e6 + s.r_out(300.0) + lo.r_out(20.0)), 1e-9)
+    assert s.display(300.0) == {"shown": 300.0, "step": 20.0, "error": 12.5}
+    for r, end, step in (("50V", 50.0, 2.0), ("8V", 8.0, 0.4), ("12V", 12.0, 0.6)):       # 25, 20, 20 divisions a dial
+        o = M.LabSupply("threeb_1003308", r)
+        assert o.display(0.31 * end) == {"shown": 0.31 * end, "step": step, "error": pytest.approx(0.025 * end, rel=1e-14)}
+        assert end == o.V_max
+    for f in (lambda: s.elements("A", "p", "0", v_set=300.0, i_limit=0.02), lambda: s.elements("A", "p", "0", v_set=501.0),
+              lambda: s.display(0.01, "A"), lambda: M.LabSupply("threeb_1003308")):
+        with pytest.raises(ValueError) as e:
+            f()
+        assert code_of(e.value) == "instrument.bad_setting"
+
+
+def test_the_twenty_volt_supply():
+    """1003312: 20 V, 5 A, constant voltage or current; r_out (0.002 + 0.005) V/5 A at 20 V; displays of three digits
+    (0.1 V, 0.01 A) without a printed accuracy."""
+    s = M.LabSupply("threeb_1003312")
+    assert (s.V_max, s.I_max, s.adjustable, s.range) == (20.0, 5.0, True, "20V")
+    _close(s.r_out(20.0), 1.4e-3, 1e-12)
+    c = K.Circuit()
+    c.add(*s.elements("S", "p", "0", v_set=6.0, i_limit=3.0), K.Resistor("R", "p", "0", 0.5))
+    _close(c.dc()["i"]["R"], 3.0, 1e-12)
+    assert s.display(12.3456) == {"shown": 12.3, "step": 0.1, "error": None}
+    assert s.display(3.14159) == {"shown": 3.1, "step": 0.1, "error": None}       # one decimal point for the whole range
+    assert s.display(3.14159, "A") == {"shown": 3.14, "step": 0.01, "error": None}
+    for f in (lambda: s.elements("S", "p", "0", v_set=6.0), lambda: s.elements("S", "p", "0", v_set=20.5, i_limit=1.0),
+              lambda: s.elements("S", "p", "0", v_set=6.0, i_limit=5.1), lambda: M.LabSupply().display(3.0)):
+        with pytest.raises(ValueError) as e:
+            f()
+        assert code_of(e.value) == "instrument.bad_setting"
 
 
 # ---------------------------------------------------------------------------------------------------- refusals

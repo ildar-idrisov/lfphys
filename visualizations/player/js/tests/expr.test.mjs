@@ -48,6 +48,24 @@ test("names: the distinct columns in the order of their first appearance; pi and
   assert.ok(RESERVED.has("pi") && RESERVED.has("sind") && !RESERVED.has("x"));
 });
 
+test("sind is exactly 0 at whole multiples of 180°, its error as before; elsewhere the sine of the radians (review AB3-S30 S-7)", () => {
+  for (const th of [0, 180, 360, -180, 540]) {
+    const r = evaluate(parse("sind(th)"), { th: { v: th, e: 1 } });
+    assert.ok(Object.is(r.v, 0), `${th}: ${r.v}`);
+    close(r.e, Math.PI / 180, 1e-12, `${th}: σ`);
+  }
+  for (const th of [30, 90, 179.999, 270]) assert.equal(evaluate(parse("sind(th)"), { th: { v: th, e: 1 } }).v, Math.sin(th * Math.PI / 180));
+});
+
+test("cosd is exactly 0 at odd multiples of 90°, tand at multiples of 180° and without a value at 90°; their errors as before (AB3's merge)", () => {
+  const at = (fn, th) => evaluate(parse(`${fn}(th)`), { th: { v: th, e: 1 } });
+  for (const th of [90, 270, -90, 450]) { const r = at("cosd", th); assert.ok(Object.is(r.v, 0), `cos ${th}: ${r.v}`); close(r.e, Math.PI / 180, 1e-12, `cos ${th}: σ`); }
+  for (const th of [0, 180, -180, 360]) { const r = at("tand", th); assert.ok(Object.is(r.v, 0), `tan ${th}: ${r.v}`); close(r.e, Math.PI / 180, 1e-12, `tan ${th}: σ`); }
+  for (const th of [90, -90, 270]) assert.throws(() => at("tand", th), (e) => e.reason === "not_finite", `tan ${th}`);
+  for (const th of [0, 45, 89.999, 180]) assert.equal(at("cosd", th).v, Math.cos(th * Math.PI / 180));
+  for (const th of [45, 89.999, 135]) assert.equal(at("tand", th).v, Math.tan(th * Math.PI / 180));
+});
+
 test("safety: a column called like a property of Object never reaches the prototype", () => {
   // with no column list, any name parses; its value must come from the values given, not from Object.prototype
   for (const name of ["constructor", "toString", "valueOf", "hasOwnProperty", "__proto__", "prototype"]) {

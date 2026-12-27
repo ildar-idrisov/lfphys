@@ -1,0 +1,2 @@
+_segment_B: 1029 of 2400000 components differ, by up to 1.1e-12 of |B|
+reciprocal_linkage: 2 of 120 values differ, by up to 7.8e-16; refused 0, 0

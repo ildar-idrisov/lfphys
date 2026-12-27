@@ -61,6 +61,11 @@ through 100 Ω at 230 V peak, 50 Hz, 0.1 s from the demagnetised core, against r
 consistent with its own state): a world that shows the core's loss per cycle runs at reltol ≤ 1e-5 (2·10⁻⁴) or states
 the loss's accuracy.
 
+**An electromagnet** (``GappedCore``; AB3 S29, step E-MAG-B, design ``sources/explore_AB3_2026-12-25_design.md`` §4.3). The core
+closed by its yoke over two equal air gaps, H l_e + 2 g B/µ₀ = N I, with the iron's state followed along any path of the current
+and of the gap; the yoke's pull k B²A/µ₀ of the two faces together, k(g, B) the fringing's and the leakage's share, from the 3-D
+solver (``LD_GAP_PULL``, made by ``sources/explore_AB3_2026-12-25/emagb_gap_factor.py``).
+
 **For the 3-D field** (``core.em.magnetostatics``; step E-B). ``ld_winding`` makes one of LD's coils a winding under
 the assumptions ``LD_WINDING`` (the winding's own dimensions are not printed), ``ld_field_problem`` the U-core with its
 windings as a 3-D magnetostatic problem with the fitted model's initial curve as an isotropic single-valued law.
@@ -68,16 +73,17 @@ windings as a 3-D magnetostatic problem with the fitted model's initial curve as
 
 from __future__ import annotations
 
+import functools
 import math
 from dataclasses import dataclass
 from fractions import Fraction
 
 import numpy as np
 from scipy import constants as sc
-from scipy.optimize import nnls
+from scipy.optimize import brentq, nnls
 
 from lfphys.codes import coded
-from lfphys.i18n import T
+from lfphys.i18n import T, join
 from lfphys.theories.models.circuit_devices import DeviceElement, Transformer
 
 ABOUT = {
@@ -87,8 +93,11 @@ ABOUT = {
                    "model: cells with a pinning field and a Langevin anhysteretic each, the stored and the dissipated "
                    "energy known at every step, minor loops closed; fitted to the major loop and initial curve that LD "
                    "Didactic prints for its U-core 562 11; the laminations' classical eddy-current loss as a shorted "
-                   "winding; the core as a transformer's state for the circuit solver."),
-    "validity": T("uniform flux density along a mean path (H = N·i/l_e), no leakage and no corner effects; the loop "
+                   "winding; the core as a transformer's state for the circuit solver; the core closed by its yoke over two "
+                   "air gaps as an electromagnet (GappedCore), its pull with the factor for leakage and fringing that a "
+                   "3-D solution gives."),
+    "validity": T("uniform flux density along a mean path (H = N·i/l_e), no leakage and no corner effects (but the pull across "
+                  "gaps: GappedCore's factor from the 3-D solver); the loop "
                   "taken as quasi-static (its measuring frequency is not printed); within the drawn loop (|B| ≤ 0.99 "
                   "T): fitted, beyond it extrapolated by the fitted Langevin cells (at 10 kA/m 1.73 T, 2–6 % below "
                   "typical 0.50 mm grades); minor loops are the model's prediction; below 50 A/m a uniform density of "
@@ -116,7 +125,11 @@ ABOUT = {
                   T("a real core: the flux crowds at the corners and the joints of the yoke, the laminations' "
                     "insulation and stacking factor, the excess (domain-wall) eddy loss and the temperature "
                     "dependence are not modelled; LD's printed «approx. 2200 at H = 120 A/m» disagrees with its own "
-                    "curve (2539)")],
+                    "curve (2539)"),
+                  T("the 3-D solver of the same frame (GappedCore): with the centre line's path, which returns LD's loop from its "
+                    "curve, the circuit's pull lies 1–7 % under the solver's at gaps of 0.5–5 mm and 8–18 % under it "
+                    "at 0.1 mm; the path length is not printed: a band of the pull (GappedCore.pull_band) and a wider one of "
+                    "the current at which the yoke falls (GappedCore.release_band)")],
 }
 
 MU0 = sc.mu_0
@@ -622,7 +635,11 @@ def ld_field_problem(windings, h: float = 0.0025, yoke: bool = True, gap: float 
     (about 0.41 m: +17–19 % flux in linear iron, 9–25 % with the curve; review R-E4b L1). So take the leakage, open-core
     and gapped inductances from here (insensitive to µ) as secant values, and the magnetising branch from the 1-D model
     with l_e ∈ {0.41, 0.48, 0.56 m} as its sensitivity; the incremental matrix on this curve is the tips' locus slope,
-    not a small-signal inductance (L7; STATUS)."""
+    not a small-signal inductance (L7; STATUS).
+
+    **With a gap this grid is too coarse at the poles' edges** (AB3 step E-MAG-B): at gaps of 0.5–5 mm and 1 A in 562 14 the flux
+    linkage is 0.6–2.4 % and the yoke's pull 2–5 % too high (h = 5 mm: 1–7 %, 7–12 %). Pass ``h_edge`` (``magnetostatics.
+    u_core_problem``, with the numbers) for a gapped inductance or a force; ``GappedCore`` has the pull from refined grids."""
     from lfphys.core.em import magnetostatics as ms
     if material is None:
         m = ld_material()
@@ -918,6 +935,225 @@ class IronCore:
         self._Lh = self.material.state_cache(self.h)
         self.hysteresis_loss += dE
         return dE
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# the electromagnet: the core closed by its yoke over two air gaps (AB3 S29, step E-MAG-B)
+
+#: The pull (N) of LD's yoke on the U-core 562 11 in the 3-D solver: by gap (m), (magnetomotive force N I (A), pull) on the rising
+#: curve from the demagnetised state; coil 562 14 on the left leg (its turns halved over both legs: 0.5 % less at 1 mm, 3.5 % at 5 mm), the iron the fitted
+#: model's initial curve, the pole faces' edges refined. Made by ``sources/explore_AB3_2026-12-25/emagb_gap_factor.py`` (its
+#: docstring: how to remake it; about an hour of one CPU), not by hand. Its grid error, against the limit of refined edges at 500 A
+#: (``emagb_gap_grid.txt``): −0.2 % at 0.1 mm, +0.1, +0.4, +0.3, +0.8 % at 0.5, 1, 2, 5 mm (the design's grids were 5 % high at 5 mm, which it
+#: laid to the closed form's missing corners; the limit lies 0.4 % from that form). The box and the cells elsewhere: 0.1 %.
+LD_GAP_PULL = {
+    1e-4: ((50.0, 28.926), (125.0, 216.78), (250.0, 578.44), (500.0, 1092.0), (875.0, 1665.9), (1250.0, 2132.3)),
+    5e-4: ((50.0, 3.1568), (125.0, 20.789), (250.0, 89.353), (500.0, 334.2), (875.0, 760.27), (1250.0, 1145.1)),
+    1e-3: ((50.0, 0.98252), (125.0, 6.2763), (250.0, 25.925), (500.0, 107.36), (875.0, 310.87), (1250.0, 559.6)),
+    2e-3: ((50.0, 0.28699), (125.0, 1.8126), (250.0, 7.3351), (500.0, 30.019), (875.0, 92.988), (1250.0, 186.19)),
+    5e-3: ((50.0, 0.055172), (125.0, 0.34625), (250.0, 1.3919), (500.0, 5.6106), (875.0, 17.354), (1250.0, 35.58)),
+}
+
+#: The path (m) of the 3-D frame in unsaturated iron, on which ``LD_GAP_PULL`` is turned into k: the centre line less 0.441 of a limb's
+#: width at each of the four corners (the resistance of a square bend is 0.559 squares, the centre line counts one)
+LD_GAP_PATH = 2 * ((0.15 - 0.04) + 0.13) - 4 * 0.441 * 0.04
+
+#: The path lengths (m) between which a frame's own lies: the 3-D solver's and the centre line of the shop page's «Height: 17 cm»
+LD_PATH_BAND = (LD_GAP_PATH, 0.56)
+
+
+def _no_factor(gap):
+    return coded(ValueError(T("the pull's factor is tabulated for LD's U-core at gaps of {gaps} mm: give k for another",
+                              gaps=join([T("{v:.4g}", v=1e3 * v) for v in LD_GAP_PULL]))), "gapped_core.no_factor", gap=gap)
+
+
+def gap_factor(gap: float):
+    """(B (T), k): the pull's factor over B²A/µ₀ at a gap (m) of ``LD_GAP_PULL``, by the circuit's flux density B, ascending (read-only
+    arrays). B is that of the circuit with the 3-D frame's own path ``LD_GAP_PATH``: k then holds the fringing and the leakage alone, not
+    the difference of two path lengths, which belongs to the calibration of the curve. Another gap: ``gapped_core.no_factor``."""
+    g = next((g for g in LD_GAP_PULL if math.isclose(g, gap, rel_tol=1e-9)), None)
+    if g is None:
+        raise _no_factor(gap)
+    return _gap_table(g)
+
+
+@functools.lru_cache(maxsize=None)
+def _gap_table(gap: float):
+    core = GappedCore(CoreGeometry("ld_562_11_3d", Ae=LD_U_CORE.Ae, le=LD_GAP_PATH, basis="LD_GAP_PATH"), gap, k=1.0)
+    rows = LD_GAP_PULL[gap]
+    B = np.array([core.advance(F) for F, _ in rows])
+    k = np.array([P for _, P in rows]) * MU0 / (B * B * LD_U_CORE.Ae)
+    for v in (B, k):                                           # one pair for every caller
+        v.setflags(write=False)
+    return B, k
+
+
+class GappedCore:
+    """An electromagnet: a hysteretic core of ``geometry`` closed by its yoke over two equal air gaps ``gap`` (m) in series,
+
+        H l_e + 2 g B/µ₀ = N I,      B the hysteretic B(H) of the material (default LD's fitted iron).
+
+    ``advance`` moves the current and ``set_gap`` the gap; the state is the cells' fields, at every gap (a gap does not make iron
+    single-valued: it only leaves less remanence, −2gB/(µ₀l_e) working against it). At a fixed gap H is a rising function of N I, at
+    a fixed N I a monotone function of g, so one step of either, however long, is exact (``PinningHysteresis.update``): only the
+    reversals matter, and they are kept (``path``).
+
+    ``pull`` is the force (N) between core and yoke, both faces together: k B²A/µ₀, which with k = 1 is −∂W/∂g of the
+    circuit (test). ``k``: None — for LD's core at a gap of ``LD_GAP_PULL``, from ``gap_factor``, linear in |B| and constant below its
+    first point, and 1 at contact (g = 0; an ideal joint: what gap a real one has is in LD's loop, which was measured
+    through it); a number, or a function of |B|. Another gap or frame without a given k is refused, and so is a |B| beyond the
+    table (``gapped_core.no_factor``); the state itself is computed at any gap. The table ends at 1250 A on the rising curve: every
+    cycle within ±1250 A at a fixed gap stays inside it, but **a gap opened at the full current does not**: the iron then keeps more
+    flux than the rising curve has at that gap (0.3 to 11 % beyond the table's last B, from contact at 1250 A to each of the five
+    gaps), and ``pull`` and ``pull_band`` are refused there; at 1000 A from contact they answer at every gap.
+
+    **How good the pull is.** (1) The absolute value: LD does not print the path length on which its loop's H axis rests.
+    ``pull_band`` runs the same history with the two ends of ``LD_PATH_BAND``, and so does ``release_band`` for the current at
+    which a weight falls, which hangs on the path much more: −60 mA at contact after 2.5 A in 500 turns is −52 to −71, −21 mA
+    through 0.1 mm is −12 to −31, while the pull held at contact has no band at all (B at H = 0 does not know the path). With
+    0.409 m the circuit reproduces the 3-D solver's pull on the rising curve (by construction); the default 0.48 m, which
+    returns LD's loop from its curve, pulls 1–7 % less at 0.5–5 mm and 8–18 % less at 0.1 mm.
+    (2) The grid of the 3-D table: see ``LD_GAP_PULL``. (3) k is made on the rising curve. On the way
+    back the design's second method (the descending branch as the local law in 3-D, its ``s29_gap_factor_2.txt``) finds the same k at
+    the same flux within 1 % with a current of 0.25 A or more in 500 turns; with the current off less flux leaks and k is 2–13 % too
+    low (0.1–2 mm). (4) Beyond |B| = 0.99 T the material is extrapolated (``extrapolated``). Left out: eddy currents (a slow
+    current), the yoke's tilt, unequal gaps, the friction of the joint."""
+
+    def __init__(self, geometry: CoreGeometry = LD_U_CORE, gap: float = 0.0, k=None, material: PinningHysteresis | None = None):
+        if not (k is None or callable(k) or (np.isscalar(k) and math.isfinite(k) and k > 0)):
+            raise _bad(T("the pull's factor is a number > 0 or a function of the flux density"))
+        self.shape, self.k, self._ld = geometry, k, material is None
+        self.material = ld_material() if material is None else material
+        self.demagnetise(gap)
+
+    def demagnetise(self, gap: float | None = None) -> None:
+        """The demagnetised state without a current (at ``gap``; default the present one)."""
+        if gap is not None and not (math.isfinite(gap) and gap >= 0):
+            raise _bad(T("an electromagnet's gap must be ≥ 0"))
+        self.gap = self.gap if gap is None else float(gap)
+        self.h = self.material.demagnetised()
+        self.H = self.B = self.NI = 0.0
+        self._cache = self.material.state_cache(self.h)
+        self.path = [(0.0, self.gap)]
+
+    def _move(self, NI: float, gap: float) -> float:
+        le, c = self.shape.le, 2.0 * gap / MU0
+        m, h = self.material, self.h.tolist()
+        H = self.H
+        B, dB, hn = m._B1(H, h, self._cache)
+        f = H * le + c * B - NI
+        s = le + 2.0 * gap                                     # the least slope of f: B rises at least by µ₀H
+        lo, hi = (H - f / s, H) if f > 0 else (H, H - f / s)
+        tol = 8 * _EPS * (abs(NI) + abs(H) * le + c * (abs(B) + m.J_sat))
+        for _ in range(200):
+            if abs(f) <= tol or hi - lo <= 4 * _EPS * (abs(H) + 1.0):
+                break
+            Hn = H - f / (le + c * dB)
+            H = Hn if lo < Hn < hi else 0.5 * (lo + hi)
+            B, dB, hn = m._B1(H, h, self._cache)
+            f = H * le + c * B - NI
+            if f > 0:
+                hi = H
+            else:
+                lo = H
+        else:
+            raise coded(RuntimeError(T("the inverse hysteresis model did not converge (largest residual {r:.3g} T)",
+                                       r=abs(f) / max(c, le))), "hysteresis.no_convergence")
+        self.h, self.H, self.B, self.NI, self.gap = np.array(hn, float), float(H), float(B), float(NI), float(gap)
+        self._cache = m.state_cache(self.h)
+        self.path.append((self.NI, self.gap))
+        if len(self.path) > 2:                                 # a point passed on the way is no reversal
+            (a, p), (b, q), (d, r) = self.path[-3:]
+            if p == q == r and (b - a) * (d - b) >= 0:
+                del self.path[-2]
+        return self.B
+
+    def advance(self, NI: float) -> float:
+        """Bring the magnetomotive force to ``NI`` (A, the turns times the current) monotonically; returns B (T)."""
+        if not math.isfinite(NI):
+            raise _bad(T("an electromagnet needs a finite magnetomotive force"))
+        return self._move(float(NI), self.gap)
+
+    def set_gap(self, gap: float) -> float:
+        """Open or close the gaps to ``gap`` (m) at the present current; returns B (T)."""
+        if not (math.isfinite(gap) and gap >= 0):
+            raise _bad(T("an electromagnet's gap must be ≥ 0"))
+        return self._move(self.NI, float(gap))
+
+    def sweep(self, NI_path):
+        """(B, pull): along a path of magnetomotive forces from the present state."""
+        out = [(self.advance(F), self.pull()) for F in np.asarray(NI_path, float).ravel()]
+        return tuple(np.array(v) for v in zip(*out)) if out else (np.zeros(0), np.zeros(0))
+
+    def factor(self, B: float | None = None) -> float:
+        """k at |B| (default the present one) and the present gap."""
+        b = abs(self.B if B is None else B)
+        if callable(self.k):
+            return float(self.k(b))
+        if self.k is not None:
+            return float(self.k)
+        if self.gap == 0.0:
+            return 1.0
+        if not (self._ld and self._ld_frame()):
+            raise _no_factor(self.gap)
+        x, k = gap_factor(self.gap)
+        if b > x[-1] * (1 + 1e-9):
+            raise coded(ValueError(T("{B:.3g} T is beyond the table of the pull's factor (up to {m:.3g} T)", B=b, m=float(x[-1]))),
+                        "gapped_core.no_factor", B=b, gap=self.gap)
+        return float(np.interp(b, x, k))
+
+    def pull(self, B: float | None = None) -> float:
+        """The force (N) that holds the yoke, both faces together, in the present state (or at another flux density B)."""
+        b = self.B if B is None else B
+        return self.factor(b) * b * b * self.shape.Ae / MU0
+
+    def _ld_frame(self) -> bool:
+        """Whether the frame is LD's: its section, and a path within ``LD_PATH_BAND``."""
+        lo, hi = LD_PATH_BAND
+        return math.isclose(self.shape.Ae, LD_U_CORE.Ae) and lo - 1e-9 <= self.shape.le <= hi + 1e-9
+
+    def _band_frames(self) -> list:
+        """The same history on the frames of ``LD_PATH_BAND``'s two paths."""
+        if not self._ld_frame():
+            raise _bad(T("the band of the path length is the one of LD's U-core: this core has another section or path"))
+        out = []
+        for le in LD_PATH_BAND:
+            c = GappedCore(CoreGeometry(self.shape.key, self.shape.Ae, le, self.shape.basis), self.path[0][1], self.k,
+                           None if self._ld else self.material)
+            for NI, gap in self.path[1:]:
+                c._move(NI, gap)
+            out.append(c)
+        return out
+
+    def pull_band(self) -> tuple:
+        """(low, high) of the pull (N): the same history on the frames of ``LD_PATH_BAND``'s paths (LD's core only: another frame is
+        refused). At contact without a current it closes to one number, but the current that then releases the yoke does
+        not: ``release_band``."""
+        F = [self.pull(), *(c.pull() for c in self._band_frames())]
+        return min(F), max(F)
+
+    def release_band(self, weight: float) -> tuple:
+        """(low, high) of ``release`` (A) over ``LD_PATH_BAND`` (LD's core only), the same history on each path. Where one of the two
+        frames does not hold the weight now, the yoke has fallen there on the way: that end is the present magnetomotive force."""
+        F = [self.release(weight), *(c.release(weight) if c.pull() >= weight else c.NI for c in self._band_frames())]
+        return min(F), max(F)
+
+    @property
+    def extrapolated(self) -> bool:
+        """Whether |B| lies beyond the drawn loop (``LD_LOOP_BMAX``): the fitted cells continue it."""
+        return abs(self.B) > LD_LOOP_BMAX
+
+    def release(self, weight: float) -> float:
+        """The magnetomotive force (A) at which the pull has fallen to ``weight`` (N) when the current is taken back from the
+        present state (and on through zero): against the present B, so < 0 where the remanence alone holds the weight. The state is
+        not changed. Refused when the yoke is not held now."""
+        W = float(weight)
+        if not (0.0 < W <= self.pull()):
+            raise _bad(T("a weight > 0 that the electromagnet holds now is needed"))
+        b = brentq(lambda x: self.pull(x) - W, 0.0, abs(self.B), xtol=1e-14, rtol=4 * _EPS)
+        B = math.copysign(b, self.B)
+        H, _, _ = self.material._H_of_B1(B, self.h, self.H, Lh=self._cache)
+        return H * self.shape.le + 2.0 * self.gap * B / MU0
 
 
 # ------------------------------------------------------------------------------------------------------------------

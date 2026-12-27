@@ -219,7 +219,7 @@ _PLACE = _sel("pl", T("Where the bench stands"), list(PLACE_LABELS), list(PLACE_
 DRIVES = [0.05, 0.1, 0.2, 0.5, 2.0, 5.0, 10.0]
 # listed from the largest: a sweep of the drives (a student's, the framework's browser test's) then ends at the smallest,
 # where the other damper (the disc in air) is built too
-_DRIVE = _sel("dr", T("Drive's amplitude (the eccentric)"), DRIVES[::-1], [T("{y} mm", y=f"{y:g}") for y in DRIVES[::-1]],
+_DRIVE = _sel("dr", T("Drive's amplitude (the eccentric)"), DRIVES[::-1], [T("{y:g} mm", y=y) for y in DRIVES[::-1]],
               "drive_mm", 5.0)
 
 # the stopwatch's error: Faux & Godolphin, Am. J. Phys. 87, 110 (2019), from 4304 timekeepers' reaction times: N(0.11,

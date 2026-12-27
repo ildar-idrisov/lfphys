@@ -260,6 +260,11 @@ export function t(x, args) {
   return String(x);
 }
 
+// A quantity's symbol, a state's letter, an axis's name as given: a symbol is no word of the interface and is never looked
+// up (the msgid "T" is the tesla, "s" the second, "D" the dioptre: t("s") heads the s states with the Russian second's
+// letter); only a T text of the server is rendered.
+export const symbolText = (x) => (isT(x) ? t(x) : x === null || x === undefined ? "" : String(x));
+
 // --- numbers -----------------------------------------------------------------------------------------------------
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function sup(n) { return String(n).replace("-", "⁻").replace(/\d/g, (d) => SUP[d]); }

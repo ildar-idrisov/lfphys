@@ -17,7 +17,8 @@ dependencies = ["numpy>=2.0", "scipy>=1.15", "mpmath>=1.3"]
 include = ["lfphys*"]
 
 [tool.setuptools.package-data]
-lfphys = ["locales/*.json"]  # the catalogues of the engine's user-facing texts (lfphys.i18n)
+lfphys = ["locales/*.json",  # the catalogues of the engine's user-facing texts (lfphys.i18n)
+          "core/em/data/*.COF"]  # the coefficients of the World Magnetic Model (core.em.geomagnetic)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

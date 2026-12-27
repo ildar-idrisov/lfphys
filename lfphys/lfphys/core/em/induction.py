@@ -26,6 +26,10 @@ tangential to them: the faces' currents close the side's, without them the distr
 and its flux would be half the true one); grouped by x = a cos φ they are plane rectangles whose four straight sides'
 A is in closed form, integrated over φ by Gauss–Legendre panels.
 
+B itself, all its components, on and off the axis, near and far, inside the magnet too (AB3, step E-MAG-A, for
+``core.em.magnetic_field``): ``loop_B``, ``sheet_B`` (the sheet's B_z by Bulirsch's ``cel``), ``segment_B`` and the
+bodies' ``B_rz``, ``B_local``, in closed form; the flux linkages above do not use them.
+
 **Turns and windings** (``Winding``). A turn is a closed path in a plane normal to the coil's axis: a circle, a square
 with sharp corners, or a «wound» turn (straight sides of a square former of half-side p at the offset d, corners of
 radius d, as LD's coils are described in ``theories.models.iron_core.LD_WINDING``); its flux is the line integral ∮A·dl
@@ -90,7 +94,8 @@ from scipy.special import elliprd
 from ...codes import coded
 from ...i18n import T
 
-__all__ = ["loop_A", "Loop", "Cylinder", "DiametricCylinder", "Sphere", "Winding", "flux_linkage", "dlinkage_dz",
+__all__ = ["loop_A", "loop_B", "cel", "sheet_B", "segment_B",
+           "Loop", "Cylinder", "DiametricCylinder", "Sphere", "Winding", "flux_linkage", "dlinkage_dz",
            "reciprocal_linkage", "LinkageTable", "axial_table", "rotation_table", "move", "wall_drag",
            "dipole_wall_drag", "magnetic_reynolds", "ring_resistance", "ring_inductance", "gmd_circle",
            "gmd_rectangle", "solenoid_axis_field", "dipole_flux", "bar_ring_pose", "bar_ring_flux", "BarRingTable",
@@ -162,6 +167,207 @@ def loop_A(R, r, z, I=1.0):
     with np.errstate(divide="ignore", invalid="ignore"):
         rd = elliprd(0.0, 1.0 - m1, 1.0)
     return 8.0 * MU0 * I * R * R * r * rd / (3.0 * math.pi * D ** 1.5 * (1.0 + kp) ** 3)
+
+
+# ---- B of loops and of cylindrical current sheets, on and off the axis, near and far (AB3 step E-MAG-A)
+
+#: beyond this many circumscribed radii of a source its exterior zonal harmonics take over from the closed form, whose
+#: terms cancel there (10⁻¹³ lost at 8 radii, all the digits at 10⁵)
+_FAR = 8.0
+_L_OUT = 21               # the exterior harmonics' last degree: (1/8)^21 = 1e-19 of the dipole
+
+
+def _hyp_poly(a, b, c, lead, n=28):
+    """Coefficients (highest first) of lead · ₂F₁(a, b; c; m) to mⁿ: 10⁻¹⁶ for m ≤ 1/4."""
+    v = [lead]
+    for k in range(n):
+        v.append(v[-1] * (a + k) * (b + k) / ((c + k) * (k + 1)))
+    return np.array(v[::-1])
+
+
+_C_POLY = _hyp_poly(1.5, 1.5, 3.0, math.pi / 16)            # C(m) = ∫ sin²θ cos²θ/Δ³ dθ over [0, π/2], Δ² = 1 − m sin²θ
+_S_POLY = _hyp_poly(1.5, 2.5, 3.0, 3 * math.pi / 16)        # S(m) = ∫ sin⁴θ/Δ³ dθ
+
+
+def _loop_terms(R, r, z):
+    """The factors of a loop's field: (D, d, m, 1 − m, K, E), D, d = (R ± r)² + z², m = 4Rr/D."""
+    from scipy.special import ellipe, ellipkm1
+    zz = z * z
+    D = (R + r) ** 2 + zz
+    d = (R - r) ** 2 + zz
+    m, m1 = np.minimum(4.0 * R * r / D, 1.0), d / D    # beside the wire 4Rr/D can round to above 1
+    return D, d, m, m1, ellipkm1(m1), ellipe(m)
+
+
+def _loop_a(R, r, z):
+    """A_φ/(µ₀I) of a loop, R m C(m)/(π√D), C = [(2 − m)K − 2E]/m² or its series for m < 1/4 (``loop_A`` by faster
+    functions; 10⁻¹³)."""
+    D, d, m, m1, K, E = _loop_terms(R, r, z)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        C = np.where(m < 0.25, np.polyval(_C_POLY, np.minimum(m, 0.25)), ((2.0 - m) * K - 2.0 * E) / (m * m))
+    return R * m * C / (math.pi * np.sqrt(D))
+
+
+def _loop_b(R, r, z):
+    """(B_r, B_z)/(µ₀I) of a loop by its closed form (``loop_B`` says how), without the far branch."""
+    D, d, m, m1, K, E = _loop_terms(R, r, z)
+    q = np.sqrt(D)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        S = np.where(m < 0.25, np.polyval(_S_POLY, np.minimum(m, 0.25)),
+                     2.0 * ((1.0 - 0.5 * m) * E / m1 - K) / (m * m))
+        Bz = (K + ((R - r) * (R + r) - z * z) / d * E) / (2.0 * math.pi * q)
+    return 4.0 * R * R * r * z * S / (math.pi * D * D * q), Bz
+
+
+def _outer_coefficients(R, z0, weight, unit):
+    """b_l, l = 1 … ``_L_OUT``, of the exterior scalar potential Φ/µ₀ = Σ b_l (unit/s)^{l+1} P_l(cos θ) of circular
+    loops (radii R, places z0 on the axis, currents ``weight``), lengths in ``unit``: from the axis field µ₀IR²/2 (R² +
+    (z − z₀)²)^{−3/2} by the generating function of the Gegenbauer polynomials C_n^{3/2} = P′_{n+1}."""
+    R, z0 = np.asarray(R, float) / unit, np.asarray(z0, float) / unit
+    q = R * R + z0 * z0
+    g = [np.ones_like(q), 3.0 * z0]
+    for n in range(2, _L_OUT):
+        g.append(((2 * n + 1) * z0 * g[-1] - (n + 1) * q * g[-2]) / n)
+    return np.array([float(np.sum(weight * R * R * g[ell - 1])) / (2.0 * (ell + 1)) for ell in range(1, _L_OUT + 1)])
+
+
+def _outer_field(b, unit, r, z):
+    """(B_r, B_z, A_φ/r)/µ₀ of the exterior harmonics ``b`` (``_outer_coefficients``), unit/s ≤ 1/``_FAR``."""
+    s = np.hypot(r, z)
+    c, sn, t = z / s, r / s, unit / s
+    p0, p1 = np.ones_like(c), c                       # P_{l−1}, P_l
+    d0, d1 = np.zeros_like(c), np.ones_like(c)        # their derivatives
+    Br = Bz = Ar = 0.0
+    tl = t * t
+    for ell in range(1, len(b) + 1):
+        p0, p1 = p1, ((2 * ell + 1) * c * p1 - ell * p0) / (ell + 1)
+        d0, d1 = d1, (d1 * c + (ell + 1) * p0)        # P′_{l+1} = c P′_l + (l + 1) P_l
+        Ar = Ar + b[ell - 1] / ell * d0 * tl
+        tl = tl * t
+        Bz = Bz + (ell + 1) * b[ell - 1] * p1 * tl
+        Br = Br + b[ell - 1] * d1 * tl
+    return Br * sn / unit, Bz / unit, Ar / s
+
+
+def loop_B(R: float, r, z, I=1.0):
+    """(B_r, B_z) in T of a circular loop of radius R and current I (counter-clockwise about +z) at (r, z) from its
+    centre, r ≥ 0:
+
+        B_r = 4µ₀IR² r z S(m)/(π D^{5/2}),   B_z = µ₀I/(2π√D) [K(m) + (R² − r² − z²)/d · E(m)],
+
+    D, d = (R ± r)² + z², m = 4Rr/D, S(m) = ∫₀^{π/2} sin⁴θ (1 − m sin²θ)^{−3/2} dθ = 2[(1 − m/2)E/(1 − m) − K]/m² (the
+    series of ₂F₁(3/2, 5/2; 3; m) for m < 1/4, where the bracket cancels), so B_r keeps its digits down to the axis (the
+    usual form, ``Loop.B_r``, loses them as 10⁻¹⁶/m²). Beyond 8 R the exterior zonal harmonics. Infinite on the wire."""
+    r, z = np.broadcast_arrays(np.asarray(r, float), np.asarray(z, float))
+    far = r * r + z * z > (_FAR * R) ** 2
+    if far.any():
+        near = ~far
+        Br, Bz = np.empty(r.shape), np.empty(r.shape)
+        Br[near], Bz[near] = _loop_b(R, r[near], z[near])
+        Br[far], Bz[far], _ = _outer_field(_outer_coefficients(R, 0.0, 1.0, R), R, r[far], z[far])
+    else:
+        Br, Bz = _loop_b(R, r, z)
+    return MU0 * I * Br, MU0 * I * Bz
+
+
+def cel(kc, p, a, b):
+    """Bulirsch's complete elliptic integral ∫₀^{π/2} (a cos²θ + b sin²θ)/((cos²θ + p sin²θ) √(cos²θ + k_c² sin²θ)) dθ
+    for k_c ≠ 0, p > 0, broadcast (Numer. Math. 13, 305 (1969); Derby & Olbert 2010 write the sheet's field by it)."""
+    kc, p, a, b = np.broadcast_arrays(*(np.asarray(v, float) for v in (kc, p, a, b)))
+    k, em = np.abs(kc), 1.0
+    p = np.sqrt(p)
+    b = b / p
+    f, a = a, a + b / p
+    g = k / p
+    b = 2.0 * (b + f * g)
+    p = g + p
+    g, em = em, k + em
+    kk = k
+    with np.errstate(invalid="ignore"):
+        for _ in range(40):                            # quadratic: 5 or 6 rounds unless k_c < 1e-10
+            if np.all(np.abs(g - k) <= 1e-8 * g):
+                break
+            k = 2.0 * np.sqrt(kk)
+            kk = k * em
+            f, a = a, a + b / p
+            g = kk / p
+            b = 2.0 * (b + f * g)
+            p = g + p
+            g, em = em, k + em
+    return (0.5 * math.pi) * (b + a * em) / (em * (em + p))
+
+
+def _sheet_b(a, h, r, z):
+    """(B_r, B_z)/(µ₀K) of a cylindrical sheet by its closed form (``sheet_B``), without the far branch; every argument
+    broadcasts (a thick winding is many radii a)."""
+    z1, z2 = z + 0.5 * h, z - 0.5 * h
+    g = (a - r) / (a + r)
+    g2 = np.maximum(g * g, 1e-60)                      # on the sheet itself (g = 0): the mean of both sides
+    S = 0.0
+    for zs, sign in ((z1, 1.0), (z2, -1.0)):
+        q2 = zs * zs + (a + r) ** 2
+        S = S + sign * zs / np.sqrt(q2) * cel(np.sqrt((zs * zs + (a - r) ** 2) / q2), g2, 1.0, g)
+    return _loop_a(a, r, z2) - _loop_a(a, r, z1), a / (math.pi * (a + r)) * S
+
+
+def _sheet_a(a, h, r, z):
+    """A_φ/(µ₀K r) of a cylindrical sheet: F(z + h/2) − F(z − h/2), F(ζ) = (a²ζ/4π) ∮ sin²φ dφ/(s²√(s² + ζ²)), s² = a² +
+    r² − 2ar cos φ: complete elliptic integrals, F = 4a²ζ/(π(a + r)²√D) [D(m) − γ² cel(k_c, γ², 0, 1)]/(1 − γ²), γ = (a
+    − r)/(a + r); for r below a/10 or above 10a, where 1 − γ² cancels, the trapezoid rule on 16 points (its error is
+    (r/a)^16)."""
+    g = (a - r) / (a + r)
+    g2 = np.maximum(g * g, 1e-60)
+    thin = np.minimum(a, r) < 0.1 * np.maximum(a, r)
+    c = np.cos(math.pi * (np.arange(8) + 0.5) / 8.0)
+    s2 = (a * a + r * r)[..., None] - (2.0 * a * r)[..., None] * c
+    w = (1.0 - c * c) / s2
+    out = 0.0
+    for zs, sign in ((z + 0.5 * h, 1.0), (z - 0.5 * h, -1.0)):
+        q2 = zs * zs + (a + r) ** 2
+        kc = np.sqrt((zs * zs + (a - r) ** 2) / q2)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            J = (cel(kc, 1.0, 0.0, 1.0) - g2 * cel(kc, g2, 0.0, 1.0)) / (1.0 - g2)
+        F = 4.0 * a * a * zs / (math.pi * (a + r) ** 2 * np.sqrt(q2)) * J
+        trapezoid = a * a * zs / 16.0 * np.sum(w / np.sqrt(s2 + (zs * zs)[..., None]), -1)
+        out = out + sign * np.where(thin, trapezoid, F)
+    return out
+
+
+def _sheet_far(a, h):
+    """(b, unit) of the exterior harmonics of a sheet of unit K."""
+    x, w = _gl(12)                                     # exact: polynomials of degree ≤ 20 in the loops' places
+    unit = math.hypot(a, 0.5 * h)
+    return _outer_coefficients(a, 0.5 * h * x, 0.5 * h * w, unit), unit
+
+
+def _sheet(a, h, r, z, potential=False):
+    """(B_r, B_z) and, with ``potential``, A_φ/r of a sheet of µ₀K = 1 T anywhere (the closed forms, far away the
+    harmonics)."""
+    r, z = np.broadcast_arrays(np.asarray(r, float), np.asarray(z, float))
+    far = r * r + z * z > _FAR ** 2 * (a * a + 0.25 * h * h)
+    if not far.any():
+        return _sheet_b(a, h, r, z) + ((_sheet_a(a, h, r, z),) if potential else ())
+    near = ~far
+    out = [np.empty(r.shape) for _ in range(3 if potential else 2)]
+    parts = _sheet_b(a, h, r[near], z[near]) + ((_sheet_a(a, h, r[near], z[near]),) if potential else ())
+    b, unit = _sheet_far(a, h)
+    for o, n, f in zip(out, parts, _outer_field(b, unit, r[far], z[far])):
+        o[near], o[far] = n, f
+    return tuple(out)
+
+
+def sheet_B(a: float, h: float, r, z, K: float = 1.0 / MU0):
+    """(B_r, B_z) in T of a cylindrical current sheet (an ideal solenoid) of radius a, length h and K A/m round it, at
+    (r, z) from its centre, inside and outside: with ζ± = z ± h/2,
+
+        B_r = A_loop(r, ζ−) − A_loop(r, ζ+) per ampere × K,
+        B_z = (µ₀K/π) a/(a + r) Σ± ±ζ±/√(ζ±² + (a + r)²) · cel(k±, γ², 1, γ),   γ = (a − r)/(a + r),
+
+    k±² = (ζ±² + (a − r)²)/(ζ±² + (a + r)²) (N. Derby and S. Olbert, Am. J. Phys. 78, 229 (2010), arXiv:0909.3880;
+    Bulirsch's ``cel``). On the sheet (r = a, |z| < h/2) B_z is the mean of its two sides, which differ by µ₀K; on its
+    two edges B_r is infinite. An axially magnetised cylinder is this sheet with µ₀K = B_r (its default here: 1 T)."""
+    Br, Bz = _sheet(a, h, r, z)
+    return MU0 * K * Br, MU0 * K * Bz
 
 
 def solenoid_axis_field(radius: float, length: float, Br: float, z):
@@ -255,6 +461,15 @@ class Cylinder:
             out = out + K * (loop_A(R, r, z - self.h / 2) - loop_A(R, r, z + self.h / 2))
         return out
 
+    def B_rz(self, r, z):
+        """(B_r, B_z) in T at (r, z) in the magnet's frame, r ≥ 0, inside the magnet too (B, not H), in closed form
+        (``sheet_B``); on the side itself B_z is the mean of its two sides' values, on the edges infinite."""
+        out = [np.zeros(np.broadcast(r, z).shape) for _ in range(2)]
+        for R, K in self.sheets():
+            for o, v in zip(out, _sheet(R, self.h, r, z)):
+                o += MU0 * K * v
+        return tuple(out)
+
     def mass(self, density: float) -> float:
         return _pos(T("the density"), density) * self.volume
 
@@ -286,6 +501,10 @@ class Loop:
                     * (-ellipk(m) + (R * R + r * r + z * z) / ((R - r) ** 2 + z * z) * ellipe(m)))
         lead = 3 * MU0 * self.I * R * R * r * z / (4 * (R * R + z * z) ** 2.5)
         return np.where(m < 1e-6, lead, full)
+
+    def B_rz(self, r, z):
+        """(B_r, B_z) in T at (r, z), r ≥ 0 (``loop_B``: exact on the axis and far away too)."""
+        return loop_B(self.R, r, z, self.I)
 
 
 class Sphere:
@@ -319,8 +538,22 @@ class Sphere:
         self._outside(r, z)
         return 3 * MU0 * self.moment * r * z / (4 * math.pi * (r * r + z * z) ** 2.5)
 
+    def B_rz(self, r, z):
+        """(B_r, B_z) in T at (r, z): outside the dipole's, inside the uniform 2µ₀M/3 along +z."""
+        r, z = np.broadcast_arrays(np.asarray(r, float), np.asarray(z, float))
+        s2 = r * r + z * z
+        inside = s2 < self.R ** 2
+        q = MU0 * self.moment / (4 * math.pi) / np.where(inside, 1.0, s2) ** 2.5
+        return np.where(inside, 0.0, 3 * q * r * z), np.where(inside, 2 * self.Br / 3, q * (2 * z * z - r * r))
+
     def mass(self, density: float) -> float:
         return _pos(T("the density"), density) * self.volume
+
+
+def _cross(a, b):
+    """a × b over the last axis (as numpy.cross, without its overhead for a few points)."""
+    return np.stack([a[..., 1] * b[..., 2] - a[..., 2] * b[..., 1], a[..., 2] * b[..., 0] - a[..., 0] * b[..., 2],
+                     a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]], -1)
 
 
 def _segment_A(P1, P2, X, I):
@@ -390,6 +623,26 @@ class DiametricCylinder:
                 for k in range(4):
                     out = out + _segment_A(c[k], c[(k + 1) % 4], p, I)
         return out
+
+    def B_local(self, p):
+        """B (T, the magnet's frame) at the points p (…, 3) of that frame, inside too, in closed form. With ψ(r, z) the
+        Newtonian potential of the solid cylinder (∇²ψ = −1 inside) a magnetisation M x̂ gives H = M ∇(cos φ ∂ψ/∂r), and
+        the same cylinder magnetised along its axis has A_φ/µ₀M = −∂ψ/∂r, B_r/µ₀M = ∂²ψ/∂r∂z, B_z/µ₀M = −∂²ψ/∂r² −
+        (1/r)∂ψ/∂r: so with these three (``_sheet``)
+
+            B/µ₀M = cos φ (A_φ/r − B_z) r̂ + sin φ (A_φ/r) φ̂ + cos φ B_r ẑ   (+ x̂ inside).
+
+        On the surface the mean of its two sides (B's tangential part jumps there by µ₀M × n̂)."""
+        p = np.asarray(p, float)
+        x, y, z = p[..., 0], p[..., 1], p[..., 2]
+        r = np.hypot(x, y)
+        br, bz, ar = _sheet(self.a, self.h, r, z, potential=True)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            c, s = np.where(r > 0, x / r, 1.0), np.where(r > 0, y / r, 0.0)
+        hr, hf = c * (ar - bz), s * ar
+        e = np.maximum(r - self.a, np.abs(z) - 0.5 * self.h)
+        jump = np.where(e < 0, 1.0, np.where(e == 0, 0.5, 0.0))
+        return self.Br * np.stack([c * hr - s * hf + jump, s * hr + c * hf, c * br], -1)
 
     def mass(self, density: float) -> float:
         return _pos(T("the density"), density) * self.volume
@@ -599,16 +852,37 @@ def dlinkage_dz(source, winding: Winding, z_m: float, scale: int = 1, sign: floa
     return float(winding.turns * 8.0 * np.sum(W * dot.sum(-1)))
 
 
-def _segment_B(P1, P2, X):
-    """B (T per ampere) of a straight current from P1 to P2 at X (..., 3): µ₀/(4π) (r₁ × r₂)(|r₁| + |r₂|) /
-    (|r₁||r₂|(|r₁||r₂| + r₁·r₂)), r_k = X − P_k (Biot–Savart integrated along the segment)."""
+def segment_B(P1, P2, X):
+    """B (T per ampere) of a straight current from P1 to P2 at X (..., 3), all broadcast: µ₀/(4π) (r₁ × r₂)(|r₁| + |r₂|)
+    / (|r₁||r₂|(|r₁||r₂| + r₁·r₂)), r_k = X − P_k (Biot–Savart integrated along the segment). The sum in the denominator
+    cancels beside the wire (its value there is ρ²ℓ²/2|r₁||r₂|) and the cross product far from a short segment: where
+    either loses more than two digits it is replaced by a form that does not, |r₁||r₂| + r₁·r₂ = ρ² + ρ²(s₁² + s₂² +
+    ρ²)/(|r₁||r₂| + |s₁s₂|) (s_k = r_k·û, ρ = |û × r₁|, s₁s₂ < 0) and r₁ × r₂ = (P2 − P1) × r₁. On the segment itself
+    the result is not finite; on its line beyond the ends it is 0."""
     r1 = X - P1
     r2 = X - P2
-    n1 = np.linalg.norm(r1, axis=-1)
-    n2 = np.linalg.norm(r2, axis=-1)
-    cr = np.cross(r1, r2)
-    den = n1 * n2 * (n1 * n2 + np.einsum("...k,...k->...", r1, r2))
-    return MU0 / (4 * math.pi) * cr * ((n1 + n2) / den)[..., None]
+    n1 = np.asarray(np.linalg.norm(r1, axis=-1))
+    n2 = np.asarray(np.linalg.norm(r2, axis=-1))
+    cr = _cross(r1, r2)
+    nn = np.asarray(n1 * n2)
+    sm = np.asarray(nn + np.einsum("...k,...k->...", r1, r2))
+    d = np.broadcast_to(np.asarray(P2, float) - np.asarray(P1, float), cr.shape)
+    ell = np.asarray(np.linalg.norm(d, axis=-1))
+    beside = np.asarray(sm < 0.01 * nn)
+    away = np.asarray(n1 + n2 > 100.0 * ell)
+    if away.any():
+        cr[away] = _cross(d[away], np.broadcast_to(r1, cr.shape)[away])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        if beside.any():
+            u = d[beside] / ell[beside][..., None]
+            p, q = np.broadcast_to(r1, cr.shape)[beside], np.broadcast_to(r2, cr.shape)[beside]
+            s1, s2 = np.sum(u * p, -1), np.sum(u * q, -1)
+            rho2 = np.sum(_cross(u, p) ** 2, -1)
+            sm[beside] = rho2 * (1.0 + (s1 * s1 + s2 * s2 + rho2) / (nn[beside] + np.abs(s1 * s2)))
+        return MU0 / (4 * math.pi) * cr * ((n1 + n2) / (nn * sm))[..., None]
+
+
+_segment_B = segment_B          # its name before 2026-12-26
 
 
 def reciprocal_linkage(magnet, winding: Winding, centre=(0.0, 0.0, 0.0), axis=(0.0, 0.0, 1.0),

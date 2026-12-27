@@ -1,0 +1,7 @@
+('Filament', 2, 'ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(') ['array([[[0., 0., 0.],\n        ']
+('of_turns', 5, 'ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(') ['array([[[0., 0., 0.],\n        ']
+('FieldMap', 3, 'ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(') ['array([[[0., 0., 0.],\n        ']
+('field_line', 2, 'ok SLOW 105 s') ['1e+300']
+('B', 1, 'ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(') ['array([[[0., 0., 0.],\n        ']
+('B magnet', 1, 'ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(') ['array([[[0., 0., 0.],\n        ']
+6 kinds

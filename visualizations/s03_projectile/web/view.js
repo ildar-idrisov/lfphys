@@ -201,7 +201,7 @@ export function createView(ctx) {
         line(g, [px, fy], [px, fy + 6]);
         if (px < W - 26) label(g, `${num(Math.abs(x) < 1e-12 ? 0 : x, 4)}`, px, fy + 8, { color: muted(), align: "center", base: "top" });
       }
-      label(g, t("m"), W - 6, fy + 8, { color: muted(), align: "right", base: "top" });
+      label(g, t("m"), W - 6, fy + 8, { color: muted(), align: "right", base: "top" });  // i18n-unit: the scale's metres
     }
     g.restore();
   }
@@ -554,7 +554,7 @@ export function createView(ctx) {
         // read as one scale when they are not
         const m = dragScale(), sd = sf * m;
         arrow(g, bp, 0, header.weight * sf, COLORS.g, 2.5);
-        label(g, t("mg"), bp[0] + 6, bp[1] + header.weight * sf, { color: COLORS.g });
+        label(g, "mg", bp[0] + 6, bp[1] + header.weight * sf, { color: COLORS.g });  // a symbol, not a text
         if (frame.F_drag) {
           arrow(g, bp, frame.F_drag[0] * sd, -frame.F_drag[1] * sd, COLORS.drag, 2.5);
           if (cv.__layout) cv.__layout.drag = { m, px: Math.hypot(frame.F_drag[0], frame.F_drag[1]) * sd };

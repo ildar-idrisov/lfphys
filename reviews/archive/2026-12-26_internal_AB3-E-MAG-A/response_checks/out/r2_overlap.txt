@@ -1,0 +1,39 @@
+seed 1
+convex magnet, thick winding                 overlaps found 136, missed 0 (deepest 0.0e+00 of the size), clear 264, false 0; 2.4 ms each
+ring magnet, thick winding                   overlaps found 166, missed 0 (deepest 0.0e+00 of the size), clear 234, false 0; 5.8 ms each
+convex magnet, layer winding                 overlaps found 136, missed 0 (deepest 0.0e+00 of the size), clear 264, false 0; 1.4 ms each
+ring magnet, layer winding                   overlaps found 133, missed 0 (deepest 0.0e+00 of the size), clear 267, false 0; 4.2 ms each
+convex magnet, flat winding                  overlaps found 163, missed 0 (deepest 0.0e+00 of the size), clear 237, false 0; 2.1 ms each
+ring magnet, flat winding                    overlaps found 162, missed 0 (deepest 0.0e+00 of the size), clear 238, false 0; 2.2 ms each
+convex magnet, wire of radius 0.0 s          overlaps found 172, missed 0 (deepest 0.0e+00 of the size), clear 228, false 0; 0.7 ms each
+convex magnet, wire of radius 0.1 s          overlaps found 244, missed 0 (deepest 0.0e+00 of the size), clear 156, false 0; 0.9 ms each
+convex magnet, separate turns                overlaps found 152, missed 0 (deepest 0.0e+00 of the size), clear 248, false 0; 0.4 ms each
+ring magnet, wire of radius 0.0 s            overlaps found 211, missed 0 (deepest 0.0e+00 of the size), clear 189, false 0; 1.3 ms each
+ring magnet, wire of radius 0.1 s            overlaps found 251, missed 0 (deepest 0.0e+00 of the size), clear 149, false 0; 1.3 ms each
+ring magnet, separate turns                  overlaps found 161, missed 0 (deepest 0.0e+00 of the size), clear 239, false 0; 0.6 ms each
+seed 2
+convex magnet, thick winding                 overlaps found 144, missed 0 (deepest 0.0e+00 of the size), clear 256, false 0; 1.7 ms each
+ring magnet, thick winding                   overlaps found 168, missed 0 (deepest 0.0e+00 of the size), clear 232, false 0; 3.9 ms each
+convex magnet, layer winding                 overlaps found 127, missed 0 (deepest 0.0e+00 of the size), clear 273, false 0; 1.5 ms each
+ring magnet, layer winding                   overlaps found 135, missed 0 (deepest 0.0e+00 of the size), clear 265, false 0; 3.8 ms each
+convex magnet, flat winding                  overlaps found 155, missed 0 (deepest 0.0e+00 of the size), clear 245, false 0; 2.0 ms each
+ring magnet, flat winding                    overlaps found 169, missed 0 (deepest 0.0e+00 of the size), clear 231, false 0; 2.9 ms each
+convex magnet, wire of radius 0.0 s          overlaps found 181, missed 0 (deepest 0.0e+00 of the size), clear 219, false 0; 1.6 ms each
+convex magnet, wire of radius 0.1 s          overlaps found 246, missed 0 (deepest 0.0e+00 of the size), clear 154, false 0; 0.8 ms each
+convex magnet, separate turns                overlaps found 158, missed 0 (deepest 0.0e+00 of the size), clear 242, false 0; 0.4 ms each
+ring magnet, wire of radius 0.0 s            overlaps found 181, missed 0 (deepest 0.0e+00 of the size), clear 219, false 0; 0.8 ms each
+ring magnet, wire of radius 0.1 s            overlaps found 252, missed 0 (deepest 0.0e+00 of the size), clear 148, false 0; 0.8 ms each
+ring magnet, separate turns                  overlaps found 153, missed 0 (deepest 0.0e+00 of the size), clear 247, false 0; 0.4 ms each
+seed 3
+convex magnet, thick winding                 overlaps found 139, missed 0 (deepest 0.0e+00 of the size), clear 261, false 0; 0.9 ms each
+ring magnet, thick winding                   overlaps found 148, missed 0 (deepest 0.0e+00 of the size), clear 252, false 0; 2.1 ms each
+convex magnet, layer winding                 overlaps found 126, missed 0 (deepest 0.0e+00 of the size), clear 274, false 0; 1.4 ms each
+ring magnet, layer winding                   overlaps found 146, missed 0 (deepest 0.0e+00 of the size), clear 254, false 0; 2.5 ms each
+convex magnet, flat winding                  overlaps found 138, missed 0 (deepest 0.0e+00 of the size), clear 262, false 0; 1.0 ms each
+ring magnet, flat winding                    overlaps found 166, missed 0 (deepest 0.0e+00 of the size), clear 234, false 0; 2.1 ms each
+convex magnet, wire of radius 0.0 s          overlaps found 167, missed 0 (deepest 0.0e+00 of the size), clear 233, false 0; 0.7 ms each
+convex magnet, wire of radius 0.1 s          overlaps found 249, missed 0 (deepest 0.0e+00 of the size), clear 151, false 0; 0.7 ms each
+convex magnet, separate turns                overlaps found 149, missed 0 (deepest 0.0e+00 of the size), clear 251, false 0; 0.4 ms each
+ring magnet, wire of radius 0.0 s            overlaps found 214, missed 0 (deepest 0.0e+00 of the size), clear 186, false 0; 0.8 ms each
+ring magnet, wire of radius 0.1 s            overlaps found 251, missed 0 (deepest 0.0e+00 of the size), clear 149, false 0; 0.9 ms each
+ring magnet, separate turns                  overlaps found 186, missed 0 (deepest 0.0e+00 of the size), clear 214, false 0; 0.3 ms each

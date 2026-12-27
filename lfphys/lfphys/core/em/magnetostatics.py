@@ -54,6 +54,20 @@ when h is refined and passes unchanged through Richardson's extrapolation in h. 
 more solve with a smaller growth (1.15) and quoted beside the Richardson value: for LD's 562 15 in air +9.2e-4 at
 the default growth 1.3, +2.1e-4 at 1.15, +4.8e-5 at 1.08 (review R-E4b N1).
 
+**Permanent magnets** (AB3 step E-MAG-B: ``PermanentMagnet``, a box or a cylinder with a straight recoil line). The remanent flux
+stands on the magnet's own octants; the solver sees it as a source field on their axial edges, and H (``Solution.h_true``) is
+the field without it.
+
+**Forces.** ``Solution.pull`` is Maxwell's stress over a layer of cells in air, the exact derivative of the discrete coenergy with
+that layer's thickness; so stress and −∂W′/∂g agree on any grid, and a grid too coarse at the poles' edges makes both wrong together
+(``u_core_problem``: ``h_edge``). A magnet pulls itself on a coarse grid: a lone N42 bar of 60 × 15 × 6 mm shows −0.21, −0.05, −0.015,
+−0.005 N at 5, 10, 20, 30 mm before its pole on 3 mm cells (half of it on 1.5 mm; true: 0). Subtract the same grid's solution without the
+other body: the force of two magnets is then the same in every layer between them and converges to second order (tests).
+
+**B at a point** (``Solution.B_at``): interpolated between the edges, second order in the *local* spacing. The far cells grow
+(``axis``: by 1.3 a cell), and a field that falls over their size comes out too high: keep the points where the grid is fine, or refine it
+there. In S30's yoke (gap 26 mm) 400 points of the gap change by 0.3 % r.m.s. (1.1 % the worst) from 1.5 to 0.75 mm cells.
+
 **Outputs.** Flux linkages Ψ_k = t_kᵀ b̃ (t_k per ampere: N times the mean flux through the turns), the field's energy
 W = Σ (V/8)(B·H − w') = hᵀb̃ − W' and coenergy W' (W + W' = Σ Ψ_k I_k at a solved field: the difference is the
 residual of div B = 0 weighted by φ), the incremental inductance matrix
@@ -80,7 +94,10 @@ one-dimensional against its magnetic circuit to 1e-9 (Ψ, both inductances, W) f
 steps; a saturated ring against N h ∫B(NI/2πr) dr, Richardson within 0.8 %. Energy and identities: W from the
 octants' B·H − w' against Σ Ψ I − W' at a solved field 1e-15 (1.2e-3 off it), Ψ = L_sec I to 1e-14, the incremental
 matrix against central differences 3e-11, the energy against the sources' work along a ramp (quadrature-limited,
-4e-4), the box's bracket closing as its size cubed.
+4e-4), the box's bracket closing as its size cubed. Magnets, forces, points (2026-12-26): a cuboid's field against its closed form
+at eight points 0.42 % r.m.s. at 1.25 mm cells, second order; the force of two such magnets 48.98 N by Richardson against 48.996; the pull
+against −∂W′/∂g of a stretched layer with magnets of µ_rec 3.7 and with saturated iron 1e-6; a one-dimensional column's pull and
+B at points 1e-8; an eighth of a problem through its mirror planes against the whole 1e-7.
 
 **Cost** (Docker, four CPU threads; review R-E4b N6, X2): LD's U-core with two coils, a half model, a nonlinear solve
 and both inductance matrices (wall, peak memory): 5 mm cells (87 000 nodes) 8 s, 0.26 GB; 2.5 mm (325 000) 57 s, 0.88
@@ -128,12 +145,15 @@ ABOUT = {
                    "cancellation in high-permeability iron); the coenergy minimised by Newton's method with a line "
                    "search, conjugate gradients with a multigrid preconditioner; flux linkages, incremental and secant "
                    "inductance matrices, leakage inductances, the field's energy and coenergy, B in every cell; the "
-                   "open boundary bracketed by a permeable and a superconducting box."),
+                   "open boundary bracketed by a permeable and a superconducting box; permanent magnets, B at any point "
+                   "and the force between two parts by Maxwell's stress."),
     "validity": T("magnetostatics (no eddy currents, no displacement current); isotropic iron with a single-valued "
                   "B(H) curve (no hysteresis, no anisotropy of laminations); windings as uniform current densities; "
                   "parts aligned with the grid's planes are exact in shape, curved parts are staircased (first order "
-                  "in the cell); the discretisation error and the box's error are measured per problem (convergence "
-                  "and the boundary bracket)"),
+                  "in the cell), and so is a face between two grid planes: iron that fills half a cell acts across its "
+                  "face as if it filled the whole; the discretisation error and the box's error are measured per problem (convergence "
+                  "and the boundary bracket); a permanent magnet by a straight recoil line (no knee: whether its field stays "
+                  "above the material's knee is the caller's check)"),
     "basis": ["Weiland, Archiv für Elektronik und Übertragungstechnik 31, 116 (1977) (the finite integration "
               "technique; named, not read)",
               "Lorenz (1879) and Nagaoka, J. Coll. Sci. Tokyo 27, art. 6 (1909) (the current-sheet solenoid), as "
@@ -465,6 +485,87 @@ class Ring:
         return (r2 > self.a ** 2) & (r2 < self.b ** 2) & (Z > self.z0) & (Z < self.z1)
 
 
+@dataclass(frozen=True)
+class Cylinder:
+    """A solid cylinder of radius r along the grid axis ``axis`` (0, 1, 2), its axis through the transverse point
+    ``centre`` (the two other coordinates in x, y, z order), over the axial range ``span`` (staircased by the octants'
+    centres: half cells)."""
+    axis: int
+    centre: tuple
+    r: float
+    span: tuple
+
+    def __post_init__(self):
+        if self.axis not in (0, 1, 2) or len(self.centre) != 2 or len(self.span) != 2 \
+                or not (np.all(np.isfinite([*self.centre, *self.span, self.r])) and self.r > 0 and self.span[0] < self.span[1]):
+            raise _bad(T("a cylinder needs a grid axis, the two finite coordinates of its axis, a radius > 0 and a rising range along it"))
+
+    def contains(self, X, Y, Z):
+        P = (X, Y, Z)
+        u, v = (P[i] - c for i, c in zip([i for i in (0, 1, 2) if i != self.axis], self.centre))
+        a = P[self.axis]
+        return (u * u + v * v < self.r ** 2) & (a > self.span[0]) & (a < self.span[1])
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# permanent magnets
+
+@dataclass(frozen=True)
+class PermanentMagnet:
+    """A permanent magnet for ``Magnetostatics(..., magnets=[...])``: the body ``region`` (a ``Box`` or a ``Cylinder``
+    along the magnetisation), magnetised along the grid axis ``axis`` (0, 1, 2; towards +axis for ``Br`` > 0), with the
+    straight recoil line B = µ₀µ_rec H + B_r along its axis and B = µ₀µ_rec H across it (``Br`` T, ``mu_rec`` ≥ 1).
+
+    **How it enters the solver.** Every octant of the body has the material ``Linear(mu_rec)`` and its remanent flux: the
+    coenergy density is ½µ₀µ_rec H² + B_r H_axis, so an axial edge carries the remanent flux B_r × (the part of its dual
+    face inside the body). In linear surroundings this equals a source field t = b_r/K on those edges (K the edge's
+    material coefficient): no change of the solver, and the total moment is B_r V/µ₀ to the last digits. H is the true H
+    (−∇φ and the windings' field), so B is right on both sides of every face of the body; the body's planes should be grid
+    planes. A round body is a staircase of octants whose volume misses πr²ℓ (by a few per cent at r/h ≈ 7): its
+    remanence is scaled by the ratio of the volumes (``Magnetostatics.magnet_scale``), which keeps the moment; the
+    staircase's shape stays and falls with h.
+
+    **Why not a current sheet.** A magnet can also be written as a ``Winding`` of thickness 0 with the current
+    B_r ℓ/(µ₀µ_rec) around a ``Box`` of ``Linear(mu_rec)``. Its edges on the body's surface then carry half of the sheet, i.e. the
+    sheet lies between two cells: right to second order for µ_rec = 1, but first order in h for µ_rec > 1. The flux through a bar of
+    60 × 15 × 6 mm with µ_rec 3.7, against magnetised cells in open space (a second method): −30, −17, −9 % by the sheet at cells of 3,
+    1.5 and 0.75 mm, +0.26, +0.13, +0.08 % by this class (``sources/explore_AB3_2026-12-25/emagb_magnet_grid.py``).
+
+    **Refused** (``magnetostatics.bad_input``): a body that meets no octant; two magnets that overlap (each would keep its own
+    moment in half of its place); a round body that is neither inside the grid
+    nor cut by a symmetry plane through its axis; an axial edge of the magnet shared with an octant of nonlinear
+    iron (iron against the magnet's side; against its poles is no obstacle): leave a cell of air, or use linear iron."""
+    region: object
+    axis: int
+    Br: float
+    mu_rec: float = 1.0
+    name: str = ""
+
+    def __post_init__(self):
+        r = self.region
+        if self.axis not in (0, 1, 2) or not isinstance(r, (Box, Cylinder)) or (isinstance(r, Cylinder) and r.axis != self.axis) \
+                or not (np.isfinite(self.Br) and np.isfinite(self.mu_rec) and self.mu_rec >= 1.0):
+            raise _bad(T("a permanent magnet needs a box or a cylinder along its magnetisation, a grid axis, a finite "
+                         "remanence and a recoil permeability ≥ 1"))
+
+    def volume(self, grid) -> float:
+        """The body's true volume inside the grid's box (m³): of a round one the whole circle, or its half or quarter where
+        the grid begins (or ends) at a plane through the axis."""
+        cs = (grid.x, grid.y, grid.z)
+        cut = lambda c, a, b: max(0.0, min(b, c[-1]) - max(a, c[0]))
+        r = self.region
+        if isinstance(r, Box):
+            return math.prod(cut(c, a, b) for c, (a, b) in zip(cs, r.planes()))
+        A = math.pi * r.r ** 2
+        for c, m in zip((cs[i] for i in (0, 1, 2) if i != r.axis), r.centre):
+            tol = 1e-9 * r.r
+            if abs(c[0] - m) <= tol or abs(c[-1] - m) <= tol:
+                A *= 0.5
+            elif not (c[0] <= m - r.r and c[-1] >= m + r.r):
+                raise _bad(T("a round magnet must lie inside the grid or be cut by a symmetry plane through its axis"))
+        return A * cut(cs[r.axis], *r.span)
+
+
 # ------------------------------------------------------------------------------------------------------------------
 # sources: edge circulations per ampere (or per A/m for a uniform field) whose discrete curl is the current
 
@@ -717,9 +818,14 @@ class Magnetostatics:
     A material is ``Linear``, ``LangevinCurve`` or any object with ``eval(H)`` → (B, B/H, dB/dH, w'); a curve that is
     not increasing (dB/dH ≤ 0) or not finite where the field goes is refused (``magnetostatics.bad_input``). A problem
     whose memory estimate (``memory_estimate``) exceeds ``MAX_BYTES`` is refused before it is assembled
-    (``magnetostatics.grid_too_large``)."""
+    (``magnetostatics.grid_too_large``).
 
-    def __init__(self, grid: Grid, iron=(), sources=(), boundary=None, symmetry: float = 1.0):
+    ``magnets``: a list of ``PermanentMagnet`` (each wins over iron at the same octants). They need no current: ``solve``
+    takes the windings' currents only (``solve([])`` with none), and Ψ of a winding then contains the magnets' flux. With
+    magnets the coenergy ``Wco`` contains a constant of the magnets' own edges: its changes with a current, or with a
+    grid layer that touches no magnet, are the physical ones, its value is not."""
+
+    def __init__(self, grid: Grid, iron=(), sources=(), boundary=None, symmetry: float = 1.0, magnets=()):
         t0 = time.process_time()
         self.grid = g = grid
         self.sources = list(sources)
@@ -751,6 +857,13 @@ class Magnetostatics:
                 raise _bad(T("a material needs an eval(H) method"))
             self.materials.append(m)
             mat[region.contains(Xo, Yo, Zo)] = len(self.materials) - 1
+        self.magnets, self._first_magnet = list(magnets), len(self.materials)
+        for m in self.magnets:
+            self.materials.append(Linear(m.mu_rec))
+            own = m.region.contains(Xo, Yo, Zo)
+            if np.any(mat[own] >= self._first_magnet):
+                raise _bad(T("two permanent magnets overlap: a part of the space would belong to both"))
+            mat[own] = len(self.materials) - 1
         self.mat = mat
         mu = np.full(mat.size, MU0)
         nonlin = []
@@ -772,6 +885,7 @@ class Magnetostatics:
         for E, l in zip(self._E, self._l):
             kd += np.bincount(E, weights=w / l ** 2, minlength=g.n_edges)
         self.K_lin = kd
+        self._remanence()
         self.L = g.edge_lengths()
         self.G = g.incidence()
         # free nodes (not on a Dirichlet face)
@@ -789,6 +903,32 @@ class Magnetostatics:
         self._Dc = sp.diags((~self.free).astype(float))
         self._t = [s.t(g) for s in self.sources]
         self.setup_cpu = time.process_time() - t0
+
+    def _remanence(self):
+        """The magnets' source field ``_tm`` on the axial edges (A: the remanent flux over the edge's coefficient), the
+        remanence per magnet as used (``_Br_used``, T) and its scale ``magnet_scale`` (the body's volume over its octants')."""
+        self.magnet_scale, self._Br_used, self._tm = [], [], None
+        if not self.magnets:
+            return
+        tm = np.zeros(self.grid.n_edges)
+        touched = np.zeros(self.grid.n_edges, dtype=bool)
+        for E in self._E:
+            touched[E[self.nl]] = True                     # the edges of nonlinear iron: their K is not in K_lin
+        for k, m in enumerate(self.magnets):
+            o = np.flatnonzero(self.mat == self._first_magnet + k)
+            V = float(np.sum(self._V8[o]))
+            if not V > 0:
+                raise _bad(T("a permanent magnet lies in no cell of the grid"))
+            e = self._E[m.axis][o]
+            if np.any(touched[e]):
+                raise _bad(T("a permanent magnet's side touches nonlinear iron: leave a cell of air between them or take "
+                             "linear iron"))
+            q = m.volume(self.grid) / V
+            q = 1.0 if abs(q - 1.0) < 1e-9 else float(q)
+            self.magnet_scale.append(q)
+            self._Br_used.append(q * m.Br)
+            tm += np.bincount(e, weights=self._V8[o] * q * m.Br / self._l[m.axis][o], minlength=tm.size)
+        self._tm = np.divide(tm, self.K_lin, out=np.zeros_like(tm), where=tm != 0)
 
     # --- the material at the nonlinear octants ---------------------------------------------------------------
     def _octant_H(self, h, sel=None):
@@ -865,7 +1005,8 @@ class Magnetostatics:
             raise _bad(T("one current (or field factor) per source"))
         if not np.all(np.isfinite(currents)):
             raise _bad(T("the sources' currents (and field factors) must be finite numbers"))
-        return sum((I * t for I, t in zip(currents, self._t)), np.zeros(self.grid.n_edges)), currents
+        tt = sum((I * t for I, t in zip(currents, self._t)), np.zeros(self.grid.n_edges))
+        return (tt if self._tm is None else tt + self._tm), currents
 
     def solve(self, currents, tol: float = 1e-8, max_newton: int = 60, phi0=None, verbose=False):
         """The field for the sources' currents (A; a UniformField's factor scales its H₀): Newton's method on the
@@ -971,14 +1112,26 @@ class Solution:
                 L[k, l] = prob.symmetry * float(prob._t[k] @ KH)
         return 0.5 * (L + L.T), float(np.max(np.abs(L - L.T)) / np.max(np.abs(L)))
 
+    @property
+    def h_true(self):
+        """The line integral of H along every edge (A): ``h`` without the magnets' source field (``PermanentMagnet``)."""
+        return self.h if self.prob._tm is None else self.h - self.prob._tm
+
+    def _octant_B(self, sel=None):
+        """B (T) at the octants ``sel`` (all by default)."""
+        prob = self.prob
+        o = np.arange(prob.mat.size) if sel is None else sel
+        Bo = prob.mu_lin[o, None] * prob._octant_H(self.h_true, o)
+        for k, (m, Br) in enumerate(zip(prob.magnets, prob._Br_used)):
+            Bo[prob.mat[o] == prob._first_magnet + k, m.axis] += Br
+        return Bo
+
     def octant_B(self):
         """B (T, shape (n_octants, 3)) at every octant."""
-        prob = self.prob
-        Hv = prob._octant_H(self.h, np.arange(prob.mat.size))
-        Bo = prob.mu_lin[:, None] * Hv
+        Bo = self._octant_B()
         if self.nlv is not None:
             Hn, Hm, B, mus, mud, wp = self.nlv
-            Bo[prob.nl] = mus[:, None] * Hn
+            Bo[self.prob.nl] = mus[:, None] * Hn
         return Bo
 
     def cell_B(self):
@@ -998,6 +1151,185 @@ class Solution:
         Bc = np.take(self.cell_B(), i, axis=axis)
         rest = [cs[k] for k in range(3) if k != axis]
         return rest[0], rest[1], Bc
+
+    def pull(self, axis: int, at: float, symmetry: float | None = None) -> float:
+        """The force (N) with which everything beyond the plane ``axis`` = ``at`` and everything before it draw each other,
+        > 0 for an attraction: Maxwell's stress ∫(B_a² − B_t²)/(2µ₀) dA over the layer of cells that contains the plane (a
+        plane on a grid plane: the layer beyond it), the whole box's section, B from the layer's octants.
+
+        This is the exact derivative of the discrete coenergy: −∂W′/∂g when that one layer is stretched by dg at fixed
+        currents (test). So it is as good as the grid's own field: another layer of the same gap, or a finer
+        grid at the poles' edges (``u_core_problem``'s ``h_edge``), shows its error. The layer must hold neither iron nor
+        a magnet (``magnetostatics.bad_input``); a winding may cross it (the force then counts the winding's parts on either side).
+        A magnet's own field leaves a spurious force on its own grid (a lone magnet pulls itself; see the module's docstring):
+        for a small force between a magnet and something else subtract the pull of the same grid without the other body.
+
+        ``symmetry``: the factor for the whole, by default the problem's (right when the symmetry planes contain ``axis``; a
+        plane of symmetry normal to ``axis`` does not double a force: give the factor of the others)."""
+        g = self.grid
+        cs = (g.x, g.y, g.z)
+        if axis not in (0, 1, 2) or not (cs[axis][0] < at < cs[axis][-1]):
+            raise _bad(T("a force needs a grid axis and a plane inside the grid"))
+        i = int(np.searchsorted(cs[axis], at, side="right")) - 1
+        cells = np.take(np.arange(np.prod(g.cell_shape)).reshape(g.cell_shape), i, axis=axis)
+        o = (cells.ravel()[:, None] * 8 + np.arange(8)).ravel()
+        if np.any(self.prob.mat[o] != 0):
+            raise _bad(T("the plane of a force must lie in a layer of air, clear of iron and magnets"))
+        B = self._octant_B(o).reshape(-1, 8, 3)
+        s = np.mean(2 * B[..., axis] ** 2 - np.sum(B * B, axis=-1), axis=1) / (2 * MU0)
+        d = [v for k, v in enumerate((g.dx, g.dy, g.dz)) if k != axis]
+        return float(self.prob.symmetry if symmetry is None else symmetry) * float(np.sum(s.reshape(cells.shape) * np.outer(*d)))
+
+    def _dual_B(self):
+        """The flux density (T) on every edge's dual face: the edge's flux b̃ over the face's area. Across a body's face that divides the
+        edge this is the one flux the discrete field conserves; µH of either half is not (the edge has one H for both)."""
+        if getattr(self, "_Bd", None) is None:
+            prob, A = self.prob, np.zeros(self.grid.n_edges)
+            for E, l in zip(prob._E, prob._l):
+                A += np.bincount(E, weights=prob._V8 / l, minlength=A.size)
+            self._Bd = self.bt / A
+        return self._Bd
+
+    def B_at(self, points, mirror=()):
+        """B (T) at ``points`` (…, 3) (m), from the true H of the edges: each component is linear along its own direction
+        between the middles of the edges and bilinear across it, then B = µH (+ B_r) with the material at the point. Where
+        the neighbouring cell is another material (iron's or a magnet's face) the component along that normal, which jumps
+        there, is continued from the point's own side; the tangential ones are continuous. Second order in h where the field is
+        smooth; within a cell of an iron edge it is the grid's own first-order field; beside a current sheet (a
+        ``Winding`` of thickness 0) the jump is spread over the two cells next to it. A point on a grid plane belongs to the
+        cell beyond it.
+
+        **A cell divided by a body's face** (a face off the grid planes; all over a round body). An edge that crosses the
+        face has one H for two materials, so µH is right on neither side. There the component is the edge's flux over its
+        dual face (``_dual_B``), which is what the normal component has in common on both sides, and in iron the edges that
+        run through the air beside it count only by the ratio of the permeabilities. So B_at keeps the discrete field's flux
+        through such a cell; the field itself is of first order there: iron that fills half a cell acts on a flux across its
+        face as if it filled the whole (its face lies h/2 further out), and which side of a round face a point within h/2 of
+        it lies on is the octants' word. An iron ball of µ_r 1000 in a uniform field, 3 B₀ inside: 10–16 % too much in its
+        middle at R/h = 10 and 5; in the outermost 1.5 h a median error of 13–19 %, 60 % at 95 of 100 points, up to 1.4 times
+        B at the worst ones. Put the planes of iron and of the poles on grid planes, and take no reading from inside a round
+        iron body's skin. A round *magnet* of µ_rec 1–1.1 has only the last trouble, the octants' word within h/2 of its side;
+        otherwise 1.5 % of B in the median there at R/h = 7.5.
+
+        ``mirror``: the box faces (of ``Magnetostatics``'s ``boundary``) that are symmetry planes: points beyond them are
+        answered by the mirror image (φ = 0: the field is normal to the plane; b·n = 0: along it). Other points outside
+        the grid are refused (``magnetostatics.outside_grid``): the open space is not extrapolated."""
+        prob, g = self.prob, self.grid
+        P = np.asarray(points, float)
+        if P.shape[-1:] != (3,) or not np.all(np.isfinite(P)):
+            raise _bad(T("points are finite triples x, y, z"))
+        X = P.reshape(-1, 3).copy()
+        sign = np.ones_like(X)
+        cs = (g.x, g.y, g.z)
+        for f in mirror:
+            if f not in _FACES:
+                raise _bad(T("a box face is one of x-, x+, y-, y+, z-, z+ and its condition dirichlet or neumann"))
+            a, p = "xyz".index(f[0]), cs["xyz".index(f[0])][0 if f[1] == "-" else -1]
+            out = X[:, a] < p if f[1] == "-" else X[:, a] > p
+            X[out, a] = 2 * p - X[out, a]
+            odd = [a] if prob.boundary[f] == "neumann" else [k for k in range(3) if k != a]
+            for k in odd:
+                sign[out, k] *= -1.0
+        for a in range(3):
+            if np.any(X[:, a] < cs[a][0]) or np.any(X[:, a] > cs[a][-1]):
+                raise coded(ValueError(T("a point lies outside the solved grid")), "magnetostatics.outside_grid")
+        idx = [np.clip(np.searchsorted(c, X[:, a], side="right") - 1, 0, c.size - 2) for a, c in enumerate(cs)]
+        frac = [(X[:, a] - cs[a][idx[a]]) / (cs[a][idx[a] + 1] - cs[a][idx[a]]) for a in range(3)]
+        half = [(q >= 0.5).astype(int) for q in frac]
+        mat = prob.mat.reshape(g.cell_shape + (2, 2, 2))
+        here = mat[tuple(idx) + tuple(half)]
+        flat = mat.reshape(g.cell_shape + (8,))
+        whole = np.all(flat == flat[..., :1], axis=-1)            # the cells of one material
+        mus = prob.mu_lin.copy()
+        if self.nlv is not None:
+            mus[prob.nl] = self.nlv[3]
+        mus = mus.reshape(mat.shape)
+        mu_p, Br_p = mus[tuple(idx) + tuple(half)], np.zeros_like(X)
+        for k, (m, Br) in enumerate(zip(prob.magnets, prob._Br_used)):
+            Br_p[here == prob._first_magnet + k, m.axis] = Br
+        cut = [g.n_ex, g.n_ex + g.n_ey]
+        parts, flux = np.split(self.h_true, cut), np.split(self._dual_B(), cut)
+        H, by_flux = np.empty_like(X), []
+        for a, (arr, dual, shape) in enumerate(zip(parts, flux, (g.ex_shape, g.ey_shape, g.ez_shape))):
+            d = (g.dx, g.dy, g.dz)[a]
+            mid = (g.xc, g.yc, g.zc)[a]
+            arr, dual = arr.reshape(shape), dual.reshape(shape)
+            t = [k for k in range(3) if k != a]
+            n = d.size
+
+            def at(i, q=slice(None), end=None):
+                """The index of the cells ``i`` along ``a`` for the points ``q`` (``end``: the octant, its half along ``a`` and
+                across it)."""
+                c = tuple(i if k == a else idx[k][q] for k in range(3))
+                return c if end is None else c + tuple(end[0] if k == a else end[1 + t.index(k)] for k in range(3))
+
+            def edges():
+                """The four edges along ``a`` of a cell: (b, c), their ends across it, and the points' bilinear weights."""
+                for b in (0, 1):
+                    for c in (0, 1):
+                        yield b, c, (frac[t[0]] if b else 1 - frac[t[0]]) * (frac[t[1]] if c else 1 - frac[t[1]])
+
+            def edge(i, b, c, q=slice(None)):
+                e = [None] * 3
+                e[a], e[t[0]], e[t[1]] = i, idx[t[0]][q] + b, idx[t[1]][q] + c
+                return tuple(e)
+
+            def line(i):
+                """The component of H in the cells ``i`` along ``a``, bilinear across it."""
+                return sum(w * arr[edge(i, b, c)] for b, c, w in edges()) / d[i]
+
+            def flux_line(i, near, q):
+                """The component of B in the cells ``i`` of the points ``q`` in their own material, where a cell may hold
+                several: an edge that a face divides gives its flux (``_dual_B``), another µH + B_r with the µ of the octant on
+                the point's side (``near``), and an edge counts by its own µ over that one where this is less than 1."""
+                m = mus[at(i, q, (near, half[t[0]][q], half[t[1]][q]))]
+                num, den = 0.0, 0.0
+                for b, c, w in edges():
+                    o = [at(i, q, (f, b, c)) for f in (0, 1)]     # the two halves of the edge, on the point's side of it
+                    e = edge(i, b, c, q)
+                    v = np.where(mat[o[0]] != mat[o[1]], dual[e], m * arr[e] / d[i] + Br_p[q, a])
+                    w = w[q] * np.minimum(1.0, 0.5 * (mus[o[0]] + mus[o[1]]) / m)
+                    num, den = num + w * v, den + w
+                return num / den
+
+            def same(i, near):
+                """Whether the cells ``i`` along ``a`` (their half facing the point) hold the point's material."""
+                q, r = list(idx), list(half)
+                q[a], r[a] = np.clip(i, 0, n - 1), near
+                return (i >= 0) & (i < n) & (mat[tuple(q) + tuple(r)] == here)
+
+            i = idx[a]
+            x = X[:, a]
+            s = np.where(x >= mid[i], 1, -1)
+            ahead, behind = same(i + s, (s < 0).astype(int)), same(i - s, (s > 0).astype(int)) & same(i, 1 - half[a])
+            j = np.where(ahead, i + s, np.where(behind, i - s, i))
+            face = np.where(s > 0, cs[a][-1], cs[a][0])           # the box's own faces mirror the field: a ghost cell
+            ghost, odd = np.zeros(x.size, dtype=bool), np.ones(x.size)
+            for name, end, side in ((_FACES[2 * a], 0, -1), (_FACES[2 * a + 1], n - 1, 1)):
+                q = (i == end) & (s == side)
+                ghost |= q
+                odd[q] = -1.0 if prob.boundary[name] == "neumann" else 1.0
+            dx = np.where(ghost, 2 * face - mid[i], mid[j]) - mid[i]
+            r = np.where(dx != 0, (x - mid[i]) / np.where(dx != 0, dx, 1.0), 0.0)
+            v = line(i)
+            H[:, a] = v + (np.where(ghost, odd * v, line(j)) - v) * r
+            q = np.flatnonzero(~(whole[at(i)] & whole[at(j)]))
+            if q.size:
+                v = flux_line(i[q], half[a][q], q)
+                vj = flux_line(j[q], np.where(j == i, half[a], j < i)[q].astype(int), q)
+                v = v + (np.where(ghost[q], odd[q] * v, vj) - v) * r[q]
+                H[q, a] = (v - Br_p[q, a]) / mu_p[q]
+                by_flux.append((q, a, v))
+        mu = np.full(here.shape, MU0)
+        for m in np.unique(here):
+            if m:
+                q = here == m
+                M = prob.materials[m]
+                mu[q] = MU0 * M.mu_r if getattr(M, "linear", False) else M.eval(np.sqrt(np.sum(H[q] ** 2, axis=-1)))[1]
+        B = mu[:, None] * H + Br_p
+        for q, a, v in by_flux:
+            B[q, a] = v
+        return (sign * B).reshape(P.shape)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -1045,13 +1377,23 @@ def u_core(width: float, height: float, limb: float, depth: float, yoke: bool = 
 
 def u_core_problem(coils, material, h: float, width: float = 0.15, height: float = 0.13, limb: float = 0.04,
                    depth: float = 0.04, yoke: bool = True, gap: float = 0.0, ext: float = 0.6, growth: float = 1.3,
-                   boundary: str = "dirichlet", h_gap=None):
+                   boundary: str = "dirichlet", h_gap=None, h_edge=None):
     """A U-core (``u_core``) of ``material`` with windings on its legs, as a half model on the core's mid-plane
     z = depth/2 (a symmetry plane: b·n = 0 there, ``symmetry`` 2). ``coils``: dicts with "leg" ("left" or "right"),
     "p", "t" (bore half-side and thickness), "span" (y0, y1), "turns", optional "shape" ("wound") and "name". Every
     boundary of iron and windings is a grid plane; the spacing is at most h there and grows by ``growth`` to the box
     ``ext`` beyond the parts, whose faces have the condition ``boundary``; a gap is resolved by at least two cells
-    (``h_gap``, default min(h, gap/2)), the cells growing from it by at most ``growth`` per cell."""
+    (``h_gap``, default min(h, gap/2)), the cells growing from it by at most ``growth`` per cell.
+
+    ``h_edge``: the spacing at the edges of the pole faces (the legs' sides in x and z), where the field of a gap is
+    singular and the default grid does not resolve it: take 0.25 mm at gaps of 0.5–2 mm, g/8 at 5 mm; ``h_gap`` is then at
+    most h_edge/2 by default (the cells across the gap matter little). The default (None) keeps the grid as it was. **How wrong the default is** (LD's core 562 11, coil
+    562 14 at 1 A; AB3 step E-MAG-B, ``sources/explore_AB3_2026-12-25/emagb_gap_grid.txt``): the pull is 3.5, 4.8, 3.8 and 2.3 % too high
+    at gaps of 0.5, 1, 2 and 5 mm with h = 2.5 mm (LD's default) and 6.9, 11.6, 10.2 and 6.6 % with 5 mm; the coil's flux linkage, so
+    a gapped inductance, 2.4, 2.3, 1.3 and 0.6 %, with 5 mm 6.3, 6.7, 4.5 and 1.3 %. Against: the limit of refined edges (333.8, 107.0,
+    29.9, 5.57 N), within 1 % of two flush poles' closed form (µ₀U²A/2g²)(1 + P g/πA), U the magnetomotive force at mid-pole. With
+    h_edge = 0.25 mm the pull is 0.1, 0.4 and 0.3 % high at 0.5, 1 and 2 mm, with g/8 at 5 mm 0.8 %. The stress and −∂W′/∂g of
+    the stretched gap agree on every grid, so their agreement says nothing about this error."""
     zc = depth / 2
     xs, ys, zs = [0.0, limb, width - limb, width], [0.0, limb, height], [zc, depth]
     if yoke:
@@ -1069,10 +1411,14 @@ def u_core_problem(coils, material, h: float, width: float = 0.15, height: float
                             name=c.get("name", "")))
     refine = []
     if yoke and gap > 0:
-        refine.append(((height, height + gap), h_gap or min(h, gap / 2)))
-    gx = axis(xs, h, min(xs) - ext, max(xs) + ext, growth)
+        refine.append(((height, height + gap), h_gap or (min(h, gap / 2) if h_edge is None else min(h, gap / 2, h_edge / 2))))
+    ex, ez = [], []
+    if h_edge is not None:
+        ex = [((x, x), h_edge) for x in (0.0, limb, width - limb, width)]
+        ez = [((z, z), h_edge) for z in (0.0, depth)]
+    gx = axis(xs, h, min(xs) - ext, max(xs) + ext, growth, refine=ex)
     gy = axis(ys, h, min(ys) - ext, max(ys) + ext, growth, refine=refine)
-    gz = axis(zs + [zc - (max(zs) - zc)], h, zc - ext, max(zs) + ext, growth)
+    gz = axis(zs + [zc - (max(zs) - zc)], h, zc - ext, max(zs) + ext, growth, refine=ez)
     gz = gz[gz >= zc - 1e-12 * max(1.0, abs(zc))]
     grid = Grid(gx, gy, gz)
     iron = [(b, material) for b in u_core(width, height, limb, depth, yoke, gap)] if material is not None else []

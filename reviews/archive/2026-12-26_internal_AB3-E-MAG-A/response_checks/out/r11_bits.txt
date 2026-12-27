@@ -1,0 +1,21 @@
+circle winding 0.01 x 0.05   B True, the force on a sphere True, two lines True
+circle winding 0.0 x 0.05    B True, the force on a sphere True, two lines True
+circle winding 0.01 x 0.0    B True, the force on a sphere True, two lines True
+circle winding 0.0 x 0.0     B True, the force on a sphere True, two lines True
+square winding 0.01 x 0.05   B True, the force on a sphere True, two lines True
+square winding 0.0 x 0.05    B True, the force on a sphere True, two lines True
+square winding 0.01 x 0.0    B True, the force on a sphere True, two lines True
+square winding 0.0 x 0.0     B True, the force on a sphere True, two lines True
+wound winding 0.01 x 0.05    B True, the force on a sphere True, two lines True
+wound winding 0.0 x 0.05     B True, the force on a sphere True, two lines True
+wound winding 0.01 x 0.0     B True, the force on a sphere True, two lines True
+wound winding 0.0 x 0.0      B True, the force on a sphere True, two lines True
+separate turns               B True, the force on a sphere True, two lines True
+Cylinder                     B True, the force on a sphere True, two lines True
+Cylinder                     B True, the force on a sphere True, two lines True
+Sphere                       B True, the force on a sphere True, two lines True
+DiametricCylinder            B True, the force on a sphere True, two lines True
+Cuboid                       B True, the force on a sphere True, two lines True
+wire                         B True, the force on a sphere True, two lines True
+dipole                       B True, the force on a sphere True, two lines True
+0 kinds differ

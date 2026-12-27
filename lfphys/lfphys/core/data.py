@@ -310,6 +310,38 @@ DATASETS = {
         "checked": T("against SCHOTT's page and brochure: every printed index, n_d and ν_e as printed, the brochure's "
                      "three-decimal values reproduced by the interpolant (lfphys/tests/test_optics_data.py)"),
     },
+    # the light guides' plastics (AB3 step E-OPT, 2026-12-26): the acrylic's numbers in OPTICAL_MATERIALS, the fibre's
+    # in FIBRE_CK40 at the end of this module; the checks in lfphys/sources/materials_acrylic_2026-12-26.md
+    "pmma_beadie2015": {
+        "title": T("Acrylic (PMMA, Beadie et al.): refractive index"),
+        "statement": T("The refractive index of acrylic glass, poly(methyl methacrylate), as Beadie et al. measured "
+                       "and fitted it: n² = 2.1778 + 6.1209·10⁻³ λ² − 1.5004·10⁻³ λ⁴ + 2.3678·10⁻² λ⁻² − 4.2137·10⁻³ "
+                       "λ⁻⁴ + 7.3417·10⁻⁴ λ⁻⁶ − 4.5042·10⁻⁵ λ⁻⁸ (λ in µm); n = 1.4925 at 589 nm, 1.4907 at 635 nm."),
+        "validity": T("0.42–1.62 µm at 20.1 °C, stated accuracy better than 2·10⁻⁴; other acrylics differ by more "
+                      "than that: the tables of four other samples give 1.4851–1.4928 at 589 nm, a fifth, which begins "
+                      "at 600 nm, 1.4868 there; the source gives no absorption: κ = 0 here, so every transmission "
+                      "computed with it is an upper bound (two makers' acrylics have a published κ of 1.2–2.8·10⁻⁷ at "
+                      "420–700 nm: 10 cm of them let 56 to 81 % of red light through); whether λ and n refer to air "
+                      "or to a vacuum is not stated by the database (2.7·10⁻⁴ of n)"),
+        "basis": ["G. Beadie, M. Brindza, R. A. Flynn, A. Rosenberg, J. S. Shirk, Appl. Opt. 54, F139 (2015)",
+                  T("refractiveindex.info database (CC0 1.0), file {file}", file="(C5H8O2)n/nk/Beadie")],
+        "checked": T("the coefficients as the refractiveindex.info database gives them (its file's sha256 in "
+                     "lfphys/sources/materials_acrylic_2026-12-26.md); the paper was not accessible to this check; the "
+                     "school makers' printed indices lie within 0.003 (lfphys/tests/test_optics_data.py)"),
+    },
+    "fibre_ck40": {
+        "title": T("Plastic optical fibre Eska CK-40 (Mitsubishi Chemical)"),
+        "statement": T("The step-index plastic fibre CK-40 as its data sheet of 3 April 2019 prints it: core acrylic, "
+                       "index 1.49, diameter 980 µm (920–1040); cladding fluorinated polymer, diameter 1000 µm "
+                       "(940–1060); numerical aperture 0.5; loss at most 200 dB/km for collimated light of 650 nm; "
+                       "the smallest bend radius 25 mm (at most 0.5 dB more loss in a quarter bend)."),
+        "validity": T("25 °C, typical values; the sheet does not print the cladding's index (√(1.49² − 0.5²) = 1.4036 "
+                      "here), the index's wavelength or its dispersion (taken at 650 nm, the acrylic's dispersion), "
+                      "nor how the light was launched in the bend's test; the loss is a limit, not a measured value"),
+        "basis": [T("Mitsubishi Chemical Corporation, Eska CK-40, data sheet (3 April 2019)")],
+        "checked": T("against the downloaded sheet: every number quoted "
+                     "(lfphys/sources/materials_acrylic_2026-12-26.md)"),
+    },
     # electric materials (EX3 step E-D, 2026-11-29): the numbers and laws at the end of this module, used by
     # lfphys.theories.models.circuit_devices; the sources' sha256 prefixes beside the numbers
     "copper_iacs": {
@@ -4233,6 +4265,12 @@ OPTICAL_MATERIALS = {
     "schott_borofloat33": {"form": "table_n", "temperature_C": None, "range_um": (0.2967, 1.5296),
                            "wavelength": "not stated by the source",
                            "n_table": BOROFLOAT33_N, "nd": 1.47140},
+    # AB3 step E-OPT (2026-12-26): acrylic, n^2 = sum c_i lambda^p_i as the refractiveindex.info file
+    # organic/(C5H8O2)n/nk/Beadie.yml (sha256 b7175841d460e8b9...) gives it («formula 3», 293.25 K); no kappa in it
+    "pmma_beadie2015": {"form": "power_n2", "temperature_C": 20.1, "range_um": (0.42, 1.62),
+                        "wavelength": "not stated by the source",
+                        "terms": ((2.1778, 0), (6.1209e-3, 2), (-1.5004e-3, 4), (2.3678e-2, -2), (-4.2137e-3, -4),
+                                  (7.3417e-4, -6), (-4.5042e-5, -8))},
 }
 
 
@@ -4699,3 +4737,14 @@ GALILEAN_NASA = {  # mass kg, radius m, semi-major axis m, orbital period days, 
     "Callisto": {"mass": 1075.9e20, "radius": 2410.3e3, "a": 1882.7e6, "period_d": 16.689017, "i": 0.19, "e": 0.007},
 }
 GALILEAN = ("Io", "Europa", "Ganymede", "Callisto")
+
+# --- a plastic optical fibre (appended 2026-12-26, AB3 step E-OPT; used by lfphys.core.optics.light_guide) ----------
+# : Mitsubishi Chemical Corporation, Eska CK-40, «Data Sheet Apr,3 2019» (PDF sha256 c5d96953112d22c9...): «Core
+# Material | : Polymethyl-Methacrylate Resin», «Cladding Material | Fluorinated Polymer», «Core Refractive Index |
+# 1.49», «Refractive : Index Profile | Step Index», «Numerical Aperture | 0.5», «Core Diameter | um | 920 | 980 |
+# 1,040», «Cladding Diameter | : um | 940 | 1,000 | 1,060» (min., typ., max.), «Transmission Loss [650nm Collimated
+# Light] [10m-1m cutback] | dB/km | : 200» (max.), «Minimum Bend Radius | Loss Increment <= 0.5dB [A Quarter Bend] | mm
+# | 25», «All tests are carried out : under temperature of 25℃ unless otherwise specified.»
+FIBRE_CK40 = {"core_index": 1.49, "na": 0.5, "core_diameter_um": (920.0, 980.0, 1040.0),
+              "cladding_diameter_um": (940.0, 1000.0, 1060.0), "loss_db_per_km": 200.0, "loss_nm": 650.0,
+              "bend_radius_mm": 25.0, "bend_loss_db": 0.5, "bend_angle_deg": 90.0, "temperature_C": 25.0}

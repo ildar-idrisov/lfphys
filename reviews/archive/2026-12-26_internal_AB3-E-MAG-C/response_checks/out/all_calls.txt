@@ -1,0 +1,74 @@
+E1: rigid bars against force_on_magnet
+   (0, 0.016, 0) [ 0.        7.535675 -0.      ] core off by 1.0e-10 (its error 3e-09); 0.1 um aside 2.2e-04
+   (0, 0.015, 0) [ 0.       11.006392  0.      ] core off by 3.9e-08 (its error 2e-07); 0.1 um aside 1.7e-03
+   (0, 0.115, 0) [0.       0.023988 0.      ] core off by 1.8e-12 (its error 9e-17); 0.1 um aside 7.6e-08
+   (0.007, 0, 0) [16.025853  0.        0.      ] core off by 1.1e-08 (its error 3e-08); 0.1 um aside 4.9e-04
+   (0.006, 0, 0) [24.186004  0.        0.      ] core off by 7.0e-08 (its error 7e-07); 0.1 um aside 4.3e-03
+   (0, 0.003, 0.06) [ -0.        -6.442831 -28.404346] core off by 8.4e-08 (its error 3e-07); 0.1 um aside 3.7e-03
+   (0.003, 0, 0.06) [-15.794752  -0.       -17.661429] core off by 1.2e-07 (its error 5e-07); 0.1 um aside 1.2e-03
+   (0, 0.016, 0.06) [ 0.       -3.739493  0.219439] core off by 5.0e-11 (its error 1e-09); 0.1 um aside 1.1e-04
+   (0.006, 0.015, 0) [ 3.254953  4.970167 -0.      ] core off by 2.8e-09 (its error 5e-09); 0.1 um aside 2.0e-04
+   (0.006, 0.015, 0.06) [-1.61659  -2.45858   0.218854] core off by 3.4e-10 (its error 2e-09); 0.1 um aside 9.9e-05
+   (0, 0, 0.06) [  0.         0.       -35.565367] core off by 6.2e-13 (its error 3e-14); 0.1 um aside 4.8e-03
+   (0.006, 0, 0.02) [ 0.526651 -0.        2.216268] core off by 5.3e-13 (its error 5e-13); 0.1 um aside 1.2e-05
+S2
+  a magnet inside, equilibrate: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0, 0) m: its force is defined in the others' 
+  a magnet inside, pull: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0, 0) m: its force is defined in the others' 
+  a magnet inside, load: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0, 0) m: its force is defined in the others' 
+  a wire through, equilibrate: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (-0.00287044, 0, 0) m: its force is defined in th
+  a wire through, pull: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (-0.00287044, 0, 0) m: its force is defined in th
+  a wire through, load: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (-0.00287044, 0, 0) m: its force is defined in th
+  copper across, equilibrate: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0.002, 0, -0.01) m: its force is defined in the 
+  copper across, pull: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0.002, 0, -0.01) m: its force is defined in the 
+  copper across, load: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0.002, 0, -0.01) m: its force is defined in the 
+  a dipole inside, equilibrate: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0, 0.01) m: its force is defined in the other
+  a dipole inside, pull: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0, 0.01) m: its force is defined in the other
+  a dipole inside, load: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0, 0.01) m: its force is defined in the other
+  a bar across, equilibrate: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0.0025, 0.005) m: its force is defined in the
+  a bar across, pull: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0.0025, 0.005) m: its force is defined in the
+  a bar across, load: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (0, 0.0025, 0.005) m: its force is defined in the
+  all in a Field, equilibrate: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (-0.00287044, 0, 0) m: its force is defined in th
+  all in a Field, pull: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (-0.00287044, 0, 0) m: its force is defined in th
+  all in a Field, load: ValueError magnetics.inside_magnet: magnetic field: the body overlaps a source of the field near (-0.00287044, 0, 0) m: its force is defined in th
+  in a bore, equilibrate: 4.341440771060076
+  in a bore, pull: [-7.82234927e-19 -1.72625315e-18  1.56531689e-18]
+  in a bore, load: [-7.82234927e-19 -1.72625315e-18  1.56531689e-18]
+  a touching magnet, equilibrate: 4.336018767276054
+  a touching magnet, pull: RuntimeError permanent_magnet.no_convergence: a permanent magnet: the force did not settle (its last change is 0.135 N); leave a gap between the bodies or t
+  a touching magnet, load: [ 2.85467044e-17 -5.16676969e-16  2.02222627e+00]
+  a wire along a side, equilibrate: 4.308707199860062
+  a wire along a side, pull: [1.29701920e-20 4.99749439e-20 0.00000000e+00]
+  a wire along a side, load: [1.29701920e-20 4.99749439e-20 0.00000000e+00]
+N2
+  an endless line back: -inf
+N5: J at +36 kA/m over B_r; the rigid bar of the same moment
+   alnico5_cast 1.2453999999999998 0.9999999999999998
+   alnico5_sintered 1.15 1.0
+   ferrite_y30 0.38271433605234323 1.0071429896114295
+   ndfeb_n42 1.302261946710286 1.0017399590079124
+   B at 10 mm 0.30881024366774357
+   10 mm N to S 0.48090525467485357
+   10 mm N to N 0.9835160261228071
+N3
+   3.141592653589793 3.141592653589793 0.0
+   0.0 0.0 inf
+   0.3 None 0.2955202066591995
+   3.141592653589793 3.141592653589793 0.006006006006005752
+   no field inf inf
+N4
+  g nan settle: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  g nan threshold: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  g nan drag: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  g nan stands: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  g -1.0 settle: ValueError filings.bad_input: iron filings: the free-fall acceleration must be 0 or more
+  g -1.0 threshold: ValueError filings.bad_input: iron filings: the free-fall acceleration must be 0 or more
+  g -1.0 drag: ValueError filings.bad_input: iron filings: the free-fall acceleration must be 0 or more
+  g -1.0 stands: ValueError filings.bad_input: iron filings: the free-fall acceleration must be 0 or more
+  g x settle: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  g x threshold: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  g x drag: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  g x stands: ValueError magnetics.bad_input: magnetic field: the free-fall acceleration must be a finite number
+  mu 0, even field: 0.0
+  mu 0, g 0, even field: 0.0
+  mu 0, a bar: inf
+  lifted: inf

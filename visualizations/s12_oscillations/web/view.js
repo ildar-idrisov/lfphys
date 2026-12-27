@@ -282,7 +282,7 @@ export function createView(ctx) {
       line(g, [rx - (big ? 7 : 4), top + d * k], [rx, top + d * k]);
       if (Math.abs((d / 0.1) - Math.round(d / 0.1)) < 1e-6 && d > 0) text(g, fmt(d * 100, ".0f"), rx - 9, top + d * k, { color: muted(), align: "right", base: "middle", size: 10 });
     }
-    text(g, t("cm"), rx - 9, top - 4, { color: muted(), align: "right", size: 10 });
+    text(g, t("cm"), rx - 9, top - 4, { color: muted(), align: "right", size: 10 });  // i18n-unit: the ruler's centimetres
     g.restore();
     lay.ruler = [rx - 30, top, rx, top + rlen * k];
     // the support (and the eccentric above it)

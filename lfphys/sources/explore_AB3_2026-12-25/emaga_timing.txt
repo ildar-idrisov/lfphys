@@ -1,0 +1,15 @@
+source                       one point us     1e4 points ms
+near(pair)                          7.1           17.4
+pair of thick coils              1042.4           74.6
+straight wire                     148.2            2.6
+filament, 100 segments            120.0          295.5
+cylinder magnet                   305.2            3.0
+cuboid magnet                     226.5            5.2
+map, linear                       124.5            4.3
+map, cubic                         52.9            5.5
+near(pair), a tuple in             7.4
+near() itself, ms                  4.5
+force between two magnets, ms     38.7
+force_on_current, wire in pair, ms      4.7
+16 lines of a magnet, 0.3 m, ms    397.8
+16 lines of the pair, 0.3 m, ms    475.4

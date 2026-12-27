@@ -364,7 +364,13 @@ def _apply(fn: str, x):
         s = 1.0 + a * a
         return _chain(x, math.atan(a), _q(1.0, s), _q(-2.0 * a, s * s))
     if fn in ("sind", "cosd", "tand"):
-        return _apply(fn[:-1], _scale(x, _DEG))
+        # exact where the degrees make it so: no «−0.000» for the sine of 360° or the cosine of 270°, no 1.6e16 for the
+        # tangent of 90° (π is rounded; review AB3-S30 S-7 and AB3's merge)
+        q = abs(a) % 180.0
+        if fn == "tand" and q == 90.0:
+            raise Undefined("not_finite")
+        y = _apply(fn[:-1], _scale(x, _DEG))
+        return (0.0, *y[1:]) if q == (90.0 if fn == "cosd" else 0.0) else y
     if fn in ("asind", "acosd", "atand"):
         return _scale(_apply(fn[:-1], x), _RAD)
     raise Undefined("not_finite")  # unreachable: the parser admits the grammar's functions only

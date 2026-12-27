@@ -12,6 +12,9 @@
   the printed indices from the Sellmeier coefficients, the colour coordinates under illuminant A recomputed with the
   engine's colour-matching functions (a one-off check with the CIE's own tables, outside the repository, reproduced
   every printed x, y under D65 and A within 6·10⁻⁴: the record §4);
+* acrylic (Beadie et al. 2015) and the plastic fibre CK-40 (AB3 step E-OPT;
+  ``sources/materials_acrylic_2026-12-26.md``): the coefficients and the sheet's rows as printed, the makers' printed
+  indices, the critical angles, the derivative;
 * the polariser sheet: the three digitised curves against one pair k₁, k₂, the printed mean values, and Malus's law
   with real sheets in closed form against ``core.optics.polarization``;
 * the colour chart: the nodes, the neutral patches, an identification of the 24 patches by their names, the refusals;
@@ -25,9 +28,11 @@ being run again (``sources/optics_data_2026-12-21/make_literals.py`` regenerates
 """
 
 import hashlib
-
+import json
 import math
+import re
 from decimal import Decimal
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -40,7 +45,7 @@ from lfphys.core import data_optics as D
 from lfphys.core.optics import materials as M
 from lfphys.core.optics import polarization as P
 from lfphys.core.optics import radiation
-from lfphys.i18n import is_t
+from lfphys.i18n import is_t, msgids
 from lfphys.tools import colour
 
 
@@ -188,7 +193,73 @@ def test_duran_nd_and_the_flask_band():
     assert data.DURAN_ND["nd"] - M.index("schott_borofloat33", 587.6).real == pytest.approx(1.6e-3, abs=1e-9)
 
 
-@pytest.mark.parametrize("key", ["soda_lime_rubin", "schott_borofloat33"])
+# --- acrylic and the plastic fibre (AB3 step E-OPT; the record: sources/materials_acrylic_2026-12-26.md) -----------
+def test_acrylic_coefficients_as_the_database_prints_them():
+    """«coefficients: 2.1778 6.1209e-3 2 -1.5004e-3 4 2.3678e-2 -2 -4.2137e-3 -4 7.3417e-4 -6 -4.5042e-5 -8»,
+    «wavelength_range: 0.42 1.62», «temperature: 293.25» (nk/Beadie.yml, sha256 b7175841d460e8b9...)."""
+    spec = data.OPTICAL_MATERIALS["pmma_beadie2015"]
+    printed = "2.1778 6.1209e-3 2 -1.5004e-3 4 2.3678e-2 -2 -4.2137e-3 -4 7.3417e-4 -6 -4.5042e-5 -8".split()
+    assert [spec["terms"][0][0]] + [v for t in spec["terms"][1:] for v in t] == [float(v) for v in printed]
+    assert spec["terms"][0][1] == 0 and spec["range_um"] == (0.42, 1.62)
+    assert spec["temperature_C"] == pytest.approx(293.25 - 273.15, abs=1e-9)
+    i = M.info("pmma_beadie2015")
+    assert i["range_nm"] == (420.0, 1620.0) and i["interp_error_n"] == 0.0 and i["nodes"] == (0, 0)
+    for lam in (419.9, 1620.1):
+        with pytest.raises(ValueError) as e:
+            M.index("pmma_beadie2015", lam)
+        assert code_of(e.value) == "material.out_of_range"
+
+
+def test_acrylic_index_against_the_makers_prints():
+    """PASCO OS-8515C prints 1.497 (486 nm), 1.491 (589 nm), 1.489 (651 nm), LD 459 45 prints 1.49: this sample lies
+    0.0012-0.0015 and 0.0025 higher; the design's values; the critical angles in the air and the group index."""
+    n = lambda lam: M.index("pmma_beadie2015", lam).real
+    for lam, printed, mine in ((486.0, 1.497, 1.4984), (589.0, 1.491, 1.4925), (651.0, 1.489, 1.4902)):
+        assert n(lam) == pytest.approx(mine, abs=6e-5) and 0 < n(lam) - printed < 0.0016
+    assert n(589.0) - 1.49 < 0.003 and n(635.0) == pytest.approx(1.4907, abs=6e-5)
+    for line, crit in (("g", 41.705), ("d", 42.067), ("C", 42.153)):
+        assert math.degrees(math.asin(1 / n(M.LINES_NM[line]))) == pytest.approx(crit, abs=6e-4), line
+    assert math.degrees(math.asin(1 / n(635.0))) == pytest.approx(42.129, abs=6e-4)
+    assert n(650.0) - 650.0 * M.dindex("pmma_beadie2015", 650.0).real == pytest.approx(1.5106, abs=6e-5)
+    assert np.all(np.imag(M.index("pmma_beadie2015", np.linspace(420.0, 1620.0, 50))) == 0.0)  # not given: κ = 0
+
+
+def test_acrylic_derivative_against_the_complex_step():
+    spec = data.OPTICAL_MATERIALS["pmma_beadie2015"]
+    for lam in np.linspace(421.0, 1619.0, 41):
+        z = (lam + 1e-20j) / 1000.0
+        n = np.sqrt(sum(c * z ** p for c, p in spec["terms"]))
+        assert M.dindex("pmma_beadie2015", lam).real == pytest.approx(n.imag / 1e-20, rel=1e-11)
+    assert M.dindex("pmma_beadie2015", 550.0).real == pytest.approx(-5.18982e-5, rel=1e-5)
+
+
+def test_the_plastic_fibre_as_its_sheet_prints_it():
+    """Mitsubishi CK-40, «Data Sheet Apr,3 2019»: the table's rows (quoted in ``core.data``)."""
+    f = data.FIBRE_CK40
+    assert f["core_diameter_um"] == (920.0, 980.0, 1040.0) and f["cladding_diameter_um"] == (940.0, 1000.0, 1060.0)
+    assert (f["core_index"], f["na"], f["loss_db_per_km"], f["loss_nm"]) == (1.49, 0.5, 200.0, 650.0)
+    assert (f["bend_radius_mm"], f["bend_loss_db"], f["bend_angle_deg"], f["temperature_C"]) == (25.0, 0.5, 90.0, 25.0)
+    assert is_t(registry.about("core.data:fibre_ck40")["title"])
+
+
+def test_the_texts_of_the_acrylic_and_of_the_fibre():
+    """The Russian texts write every number with a decimal comma (rule 13; a file's name and a licence's version stay as
+    they are); the acrylic's says at which wavelengths the other samples' tables were read: four hold 589 nm (1.4851,
+    1.4867, 1.4918, 1.4928 by the record), the fifth begins at 600 nm (1.4868)."""
+    path = Path(data.__file__).parents[1] / "locales" / "ru.json"
+    ru = json.loads(path.read_text(encoding="utf8"))
+    number = re.compile(r"\d\.\d")
+    texts = [m for key in ("pmma_beadie2015", "fibre_ck40") for m in msgids(data.DATASETS[key])]
+    assert sum(bool(number.search(m)) for m in texts) >= 4
+    for m in texts:
+        assert not number.search(ru[m].replace("CC0 1.0", "")), ru[m]
+    v = str(data.DATASETS["pmma_beadie2015"]["validity"])
+    assert "four other samples give 1.4851–1.4928 at 589 nm" in v and "begins at 600 nm, 1.4868 there" in v
+    v = ru[v]
+    assert "четырёх других образцов дают 1,4851–1,4928 при 589 нм" in v and "с 600 нм, — 1,4868" in v
+
+
+@pytest.mark.parametrize("key", ["soda_lime_rubin", "schott_borofloat33", "pmma_beadie2015"])
 def test_new_materials_are_datasets(key):
     e = registry.about(f"core.data:{key}")
     assert e["layer"] == "core" and is_t(e["title"]) and is_t(e["checked"])

@@ -117,9 +117,9 @@ class LeverWorld(_Base):
         xp = kit.PIVOTS[self.pivot]
         hole = xp + self.arm
         if not any(abs(hole - h) < 1e-9 for h in kit.HOLES) or not 0.0 < self.arm < kit.DYN_HOLE - xp - 1e-9:
-            raise PointRefused(T("the load hangs from a hole of the arm between the pivot and the dynamometer: {a} m "
-                                 "from the pivot is no such hole", a=f"{self.arm:g}"),
-                               T("take an arm of 0.05 … {m} m in steps of 0.05 m", m=f"{kit.DYN_HOLE - xp - 0.05:g}"))
+            raise PointRefused(T("the load hangs from a hole of the arm between the pivot and the dynamometer: {a:g} m "
+                                 "from the pivot is no such hole", a=self.arm),
+                               T("take an arm of 0.05 … {m:g} m in steps of 0.05 m", m=kit.DYN_HOLE - xp - 0.05))
         self.dyn = kit.dynamometer(kit.DYN_LEVER, "hanging")
         self.st = {}
         for phi in self.phis:
@@ -158,8 +158,8 @@ class LeverWorld(_Base):
                 {"id": "l_dyn", "label": T("Dynamometer's arm from the pivot"), "unit": "m"},
                 {"id": "m_load", "label": T("The load"), "unit": T("g")}]
         xp = kit.PIVOTS[self.pivot]
-        h = {"title": T("The lever: the pivot {where}, {m} g at {a} m", where=PIVOT_TEXT[self.pivot],
-                        m=f"{1e3 * self.m:g}", a=f"{self.arm:g}"),
+        h = {"title": T("The lever: the pivot {where}, {m:g} g at {a:g} m", where=PIVOT_TEXT[self.pivot],
+                        m=1e3 * self.m, a=self.arm),
              "text": T("3B Scientific's lever arm (1 m, 0.458 kg, 21 holes 50 mm apart) turns on a ball bearing fixed in "
                        "its middle hole or in its last one. A load of 50 g weights hangs from a hole; the school "
                        "dynamometer 5 N, hooked into the arm's right end, holds the arm level. The engine computes the "
@@ -305,7 +305,7 @@ class PulleyWorld(_Base):
                 {"id": "A_load", "label": T("Useful work W·h"), "unit": "J"},
                 {"id": "A_hand", "label": T("Hand's work F·s"), "unit": "J"},
                 {"id": "m_load", "label": T("The load"), "unit": T("g")}]
-        h = {"title": T("Pulleys: {what}, {m} g", what=MACHINE_TEXT[self.machine], m=f"{1e3 * self.m:g}"),
+        h = {"title": T("Pulleys: {what}, {m:g} g", what=MACHINE_TEXT[self.machine], m=1e3 * self.m),
              "text": T("LD's pulleys 340 911 (50 mm, a friction bearing on a 4 mm pin) lift a load slowly: a fixed "
                        "pulley, a movable one, or two movable and two fixed in a 2 + 2 block and tackle. The hand "
                        "pulls the rope's end through the school dynamometer 5 N. The engine computes every rope "
@@ -498,8 +498,8 @@ class InclineWorld(_Base):
                 {"id": "H_end", "label": T("Board's upper end above the table"), "unit": "m"},
                 {"id": "alpha", "label": T("Board's angle"), "unit": "°"}]
         fr = self.block.friction
-        h = {"title": T("The incline: {a}°, {surf}, {m} g", a=f"{self.angle:g}", surf=SURFACE_TEXT[self.surface],
-                        m=f"{1e3 * (kit.BLOCK['mass'] + self.load):.0f}"),
+        h = {"title": T("The incline: {a:g}°, {surf}, {m:.0f} g", a=self.angle, surf=SURFACE_TEXT[self.surface],
+                        m=1e3 * (kit.BLOCK['mass'] + self.load)),
              "text": T("PASCO's wooden block (110 g, with loads of 100 g on it) lies on a 1 m board at an angle; a hand "
                        "drags it up the board at 5 cm/s through the school dynamometer 4 N held along the board. The "
                        "engine computes the block's motion with Coulomb's friction, static and kinetic, and the "

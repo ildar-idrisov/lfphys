@@ -693,7 +693,7 @@ VIZ = {
     "curriculum": [{"system": "FRP-SOO-2025-base", "grade": 10}, {"system": "AQA-7408", "section": "3.5.1"}],
     # the four EX4 school worlds with each other (design §1.1; s46 added at I4), and the EX3 circuit worlds
     "related": ["s24_ohms_law", "s25_connections", "s46_oscillating_circuit", "s26_lamp_circuit",
-                "u46_electrons_in_wire", "r14_long_circuit"],
+                "u46_electrons_in_wire", "r14_long_circuit", "s30_ampere_force"],
     "recordings": [
         {"id": "story", "preset": "story", "seconds": 23.8, "fps": 30, "speed": 0.01, "seed": 1, "poster": 7,
          "quantize": {"samples.s": "u16:col"},

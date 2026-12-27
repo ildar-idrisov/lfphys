@@ -390,3 +390,104 @@ def test_refusals():
         W.wire_3b("nichrome_0_5")
     with pytest.raises(ValueError):
         W.wire_3b("brass_0_5").steady()
+
+
+# ------------------------------------------------------------------------------------------------- copper (AB3 E-LOR)
+def test_copper_values_as_printed():
+    """The DKI's Cu-ETP sheet: 8.93 g/cm³; 0.282 … 0.415 J/(g K) at −150 … 300 °C and 435 … 377 W/(m K) at −100 … 300 °C;
+    16.8, 17.3, 17.7e-6 K⁻¹ from 20 to 100, 200, 300 °C; 110 and 130 GPa; the emittance is copper's own row (0.02;
+    0.12–0.15; 0.76); the IACS resistance."""
+    c = A.CU_ETP
+    assert c["density"] == 8930.0 and c["expansion"] == 16.8e-6 and (c["E_soft"], c["E_hard"]) == (110e9, 130e9)
+    assert c["expansion_mean"] == ((100.0, 16.8e-6), (200.0, 17.3e-6), (300.0, 17.7e-6))
+    for t, cp in ((-150, 282), (-50, 361), (20, 386), (100, 393), (200, 403), (300, 415)):
+        assert A.cu_etp_enthalpy(t)[1] == pytest.approx(cp, rel=1e-14)
+    for t, k in ((-100, 435), (20, 394), (100, 385), (200, 381), (300, 377)):
+        assert A.cu_etp_conductivity(t) == k
+        assert W.ResistanceWire("copper", 1e-3, 1.0).k_wire(t + 273.15) == pytest.approx(k, rel=1e-12)
+    assert A.cu_etp_enthalpy(20.0)[0] == 0.0
+    assert A.cu_etp_enthalpy(100.0)[0] == pytest.approx(80 * 389.5, rel=1e-14)
+    h = 1e-3                                                         # dh/dt = c_p, across the nodes and beyond the ends
+    assert A.cu_etp_enthalpy(-50.0)[0] == pytest.approx(-70 * 373.5, rel=1e-14)
+    for t in (-170.0, -100.0, 0.0, 60.0, 150.0, 320.0):
+        num = (A.cu_etp_enthalpy(t + h)[0] - A.cu_etp_enthalpy(t - h)[0]) / (2 * h)
+        assert num == pytest.approx(A.cu_etp_enthalpy(t)[1], rel=1e-7)
+    assert A.EMITTANCE_COPPER == {"low": 0.02, "dull": 0.135, "high": 0.76, "dull_band": (0.12, 0.15)}
+    assert W.resistivity20("copper") == D.COPPER_IACS["rho20"]
+    assert A.cu_etp_resistance_ratio(100.0)[0] == D.copper_resistance_ratio(100.0) == pytest.approx(1.3144, rel=1e-14)
+    # the DKI's own resistivities, printed to two digits, lie within a digit of the standard's: 0.018, 0.023, 0.030
+    for t, rho in ((20, 0.018), (100, 0.023), (200, 0.030)):
+        assert abs(D.COPPER_IACS["rho20"] * 1e6 * A.cu_etp_resistance_ratio(t)[0] - rho) < 1.0e-3
+    # its 0.042 at 300 °C does not: Roeser's sample (scaled to the standard at 20 °C) and Matula's recommended values
+    # (J. Phys. Chem. Ref. Data 8, 1147 (1979), Table 2: 3.090 and 3.792e-8 Ω m at 500 and 600 K) agree with the line
+    # within 1 %, the sheet is 16 % above it (review R-ELOR N-1)
+    line = D.COPPER_IACS["rho20"] * 1e6 * A.cu_etp_resistance_ratio(300.0)[0]
+    rt, rr = np.array(D.COPPER_ROESER_R_OVER_R0).T
+    roeser = D.COPPER_IACS["rho20"] * 1e6 * np.interp(300.0, rt, rr) / np.interp(20.0, rt, rr)
+    matula = 1e-2 * np.interp(573.15, (500.0, 600.0), (3.090, 3.792))
+    assert line == pytest.approx(0.0362, abs=5e-5) and 1.15 < 0.042 / line < 1.17
+    assert roeser == pytest.approx(line, rel=0.012) and matula == pytest.approx(line, rel=0.012)
+    # a coefficient given as a number: that line, on either side of 20 °C
+    assert A.cu_etp_resistance_ratio(120.0, tcr=0.004) == (pytest.approx(1.4, rel=1e-14), 0.004)
+    assert A.cu_etp_resistance_ratio(-30.0, tcr=0.004)[0] == pytest.approx(0.8, rel=1e-14)
+    assert W.ResistanceWire("copper", 1e-3, 1.0, tcr=0.0).resistance(500.0) == W.ResistanceWire("copper", 1e-3, 1.0).R20
+
+
+def test_a_copper_wire_heated_by_its_current():
+    """The wire of S30's bench A, 0.376 mm (28 swg): the steady rise by an energy balance written here; the design's
+    values with its emittance 0.22 (112, 74.6, 46.7, 26.2, 12.0, 3.2 K at 6 … 1 A, long wire; 3.8 K for 1.63 mm at
+    6 A) within 2 % (its air was a power law); 1 mm and 2 mm at 20 A 121 and 22 K, 1 mm with the default surface 125 K."""
+    d = 0.376e-3
+    for I, dT in ((6, 112), (5, 74.6), (4, 46.7), (3, 26.2), (2, 12.0), (1, 3.2)):
+        s = W.ResistanceWire("copper", d, 1.0, emissivity=0.22, ends="none").steady(I=float(I))
+        assert s["T"] - 293.15 == pytest.approx(dT, rel=0.02, abs=0.06)
+        lateral = s["h"] * math.pi * d * (s["T"] - 293.15) + 0.22 * SIGMA * math.pi * d * (s["T"] ** 4 - 293.15 ** 4)
+        heat = I * I * 1.7241379e-8 * (1 + 0.00393 * (s["T"] - 293.15)) / (math.pi * d * d / 4)
+        assert lateral == pytest.approx(heat, rel=1e-7)
+    for dd, I, dT in ((1.63e-3, 6, 3.8), (1e-3, 20, 121), (2e-3, 20, 22)):
+        s = W.ResistanceWire("copper", dd, 1.0, emissivity=0.22, ends="none").steady(I=float(I))
+        assert s["T"] - 293.15 == pytest.approx(dT, rel=0.03)
+    assert W.ResistanceWire("copper", 1e-3, 1.0, ends="none").steady(I=20.0)["T"] - 293.15 == pytest.approx(125.1, rel=0.01)
+    # copper's own dull surface (the default) radiates less: hotter; black, cooler; cold ends lower a 20 cm wire's mean
+    T_ = [W.ResistanceWire("copper", d, 1.0, ends="none", emissivity=e).steady(I=6.0)["T"] for e in (None, "low", "dull", "high")]
+    assert T_[0] == T_[2] and T_[1] > T_[2] > T_[3]
+    w = W.ResistanceWire("copper", d, 0.2)
+    assert w.eps == 0.135 and w.R20 == pytest.approx(D.copper_wire_resistance(0.2, w.area_x), rel=1e-14)
+    s = w.steady(I=6.0)
+    long = W.ResistanceWire("copper", d, 0.2, ends="none").steady(I=6.0)["T"] - 293.15
+    assert 0.5 * long < s["T"] - 293.15 < 0.8 * long
+    assert w.mass == pytest.approx(8930 * w.area_x * 0.2, rel=1e-14)
+    assert w.heat_capacity(293.15) == pytest.approx(w.mass * 386, rel=1e-12)
+
+
+def test_a_copper_wire_beyond_the_sheet_s_300_degrees_is_flagged():
+    """1 mm, long, dull: the current that holds it at 299 and at 301 °C: only the second is beyond the sheet's data."""
+    w = W.ResistanceWire("copper", 1e-3, 1.0, ends="none")
+    assert w.T_data_max == 573.15
+    for t, beyond in ((299.0, False), (301.0, True)):
+        T_K = t + 273.15
+        s = w.steady(I=math.sqrt(w.loss_power(T_K) / w.resistance(T_K)))
+        assert s["T"] == pytest.approx(T_K, abs=1e-3) and s["beyond_data"] is beyond
+
+
+def test_a_short_copper_wire_against_the_resolved_wire():
+    """Copper conducts to its clamps: 0.376 mm at 6 A over 10 and 20 cm, and 2 mm at 20 A over 30 cm, resolved along
+    their length: the lumped mean rise within 2 % (−1.5, −1.0, +0.6 %), R within 0.3 %; the ends take a quarter to
+    two thirds of the long wire's rise."""
+    for d, I, L in ((0.376e-3, 6.0, 0.10), (0.376e-3, 6.0, 0.20), (2e-3, 20.0, 0.30)):
+        w = W.ResistanceWire("copper", d, L)
+        dT, R = _fin_bvp(w, I)
+        s = w.steady(I=I)
+        assert s["T"] - w.Ta == pytest.approx(dT, rel=0.02) and s["R"] == pytest.approx(R, rel=3e-3)
+        assert dT < 0.8 * (W.ResistanceWire("copper", d, L, ends="none").steady(I=I)["T"] - w.Ta)
+
+
+def test_the_alloys_defaults_are_untouched_by_copper():
+    """Constantan and brass: the default emittance is still the band's upper end, "dull" is still refused for them."""
+    for key, U in (("constantan_0_35", 5.0), ("brass_0_5", 1.0)):
+        w = W.wire_3b(key)
+        assert w.eps == 0.56 and w.steady(U=U)["T"] == W.wire_3b(key, emissivity="high").steady(U=U)["T"]
+    with pytest.raises(ValueError):
+        W.wire_3b("brass_0_5", emissivity="dull")
+    with pytest.raises(ValueError):
+        W.ResistanceWire("copper", 1e-3, 1.0, emissivity="oxidised")

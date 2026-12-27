@@ -1,0 +1,1214 @@
+[
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "if not end <= self.H_min < 0:",
+"new": "if not self.H_min < 0:"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "self._ends = (float(self._s[0]), float(self._s[-1]))",
+"new": "self._ends = (float(self._s[0]), 0.0)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "return MU0 * np.asarray(H, float) + self.J(H, low)",
+"new": "return self.J(H, low) - MU0 * np.asarray(H, float)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "least = np.min(np.minimum(H, low), initial=0.0)",
+"new": "least = np.min(H, initial=0.0)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "_LINE = 1e-6 ",
+"new": "_LINE = 1e-3 "
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "    return 0.5 * (e - e[::-1])",
+"new": "    return e + 1e-3 * (1 - t * t)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "return n[0], n[1], 48",
+"new": "return n[0], n[1], 24"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "2 * math.ceil(4 * v / max(x, y) - 1e-9)",
+"new": "math.ceil(4 * v / max(x, y) - 1e-9)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "side=side if turned else self._F[0])",
+"new": "side=side)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "new = self._copy(low=np.zeros(self.cells))",
+"new": "new = self._copy()"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "n = 16 * math.asinh(2 * _FAR)",
+"new": "n = 8 * math.asinh(2 * _FAR)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "gap > _FAR * np.max(self.size)",
+"new": "gap > 0.5 * _FAR * np.max(self.size)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "(np.abs(side) < tiny) & (q[:, 2] < tiny)",
+"new": "(np.abs(side) < tiny) & (q[:, 2] > tiny)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "    axes = [*a._F, *b._F] + [np.cross(e, f) for e in a._F for f in b._F]",
+"new": "    axes = [*a._F, *b._F]"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "    axes = [*a._F, *b._F] + [np.cross(e, f) for e in a._F for f in b._F]",
+"new": "    axes = [*a._F]"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "reach - 1e-6 * (a._size + b._size)",
+"new": "reach - 1e-1 * (a._size + b._size)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "c.cells == b.cells and c.grade == b.grade and c.material == b.material:",
+"new": "c.cells == b.cells and c.grade == b.grade:"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "c.cells == b.cells and c.grade == b.grade and c.material == b.material:",
+"new": "c.cells == b.cells and c.material == b.material:"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "np.max(np.abs(c.centre - image)) < tol and np.max(np.abs(c.size - b.size)) < tol",
+"new": "np.max(np.abs(c.centre - image)) < tol"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "if len(poles) == 1 and np.array_equal(low, low[perm])",
+"new": "if len(poles) == 1"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "<= 1e-9 * np.max(np.abs(h)):",
+"new": "<= 0.3 * np.max(np.abs(h)):"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "    good, stuck = rtol * unit, 0",
+"new": "    good, stuck = 1e8 * rtol * unit, 0"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "return F + L.F\n",
+"new": "return L.F\n"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "_gauss(bar, mf.Field(rest), None, 1e-5)",
+"new": "_gauss(bar, mf.Field(rest), None, 1e-1)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "about = mf._about(about, bar.centre)",
+"new": "about = mf._about(about, (0.0, 0.0, 0.0))"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "if abs(turn[2, 2]) == 1 and np.max(np.abs(turn @ bar._F - s._F)) < 1e-12:",
+"new": "if np.max(np.abs(turn @ bar._F - s._F)) < 1e-12:"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "np.max(np.abs(turn @ bar._F - s._F)) < 1e-12:",
+"new": "np.max(np.abs(turn @ bar._F - s._F)) < 0.2:"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "- u * v * lv + v * w * t + 0.5 * r * u,",
+"new": "- u * v * lv - v * w * t + 0.5 * r * u,"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "- u * v * lv + v * w * t + 0.5 * r * u,",
+"new": "- u * v * lv + v * w * t,"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "np.round(d / (1e-9 * size))",
+"new": "np.round(d / (1e-2 * size))"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "F[k] += np.sum(W[k, i] * f[k])",
+"new": "F[k] += np.sum(W[k, i] * (f[k] + 1e-3 * (a == 0)))"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "            _apart([bar, s])\n            turn",
+"new": "            turn"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "            if isinstance(s, BarMagnet):\n                _apart([b, s])\n            elif",
+"new": "            if"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "    return bar._copy(**state)",
+"new": "    state.pop(\"low\"); return bar._copy(**state)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "return n[0], n[1], 48",
+"new": "return n[1], n[0], 48"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "J, d = law(H)\n    r = H",
+"new": "J, d = law(H)\n    low = 0 * low\n    r = H"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "np.any(n < 1) or not np.prod(n) <= 20000",
+"new": "np.any(n < 1)"
+},
+{
+"set": "review",
+"file": "permanent_magnet.py",
+"old": "J = np.maximum.accumulate(np.maximum(J, 0.0))",
+"new": "J = np.maximum(J, 0.0) * 1.0001"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "return 2 * math.pi / math.sqrt(self.ratio",
+"new": "return math.pi / math.sqrt(self.ratio"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "self.largest = float(np.max(np.abs(self._values)))",
+"new": "self.largest = float(np.max(self._values))"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "if q >= t.largest:",
+"new": "if q >= 2 * t.largest:"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "for e in found if e.stable]",
+"new": "for e in found]"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "edge = np.sort(np.concatenate([t._zeros(q), t._zeros(-q)]))",
+"new": "edge = np.sort(np.concatenate([t._zeros(q), t._zeros(-0.9 * q)]))"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "if t.largest == 0 or t.slope(x) < 0:",
+"new": "if t.largest == 0:"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "margin = min(margin, abs(abs(pull) - q) / big",
+"new": "margin = min(margin, abs(abs(pull) - q) / max(q, 1e-300)"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "margin = min(margin, abs(abs(pull) - q) / big)",
+"new": "margin = abs(abs(pull) - q) / big"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "            if t > 0 or abs(pull) <= hold:",
+"new": "            if t >= 0:"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "max_step=0.25 * slow",
+"new": "max_step=math.inf"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "rtol: float = 1e-10) -> Swing",
+"new": "rtol: float = 1e-6) -> Swing"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "out[0] = self.start if self.rest is None else self.rest",
+"new": "out[0] = self.start"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "m = (x >= t0) & (x < t1) if t1 < self.end else x >= t0",
+"new": "m = x >= t0"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "<= 1e-13 * size:\n            break\n        m, v",
+"new": "<= 1e-4 * size:\n            break\n        m, v"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "<= 1e-15 * size or n >= 4096",
+"new": "<= 1e-4 * size or n >= 4096"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "B = field.B(at + s[:, None, None] * u)",
+"new": "B = field.B(s[:, None, None] * u)"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "s = math.copysign(1.0, pull)\n",
+"new": "s = math.copysign(1.0, pull) if t == 0 else -s\n"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "Equilibrium(float(x), -float(t.slope(float(x)))) for x in t._zeros()]\n\n",
+"new": "Equilibrium(float(x), float(t.slope(float(x)))) for x in t._zeros()]\n\n"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "np.where(x < 1e-9 - math.pi, x + 2 * math.pi, x)",
+"new": "x"
+},
+{
+"set": "review",
+"file": "magnetic_needle.py",
+"old": "(e.angle - a) % (2 * math.pi) <= b - a",
+"new": "a <= e.angle <= b"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "self.volume = math.pi / 6 * self.length ** 3 / self.aspect ** 2",
+"new": "self.volume = math.pi / 6 * self.length ** 3 / self.aspect"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "((b[:, 0] ** 2 + b[:, 1] ** 2) / f.Na + b[:, 2] ** 2 / f.Nb)",
+"new": "((b[:, 0] ** 2 + b[:, 1] ** 2) / f.Nb + b[:, 2] ** 2 / f.Na)"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "+ b[:, 2] ** 2 / f.Nb)",
+"new": "+ b[:, 2] ** 2 / f.Na)"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "pull, held = np.hypot(F[:, 0], F[:, 1]),",
+"new": "pull, held = np.abs(F[:, 0]),"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "- energy(Q - h * v)) / (2 * h)",
+"new": "- energy(Q - h * v)) / h"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "th = f.slide(_fold(math.pi * (u[i, 2] - 0.5) - direction), along, g)",
+"new": "th = f.slide(_fold(math.pi * (u[:n, 2] - 0.5) - direction), along, g)"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "f.stands(along, b3, g)",
+"new": "f.stands(along, b2, g)"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "rates[k] if spin",
+"new": "rates[0] if spin"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "hop: float = 0.020, spin",
+"new": "hop: float = 0.030, spin"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "mu: float = 0.3, density",
+"new": "mu: float = 0.5, density"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "np.sqrt(fast2) * t, kc2)",
+"new": "np.sqrt(fast2) * (0.98 * t), kc2)"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "np.random.SeedSequence(entropy)",
+"new": "np.random.SeedSequence(entropy[0])"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "* np.cos(2 * math.pi * r[:, 1])",
+"new": "* np.cos(math.pi * r[:, 1])"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "return Filings(X, _fold(direction + th), B, direction",
+"new": "return Filings(X, _fold(direction - th), B, direction"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "np.abs(np.asarray(along) * np.asarray(across))",
+"new": "np.abs(np.asarray(across)) ** 2"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "if many >= 64 * n:",
+"new": "if many >= n:"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "return 0.5 * math.pi - np.mod(0.5 * math.pi - x, math.pi)",
+"new": "return np.mod(x, math.pi) - 0.5 * math.pi"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "g: float = sc.g) -> Filings",
+"new": "g: float = 1.0) -> Filings"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "np.where((a > edge) & (a < 0.5 * math.pi - edge)",
+"new": "np.where((a > edge)"
+},
+{
+"set": "review",
+"file": "iron_filings.py",
+"old": "g: float = sc.g) -> np.ndarray",
+"new": "g: float = 1.0) -> np.ndarray"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "lu = np.where(a > 0, np.log(r + u) - 0.5 * np.log(a), 0.0)",
+"new": "lu = np.where(a > 0, np.log(r + u) - 0.5 * np.log(a), math.nan)"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "lv = np.where(b > 0, np.log(r + v) - 0.5 * np.log(b), 0.0)",
+"new": "lv = np.where(b > 0, np.log(r + v) - 0.5 * np.log(b), math.nan)"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "                F[k] += np.sum(W[k, i] * f[k])",
+"new": "                F[k] += np.sum(W[k, i] * f[k] * ((a > 0) & (b > 0)))"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "a, b = v * v + w * w, u * u + w * w  ",
+"new": "a, b = u * u + w * w, v * v + w * w  "
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "t = np.sign(w) * np.arctan2(u * v, r * np.abs(w))",
+"new": "t = np.arctan2(u * v, r * np.abs(w))"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "t = np.sign(w) * np.arctan2(u * v, r * np.abs(w))",
+"new": "t = np.arctan2(u * v, r * w)"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "u * w * t + 0.5 * r * v,",
+"new": "u * w * t,"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "+ u * v * t - r * w)",
+"new": "+ u * v * t)"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "gap > _FAR * np.max(self.size)",
+"new": "gap > _FAR * self.size[2]"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "np.arcsinh(2 * _FAR * largest / self.size)",
+"new": "np.arcsinh(2 * _FAR * (largest / self.size) ** 2)"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "np.arcsinh(2 * _FAR * largest / self.size)",
+"new": "np.arcsinh(2 * _FAR * self.size / largest)"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "g, wg = mf._unit((k + 1) // 2)",
+"new": "g, wg = mf._unit((k + 1) // 4)"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "        _clear(bars, H_ext, X)\n",
+"new": ""
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "            _clear([bar], field, X[",
+"new": "            0 and _clear([bar], field, X["
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "    for s in mf._flat(field):\n        for b in bars:\n",
+"new": "    for s in mf._flat(field)[:1]:\n        for b in bars:\n"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "        for b in bars:\n            if isinstance(s, BarMagnet):",
+"new": "        for b in bars[:1]:\n            if isinstance(s, BarMagnet):"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "elif (x := mf._meet(b._shell, s)) is not None:",
+"new": "elif (x := None) is not None:"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "        if hit.any():\n            raise mf._overlap(X[hit][0])\n",
+"new": ""
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "if L.error > 1e-3 * size:",
+"new": "if L.error > 1e3 * size:"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "if L.error > 1e-3 * size:",
+"new": "if L.error > 1e-9 * size:"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "self.H_min if self.H_min > -math.inf else None",
+"new": "self.H_min"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "H_min=-math.inf if m[\"H_min\"] is None else m[\"H_min\"]",
+"new": "H_min=-1e9 if m[\"H_min\"] is None else m[\"H_min\"]"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "or np.any(state[\"low\"] > 0) \\\n",
+"new": "\\\n"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "or not np.all(np.isfinite(v)) for v",
+"new": "for v"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "(\"J\" in state) != (\"H\" in state)",
+"new": "False"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "set(d) != _STORED or ",
+"new": ""
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "or set(m) != _STORED_MATERIAL",
+"new": ""
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "and set(d) == {\"kind\", \"sources\"} and isinstance(d[\"sources\"], (list, tuple))",
+"new": ""
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "side=d[\"side\"],",
+"new": "side=None,"
+},
+{
+"set": "processing",
+"file": "permanent_magnet.py",
+"old": "grade=d[\"grade\"])",
+"new": "grade=(0.9, 0.95))"
+},
+{
+"set": "processing",
+"file": "magnetic_needle.py",
+"old": "                margin = 0.0\n",
+"new": "                pass\n"
+},
+{
+"set": "processing",
+"file": "magnetic_needle.py",
+"old": "tau.slope(x) >= 0:",
+"new": "tau.slope(x) <= 0:"
+},
+{
+"set": "processing",
+"file": "magnetic_needle.py",
+"old": "elif big > 0 and tau.slope(x) >= 0:",
+"new": "elif big > 0:"
+},
+{
+"set": "processing",
+"file": "magnetic_needle.py",
+"old": "if big > 0 and (q or abs(pull) > hold):",
+"new": "if q or abs(pull) > hold:"
+},
+{
+"set": "processing",
+"file": "iron_filings.py",
+"old": "np.where((pull > 0) | (F[:, 2] > weight), np.inf, 0.0)",
+"new": "np.inf"
+},
+{
+"set": "processing",
+"file": "iron_filings.py",
+"old": "np.where((pull > 0) | (F[:, 2] > weight), np.inf, 0.0)",
+"new": "0.0"
+},
+{
+"set": "processing",
+"file": "iron_filings.py",
+"old": "self.density * _gravity(g) * self.length / self._shape",
+"new": "self.density * g * self.length / self._shape"
+},
+{
+"set": "processing",
+"file": "iron_filings.py",
+"old": "0.5 * self.density * _gravity(g) * self.length",
+"new": "0.5 * self.density * g * self.length"
+},
+{
+"set": "processing",
+"file": "iron_filings.py",
+"old": "weight = f.density * _gravity(g)",
+"new": "weight = f.density * g"
+},
+{
+"set": "processing",
+"file": "iron_filings.py",
+"old": "weight = f.density * _gravity(g)",
+"new": "weight = 0.5 * f.density * _gravity(g)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "self.chi = self.mu_rec - 1.0",
+"new": "self.chi = self.mu_rec"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "J = B - MU0 * H\n",
+"new": "J = B + MU0 * H\n"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "line = self._major(np.minimum(low, H))[0] + self.chi * MU0 * (H - low)",
+"new": "line = self._major(np.minimum(low, H))[0] - self.chi * MU0 * (H - low)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "rec = (H > low) & (line < j)",
+"new": "rec = (H > low)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "rec = (H > low) & (line < j)",
+"new": "rec = np.zeros(np.shape(j), bool)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "np.where(rec, self.chi * MU0, d)",
+"new": "np.where(rec, 0.0, d)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "if 0 < tail < _TAIL * -H[0]:",
+"new": "if 0 < tail:"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "if 0 < tail < _TAIL * -H[0]:",
+"new": "if False:"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "end = max(H[0], -data_alloys.NDFEB_N42[\"Hcj_min\"]) if",
+"new": "end = 2 * max(H[0], -data_alloys.NDFEB_N42[\"Hcj_min\"]) if"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "straight=not name.startswith(\"alnico\")",
+"new": "straight=False"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "_FIELD = 1.0 / (4 * math.pi * MU0)",
+"new": "_FIELD = 1.0 / (2 * math.pi * MU0)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "np.arange(w.shape[1]) == 0, -1e-300, 1e-300)",
+"new": "np.arange(w.shape[1]) == 0, 1e-300, 1e-300)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "return -np.where(v < 0, -1.0, 1.0) * np.log(R + np.abs(v)), -np.log(",
+"new": "return -np.where(v < 0, -1.0, 1.0) * np.log(R + np.abs(v)), np.log("
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "return np.concatenate([z, J], 2) - np.concatenate([J, z], 2)",
+"new": "return np.concatenate([J, z], 2) - np.concatenate([z, J], 2)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "far = gap > _FAR * np.max(self.size)",
+"new": "far = gap > 0.125 * _FAR * np.max(self.size)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "far = gap > _FAR * np.max(self.size)",
+"new": "far = gap > 1e9"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "b[m, 2] += J[self._cell(p[m])]",
+"new": "b[m, 2] -= J[self._cell(p[m])]"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "b[m, 2] += J[self._cell(p[m])]",
+"new": "b[m, 2] += self.mean_J"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "return float(np.sum(self._state() * self.volumes)) / MU0 * self.u",
+"new": "return float(np.sum(self._state() * self.volumes)) * self.u"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "return (B - (J[:, None] * self.u).reshape(shape)) / MU0",
+"new": "return (B + (J[:, None] * self.u).reshape(shape)) / MU0"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "j = np.searchsorted(self._edges[1], q[:, 1], side=\"right\")",
+"new": "j = np.searchsorted(self._edges[1], -q[:, 1], side=\"right\")"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "zip(self.size, self.cells, (g[0], g[0], g[1]))",
+"new": "zip(self.size, self.cells, (g[1], g[0], g[0]))"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "return H_ext.B(X) / MU0",
+"new": "return -H_ext.B(X) / MU0"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "            r1 = H1 - N @ J1 - outer\n            e1 = np.linalg.norm(r1)\n            if",
+"new": "            r1 = H1 - N @ J1 + outer\n            e1 = np.linalg.norm(r1)\n            if"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "flip = signs[i] * signs[j] * np.where(np.arange(3) == a, -1.0, 1.0)",
+"new": "flip = signs[i] * signs[j] * np.where(np.arange(3) == a, 1.0, 1.0)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "if len(poles) == 1 and np.array_equal(low, low[perm]) \\",
+"new": "if np.array_equal(low, low[perm]) \\"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "and np.max(np.abs(h - h[perm])) <= 1e-9 * np.max(np.abs(h)):",
+"new": "and True:"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "low=np.minimum(b.low, h) if history else b.low",
+"new": "low=h if history else b.low"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "low=np.minimum(b.low, h) if history else b.low",
+"new": "low=np.minimum(b.low, h)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "np.concatenate([b.low.ravel() for b in bars])[rep] if history else np.zeros(n)",
+"new": "np.zeros(n)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "    if np.any(H < least):\n",
+"new": "    if False:\n"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "k, rest = N[i, i], N[i] @ J - N[i, i] * J[i] + outer[i]",
+"new": "k, rest = N[i, i], N[i] @ J + outer[i]"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "near + np.where(V < 0, line, 0.0)",
+"new": "near + np.where(V < 0, -line, 0.0)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "f = q[:, None] / MU0 * mf._beside(field, X)",
+"new": "f = q[:, None] * mf._beside(field, X)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "np.sum(np.cross(X - about, f), 0)",
+"new": "np.sum(np.cross(f, X - about), 0)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "u * w * lu + v * w * lv + u * v * t - r * w)",
+"new": "u * w * lu + v * w * lv + u * v * t + r * w)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "(0.5 * (w * w - v * v) * lu",
+"new": "(0.5 * (w * w + v * v) * lu"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "np.where(d[i] < 0, -1.0, 1.0)",
+"new": "np.where(d[i] < 0, 1.0, 1.0)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "(np.repeat(su, len(sv)), np.tile(sv, len(su)), None)",
+"new": "(np.tile(sv, len(su)), np.repeat(su, len(sv)), None)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "> 1e-13 * np.max(np.abs(W))",
+"new": "> 0.5 * np.max(np.abs(W))"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "- u * v * lu + u * w * t + 0.5 * r * v",
+"new": "- u * v * lu - u * w * t + 0.5 * r * v"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "return _FIELD * sense[0] * sense[1] * (F @ b1._F)",
+"new": "return _FIELD * (F @ b1._F)"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "1e-200 if shift[2] >= 0 else -1e-200",
+"new": "-1e-200 if shift[2] >= 0 else 1e-200"
+},
+{
+"set": "step",
+"file": "permanent_magnet.py",
+"old": "d = (shift[a] + sense[a] * b2._edges",
+"new": "d = (shift[a] - sense[a] * b2._edges"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "self.ratio = 24.0 * self.M",
+"new": "self.ratio = 12.0 * self.M"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "s, q = 0.5 * L * x, 0.5 * L * w * 4 / L ** 2",
+"new": "s, q = 0.5 * L * x, 0.5 * L * w * 2 / L ** 2"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "c = u[:, 1] * B[..., 0], u[:, 0] * B[..., 1]",
+"new": "c = u[:, 0] * B[..., 1], u[:, 1] * B[..., 0]"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "np.roll(B, -(n // 2), axis=1)",
+"new": "np.roll(B, 0, axis=1)"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "    c[1:] *= 2\n",
+"new": ""
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "return float(self.c[0].real * (b - a) +",
+"new": "return float("
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "return self.stiffness > 0",
+"new": "return self.stiffness < 0"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "if b > a and abs(t(0.5 * float(a + b))) < q:",
+"new": "if b > a and abs(t(0.5 * float(a + b))) > q:"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "        q = 1.0\n",
+"new": "        q = -1.0\n"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "d = np.mod(math.copysign(1.0, q) * (stable - x), 2 * math.pi)",
+"new": "d = np.mod(-math.copysign(1.0, q) * (stable - x), 2 * math.pi)"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "- sq) - k * y[1]",
+"new": "+ sq) - k * y[1]"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "- sq) - k * y[1]",
+"new": "- sq) + k * y[1]"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "hold = max(q, _SAME * big)",
+"new": "hold = max(2 * q, _SAME * big)"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "margin = min(margin, 0.5 * float(np.min(fine ** 2)) / (ratio * big))",
+"new": "margin = min(margin, float(np.min(fine ** 2)) / (ratio * big))"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "return cls(_positive(T(\"a uniform field\"), B) * math.sin(angle))",
+"new": "return cls(_positive(T(\"a uniform field\"), B) * math.tan(angle))"
+},
+{
+"set": "step",
+"file": "magnetic_needle.py",
+"old": "return math.asin(s) if s < 1 else math.pi",
+"new": "return math.asin(min(s, 1))"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "Na = (q * math.asinh(r) / r - 1.0) / e",
+"new": "Na = (q * math.asinh(r) / r + 1.0) / e"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "2 * e / 15 + 8 * e * e / 105",
+"new": "2 * e / 15 - 8 * e * e / 105"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "Na = 1 / 3 - 2 * e / 15",
+"new": "Na = 1 / 3 - 4 * e / 15"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "return Na, 0.5 * (1.0 - Na)",
+"new": "return Na, 1.0 - Na"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "math.sqrt(0.5 * self.mu",
+"new": "math.sqrt(self.mu"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "math.sqrt(20.0 * self._shape",
+"new": "math.sqrt(10.0 * self._shape"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "(1 + self.aspect ** -2)",
+"new": "(1 - self.aspect ** -2)"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "edge = 0.5 * np.arcsin(",
+"new": "edge = np.arcsin("
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "np.abs(np.asarray(B, float))) ** 2, 1.0)",
+"new": "np.abs(np.asarray(B, float))) ** 1, 1.0)"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "np.copysign(edge, theta), theta)",
+"new": "edge, theta)"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "np.where(v < 0, -1.0, 1.0) * np.sqrt(fast2)",
+"new": "np.sqrt(fast2)"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "np.sqrt(kc2 + k2 * np.cos(phi) ** 2)",
+"new": "np.cos(phi)"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "swings = over < 0",
+"new": "swings = over > 0"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "np.where(K2 > 0, v * v / K2, 1.0)",
+"new": "0.0"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "u0 = sin0 * elliprf(",
+"new": "u0 = -sin0 * elliprf("
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "kc2 = np.clip(kc2, 1e-30, 1.0)",
+"new": "kc2 = np.clip(kc2, 1e-9, 1.0)"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "> 0.5 * self.density * _gravity(g) * self.length",
+"new": "> 0.25 * self.density * _gravity(g) * self.length"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "for k in range(taps):",
+"new": "for k in range(taps + 1):"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "np.sqrt(-2.0 * np.log(r[:, 0]))",
+"new": "np.sqrt(-np.log(r[:, 0]))"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "free &= ~field.inside(X)",
+"new": "free &= True"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "direction = _fold(np.arctan2(b2, b1))",
+"new": "direction = _fold(np.arctan2(b1, b2))"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "return np.cos(2 * (self.angle - self.field_angle))",
+"new": "return np.cos(self.angle - self.field_angle)"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "/ f.Na + b[:, 2] ** 2 / f.Nb) / (2 * MU0)",
+"new": "/ f.Na + b[:, 2] ** 2 / f.Nb) / MU0"
+},
+{
+"set": "step",
+"file": "iron_filings.py",
+"old": "f.mu * np.maximum(weight - F[:, 2], 0.0)",
+"new": "f.mu * np.maximum(weight + F[:, 2], 0.0)"
+}
+]
