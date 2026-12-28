@@ -886,3 +886,22 @@ def test_the_news_check_refuses_what_it_should_and_the_build_dates_what_is_not_p
     assert N.is_new(st, "s36_lenses", dt.date(2027, 1, 7)) and not N.is_new(st, "s36_lenses", dt.date(2027, 1, 8))
     assert N.is_new(good, "s36_lenses", dt.date(2099, 1, 1)), "not public yet: new"
     assert not N.is_new(good, "u34_orbits", dt.date(2026, 12, 1))
+
+
+def test_every_test_file_is_in_exactly_one_ci_shard():
+    """The viz-tests job's shards (.github/workflows/pages.yml) hold every test file of the suite, each once: a world or
+    a tests/ file that no shard's pattern takes would never run on CI, and nothing else would say so."""
+    text = (VIZ.parent / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    line = re.findall(r"^ +shard: (\[.*\])$", text, re.M)
+    assert len(line) == 1
+    # the two rules of the job's shell, as they are applied below
+    assert "tests:*) paths+=(tests/test_[${prefix#tests:}]*.py) ;;" in text
+    assert '*) for d in "$prefix"*/; do paths+=("$d"); done ;;' in text
+    count = Counter()
+    for prefix in " ".join(json.loads(line[0])).split():
+        files = set(VIZ.glob(f"tests/test_[{prefix[6:]}]*.py")) if prefix.startswith("tests:") else {
+            f for d in VIZ.glob(f"{prefix}*/") if d.is_dir() for f in d.rglob("test_*.py")}
+        assert files, f"the shard pattern {prefix!r} takes no test file"
+        count.update(files)
+    suite = {f for f in VIZ.rglob("test_*.py") if "__pycache__" not in f.parts}
+    assert suite and {str(f.relative_to(VIZ)): count[f] for f in suite if count[f] != 1} == {}

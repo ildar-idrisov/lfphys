@@ -248,7 +248,7 @@ only when its recording's key changed (`docs/images/posters.json`) or with `--fo
 `.github/workflows/pages.yml` (design §5.2): `check` (the image, the completeness, site and key tests, the player's Node
 tests `player/js/tests/*.test.mjs` in the `node:24` image — the JS decoder bit for bit with Python, the header merge,
 the fit's parity: integrator D15 —, the matrix), in parallel with
-`viz-tests` (the whole visualizations suite, three shards) and `engine-tests` (the engine's suite); `record` (after all
+`viz-tests` (the whole visualizations suite, in shards: the workflow's `shard` list) and `engine-tests` (the engine's suite); `record` (after all
 three: one job per world, restored from the cache by the world's key, recorded on a miss on the CPU with
 `--memory=12g` — the recordings, then the world's atlases, in the same matrix entry — and saved under the key; a GitHub
 cache entry cannot be replaced, so after a forced re-record of a key already cached the save only warns and later runs

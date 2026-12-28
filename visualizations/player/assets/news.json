@@ -36,9 +36,9 @@
     "s34_mirrors": "2026-12-23",
     "s08_simple_machines": "2026-12-25",
     "s31_induction": "2026-12-25",
-    "s35_refraction": null,
-    "s29_magnetic_field": null,
-    "s30_ampere_force": null
+    "s35_refraction": "2026-12-28",
+    "s29_magnetic_field": "2026-12-28",
+    "s30_ampere_force": "2026-12-28"
   },
   "known": [
     "p01_gravity",

@@ -55,10 +55,10 @@ import sitelib as L  # noqa: E402
 #: could not be merged into what one job makes (``site/merge.py`` refuses that).
 SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_power_electronics")
 
-#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 51594870183 (2026-12-24, every
+#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 52173977043 (2026-12-28, every
 #: world recorded on new keys after an engine change), each job's wall less ~2 minutes of set-up, the whole worlds from
-#: 2 minutes on (its record jobs ended 111 minutes after they started); a runner's speed varies: u45's «soft» took 154
-#: minutes in deploy run 50713204486 (2026-12-21) and 97 in this one, r14's «geometry» 79 and 104.
+#: 2 minutes on (its record jobs ended 123 minutes after they started); a runner's speed varies: u45's «soft» took 154
+#: minutes in deploy run 50713204486 (2026-12-21), 97 in 51594870183 and 121 in this one, r14's «geometry» 79, 104 and 82.
 #: In run 50713204486 the record jobs ended 156 minutes after they started, bound by u45's «soft» alone; r03's parts took
 #: 14–34 minutes, 2–7 times less than the estimates from its private builds (push run 49668654829 and those builds
 #: gave the first table). Every part of a split world has a value (0: under a minute), and every key names an entry of
@@ -67,24 +67,23 @@ SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_pow
 #: in which its jobs are created (workflow syntax, ``jobs.<job_id>.strategy.matrix``) and that the order in which matrix
 #: jobs run is not guaranteed (``jobs.<job_id>.outputs``); that they start in the matrix's order as ``max-parallel``
 #: frees a slot was observed in run 49668654829 (strictly in order, u45 last, 26 minutes after the first), not
-#: documented. In that order, with the four worlds split, the registry's order would end the record jobs ~227 minutes
+#: documented. By that run's minutes, with the four worlds split, the registry's order would end the record jobs ~227 minutes
 #: after they start (u45's «soft» starting at ~98) and the longest first ~129 (u45's «soft» itself), at max-parallel 8
 #: as at 20, with ~2 minutes to spare at 8 (the 44 jobs' ~996 job-minutes are ~125 per slot, and the last job besides
 #: the longest ends at ~126, so a few more job-minutes make the slots, not the longest job, the bound); in another order
-#: at most ~229 (2000 random orders; review RFC, RFC-7), every job still far within its 340 minutes.
+#: at most ~229 (2000 random orders; review RFC, RFC-7), every job still far within its 340 minutes. In run 52173977043
+#: the 55 jobs took ~913 job-minutes, ~114 per slot, and ended with «soft» itself after 123.
 MINUTES = {
-    "r14_long_circuit.geometry": 104, "u45_power_electronics.soft": 97, "r14_long_circuit.circuit": 71,
-    "r01_ab_switch_2d.switch": 58, "r03_sorkin_plate_2d.window": 44, "s32_ac_filter": 35, "s46_oscillating_circuit": 35,
-    "r03_sorkin_plate_2d.closing": 31, "u45_power_electronics.inverter": 29, "s36_lenses": 28, "s34_mirrors": 25,
-    "r03_sorkin_plate_2d.wall": 23, "r01_ab_switch_2d.recordings": 21, "r03_sorkin_plate_2d.width": 19,
-    "r01_ab_switch_2d.real": 17, "s37_dispersion": 15, "s29_magnetic_field": 15,
-    "r01_ab_switch_2d.ramp": 14, "r12_double_slit_2d": 14,
-    "r03_sorkin_plate_2d.recordings": 13, "u45_power_electronics.recordings": 10,
-    "u45_power_electronics.transformer": 7, "s12_oscillations": 6, "s25_connections": 6, "s26_lamp_circuit": 6,
-    "s35_refraction": 6, "s30_ampere_force": 5,
-    "s38_wave_optics": 4, "s03_projectile": 3, "s27_emf_internal_resistance": 3, "u35_optics_bench": 3,
-    "u42_kerr_shadow": 3, "r13_arrival_times_2d": 2, "s31_induction": 2, "u34_orbits": 2, "u37_bell_test": 2,
-    "u44_mie_scattering": 2, "u46_electrons_in_wire": 2, "r14_long_circuit.recordings": 1, "r14_long_circuit.lenz": 0,
+    "u45_power_electronics.soft": 121, "r01_ab_switch_2d.switch": 91, "r14_long_circuit.geometry": 82,
+    "r14_long_circuit.circuit": 68, "s32_ac_filter": 57, "s34_mirrors": 42, "s46_oscillating_circuit": 35,
+    "r03_sorkin_plate_2d.closing": 32, "s36_lenses": 32, "r01_ab_switch_2d.recordings": 24,
+    "r03_sorkin_plate_2d.window": 24, "r03_sorkin_plate_2d.wall": 22, "r03_sorkin_plate_2d.width": 20,
+    "r01_ab_switch_2d.real": 16, "r01_ab_switch_2d.ramp": 15, "s37_dispersion": 14,
+    "r03_sorkin_plate_2d.recordings": 13, "u45_power_electronics.inverter": 13, "u45_power_electronics.recordings": 11,
+    "s26_lamp_circuit": 10, "r12_double_slit_2d": 9, "s29_magnetic_field": 8, "u45_power_electronics.transformer": 7,
+    "s12_oscillations": 4, "s25_connections": 4, "s30_ampere_force": 4, "s31_induction": 4, "s38_wave_optics": 4,
+    "s35_refraction": 3, "u34_orbits": 3, "r13_arrival_times_2d": 2, "r14_long_circuit.recordings": 2,
+    "s03_projectile": 2, "s27_emf_internal_resistance": 2, "u35_optics_bench": 2, "r14_long_circuit.lenz": 1,
     "u45_power_electronics.lab.inductances": 0,
 }
 
