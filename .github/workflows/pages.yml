@@ -329,7 +329,7 @@ jobs:
       # stale one fails; review R-W, W-4; STATUS V57 (i)) run them on the recordings this build takes, after the merge
       # (moved here from the record job on 2026-12-20: a split world is whole only here; option C); each one's env var
       # names the folder. A world not in rec/ is left to the check.
-      - name: The built worlds' own tests of their recordings and atlases (r01, r03, r14, s04, s08, s11, s12, s29, s30, s31, s34, s35, s37, s38; seconds)
+      - name: The built worlds' own tests of their recordings and atlases (r01, r03, r14, s04, s08, s11, s12, s29, s30, s31, s34, s35, s37, s38, u45; seconds)
         if: ${{ !cancelled() }}
         run: |
           rc=0
@@ -340,7 +340,7 @@ jobs:
                       s29_magnetic_field:LFVIZ_S29_ATLAS s30_ampere_force:LFVIZ_S30_ATLAS \
                       s31_induction:LFVIZ_S31_ATLAS s34_mirrors:LFVIZ_S34_ATLAS \
                       s35_refraction:LFVIZ_S35_ATLAS s37_dispersion:LFVIZ_S37_ATLAS \
-                      s38_wave_optics:LFVIZ_S38_ATLAS; do
+                      s38_wave_optics:LFVIZ_S38_ATLAS u45_power_electronics:U45_RECORDINGS; do
             world=${spec%%:*}
             var=${spec#*:}
             if [ ! -f "rec/$world/index.json" ]; then

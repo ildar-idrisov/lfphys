@@ -64,6 +64,11 @@ MOD_LABELS = {"bipolar": T("bipolar"), "unipolar": T("unipolar")}
 ZVS_CUT = 0.0
 TELLEGEN_WINDOW = 3e-2                                   # the transitions' Tellegen tolerance (its excess reached 1.44 %
                                                          # at 10 %, 2.6 × another run's; e_on is checked by the ledger)
+RELTOL_INV = 1e-4                                        # the inverter's 25 ms: the step's relative tolerance (the THD
+                                                         # within 1 % of a second solver's; at 10⁻³ up to 32 % off)
+TELLEGEN_INV = 1e-6                                      # its power balance at every step ([error in earlier] STATUS
+                                                         # V61 (cl): only the samples' median was checked, within 3 %;
+                                                         # over the steps it was 1.0 at five of the eight points)
 LEDGER_TOL, LEDGER_FLOOR = 0.1, 0.05e-6                  # the switching MOSFET's energy ledger: 10 % of max(E_diss, 0.05 µJ)
 
 SCHEMA = Schema([
@@ -545,16 +550,11 @@ class Simulation(BaseSimulation):
         self.zt = np.round(e0 + np.arange(-1.5e-6, 2.5e-6 + 1e-12, 4e-9), 15)
         tp = P.merge_times(b.corners(t0, t1), self.ts[1:], self.zt, [0.0])
         try:
-            tr = b.c.transient(t1, t0=t0, start=b.initial(), reltol=1e-3, error_norm="states", t_points=tp)
-            # advanced 1 ms at a time: one continuous run of the unipolar bench reported one sample (at a gate's
-            # corner, −0.62 ms) whose power balance was the whole run's largest power (the engine's bookkeeping at a
-            # landing point; an engine item for STATUS); advanced in pieces, the same sample balances to 10⁻⁹
-            parts = [tr.advance(min(t1, t0 + k * 1e-3)) for k in range(1, int(math.ceil((t1 - t0) / 1e-3)) + 1)]
-            ch = {"t": np.concatenate([p["t"] for p in parts]),
-                  "x": np.concatenate([np.asarray(p["x"]).reshape(len(p["t"]), -1) for p in parts]),
-                  "v": {k: np.concatenate([np.asarray(p["v"][k]) for p in parts]) for k in parts[0]["v"]},
-                  "i": {k: np.concatenate([np.asarray(p["i"][k]) for p in parts]) for k in parts[0]["i"]},
-                  "tellegen": np.concatenate([np.asarray(p["tellegen"]) for p in parts])}
+            # [error in earlier] (STATUS V61 (cl)) the engine's Newton left some commutations unsolved at this tolerance,
+            # a sample whose power balance was off by the run's largest power was put down to the engine's bookkeeping,
+            # and the run was cut in pieces of 1 ms to hide it
+            tr = b.c.transient(t1, t0=t0, start=b.initial(), reltol=RELTOL_INV, error_norm="states", t_points=tp)
+            ch = tr.run()
         except RuntimeError as e:
             raise Refusal(T("The engine's transient did not converge: {e}", e=str(e)),
                           T("a solver limit, recorded for the engine"))
@@ -647,14 +647,11 @@ class Simulation(BaseSimulation):
 
     def _inverter_checks(self):
         tr = self.trn
-        tl = np.asarray(self.ch.get("tellegen", []), float)
-        self._check("tellegen", T("power balance (Tellegen) at the samples shown"),
-                    float(np.median(tl)) if tl.size else None, None, "", 3e-2,
-                    T("the median over the reported samples of |Σp| over that sample's largest |p|; their largest "
-                      "{mx:.3g}, and the run's own measure over every step {run:.3g} (a few steps at the switching edges "
-                      "carry the solver's bookkeeping at its relative tolerance 10⁻³, not the circuit's balance; an "
-                      "engine item for STATUS)", mx=float(tl.max()) if tl.size else 0.0, run=tr.tellegen),
-                    ok=bool(tl.size) and float(np.median(tl)) <= 3e-2)
+        self._check("tellegen", T("power balance (Tellegen) at every step of the run"), tr.tellegen_excess, None, "",
+                    TELLEGEN_INV,
+                    T("the largest |Σp| over the run's largest |p| beyond each step's rounding allowance (the solver's "
+                      "own measure over all {n:d} steps of the 25 ms; raw {raw:.3g})", n=tr.stats["steps"],
+                      raw=tr.tellegen), ok=tr.tellegen_excess <= TELLEGEN_INV)
         dv = -(8.0 / math.pi) * F.V_IN * self.dead * self.f_sw * abs(self.H)
         self._check("deadtime_law", T("fundamental's shortfall from the dead time"), self.v1 - self.v1_ideal, dv,
                     T("V"), None,
@@ -885,10 +882,12 @@ class Simulation(BaseSimulation):
     def _psfb_checks(self):
         ss = self.ss
         b, tr, ch = self.per
-        self._check("tellegen", T("power balance (Tellegen) over the period shown"), tr.tellegen, None, "", 3e-2,
-                    T("the largest |Σp| over the run's largest |p| (the solver's own measure); tolerance 3 % at the "
-                      "run's relative tolerance 10⁻³ (the switching edges' steep currents)"),
-                    ok=tr.tellegen <= 3e-2)
+        self._check("tellegen", T("power balance (Tellegen) over the period shown"), tr.tellegen_excess, None, "",
+                    TELLEGEN_WINDOW,
+                    T("the largest |Σp| over the run's largest |p| beyond each step's rounding allowance (the solver's "
+                      "own measure over all {n:d} steps of the period; raw {raw:.3g}: a step of 10⁻²⁰ s at the end of a "
+                      "recovery has the rounding of the charges in its currents)", n=tr.stats["steps"],
+                      raw=tr.tellegen), ok=tr.tellegen_excess <= TELLEGEN_WINDOW)
         r, sc = ss["residual"], ss["scale"]
         self._check("steady", T("periodic steady state: largest residual over its scale"),
                     float(np.max(np.abs(r) / sc)), None, "", 1.0,

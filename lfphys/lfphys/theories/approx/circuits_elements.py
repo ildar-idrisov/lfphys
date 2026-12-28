@@ -107,6 +107,12 @@ class Waveform:
     def next_break(self, t: float) -> float:
         return math.inf
 
+    def slope(self, t: float, h: float) -> float:
+        """dV/dt just after t. Here the difference over h, which the caller takes from its own run (over half the way
+        to the next corner where that is nearer); a waveform that knows its slope gives it."""
+        h = min(h, 0.5 * (self.next_break(t) - t))
+        return (self.value(t + h) - self.value(t)) / h
+
 
 class DC(Waveform):
     def __init__(self, value: float):
@@ -114,6 +120,9 @@ class DC(Waveform):
 
     def value(self, t, left=False):
         return self.v
+
+    def slope(self, t, h=0.0):
+        return 0.0
 
 
 class Sine(Waveform):
@@ -139,6 +148,12 @@ class Sine(Waveform):
     def next_break(self, t):
         return self.start if self.start is not None and self.start > t else math.inf
 
+    def slope(self, t, h=0.0):
+        if self.start is not None and t < self.start:
+            return 0.0
+        w = 2.0 * math.pi * self.f
+        return self.peak * w * math.cos(w * (t - (self.start or 0.0)) + self.phase)
+
 
 class Step(Waveform):
     """v0 before t0, v1 after t0 + rise, linear in between (rise = 0: a jump at t0)."""
@@ -159,6 +174,9 @@ class Step(Waveform):
             if b > t:
                 return b
         return math.inf
+
+    def slope(self, t, h=0.0):
+        return (self.v1 - self.v0) / self.rise if self.t0 <= t < self.t0 + self.rise else 0.0
 
 
 class PWM(Waveform):
@@ -202,6 +220,9 @@ class PWM(Waveform):
                     return e
             k += 1
 
+    def slope(self, t, h=0.0):
+        return 0.0
+
 
 class Table(Waveform):
     """Piecewise linear through (times, values), constant beyond the ends; a repeated time is a jump (the first value
@@ -227,6 +248,10 @@ class Table(Waveform):
     def next_break(self, t):
         i = int(np.searchsorted(self.t, t, side="right"))
         return float(self.t[i]) if i < self.t.size else math.inf
+
+    def slope(self, t, h=0.0):
+        i = int(np.searchsorted(self.t, t, side="right"))
+        return float((self.v[i] - self.v[i - 1]) / (self.t[i] - self.t[i - 1])) if 0 < i < self.t.size else 0.0
 
 
 def as_waveform(w) -> Waveform:
@@ -490,6 +515,8 @@ class VSource(Element):
     ``r_scale``); a supply cannot sink current through the limit. ``ac``: the AC phasor amplitude."""
 
     internal = (("i", "i", None),)
+    #: "cv" or "cc": the mode a re-initialisation holds the supply in (``Transient._reinit``); None: its own state's
+    held_mode = None
 
     def __init__(self, name, a, b, waveform, *, r_out: float = 0.0, i_limit: float | None = None, ac: complex = 0.0,
                  r_scale: float = 1.0):
@@ -521,7 +548,7 @@ class VSource(Element):
         f = np.array([-i, i, 0.0])
         Jf = np.zeros((3, 3))
         Jf[0, 2], Jf[1, 2] = -1.0, 1.0
-        if a <= b:   # constant voltage: f_row = −a
+        if a <= b if self.held_mode is None else self.held_mode == "cv":   # constant voltage: f_row = −a
             f[2] = -a
             Jf[2] = [1.0, -1.0, self.r_out]
         else:        # constant current
@@ -538,6 +565,18 @@ class VSource(Element):
 
     def next_break(self, t):
         return self.w.next_break(t)
+
+    def events(self, x, t, left=False):
+        """An ideal supply at its current limit (< 0) reaches its voltage (≥ 0): its current jumps there from the limit
+        to what the circuit asks (the charge at its node is full), so a transient locates the moment and re-initialises
+        [error in earlier] (review circuit-newton, U-1, U-2: it stalled there again and again, or stepped over the whole
+        charging at constant current). Behind an output resistance the current is continuous."""
+        if self.i_limit is None or self.r_out > 0.0:
+            return ()
+        return (self.r_scale * (self.i_limit - x[2]) - (self.w.value(t, left) - (x[0] - x[1])),)
+
+    def fire(self, k, t) -> dict:
+        return {"kind": "cv", "record": False}
 
     def waveforms(self):
         return ((self.w, "v"),)

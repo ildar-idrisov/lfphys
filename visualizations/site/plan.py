@@ -72,14 +72,17 @@ SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_pow
 #: as at 20, with ~2 minutes to spare at 8 (the 44 jobs' ~996 job-minutes are ~125 per slot, and the last job besides
 #: the longest ends at ~126, so a few more job-minutes make the slots, not the longest job, the bound); in another order
 #: at most ~229 (2000 random orders; review RFC, RFC-7), every job still far within its 340 minutes. In run 52173977043
-#: the 55 jobs took ~913 job-minutes, ~114 per slot, and ended with «soft» itself after 123.
+#: the 55 jobs took ~913 job-minutes, ~114 per slot, and ended with «soft» itself after 123. One value is an estimate
+#: made before its run: u45's «inverter» runs at a ten times stricter tolerance since 2026-12-28 (V61 (cl)), 2.2 times
+#: the time of the same engine at the old one (13 minutes then).
 MINUTES = {
     "u45_power_electronics.soft": 121, "r01_ab_switch_2d.switch": 91, "r14_long_circuit.geometry": 82,
     "r14_long_circuit.circuit": 68, "s32_ac_filter": 57, "s34_mirrors": 42, "s46_oscillating_circuit": 35,
-    "r03_sorkin_plate_2d.closing": 32, "s36_lenses": 32, "r01_ab_switch_2d.recordings": 24,
-    "r03_sorkin_plate_2d.window": 24, "r03_sorkin_plate_2d.wall": 22, "r03_sorkin_plate_2d.width": 20,
+    "r03_sorkin_plate_2d.closing": 32, "s36_lenses": 32, "u45_power_electronics.inverter": 29,
+    "r01_ab_switch_2d.recordings": 24, "r03_sorkin_plate_2d.window": 24, "r03_sorkin_plate_2d.wall": 22,
+    "r03_sorkin_plate_2d.width": 20,
     "r01_ab_switch_2d.real": 16, "r01_ab_switch_2d.ramp": 15, "s37_dispersion": 14,
-    "r03_sorkin_plate_2d.recordings": 13, "u45_power_electronics.inverter": 13, "u45_power_electronics.recordings": 11,
+    "r03_sorkin_plate_2d.recordings": 13, "u45_power_electronics.recordings": 11,
     "s26_lamp_circuit": 10, "r12_double_slit_2d": 9, "s29_magnetic_field": 8, "u45_power_electronics.transformer": 7,
     "s12_oscillations": 4, "s25_connections": 4, "s30_ampere_force": 4, "s31_induction": 4, "s38_wave_optics": 4,
     "s35_refraction": 3, "u34_orbits": 3, "r13_arrival_times_2d": 2, "r14_long_circuit.recordings": 2,

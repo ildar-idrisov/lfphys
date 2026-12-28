@@ -1242,6 +1242,9 @@ class _Scaled(K.Waveform):
     def next_break(self, t):
         return self.w.next_break(t)
 
+    def slope(self, t, h):
+        return self.k * self.w.slope(t, h)
+
 
 class FunctionGenerator:
     """A Tektronix AFG1022 (``INSTRUMENTS``)."""

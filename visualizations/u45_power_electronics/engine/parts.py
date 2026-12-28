@@ -408,9 +408,10 @@ def switch_level_mosfet(name, d, s, mosfet, gate):
 
 
 def merge_times(*lists, gap: float = 1e-12) -> list:
-    """The times of several lists in order, a time within ``gap`` of the one before it dropped (a reported time a
-    rounding away from a drive's corner made the solver reach it without a step, and that sample's power balance is
-    then the bookkeeping's, not the circuit's: a per-sample Tellegen residual of 1)."""
+    """The times of several lists in order, a time within ``gap`` of the one before it dropped: a reported time a
+    rounding away from a drive's corner is reached by a step of femtoseconds, whose q̇ = Δq/h is rounding (a per-sample
+    Tellegen residual up to 2·10⁻³; the residual of 1 once put down to this was the engine's Newton [error in earlier],
+    STATUS V61 (cl))."""
     out = []
     for t in sorted(float(x) for lst in lists for x in lst):
         if not out or t - out[-1] > gap:

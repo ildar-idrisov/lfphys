@@ -4,9 +4,10 @@
 the registry's checks; the bench's parts against their data sheets (the synchronous rectifier's diode and C_oss, the
 output choke's DC-bias curve, the driver's edges); the waveforms the bench drives with; Lab part 1's four set-ups
 against the module's printed values (computed here: each point takes seconds); and, on the built atlases and the
-Watch recording (the private build named by ``U45_RECORDINGS``, the folder ``site/record.py --out`` wrote), every
-point's checks and every way of the bench with its outcome as ``WAYS`` states it (the PSFB's and the inverter's points
-take minutes each, so they are read from the atlas the build computed with this code, never recomputed here)."""
+Watch recording (the build named by ``U45_RECORDINGS``: the folder ``site/record.py --out`` wrote, or CI's ``rec/``,
+whose build job runs every test with «built» in its name on it), every point's checks and every way of the bench with
+its outcome as ``WAYS`` states it (the PSFB's and the inverter's points take minutes each, so they are read from the
+atlas the build computed with this code, never recomputed here)."""
 
 from __future__ import annotations
 
@@ -166,6 +167,40 @@ def test_a_dead_time_of_0_shoots_through_at_the_device_level():
     assert r1["i_through"] < 1e-3
 
 
+#: the inverter by a second solver with the same device laws, SDIRK4: (modulation, dead time ns): V₁ (V), the THD to the
+#: 40th harmonic (%); m_a 0.9. Computed at rtol 10⁻⁸ by a transcription into C (not kept) of ``lfphys/sources/
+#: explore_u45_inverter_2026-12-28/inverter_reference.py``; the script itself at 10⁻⁶ (its .txt) gives V₁ within 1 mV
+#: and the THD within 0.2 %
+INVERTER_REF = {("bipolar", 0.0): (358.20746, 0.012106), ("bipolar", 100.0): (357.24016, 0.100930),
+                ("bipolar", 300.0): (355.26847, 0.296836), ("bipolar", 1000.0): (348.44990, 1.025858),
+                ("unipolar", 0.0): (358.22356, 0.014584), ("unipolar", 100.0): (357.28021, 0.073739),
+                ("unipolar", 300.0): (355.27074, 0.340686), ("unipolar", 1000.0): (348.24035, 1.398788)}
+
+
+@pytest.mark.parametrize("dead, start, end", [
+    (100e-9, (399.947195024, 400.052804155, -45.2908319048, 0.222826900149),
+     (399.8407692, 400.1592302, -22.9276892, 0.6718147)),
+    (300e-9, (399.954533998, 400.045465196, -44.4211342017, 0.191861079742),
+     (399.8591612, 400.1408382, -23.2719574, 0.5942288))])
+def test_the_inverters_commutations_beside_the_sines_zero_against_a_second_solver(dead, start, end):
+    """[error in earlier] (STATUS V61 (cl)) Two switching periods of the unipolar bridge, −0.3 to −0.1 ms: the filter's
+    current is only 0.1 to 0.7 A, a midpoint swings slowly after a turn-off, and the engine left a leg's commutation
+    unsolved there (up to 12 µs × 400 V lost at one; the filter then rang into the period shown). From the
+    second solver's state at −0.3 ms (v_a, v_c, the filter's voltage, its current) the bench ends on that solver's state
+    at −0.1 ms, and every step of the run balances. Some 5 s each."""
+    INV = __import__("u45_power_electronics.engine.inverter", fromlist=["Bench"])
+    b = INV.Bench("unipolar", 0.9, dead, 1e4)
+    n, x = b.c.node, np.array(b.initial())
+    x[n("bus")], x[n("a")], x[n("c")], x[n("LF.i")] = 400.0, start[0], start[1], start[3]
+    x[n("o")] = start[1] + start[2]
+    tr = b.c.transient(-1e-4, t0=-3e-4, start=x, reltol=MOD.RELTOL_INV, error_norm="states",
+                       t_points=P.merge_times(b.corners(-3e-4, -1e-4), [-1e-4]))
+    tr.run()
+    assert tr.tellegen_excess < MOD.TELLEGEN_INV, tr.tellegen_excess
+    got = tr.x[n("a")], tr.x[n("c")], tr.x[n("o")] - tr.x[n("c")], tr.x[n("LF.i")]
+    assert got == pytest.approx(end, rel=1e-3), got
+
+
 SLOW = os.environ.get("LFVIZ_U45_SLOW") == "1"
 
 
@@ -259,7 +294,7 @@ def test_lab_part_1_ways(lcr):
 
 # --- the built atlases (U45_RECORDINGS) -------------------------------------------------------------------------------
 def _atlas(atlas_id):
-    """The built atlas: (its manifest, {grid values: the point's messages}) from the private build ``U45_RECORDINGS``;
+    """The built atlas: (its manifest, {grid values: the point's messages}) from the build ``U45_RECORDINGS``;
     a refused point maps to None."""
     root = Path(REC) / V
     index = json.loads((root / "index.json").read_text())
@@ -284,7 +319,7 @@ def _checks(msgs):
     return [m for m, _b in msgs if m["type"] == "check"]
 
 
-needs_build = pytest.mark.skipif(not REC, reason="U45_RECORDINGS (a private build of this world) is not set")
+needs_build = pytest.mark.skipif(not REC, reason="U45_RECORDINGS (a build of this world) is not set")
 
 
 @needs_build
@@ -302,7 +337,7 @@ def test_every_built_point_has_every_check_passed_and_every_position(atlas_id):
         bad = [c for c in _checks(msgs) if c.get("ok") is False or (c.get("ok") is None and not c.get("info")
                and c.get("rel") is not None and c.get("tol") is not None and abs(c["rel"]) > c["tol"])]
         assert not bad, (combo, bad[:2])
-    assert built >= {"transformer": 40, "inverter": 8, "soft": 20, "lab.inductances": 4}[atlas_id]
+    assert built >= {"transformer": 40, "inverter": 8, "soft": 21, "lab.inductances": 4}[atlas_id]
 
 
 def _meas_at(msgs, key, z):
@@ -356,36 +391,50 @@ def _threshold(soft, bridge, leg, dead, cut=None, key=None):
     return None
 
 
+def _holds(want, soft, bridge, leg, dead, cut=None, key=None):
+    """The built threshold is ``want``, as far as a build can say. [error in earlier] The thresholds were asserted to
+    the letter, on a private build only: the readings carry the phase of the secondary's ringing, which another
+    processor's rounding moves (STATUS V55 (y)), and on the site's own build of 2026-12-28 two of them were one load
+    of the grid higher (0.22 V left instead of −0.6 V; 10.7 V instead of 9.2 V at the 10 V cut). So ``want`` has to
+    lie between the thresholds at a cut 0.3 V + 10 % higher and as much lower."""
+    cut = ZVS if cut is None else cut
+    d = 0.3 + 0.1 * cut
+    lo, hi = (_threshold(soft, bridge, leg, dead, cut=c, key=key) for c in (cut + d, cut - d))
+    rank = lambda load: math.inf if load is None else load
+    return rank(lo) <= rank(want) <= rank(hi)
+
+
 @needs_build
 def test_way_2_1_the_board_as_built_at_200_ns_against_an201709(soft):
     """Right way: CFD7 with 21 µH at 200 ns, by AN201709's criterion (no Miller plateau: V_DS ≤ 0 where each gate
     crosses V_GS(th), both transitions of the leg). The leading leg turns on softly from WAYS['lead_200'] % (AN201709:
     «around 89%»), the lagging leg from WAYS['lag_200'] % (AN201709: «around 24%»; its turn-off carries the
     secondary's ringing: STATUS V55 (y))."""
-    assert _threshold(soft, "cfd7_lr", "lead", 200.0) == WAYS["lead_200"]
-    assert _threshold(soft, "cfd7_lr", "lag", 200.0) == WAYS["lag_200"]
+    assert _holds(WAYS["lead_200"], soft, "cfd7_lr", "lead", 200.0)
+    assert _holds(WAYS["lag_200"], soft, "cfd7_lr", "lag", 200.0)
 
 
 @needs_build
-def test_way_2_1a_the_threshold_depends_on_the_criterion(soft):
+def test_way_2_1a_the_built_threshold_depends_on_the_criterion(soft):
     """The leading leg's threshold at 200 ns when a drain voltage left at the threshold crossing is allowed (4 V, 10 V),
     and by the criterion of 7eaa6d6 (V_DS ≤ 4 V at the gate's command [error in earlier], one transition): README's
     table «the criterion»."""
     for cut, want in WAYS["lead_200_by_cut"].items():
-        assert _threshold(soft, "cfd7_lr", "lead", 200.0, cut=cut) == want, cut
-    assert _threshold(soft, "cfd7_lr", "lead", 200.0, cut=4.0, key="vds_lead") == WAYS["lead_200_old"]
+        assert _holds(want, soft, "cfd7_lr", "lead", 200.0, cut=cut), cut
+    assert _holds(WAYS["lead_200_old"], soft, "cfd7_lr", "lead", 200.0, cut=4.0, key="vds_lead")
 
 
 @needs_build
-def test_way_2_1b_other_dead_times_and_the_p7(soft):
+def test_way_2_1b_other_dead_times_and_the_p7_as_built(soft):
     """The rows of README's table read off the axis: CFD7 at 100 and 300 ns, the P7 at 200 ns."""
-    assert _threshold(soft, "cfd7_lr", "lead", 100.0) == WAYS["lead_100"]
-    assert _threshold(soft, "cfd7_lr", "lead", 300.0) == WAYS["lead_300"]
-    assert (_threshold(soft, "p7_lr", "lead", 200.0), _threshold(soft, "p7_lr", "lag", 200.0)) == WAYS["p7_200"]
+    assert _holds(WAYS["lead_100"], soft, "cfd7_lr", "lead", 100.0)
+    assert _holds(WAYS["lead_300"], soft, "cfd7_lr", "lead", 300.0)
+    for leg, want in zip(("lead", "lag"), WAYS["p7_200"]):
+        assert _holds(want, soft, "p7_lr", leg, 200.0), leg
 
 
 @needs_build
-def test_way_2_2_a_dead_time_too_short_leaves_the_leading_leg_hard(soft):
+def test_way_2_2_a_dead_time_too_short_leaves_the_built_leading_leg_hard(soft):
     """At 50 ns the leading leg's drain is still above WAYS['lead_50_min'] V where its gate crosses V_GS(th), at every
     load (the lagging leg, whose current is larger, may finish its swing within the gate's own delay)."""
     for L in (10, 24, 40, 58, 75, 89, 100):
@@ -393,7 +442,7 @@ def test_way_2_2_a_dead_time_too_short_leaves_the_leading_leg_hard(soft):
 
 
 @needs_build
-def test_way_2_3_a_dead_time_too_long_lets_the_leading_leg_swing_back(soft):
+def test_way_2_3_a_dead_time_too_long_lets_the_built_leading_leg_swing_back(soft):
     """At 400 ns the leading leg's resonance has passed its valley: B turns on near the bus again where 200 ns was
     soft."""
     for L in WAYS["swing_back_loads"]:
@@ -402,9 +451,10 @@ def test_way_2_3_a_dead_time_too_long_lets_the_leading_leg_swing_back(soft):
 
 
 @needs_build
-def test_way_2_4_without_the_resonant_inductor_the_leading_leg_never_switches_softly(soft):
-    """The leakage alone (4.3 µH; the clamps across the lagging leg): the leading leg is never soft at any load and
-    dead time below full load (WAYS['none_lead_soft']: the (load, dead time) pairs where it is)."""
+def test_way_2_4_without_the_resonant_inductor_the_built_leading_leg_never_switches_softly(soft):
+    """The leakage alone (4.3 µH; the clamps across the lagging leg): the leading leg is never soft at any load and dead
+    time (WAYS['none_lead_soft']: the (load, dead time) pairs where it is); no load is refused (full load was, until the
+    engine's restart was corrected: STATUS V61 (cl))."""
     refused = [L for L in (10, 24, 40, 58, 75, 89, 100) if soft[(L, "cfd7_none")] is None]
     assert refused == WAYS["none_refused"], refused
     pairs = [(L, d) for L in (10, 24, 40, 58, 75, 89, 100) if L not in refused
@@ -413,23 +463,28 @@ def test_way_2_4_without_the_resonant_inductor_the_leading_leg_never_switches_so
 
 
 @needs_build
-def test_every_soft_point_is_periodic_and_states_its_rectifiers_peak(soft):
-    """Every state's periodicity within psfb.FAST_TOL (review 2026-12-06 U1) at every built «Soft switching» point but
-    those WAYS['fast_not_periodic'] lists (stated by their check «periodic_full»); every point states the off
-    rectifier's peak against its 80 V rating, with an event where it is above."""
+def test_every_built_soft_point_is_periodic_and_states_its_rectifiers_peak(soft):
+    """Every state's periodicity within psfb.FAST_TOL (review 2026-12-06 U1) at WAYS['fast_periodic_min'] or more of the
+    built «Soft switching» points. The ringing of the others does not settle; which ones, the processor's rounding
+    decides (two builds of 2026-12-28 had seven each, of 20 and of 21, six of them the same), so each states it by its
+    check «periodic_full», no state off by more than its own size [error in earlier: two such points were listed here,
+    those of one computer]. Every point states the off rectifier's peak against its 80 V rating, with an event where it
+    is above."""
+    settled = 0
     for (L, bridge), msgs in soft.items():
         if msgs is None:
             continue
         c = {m["id"]: m for m in _checks(msgs)}
-        if (L, bridge) not in WAYS["fast_not_periodic"]:
-            assert c["periodic_full"]["value"] <= F.FAST_TOL, (L, bridge, c["periodic_full"]["value"])
+        assert c["periodic_full"]["value"] < 1.0, (L, bridge, c["periodic_full"]["value"])
+        settled += c["periodic_full"]["value"] <= F.FAST_TOL
         over = c["sr_peak"]["value"] > P.BSC026["V_DS"]
         events = [m for m, _b in msgs if m["type"] == "event" and m.get("kind") == "rating"]
         assert bool(events) == over, (L, bridge)
+    assert settled >= WAYS["fast_periodic_min"], settled
 
 
 @needs_build
-def test_way_2_5_the_energy_estimates_beside_the_bench(soft):
+def test_way_2_5_the_energy_estimates_beside_the_built_bench(soft):
     """The drawer's estimates: Q_oss·V for two CFD7 (39.8 µJ) gives 1.78 A in the primary, 39 A at the output (58 %);
     2·E_oss (a linear C_oss) 0.56 A, 12.4 A (19 %): the design's numbers, beside the bench's thresholds."""
     for msgs in [soft[(100, "cfd7_lr")]]:
@@ -438,7 +493,7 @@ def test_way_2_5_the_energy_estimates_beside_the_bench(soft):
 
 
 @needs_build
-def test_way_2_6_a_1x_probe_misreads_the_turn_on_loss(soft):
+def test_way_2_6_a_1x_probe_misreads_the_built_turn_on_loss(soft):
     """Where B turns on hard (50 ns), ∫v·i with V_DS through a 1X probe (6 MHz) differs from the 10X (60 MHz) by more
     than WAYS['probe_ratio'] at every load."""
     for L in (10, 40, 100):
@@ -448,7 +503,7 @@ def test_way_2_6_a_1x_probe_misreads_the_turn_on_loss(soft):
 
 
 @needs_build
-def test_way_3_dead_time_and_the_fundamental(inverter):
+def test_way_3_dead_time_and_the_built_fundamental(inverter):
     """The fundamental against the dead time: the line's slope against −(8/π)·V·f_sw·|H| (closed form) within
     WAYS['slope_rel'], for both modulations; at zero dead time the device-level commutation shoots through, more than
     WAYS['through_min'] A through both switches of a leg, and at 0.1 µs and more below 0.05 A (review 2026-12-06 U4; the
@@ -465,7 +520,17 @@ def test_way_3_dead_time_and_the_fundamental(inverter):
 
 
 @needs_build
-def test_transformer_ways(transformer):
+def test_way_3_the_built_harmonics_against_a_second_solver(inverter):
+    """[error in earlier] (STATUS V61 (cl)) the THD shown was up to 13 times too large (unipolar, 100 ns: 0.99 % for
+    0.074 %), and no check read it. Every point's fundamental and THD against ``INVERTER_REF`` within
+    WAYS['v1_rel'] and WAYS['thd_rel']."""
+    for key, (v1, thd) in INVERTER_REF.items():
+        assert _meas_at(inverter[key], "v1_amp", 0.0) == pytest.approx(v1, rel=WAYS["v1_rel"]), key
+        assert _meas_at(inverter[key], "thd", 0.0) == pytest.approx(thd, rel=WAYS["thd_rel"]), key
+
+
+@needs_build
+def test_the_built_transformers_ways(transformer):
     """The module on the bridge's square below 100 kHz and the ETD 39 there are refused with their volt-seconds; the
     ETD 39 at 100 kHz holds B̂ ≈ 180 mT (Faraday: 400 V·5 µs/(2·44·125 mm²) = 182 mT) with a core loss of a few watts;
     the generator's 50 Ω keeps even 10 V at 50 Hz far from saturation."""
@@ -484,5 +549,5 @@ def test_transformer_ways(transformer):
 #: the ways' outcomes on the built atlas (W45's build; README «The ways of the bench»)
 WAYS = {"lead_200": 89, "lag_200": 40, "lead_200_by_cut": {4.0: 75, 10.0: 58, 40.0: 40}, "lead_200_old": 75,
         "lead_100": 89, "lead_300": None, "p7_200": (89, 58), "lead_50_min": 10.0, "swing_back_loads": (89, 100),
-        "probe_ratio": 1.4, "none_refused": [100], "none_lead_soft": [], "fast_not_periodic": [(10, "p7_lr"), (10, "cfd7_none")],
-        "slope_rel": 0.15, "through_min": 10.0}
+        "probe_ratio": 1.4, "none_refused": [], "none_lead_soft": [], "fast_periodic_min": 11,
+        "slope_rel": 0.06, "through_min": 10.0, "v1_rel": 1e-3, "thd_rel": 0.05}

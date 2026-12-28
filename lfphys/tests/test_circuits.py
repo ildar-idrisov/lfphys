@@ -626,6 +626,23 @@ def test_no_sliver_step_after_a_reported_sample():
     assert np.array_equal(out["t"], ts) and np.max(out["tellegen"]) < 1e-9
 
 
+def test_nothing_between_two_targets_within_the_time_floor_is_lost():
+    """[error in earlier] (review circuit-newton, the twelfth round) Two targets of ``advance`` within 10⁻¹³ t of each
+    other, a source's step, an action and a reported point between them or at the second: the time moved on to the
+    second at once, the action was never done and the point never given."""
+    done = []
+
+    def act(c):
+        done.append(1)
+    c = K.Circuit()
+    c.add(K.VSource("S", "s", "0", K.Step(1.0, 0.0, 5.0)), K.Resistor("R", "s", "a", 50.0), K.Capacitor("C", "a", "0", 1e-9))
+    p = 1.0 + 1e-7
+    tr = c.transient(1.0 + 2e-7, t0=1.0 - 1e-7, start="dc", events=[(1.0, act)], t_points=[p, 1.0 + 2e-7])
+    points = [t for u in (1.0 - 5e-14, 1.0 + 1e-14, p - 5e-14, p, 1.0 + 2e-7) for t in tr.advance(u)["t"]]
+    assert done == [1] and points == [p, 1.0 + 2e-7], (done, points)
+    assert tr.x[c.unknowns.index("a")] == pytest.approx(5.0 * (1.0 - math.exp(-4.0)), rel=1e-4)
+
+
 def _tt_rectifier(error_norm, reltol=1e-7):
     c = K.Circuit()
     c.add(K.VSource("V1", "in", "0", K.Sine(50.0, rms=9.0), r_out=1.0), K.Resistor("RS", "in", "k", RS),

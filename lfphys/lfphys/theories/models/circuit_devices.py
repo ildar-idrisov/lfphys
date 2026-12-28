@@ -11,14 +11,14 @@ filament's temperature, a winding's current, a core's flux). Its unknowns are ``
   node's Kirchhoff current law: the sum of the currents leaving a node into its devices is 0);
 * an internal row is an equation of the device's own, ``f + dq/dt = 0``.
 
-Summed over all rows, f and q vanish for every device that conserves charge (each row's units: A for nodes and
-winding currents' rows in V, W for a temperature: the internal rows are not summed). ``limit(x_new, x_old)`` limits a
-Newton step on the internal unknowns (SPICE's ``pnjlim`` on a junction behind its series resistance, a filament's
-temperature step); ``event_values(x, t)`` gives functions whose zero crossing is an event (``burnt``: a filament at
-tungsten's melting point; ``saturation``: a core's flux density leaving its measured curve), ``on_event`` applies it.
-``terminal_currents(x, xdot)`` and ``power(x, xdot)`` (Σ v·i into the device: Tellegen's terms) serve the solver's
-checks. The devices do not depend on the solver (``lfphys.theories.approx.circuits``); every model is tested here on its
-own against its data sheet and closed forms (``lfphys/tests/test_circuit_devices.py``).
+Summed over all rows, f and q vanish for every device that conserves charge (each row's units: A for nodes and winding
+currents' rows in V, W for a temperature: the internal rows are not summed). ``limit(x_new, x_old)`` limits a Newton
+step (SPICE's ``pnjlim`` on a junction, at its internal node behind the series resistance or, without one, at the
+anode's terminal; a filament's temperature step); ``event_values(x, t)`` gives functions whose zero crossing is an event
+(``burnt``: a filament at tungsten's melting point; ``saturation``: a core's flux density leaving its measured curve),
+``on_event`` applies it. ``terminal_currents(x, xdot)`` and ``power(x, xdot)`` (Σ v·i into the device: Tellegen's terms)
+serve the solver's checks. The devices do not depend on the solver (``lfphys.theories.approx.circuits``); every model is
+tested here on its own against its data sheet and closed forms (``lfphys/tests/test_circuit_devices.py``).
 
 **The devices** (``DEVICES`` quotes every value with its source):
 
@@ -479,16 +479,18 @@ class Diode(Device):
         return vnew
 
     def limit(self, x_new, x_old):
-        """pnjlim on the junction behind RS: the internal node moved only when the junction voltage was limited (an
-        iterate left alone is returned exactly: rebuilding it as v_k + (v_j − v_k) would differ by rounding and flag
-        every iteration as limited)."""
+        """pnjlim on the junction: its anode (the internal node behind RS, the terminal without one) moved only when the
+        junction voltage was limited (an iterate left alone is returned exactly: rebuilding it as v_k + (v_j − v_k)
+        would differ by rounding and flag every iteration as limited). [error in earlier] (found processing the seventh
+        round of review circuit-newton) A junction without RS was not limited: a step thrown to +3.6 V came down the
+        exponential by N·V_t an iteration, and no step of a circuit that turned it on converged."""
         x_new = np.array(x_new, float)
-        if self.model.RS > 0:
-            vk = x_new[1]
-            vd = x_new[2] - vk
-            vl = self.pnjlim(vd, x_old[2] - x_old[1])
-            if vl != vd:
-                x_new[2] = vk + vl
+        j = 2 if self.model.RS > 0 else 0
+        vk = x_new[1]
+        vd = x_new[j] - vk
+        vl = self.pnjlim(vd, x_old[j] - x_old[1])
+        if vl != vd:
+            x_new[j] = vk + vl
         return x_new
 
     # energy -----------------------------------------------------------------------------------------------------------

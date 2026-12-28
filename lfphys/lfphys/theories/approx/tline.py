@@ -1120,14 +1120,17 @@ class LineTransient(Transient):
                     break
         return stop, restart
 
-    def _restart(self):
+    def _restart(self, stall: float = 0.0):
+        """The re-initialisation (``Transient._restart``) with the lines' histories told of it. [error in earlier]
+        (review circuit-newton, N-3) it took no argument, which a stalled step passes (``Transient._stalled``): a
+        diode's reverse recovery behind a line ended in a TypeError."""
         if not self._seeded:
             for e in self._lines:
                 e._seed(self.t, self._xl(e))
             self._seeded = True
         self._in_restart = True
         try:
-            super()._restart()
+            super()._restart(stall)
         finally:
             self._in_restart = False
         for e in self._lines:

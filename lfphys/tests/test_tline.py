@@ -532,3 +532,27 @@ def test_refusal_codes():
     with pytest.raises(RuntimeError) as e:
         TL.LossyLine("x", "a", "0", "b", "0", _copper_light_second(), band=(1e-3, 1e8), n_yc=2, max_fit_error=1e-9)
     assert code_of(e.value) == "tline.fit_failed"
+
+
+@pytest.mark.parametrize("norm", ["all", "states"])
+def test_a_diodes_recovery_behind_a_line_ends_with_its_snap(norm):
+    """[error in earlier] (review circuit-newton, N-3) a stalled step re-initialises with a time limit
+    (``Transient._stalled``) that ``LineTransient._restart`` did not take: a TypeError. The charge-control diode of
+    ``test_circuit_devices.py`` (TT 1 µs, no junction capacitance) switched from +5 V to −5 V through 100 Ω, once
+    directly and once behind a lossless 50 Ω, 5 ns line: the end of its recovery is a re-initialisation in both, behind
+    the line later by less than the line's 5 ns."""
+    from lfphys.theories.models import circuit_devices as CD
+
+    def snap(line):
+        d = CD.Diode(CD.DiodeModel(IS=1e-12, N=1.0, RS=0.5, CJO=0.0, TT=1e-6), 300.15)
+        c = K.Circuit()
+        c.add(K.VSource("V", "s", "0", K.Step(2e-6, 5.0, -5.0)), K.Resistor("R", "s", "a", 100.0),
+              CD.as_element(d, "D", "o" if line else "a", "0"))
+        if line:
+            c.add(TL.LosslessLine("L", "a", "0", "o", "0", z0=50.0, delay=5e-9))
+        run = TL.transient if line else K.Circuit.transient
+        tr = run(c, 4e-6, start="dc", reltol=1e-6, t_points=np.linspace(0, 4e-6, 41), error_norm=norm)
+        tr.run()
+        assert tr.stats["stall_restarts"] == 1 and tr.tellegen_excess < 1e-7, (tr.stats, tr.tellegen_excess)
+        return tr.stall_times[0]
+    assert 0.0 < snap(True) - snap(False) < 5e-9

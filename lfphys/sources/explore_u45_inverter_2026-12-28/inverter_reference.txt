@@ -1,0 +1,11 @@
+# u45's inverter by the second solver, inverter_reference.py --rtol 1e-6, 2026-12-28 (lfphys-viz, one CPU): 400 V,
+# 10 kHz, m_a 0.9, the harmonics of 0–20 ms. The values at 10⁻⁸ that tests/test_u45_screens.py holds (INVERTER_REF, a
+# transcription into C) differ by at most 0.7 mV in V1 and 0.12 % of the THD.
+bipolar 0 ns, rtol 1e-06: V1 358.20746 V, V3 0.02599 V, V5 0.03393 V, THD 0.01211 %   (85027 steps, 24666 rejected, 1737493 Newton iterations, 275 s)
+bipolar 100 ns, rtol 1e-06: V1 357.23975 V, V3 0.27488 V, V5 0.19004 V, THD 0.10094 %   (96000 steps, 27267 rejected, 1832910 Newton iterations, 288 s)
+bipolar 300 ns, rtol 1e-06: V1 355.26800 V, V3 0.84809 V, V5 0.42603 V, THD 0.29679 %   (97378 steps, 27703 rejected, 1855708 Newton iterations, 285 s)
+bipolar 1000 ns, rtol 1e-06: V1 348.44969 V, V3 2.61022 V, V5 0.87144 V, THD 1.02584 %   (97815 steps, 27590 rejected, 1861639 Newton iterations, 279 s)
+unipolar 0 ns, rtol 1e-06: V1 358.22355 V, V3 0.03144 V, V5 0.03868 V, THD 0.01458 %   (112118 steps, 34100 rejected, 2343036 Newton iterations, 183 s)
+unipolar 100 ns, rtol 1e-06: V1 357.27960 V, V3 0.21356 V, V5 0.13045 V, THD 0.07365 %   (127555 steps, 37638 rejected, 2498478 Newton iterations, 304 s)
+unipolar 300 ns, rtol 1e-06: V1 355.27011 V, V3 0.90204 V, V5 0.55970 V, THD 0.34065 %   (129307 steps, 38213 rejected, 2525708 Newton iterations, 311 s)
+unipolar 1000 ns, rtol 1e-06: V1 348.23966 V, V3 3.32427 V, V5 2.08265 V, THD 1.39878 %   (130097 steps, 37987 rejected, 2533519 Newton iterations, 199 s)
