@@ -272,6 +272,14 @@ owner answered on 2026-12-27:
 
 > продолжай без остановок
 
+On 2026-12-29, asked whether to start AB3's second part (S22, S23 with the new electrostatics), the owner answered:
+
+> продолжай без остановок.
+> ты тратишь много минут в github action, работай как обычно, но запускай CI для разворачивания на сервере один раз в неделю, этого достаточно. ты сейчас тратишь минуты CI после добавления каждой фичи, а я проверяю на сайте это максимум раз в 1-2 недели
+
+So GitHub Actions run only for a deploy, at most once a week and only when there is something new; every test is run
+locally, in Docker, before a commit (`.github/workflows/pages.yml` starts only by hand).
+
 ## 2. Layout
 
 | path | content |

@@ -238,8 +238,8 @@ laboratories are greyed with "Works only with a running server"; there is no "My
 [`site/README.md`](site/README.md) (in English).
 
 **Publication.** The site is published on GitHub Pages (`https://ildar-idrisov.github.io/lfphys/`) by the workflow
-`.github/workflows/pages.yml` (active since 2026-11-14). A push to `main` checks, records and builds; the site is
-deployed only when the author starts the workflow by hand (Actions → pages → Run workflow) with `deploy: true`.
+`.github/workflows/pages.yml` (active since 2026-11-14). It runs only when the author starts it by hand
+(Actions → pages → Run workflow), at most once a week, and deploys the site with `deploy: true`; a push starts nothing.
 
 ## Screens: Watch, Explore, Lab work
 

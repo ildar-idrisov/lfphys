@@ -1000,9 +1000,10 @@ each of its atlases in a job of its own (`site/part.py`), and the build job merg
 (`site/merge.py`; §10 «Making them»)), every action pinned to a commit SHA with its tag in a comment, recording
 in CI on the CPU. It is active since 2026-11-14, on the owner's go, with Pages' source "GitHub Actions". Whether the site is
 published, and so whether the README links to it, is `site/site.json`. In the workflow (integrator D2, D5): `check`, `viz-tests` (the whole visualizations
-suite, in shards) and `engine-tests` (the engine's suite) run in parallel; `record` runs only after all three; a push to
-`main` checks, records and builds, and **the deploy job runs only when the workflow is started by hand
-(`workflow_dispatch`) with `deploy: true`**, the owner's go.
+suite, in shards) and `engine-tests` (the engine's suite) run in parallel; `record` runs only after all three. **The
+workflow starts only by hand (`workflow_dispatch`), for a deploy, at most once a week** (the owner, 2026-12-29); a push
+starts nothing, and the tests are run locally, in Docker, before a commit. The deploy job runs only with `deploy: true`,
+the owner's go.
 
 **Tests.** `tests/test_site_registry.py` (the registry's fields, aliases, recording specs within limits, related links,
 translations of every `T`, the READMEs' generated sections up to date, a picture per world; `registry.SERVER_ONLY`

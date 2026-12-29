@@ -255,8 +255,9 @@ cache entry cannot be replaced, so after a forced re-record of a key already cac
 restore the entry saved first; a world of `plan.SPLIT` in parts, below), `build` (`merge.py` for the split worlds, the
 tests of r01, r03 and r14 that read their built files (`-k built`), `build.py`, `check.py`, the smoke test
 `tests/browser/site_smoke.mjs` in EN and RU on the site served under `/lfphys/` by `python -m http.server`, every
-recording played), `deploy`. **Deployment is the owner's go:** a push to `main` checks, records and builds only; the
-`deploy` job runs only when the workflow is started by hand (Actions → pages → Run workflow) with `deploy: true`. Every
+recording played), `deploy`. **Deployment is the owner's go:** the workflow starts only by hand (Actions →
+pages → Run workflow), for a deploy, at most once a week (the owner, 2026-12-29); a push starts nothing, and the `deploy`
+job runs only with `deploy: true`. Every
 action is pinned to a commit SHA, its tag in a comment, and the container images by digest. Pages (source "GitHub
 Actions") and the workflow are active since 2026-11-14 on the owner's go; `site.json` says whether the site is
 published, and so whether the README links to it.

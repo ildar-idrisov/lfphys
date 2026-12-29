@@ -58,8 +58,10 @@
 #               u96_lab_toy, s97_axis_toy and s96_circuit_toy: a server's player refuses a stale atlas, so no
 #               browser test uses the committed fixture), and uploads the Pages artifact;
 #   4. deploy:  publishes it to GitHub Pages ONLY when started by hand (workflow_dispatch) with the input
-#               deploy: true, which is the owner's go (integrator D2, owner: «деплой по моему go»). A push to main
-#               checks, records and builds; it never deploys.
+#               deploy: true, which is the owner's go (integrator D2, owner: «деплой по моему go»).
+# When it runs: only when started by hand, for a deploy, at most once a week (the owner, 2026-12-29; AGENTS.md §1). A
+# push starts nothing (until 2026-12-29 a push to main checked, recorded and built); the tests are run locally, in
+# Docker, before a commit.
 # Nothing here pushes to the repository: the README pictures (site/posters.mjs) and the generated README sections
 # (site/readme.py) are made locally and committed by a person; the check job fails when they are out of date. When the
 # site is first published, the owner also sets "published": true in visualizations/site/site.json and runs
@@ -71,11 +73,7 @@
 name: pages
 
 on:
-  push:
-    branches: [main]
-    paths: ["visualizations/**", "lfphys/**", "README*.md", "LANGUAGES.md", "CITATION.cff", "docs/**",
-            ".github/workflows/pages.yml"]
-  workflow_dispatch:
+  workflow_dispatch:           # by hand only, at most once a week (the owner, 2026-12-29)
     inputs:
       rerecord:
         description: "re-record: stale (default: the cache decides) or all (ignore the cache)"

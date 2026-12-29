@@ -224,8 +224,8 @@ cd /tmp && mkdir -p srv && ln -s /tmp/site srv/lfphys && cd srv && python3 -m ht
 [`site/README.md`](site/README.md) (на английском).
 
 **Публикация.** Сайт публикуется на GitHub Pages (`https://ildar-idrisov.github.io/lfphys/`) процессом
-`.github/workflows/pages.yml` (работает с 2026-11-14). Push в `main` проверяет, записывает и собирает; публикует сайт
-только ручной запуск процесса автором (Actions → pages → Run workflow) с `deploy: true`.
+`.github/workflows/pages.yml` (работает с 2026-11-14). Процесс запускается только вручную, автором
+(Actions → pages → Run workflow), не чаще раза в неделю, и публикует сайт при `deploy: true`; push ничего не запускает.
 
 ## Экраны: Наблюдение, Исследование, Лабораторная работа
 
