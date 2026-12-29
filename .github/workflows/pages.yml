@@ -164,8 +164,9 @@ jobs:
         # 2026-12-26, 2026-12-27) and s29_magnetic_field in "s1 s2" (about 6 min, 2026-12-27).
         # tests/ runs every world's presets, texts and sessions, so it grows with each world: one shard of it and s0 took
         # 212 of the 240 minutes in deploy run 52173977043 (2026-12-27); since 2026-12-28 it is in two, by the first letter
-        # after test_ ("tests:a-h": test_checkpoint is the long one, 72 and 155 min in two runs, the second on a slow runner;
-        # "tests:i-z": test_i18n and test_restore, 69 and 94 min).
+        # after test_ ("tests:a-h": test_checkpoint is the long one, 72 min on 2026-12-28, 155 and 157 since the circuit
+        # engine's Newton was corrected, STATUS V61 (co): u45's three tests there take 1.5 times as long on one computer, the
+        # whole file 1.4 times; "tests:i-z": test_i18n and test_restore, 69, then 94 and 93 min).
         # tests/test_site_registry.py checks that every test file is in exactly one shard
         shard: ["tests:a-h", "tests:i-z s0", "s1 s2", "s3 s4", "u3", "u4 r0 r1 p0"]
     steps:
