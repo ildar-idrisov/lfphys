@@ -280,6 +280,17 @@ On 2026-12-29, asked whether to start AB3's second part (S22, S23 with the new e
 So GitHub Actions run only for a deploy, at most once a week and only when there is something new; every test is run
 locally, in Docker, before a commit (`.github/workflows/pages.yml` starts only by hand).
 
+The same day, after a count of the plan by worlds (68 not built), the owner set the order of importance:
+
+> учитывай, что твоя самая главная задача не сделать стенды для обучения, а на их основе допилить хороший физический движок, который будет полным. обучающие материалы - это побочный продукт, который потом будет пересмотрен или переделан. так что можешь разделить план на основную часть, которая закрывает полноту физики в движке
+
+So the plan's main part is the completeness of the engine's physics (`lfphys/PLAN.md`); a world is built where it proves a
+part of the engine, and is kept lean.
+
+After a first division of the plan and its estimate, the same day:
+
+> продолжай без остановок по новому плану
+
 ## 2. Layout
 
 | path | content |
@@ -342,9 +353,10 @@ locally, in Docker, before a commit (`.github/workflows/pages.yml` starts only b
    faulty; pinned by `LFPHYS_GPU_PCI` in the git-ignored `visualizations/docker/.env`), with a lowered power limit for
    long runs (that host overheats under full load). Never touch the host's CUDA or git config.
    Run records stay in `visualizations/runs/` (git-ignored).
-10. **Working mode for the plan.** `lfphys/PLAN.md` is done in batches of three items: implementation with tests, an
-    independent review and its processing, a report to the owner and a discussion; the next batch starts only on the
-    owner's go.
+10. **Working mode for the plan.** `lfphys/PLAN.md` §1a, the completeness of the engine, comes first and runs batch after
+    batch without a stop (owner, 2026-12-29). The second part (worlds, screens, lessons) is done in batches of three
+    items: implementation with tests, an independent review and its processing, a report to the owner and a discussion;
+    there the next batch starts only on the owner's go.
 11. **Practice.** Verify quotations and numbers against the source before building on them. Unreproduced claims are
     hypotheses. Give every reported result a status tag: [useful] / [neutral] / [weakens] / [error in earlier].
     Persist background work to files. Stop processes by PID or container name, never with `pkill -f`. Never put the

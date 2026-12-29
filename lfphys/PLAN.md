@@ -71,7 +71,7 @@ Playgrounds (owner, 2026-10-28, during B4, verbatim; item P15 below; their batch
 
 ## 1. Working mode
 
-* **Batches of three items.** One batch per pass: implementation with tests, an independent physics review by a
+* **Batches of three items** (for the second part, the worlds; the engine's own mode is in §1a). One batch per pass: implementation with tests, an independent physics review by a
   different agent and its processing (`../AGENTS.md` §3 rules 5, 6), then a report to the owner and a discussion. The next
   batch starts only on the owner's go. The order below is a proposal; the owner may change it at any discussion.
 * **Rules that hold for every item.**
@@ -87,6 +87,81 @@ Playgrounds (owner, 2026-10-28, during B4, verbatim; item P15 below; their batch
   * The scope proposed below for the very large fields (items 2, 3, 4, 8) is a first, verifiable subset; the
     owner decides the scope at the start of that batch.
 
+## 1a. The main part: the completeness of the engine's physics (owner, 2026-12-29)
+
+> учитывай, что твоя самая главная задача не сделать стенды для обучения, а на их основе допилить хороший физический движок, который будет полным. обучающие материалы - это побочный продукт, который потом будет пересмотрен или переделан. так что можешь разделить план на основную часть, которая закрывает полноту физики в движке
+
+> продолжай без остановок по новому плану
+
+This part stands before everything else in this file; the worlds, screens and lessons of §2 and §3 are the second part and
+wait. The audit behind it, area by area with every step's method, checks and data:
+[`sources/engine_plan_2026-12-29.md`](sources/engine_plan_2026-12-29.md) (what «complete» means: its §2; what the engine
+has and lacks: §4; faults found: §8; what is not built and why: §9) and the folder beside it; the table of steps with
+their dependencies, checked by a script: `sources/engine_plan_2026-12-29/plan_table.py`.
+
+* **What closes a step:** the law in `core`, solved exactly up to a stated size, for any body and material a user gives;
+  the usual approximations in `theories/approx` with their measured difference; an error returned with the result; a
+  refusal in words outside the validity; a closed form and a second method in the tests; loads and fields in SI, so that
+  the next solver can take them.
+* **Mode:** batch after batch without a stop between them (the owner's words above); two lanes side by side, I (bodies,
+  flow, fields, light, gravity) and II (quantum, nuclei, statistics). Every step is built, reviewed by a second agent and
+  processed by a third; interfaces that others stand on (E01) are reviewed before their code.
+* **Worlds:** no new ones in this part. A step is proved by a script or an existing world. A published number changes
+  only through a repair, with the old and the new value recorded.
+* **Neutrons:** moderated systems, shielding and published analytic benchmarks only.
+* The integrator took the audit's recommendations of §10; the owner may change any of them.
+
+| batch | lane | closes | steps | state |
+|---|---|---|---|---|
+| E01 | I and II | One motion law, one body, one material, no silent wrong answer | REP, SHP-1, MECH-1, MECH-2, MAT | started 2026-12-29: REP, and the contracts of the four others |
+| E02 | I | Mechanics of any system, Newton's and Einstein's | MECH-3, MECH-7, MECH-4, MECH-5, GRAV-1 | |
+| E03 | II | One particle in any field of force, spins, nuclides, a substance | QUANT-1, QUANT-3, FIELD-1, STAT-1, STAT-3 | started 2026-12-29: QUANT-1, QUANT-3, FIELD-1 |
+| E04 | I | A field in any body; gas with shocks | SHP-2, MSH, ELL, FLUID-7 | |
+| E05 | II | Scattering, atoms and their light, crystals, quantum gases | QUANT-2, QUANT-4, SYM, QUANT-11, STAT-4, FIELD-2 | |
+| E06 | I | Heat, and real substances | FLUID-4, GRD, STAT-2, FLUID-3, MECH-11 | |
+| E07 | II | Nuclei, decays, gamma rays | FIELD-3, FIELD-4, FIELD-10, FIELD-17, FIELD-5, FIELD-11 | |
+| E08 | I | Elastic bodies and sound; loads pass between solvers | MECH-13, MECH-14, MECH-15, CPL | |
+| E09 | II | Every atom; electrons in solids and out of them | QUANT-9, QUANT-12, QUANT-13, QUANT-15, QUANT-17, QUANT-5 | |
+| E10 | I | Fluids at rest and in motion | FLUID-8, FLUID-5, FLUID-6, FLUID-12, FLUID-13 | |
+| E11 | II | Matter from its particles | STAT-5, STAT-6, STAT-9 | |
+| E12 | I | Machines: joints, collisions, contact, sound at one frequency | MECH-8, MECH-9, MECH-10, MECH-16 | |
+| E13 | II | Quantum electrodynamics | FIELD-12, FIELD-13, FIELD-14, FIELD-15, FIELD-20 | |
+| E14 | I | Induced currents, thermoelectricity, convection | OPT-1, EM-3, EM-4, FLUID-9, UNC, EM-8 | |
+| E15 | II | Fluctuations, transport, critical points, phonons | STAT-7, STAT-14, STAT-12, QUANT-14, FIELD-6 | |
+| E16 | I | Light in crystals, partial coherence, spectral lines | OPT-3, OPT-4, OPT-5, OPT-7, OPT-8, OPT-9 | |
+| E17 | II | Radiation in matter; neutrons; fusion | FIELD-7, FIELD-8, FIELD-9, FIELD-18, FIELD-19 | |
+| E18 | I | Charges in their own fields: plasma | FLUID-14, FLUID-15, FLUID-16, FLUID-17, EM-10, EM-11 | |
+| E19 | II | Many bodies and magnetism | QUANT-10, QUANT-18, QUANT-8, QUANT-6, EM-15 | |
+| E20 | I | Gravitation of bodies; any metric; collapse | GRAV-2, GRAV-3, GRAV-4, GRAV-5, GRAV-13 | |
+| E21 | II | Order: superconductors, superfluids, liquid crystals | STAT-15, STAT-16, STAT-17, STAT-18, STAT-26 | |
+| E22 | I | Guided, amplified, nonlinear light | OPT-12, OPT-13, OPT-14, OPT-15, OPT-6, OPT-11 | |
+| E23 | II | Gauge fields on a lattice; quantised light; diffraction by matter | FIELD-16, OPT-16, OPT-17, OPT-18, QUANT-22 | |
+| E24 | I | Stars | GRAV-6, GRAV-7, GRAV-8, GRAV-9, GRAV-16, GRAV-17 | |
+| E25 | II | Molecules and solids from first principles | QUANT-25, QUANT-26, QUANT-23 | |
+| E26 | I | The Universe; relativistic gas; collapse of a star | GRAV-10, GRAV-11, GRAV-12, GRAV-14, GRAV-15, GRAV-30 | |
+| E27 | II | Rarefied gas and thermal radiation | STAT-13, STAT-21, STAT-22, OPT-10 | |
+| E28 | I | Two fluids, three-dimensional flow, turbulence | FLUID-10, FLUID-11, FLUID-20 | |
+| E29 | II | Solutions, electrochemistry, kinetics of reactions | STAT-8, STAT-20, KIN, EKN | |
+| E30 | I | Strength of solids; piezo- and ferroelectrics | MECH-17, MECH-18, MECH-27, EM-23 | |
+
+After E30 the plan is looked at again. Then the depth, in the order that use asks for:
+
+| batch | lane | closes | steps | state |
+|---|---|---|---|---|
+| E31 | I | Coupled bodies: heat, sound, flow and light acting on solids | MECH-24, FSI, OPT-19, OPT-20, QUANT-16 | |
+| E32 | I | The vector field in 3-D: iron, eddy currents, forces in matter | EM-18, EM-19, EM-22 | |
+| E33 | I | Flow in 3-D with bodies; its standard limits | FLUID-22, FLUID-23, FLUID-21, FLUID-27, ROT, FLUID-25 | |
+| E34 | I | Rods, plates, modes, elastic contact | MECH-20, MECH-21, MECH-22, MECH-19, MECH-23 | |
+| E35 | II | Properties of matter computed, not tabulated | QUANT-24, QUANT-31, QUANT-30, QUANT-32, QUANT-19, QUANT-29 | |
+| E36 | II | Liquids, ions, free energy, phase change from atoms | STAT-10, STAT-11, STAT-19, STAT-23 | |
+| E37 | II | Waves and compact bodies in Einstein's theory | GRAV-19, GRAV-20, GRAV-22, GRAV-21, GRAV-24, GRAV-31 | |
+| E38 | I | Machines and circuits from their fields; antennas | EM-24, EM-25, EM-20, EM-21, EM-9 | |
+| E39 | I | Plasma with its own light and with collisions; dispersed flow | FLUID-30, FLUID-31, FLUID-32, FLUID-28, FLUID-29 | |
+| E40 | II | Self-gravity; nuclear applications; field theory's depth | GRAV-27, GRAV-28, FIELD-21, FIELD-22, FIELD-23, FIELD-25 | |
+| E41 | II | Light on any body; baths; scattering in 3-D | OPT-21, OPT-22, OPT-34, QUANT-34, QUANT-28 | |
+
+32 further steps by need and 17 of the last list stand in the synthesis (§7).
+
 ## 2. Items
 
 Item numbers follow the owner's list (P1 = item 1, ..., P14.9 = item 14.9).
@@ -96,9 +171,9 @@ Item numbers follow the owner's list (P1 = item 1, ..., P14.9 = item 14.9).
 | id | item | proposed first scope (layer) | verified against | GPU |
 |---|---|---|---|---|
 | P1 | Maxwell in time, vector diffraction, radiation of charges | `core.em`: FDTD (Yee) in 2-D (TE/TM) and 3-D with PML absorbing layers and dispersive media; vector diffraction by a slit in a conducting screen (modal method), which closes STATUS V4; Liénard–Wiechert fields, Larmor/Liénard power, synchrotron spectrum | Mie series (exact) and Fresnel coefficients vs FDTD; numerical dispersion relation of the Yee grid; Sommerfeld's exact half-plane solution; Larmor's formula; comparison tests: Meep, miepython | high (FDTD) |
-| P2 | QED corrections (Lamb shift), QFT | hydrogen-like levels with the leading QED terms (self-energy with tabulated Bethe logarithms, vacuum polarisation), hyperfine structure and the 21 cm line, the electron g − 2 series, the running of α; tree-level QED cross-sections (Mott, Bhabha, e⁺e⁻ → μ⁺μ⁻) next to the existing Klein–Nishina; a lattice scalar field theory as the first non-perturbative QFT (scope decided at the batch) | measured 2S–2P Lamb shift, 1S–2S frequency, 21 cm frequency, a_e (CODATA); textbook closed forms | low / medium (lattice) |
-| P3 | Lattice QCD, nuclear physics | pure-gauge SU(3) with the Wilson action on small 4-D lattices (heat bath + over-relaxation): plaquette, Wilson loops, the static potential and string tension, compared with the Cornell model; nuclear: decay chains (Bateman, exact), α decay by tunnelling (Gamow, through `core.quantum.transfer`), the semi-empirical mass formula and a Woods–Saxon shell model with spin–orbit (models, fitted) | published plaquette values and strong/weak-coupling expansions; AME2020 masses and NUBASE half-lives (data with sources); Bateman closed forms | high (lattice) |
-| P4 | Many-body systems, solid state | exact diagonalisation of small Heisenberg and Hubbard chains; tight-binding and Kronig–Penney bands, graphene; Bloch oscillations; 2-D Ising Monte Carlo; the free electron gas (Fermi–Dirac) | Bethe-ansatz ground energy of the Heisenberg chain; Onsager's exact 2-D Ising solution; analytic band structures | medium |
+| P2 | QED corrections (Lamb shift), QFT **(replaced by §1a: E07, E13, E40)** | hydrogen-like levels with the leading QED terms (self-energy with tabulated Bethe logarithms, vacuum polarisation), hyperfine structure and the 21 cm line, the electron g − 2 series, the running of α; tree-level QED cross-sections (Mott, Bhabha, e⁺e⁻ → μ⁺μ⁻) next to the existing Klein–Nishina; a lattice scalar field theory as the first non-perturbative QFT (scope decided at the batch) | measured 2S–2P Lamb shift, 1S–2S frequency, 21 cm frequency, a_e (CODATA); textbook closed forms | low / medium (lattice) |
+| P3 | Lattice QCD, nuclear physics **(replaced by §1a: E03, E07, E17, E23)** | pure-gauge SU(3) with the Wilson action on small 4-D lattices (heat bath + over-relaxation): plaquette, Wilson loops, the static potential and string tension, compared with the Cornell model; nuclear: decay chains (Bateman, exact), α decay by tunnelling (Gamow, through `core.quantum.transfer`), the semi-empirical mass formula and a Woods–Saxon shell model with spin–orbit (models, fitted) | published plaquette values and strong/weak-coupling expansions; AME2020 masses and NUBASE half-lives (data with sources); Bateman closed forms | high (lattice) |
+| P4 | Many-body systems, solid state **(replaced by §1a: E05, E09, E11, E15, E19, E21, E25)** | exact diagonalisation of small Heisenberg and Hubbard chains; tight-binding and Kronig–Penney bands, graphene; Bloch oscillations; 2-D Ising Monte Carlo; the free electron gas (Fermi–Dirac) | Bethe-ansatz ground energy of the Heisenberg chain; Onsager's exact 2-D Ising solution; analytic band structures | medium |
 | P5 | Open quantum systems (decoherence, Rabi, Bloch) | Lindblad master equation; Rabi oscillations and optical Bloch equations with T1, T2; Monte Carlo wave-function trajectories; which-path decoherence as a baseline for GRW (v02) | Rabi and Torrey closed forms, steady states of the Bloch equations; trajectory average = master equation; comparison tests: QuTiP | low / medium |
 | P6 | Schrödinger in 2-D and 3-D | split-operator time evolution in 2-D/3-D with absorbing detectors; eigenstates by sparse methods; vector potentials (Aharonov–Bohm) and spin (Pauli). **Delivered in B3** (`core.quantum.schrodinger_nd`: the split operator with gauge phases for vector potentials and an exact 2 × 2 spin step, absorbed probability per point, CPU or GPU 0 (kernel "quantum.split_operator"); the Chebyshev expansion as the second route; LOBPCG states; uniform fields, flux tubes and the packet's gauge factor; Bohm trajectories in 2-D/3-D in `theories.interpretations.bohm`) | separable cases = products of 1-D results; 3-D harmonic and hydrogen levels; Fraunhofer and Fresnel limits of a 2-D double slit; the paraxial engine inside its validity (B3: the exact 2-D solution approaches Kirchhoff's pattern as the slits widen, 0.50 → 0.19 → 0.078 of the peak at a = 2.5, 5, 10 λ); Fock–Darwin levels; the gauge periodicity of the Aharonov–Bohm flux; a tilted barrier against the 1-D closed form | high |
 | P7 | Two-body GR, gravitational waves, Kerr shadows | post-Newtonian two-body motion with radiation reaction (orbit-averaged Peters–Mathews and PN equations of motion), quadrupole waveforms h₊, h×; Kerr null geodesics with Carter's constant, ray tracing of the shadow and photon rings; generic (non-equatorial) Kerr timelike orbits | Bardeen's closed-form shadow edge; Peters–Mathews decay vs the PSR B1913+16 data already in `core.data`; energy balance of the waveforms; comparison tests: KerrGeoPy | high (ray tracing) |
@@ -222,8 +297,8 @@ whose physics exists, the owner's examples (a black hole and gravity; particles 
 | LB1 | P16.1, P16.2, P16.3 | the bench that never restarts, direct manipulation, instruments (owner's go 2026-11-11) |
 | LB2 | P16.4, P16.5, 1PN in p01 | libraries, the laboratory hall, Einstein–Infeld–Hoffmann (1PN) N-body as a live law of p01 |
 | B9 | P15.2, P15.5, P15.6 | (after LB2, as benches) optics and waves, electricity and magnetism (both need P1 from B8); relativity (P9, `core.raytrace`, `core.spin_transport`; reuses the observers, clocks and light rays of P15.1) |
-| B10 | P2, P4 | QED and QFT, many-body and solid state (first subsets); and, with all seven playground sections built, what they teach about the sections' split |
-| B11 | P3 | lattice QCD and nuclear physics (large; alone) |
+| B10 | P2, P4 **(replaced by §1a)** | QED and QFT, many-body and solid state (first subsets); and, with all seven playground sections built, what they teach about the sections' split |
+| B11 | P3 **(replaced by §1a)** | lattice QCD and nuclear physics (large; alone) |
 | LB3 | P16.6 | declared couplings between sections at matching scales |
 | EX1 | P17.5: the atlas framework and the player's screens; M1 (projectile part) with S03; the u32 rework | the owner's direction of 2026-11-14 («важно не количество, а качество»), before AB1 in full: the framework is proved on one school world with all three screens and one university world with a stochastic Explore |
 | EX2 | P17.5: u34, u35 and u37 with all three screens; S03's Lab work as a bench with the ball's real forces; the framework F1–F12; the engine steps E35, E37, E34, E03 | the owner's go of 2026-11-18 («закрывай u32 (b) и (c) и потом переходи к EX2») and the owner's four answers of the same day (Lab work is a bench; Malus's law; real detectors; real materials): the university worlds in the order EX1 §7 gives |
