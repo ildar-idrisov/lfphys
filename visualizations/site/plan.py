@@ -55,10 +55,11 @@ import sitelib as L  # noqa: E402
 #: could not be merged into what one job makes (``site/merge.py`` refuses that).
 SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_power_electronics")
 
-#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 52173977043 (2026-12-28, every
+#: the minutes of the record jobs on CI, by ``<world>`` or ``<world>.<part>``: deploy run 52380122023 (2026-12-28, every
 #: world recorded on new keys after an engine change), each job's wall less ~2 minutes of set-up, the whole worlds from
-#: 2 minutes on (its record jobs ended 123 minutes after they started); a runner's speed varies: u45's «soft» took 154
-#: minutes in deploy run 50713204486 (2026-12-21), 97 in 51594870183 and 121 in this one, r14's «geometry» 79, 104 and 82.
+#: 2 minutes on (its record jobs ended 134 minutes after they started); a runner's speed varies: u45's «soft» took 154
+#: minutes in deploy run 50713204486 (2026-12-21), 97 in 51594870183, 121 in 52173977043 and 97 in this one, r14's
+#: «geometry» 79, 104, 82 and 80.
 #: In run 50713204486 the record jobs ended 156 minutes after they started, bound by u45's «soft» alone; r03's parts took
 #: 14–34 minutes, 2–7 times less than the estimates from its private builds (push run 49668654829 and those builds
 #: gave the first table). Every part of a split world has a value (0: under a minute), and every key names an entry of
@@ -72,21 +73,21 @@ SPLIT = ("r01_ab_switch_2d", "r03_sorkin_plate_2d", "r14_long_circuit", "u45_pow
 #: as at 20, with ~2 minutes to spare at 8 (the 44 jobs' ~996 job-minutes are ~125 per slot, and the last job besides
 #: the longest ends at ~126, so a few more job-minutes make the slots, not the longest job, the bound); in another order
 #: at most ~229 (2000 random orders; review RFC, RFC-7), every job still far within its 340 minutes. In run 52173977043
-#: the 55 jobs took ~913 job-minutes, ~114 per slot, and ended with «soft» itself after 123. One value is an estimate
-#: made before its run: u45's «inverter» runs at a ten times stricter tolerance since 2026-12-28 (V61 (cl)), 2.2 times
-#: the time of the same engine at the old one (13 minutes then).
+#: the 55 jobs took ~913 job-minutes, ~114 per slot, and ended with «soft» itself after 123.
+#: In run 52380122023 they took ~1052, ~132 per slot, and ended after 134; u45's «inverter», at a ten times stricter
+#: tolerance since 2026-12-28 (V61 (cl)), 56 minutes instead of 13 (twice the time on one computer; the rest is the
+#: runner's: r12 took 20 minutes instead of 9 for the same bytes).
 MINUTES = {
-    "u45_power_electronics.soft": 121, "r01_ab_switch_2d.switch": 91, "r14_long_circuit.geometry": 82,
-    "r14_long_circuit.circuit": 68, "s32_ac_filter": 57, "s34_mirrors": 42, "s46_oscillating_circuit": 35,
-    "r03_sorkin_plate_2d.closing": 32, "s36_lenses": 32, "u45_power_electronics.inverter": 29,
-    "r01_ab_switch_2d.recordings": 24, "r03_sorkin_plate_2d.window": 24, "r03_sorkin_plate_2d.wall": 22,
-    "r03_sorkin_plate_2d.width": 20,
-    "r01_ab_switch_2d.real": 16, "r01_ab_switch_2d.ramp": 15, "s37_dispersion": 14,
-    "r03_sorkin_plate_2d.recordings": 13, "u45_power_electronics.recordings": 11,
-    "s26_lamp_circuit": 10, "r12_double_slit_2d": 9, "s29_magnetic_field": 8, "u45_power_electronics.transformer": 7,
-    "s12_oscillations": 4, "s25_connections": 4, "s30_ampere_force": 4, "s31_induction": 4, "s38_wave_optics": 4,
-    "s35_refraction": 3, "u34_orbits": 3, "r13_arrival_times_2d": 2, "r14_long_circuit.recordings": 2,
-    "s03_projectile": 2, "s27_emf_internal_resistance": 2, "u35_optics_bench": 2, "r14_long_circuit.lenz": 1,
+    "r01_ab_switch_2d.switch": 128, "u45_power_electronics.soft": 97, "r14_long_circuit.geometry": 80,
+    "r14_long_circuit.circuit": 76, "s32_ac_filter": 57, "u45_power_electronics.inverter": 56,
+    "r03_sorkin_plate_2d.closing": 51, "s46_oscillating_circuit": 48, "s36_lenses": 46, "r03_sorkin_plate_2d.wall": 36,
+    "s34_mirrors": 32, "r01_ab_switch_2d.recordings": 24, "r01_ab_switch_2d.real": 22, "r03_sorkin_plate_2d.window": 22,
+    "r12_double_slit_2d": 20, "r03_sorkin_plate_2d.width": 18, "s37_dispersion": 17, "r01_ab_switch_2d.ramp": 16,
+    "u45_power_electronics.recordings": 15, "r03_sorkin_plate_2d.recordings": 9, "u45_power_electronics.transformer": 9,
+    "s29_magnetic_field": 8, "s12_oscillations": 7, "s26_lamp_circuit": 6, "s38_wave_optics": 5, "s30_ampere_force": 4,
+    "r14_long_circuit.recordings": 3, "s24_ohms_law": 3, "s31_induction": 3, "u37_bell_test": 3,
+    "s04_circular_motion": 2, "s25_connections": 2, "s27_emf_internal_resistance": 2, "u32_double_slit": 2,
+    "u34_orbits": 2, "u35_optics_bench": 2, "u43_optical_vortices": 2, "r14_long_circuit.lenz": 0,
     "u45_power_electronics.lab.inductances": 0,
 }
 

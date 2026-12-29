@@ -37,7 +37,7 @@ Docker, CPU only, one or two CPUs and 3–4 GB each.
 | `test_circuit_devices.py`, `test_circuits.py`, `test_tline.py` | 247, 41, 35 passed |
 | `test_circuits_ac.py`, `test_circuits_dc_balance.py`, `test_cell.py`, `test_circuit_parts.py` | 123 passed |
 | `test_iron_core.py`, `test_clamped_wire.py`, `test_thin_wires.py`; `test_dc_motor.py`, `test_resistance_wire.py`, `test_codes.py`, `test_instruments_electric.py` | 66 passed; 254 passed |
-| the worlds with circuits: s24, s25, s27, s30, s31, s46, r14, u45; s26, s32 | 59, 455, 45, 78, 37, 52, 7, 13 passed; the 75 skipped need a built atlas or recordings and run in CI's build; s26 and s32 (up to an hour each): 36 and 34 passed on the ninth round's code, on the last one they run in CI before the deploy |
+| the worlds with circuits: s24, s25, s26, s27, s30, s31, s32, s46, r14, u45 | 59, 455, 36, 45, 78, 37, 34, 52, 7, 13 passed; the 75 skipped need a built atlas or recordings and run in CI's build |
 | the new tests on the code before | the ideal source's five, the single switch's five, the small capacitance's, the line's two and the factored body-diode cases fail there |
 | random half bridges with the factored solver (`fs.py`, seed 5), a stage off by 1 % of the load | first reviewed version 10 of 40 at `reltol` 10⁻³, 9 of 21 at 10⁻⁶; now 0 of 40, 0 of 20 |
 | the single switch, both edges (`one.py`, seeds 4 and 11, 110 with a DC point) | now 0 restarts wrong; with F-1's version 15 of 19 turn-offs of seed 4 |

@@ -35,7 +35,7 @@ Both legs at 100 kHz and 50 % less the dead time, the lagging leg shifted. The o
 state with 12.000 V at the output: Broyden's method on the period map of the slow states (the shift, the choke's
 current, the core's flux), each period the bench's own transient, then periods run on until every state is periodic too
 (the secondary's ringing and the clamps' currents); when they do not settle within ten periods after the slow ones held
-(seven points in each of two builds of 2026-12-28, of 20 and of 21, most at light load, not the same seven: the
+(seven, seven and five points in three builds of 2026-12-28 and 29, of 20, 21 and 21, most at light load, not the same ones: the
 computer's rounding decides, and each point states it by its check «periodic_full»), the period shown is the one at
 which the slow states held best, not the last one, whose slow residual moves with the unsettled ringing (on CI's
 computer it fell above its scale). Each transition is then re-run from that state at each dead time of the axis (50,
@@ -44,10 +44,10 @@ both of the lagging leg's (C off, D on; D off, C on), whose turn-off currents ca
 of the power transfer: the drain and gate voltages, the primary current, V_DS where the gate crosses its threshold
 V_GS(th) and the Miller charge left there, the valley of the free swing, the channel's loss with the switching MOSFET's
 own energy ledger, the charge through the body diode. With the clamps the off rectifier's drain peaks near its 80 V
-rating: at 58–82 V over the loads with the CFD7, at 60–81 V with the P7 from 24 % on (99 and 107 V at 10 %, where the
-ringing does not settle); without the resonant inductor at 112–183 V (two builds of 2026-12-28). Which points with the
-inductor pass 80 V depends on the ringing's phase: between the two builds (two computers, the engine corrected in
-between) the peaks of two points moved by 16 V (`../../STATUS.md` V55 (y)) [error in earlier: one build's peaks stood
+rating: at 58–82 V over the loads with the CFD7, at 60–83 V with the P7 from 24 % on (91–107 V at 10 %, where the
+ringing does not settle); without the resonant inductor at 112–183 V (three builds of 2026-12-28 and 29). Which points
+with the inductor pass 80 V depends on the ringing's phase: between the builds (several computers, the engine corrected
+in between) the peak of one point moved by up to 18 V with the inductor and by up to 27 V without it (`../../STATUS.md` V55 (y)) [error in earlier: one build's peaks stood
 here as the circuit's]. So each point states its own peak against the rating (a check and, above it, an event; the bench
 has no avalanche model).
 
@@ -125,8 +125,8 @@ gives the leading leg's threshold for each cut.
 | Lab 2 | the dead time too short (50 ns) | the channel turns on into a charged C_oss | the leading leg hard at every load (≥ 17 V where B's or A's gate crosses V_GS(th), 4.1 nC of Miller charge at 100 %); the lagging leg, whose current is larger, finishes its swing within its gate's own delay at 100 % (−0.9 V) and stays hard below | as expected (the lagging leg's exception computed) |
 | Lab 2 | the dead time too long (400 ns) | the body diode conducts, then hard | the leading leg back near the bus (≥ 380 V) at every load, after 48 nC (89 %) and 100 nC (100 %) through its body diode; the lagging leg soft from 24 % | as expected |
 | Lab 2 | 100 and 300 ns | — | leading soft from 89 % at 100 ns, at 300 ns at no load (3.4 V left at 100 %); lagging from 58 % (100 ns), 40 % (300 ns) | computed |
-| Lab 2 | without the resonant inductor (4.3 µH leakage alone; the clamps across the lagging leg) | no ZVS at light load | the leading leg never soft (10–100 %, every dead time; the 10 % point's fast states did not settle, stated); the off rectifier's drain 112–183 V, above its 80 V rating at every load (the clamps no longer clamp the secondary's ringing) | as expected; the rating's excess stated |
-| Lab 2 | the P7 in place of the CFD7 | compare | leading from 89 % and lagging from 58 % at 200 ns; the off rectifier's drain at 60–81 V from 24 % on, about its 80 V rating at 100 % (80.4 and 80.7 V in two builds); at 10 % the fast states did not settle (99 and 107 V; stated by its check «periodic_full»: STATUS V55) | computed |
+| Lab 2 | without the resonant inductor (4.3 µH leakage alone; the clamps across the lagging leg) | no ZVS at light load | the leading leg never soft (10–100 %, every dead time; the 10 % point's fast states did not settle in two builds of three, stated); the off rectifier's drain 112–183 V, above its 80 V rating at every load (the clamps no longer clamp the secondary's ringing) | as expected; the rating's excess stated |
+| Lab 2 | the P7 in place of the CFD7 | compare | leading from 89 % and lagging from 58 % at 200 ns; the off rectifier's drain at 60–83 V from 24 % on, just above its 80 V rating at 100 % (80.4, 80.7 and 82.6 V in three builds); at 10 % the fast states did not settle (91–107 V; stated by its check «periodic_full»: STATUS V55) | computed |
 | Lab 2 | the ZVS condition from E_oss (2·E_oss, a linear C_oss) | 0.56 A, 19 % | the drawer's estimates: ½·L·I² = Q_oss·V = 39.8 µJ, 1.77 A (58 %); 2·E_oss = 4.0 µJ, 0.56 A (19 %); the bench's leading leg is hard up to 75 %: both estimates are too low (they leave out where the current goes in the freewheeling interval: with the clamps the leading leg turns off with 0.77 A at 40 %, not the 1.65 A of i_choke,max/n + i_m) [error in earlier: the drawer printed 79.7 and 8 µJ] | wrong way shown |
 | Lab 2 | V_DS read through a 1X probe (6 MHz) | — | the turn-on loss ∫v·i at 50 ns 1.50× (10 %), 1.61× (40 %) to 12.5× (100 %, where B turns on near zero and the 1X trace lags) the 10X's | wrong way shown (added) |
 | Lab 3 | the dead time against the fundamental | −V·t_d per switching period, the closed form | slope −9.8 V/µs (bipolar), −10.0 (unipolar) against −(8/π)·V·f_sw·\|H\| = −10.2 V/µs; THD at 0, 0.1, 0.3, 1 µs: 0.012, 0.10, 0.30, 1.03 % (bipolar), 0.015, 0.074, 0.34, 1.40 % (unipolar); a second solver gives each within 1 % [error in earlier: slopes −9.1 and −9.4, THD 0.013, 0.094, 0.33, 1.03 % (bipolar), 0.020, 0.99, 0.99, 1.4–1.5 % (unipolar): STATUS V61 (cl)] | right way |

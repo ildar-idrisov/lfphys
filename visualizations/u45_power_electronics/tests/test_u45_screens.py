@@ -466,7 +466,7 @@ def test_way_2_4_without_the_resonant_inductor_the_built_leading_leg_never_switc
 def test_every_built_soft_point_is_periodic_and_states_its_rectifiers_peak(soft):
     """Every state's periodicity within psfb.FAST_TOL (review 2026-12-06 U1) at WAYS['fast_periodic_min'] or more of the
     built «Soft switching» points. The ringing of the others does not settle; which ones, the processor's rounding
-    decides (two builds of 2026-12-28 had seven each, of 20 and of 21, six of them the same), so each states it by its
+    decides (three builds of 2026-12-28 and 29 had seven, seven and five, four of them the same), so each states it by its
     check «periodic_full», no state off by more than its own size [error in earlier: two such points were listed here,
     those of one computer]. Every point states the off rectifier's peak against its 80 V rating, with an event where it
     is above."""
